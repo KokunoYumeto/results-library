@@ -6,6 +6,9 @@ produced it and when (where the run's record names it), its place in the Stacks 
 rests on, sharpens, generalizes or refutes inside the library, and the check events it has had. Results that a later
 result or check refutes are marked as refuted.
 
+176 of the statements are Grothendieck's, from his manuscripts (Montpellier archive), each with a run's precise statement
+and proof (or, where his statement is false as written, a counterexample). Their pages credit him and give the cote.
+
 Site: https://kokunoyumeto.github.io/results-library/
 
 This is the first version, assembled by script from the project's results index. A cleanup by GPT-6 Astra (OpenAI),
