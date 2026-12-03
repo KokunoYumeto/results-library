@@ -142,7 +142,7 @@ intersection, as required by the polarity construction.
 \noindent
 Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
 
-\begin{proposition}[Kolmogorov quotient and the lattice of open sets]
+\begin{proposition}[Kolmogorov quotient and the lattice of open sets (special case of Stacks 0A2N)]
 \label{proposition-h037-108}
 The topological argument of EGA IV 15.5.6.1 is unchanged after the Kolmogorov quotient identifying points with equal closures.
 \end{proposition}
@@ -1246,16 +1246,15 @@ zero relative chain homotopy, since it acts on the coefficient
 factor and is the identity on the parity factor.
 \end{proof}
 
-\section{FINMON: proof investigations for classifying spaces of finite monoids and finite categories}
-\label{section-finmon-proof-investigations-for-classify-7}
+\section{Classifying spaces of finite monoids and finite categories}
+\label{section-classifying-spaces-of-finite-monoids-and-7}
+
+\noindent
+Results library, Chapter 592. This chapter studies finite categories and monoids through their classifying spaces, minimal ideals, module homology and explicit finite models. Result 592.175 identifies the finite universal group and the role of minimal corners, while 592.442 relates bounded integral homology to finite CW homotopy type. Results 592.284 and 592.329 classify the smallest stated models of the real projective plane and the three-sphere; the many adjacent obstruction results develop the corresponding size bounds. Result 592.345 addresses global representability by filtered diagrams and groupoids. These arguments use categorical homotopy-colimit comparisons, including Thomason (1979) and Chacholski and Scherer (2002), as cited in 592.325. The chapter extends the Stacks chapters Categories, Simplicial Methods and Homological Algebra, connects to the overview in chapter 591, and supplies methods used by the later projective-plane investigations.
 
 \begin{lemma}[The no-small-quotients resolution used by INDLOCAL]
 \label{lemma-f-large-resolution}
-For a connected CW complex \(W\) and an infinite cardinal \(\lambda\) at
-least its number of cells, there is an acyclic map \(t:BG\to W\) with
-\(|G|\leq\lambda\) such that every homomorphism from \(G\) to a group of
-cardinality less than \(\lambda\) kills \(\ker\pi_1(t)\). Here acyclic means
-an isomorphism in homology with every local coefficient system on \(W\).
+Let \(W\) be a connected CW complex and let \(\lambda\) be an infinite cardinal at least the number of cells of \(W\). There exist a group \(G\) with \(|G|\leq\lambda\) and a map \(t:BG\to W\), where \(BG\) is the classifying space of \(G\), such that \(t\) induces homology isomorphisms for every local coefficient system on \(W\). Moreover, every homomorphism \(G\to H\) to a group with \(|H|<\lambda\) vanishes on \(\ker(\pi_1(t):G\to\pi_1W)\). Thus acyclicity here means homology equivalence for all local systems, not merely for constant coefficients.
 \end{lemma}
 
 
@@ -1345,12 +1344,9 @@ The number of stages and every stage size are at most \(\lambda\).
 This completes all induction and cardinal steps of the asserted resolution.
 \end{proof}
 
-\begin{lemma}[A vertex-fixing scalar map of a double-cover graph]
+\begin{lemma}[Odd scalar maps of a graph double cover can fix every vertex]
 \label{lemma-c-double-cover-graph-scalar}
-Let a connected finite graph \(A\) have a free cellular \(C_2\)-action
-on vertices and edges. For every odd positive integer \(d\), there
-is a \(C_2\)-equivariant self-map fixing every vertex and inducing
-\(d\) times the identity on \(H_1(A;\mathbb Z)\).
+Let \(A\) be a connected finite graph with a free cellular action of the cyclic group \(C_2\) of order two on its vertices and edges. For every odd positive integer \(d\), there is a \(C_2\)-equivariant self-map \(f:A\to A\) that fixes every vertex and satisfies \(f_*=d\,\operatorname{id}\) on \(H_1(A;\mathbb Z)\).
 \end{lemma}
 
 
@@ -1377,10 +1373,9 @@ also multiplied by \(d\). This is exactly the claimed action
 on the cover's first homology.
 \end{proof}
 
-\begin{proposition}[A1.3: the K-theory proof independently of Miller]
+\begin{proposition}[A map from the classifying space of a torsion group to a finite-dimensional CW complex kills fundamental group]
 \label{proposition-a-atiyah}
-If \(G\) is a torsion group, \(X\) is a finite-dimensional CW complex, and
-\(f:BG\to X\) is a map, then \(f_*=0\).
+Let \(G\) be a torsion group, meaning that every element has finite order, let \(X\) be a finite-dimensional CW complex, and let \(f:BG\to X\) be a map. Then the induced homomorphism \(f_*:\pi_1(BG)\cong G\to\pi_1(X)\) is trivial, with basepoints taken in the image component.
 \end{proposition}
 
 
@@ -1405,17 +1400,9 @@ Miller's Section 10, without relying on the corrected portions of his paper
 [atiyah1961].
 \end{proof}
 
-\begin{lemma}[A free second-homology complement]
+\begin{lemma}[A free complement in second homology is realized by wedging 2-spheres]
 \label{lemma-c-free-second-homology-wedge}
-Let \(f:X\to Y\) be a map of simply connected CW complexes.
-Suppose \(f_*\) is an isomorphism on integral homology in every
-degree at least three, and fits into an exact sequence
-\[0\longrightarrow H_2(X;\mathbb Z)
- \xrightarrow{f_*}H_2(Y;\mathbb Z)
- \longrightarrow\mathbb Z^r\longrightarrow0.\]
-There is a homotopy equivalence
-\(X\vee\bigvee_rS^2\to Y\) whose restriction to \(X\) is \(f\),
-up to homotopy. No finiteness assumption on \(X\) or \(Y\) is needed.
+Let \(f:X\to Y\) be a map of simply connected CW complexes. Suppose \(f_*\) is an isomorphism on integral homology in every degree at least three and that \(0\to H_2(X;\mathbb Z)\xrightarrow{f_*}H_2(Y;\mathbb Z)\to\mathbb Z^r\to0\) is exact. Let \(W\) be the wedge of \(r\) copies of \(S^2\). There is a homotopy equivalence \(X\vee W\to Y\) whose restriction to \(X\) is homotopic to \(f\). No finiteness assumption on \(X\) or \(Y\) is needed.
 \end{lemma}
 
 
@@ -1433,16 +1420,11 @@ and one. Both spaces are simply connected CW complexes, so
 homological Whitehead makes it a homotopy equivalence.
 \end{proof}
 
-\begin{theorem}[A2.2: representation obstruction]
+\begin{theorem}[Finite-group images lie in the complex representation radical]
 \label{theorem-a-representation}
-Let \(X\) be connected with \(H^q(X;\mathbb Z)=0\) for \(q>n\), and let \(G\) be finite.
-For every map \(f:BG\to X\), the subgroup \(f_*(G)\) lies in
-\[R_{\mathbb C}(\pi_1X)=
- \bigcap_{d\geq1}\ \bigcap_{\rho:\pi_1X\to\operatorname{GL}_d(\mathbb C)}
- \ker\rho.\]
-In particular \(f_*=0\) if \(\pi_1X\) is finite, residually finite, or a complex
-linear group. If \(\pi_1X\) is finite and \(H^q(X;\mathbb Z_{(p)})=0\) for \(q>n\),
-then \(|f_*(G)|\) is prime to \(p\).
+Let \(X\) be connected, suppose \(H^q(X;\mathbb Z)=0\) for all \(q>n\), and let \(G\) be a finite group. Define the complex representation radical by
+\[R_{\mathbb C}(\pi_1X)=\bigcap_{d\ge1}\ \bigcap_{\rho:\pi_1X\to\operatorname{GL}_d(\mathbb C)}\ker\rho.\]
+For every map \(f:BG\to X\), the image \(f_*(G)\) is contained in \(R_{\mathbb C}(\pi_1X)\). In particular \(f_*\) is trivial if \(\pi_1X\) is finite, residually finite, or a complex linear group. There is also the following localized assertion: if \(p\) is prime, \(X\) is connected with finite \(\pi_1X\), and \(H^q(X;\mathbb Z_{(p)})=0\) for \(q>n\), where \(\mathbb Z_{(p)}\) denotes the integers localized at \(p\), then for every finite group \(G\) and map \(f:BG\to X\), the order of \(f_*(G)\) is prime to \(p\).
 \end{theorem}
 
 
@@ -1482,7 +1464,7 @@ required contradiction. All uses of finite skeleta, rather than an unproved
 identification of localized infinite K-groups, are essential here.
 \end{proof}
 
-\begin{lemma}[Relative cell trading]
+\begin{lemma}[Relative cell trading above dimension one]
 \label{lemma-d-relative-cell-trading}
 For a map \(f:T\to X\) between finite connected simply connected CW
 complexes, there is a finite relative CW complex \(Z\) built from \(T\) using
@@ -1513,12 +1495,9 @@ the homotopy type under \(T\). Only the old cells of dimension at least two
 and the new three-cells remain.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Infinitely many sphere retracts give uncountably many maps to spheres]
 \label{proposition-prop-e-r10-audit}
-Let \(X\) be a connected CW complex with \(H^1(X;\mathbb Z)=0\). If \(S^n\) is a
-homotopy retract of \(X\) for infinitely many distinct \(n\) with
-\(\pi_n(S^3)\ne0\), then both \([X,S^3]\) and \([X,S^2]\) are uncountable.
-The proof of \emph{OWN\_RESULTS}, Proposition 4.1, is correct.
+Let \(X\) be a connected CW complex with \(H^1(X;\mathbb Z)=0\). Suppose that for infinitely many distinct integers \(n\) with \(\pi_n(S^3)\ne0\), there are maps \(s_n:S^n\to X\) and \(r_n:X\to S^n\) satisfying \(r_ns_n\simeq\operatorname{id}_{S^n}\). Then both sets \([X,S^3]\) and \([X,S^2]\) of unpointed homotopy classes are uncountable.
 \end{proposition}
 
 
@@ -1561,11 +1540,9 @@ Multiplication by a null-homotopic map gives homotopic lifts. Therefore
 the supplied argument, and completes its audit.
 \end{proof}
 
-\begin{lemma}[A graph as the one-skeleton]
+\begin{lemma}[A finite CW model with a rose-and-spheres two-skeleton]
 \label{lemma-d-rose-skeleton}
-If \(X\) is a finite connected CW complex with fundamental group \(F_r\),
-then \(X\) has a finite CW model whose two-skeleton is
-\(R_r\vee\bigvee_{j=1}^a S^2\), where \(R_r\) is a rose with \(r\) petals.
+Let \(X\) be a finite connected CW complex with fundamental group isomorphic to the free group \(F_r\) on \(r\) generators. Then \(X\) is homotopy equivalent to a finite CW complex whose two-skeleton is the wedge of a rose \(R_r\) with finitely many copies of \(S^2\). Here \(R_r\) is the graph with one vertex and \(r\) loop edges; the number of two-sphere summands may be zero.
 \end{lemma}
 
 
@@ -1588,12 +1565,9 @@ maps by constant maps, and transporting the higher attaching maps through
 the resulting equivalence of two-skeleta, gives the asserted model.
 \end{proof}
 
-\begin{lemma}[Enlarging pieces over a tree]
+\begin{lemma}[Attaching higher cells preserves a finite graph-of-spaces model over a rose]
 \label{lemma-d-tree-enlargement}
-Let \(Z\) be a finite graph of finite connected simply connected CW spaces
-over the rose \(R_r\), and let \(n\geq3\). For any map
-\(\alpha:S^{n-1}\to Z\), the space \(Z\cup_\alpha D^n\) again has a model of
-this form over the same rose.
+Let \(R_r\) be the rose graph with one vertex and \(r\) loop edges. Let \(Z\) be the total space of a finite graph of finite connected simply connected CW spaces over \(R_r\): to the vertex and each edge assign such a CW space, and form the total space by gluing the edge mapping cylinders along their two endpoint maps into the vertex space. For every \(n\ge3\) and every map \(\alpha:S^{n-1}\to Z\), the cell attachment \(Z\cup_\alpha D^n\) is homotopy equivalent to the total space of another graph of finite connected simply connected CW spaces over the same rose \(R_r\).
 \end{lemma}
 
 
@@ -1666,12 +1640,9 @@ gives a finite graph of the simply connected spaces \(D'_1\) and
 equivalence from its total space to \(Z\cup_\alpha D^n\).
 \end{proof}
 
-\begin{theorem}[A3.4: no unrestricted-fundamental-group version of R4]
+\begin{theorem}[Integral acyclicity permits arbitrary embedded fundamental groups]
 \label{theorem-a-acyclic}
-There is a connected integrally acyclic CW complex \(X\) and a map
-\(BC_2\to X\) inducing an injection on fundamental groups. Thus R4 is false
-without its hypothesis on the target fundamental group. In fact any given
-group embeds in the fundamental group of such an acyclic \(X\).
+There exists a connected integrally acyclic CW complex \(X\), meaning \(\widetilde H_k(X;\mathbb Z)=0\) for every \(k\), and a map \(BC_2\to X\) inducing an injection on fundamental groups, where \(C_2\) is the cyclic group of order two and \(BC_2\) its classifying space. Thus acyclicity of a connected target alone does not force such a map to induce the trivial fundamental-group homomorphism. More generally, every group embeds in the fundamental group of some connected integrally acyclic CW complex.
 \end{theorem}
 
 

@@ -45,13 +45,16 @@ Put \(D=E\times\{s=0\}\). Its quotient is the smooth irreducible curve \(C=E/\la
 For the final assertion, take any \(R\)-algebra \(A\). Functions on \(Y_A\) are \(A\otimes_R R'=A\oplus As\), since a proper geometrically connected elliptic curve has only base functions, universally. Descent identifies functions on \(X_A\) with the \(C_2\)-invariants; they are exactly \(A\), as \(2\) is invertible and the involution negates \(s\). This verifies the universal-functions condition of Theorem~[B:Picard-general], which gives the Picard algebraic space. Finally, on the chart \(x\ne0\) translation is \((x,y)\mapsto(-1/x,y/x^2)\). The program verifies preservation of the curve equation, the involution identity and the empty fixed-point ideal; the two omitted points \(O,T\) are exchanged. These exact symbolic checks supplement the quotient and multiplicity proof.
 \end{proof}
 
-\section{accessible categories and the relative classifying topos}
+\section{Accessible categories and the relative classifying topos}
 \label{section-accessible-categories-and-the-relative-c-2}
 
-\begin{theorem}[From the nonprojective cube theorem]
+\noindent
+Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+
+\begin{theorem}[The relative theorem of the square with its base factor]
 \label{theorem-geo-kj}
 Let \(p:A\to S\) be an abelian scheme with zero section \(e\), let \(L\) be an
-invertible sheaf, and let \(x,y\in A(S)\). Then
+invertible sheaf on \(A\), and let \(x,y\in A(S)\). Then
 \begin{align*}
  t_{x+y}^*L\otimes(t_x^*L)^{-1}\otimes(t_y^*L)^{-1}\otimes L
  \simeq p^*\bigl((x+y)^*L\otimes(x^*L)^{-1}
@@ -59,6 +62,8 @@ invertible sheaf, and let \(x,y\in A(S)\). Then
 \end{align*}
 Thus \(x\mapsto[t_x^*L\otimes L^{-1}]\) is a homomorphism into the relative
 Picard functor. Neither this assertion nor its proof requires projectivity.
+
+Here \(t_x(a)=a+x(p(a))\) is translation by the section \(x\). The relative Picard functor is the fppf sheaf associated to \(T\mapsto\operatorname{Pic}(A_T)/\operatorname{im}(\operatorname{Pic}(T)\to\operatorname{Pic}(A_T))\); thus line bundles pulled back from the base have zero relative class.
 \end{theorem}
 
 
@@ -84,12 +89,17 @@ so its class in the relative Picard functor is zero. This proves the
 homomorphism law after every base change.
 \end{proof}
 
-\section{Research on Grothendieck's Descentes Cotes 126–133}
-\label{section-research-on-grothendieck-s-descentes-cot-3}
+\section{Descent in Grothendieck's cotes 126–133}
+\label{section-descent-in-grothendieck-s-cotes-126-133-3}
 
-\begin{lemma}[The fixed part and rational-point comparison]
+\noindent
+Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+
+\begin{lemma}[The fixed Jacobian part and rational-point quotient]
 \label{lemma-d-fixed}
 \emph{In its source, before it:} In this section \(\rho(J')\) means \(\dim_{\mathbf Q}(J'(K)\otimes\mathbf Q)\), exactly the Mordell--Weil rank intended on cote 130; it is not the Picard number of the abelian variety \(J'\).
+
+Let \(k\) be algebraically closed, let \(X/k\) be a smooth projective surface, and let a pencil of divisors in a hyperplane class \(H\) have distinct transverse base points \(Z\), with \(|Z|=H^2\). Blow up \(Z\) to obtain \(\pi:Y\to X\) and the pencil morphism \(f:Y\to\mathbf P^1_k\), with an exceptional section \(O\). Assume its generic fibre \(C\) over \(K=k(t)\) is smooth and geometrically connected. Put \(J=\operatorname{Jac}(C)\), \(T=\operatorname{Pic}^0(Y)_{\mathrm{red}}\), let \(\tau:T_K\to J\) be restriction to \(C\), and put \(B=\operatorname{im}\tau\) and \(J'=J/B\).
 
 The map \(\tau\) is the \(K/k\)-trace map, up to its possible finite kernel.
 Restriction and quotient induce an isomorphism
@@ -138,20 +148,15 @@ Theorem 7.1 also shows that \(J'(K)\) is finitely generated. Thus the
 torsion cokernel in this particular situation is indeed finite.
 \end{proof}
 
-\begin{theorem}[The rank formula, including reducible fibres]
+\begin{theorem}[Pencil Jacobian rank with reducible-fibre correction]
 \label{theorem-d-rank}
 \emph{In its source, before it:} In this section \(\rho(J')\) means \(\dim_{\mathbf Q}(J'(K)\otimes\mathbf Q)\), exactly the Mordell--Weil rank intended on cote 130; it is not the Picard number of the abelian variety \(J'\).
 
-Let \(r_v\) be the number of irreducible components of the fibre \(Y_v\).
+Let \(k\) be algebraically closed, let \(X/k\) be a smooth projective surface, and let a pencil of divisors in a hyperplane class \(H\) have distinct transverse base points \(Z\), with \(|Z|=H^2\). Blow up \(Z\) to obtain \(\pi:Y\to X\) and the pencil morphism \(f:Y\to\mathbf P^1_k\), with an exceptional section \(O\). Assume its generic fibre \(C\) over \(K=k(t)\) is smooth and geometrically connected. Put \(J=\operatorname{Jac}(C)\), \(T=\operatorname{Pic}^0(Y)_{\mathrm{red}}\), let \(\tau:T_K\to J\) be restriction to \(C\), and put \(B=\operatorname{im}\tau\) and \(J'=J/B\). Write \(\rho(X)=\operatorname{rank}\operatorname{NS}(X)\) and similarly for \(Y\), whereas \(\rho(J')=\dim_{\mathbf Q}(J'(K)\otimes\mathbf Q)\) is the rational-point rank of the mobile Jacobian quotient. Let \(r_v\) be the number of irreducible components of the fibre \(Y_v\).
 Then
 \[\boxed{\rho(J')=\rho(Y)-2-\sum_v(r_v-1)
                  =\rho(X)+H^2-2-\sum_v(r_v-1).}\]
-Consequently the rank formula on cote 130, scan 14, holds under its
-explicit irreducibility hypothesis. We have inspected the scan: its
-left-hand term is \(\rho(\widetilde X)-2\), not \(\rho(\widetilde X)-1\).
-The integer entering the blow-up formula is \(|Z|=H^2\), regardless of the
-ambiguous gloss underneath the manuscript formula; it is not the number
-of singular pencil members.
+If every fibre is irreducible, the correction sum vanishes. The integer \(H^2=|Z|\) is the number of transverse pencil base points blown up, not the number of singular pencil members.
 \end{theorem}
 
 
@@ -182,10 +187,10 @@ and apply Lemma~\ref{lemma-d-fixed}. Finally, blowing up \(n\) distinct smooth
 points adds \(n\) independent exceptional classes to \(\operatorname{NS}\).
 \end{proof}
 
-\begin{proposition}[Counterexample when irreducibility is omitted]
+\begin{proposition}[A reducible Lefschetz pencil violating the uncorrected rank formula]
 \label{proposition-d-reducible-counterexample}
 Even a Lefschetz pencil of positive-genus hyperplane sections need not
-satisfy the uncorrected rank formula. Over \(\mathbf C\), take
+satisfy the uncorrected formula \(\operatorname{rank}J'(K)=\rho(X)+H^2-2\), where \(\rho(X)\) is the Neron-Severi rank, \(K=\mathbf C(t)\), and \(J'\) is the generic Jacobian modulo the image of its constant \(K/\mathbf C\)-trace. Over \(\mathbf C\), take
 \[E:y^2=x^3-x,\qquad X=E\times\mathbf P^1,
  \qquad H=\mathcal O_E(3O_E)\boxtimes\mathcal O_{\mathbf P^1}(1).\]
 Use homogeneous coordinates \([u:v]\) on the second factor and the pencil
@@ -194,7 +199,7 @@ It has six distinct transverse base points, six singular members each
 with exactly one ordinary node, and every singular member has two
 irreducible components. Its generic Jacobian is the constant elliptic
 curve \(E_K\), so \(J'=0\). Nevertheless
-\(\rho(X)+H^2-2=2+6-2=6\).
+\(\rho(X)+H^2-2=2+6-2=6\). Here \(O_E\) is the point at infinity on the displayed elliptic curve, and \(H^2\) is the self-intersection of the indicated line bundle on \(X\).
 \end{proposition}
 
 
@@ -221,7 +226,7 @@ diagonal with nonzero entries.
 The displayed equations solve uniquely for \(x,y\) at each root of \(p\),
 so they give six distinct points of \(E\), with distinct pencil parameters.
 The coefficient matrix
-\(\left(\begin{smallmatrix}y&x\\x+2&y+1\end{smallmatrix}\right)\) has rank
+\(\left(\begin{smallmatrix}y&x\\ x+2&y+1\end{smallmatrix}\right)\) has rank
 one at each such point and never has rank zero. The simple-root
 calculation says that its determinant has a simple zero on \(E\).
 Consequently its kernel gives one base point above each point of \(E\),
@@ -247,7 +252,7 @@ gives \(2+6-2-6=0\), as required.
 \label{section-from-grothendieck-s-manuscripts-montpell-4}
 
 \noindent
-Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
 
 \begin{proposition}[Properness of normal Picard identity and torsion components]
 \label{proposition-h0a2-1-36}
@@ -1626,13 +1631,15 @@ and for odd-dimensional generic complete intersections carrying a
 nonzero middle incidence Picard variety.
 \end{proof}
 
-\section{Grothendieck's Picard and Jacobian dossiers}
-\label{section-grothendieck-s-picard-and-jacobian-dossi-11}
+\section{Picard groups, generalized Jacobians and local fundamental groups}
+\label{section-picard-groups-generalized-jacobians-and--11}
 
-\begin{theorem}
+\noindent
+Results library, Chapter 385. This chapter studies hyperplane Picard comparison, generalized Jacobians, residual endomorphism algebras and local surface fundamental groups. Results 385.5 and 385.27 give higher-extension vanishing in Serre's proalgebraic category and on the perfect étale site; 385.20 gives Picard invariance under completion with finite-length first cohomology. The surface presentations 385.10 and 385.32 allow arbitrary jointly continuous complete topology, while the all-dimensional theorem 385.46 requires a basis of open left ideals. The local-group results retain their specific pro-p, tame and metabelian hypotheses, and 385.68 remains a conditional degree-linear tame-generator criterion. The arguments use Serre (1960), SGA 2, SGA 3, SGA 6, Suzuki (2023), and the cited refined-Swan results of Krishna–Majumder (2026) and Kato–Saito (2019). Related Stacks chapters are Algebraic and Formal Geometry, Dualizing Complexes, Étale Cohomology, Fundamental Groups of Schemes, and Picard Schemes of Curves; the verified tags here support individual proof steps. The chapter continues the dossiers in chapters 0181 and 0324, has complementary conductor statements in chapter 0378, and is continued by the reorganized results in chapters 0390 and 0396.
+
+\begin{theorem}[Generic affineness of Picard pullback for normal families over curves]
 \label{theorem-h11-n}
-\textit{Theorem H11.N.}
-
+The Picard functors below are the relative fppf Picard functors.
 Let \(S\) be integral noetherian of dimension at most one, and let
 \(f:X'\to X\) be a surjective morphism of projective \(S\)-schemes whose geometric
 generic fibres are normal. After replacing \(S\) by a nonempty open, the map
@@ -1706,10 +1713,9 @@ The argument above does not address nonnormal fibres. The following theorem
 settles that branch by a different quotient, using the kernel itself.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[Generic affineness of Picard pullback over a one-dimensional base]
 \label{theorem-h11-g}
-\textit{Theorem H11.G.}
-
+The Picard functors below are the relative fppf Picard functors.
 Let \(S\) be an integral noetherian scheme of dimension at most one, and let
 \(f:X'\to X\) be a surjective morphism of proper \(S\)-schemes. After replacing
 \(S\) by a nonempty open subscheme, the pullback
@@ -1768,12 +1774,15 @@ The statement does not assert the corresponding affineness over an
 arbitrary higher-dimensional base.
 \end{proof}
 
-\section{Picard schemes, very ample surfaces and metabelian local groups After Grothendieck, Raynaud and Suzuki}
+\section{Picard schemes, very ample surfaces and metabelian local groups}
 \label{section-picard-schemes-very-ample-surfaces-and-m-12}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 390. This chapter combines schematic descent for abelian torsors, very ample Picard-restriction obstructions and local fundamental-group bounds. Its principal results are 390.3 on projective bundles, 390.4 on abelian-surface modifications, 390.11–390.12 on pushouts and Picard schemes, 390.19 on conductor equality, and 390.38 on the maximal metabelian quotient. The proofs use Grothendieck’s EGA and SGA 1, Raynaud’s schematic-descent theorem, the BLR affine-neighborhood theorem, Suzuki’s local finiteness input and the cited surface inequalities of Ekedahl, Shepherd-Barron and Gu–Sun–Zhou; bibliographic years are not supplied for these citation keys in the extracted packet. Related Stacks chapters are Morphisms of Schemes, More on Algebra, More on Morphisms of Spaces, Divisors on Algebraic Spaces and Étale Cohomology. Chapters 380 and 381 develop the logarithmic and endpoint inputs, 378 contains the fuller tame-generator proof, and 393 carries related torsor and polarization formulations. The conditional equality statements remain intact even where later strictness results exclude their premises.
+
+\begin{lemma}[The full Picard scheme of a schematic abelian torsor]
 \label{lemma-cor-picard-schematic-abelian-torsor}
-For every scheme \(S\), every abelian \(S\)-scheme \(A\) in this sense, and every fppf \(A\)-torsor \(T\) represented by a scheme, the full fppf Picard functor \(\operatorname{Pic}_{T/S}\) is a separated \(S\)-scheme locally of finite presentation.
+An abelian scheme here means a smooth proper group scheme of finite presentation with geometrically connected fibres; projectivity over the base is not included in this convention. For every scheme \(S\), every abelian \(S\)-scheme \(A\), and every fppf \(A\)-torsor \(T\) represented by a scheme, the full fppf Picard functor \(\operatorname{Pic}_{T/S}\) is a separated \(S\)-scheme locally of finite presentation. Here \(\operatorname{Pic}_{T/S}\) is the fppf sheafification of the relative line-bundle functor \(S\prime\mapsto\operatorname{Pic}(T_{S\prime})/\operatorname{Pic}(S\prime)\).
 \end{lemma}
 
 
@@ -1856,9 +1865,9 @@ scheme. Its separatedness and local finite presentation were
 already properties of the Picard algebraic space.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Projectivity of a relative Picard-class torsor]
 \label{lemma-lem-projective-picard-class-torsor}
-Let \(T\) be a noetherian affine scheme and let \(C/T\) be an abelian
+An abelian scheme here means a smooth proper group scheme of finite presentation with geometrically connected fibres; projectivity over the base is not included in this convention. Let \(T\) be a noetherian affine scheme and let \(C/T\) be an abelian
 scheme whose dual \(B=C^\vee\) is projective over \(T\). Put
 \(P=\operatorname{Pic}_{C/T}\), and let \(\delta\) be a section of the fppf quotient
 \(P/B\) over \(T\). Then

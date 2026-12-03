@@ -26,15 +26,15 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{dualizing-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 9 of them, from 2 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's Picard and Jacobian dossiers}
-\label{section-grothendieck-s-picard-and-jacobian-dossi-1}
+\section{Picard groups, generalized Jacobians and local fundamental groups}
+\label{section-picard-groups-generalized-jacobians-and--1}
 
-\begin{proposition}[I1: degree-zero diagonality; Proved]
+\noindent
+Results library, Chapter 385. This chapter studies hyperplane Picard comparison, generalized Jacobians, residual endomorphism algebras and local surface fundamental groups. Results 385.5 and 385.27 give higher-extension vanishing in Serre's proalgebraic category and on the perfect étale site; 385.20 gives Picard invariance under completion with finite-length first cohomology. The surface presentations 385.10 and 385.32 allow arbitrary jointly continuous complete topology, while the all-dimensional theorem 385.46 requires a basis of open left ideals. The local-group results retain their specific pro-p, tame and metabelian hypotheses, and 385.68 remains a conditional degree-linear tame-generator criterion. The arguments use Serre (1960), SGA 2, SGA 3, SGA 6, Suzuki (2023), and the cited refined-Swan results of Krishna–Majumder (2026) and Kato–Saito (2019). Related Stacks chapters are Algebraic and Formal Geometry, Dualizing Complexes, Étale Cohomology, Fundamental Groups of Schemes, and Picard Schemes of Curves; the verified tags here support individual proof steps. The chapter continues the dossiers in chapters 0181 and 0324, has complementary conductor statements in chapter 0378, and is continued by the reorganized results in chapters 0390 and 0396.
+
+\begin{proposition}[Degree zero and negative degrees of residual endomorphisms]
 \label{proposition-i-zero}
-For a regular noetherian local ring, normalize the residual complex by
-\(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\).
-Then \(\mathop{\mathrm{End}}_A^0(K)=\prod_{\mathfrak p}\widehat{A_{\mathfrak p}}\)
-as topological algebras, and \(\mathop{\mathrm{End}}_A^i(K)=0\) for \(i<0\).
+For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. There is an isomorphism of topological algebras \(\operatorname{End}_A^0(K)=\prod_{\mathfrak p}\widehat{A_{\mathfrak p}}\), where each factor carries its maximal-ideal-adic topology and the product has its product topology. Moreover \(\operatorname{End}_A^j(K)=0\) for \(j<0\).
 \end{proposition}
 
 
@@ -54,18 +54,11 @@ length over \(A_{\mathfrak p}\) and exhaust the hull. The direct sum
 gives the product topology.
 \end{proof}
 
-\begin{theorem}[I2: complete surface presentation; Proved]
+\begin{theorem}[Universal residual-endomorphism presentation on a complete surface]
 \label{theorem-i-surface}
-Let \(A=k[[s,t]]\), \(F=\operatorname{Frac}(A)\), and
-\(\mathfrak m=(s,t)\). Then \(\mathop{\mathrm{End}}_A^*(K)\) with differential \(\theta\)
-is universal among the separated complete graded topological
-\(A\)-algebras with degree zero
-\[B^0=F\times\prod_{\operatorname{ht}\mathfrak p=1}
-                 \widehat{A_{\mathfrak p}}\times A,\]
-one specified element of degree one, its square zero, and the
-immediate-specialization incidence relations. In particular the
-canonical map from the algebra defined by this precise universal
-property is an isomorphism, including degree two.
+For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. Now let \(A=k[[s,t]]\) for a field \(k\), put \(F=\operatorname{Frac}(A)\) and \(\mathfrak m=(s,t)\). The pair \((\operatorname{End}_A^*(K),\theta)\) is universal among separated complete graded topological \(A\)-algebras with jointly continuous multiplication, prescribed topological degree zero
+\[B^0=F\times\prod_{\operatorname{ht}\mathfrak p=1}\widehat{A_{\mathfrak p}}\times A\]
+(with the product of the local adic topologies), and one specified element \(T\) of degree one satisfying \(T^2=0\) and \(e_{\mathfrak q}Te_{\mathfrak p}=0\) unless \(\mathfrak p\subset\mathfrak q\) and \(\operatorname{ht}\mathfrak q=\operatorname{ht}\mathfrak p+1\). Here \(e_{\mathfrak p}\) are the degree-zero factor idempotents. Universality means a unique continuous graded \(A\)-algebra morphism, the identity on degree zero, sending \(\theta\) to \(T\). In particular the canonical map from the algebra defined by this property is an isomorphism, including degree two.
 \end{theorem}
 
 
@@ -245,11 +238,13 @@ and their finitely many intermediate images. Statement~\ref{proposition-i-zero}
 identifies the degree-zero topology. This proves the theorem.
 \end{proof}
 
-\begin{theorem}[I3: every regular local surface; Proved]
+\begin{theorem}[Universal residual-endomorphism presentation on every regular local surface]
 \label{theorem-i-noncomplete}
-Theorem~\ref{theorem-i-surface} holds for every regular noetherian local ring
-\(A\) of dimension two, with closed-point diagonal algebra \(\widehat A\).
-The completion required in degree one is specified below.
+For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. Suppose \(\dim A=2\), put \(F=\operatorname{Frac}(A)\) and \(\mathfrak m=\operatorname{max}(A)\). Then \((\operatorname{End}_A^*(K),\theta)\) has the same universal property among separated complete graded topological \(A\)-algebras with jointly continuous multiplication, prescribed topological degree zero
+\[F\times\prod_{\operatorname{ht}\mathfrak p=1}\widehat{A_{\mathfrak p}}\times\widehat A,\]
+and a degree-one element \(T\) satisfying \(T^2=0\) and \(e_{\mathfrak q}Te_{\mathfrak p}=0\) except for immediate specializations \(\mathfrak p\subset\mathfrak q\). Morphisms are continuous graded \(A\)-algebra maps fixing degree zero and sending \(\theta\) to \(T\). To specify the degree-one completion, set \(R_{\mathfrak p}=\widehat{A_{\mathfrak p}}\), choose a generator \(f_{\mathfrak p}\) of each height-one prime, and complete \(R_{\mathfrak p}\) for the topology with basis \(\mathfrak m^NA+f_{\mathfrak p}^nR_{\mathfrak p}\); denote that completion by \(C_{\mathfrak p}\). With \(S=A\setminus\{0\}\), \(P=\prod R_{\mathfrak p}\) and \(C=\prod C_{\mathfrak p}\),
+\[\operatorname{End}_A^1(K)=S^{-1}P\oplus C,\qquad \operatorname{End}_A^2(K)=S^{-1}C/S^{-1}\widehat A.\]
+The closed-point action embeds \(\widehat A\) in \(C\) by its action on the residual arrows.
 \end{theorem}
 
 
@@ -336,19 +331,9 @@ required continuous algebra homomorphism. Density of \(P_\tau\) in
 generated by degree zero and \(\theta\). This proves the theorem.
 \end{proof}
 
-\begin{proposition}[I4: adjacent arrows in every dimension; Proved]
+\begin{proposition}[Completion topology for an adjacent residual arrow]
 \label{proposition-i-adjacent}
-Let \(\mathfrak p\subset\mathfrak q\) be an immediate specialization
-in a regular noetherian local ring \(A\). Put \(R=A_{\mathfrak q}\),
-\(\mathfrak m=\mathfrak qR\), and \(T=\widehat{A_{\mathfrak p}}\).
-For the residual differential \(\delta_{\mathfrak p\mathfrak q}\),
-the map
-\[T\longrightarrow\mathop{\mathrm{Hom}}_A(E_{\mathfrak p},E_{\mathfrak q}),
- \qquad c\longmapsto\delta_{\mathfrak p\mathfrak q}c\]
-is injective and dense. Its induced topology has basis
-\[\mathfrak m^N R+(\mathfrak pR_{\mathfrak p})^n T,
- \qquad N,n\geq1.\]
-The Hom module is its separated completion for this topology.
+For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. Let \(\mathfrak p\subset\mathfrak q\) be an immediate specialization. Put \(R=A_{\mathfrak q}\), \(\mathfrak m=\mathfrak qR\), \(T=\widehat{A_{\mathfrak p}}\), \(E_{\mathfrak p}=E_A(A/\mathfrak p)\) and \(E_{\mathfrak q}=E_A(A/\mathfrak q)\). For the component \(\delta_{\mathfrak p\mathfrak q}\) of \(\theta\), the map \(T\to\operatorname{Hom}_A(E_{\mathfrak p},E_{\mathfrak q})\), \(c\mapsto\delta_{\mathfrak p\mathfrak q}c\), is injective and dense. Its induced topology has basis \(\mathfrak m^NR+(\mathfrak pR_{\mathfrak p})^nT\), \(N,n\geq1\), and the Hom module is its separated completion.
 \end{proposition}
 
 
@@ -412,11 +397,9 @@ The injective dense map therefore identifies it with the separated
 completion just described.
 \end{proof}
 
-\begin{proposition}[I5: dense generation in every dimension; Proved]
+\begin{proposition}[Dense generation of the residual endomorphism algebra]
 \label{proposition-i-dense}
-The graded subalgebra of \(\mathop{\mathrm{End}}_A^*(K)\) generated by its diagonal
-degree-zero algebra and \(\theta\) is dense in each degree for the
-finite topology.
+For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. The graded subalgebra of \(\operatorname{End}_A^*(K)\) generated by the diagonal algebra \(\prod_{\mathfrak p}\widehat{A_{\mathfrak p}}\) and \(\theta\) is dense in each degree for the finite topology.
 \end{proposition}
 
 
@@ -456,11 +439,10 @@ Every path lies in the algebra generated by the diagonal algebra
 and \(\theta\), proving density.
 \end{proof}
 
-\begin{proposition}[I6: closed-image exactness of residual columns; Proved]
+\begin{proposition}[Density of residual-column boundaries in cycles]
 \label{proposition-i-closedexact}
 Let \(R\) be a regular noetherian local ring of dimension \(d\),
-\(\mathfrak p\) a nonmaximal prime of height \(h\), and \(K_R\) its
-residual resolution. With finite topologies and differentials by
+\(\mathfrak p\) a nonmaximal prime of height \(h\), and \(K_R\) its residual resolution, \(K_R^i=\bigoplus_{\operatorname{ht}\mathfrak q=i}E_R(R/\mathfrak q)\), and \(E_{\mathfrak p}=E_R(R/\mathfrak p)\). With finite topologies (pointwise convergence on finite input sets into discrete targets) and differentials by
 postcomposition, for \(j>h\) one has
 \[\overline{\operatorname{im}\bigl(
   \mathop{\mathrm{Hom}}(E_{\mathfrak p},K_R^{j-1})\to
@@ -500,12 +482,11 @@ in Proposition~\ref{proposition-i-adjacent} gives zero kernel for the next
 differential.
 \end{proof}
 
-\begin{proposition}[I7: strict exactness above the first arrow over a complete ring; Proved]
+\begin{proposition}[Strict exactness above the first residual arrow over a complete ring]
 \label{proposition-i7}
-Let \(A\) be a complete regular local ring, let
-\(E=E_A(A/\mathfrak m)\), and let \(\mathfrak p\ne\mathfrak m\).
-Write \(h=\operatorname{ht}\mathfrak p\) and
-\(C^j=\mathop{\mathrm{Hom}}_A(E_{\mathfrak p},K_A^j)\) with the finite topology.
+Let \(A\) be a complete regular local ring, let \(\mathfrak m\) be its maximal ideal, let \(E=E_A(A/\mathfrak m)\), and let \(\mathfrak p\ne\mathfrak m\).
+Let \(E_{\mathfrak p}=E_A(A/\mathfrak p)\) and let \(K_A^i=\bigoplus_{\operatorname{ht}\mathfrak q=i}E_A(A/\mathfrak q)\) be the residual resolution. Write \(h=\operatorname{ht}\mathfrak p\) and
+\(C^j=\mathop{\mathrm{Hom}}_A(E_{\mathfrak p},K_A^j)\) with the finite topology of pointwise convergence on finite input sets into discrete targets; its differential is postcomposition with the residual differential.
 The complex \(C^\bullet\) is exact as a complex of abstract modules.
 Moreover, for every \(j>h+1\), its differential induces an open
 surjection
@@ -555,23 +536,9 @@ subgroup \(Z^j\cap\operatorname{Ann}(N')\). This is exactly
 openness of the surjection.
 \end{proof}
 
-\begin{theorem}[I8: the full presentation in the finite-topology category; Proved]
+\begin{theorem}[Universal residual presentation for topologies defined by open left ideals]
 \label{theorem-i-linearuniversal}
-Let \(A\) be a regular noetherian local ring of finite dimension, and
-let \(K\) be its residual resolution, normalized by height. Put
-\(B=\prod_{\mathfrak p}\widehat{A_{\mathfrak p}}\).
-The finite-topology algebra \(\mathop{\mathrm{End}}_A^*(K)\) is universal among
-separated complete graded topological \(A\)-algebras whose topology
-has a basis of open left ideals, equipped with the prescribed
-continuous degree-zero map from \(B\) and an element \(T\) of degree one
-satisfying
-\[T^2=0,\qquad e_{\mathfrak q}Te_{\mathfrak p}=0
- \quad\text{unless }\mathfrak p\subset\mathfrak q
- \text{ is an immediate specialization}.\]
-In particular the completed presentation in this category is an
-isomorphism in every degree and in every dimension. The universal
-property allows a continuous map from \(B\); requiring it to identify
-degree zero gives the version in the question.
+For a regular Noetherian local ring \(A\), let \(K\) be its residual complex normalized by \(K^i=\bigoplus_{\operatorname{ht}\mathfrak p=i}E_A(A/\mathfrak p)\), where \(E_A(A/\mathfrak p)\) is the injective hull. Write \(\operatorname{End}_A^j(K)=\prod_i\operatorname{Hom}_A(K^i,K^{i+j})\) for graded endomorphisms, with composition and the finite topology (pointwise convergence on finite subsets, with the target modules discrete), and let \(\theta\in\operatorname{End}_A^1(K)\) be the residual differential. Assume \(A\) has finite dimension and put \(B=\prod_{\mathfrak p}\widehat{A_{\mathfrak p}}\) with its product adic topology. The finite-topology algebra \(\operatorname{End}_A^*(K)\) is universal among separated complete graded topological \(A\)-algebras whose topology has a basis of open left ideals, equipped with a continuous degree-zero algebra map from \(B\) and a degree-one element \(T\) satisfying \(T^2=0\) and \(e_{\mathfrak q}Te_{\mathfrak p}=0\) unless \(\mathfrak p\subset\mathfrak q\) is an immediate specialization. Here \(e_{\mathfrak p}\) denotes the image of the corresponding factor idempotent. There is a unique continuous graded morphism extending the given map from \(B\) and sending \(\theta\) to \(T\). Thus this completed presentation is an isomorphism in every degree and dimension. One may require the map from \(B\) to identify degree zero, but universality also permits a general continuous degree-zero map.
 \end{theorem}
 
 

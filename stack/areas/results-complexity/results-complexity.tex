@@ -26,12 +26,15 @@
 \noindent
 This chapter collects the results of this project's AI research runs in this area, 3 of them, from 1 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
 
-\section{Computing Artin–Mazur heights, after Katz, Stienstra and Kawakami–Takamatsu–Yoshikawa}
+\section{Computing Artin–Mazur heights, after Katz, Stienstra, and Kawakami–Takamatsu–Yoshikawa}
 \label{section-computing-artin-mazur-heights-after-katz-1}
+
+\noindent
+Results library, Chapter 654. This chapter studies the complexity of the height of the top Artin–Mazur formal group of a smooth anticanonical hypersurface over a prime field. Results 654.1 and 654.5 reduce counting modulo a fixed prime to the alternatives height one and infinite height, while 654.2 supplies finite-height realizations and a polynomial-space stopping rule. The height criterion in 654.3 is attributed in the source to Kawakami, Takamatsu, and Yoshikawa (2025) and Yobuko (2018). Results 654.6–654.7 address recovery of the coherent Frobenius scalar from sparse equations and saturation-preserving preprocessing. The chapter continues the run cited in its dependencies, whose earlier units are outside this package, and supplies the height background used in chapter 0683. Its divided-Frobenius algebra and formal-group applications continue the themes of More on Algebra and Crystalline Cohomology in the Stacks project; no identical Stacks theorem is asserted for these algorithmic results.
 
 \begin{theorem}[The complexity of infinite height]
 \label{theorem-fg-thm-infinite-hardness}
-Fix a prime \(p\) and the smooth anticanonical circuit model above. Deciding \(h(X)=\infty\) is \(\mathrm{Mod}_p\mathrm P\)-hard and belongs to polynomial space. Under the additional promise \(h(X)\in\{1,\infty\}\) it is \(\mathrm{Mod}_p\mathrm P\)-complete. Hardness persists after any fixed lower bound on the dimension. More precisely, a polynomial-time construction takes any homogeneous degree-\(u\) circuit \(G\) in \(u\ge1\) variables to one smooth geometrically integral anticanonical hypersurface whose height is one if \([(x_1\cdots x_u)^{p-1}]G^{p-1}\ne0\), and infinity otherwise.
+Fix a prime \(p\). In the smooth anticanonical circuit model, an input is an arithmetic circuit over \(\mathbb F_p=\mathbb F_p\) defining a homogeneous polynomial of degree \(d\) in \(d\) variables whose projective hypersurface \(X\) is smooth and geometrically integral; \(h(X)\) is the height of its top Artin--Mazur formal group. Write \(\mathrm{Mod}_p\mathrm P\) for the class of decision problems decided by testing a nondeterministic polynomial-time accepting count modulo \(p\). Deciding \(h(X)=\infty\) is \(\mathrm{Mod}_p\mathrm P\)-hard and belongs to polynomial space. Under the additional promise \(h(X)\in\{1,\infty\}\) it is \(\mathrm{Mod}_p\mathrm P\)-complete. Hardness persists after any fixed lower bound on the dimension. More precisely, a polynomial-time construction takes any homogeneous degree-\(u\) circuit \(G\) in \(u\ge1\) variables to one smooth geometrically integral anticanonical hypersurface whose height is one if \([(x_1\cdots x_u)^{p-1}]G^{p-1}\ne0\), and infinity otherwise.
 \end{theorem}
 
 
@@ -67,13 +70,13 @@ is Theorem~[fg:thm:space].
 
 \begin{remark}[Statement; no proof was located in the run's text: Prime-field realization and a finite stopping rule]
 \label{theorem-main-realization-space}
-For every prime \(p\) and every finite \(h\ge1\), there is an explicit smooth geometrically integral hypersurface over \(\mathbb F_p\), of degree and variable count \(p^h+p+1\), whose top formal group has exact height \(h\). The equation has a circuit constructible in time polynomial in that degree. For an arbitrary promised circuit input of length \(L\), the full height, in binary or as infinity, is computable with \(O_p(L^2\log(L+2))\) working bits; every finite height is at most \(\binom{pd-1}{d-1}\).
+Write \(\mathbb F_p=\mathbb F_p\) and let \(h(X)\) denote the height of the top Artin--Mazur formal group of a smooth geometrically integral anticanonical hypersurface \(X\). For every prime \(p\) and every finite \(h\ge1\), there is an explicit smooth geometrically integral hypersurface over \(\mathbb F_p\), of degree and variable count \(p^h+p+1\), whose top formal group has exact height \(h\). The equation has a circuit constructible in time polynomial in that degree. For an arbitrary promised circuit input of length \(L\), the full height, in binary or as infinity, is computable with \(O_p(L^2\log(L+2))\) working bits; every finite height is at most \(\binom{pd-1}{d-1}\). In the algorithmic assertion, the promised input is an arithmetic circuit over \(\mathbb F_p\) defining such a hypersurface by a homogeneous polynomial of degree \(d\) in \(d\) variables, and \(L\) is its encoded input length.
 \end{remark}
 
 
 \begin{remark}[Statement; no proof was located in the run's text: The projective Fedder criterion]
 \label{proposition-fg-prop-fedder-polynomial}
-Let \(f\in S\) be homogeneous of degree \(N\ge3\) and define a smooth
+Let \(p\) be prime, \(S=\mathbb F_p[x_1,\ldots,x_N]\) with \(\mathbb F_p=\mathbb F_p\), and \(\mathfrak m=(x_1,\ldots,x_N)\). Write \(\mathfrak m^{[p^n]}=(x_1^{p^n},\ldots,x_N^{p^n})\) and let \(h(X)\) be the height of the top Artin--Mazur formal group of \(X\). For a polynomial \(a\) over \(\mathbb F_p\), choose an integer coefficient lift \(A\) and set \(\Delta(a)=((A^p-A^{\langle p\rangle})/p)\bmod p\), where \(A^{\langle p\rangle}\) is the sum of the \(p\)th powers of the individual monomial terms of \(A\); this expression is independent of the chosen lifts. Let \(f\in S\) be homogeneous of degree \(N\ge3\) and define a smooth
 anticanonical hypersurface \(X\subset\mathbb P^{N-1}_{\mathbb F_p}\). Set
 \[\mathfrak b_1=f^{p-1},\qquad
  \mathfrak b_n=f^{p-1}\Delta(f^{p-1})^{1+p+\cdots+p^{n-2}}\quad(n\ge2).\]

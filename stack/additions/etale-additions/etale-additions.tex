@@ -26,10 +26,13 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{etale-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 2 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Research on Grothendieck's Descentes Cotes 126–133}
-\label{section-research-on-grothendieck-s-descentes-cot-1}
+\section{Descent in Grothendieck's cotes 126–133}
+\label{section-descent-in-grothendieck-s-cotes-126-133-1}
 
-\begin{lemma}[Finite-fibre etale morphisms over a noetherian base]
+\noindent
+Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+
+\begin{lemma}[Quasi-compactness of finite-fibre étale maps over a noetherian base]
 \label{lemma-a-etale-finitefibres-qc}
 \textbf{Status: Known facts, with the needed deduction proved.}~
 If \(P\to T\) is separated and etale, \(T\) is noetherian, and all its
@@ -55,11 +58,16 @@ quasi-compact. Apply the same argument over every affine open of
 \(T\) to obtain the assertion about the morphism.
 \end{proof}
 
-\section{explicit equations, bounded excess, heights as counting problems}
-\label{section-explicit-equations-bounded-excess-height-2}
+\section{Explicit equations, bounded excess, and heights as counting problems}
+\label{section-explicit-equations-bounded-excess-and-he-2}
 
-\begin{theorem}
+\noindent
+Results library, Chapter 513. Results 513.1 and 513.14 encode Boolean witness counts in coherent Frobenius and explicit cubic varieties. The all-heights construction 513.54 supplies the seeds for the exact-height and threshold complexity theorems 513.63 and 513.74. Sparse algorithms 513.16,513.82 and 513.96 distinguish bounded degree excess in an actual input ideal from the weaker assertion that its saturation defines the desired variety. The supplied arguments use the counting constructions of Valiant (1979), the finite-field construction of Shoup (1990), and the matrix-space methods attributed to Kiefer (2020). The geometric background lies in the Stacks chapters The Trace Formula, Cohomology of Schemes, Commutative Algebra and Varieties; 513.37 is a checked specialization of 03V0, while 513.92 corrects an erroneous placement at 06AA in Morphisms of Schemes. This chapter complements the finite-field algorithmic questions of chapter 92, and the final support and projection bounds explain limits and alternatives to compact equation presentations.
+
+\begin{theorem}[Binary sparse equations encoding witness counts]
 \label{theorem-thm-ff-binary}
+Let \(S\) be the exact number of satisfying assignments of the Boolean input on its declared \(n\) variables. In the retained binary finite-field construction, the distinct variable primes \(\ell_i\) satisfy \(\ell_i\equiv1\pmod8\), \(D=\prod_{i=1}^n\ell_i\), and the distinct odd tag prime \(q\) is chosen with \(\operatorname{ord}_q(2)>M\), where \(M\) is the number of clause tests. Put \(N=qD\), \(B(X)=X^N-1\) and \(T(X)=H(X)^4+XB(X)^2\). On an \(N\)th root \(\alpha\), set \(y=\alpha^q\) and \(\beta=\alpha^D\); the retained polynomial \(H\) takes value one when \(\beta=1\) and otherwise takes value \(\sum_{j=0}^{M-1}P_j(y)\beta^j\). The \(P_j\) are the original balanced Boolean-fibre clause tests. Their defining formulas and the full sparse formula for \(H\) are omitted from the extracted package. Multiplicative orders and geometric points are taken in an algebraic closure of \(\mathbb F_2\).
+
 The polynomials above have polynomial-size sparse binary-exponent descriptions. The finite scheme
 \(Z=V(H,B)\subset\mathbb A^1_{\mathbb F_2}\) is finite étale, possibly empty, and is the reduced repeated-root locus of \(T\). It has exactly \(KS\) geometric points, all of multiplicative order \(N\), where
 \[K=(q-1)\prod_i\frac{\ell_i-1}{2},
@@ -85,8 +93,10 @@ For completeness, all searches have deterministic polynomial bit cost. The prime
 Let \(\ell_{\max}=\max_i\ell_i\). Expanding an individual clause uses at most \((1+\ell_{\max})^3\) terms. The \(q\)-term selector increases the total number of terms only by another polynomial factor. Exponents in \(g\) are less than \(D(M+3q)\); in \(H\) and \(T\) they still have \(O(\log D+\log(M+q))\) bits. Frobenius fourth powers merely multiply exponents by four. Combining coincident exponents is polynomial-time sorting and parity addition. Finally \(N\), \(K\), and \(L\) all have \(O(\log N)\) bits, though their numerical values can be exponential.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[A prime-to-p finite encoding of witness counts]
 \label{theorem-thm-ff-unit}
+Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\).In the retained unit-normalized finite-field encoding, \(S\) is the Boolean satisfying-assignment count, \(N\) is the positive product of the selected variable and tag primes and is coprime to \(p\), \(B(X)=X^N-1\), and \(A\in\mathbb F_p[X]\) is the residue of the source's encoding polynomial modulo \(B\), of degree less than \(N\). Put \(L=\operatorname{ord}_N(p)\), the least positive exponent for which \(p^L\equiv1\pmod N\). The integer \(K_*\) is the source's balanced-fibre multiplicity; its prime-factor construction and the defining balanced Boolean tests for \(A\) are not included among the extracted units. A primitive \(N\)th root has multiplicative order exactly \(N\).
+
 The pair \((A,B)\) has a deterministic polynomial-size sparse description for fixed \(p\). Its common roots are exactly \(K_*S\) distinct primitive \(N\)th roots, and \(A(1)=1\). Moreover \(L\mid K_*\) and \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  K_*\). The homogeneous equations
 \[V^NA(X/V)=0,\qquad X^N-V^N=0
  \quad\text{in }\mathbb P^1_{\mathbb F_p}\]

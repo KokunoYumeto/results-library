@@ -26,19 +26,20 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{stacks-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 8 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{accessible categories and the relative classifying topos}
+\section{Accessible categories and the relative classifying topos}
 \label{section-accessible-categories-and-the-relative-c-1}
 
-\begin{proposition}[Uniqueness removes the cocycle obstruction]
+\noindent
+Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+
+\begin{proposition}[Unique effective descent with trivial automorphisms (Stacks 02ZF)]
 \label{proposition-geo-ka}
 Let \(\mathcal X\) be a stack for a topology in which descent is effective,
 and let \(U\to S\) be a covering. Suppose \(\xi\in\mathcal X(U)\) has trivial
 automorphism sheaf after every base change, and its two pullbacks to
 \(U\times_S U\) are locally isomorphic. Then \(\xi\) descends to \(S\), uniquely
 up to a unique isomorphism compatible with the given object on \(U\).
-In particular, an object over a finite Galois extension \(L/k\) whose Galois
-conjugates are isomorphic and whose geometric automorphism group is trivial
-has a unique effective descent to \(k\) in such a stack.
+In particular, let \(L/k\) be a finite Galois extension such that \(\operatorname{Spec}L\to\operatorname{Spec}k\) is a cover for this topology. An object over \(L\) whose Galois conjugates are isomorphic and whose geometric automorphism group is trivial has a unique effective descent to \(k\) in such a stack.
 \end{proposition}
 
 
@@ -58,14 +59,15 @@ indexed by the Galois group, so the assumed conjugacy isomorphisms are
 exactly the required local isomorphisms.
 \end{proof}
 
-\section{Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology : a proof audit of cotes 11, 12, and 15}
-\label{section-grothendieck-s-finite-field-motivic-gerb-2}
+\section{Finite-field motivic gerbes, absolute cohomology and cycle relations}
+\label{section-finite-field-motivic-gerbes-absolute-coh-2}
 
-\begin{proposition}[Dictionary between gerbes and groupoids]
+\noindent
+Results library, Chapter 442. This chapter relates finite-field motivic gerbes, Brauer and torsor finiteness, and absolute cohomology. The prime-uniform surface-Tate reduction 442.17 and the abelian-type comparison 442.52 distinguish surface hypotheses from the source-reported van Hoften–Sempliner (2026) input, combined with Milne (1999) and Kahn (2003). Results 442.48, 442.54 and 442.72 identify Weil-number bands, the CM comparison and explicit local gerbe classes, complementing chapters 441 and 475. The finite point-and-diagonal criterion 442.95, cutoff 442.97 and computable bound 442.101 provide the full proofs for the earlier statements in chapter 430. Flach–Morin (2018) and Geisser–Schmidt (2018) underlie the cohomology tables and duality results 442.99–442.116. The weight and monodromy results 442.117–442.134 are consolidated with their full counterparts in chapter 432, retaining the conditional threefold pairing statements. Finally, 442.137 and 442.141–442.143 distinguish abelian-type unramifiedness from reductions requiring a finite-field correspondence-rank hypothesis, with the local-global formulation in 432.21.
+
+\begin{proposition}[Gerbes and their descent groupoids]
 \label{proposition-a-dictionary}
-\noindent\textbf{Status: Proved.}
-
-Let \(\mathcal{P}\) be a \(P\)-gerbe over \(\mathbb Q\) and choose
+Fix a prime \(p\). Let \(\Gamma=W(p)\) consist of nonzero algebraic numbers \(a\) such that \(p^Na\) is integral for some \(N\ge0\) and all complex conjugates of \(a\) have absolute value \(p^{w(a)/2}\) for an integer \(w(a)\). Put \(M=\ker(w)/\mu_\infty\), \(G=D(\Gamma)\), \(G^0=D(\Gamma/\mu_\infty)\), \(H=D(\Gamma/\langle\mu_\infty,p\rangle)\) and \(H^0=D(M)\), where \(D\) is the contravariant group-of-multiplicative-type construction on Galois character modules. Put \(P=G^0\); its local realization maps use the usual weight cocharacter at infinity and valuation/slope map at p. Let \(\mathcal{P}\) be a \(P\)-gerbe over \(\mathbb Q\) and choose
 \(x\in\mathcal{P}(\overline{\mathbb Q})\). Its groupoid over
 \(\mathop{\mathrm{Spec}}(\overline{\mathbb Q})\times_{\mathop{\mathrm{Spec}}\mathbb Q}\mathop{\mathrm{Spec}}(\overline{\mathbb Q})\)
 is the sheaf of isomorphisms between the two pullbacks of \(x\).
@@ -97,11 +99,9 @@ used in [AMilne1994, \S3, Examples 3.26--3.28] and
 [AMilne2003, \S6].
 \end{proof}
 
-\begin{theorem}[Unconditional $H$-gerbe and its automorphisms]
+\begin{theorem}[The unconditional rigidified gerbe and its automorphisms]
 \label{theorem-a-unconditional}
-\noindent\textbf{Status: Proved unconditionally as a statement about banded gerbes.}
-
-The class in Theorem~[A:class] defines an \(H\)-gerbe over
+Fix a prime \(p\). Let \(\Gamma=W(p)\) consist of nonzero algebraic numbers \(a\) such that \(p^Na\) is integral for some \(N\ge0\) and all complex conjugates of \(a\) have absolute value \(p^{w(a)/2}\) for an integer \(w(a)\). Put \(M=\ker(w)/\mu_\infty\), \(G=D(\Gamma)\), \(G^0=D(\Gamma/\mu_\infty)\), \(H=D(\Gamma/\langle\mu_\infty,p\rangle)\) and \(H^0=D(M)\), where \(D\) is the contravariant group-of-multiplicative-type construction on Galois character modules. Let \(\xi_0=(a_p,b_{p,\infty})\in H^2(\mathbf Q,H^0)\times H^2(\mathbf Q,\mu_2)\), where \(a_p\) has local functional \(m\mapsto v_p(m)\bmod\mathbf Z\) at p and zero at other places, and \(b_{p,\infty}\) is the quaternion Brauer class with invariant one half at p and infinity and zero elsewhere. Choose a cofinal countable increasing exhaustion of M by Galois-stable finite-rank lattices \(L_n\) and put \(T_n=D(L_n)\). The class in Theorem~[A:class] defines an \(H\)-gerbe over
 \(\mathbb Q\) with exactly the prescribed local classes. It is unique up
 to \(H\)-equivalence. No nonzero class can be added without changing
 some local class. The group of isomorphism classes of its
@@ -136,10 +136,13 @@ power subgroups there is \(1\), by valuations, Dirichlet units,
 and the finite root-of-unity group. Thus \(H^0(\mathbb Q)=1\).
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-3}
+\section{Tame fundamental groups, surface ramification and categorical counterexamples}
+\label{section-tame-fundamental-groups-surface-ramifica-3}
 
-\begin{proposition}[Under stated hypotheses: reconstruction with products]
+\noindent
+Results library, Chapter 358. This chapter develops tame fundamental groups, surface ramification, finite generation and boundary cohomology, with categorical and profinite counterexamples that delimit the arguments. The main geometric results include surface detection in 358.4 and 358.9, generic-fibre generation in 358.70 and 358.73, and finite-cone boundary criteria in 358.77–78; the categorical reconstruction results occupy 358.85–98, and 358.102–105 distinguish global boundary acyclicity from pointwise vanishing and constructibility. The proofs use the Stacks Project chapters Fundamental Groups of Schemes, Varieties, More on Morphisms, More on Algebra, Descent, Resolution of Surfaces, Cohomology of Schemes and Étale Cohomology. Named outside inputs include SGA 1, Raynaud (1972), Langer (2004, 2025, 2026), Hu–Teyssier (2025), Hoshi (2006), and Lucchini–Marion–Tracey (2020). The geometric bounds supply inputs for the quantitative representation-counting chapters and subsequent refinements; absent canonical-extension, sequence and auxiliary-example inputs are recorded on the affected units. The generic source metadata does not identify a separate paper title, so the chapter title describes this extracted collection.
+
+\begin{proposition}[The exact reconstruction image under finite products]
 \label{proposition-d-alpha-products-image}
 In the setting of 29/202--204, assume in addition that \(C\) is closed
 under nonempty finite products in \(\mathcal{R}\): if \(M,N\in C_T\),
@@ -150,6 +153,7 @@ For every admissible sieve \(C_0\), the functor \(\alpha\) is an equivalence
 onto the full subcategory of cartesian sections \(Z\) for which every
 \(Z(M)\to s(M)\) is constant on its degree strata. This is an exact
 necessary and sufficient condition on its essential image.
+Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.
 \end{proposition}
 
 
@@ -194,7 +198,7 @@ isomorphisms glue by the stack property of \(\mathcal{R}\), completing
 the proof over the original base.
 \end{proof}
 
-\begin{lemma}[Under stated hypotheses: finite realizations]
+\begin{lemma}[Reconstruction after refinement for finite realizations]
 \label{lemma-d-alpha-products-finite}
 With the product hypothesis of Proposition~\ref{proposition-d-alpha-products-image},
 assume that every \(s(M)\to T\) is finite and retain the generating
@@ -203,6 +207,7 @@ the filtered colimit over admissible sieves:
 \[\mathcal{R}_S\simeq
  \mathop{\mathrm{2\!\operatorname{colim}}}_{C_0}
           \operatorname{Cart}(C_0,\mathcal E).\]
+Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.For this statement \(C\) is closed under nonempty finite products as realized in \(\mathcal{R}\), every \(\varphi(M)\to e_T\) is an epimorphism, and admissible sieves have common refinements. The colimit is the categorical 2-colimit over restrictions to these sieves.
 \end{lemma}
 
 
@@ -227,7 +232,7 @@ that every object of \(\mathcal{R}_S\) appears in one of the source
 subcategories. These facts prove the displayed equivalence.
 \end{proof}
 
-\begin{proposition}[Under stated hypotheses: genuine local cofiltering]
+\begin{proposition}[Local equalization forces the generating objects to be terminal]
 \label{proposition-d-alpha-strict-filtering}
 Suppose that local filtering means both common refinements and the
 following parallel-arrow condition: for every pair \(u,v:N\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  M\)
@@ -237,6 +242,7 @@ and \(\varphi(M)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  e_T\) for every 
 \(\varphi(M)\) is isomorphic to \(e_T\). In particular the product hypothesis
 of Proposition~\ref{proposition-d-alpha-products-image} holds, and its exact-image
 conclusion and Corollary~\ref{lemma-d-alpha-products-finite} apply.
+Here the base is a scheme \(S\), \(\mathcal{R}\) is the stack of multigaloisian categories on its étale site, \(e_T\) is the terminal object of \(\mathcal{R}_T\), \(r\) is its cartesian realization, and \(\varphi:C\to\mathcal{R}\) is the fully faithful cartesian generating subcategory. Put \(s(M)=r(\varphi(M))\). The realization properties R1--R4 used in the proof are preservation of finite disjoint unions and finite equivalence-relation quotients, identification of subobjects with open-and-closed subschemes, effective descent over such coverings, and decomposition and gluing over locally constant degree strata. A generating family locally makes every object constant on its degree strata after pullback to some \(\varphi(M)\). An admissible sieve \(C_0\) is closed under precomposition and has objects locally for an étale covering of the base. The source \(\mathcal{R}_S^{C_0}\) consists of objects whose pullbacks over all \(\varphi(M)\) in that sieve are constant on degree strata. The category \(\mathcal E\) has fibre the finite étale covers of \(s(M)\), and \(\alpha\) sends an object to the cartesian section of its realized pullbacks; \(\operatorname{Cart}(C_0,\mathcal E)\) denotes these cartesian sections.The cited exact-image conclusion says that the image consists precisely of sections whose realized covers are constant on degree strata. When every \(s(M)\to T\) is also finite, its cited finite-realization consequence is \(\mathcal{R}_S\simeq\mathop{\mathrm{2\!\operatorname{colim}}}_{C_0}\operatorname{Cart}(C_0,\mathcal E)\).
 \end{proposition}
 
 
@@ -267,7 +273,7 @@ exactly the additional hypothesis in the cited reconstruction
 proposition. The assertion is local on the base, as required.
 \end{proof}
 
-\begin{proposition}[A precise form of the unwritten Proposition 5]
+\begin{proposition}[Filtered reconstruction with a quasi-compact quotient base]
 \label{proposition-d-prop5}
 Let \(B\to S\) be quasi-compact and quasi-separated. Let \(I\) be a
 filtered index category and let \((Z_i,G_i)\) be an inverse system of
@@ -284,6 +290,7 @@ with realization induced by quotient by \(G_i\), is a ramification datum
 satisfying R1--R4. Transition functors are fully faithful and exact.
 If the original datum is generated étale locally by the corresponding
 global Galois objects, this construction reconstructs it.
+Here R1--R4 are the realization properties used in the proof: preservation of finite sums and finite equivalence-relation quotients, bijective lifting of clopen subobjects, effective descent for covers by these subobjects, and the locally constant degree-stratum decomposition and its gluing. A finite cover is piecewise constant when it is constant on each of its clopen degree strata.
 \end{proposition}
 
 
@@ -333,7 +340,7 @@ obtains the generated subdatum, exactly as the warning after
 ``Prop. 5'' on 29/197 says.
 \end{proof}
 
-\begin{proposition}[The general construction with clopen descent]
+\begin{proposition}[Clopen completion of the general filtered ramification construction]
 \label{proposition-d-prop5-completion}
 For an arbitrary inverse system of admissible finite-group actions
 \((Z_i,G_i)\) with common quotient \(B\), surjective group transitions,
@@ -354,6 +361,7 @@ embeds fully faithfully into this completion. It need not be
 essentially surjective, by Example~[D:prop5-counterexample].
 The completion is not asserted to preserve the additional global
 bounded-rank condition preceding Proposition 5 in the manuscript.
+Here R1--R4 are the realization properties used in the proof: preservation of finite sums and finite equivalence-relation quotients, bijective lifting of clopen subobjects, effective descent for covers by these subobjects, and the locally constant degree-stratum decomposition and its gluing. A finite cover is piecewise constant when it is constant on each of its clopen degree strata.
 \end{proposition}
 
 

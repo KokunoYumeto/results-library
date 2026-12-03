@@ -24,14 +24,17 @@
 \label{section-introduction}
 
 \noindent
-This chapter collects the results of this project's AI research runs in this area, 149 of them, from 4 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+This chapter collects the results of this project's AI research runs in this area, 146 of them, from 3 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
 
-\section{A prime factor at least 321,289 in every counterexample to the Giuga–Agoh conjecture, after Borwein and Hughes}
-\label{section-a-prime-factor-at-least-321-289-in-every-1}
+\section{Exact certificate bounds for Giuga–Agoh counterexamples}
+\label{section-exact-certificate-bounds-for-giuga-agoh--1}
 
-\begin{theorem}
+\noindent
+Results library, Chapter 91. The main bound 91.1 requires a prime factor at least 321289 in every composite Giuga–Agoh solution, while 91.9 records the 8138-prime-factor and more-than 40747 decimal-logarithm bounds. Nonnegative-price inequalities, residue forest recurrences and the eight-prime enumeration 91.19 provide the finite-certificate framework. Relaxed witnesses such as 91.21 show which weaker collections of local tests do not suffice. The source places these bounds in the program of Borwein et al. (1996), Hughes (2026) and the other authors cited in its proofs; the local inequalities continue chapter 87 and the later stronger numerical assertions appear in chapter 94. All supplied integer claims are preserved, while unavailable price vectors, forest inputs and witness files are identified at their dependent rows. These arithmetic and combinatorial certificate methods are not extensions of a specific Stacks Project tag.
+
+\begin{theorem}[Every Giuga–Agoh counterexample has a prime factor at least 321289]
 \label{theorem-thm-main}
-Every composite integer \(n>1\) satisfying [eq:giuga] satisfies
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). Every composite integer \(n>1\) satisfying the Giuga--Agoh congruence satisfies
 \[\omega(n)\geq8138,\qquad n>10^{40747},\qquad P(n)\geq321289.\]
 The proof is unconditional and computer assisted. Its finite inputs are
 integer edge prices and an explicit forest of incompatible pairs, checked
@@ -40,8 +43,7 @@ by exact integer and rational arithmetic.
 
 
 \begin{proof}
-\par\noindent\textit{Arithmetic conditions on the prime support.}
-
+\textbf{Arithmetic conditions on the prime support}
 This section derives every arithmetic condition used by the certificates.
 
 \begin{proposition}[Giuga's reduction]
@@ -134,8 +136,7 @@ factors is even. Thus \(m\) is odd. The integer identity
 \(\sum_{p\mid n}n/p=vn+1\) reduced modulo 2 gives \(m\equiv v+1\pmod2\).
 Therefore \(v\) is even; its positivity gives \(v\geq2\).~\ensuremath{\square}
 
-\par\noindent\textit{Weighted inequalities and exact certificates.}
-
+\textbf{Weighted inequalities and exact certificates}
 This section explains the finite certificates and why their numerical
 inequalities imply bounds for arbitrarily large prime sets.
 
@@ -200,8 +201,7 @@ or \(10^{15}\) for the slack and forest calculations.
 Every graph vertex is reconstructed by an Eratosthenes sieve, and
 every priced edge is checked by integer division.
 
-\par\noindent\textit{Logarithms with rational bounds.}
-
+\textbf{Logarithms with rational bounds}
 We use the rational-series approach of [Hughes2026, Section 4.3].
 No floating-point logarithm enters the verification. For \(0\leq z\leq1/3\)
 and \(J\geq1\),
@@ -221,8 +221,7 @@ bounds and up for upper bounds, and adding the explicit remainder
 in (\ref{example-eq-logseries}). This proves both enclosures before they
 are used in [eq:integerdual].
 
-\par\noindent\textit{Factor count and product size.}
-
+\textbf{Factor count and product size}
 This section reproduces the stronger count and digit bounds before
 using them in the cofactor argument.
 Every normal odd-prime set belongs to exactly one of the following
@@ -247,7 +246,7 @@ The fourth column means \(\lfloor ChQ\rfloor-D_Q\), with
 reciprocal sum above one has at least 8,135 members.
 
 The 8,135th odd prime is 83,341, as verified by the same sieve.
-Lemma~\ref{lemma-lem-crossing} gives 91,476 factors when \(v\geq2\).
+Lemma~[lem:crossing] gives 91,476 factors when \(v\geq2\).
 When \(v=1\), Lemma~\ref{lemma-lem-mod8} gives \(m\equiv2\pmod8\); the
 least such integer at least 8,135 is 8,138. This proves the
 factor-count assertion of Theorem~\ref{theorem-thm-main}.
@@ -274,8 +273,7 @@ Division by the rigorously enclosed \(\log10\) gives
  {35977892078031963812781116481}\ >40747.\]
 This proves the digit assertion.
 
-\par\noindent\textit{A forbidden cofactor below 321,143.}
-
+\textbf{A forbidden cofactor below 321,143}
 This section uses the local divisibility \(5\mid n/5-1\) to go beyond
 the normal-set bound.
 First suppose \(v\geq2\). Then \(n\) has at least 91,476 distinct
@@ -368,8 +366,7 @@ This proves the intermediate lower bound \(P(n)\geq321143\).
 The next section excludes the two additional possible largest primes
 321,143 and 321,163.
 
-\par\noindent\textit{A forbidden residue below 321,169.}
-
+\textbf{A forbidden residue below 321,169}
 Keep the critical prefix \(S=\{5,7,13\}\), but now set \(C=321169\).
 The preceding section has excluded every other prefix below this larger
 cutoff and has excluded \(v\geq2\). Let \(T\) be the remaining tail.
@@ -449,8 +446,7 @@ This contradicts [eq:forestweight] and proves the intermediate
 bound \(P(n)\geq321169\). The next section imposes additional full local
 conditions to reach the bound in Theorem~\ref{theorem-thm-main}.
 
-\par\noindent\textit{A second exact recurrence and a cardinality check.}
-
+\textbf{A second exact recurrence and a cardinality check}
 The same exclusion has a sparse verification using the nonnegative
 slack of Lemma~\ref{lemma-lem-forcing}. Put integer prices on the forest edges
 and recompute \(d,Z,R,D\) from those edges. For an independent-set
@@ -484,8 +480,7 @@ for example. This refinement uses the true reciprocal inequality
 \(\sigma(T)>264/455\); it cannot be applied to arbitrary relaxed states whose
 reciprocal sums do not meet that inequality.
 
-\par\noindent\textit{Full local conditions below 321,289.}
-
+\textbf{Full local conditions below 321,289}
 We now take \(C=321289\). The noncritical prefixes are still excluded,
 and the high-value case still needs more primes than lie below \(C\).
 For the critical prefix, the edge prices on the enlarged forest below give the cardinality dual bound
@@ -688,7 +683,7 @@ support below 321,289 and completes the proof of Theorem~\ref{theorem-thm-main}.
 
 \begin{proposition}[Giuga's reduction]
 \label{proposition-prop-reduction}
-A composite \(n\) satisfies [eq:giuga] if and only if it is a product
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A composite \(n\) satisfies the Giuga--Agoh congruence if and only if it is a product
 of distinct odd primes and, for every \(p\mid n\),
 \begin{equation}
  p\mid n/p-1,\qquad p-1\mid n-1.
@@ -728,7 +723,7 @@ has at least two positive integer terms, and division by \(n\) gives
 
 \begin{lemma}[The congruence modulo eight]
 \label{lemma-lem-mod8}
-For an odd squarefree Giuga number with \(m\) prime factors and value \(v\)
+Here a Giuga number is a composite squarefree \(n\) satisfying \(n/p\equiv1\pmod p\) for every prime divisor, and \(v=\sum_{p\mid n}1/p-1/n\). For an odd squarefree Giuga number with \(m\) prime factors and value \(v\)
 as in [eq:value], one has \(m-v\equiv1\pmod8\).
 \end{lemma}
 
@@ -748,28 +743,9 @@ The last sum has parity \(\binom r2\), hence is even. Subtracting the
 sum \(\sum p=m+2\sum a_p\) proves \(v\equiv m-1\pmod8\).
 \end{proof}
 
-\begin{lemma}[The second crossing]
-\label{lemma-lem-crossing}
-Suppose every normal set of odd primes with reciprocal sum greater
-than one has at least \(M\) members. Let \(q_M\) be the \(M\)th odd prime.
-Every normal set with reciprocal sum greater than two has at least
-\(M+q_M\) members.
-\end{lemma}
-
-
-\begin{proof}
-List the primes increasingly, and stop at the first prefix with
-reciprocal sum greater than one. If this prefix has \(j\) members and
-last member \(q\), then \(j\geq M\), \(q\geq q_M\), and its sum is at
-most \(1+1/q\). The remaining sum is strictly greater than \(1-1/q\).
-Every remaining reciprocal is strictly smaller than \(1/q\).
-If there are \(t\) remaining terms, then \(t/q>1-1/q\), so the integer
-\(t\) is at least \(q\). Hence the full set has at least \(M+q_M\) members.
-\end{proof}
-
-\begin{lemma}
+\begin{lemma}[A counterexample divisible by three has even value]
 \label{lemma-lem-three}
-If \(3\mid n\) for a counterexample, its value \(v\) is even and at least
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). If \(3\mid n\) for a counterexample, its value \(v\) is even and at least
 two. In particular a counterexample of value one has no prime factor 3.
 \end{lemma}
 
@@ -782,27 +758,9 @@ factors is even. Thus \(m\) is odd. The integer identity
 Therefore \(v\) is even; its positivity gives \(v\geq2\).
 \end{proof}
 
-\begin{lemma}[Edge prices]
-\label{lemma-lem-prices}
-Let \(E\) be the edge set of a finite graph on \(U\), let \(I\subseteq U\)
-be independent, let \(w_p\in\mathbb R\), and let \(y_e\geq0\). Put
-\[D(w,y)=\sum_{e\in E}y_e+
- \sum_{p\in U}\max\left(0,w_p-\sum_{e\ni p}y_e\right).\]
-Then \(\sum_{p\in I}w_p\leq D(w,y)\).
-\end{lemma}
-
-
-\begin{proof}
-At each selected vertex the incident prices plus its nonnegative
-unpaid part are at least its weight. In their sum, each edge price is
-counted at most once, because the two endpoints cannot both be
-selected. Adding the unpaid parts at the other vertices only increases
-the sum. This is the claimed inequality.
-\end{proof}
-
-\begin{lemma}
+\begin{lemma}[Weighted tail inequalities for count, size, and maximum prime]
 \label{lemma-cor-prices}
-With the preceding notation, arbitrary nonnegative edge prices give:
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). With the preceding notation, arbitrary nonnegative edge prices give:
 \begin{align}
  |T|&>Ch-D(C/p-1,y),\\
  \sum_{p\in T}\log p&\geq\mu h+\nu K-
@@ -831,10 +789,9 @@ For [eq:maxcount], all vertices of \(T\) lie in \(U\), so apply
 the price lemma directly and use the same two inequalities.
 \end{proof}
 
-\begin{example}
+\begin{example}[Rational bounds for logarithms used by the certificates]
 \label{example-eq-logseries}
-\par\noindent\textit{Logarithms with rational bounds.}
-
+\textbf{Logarithms with rational bounds}
 We use the rational-series approach of [Hughes2026, Section 4.3].
 No floating-point logarithm enters the verification. For \(0\leq z\leq1/3\)
 and \(J\geq1\),
@@ -857,8 +814,7 @@ are used in [eq:integerdual].
 
 
 \noindent
-\textit{Argument.} \par\noindent\textit{Logarithms with rational bounds.}
-
+\textit{Argument.} \textbf{Logarithms with rational bounds}
 We use the rational-series approach of [Hughes2026, Section 4.3].
 No floating-point logarithm enters the verification. For \(0\leq z\leq1/3\)
 and \(J\geq1\),
@@ -878,10 +834,9 @@ bounds and up for upper bounds, and adding the explicit remainder
 in (\ref{example-eq-logseries}). This proves both enclosures before they
 are used in [eq:integerdual].
 
-\begin{example}
+\begin{example}[Factor-count and product-size certificate conclusions]
 \label{example-bounds-normal-8135}
-\par\noindent\textit{Factor count and product size.}
-
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). For integer weights \(W_p\ge Qw_p\) and integer edge prices \(Y_e\ge0\), write \(D_Q=\sum_eY_e+\sum_p\max(0,W_p-\sum_{e\ni p}Y_e)\). \textbf{Factor count and product size}
 This section reproduces the stronger count and digit bounds before
 using them in the cofactor argument.
 Every normal odd-prime set belongs to exactly one of the following
@@ -906,7 +861,7 @@ The fourth column means \(\lfloor ChQ\rfloor-D_Q\), with
 reciprocal sum above one has at least 8,135 members.
 
 The 8,135th odd prime is 83,341, as verified by the same sieve.
-Lemma~\ref{lemma-lem-crossing} gives 91,476 factors when \(v\geq2\).
+Lemma~[lem:crossing] gives 91,476 factors when \(v\geq2\).
 When \(v=1\), Lemma~\ref{lemma-lem-mod8} gives \(m\equiv2\pmod8\); the
 least such integer at least 8,135 is 8,138. This proves the
 factor-count assertion of Theorem~\ref{theorem-thm-main}.
@@ -936,8 +891,7 @@ This proves the digit assertion.
 
 
 \noindent
-\textit{Argument.} \par\noindent\textit{Explicit limits of the preceding relaxations.}
-
+\textit{Argument.} \textbf{Explicit limits of the preceding relaxations}
 This section exhibits a set satisfying the earlier local tests and
 explains exactly why the cofactor test is stronger.
 For the greedy set \(G\) defined in the preceding section, exact
@@ -950,10 +904,9 @@ cardinality for normal odd-prime sets with reciprocal sum above one.
 This verifies the greedy ceiling discussed by
 [BMS2013, p.~7] and [Hughes2026, Theorem 5].
 
-\begin{example}
+\begin{example}[A forbidden cofactor below 321143]
 \label{example-lem-forcing}
-\par\noindent\textit{A forbidden cofactor below 321,143.}
-
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). The critical prefix is \(S=\{5,7,13\}\), \(b=17\), and \(h=264/455\). Its candidate tail has at least 8135 members and cardinality 7 modulo 8. For integer weights \(W_p\ge Qw_p\) and integer edge prices \(Y_e\ge0\), write \(D_Q=\sum_eY_e+\sum_p\max(0,W_p-\sum_{e\ni p}Y_e)\). \textbf{A forbidden cofactor below 321,143}
 This section uses the local divisibility \(5\mid n/5-1\) to go beyond
 the normal-set bound.
 First suppose \(v\geq2\). Then \(n\) has at least 91,476 distinct
@@ -1048,8 +1001,7 @@ The next section excludes the two additional possible largest primes
 
 
 \noindent
-\textit{Argument.} \par\noindent\textit{A forbidden cofactor below 321,143.}
-
+\textit{Argument.} \textbf{A forbidden cofactor below 321,143}
 This section uses the local divisibility \(5\mid n/5-1\) to go beyond
 the normal-set bound.
 First suppose \(v\geq2\). Then \(n\) has at least 91,476 distinct
@@ -1144,7 +1096,7 @@ The next section excludes the two additional possible largest primes
 
 \begin{lemma}[Forcing from the slack]
 \label{lemma-lem-forcing}
-For integer vertex weights \(W_p\) and nonnegative integer edge prices
+Let the underlying graph be finite, with edge set \(E\); independence forbids simultaneous selection of both endpoints of an edge. For integer vertex weights \(W_p\) and nonnegative integer edge prices
 \(Y_e\), put
 \[d_p=\sum_{e\ni p}Y_e,\quad Z_p=\max(0,W_p-d_p),\quad
  R_p=d_p+Z_p-W_p,\quad D=\sum_eY_e+\sum_pZ_p.\]
@@ -1167,10 +1119,9 @@ than this bound must have its binary factor equal to zero. These
 three conclusions are exactly the stated forced conditions.
 \end{proof}
 
-\begin{example}
+\begin{example}[A forbidden residue below 321169]
 \label{example-eq-foresttarget}
-\par\noindent\textit{A forbidden residue below 321,169.}
-
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). The critical prefix is \(S=\{5,7,13\}\), \(b=17\), and \(h=264/455\). Its candidate tail has at least 8135 members and cardinality 7 modulo 8. \textbf{A forbidden residue below 321,169}
 Keep the critical prefix \(S=\{5,7,13\}\), but now set \(C=321169\).
 The preceding section has excluded every other prefix below this larger
 cutoff and has excluded \(v\geq2\). Let \(T\) be the remaining tail.
@@ -1249,8 +1200,7 @@ This contradicts [eq:forestweight] and proves the intermediate
 bound \(P(n)\geq321169\). The next section imposes additional full local
 conditions to reach the bound in Theorem~\ref{theorem-thm-main}.
 
-\par\noindent\textit{A second exact recurrence and a cardinality check.}
-
+\textbf{A second exact recurrence and a cardinality check}
 The same exclusion has a sparse verification using the nonnegative
 slack of Lemma~\ref{lemma-lem-forcing}. Put integer prices on the forest edges
 and recompute \(d,Z,R,D\) from those edges. For an independent-set
@@ -1287,8 +1237,7 @@ reciprocal sums do not meet that inequality.
 
 
 \noindent
-\textit{Argument.} \par\noindent\textit{A forbidden residue below 321,169.}
-
+\textit{Argument.} \textbf{A forbidden residue below 321,169}
 Keep the critical prefix \(S=\{5,7,13\}\), but now set \(C=321169\).
 The preceding section has excluded every other prefix below this larger
 cutoff and has excluded \(v\geq2\). Let \(T\) be the remaining tail.
@@ -1368,8 +1317,7 @@ This contradicts [eq:forestweight] and proves the intermediate
 bound \(P(n)\geq321169\). The next section imposes additional full local
 conditions to reach the bound in Theorem~\ref{theorem-thm-main}.
 
-\par\noindent\textit{A second exact recurrence and a cardinality check.}
-
+\textbf{A second exact recurrence and a cardinality check}
 The same exclusion has a sparse verification using the nonnegative
 slack of Lemma~\ref{lemma-lem-forcing}. Put integer prices on the forest edges
 and recompute \(d,Z,R,D\) from those edges. For an independent-set
@@ -1405,7 +1353,7 @@ reciprocal sums do not meet that inequality.
 
 \begin{lemma}[Exact residue calculation on a forest]
 \label{lemma-lem-forestdp}
-Let \(F\) be any forest on \(U\) whose edges are incompatible prime pairs.
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Here \(U\) is a finite set of primes prime to 780, and \(W_p\) are its prescribed vertex weights. Let \(F\) be any forest on \(U\) whose edges are incompatible prime pairs.
 Assign each vertex \(p\) the label \((1,p\bmod780)\) in
 \(H=(\mathbb Z/8\mathbb Z)\times(\mathbb Z/780\mathbb Z)^\times\), written additively for purposes
 of the recurrence. For a rooted tree and vertex \(p\), let
@@ -1441,10 +1389,9 @@ independent in the forest, because its edges are actual incompatibilities.
 Omitting other graph edges only enlarges the set of choices.
 \end{proof}
 
-\begin{example}
+\begin{example}[A minimum-cost forest certificate]
 \label{example-bounds-minplus-dp}
-\par\noindent\textit{A second exact recurrence and a cardinality check.}
-
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Let \(U\) be the compatible primes \(17\le p<321169\) for \(\{5,7,13\}\), \(Q=10^{15}\), \(L=6400000000\), \(W_p=\lceil Q/p\rceil+L\), and \(A=\lfloor264Q/455\rfloor+8135L\). The residue label is cardinality modulo 8 and product modulo 780, with required label \((7,731)\). For the stated forest put \(d_p=\sum_{e\ni p}Y_e\), \(Z_p=\max(0,W_p-d_p)\), \(R_p=d_p+Z_p-W_p\), and \(D=\sum_eY_e+\sum_pZ_p\). \textbf{A second exact recurrence and a cardinality check}
 The same exclusion has a sparse verification using the nonnegative
 slack of Lemma~\ref{lemma-lem-forcing}. Put integer prices on the forest edges
 and recompute \(d,Z,R,D\) from those edges. For an independent-set
@@ -1469,8 +1416,7 @@ forest is essential for the displayed identity.
 
 
 \noindent
-\textit{Argument.} \par\noindent\textit{A second exact recurrence and a cardinality check.}
-
+\textit{Argument.} \textbf{A second exact recurrence and a cardinality check}
 The same exclusion has a sparse verification using the nonnegative
 slack of Lemma~\ref{lemma-lem-forcing}. Put integer prices on the forest edges
 and recompute \(d,Z,R,D\) from those edges. For an independent-set
@@ -1492,9 +1438,9 @@ No state with target (\ref{example-eq-foresttarget}) survives. This is a second
 integer computation of the exclusion. Recomputing \(D,Z,R\) from the retained
 forest is essential for the displayed identity.
 
-\begin{example}
+\begin{example}[The exact tail cardinality from the weighted bound]
 \label{example-eq-exactcount}
-The same weights can also justify a more restrictive count modulus in
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Let \(U\) be the compatible primes \(17\le p<321169\) for \(\{5,7,13\}\), \(Q=10^{15}\), \(L=6400000000\), \(W_p=\lceil Q/p\rceil+L\), and \(A=\lfloor264Q/455\rfloor+8135L\). The residue label is cardinality modulo 8 and product modulo 780, with required label \((7,731)\). Here \(D\) is an integer upper bound for the weight of an independent tail, and \(t=|T|\), with \(\sigma(T)=\sum_{p\in T}1/p>264/455\). The same weights can also justify a more restrictive count modulus in
 further searches. For a genuine tail of size \(t\),
 \(D\geq\sum W_px_p>264Q/455+Lt\). Thus the exact inequality
 \begin{equation}
@@ -1521,10 +1467,9 @@ for example. This refinement uses the true reciprocal inequality
 \(\sigma(T)>264/455\); it cannot be applied to arbitrary relaxed states whose
 reciprocal sums do not meet that inequality.
 
-\begin{example}
+\begin{example}[Full local conditions exclude every support below 321289]
 \label{example-lem-conditional}
-\par\noindent\textit{Full local conditions below 321,289.}
-
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). The critical prefix is \(S=\{5,7,13\}\), \(b=17\), and \(h=264/455\). Its candidate tail has at least 8135 members and cardinality 7 modulo 8. For the initial cardinality bound use \(Q=10^{15}\), \(L=6400000000\), and \(W_p=\lceil Q/p\rceil+L\); its exact-count test is \(455D\le264Q+8143\cdot455L\). \textbf{Full local conditions below 321,289}
 We now take \(C=321289\). The noncritical prefixes are still excluded,
 and the high-value case still needs more primes than lie below \(C\).
 For the critical prefix, the edge prices on the enlarged forest below give the cardinality dual bound
@@ -1726,8 +1671,7 @@ support below 321,289 and completes the proof of Theorem~\ref{theorem-thm-main}.
 
 
 \noindent
-\textit{Argument.} \par\noindent\textit{Full local conditions below 321,289.}
-
+\textit{Argument.} \textbf{Full local conditions below 321,289}
 We now take \(C=321289\). The noncritical prefixes are still excluded,
 and the high-value case still needs more primes than lie below \(C\).
 For the critical prefix, the edge prices on the enlarged forest below give the cardinality dual bound
@@ -1929,7 +1873,7 @@ support below 321,289 and completes the proof of Theorem~\ref{theorem-thm-main}.
 
 \begin{lemma}[Forcing by conditional maxima]
 \label{lemma-lem-conditional}
-Let a weighted forest be a subgraph of the full incompatibility graph.
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. The vertices are the candidate prime factors, a genuine support is an independent set satisfying the imposed arithmetic constraints, and \(w(I)=\sum_{p\in I}w_p\). Let a weighted forest be a subgraph of the full incompatibility graph.
 Let \(M_p(b)\) be its maximum independent-set weight with vertex \(p\)
 selected exactly when \(b=1\). If every genuine support has weight greater
 than \(A\), then \(M_p(b)\leq A\) forbids that state. After applying such
@@ -1958,9 +1902,9 @@ cardinality add over disjoint components, and products multiply.
 Maximality of \(I_i\) gives nonnegative losses.
 \end{proof}
 
-\begin{example}
+\begin{example}[Two exhaustive forms for cardinality deficit three]
 \label{example-bounds-deficit-three}
-All other choices exceed the loss budget. The minimum positive loss is
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). The critical prefix is \(S=\{5,7,13\}\), \(b=17\), and \(h=264/455\). Its candidate tail has at least 8135 members and cardinality 7 modulo 8. A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Construct \(G\) by starting with \(\{5,7\}\), scanning primes from 13 upward and appending a prime exactly when normality is preserved, stopping at 8135 members. For a finite prime set \(A\), put \(\sigma(A)=\sum_{p\in A}1/p\) and \(n_A=\prod_{p\in A}p\). The residual baseline is \(B_0=G\cup\{321073,321109,321143,321169,321227,321247\}\), of size 8141; the required size is 8138. A component alternative has cardinality change relative to its baseline choice and nonnegative loss in the weight \(w_p=\lceil10^{15}/p\rceil\). The allowed total loss is \(B=19600706916\). All other choices exceed the loss budget. The minimum positive loss is
 \(a=3112869537\). Every change of size two has loss at least \(16514916604\),
 and
 \[16514916604+a=19627786141>B.\]
@@ -2019,9 +1963,9 @@ zero change, but its minimum loss would be
 =21954772185>B.\]
 Alternatives belonging to the same component are never combined.
 
-\begin{example}
+\begin{example}[Complete pair enumeration for the eight-prime local target]
 \label{example-bounds-pair-enumeration}
-For completeness, the finite enumeration is as follows. Order the
+The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). The critical prefix is \(S=\{5,7,13\}\), \(b=17\), and \(h=264/455\). Its candidate tail has at least 8135 members and cardinality 7 modulo 8. A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Construct \(G\) by starting with \(\{5,7\}\), scanning primes from 13 upward and appending a prime exactly when normality is preserved, stopping at 8135 members. For a finite prime set \(A\), put \(\sigma(A)=\sum_{p\in A}1/p\) and \(n_A=\prod_{p\in A}p\). The residual baseline is \(B_0=G\cup\{321073,321109,321143,321169,321227,321247\}\), of size 8141; the required size is 8138. A component alternative has cardinality change relative to its baseline choice and nonnegative loss in the weight \(w_p=\lceil10^{15}/p\rceil\). The allowed total loss is \(B=19600706916\). The required product ratio is \(293241362296591\pmod{338960167706160}\). The two forms are three negative changes with at most three zero changes, or one positive and four negative changes; the minimum positive loss is \(a=3112869537\). The eight primes are \(5,7,13,17,19,23,37,59\). For completeness, the finite enumeration is as follows. Order the
 negative alternatives by nondecreasing loss, resolving ties by any fixed
 order. Build a table of every pair of distinct negative alternatives
 belonging to different components and having total loss at most \(B\).
@@ -2118,9 +2062,9 @@ all possible supports of the necessary cardinality and weight, so none
 can satisfy the eight full local conditions. This excludes every prime
 support below 321,289 and completes the proof of Theorem~\ref{theorem-thm-main}.
 
-\begin{example}
+\begin{example}[A sharp relaxed witness with maximum 321109]
 \label{example-eq-witness}
-Hughes's seven-rule class also includes the three congruences below
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Construct \(G\) by starting with \(\{5,7\}\), scanning primes from 13 upward and appending a prime exactly when normality is preserved, stopping at 8135 members. For a finite prime set \(A\), put \(\sigma(A)=\sum_{p\in A}1/p\) and \(n_A=\prod_{p\in A}p\). The seven-rule tests here are normality, omission of 3, \(|A|\equiv2\pmod8\), a number of primes congruent to 3 modulo 4 that is 0 or 1 modulo 4, \(\sum_{p\in A}p\equiv1+n_A\pmod8\), \(\sigma(A)>1\), and \(\sigma(A\setminus\{p\})<1\) for each \(p\in A\). Hughes's seven-rule class also includes the three congruences below
 and single-deletion minimality. His witness with maximum 321,169
 has 8,138 members and a 40,750-digit product, but cofactor 2 at 5
 [Hughes2026, Section 4.4 and Table 2]. We use a different
@@ -2193,9 +2137,9 @@ attains that minimum and also satisfies the additional tests just
 listed. The passage from 321,109 to 321,143 therefore uses an
 arithmetic condition that this relaxation cannot detect.
 
-\begin{example}
+\begin{example}[A relaxed witness passing the conditions at five and seven]
 \label{example-bounds-witness321143}
-The next exchange makes the need for an additional prime condition
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Construct \(G\) by starting with \(\{5,7\}\), scanning primes from 13 upward and appending a prime exactly when normality is preserved, stopping at 8135 members. For a finite prime set \(A\), put \(\sigma(A)=\sum_{p\in A}1/p\) and \(n_A=\prod_{p\in A}p\). The seven-rule tests here are normality, omission of 3, \(|A|\equiv2\pmod8\), a number of primes congruent to 3 modulo 4 that is 0 or 1 modulo 4, \(\sum_{p\in A}p\equiv1+n_A\pmod8\), \(\sigma(A)>1\), and \(\sigma(A\setminus\{p\})<1\) for each \(p\in A\). The next exchange makes the need for an additional prime condition
 concrete:
 \[V=(G\setminus\{76003\})\cup
  \{304013,321073,321109,321143\}.\]
@@ -2222,9 +2166,9 @@ at 13 is 6 modulo 13. Thus imposing the conditions at 5 and 7 alone does
 not exclude this support. The forest calculation uses the missing
 condition at 13.
 
-\begin{example}
+\begin{example}[A witness separating the two local conditions at 23]
 \label{example-bounds-witness321169-five-primes}
-The full condition at 23 cannot be replaced by its cofactor part alone.
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Construct \(G\) by starting with \(\{5,7\}\), scanning primes from 13 upward and appending a prime exactly when normality is preserved, stopping at 8135 members. For a finite prime set \(A\), put \(\sigma(A)=\sum_{p\in A}1/p\) and \(n_A=\prod_{p\in A}p\). The seven-rule tests here are normality, omission of 3, \(|A|\equiv2\pmod8\), a number of primes congruent to 3 modulo 4 that is 0 or 1 modulo 4, \(\sum_{p\in A}p\equiv1+n_A\pmod8\), \(\sigma(A)>1\), and \(\sigma(A\setminus\{p\})<1\) for each \(p\in A\). The full condition at 23 cannot be replaced by its cofactor part alone.
 Indeed, the normal set
 \[H=(G\setminus\{127139,128399,267959\})\cup
  \{254279,256799,321073,321109,321143,321169\}\]
@@ -2247,9 +2191,9 @@ Its cofactor at 23 is also 1 modulo 23, but its product is 15 modulo 22,
 violating Korselt at 23. The modulus 11 in the preceding certificate is
 therefore substantive.
 
-\begin{example}
+\begin{example}[A witness passing six full local conditions]
 \label{example-bounds-witness321227-six-primes}
-A support passing the first six full local conditions is
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Construct \(G\) by starting with \(\{5,7\}\), scanning primes from 13 upward and appending a prime exactly when normality is preserved, stopping at 8135 members. For a finite prime set \(A\), put \(\sigma(A)=\sum_{p\in A}1/p\) and \(n_A=\prod_{p\in A}p\). The seven-rule tests here are normality, omission of 3, \(|A|\equiv2\pmod8\), a number of primes congruent to 3 modulo 4 that is 0 or 1 modulo 4, \(\sum_{p\in A}p\equiv1+n_A\pmod8\), \(\sigma(A)>1\), and \(\sigma(A\setminus\{p\})<1\) for each \(p\in A\). A support passing the first six full local conditions is
 \begin{align*}
  K={}&(G\setminus\{111263,144323,219799,303547\})\\
      &\cup\{222527,288647,321073,321109,321143,321169,321227\}.
@@ -2276,9 +2220,9 @@ This normal set has 8,138 members, largest member 321,227 and a
 19 modulo 37, so it fails the Giuga condition there. Thus these six full local conditions do admit a support with maximum
 321,227.
 
-\begin{example}
+\begin{example}[A witness passing seven full local conditions]
 \label{example-bounds-witness321247-seven-primes}
-Finally, put
+A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Construct \(G\) by starting with \(\{5,7\}\), scanning primes from 13 upward and appending a prime exactly when normality is preserved, stopping at 8135 members. For a finite prime set \(A\), put \(\sigma(A)=\sum_{p\in A}1/p\) and \(n_A=\prod_{p\in A}p\). The seven-rule tests here are normality, omission of 3, \(|A|\equiv2\pmod8\), a number of primes congruent to 3 modulo 4 that is 0 or 1 modulo 4, \(\sum_{p\in A}p\equiv1+n_A\pmod8\), \(\sigma(A)>1\), and \(\sigma(A\setminus\{p\})<1\) for each \(p\in A\). Finally, put
 \begin{align*}
  J={}&(G\setminus\{65063,202127,273083,315739\})\\
      &\cup\{130127,321073,321109,321143,321169,321227,321247\}.
@@ -2314,9 +2258,14 @@ fractions and all incompatibility edges. None is a counterexample.
 \section{Deterministic finite-field constructions after Alpöge, Bach, von zur Gathen, Lenstra, Mumford, and Pila}
 \label{section-deterministic-finite-field-constructions-2}
 
-\begin{theorem}
+\noindent
+Results library, Chapter 92. This chapter develops deterministic constructions, root extraction and arithmetic in finite fields, together with the auxiliary-prime and complex-multiplication methods used to obtain them. The Teichmüller construction GRH-P004 (92.6) and cyclotomic algorithms GRH-P128 (92.47) and GRH-P131 (92.1) keep their explicit dependence on the prime degree, cyclotomic cofactor and characteristic. The componentwise simulation results GRH-P107 (92.43) and GRH-P108 (92.44) explain how algorithms operate in finite étale algebras without selecting field components. The cubic and fixed-field constructions GRH-P119 (92.4) and GRH-P140 (92.110) use Dirichlet input supplied by Alpöge (2026), while the fixed-parameter bounds in GRH-P123 (92.113) and GRH-P125 (92.2) do not assert uniform polynomial dependence on every parameter. Analytic results distinguish this Dirichlet scope from retained nonabelian zero hypotheses, and the rows identify missing extracted formulas and the quadratic proof gap in GRH-P006 (92.7). The chapter continues the library's cyclotomic, character-sum and finite-field methods; no particular successor chapter is specified by the extracted source.
+
+\begin{theorem}[Construction using the odd cyclotomic cofactor]
 \label{theorem-cor-two-primary-cyclotomic-cofactor}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
+
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.
 
 Let \(p\ne r\) be primes, with \(r\) odd, and put
 \[d=\operatorname{ord}_r(p),\qquad
@@ -2368,11 +2317,13 @@ and final Teichmüller projection are unchanged. This proves
 the strengthened bound.
 \end{proof}
 
-\begin{remark}[Statement; no proof was located in the run's text]
+\begin{remark}[Statement; no proof was located in the run's text: Fixed cyclotomic layer root lifts]
 \label{theorem-thm-fixed-wild-cm}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
-Assume \(\mathrm A\), Dirichlet GRH over \(\mathbb Q\).
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Use the rational Dirichlet GRH theorem.
 Fix an odd prime \(r\) and an integer \(b\geq2\). Put
 \[g=r^{b-1},\qquad K_b=\mathbb Q(\zeta_{r^b}),\qquad
  T_r=\mathbb Q(\zeta_r),\]
@@ -2404,11 +2355,13 @@ The algorithm does not require a factor of \(\Phi_r\) over
 \end{remark}
 
 
-\begin{remark}[Statement; no proof was located in the run's text]
+\begin{remark}[Statement; no proof was located in the run's text: Irreducible construction on a fixed valuation stratum]
 \label{lemma-cor-fixed-wild-prime-degree-field}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
-Assume \(\mathrm A\), and fix an odd prime \(r\) and
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Using the rational Dirichlet GRH theorem, fix an odd prime \(r\) and
 \(b\geq2\). There is a deterministic algorithm which, for
 every prime \(p\ne r\) satisfying
 \[v_r(p^{\operatorname{ord}_r(p)}-1)=b,\]
@@ -2423,7 +2376,9 @@ over \(\mathbb F_p\), and hence a presentation of
 \label{theorem-thm-dirichlet-ninth-root-cubic}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
-Assume \(\mathrm A\), rational Dirichlet GRH. There is a uniform
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Use the rational Dirichlet GRH theorem. There is a uniform
 deterministic algorithm which, on input a prime
 \(p\equiv-1\pmod9\), computes:
 
@@ -2447,7 +2402,7 @@ bound. The only zero hypotheses used are for Dirichlet \(L\)-functions.
 The auxiliary-prime step uses conductors dividing \(4p\). One may
 use the sharper CM-height bound with conductors at most \(9q\),
 where \(q=O((1+\log p)^2)\), or the unconditional polynomial
-height bound of Proposition~\ref{proposition-prop-unconditional-cm-recognition}.
+height bound of Proposition~GRH-P121.
 \end{remark}
 
 
@@ -2455,9 +2410,11 @@ height bound of Proposition~\ref{proposition-prop-unconditional-cm-recognition}.
 \label{theorem-thm-kummer}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
 Let \(p\) and \(r\) be distinct primes, with \(r\) odd, and put
 \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\), and \(E=K(p^{1/r})\).
-Under \(A\), \(\operatorname{RH}(\zeta_F)\) and \(\operatorname{RH}(\zeta_E)\) are equivalent.
+Using rational Dirichlet GRH, \(\operatorname{RH}(\zeta_F)\) and \(\operatorname{RH}(\zeta_E)\) are equivalent.
 Either assertion implies a prime \(\ell\ne p,r\) such that
 \[\ell\equiv1\pmod r,\qquad p^{(\ell-1)/r}\not\equiv1\pmod\ell,\]
 with \(\ell\ll r^2\log^2(rp)\). A completely explicit, less sharp
@@ -2477,10 +2434,10 @@ Under \(A\), both \(\zeta_{\mathbb Q}\) and \(\zeta_K\) are nonzero at
 every point of the open critical strip off the line \(\Re z=1/2\).
 For \(\zeta_K\) this follows from its factorization into Dirichlet
 \(L\)-functions, since \(K/\mathbb Q\) is abelian. Equation
-[eq:zetaidentity] therefore says that \(\zeta_E\) vanishes at
+(zeta-factorization identity in GRH-P002) therefore says that \(\zeta_E\) vanishes at
 such a point if and only if \(\zeta_F\) does. This proves the RH
 equivalence and also identifies its extra hypothesis as RH for
-the single function in [eq:onehecke].
+the single function in (single Hecke-factor identity in GRH-P002).
 
 The cyclotomic discriminant is \(|D_K|=r^{r-2}\).
 The relative discriminant of the order \(\mathcal O_K[p^{1/r}]\)
@@ -2492,7 +2449,7 @@ Apply Bach--Sorenson's theorem to the conjugacy class of a
 nonidentity translation. Under the zeta hypotheses just established
 it gives an unramified rational prime of size at most
 \((4\log|D_E|+\tfrac52[E:\mathbb Q]+5)^2\) with that Frobenius class.
-Substitution proves [eq:bound].
+Substitution proves (auxiliary-prime bound in GRH-P001).
 
 Its restriction to \(K\) is trivial, so \(\ell\equiv1\pmod r\).
 At a prime above \(\ell\), write its action on \(p^{1/r}\) as
@@ -2500,14 +2457,16 @@ At a prime above \(\ell\), write its action on \(p^{1/r}\) as
 The defining Frobenius congruence gives
 \[p^{(\ell-1)/r}\equiv\zeta_r^c\not\equiv1\pmod\ell.\]
 Both \(p\) and \(r\) ramify, so neither is \(\ell\).
-The remainder follows from Lemma~\ref{lemma-lem-period}, proved next.
-Enumerating positive integers up to [eq:bound], testing primality,
+The remainder follows from Lemma~GRH-P003, proved next.
+Enumerating positive integers up to (auxiliary-prime bound in GRH-P001), testing primality,
 and testing the two displayed conditions has polynomial bit cost.
 \end{proof}
 
-\begin{theorem}[Lenstra's Teichm\"uller construction, in prime degree]
+\begin{theorem}[Lenstra's Teichmüller construction, in prime degree]
 \label{theorem-thm-teich}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
+
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.
 
 Let \(p\ne r\) be primes, with \(r\) odd, and set
 \[s=\operatorname{ord}_r(p),\quad a=v_r(p^s-1),\quad R=r^a,
@@ -2611,8 +2570,10 @@ This is an \(\mathbb F_p\)-linear computation of polynomial size.
 \label{theorem-thm-nonresidue}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. A presentation means a finite field given by an explicit irreducible polynomial and its polynomial-basis arithmetic; an \(r\)th nonresidue is a nonzero element outside the subgroup of \(r\)th powers.
+
 Let \(p\) be prime, let \(r\) be a prime divisor of \(p-1\), and let a
-presentation of \(\mathbb F_{p^m}\) be given. Under \(A\), an \(r\)th nonresidue
+presentation of \(\mathbb F_{p^m}\) be given. Using rational Dirichlet GRH, an \(r\)th nonresidue
 can be found deterministically in time polynomial in \(m\) and \(\log p\).
 For \(r=2\) and even \(m\) no analytic assumption is needed.
 \end{theorem}
@@ -2645,6 +2606,8 @@ The claimed uniform polynomial bound follows.
 \label{theorem-thm-quasipoly}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here a presented field has explicit polynomial-basis arithmetic, and RH for a Dedekind zeta function means that all its nontrivial zeros have real part \(1/2\).
+
 Let a field \(\mathbb F_{p^m}\) be presented, and let
 \(0\ne f\in\mathbb F_{p^m}[X]\) have degree \(d\geq2\).
 If \(p\leq d\), its complete factorization can be
@@ -2652,7 +2615,7 @@ computed deterministically in polynomial time in
 \(d\) and \(\log(p^m)\). If \(p>d\), put
 \[\mathcal B=\{r\leq d: r\text{ prime},\quad
  r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax (p-1)m,\quad v_r(p^{\operatorname{ord}_r(p)}-1)>1\}.\]
-Under \(A\) and RH for \(\zeta_{\mathbb Q(p^{1/r})}\) for
+Under RH for \(\zeta_{\mathbb Q(p^{1/r})}\) for
 \(r\in\mathcal B\), complete factorization has
 deterministic bit complexity
 \((d^{\log d}\log(p^m))^{O(1)}\).
@@ -2668,7 +2631,9 @@ without an analytic assumption.
 \label{theorem-thm-fixed-r-almost-all-auxiliary}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
-Assume A and fix an odd prime \(r\). Let
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. In the proof, the auxiliary primes are the \(m\) primes \(\ell\le B\) with \(\ell\equiv1\pmod r\), and \(M\) is their product. The auxiliary-prime reduction is the Gaussian-period construction of GRH-P003.
+
+Using rational Dirichlet GRH, fix an odd prime \(r\). Let
 \[C_r>\frac{r-1}{2\log r},\qquad
  B=C_r\log P\log\log P.\]
 For all sufficiently large \(P\), depending on \(r\) and \(C_r\), all but
@@ -2696,7 +2661,7 @@ for all sufficiently large \(P\), so \(r^m\ge\sqrt P\).
 The elementary Chebyshev bound gives
 \(\log M\le\sum_{\ell\le B}\log\ell\ll B\).
 Also \(B<P/2\) eventually, so no prime in the interval divides \(M\).
-Substitution into [eq:auxiliary-exception-bound] proves the
+Substitution into (auxiliary-exception bound in GRH-P057) proves the
 asserted bound. For \(r=3\), \(1>1/\log3\).
 
 Enumerating primes at most \(B\) and testing
@@ -2713,7 +2678,9 @@ interval, this gives the stated algorithmic conclusion.
 \label{theorem-thm-almost-all-small-tate}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
-Assume A. Fix \(C>1/\log3\) and, for sufficiently large \(P\), put
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Use rational Dirichlet GRH. Fix \(C>1/\log3\) and, for sufficiently large \(P\), put
 \[K=\left\lfloor C\log P\right\rfloor.\]
 All but \(O_C(\sqrt P\log\log P)\) primes \(p\in(P/2,P]\)
 admit an integer \(1\le k\le K\), \(k\not\equiv3\pmod p\),
@@ -2734,7 +2701,7 @@ bound.
 \begin{proof}
 Put \(K=\lfloor C\log P\rfloor\) with \(C>1/\log3\) and let
 \[m=\left\lceil\frac{\log P}{2\log3}\right\rceil.\]
-By Corollary~\ref{lemma-cor-tate-linear-independent-set}, there are at
+By Corollary~GRH-P095, there are at
 least \((C/2-o(1))\log P\) independent characters from parameters
 at most \(K\). The strict condition on \(C\) therefore allows us
 to select exactly \(m\) of them for all sufficiently large \(P\).
@@ -2757,14 +2724,14 @@ The indicator \(G(n)\) of common triviality is
 Here \(G(n)=0\) when \((n,Q)>1\). Independence implies that
 the displayed sum contains \(3^m\) distinct characters, exactly
 one principal. Its coefficients are real and have absolute
-values summing to one. Lemma~\ref{lemma-lem-dirichlet-log-weight},
+values summing to one. Lemma~GRH-P056,
 applied termwise and followed by taking real parts, consequently
 gives
 \[\sum_{n\le x}\Lambda(n)G(n)\log(x/n)
  =\frac{x}{3^m}+O\!\left(\sqrt x\log(2Q)\right).\]
 If every admissible polynomial fails at a prime
 \(p\in(P/2,P]\), then all the selected polynomials fail and
-[eq:tate-global-character-test] gives \(G(p)=1\).
+(global cubic-character criterion in GRH-P094) gives \(G(p)=1\).
 At \(x=2P\) each such prime contributes at least
 \(\log(P/2)\log2\) to this nonnegative sum. Thus the number
 of exceptional primes is
@@ -2794,7 +2761,9 @@ be computed by the algorithm.
 \label{theorem-thm-aa-12r}
 \emph{In its source, before it:} Throughout, \(\log\) denotes the natural logarithm.
 
-Assume \(A\), and fix \(a_0>0\). There is an absolute constant \(C_0\)
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Using rational Dirichlet GRH, fix \(a_0>0\). There is an absolute constant \(C_0\)
 such that the following holds for all sufficiently large \(P\)
 (the threshold may depend on \(a_0\)).
 Let \(1\leq D\leq(\log P)^{a_0}\) be an integer.
@@ -2822,8 +2791,8 @@ threshold for \(P\) depends on \(a_0\).
 Fix a prime \(r\leq D\), put \(Q=12r\), and set
 \(B_r=C_0r^2\log^2(Pr)\).
 One has \(\varphi(Q)\leq4r\), also for \(r=2,3\).
-Character orthogonality and Lemma~\ref{lemma-lem-dirichlet-log-weight} give
-\[\sum_{\substack{u\leq B_r\\u\equiv1\pmod Q}}
+Character orthogonality and Lemma~GRH-P056 give
+\[\sum_{\substack{u\leq B_r\\ u\equiv1\pmod Q}}
        \Lambda(u)\log(B_r/u)
  =\frac{B_r}{\varphi(Q)}
        +O\bigl(\sqrt{B_r}\log(QB_r)\bigr).\]
@@ -2862,7 +2831,7 @@ For \((u,M_r)=1\), this is the indicator that \(u\) is an \(r\)-th
 power modulo every \(\ell\in\mathcal S_r\); for nonunits it is zero.
 The Chinese remainder theorem shows that exactly one character
 in the sum is principal. All coefficients are the positive real
-number \(r^{-k_r}\). Applying Lemma~\ref{lemma-lem-dirichlet-log-weight} at
+number \(r^{-k_r}\). Applying Lemma~GRH-P056 at
 \(y=2P\) therefore yields
 \[\sum_{u\leq2P}\Lambda(u)I_r(u)\log(2P/u)
  =\frac{2P}{r^{k_r}}
@@ -2882,14 +2851,16 @@ Thus the number of bad primes for this \(r\) is
  \frac{\sqrt P\,r^2\log^2(Pr)}{\log P}\right).\]
 Summing over \(r\leq D\), and using
 \(\sum_{r\leq D,\ r\ {\rm prime}}r^2\leq D^3\), proves
-[eq:aa-12r-exceptions].
+(coprime-modulus exception bound in GRH-P068).
 Finally \(B_r<P/2\) uniformly in the prescribed range, so
 \(\ell\ne p\); the congruence gives \(\ell>12r\), excluding
 \(2,3,r\). For \(D<2\) the auxiliary conditions are empty.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Ray-class generators from a fixed zero-free half-plane]
 \label{proposition-prop-ray-class-strip}
+For a number field \(J\), \(\zeta_J\) denotes its Dedekind zeta function, \(D_J\) its absolute discriminant and \(N\mathfrak a\) the absolute ideal norm. For a fixed smooth nonnegative \(w\) supported in \((1,2)\), the smoothed sum in the proof is \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero on other ideals.
+
 Fix \(1/2\le\theta<1\). Suppose that for every number field \(J\),
 \(\zeta_J\) has no nontrivial zero with real part greater than \(\theta\).
 Let \(K\) be a number field of degree \(n\) and absolute discriminant \(D\),
@@ -2908,7 +2879,7 @@ Only its Dedekind-zeta statement is needed for this conclusion.
 \begin{proof}
 Fix once and for all a nonnegative smooth function \(w\), supported
 in \((1,2)\), with integral \(c_w>0\), and use the smoothed prime-ideal
-sum \(\Psi_J(x)\) defined in Lemma~\ref{lemma-lem-smooth}.
+sum \(\Psi_J(x)\) defined in Lemma~GRH-P014.
 The stated zero-free half-plane and the explicit formula give
 \[\Psi_J(x)=c_wx+
  O_{w,\theta}\bigl(x^\theta(\log D_J+[J:\mathbb Q])\bigr).\]
@@ -2957,8 +2928,10 @@ Thus \(H\) is the whole ray class group, and
 \(C_\theta=2T_\theta\) proves the assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Complex polynomial feasibility from a fixed zero-free strip]
 \label{proposition-prop-fixed-strip-hn-am}
+Here \(\mathrm{AM}\) is the class admitting a two-message public-coin Arthur--Merlin protocol with polynomial communication and verification time, constant completeness greater than soundness, and an unbounded prover. Feasibility means the existence of a common complex zero of all input polynomials.
+
 Suppose that a fixed \(\theta<1\) has the following property:
 for every number field \(K\), the Dedekind zeta function \(\zeta_K\)
 has no nontrivial zero with real part greater than \(\theta\).
@@ -3100,7 +3073,9 @@ soundness at most \(1/8\).
 
 \begin{lemma}[The affine permutation identity]
 \label{lemma-lem-affine}
-For \(F,K,E\) in Theorem~\ref{theorem-thm-kummer},
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\).
+
+For these fields \(F,K,E\),
 \begin{equation}
  \zeta_E(z)=\zeta_K(z)
        \left(\frac{\zeta_F(z)}{\zeta_{\mathbb Q}(z)}\right)^{r-1}
@@ -3129,7 +3104,7 @@ the right side is \((r-1)(-1)+(r-1)=0\). At an element with
 \(b\ne1\), the affine action has exactly one fixed point and
 \(Q_0\) vanishes. These cases prove the identity at every element.
 Artin formalism applied to this identity proves
-[eq:zetaidentity]. It applies at a ramified prime as well:
+(zeta-factorization identity in GRH-P002). It applies at a ramified prime as well:
 an equality of representations remains an equality after taking
 inertia invariants, and therefore gives the same local determinants.
 
@@ -3139,11 +3114,13 @@ Indeed conjugation runs through all nontrivial characters of \(N\),
 whose sum is \(-1\) on a nonidentity element. Consequently
 \(\operatorname{Ind}_N^G\chi=P-1\).
 Induction of Artin \(L\)-functions and class field theory give
-[eq:onehecke]. No general Artin-holomorphy conjecture is used.
+(single Hecke-factor identity in GRH-P002). No general Artin-holomorphy conjecture is used.
 \end{proof}
 
 \begin{lemma}[A Gaussian-period construction]
 \label{lemma-lem-period}
+Here \(\Phi_\ell\) is the \(\ell\)th cyclotomic polynomial. A presentation of a finite field means an explicit irreducible polynomial and polynomial-basis arithmetic.
+
 Let \(p\ne\ell\) be primes, let the prime \(r\) divide \(\ell-1\), and
 suppose \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\).
 A presentation of \(\mathbb F_{p^r}\) can be constructed deterministically
@@ -3184,6 +3161,8 @@ presentation of the field.
 \label{lemma-lem-smooth}
 \emph{In its source, before it:} Fix once and for all a nonzero nonnegative smooth function \(w\) with compact support in \((1,2)\), and write \[c_w=\int_1^2 w(t)\,dt,\qquad \Psi_J(x)=\sum_{\mathfrak l}\sum_{j\geq1} \log N\mathfrak l\;w((N\mathfrak l)^j/x)\] for a number field \(J\).
 
+Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm.
+
 Let \(1/2\leq\theta<1\) be fixed. If \(\zeta_J\) has no
 nontrivial zero with real part greater than \(\theta\), then,
 uniformly for number fields \(J\) and real \(x\geq2\),
@@ -3221,7 +3200,9 @@ selects one particular zero-free width.
 \label{proposition-prop-detector}
 \emph{In its source, before it:} Fix once and for all a nonzero nonnegative smooth function \(w\) with compact support in \((1,2)\), and write \[c_w=\int_1^2 w(t)\,dt,\qquad \Psi_J(x)=\sum_{\mathfrak l}\sum_{j\geq1} \log N\mathfrak l\;w((N\mathfrak l)^j/x)\] for a number field \(J\).
 
-With \(F,K,E\) as in Theorem~\ref{theorem-thm-kummer}, put
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm.
+
+For these fields put
 \(\mathcal H(x)=\Psi_K(x)+\Psi_{\mathbb Q}(x)-\Psi_F(x)\).
 Its prime-power coefficients are nonnegative, including at
 ramified primes. At an unramified rational prime \(\ell\), its
@@ -3235,7 +3216,7 @@ translations. In particular, if no auxiliary prime occurs in
 
 
 \begin{proof}
-The virtual character \(Q_0+1-P\) in Lemma~\ref{lemma-lem-affine}
+The virtual character \(Q_0+1-P\) in Lemma~GRH-P002
 equals \(r\) on \(\mathcal C\) and zero elsewhere.
 The coefficient assertion follows from the local logarithmic
 derivative of the corresponding Artin Euler factors.
@@ -3266,7 +3247,9 @@ This proves the upper bound.
 \label{theorem-thm-fixedstrip}
 \emph{In its source, before it:} Fix once and for all a nonzero nonnegative smooth function \(w\) with compact support in \((1,2)\), and write \[c_w=\int_1^2 w(t)\,dt,\qquad \Psi_J(x)=\sum_{\mathfrak l}\sum_{j\geq1} \log N\mathfrak l\;w((N\mathfrak l)^j/x)\] for a number field \(J\).
 
-Assume \(A\) and let \(1/2\leq\theta<1\) be fixed.
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Using rational Dirichlet GRH, let \(1/2\leq\theta<1\) be fixed.
 If \(\zeta_{\mathbb Q(p^{1/r})}\) has no nontrivial zero with real
 part greater than \(\theta\), then there is an auxiliary prime
 \[\ell\ll_\theta \bigl(r\log(rp)\bigr)^{1/(1-\theta)}.\]
@@ -3280,12 +3263,12 @@ in time polynomial in \(r\) and \(\log p\).
 The discriminant of \(X^r-p\) is, up to sign,
 \(r^r p^{r-1}\), so
 \(\log|D_F|\leq r\log r+(r-1)\log p\).
-Under \(A\), Lemma~\ref{lemma-lem-smooth} applies to \(K\) and \(\mathbb Q\)
+Under \(A\), Lemma~GRH-P014 applies to \(K\) and \(\mathbb Q\)
 with \(\theta=1/2\), and by hypothesis it applies to \(F\)
 with the stated \(\theta\). Thus, with \(B=r\log(rp)\),
 \[\mathcal H(x)=c_wx+O_w(Bx^\theta).\]
 If there is no auxiliary prime in \((x,2x)\),
-Proposition~\ref{proposition-prop-detector} bounds the left side by
+Proposition~GRH-P015 bounds the left side by
 \(O_w(r\sqrt x)\). Set \(x=T B^{1/(1-\theta)}\).
 After division by \(x\), the analytic error is
 \(O_w(T^{-(1-\theta)})\), and \(r/\sqrt x\leq T^{-1/2}\)
@@ -3299,7 +3282,9 @@ Hence a suitable prime is less than \(2x\).
 \label{proposition-prop-window}
 \emph{In its source, before it:} Fix once and for all a nonzero nonnegative smooth function \(w\) with compact support in \((1,2)\), and write \[c_w=\int_1^2 w(t)\,dt,\qquad \Psi_J(x)=\sum_{\mathfrak l}\sum_{j\geq1} \log N\mathfrak l\;w((N\mathfrak l)^j/x)\] for a number field \(J\).
 
-Fix \(0<\varepsilon<1\). Under \(A\), if
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Fix \(0<\varepsilon<1\). Using rational Dirichlet GRH, if
 \[x\geq C_{w,\varepsilon}r^2\log^2r,
  \qquad \Psi_F(x)\leq(2-\varepsilon)c_wx,\]
 for a sufficiently large constant \(C_{w,\varepsilon}\),
@@ -3317,13 +3302,15 @@ Under \(A\), the two abelian fields give
 The assumed upper bound for \(\Psi_F\) therefore gives
 \(\mathcal H(x)\geq\varepsilon c_wx
 -O_w(r\log r\sqrt x)\).
-If no auxiliary prime occurs, Proposition~\ref{proposition-prop-detector}
+If no auxiliary prime occurs, Proposition~GRH-P015
 gives the contradictory upper bound \(O_w(r\sqrt x)\)
 once \(C_{w,\varepsilon}\) is large enough.
 \end{proof}
 
 \begin{lemma}[A compact test positive throughout the strip]
 \label{lemma-lem-strip-positive-triangle}
+For a compactly supported test \(f\) on \(\mathbb R\), write \(\Phi_f(s)=\int_{\mathbb R}f(t)e^{(s-1/2)t}dt\). The positive-part notation is \(a_+=\max(a,0)\). When a support radius is specified, \(S>0\). Zero sums count all nontrivial zeros with multiplicity.
+
 For \(S\geq1\), put
 \[h_S(t)=\left(1-\frac{|t|}{S}\right)_+,
  \qquad f_S(t)=e^{-|t|/2}h_S(t).\]
@@ -3356,8 +3343,8 @@ nonnegative. The cases \(\beta=0,1\) follow by continuity.
 Finally,
 \[\Phi_{f_S}(1)=\int_0^S
        (1+e^{-t})\left(1-\frac tS\right)dt,\]
-which gives [eq:triangle-pole].
-The test is admissible in [eq:positive-test-explicit].
+which gives (displayed pole value in GRH-P025).
+The test is admissible in the positive-test explicit formula (source label positive-test-explicit; formula absent from the package).
 It is continuous and piecewise smooth, and its transform is
 \(O_S((1+|\gamma|)^{-2})\) uniformly in the closed strip.
 Thus its zero sum converges absolutely by the usual unit-height
@@ -3366,8 +3353,9 @@ zero count \(O(\log D_J+n_J\log(|\gamma|+3))\).
 
 \begin{proposition}[An averaged one-sided estimate]
 \label{proposition-prop-averaged-window}
-For the fixed nonnegative smooth function \(w\) in
-Proposition~\ref{proposition-prop-window}, and every number field \(J\),
+Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm. The absolute discriminant is positive. For the proof set \(f_S(t)=e^{-|t|/2}(1-|t|/S)_+\) and \(T_J(f)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)(N\mathfrak a)^{-1/2}f(\log N\mathfrak a)\).
+
+For this fixed nonnegative smooth function \(w\) and every number field \(J\),
 \begin{equation}
  \int_1^{e^S}\frac{\Psi_J(x)}{x^2}
        \left(1-\frac{\log x}{S}\right)dx
@@ -3379,9 +3367,9 @@ This estimate is unconditional and uniform in \(J\) and \(S\).
 
 
 \begin{proof}
-Apply [eq:positive-test-explicit] to \(f_S\).
+Apply the positive-test explicit formula (source label positive-test-explicit; formula absent from the package) to \(f_S\).
 Its zero sum is real and nonnegative by
-Lemma~\ref{lemma-lem-strip-positive-triangle}.
+Lemma~GRH-P025.
 The archimedean term is uniformly \(O(n_J)\), and in fact is
 nonpositive for \(S\geq1\). To verify the latter assertion directly,
 the real-place integral is at most
@@ -3427,13 +3415,15 @@ For both bounds, the coefficient at a rational prime power in
 \(-\zeta'_J/\zeta_J\) is at most \(n_J\) times the corresponding
 rational von Mangoldt coefficient; Chebyshev's bound
 \(\psi_{\mathbb Q}(x)\ll x\) and partial summation then suffice.
-It follows that the integral in [eq:averaged-window-bound]
+It follows that the integral in (averaged-window inequality in GRH-P026)
 equals \(c_wT_J(f_S)+O_w(n_J)\). Equation
 [eq:harmonic-prime-bound] proves the proposition.
 \end{proof}
 
-\begin{lemma}[Tur\'an bound for tests positive throughout the strip]
+\begin{lemma}[Turán bound for tests positive throughout the strip]
 \label{lemma-lem-strip-positive-barrier}
+For a compactly supported test \(f\) on \(\mathbb R\), write \(\Phi_f(s)=\int_{\mathbb R}f(t)e^{(s-1/2)t}dt\). The positive-part notation is \(a_+=\max(a,0)\). When a support radius is specified, \(S>0\). Zero sums count all nontrivial zeros with multiplicity.
+
 Let \(f\) be a continuous real even function supported on \([-S,S]\).
 Suppose
 \[\operatorname{Re}\Phi_f(\beta+i\gamma)\geq0
@@ -3479,9 +3469,11 @@ If \(f(0)=0\), the preceding pointwise bound forces \(g=f=0\).
 
 \begin{proposition}[A limitation of discarding the unknown zero sum]
 \label{proposition-prop-positive-discard-limitation}
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). For a compactly supported test \(f\) on \(\mathbb R\), write \(\Phi_f(s)=\int_{\mathbb R}f(t)e^{(s-1/2)t}dt\). The positive-part notation is \(a_+=\max(a,0)\). When a support radius is specified, \(S>0\). Zero sums count all nontrivial zeros with multiplicity. Put \(L(s)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\), and let \(Z_L(f)\) and \(Z_K(f)\) denote the zero sums \(\sum_\rho\Phi_f(\rho)\) for \(L\) and \(\zeta_K\). The detector prime sum is \(T_{\mathcal H}(f)=T_K(f)+T_{\mathbb Q}(f)-T_F(f)\), where \(T_J(f)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)(N\mathfrak a)^{-1/2}f(\log N\mathfrak a)\). The lower bound under discussion is exactly \(2T_{\mathcal H}(f)\ge2\Phi_f(1)-f(0)\log Q_\chi-Z_K(f)\). Here \(Q_\chi\) is the conductor parameter of the source detector identity; its precise normalization is omitted from the extracted package. An admissible test here is continuous, real, even, supported on \([-S,S]\), has absolutely convergent zero sums, and satisfies \(\operatorname{Re}\Phi_f(\beta+i\gamma)\ge0\) throughout \(0<\beta<1\).
+
 Let \(f\) be a nonzero admissible test satisfying the hypotheses of
-Lemma~\ref{lemma-lem-strip-positive-barrier}. The lower bound obtained
-from [eq:detector-positive-test] by using only
+the strip-positivity condition above. The lower bound obtained
+from the detector identity described above by using only
 \(Z_L(f)\geq0\) cannot be strictly positive if
 \[S\leq\frac12\log Q_\chi.\]
 \end{proposition}
@@ -3494,13 +3486,15 @@ hypothesis. The stated use of positivity gives only
  \geq 2\Phi_f(1)-f(0)\log Q_\chi-Z_K(f).\]
 The expression on the right is at most
 \(f(0)(2S-\log Q_\chi)\) by
-Lemma~\ref{lemma-lem-strip-positive-barrier}, and \(f(0)>0\).
+Lemma~GRH-P027, and \(f(0)>0\).
 It therefore cannot certify a positive value in the stated range,
 even if the abelian zero sum \(Z_K(f)\) is known exactly.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[All tensor-power positivity bounds]
 \label{proposition-prop-all-tensor-powers}
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Put \(n=r-1\), let \(P\) be the permutation character on the \(r\) roots, let \(\rho=P-1\), and let \(Q_0\) be the regular character of \(G/N\) inflated to \(G\). Thus \((Q_0,\rho)\) takes values \((n,n)\) at the identity, \((n,-1)\) at nonidentity translations and \((0,0)\) outside \(N\). Put \(L(s)=L(s,\rho)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\) and \(\Psi_L=\Psi_F-\Psi_{\mathbb Q}\). The symbol \(L\) in \(\Psi_L\) denotes this Artin factor, not another field. Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm.
+
 For every integer \(m\geq1\),
 \begin{equation}
  \rho^{\otimes m}=u_m Q_0+v_m\rho,\qquad
@@ -3541,8 +3535,10 @@ which decreases to \(1/n\). The regular representation has character
 \(rn\) at the identity and zero elsewhere, proving the last assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The exact affine-character positivity cone]
 \label{proposition-prop-full-tensor-cone}
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Put \(n=r-1\), let \(P\) be the permutation character on the \(r\) roots, let \(\rho=P-1\), and let \(Q_0\) be the regular character of \(G/N\) inflated to \(G\). Thus \((Q_0,\rho)\) takes values \((n,n)\) at the identity, \((n,-1)\) at nonidentity translations and \((0,0)\) outside \(N\). Put \(L(s)=L(s,\rho)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\) and \(\Psi_L=\Psi_F-\Psi_{\mathbb Q}\). The symbol \(L\) in \(\Psi_L\) denotes this Artin factor, not another field. Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm. For a real class function \(C\) on \(G\), \(\mathcal P(C)\) is its smoothed prime-power functional: at a rational prime \(\ell\) and power \(j\), the coefficient is \(\log\ell\) times the inertia average \(|I_\ell|^{-1}\sum_{h\in I_\ell}C(g_\ell^jh)\), multiplied by \(w(\ell^j/x)\). Thus \(\mathcal P(Q_0)=\Psi_K\) and \(\mathcal P(\rho)=\Psi_L\). The class \(\operatorname{Reg}_G\) is the regular representation.
+
 The pointwise nonnegative functions in
 \(\operatorname{span}_{\mathbb R}\{Q_0,\rho\}\) form the cone
 generated by \(\operatorname{Reg}_G\) and \(Q_0-\rho\).
@@ -3556,12 +3552,12 @@ polynomial-square moment condition in \(1,Q_0,\rho\), of arbitrary
 degree, is already implied by the positive semidefiniteness of a
 single \(2\)-by-\(2\) Gram matrix.
 In particular these conditions give no strict improvement of the
-upper endpoint in [eq:full-tensor-interval].
+upper endpoint in (coefficient interval in GRH-P060).
 \end{proposition}
 
 
 \begin{proof}
-By [eq:twist-character-values], \(aQ_0+b\rho\geq0\) precisely when
+By (character values stated in the setup in GRH-P060), \(aQ_0+b\rho\geq0\) precisely when
 \(a+b\geq0\) and \(na-b\geq0\). The exact decomposition is
 \[aQ_0+b\rho
  =\frac{a+b}{r}\operatorname{Reg}_G
@@ -3591,7 +3587,7 @@ For \(M_0>0\) it is positive semidefinite exactly when
 \(-M_0\leq M_1\leq nM_0\); these inequalities make the other diagonal
 entry nonnegative as well. For \(M_0=0\), positivity requires
 \(M_1=0\), giving the same conclusion. Since \(\Psi_K=nM_0\),
-this is [eq:full-tensor-interval].
+this is (coefficient interval in GRH-P060).
 Conversely, these inequalities say
 \(\mathcal P(e_0),\mathcal P(e_1)\geq0\); together with
 \(\mathcal P(1-q)\geq0\), they imply every higher
@@ -3601,8 +3597,10 @@ constraints; it does not claim that an arbitrary prescribed measure
 comes from the primes of a fixed number field.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A conductor floor for rational twists]
 \label{proposition-prop-rational-twist-conductor}
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Put \(n=r-1\), let \(P\) be the permutation character on the \(r\) roots, let \(\rho=P-1\), and let \(Q_0\) be the regular character of \(G/N\) inflated to \(G\). Thus \((Q_0,\rho)\) takes values \((n,n)\) at the identity, \((n,-1)\) at nonidentity translations and \((0,0)\) outside \(N\). Put \(L(s)=L(s,\rho)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\) and \(\Psi_L=\Psi_F-\Psi_{\mathbb Q}\). The symbol \(L\) in \(\Psi_L\) denotes this Artin factor, not another field. Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.
+
 Let \(\psi\) be any finite-order rational Dirichlet character.
 If \(d=\operatorname{ord}_r(p)>1\), then its twist satisfies
 \begin{equation}
@@ -3630,7 +3628,7 @@ has the same invariant vectors as the restriction of \(\rho\) to
 \(N\), which has none. Its inertia-invariant space is zero.
 The conductor formula
 \[a_p(V)=\dim V-\dim V^{I_p}+\operatorname{Swan}_p(V)\]
-gives [eq:twist-conductor-floor]. An unramified twist preserves
+gives (conductor lower bound in GRH-P061). An unramified twist preserves
 the tame representation at \(p\), giving exponent \(n\).
 
 For \(d=1\), if \(\psi\) is nontrivial on the kernel of the inertia
@@ -3642,8 +3640,10 @@ Thus the invariant dimension is at most one and the claimed
 bound follows.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Cyclotomic twist products and self-twists]
 \label{proposition-prop-twist-compositum-identity}
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Put \(n=r-1\), let \(P\) be the permutation character on the \(r\) roots, let \(\rho=P-1\), and let \(Q_0\) be the regular character of \(G/N\) inflated to \(G\). Thus \((Q_0,\rho)\) takes values \((n,n)\) at the identity, \((n,-1)\) at nonidentity translations and \((0,0)\) outside \(N\). Put \(L(s)=L(s,\rho)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\) and \(\Psi_L=\Psi_F-\Psi_{\mathbb Q}\). The symbol \(L\) in \(\Psi_L\) denotes this Artin factor, not another field. Let \(M\ge1\) be an integer; \(FB\) denotes the compositum inside a fixed algebraic closure, and the star on a representation denotes its dual. A finite-order rational Dirichlet character is viewed as its one-dimensional Galois representation.
+
 Let \(B=\mathbb Q(\zeta_M)\), and use complete Artin local factors
 for the characters \(\psi\) of \(\operatorname{Gal}(B/\mathbb Q)\).
 Then
@@ -3671,7 +3671,7 @@ The former is \(1+\rho\), and the latter is
 \(\bigoplus_\psi\psi\). Artin formalism, at every local factor, gives
 \[\zeta_{FB}(s)
  =\prod_\psi L(s,\psi)L(s,\rho\otimes\psi),\]
-which proves [eq:twist-compositum].
+which proves (twisted tensor decomposition in GRH-P062).
 The self-twist statement follows immediately from the character
 values: \(\eta=1\) on \(N\), and \(\rho=0\) outside \(N\).
 The Rankin--Selberg identity follows by cancellation of
@@ -3685,6 +3685,8 @@ does not shorten the full Galois orbit of the order-\(r\) character
 
 \begin{lemma}[The local factors of the detector]
 \label{lemma-lem-kummer-detector-local}
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. Put \(d=\operatorname{ord}_r(p)\) and \(L(s)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\). Retain the inherited high-valuation condition \(v_r(p^d-1)>1\); equivalently \(p^{r-1}\equiv1\pmod{r^2}\). This is the assumption used at the prime \(r\) in the supplied proof.
+
 For \(\operatorname{Re}z>1\),
 \begin{equation}
  \frac{\zeta_K(z)}{L(z)}
@@ -3733,18 +3735,20 @@ Finally, logarithmic differentiation gives
 \[-\frac{d}{dz}\log\frac{\zeta_K(z)}{L(z)}
  =(r-1)\log p\sum_{m\geq1}p^{-dmz}
  +r\sum_{\ell\ \mathrm{auxiliary}}\log\ell
-       \sum_{\substack{k\geq1\\r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k}}\ell^{-kz}.\]
+       \sum_{\substack{k\geq1\\ r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k}}\ell^{-kz}.\]
 All operations are justified by absolute convergence in
 \(\operatorname{Re}z>1\).
 \end{proof}
 
 \begin{proposition}[Exact zero excess]
 \label{proposition-prop-kummer-exact-zero-excess}
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. For a compactly supported test \(f\) on \(\mathbb R\), write \(\Phi_f(s)=\int_{\mathbb R}f(t)e^{(s-1/2)t}dt\). The positive-part notation is \(a_+=\max(a,0)\). When a support radius is specified, \(S>0\). Zero sums count all nontrivial zeros with multiplicity. Put \(d=\operatorname{ord}_r(p)\) and retain \(v_r(p^d-1)>1\) as in GRH-P038. The test \(f\) is real, even, continuous and supported on \([-S,S]\), with convergence sufficient for the explicit formula. The source calls \(\mathcal E_f\) its zero excess; the extraction omits that zero-side definition. Its proof identifies \(\mathcal E_f\) with \(2(T_K(f)+T_{\mathbb Q}(f)-T_F(f)-P_p(f))\), where \(T_J(f)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)(N\mathfrak a)^{-1/2}f(\log N\mathfrak a)\) and \(P_p(f)=(r-1)\log p\sum_{m\ge1}p^{-dm/2}f(dm\log p)\).
+
 One has the unconditional identity
 \begin{equation}
  \mathcal E_f
  =2r\sum_{\ell\ \mathrm{auxiliary}}\log\ell
-      \sum_{\substack{k\geq1\\r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k}}
+      \sum_{\substack{k\geq1\\ r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k}}
             \ell^{-k/2}f(k\log\ell).
 \end{equation}
 If \(f\geq0\) and \(f(t)>0\) for \(0<t<S\), then
@@ -3755,11 +3759,11 @@ there is an auxiliary prime \(\ell<e^S\).
 
 \begin{proof}
 The logarithmic derivative in
-Lemma~\ref{lemma-lem-kummer-detector-local} shows that
+Lemma~GRH-P038 shows that
 \(T_K(f)+T_{\mathbb Q}(f)-T_F(f)\) equals \(P_p(f)\) plus
 the auxiliary-prime sum on the right of
-[eq:kummer-exact-zero-excess], divided by \(2\).
-Substitute this in [eq:detector-positive-test].
+(prime-sum identity in GRH-P039), divided by \(2\).
+Substitute this in the detector positive-test formula (source label detector-positive-test; formula absent from the package).
 The positivity statement follows term by term. If the sum
 is positive, some power \(\ell^k<e^S\) occurs, hence
 \(\ell<e^S\). Conversely such a prime contributes a strictly
@@ -3767,11 +3771,13 @@ positive \(k=1\) term. A prime at \(e^S\) contributes zero
 because continuity and compact support imply \(f(S)=0\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A uniform logarithmically weighted Dirichlet estimate]
 \label{lemma-lem-dirichlet-log-weight}
 \emph{In its source, before it:} The averaging variable in this subsection is the input prime \(p\).
 
-Assume A. There is an absolute constant \(C_0\) such that, for every
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here \(\Lambda(n)\) is the rational von Mangoldt function, equal to \(\log\ell\) on a prime power \(\ell^j\) and zero otherwise. All Dirichlet characters, including the principal one, are extended by zero on nonunits.
+
+Use rational Dirichlet GRH. There is an absolute constant \(C_0\) such that, for every
 Dirichlet character \(\chi\) modulo \(q\ge1\) and every \(x\ge2\),
 \[\left|\operatorname{Re}\sum_{n\le x}\Lambda(n)\chi(n)
                  \log(x/n)-\delta_\chi x\right|
@@ -3807,16 +3813,18 @@ This proves the assertion, including imprimitive principal characters,
 with an absolute constant and without a restriction on \(q\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A character sieve for auxiliary-prime exceptions]
 \label{proposition-prop-auxiliary-character-sieve}
 \emph{In its source, before it:} The averaging variable in this subsection is the input prime \(p\).
+
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here \(\Lambda(n)\) is the rational von Mangoldt function, and all characters, including exponent-zero principal characters, are zero on nonunits.
 
 Let \(r\) be an odd prime, \(B\ge2\), and put
 \[\mathcal L=\{\ell\le B:\ell\text{ prime},\ \ell\equiv1\pmod r\},
  \qquad m=|\mathcal L|,\qquad M=\prod_{\ell\in\mathcal L}\ell.\]
 For an integer \(n\), let \(G(n)\) be one if \(n\) is a nonzero \(r\)th
 power modulo every \(\ell\in\mathcal L\), and zero otherwise.
-The empty product is interpreted as one. Under A, uniformly in
+The empty product is interpreted as one. Using rational Dirichlet GRH, uniformly in
 \(r,B,x\ge2\),
 \begin{equation}
  \sum_{n\le x}\Lambda(n)G(n)\log(x/n)
@@ -3843,7 +3851,7 @@ The corresponding exact main term is
  =\frac{x}{6\cdot3^m}+O\!\left(\sqrt{x}\log(2Q)\right).
 \end{equation}
 In particular, for exceptional primes \(p\equiv-1\pmod9\) the
-\(P/r^m\) term in [eq:auxiliary-exception-bound] can be replaced
+\(P/r^m\) term in (auxiliary-exception bound in GRH-P057) can be replaced
 by \(P/(6\cdot3^m)\). Such primes never divide \(Q\).
 \end{proposition}
 
@@ -3861,17 +3869,17 @@ Consequently
 These are distinct characters modulo \(M\), by the Chinese remainder
 theorem, and exactly one is principal. All coefficients are real and
 their absolute values sum to one. Apply
-Lemma~\ref{lemma-lem-dirichlet-log-weight} to each character and take real
+Lemma~GRH-P056 to each character and take real
 parts. The total error is bounded by the largest individual error;
 it is not multiplied by \(r^m\). This proves
-[eq:auxiliary-sieve-log-sum].
+(auxiliary-prime logarithmic sum in GRH-P057).
 
 Every prime counted by \(E_r(P,B)\) has \(G(p)=1\) and contributes at
 least \(\log(P/2)\log2\) to the nonnegative sum with \(x=2P\).
 The same sum can contain additional primes and prime powers, all
 with nonnegative coefficients. Thus no prime-power subtraction is
 needed, and the first bound follows directly from
-[eq:auxiliary-sieve-log-sum].
+(auxiliary-prime logarithmic sum in GRH-P057).
 
 For the cubic refinement, expand
 \[1_{n\equiv-1\pmod9}
@@ -3881,17 +3889,19 @@ Every coefficient \(\overline{\psi(-1)}\) is real, equal to \(1\) or
 \(6\cdot3^m\) distinct characters modulo \(Q\), exactly one principal,
 with coefficient \(1/(6\cdot3^m)\). Their coefficient absolute values
 again sum to one. The same argument proves
-[eq:cubic-hard-sieve-log-sum] and the refined exception bound.
+(cubic logarithmic sum in GRH-P057) and the refined exception bound.
 A prime \(p\equiv-1\pmod9\) is neither \(3\) nor any
 \(\ell\equiv1\pmod3\), which proves the final assertion.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A uniform polynomial auxiliary-prime range]
 \label{lemma-cor-uniform-r-almost-all-auxiliary}
 \emph{In its source, before it:} The averaging variable in this subsection is the input prime \(p\).
 
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. For the displayed \(B\), let \(m\) count primes \(\ell\le B\) with \(\ell\equiv1\pmod r\) and let \(M\) be their product. A hard input means a prime \(p\ne r\) with \(\operatorname{ord}_r(p)>1\) and \(v_r(p^{\operatorname{ord}_r(p)}-1)>1\). A good auxiliary prime additionally satisfies \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\).
+
 There is a sufficiently large absolute constant \(C\) such that,
-under A, for every odd prime \(r\) and every \(P\ge4\), setting
+using rational Dirichlet GRH, for every odd prime \(r\) and every \(P\ge4\), setting
 \[L=\log(Pr),\qquad B=C r^2L^2\]
 gives \(m\ge\log P/\log r\). The number of hard primes
 \(p\in(P/2,P]\) having no good auxiliary prime at most \(B\) is
@@ -3909,9 +3919,9 @@ in these parameters.
 \begin{proof}
 We first obtain a uniform progression count with a positive weight.
 Let
-\[S(y;r,1)=\sum_{\substack{n\le y\\n\equiv1\bmod r}}
+\[S(y;r,1)=\sum_{\substack{n\le y\\ n\equiv1\bmod r}}
                  \Lambda(n)\log(y/n).\]
-Character orthogonality and Lemma~\ref{lemma-lem-dirichlet-log-weight}
+Character orthogonality and Lemma~GRH-P056
 give \(S(y;r,1)=y/(r-1)+O(\sqrt y\log(2r))\).
 Form
 \[T(B)=S(B;r,1)-2S(B/2;r,1)+S(B/4;r,1).\]
@@ -3936,15 +3946,17 @@ Thus, after increasing the same absolute \(C\) if needed,
 \[m\ge\frac{C rL}{8(\log2)c_C}
        \ge\frac{\log P}{\log r}.\]
 The elementary bound \(\log M\ll B\) and
-[eq:auxiliary-exception-bound] now prove the conclusion.
+(auxiliary-exception bound in GRH-P057) now prove the conclusion.
 Every hard prime has \(\operatorname{ord}_r(p)>1\), whereas every
 prime factor of \(M\) is \(1\pmod r\). Thus the exclusion \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  M\)
 causes no loss, even when \(B\ge P/2\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Rational radicands in one Kummer orbit]
 \label{proposition-prop-rational-kummer-orbit}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
+
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\).
 
 For \(a\in\mathbb Q^\times\),
 \[K(a^{1/r})=E
@@ -3979,9 +3991,11 @@ valuations modulo \(r\), which proves the count and the assertion
 about primes.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Norms exclude auxiliary primes]
 \label{proposition-prop-prime-norm-exclusion}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
+
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Here \(N_{F/\mathbb Q}\) denotes the field norm and \(v_q\) is the usual rational q-adic valuation.
 
 Let \(q\notin\{p,r\}\) be prime and \(q\equiv1\pmod r\).
 If \(v_q(N_{F/\mathbb Q}\alpha)\) is not divisible by \(r\), for
@@ -4002,9 +4016,11 @@ with residue degree \(r\). The valuation formula for norms then gives
 \(\alpha\). This proves the contrapositive.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Fourier cost of shifted power-residue tests]
 \label{proposition-prop-shift-fourier-cost}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
+
+Here \(r\) is an odd prime, indicators are zero outside their indicated subset, and the coefficient norm means the sum of absolute values of multiplicative Fourier coefficients with the displayed normalization. In the product assertion, \(c\) is an integer reduced modulo each prime; local factors with \(\ell\mid c\) are unshifted.
 
 Let \(\ell\) be prime, \(r\mid\ell-1\), and \(\ell\geq2r+1\).
 Put \(H=(\mathbb F_\ell^\times)^r\), fix \(c\in\mathbb F_\ell^\times\),
@@ -4068,9 +4084,11 @@ When \(c=0\) locally, the original expansion has \(r\)
 coefficients equal to \(1/r\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A large pool of zero-free rational twists]
 \label{proposition-prop-p-specific-twist-pool}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
+
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Put \(n=r-1\), let \(P\) be the permutation character on the \(r\) roots, let \(\rho=P-1\), and let \(Q_0\) be the regular character of \(G/N\) inflated to \(G\). Thus \((Q_0,\rho)\) takes values \((n,n)\) at the identity, \((n,-1)\) at nonidentity translations and \((0,0)\) outside \(N\). Put \(L(s)=L(s,\rho)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\) and \(\Psi_L=\Psi_F-\Psi_{\mathbb Q}\). The symbol \(L\) in \(\Psi_L\) denotes this Artin factor, not another field. Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.
 
 Suppose \(d=\operatorname{ord}_r(p)>1\) and
 \(v_r(p^d-1)\geq2\). Let
@@ -4123,11 +4141,13 @@ and using \(r=n+1\) proves
  \ll \frac{(pT)^{1/4}}{\sqrt n}.\]
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A complex logarithmically weighted Dirichlet estimate]
 \label{lemma-lem-complex-dirichlet-tent}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
 
-Assume rational Dirichlet GRH. There is an absolute constant \(C\)
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here \(\Lambda\) is the rational von Mangoldt function and characters modulo \(q\) are extended by zero on nonunits.
+
+Use the rational Dirichlet GRH theorem. There is an absolute constant \(C\)
 such that, for every character \(\xi\bmod q\) and \(x\geq2\),
 \[\left|\sum_{m\leq x}\Lambda(m)\xi(m)\log(x/m)
        -1_{\xi\ {\rm principal}}x\right|
@@ -4169,11 +4189,13 @@ contribution is at most
 \(\omega(q)(\log x)^2\ll\sqrt x\log(2q)\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The coefficient cost of untwisting a prime sum]
 \label{proposition-prop-absolute-untwisting-cost}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
 
-Assume rational Dirichlet GRH, and let \(2\leq x<p\).
+Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Put \(n=r-1\), let \(P\) be the permutation character on the \(r\) roots, let \(\rho=P-1\), and let \(Q_0\) be the regular character of \(G/N\) inflated to \(G\). Thus \((Q_0,\rho)\) takes values \((n,n)\) at the identity, \((n,-1)\) at nonidentity translations and \((0,0)\) outside \(N\). Put \(L(s)=L(s,\rho)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\) and \(\Psi_L=\Psi_F-\Psi_{\mathbb Q}\). The symbol \(L\) in \(\Psi_L\) denotes this Artin factor, not another field. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here \(\Lambda(m)\) is the rational von Mangoldt function. Euler factors at \(rp\) are omitted in the final Artin prime-power comparison.
+
+Using the rational Dirichlet GRH theorem, let \(2\leq x<p\).
 Define nonnegative weights
 \[w_m=n\Lambda(m)1_{m\equiv1\bmod r}\log(x/m),\qquad
  S_0=\sum_{m\leq x}w_m.\]
@@ -4201,14 +4223,14 @@ with the Euler factors at \(rp\) removed.
 \begin{proof}
 The identity
 \(n1_{m\equiv1\bmod r}=\sum_{\eta\bmod r}\eta(m)\)
-and Lemma~\ref{lemma-lem-complex-dirichlet-tent} give the two estimates.
+and Lemma~GRH-P086 give the two estimates.
 For \(\psi\ne1\), every product \(\eta\psi\bmod rp\) is
 nonprincipal by the Chinese remainder theorem.
 The approximation assumption gives
 \[(1-\varepsilon)S_0
  \leq\left|\sum_{m\leq x}w_m f(m)\right|
  \leq U C_A n\sqrt x\log(2pr),\]
-which proves [eq:untwisting-l1-necessary].
+which proves (coefficient-norm lower bound in GRH-P087).
 
 For the final assertion, the character of \(\rho\) is \(n\) at
 the identity, \(-1\) on \(N\setminus\{1\}\), and zero outside
@@ -4224,9 +4246,11 @@ powers \(m\leq x\) coprime to \(rp\), the coefficient of
 Multiplication by \(\psi(m)\) proves the asserted equality.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Interpolation using an almost complete character family]
 \label{proposition-prop-good-twist-interpolation}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
+
+Let \(p\) be a prime. Characters modulo \(p\) are all multiplicative characters of \(\mathbb F_p^\times\), and coefficient norms are ordinary complex absolute-value sums. The good twists mentioned below are those whose twisted Artin factors have the bounded-height zero-free region of GRH-P085.
 
 Let \(\mathcal G\) be any set of characters modulo \(p\), and let
 \(b=(p-1)-|\mathcal G|\). For a set
@@ -4237,7 +4261,7 @@ such that
  \quad(u\in\mathcal S),\qquad
  \sum_{\psi\in\mathcal G}|c_\psi|
  \leq \sqrt{\frac{(p-1)h}{p-1-bh}}.\]
-Thus the good twists in Proposition~\ref{proposition-prop-p-specific-twist-pool},
+Thus the good twists in GRH-P085,
 after also excluding the principal character, permit exact
 interpolation whenever the displayed size condition holds.
 This last assertion is existence of coefficients; it does not
@@ -4260,12 +4284,13 @@ For \({\bf 1}\in\mathbb C^h\), choose
 Cauchy--Schwarz and \(|\mathcal G|\leq p-1\) finish the proof.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A weighted obstruction to sparse untwisting]
 \label{proposition-prop-bilinear-small-menu}
 \emph{In its source, before it:} Throughout this section \(r\geq3\) and \(p\ne r\) are primes, \(K=\mathbb Q(\zeta_r)\), \(E=K(p^{1/r})\), \(F=\mathbb Q(p^{1/r})\), and \(n=r-1\).
 
-Use the weights of Proposition~\ref{proposition-prop-absolute-untwisting-cost},
-and put \(B=C_A n\sqrt x\log(2pr)\).
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.Let \(p\ne r\) be primes, with \(r\) odd, \(n=r-1\) and \(2\le x<p\). Put \(w_m=n\Lambda(m)1_{m\equiv1\bmod r}\log(x/m)\) and \(S_0=\sum_{m\le x}w_m\), with \(\Lambda\) the rational von Mangoldt function. The absolute constant \(C_A\) is chosen so that \(|\sum_{m\le x}w_m\psi(m)|\le C_A n\sqrt x\log(2pr)\) for every nonprincipal character modulo \(p\), as in GRH-P087.
+
+For the weights specified above, put \(B=C_A n\sqrt x\log(2pr)\).
 For \(k\) distinct nonprincipal characters
 \(\psi_1,\ldots,\psi_k\bmod p\), suppose \(S_0>(k-1)B\).
 Then every \(c\in\mathbb C^k\) satisfies
@@ -4292,11 +4317,9 @@ Minimizing the quadratic expression
 
 \begin{lemma}[A presented finite ground field]
 \label{lemma-cor-teich-basefield}
-Theorem~\ref{theorem-thm-teich} remains valid with the ground field
-\(\mathbb F_p\) replaced by a presented finite field \(k=\mathbb F_q\), where
-\(r\) is odd and prime to its characteristic, \(s=\operatorname{ord}_r(q)\),
-and \(R=r^{v_r(q^s-1)}\). The reductions have bit cost polynomial
-in \(r\) and \(\log q\).
+Let \(k=\mathbb F_q\) be given by a polynomial-basis presentation, let \(r\) be an odd prime different from its characteristic, and set \(s=\operatorname{ord}_r(q)\), \(a=v_r(q^s-1)\), \(R=r^a\), \(D=k[T]/\Phi_r(T)\) and \(\zeta=T\bmod\Phi_r\). For \(b\in\mathbb F_r^\times\) define \(\rho_b(\zeta)=\zeta^b\) and let \(\omega_a(b)\) be the lift of \(b\) modulo \(r^a\) with order dividing \(r-1\).
+
+A presentation of the degree-\(r\) extension \(\mathbb F_{q^r}\) and an element \(\eta\in D^\times\) of order \(R\) satisfying \(\rho_b(\eta)=\eta^{\omega_a(b)}\) for every \(b\in\mathbb F_r^\times\) are deterministically interconvertible without an analytic assumption, in bit time polynomial in \(r\) and \(\log q\). More generally a presentation of \(\mathbb F_{q^m}\) with \(r\mid m\) supplies such an \(\eta\) in time polynomial in \(m\) and \(\log q\).
 \end{lemma}
 
 
@@ -4313,6 +4336,8 @@ algebra over the given presentation of \(k\) have polynomial bit cost.
 
 \begin{lemma}[The easy valuation case]
 \label{lemma-cor-valuationone}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Let \(p\ne r\) be primes with \(r\) odd. A degree-\(r\) field presentation means an explicit irreducible polynomial over \(\mathbb F_p\) and its quotient field. In the proof \(D=\mathbb F_p[T]/\Phi_r(T)\) and \(\zeta\) is the residue of \(T\).
+
 If \(v_r(p^{\operatorname{ord}_r(p)}-1)=1\), the degree-\(r\) field can be
 constructed without an analytic assumption.
 \end{lemma}
@@ -4321,10 +4346,10 @@ constructed without an analytic assumption.
 \begin{proof}
 In this case \(R=r\), and \(\eta=\zeta\in D\) has order \(R\)
 and satisfies the equivariance condition modulo \(r\).
-Apply Theorem~\ref{theorem-thm-teich}.
+Apply Theorem~GRH-P004.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Simulation over a squarefree polynomial algebra]
 \label{proposition-prop-etale-arithmetic-simulation}
 Let \(h\in\mathbb F_p[T]\) be monic and squarefree of degree \(N\),
 and put \(A=\mathbb F_p[T]/(h)\).
@@ -4382,9 +4407,11 @@ common field size and the common test outcomes along that
 branch, so the output is identical in all its components.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Simulation over a finite reduced algebra]
 \label{proposition-prop-structure-etale-simulation}
-The preceding conclusion also holds for any finite \(\mathbb F_p\)-algebra
+Consider the deterministic field algorithm of GRH-P107: it uses at most \(U\) field operations, divisions only after nonzero tests, equality tests and at most \(U\) non-field bit operations on each component input. Integer operations and loop bounds depend only on the field size and prior test outcomes, never on a representation-specific field-element encoding. Assume \(U\) bounds the number of input field elements and the bit length of the non-field input. The desired conclusion is a simulation in time polynomial in \(N,U,\log p\), with a valid output on each block; integer or integer-polynomial outputs are constant across all components in that block.
+
+This simulation conclusion also holds for any finite \(\mathbb F_p\)-algebra
 \(A\) that is a product of finite fields and is given by structure
 constants in a basis of size \(N\). The output partition is then a
 direct-product decomposition into explicitly represented ideals with
@@ -4420,8 +4447,10 @@ state restrictions, and all linear systems have polynomial size in
 \(N,U,\log p\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Reduced residue algebras from an explicit order]
 \label{lemma-cor-pmax-etale-interface}
+An explicitly represented order is a full-rank integral subring of a number field given by a basis and multiplication data. A \(p\)-maximal overorder agrees with the maximal order after tensoring with \(\mathbb Z_p\), and the subscript \(\mathrm{red}\) means quotient by the nilradical. The applicable simulation is for field algorithms using arithmetic, tested division and equality, with no branches on representation-specific encodings, as in GRH-P107 and GRH-P108.
+
 Given an explicitly represented order \(\mathcal R\) in a number field
 and a prime \(p\), one can deterministically compute, in polynomial time
 in the input length, a \(p\)-maximal overorder \(\mathcal R'\) and the
@@ -4448,10 +4477,11 @@ of finite fields and has the asserted interpretation because the order
 is maximal at \(p\). Neither operation uses finite-field factorization.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Componentwise Frobenius polynomials for abelian schemes]
 \label{lemma-cor-etale-pila}
-Let \(A\) be a finite \(\mathbb F_p\)-algebra as in either simulation
-proposition. Suppose an abelian scheme over \(A\), including its identity
+Here \(A\) is either \(\mathbb F_p[T]/(h)\) for a monic squarefree \(h\) of degree \(N\), or a product of finite fields given by structure constants in an \(N\)-element basis. The complete addition law includes an atlas covering all pairs, and the identity section is part of the input.
+
+Let \(A\) be a finite \(\mathbb F_p\)-algebra of the form specified above. Suppose an abelian scheme over \(A\), including its identity
 section, is explicitly given by projective equations whose
 affine-chart ideals are radical, together with a
 complete addition law of fixed shape:
@@ -4466,8 +4496,8 @@ The Frobenius on a component of degree \(e\) is the
 
 
 \begin{proof}
-Apply Propositions~\ref{proposition-prop-etale-arithmetic-simulation}
-and~\ref{proposition-prop-structure-etale-simulation} to the
+Apply Propositions~GRH-P107
+and~GRH-P108 to the
 algorithm of [Pila1990, Theorem~A; Sections~3--4,
 author/PDF pp.~8--14]. Its input format, including
 radical affine-chart ideals, addition atlas, and identity, is
@@ -4490,8 +4520,10 @@ bounds on pp.~12--14 are polynomial in
 shape. Since \(e\leq N\), the simulation has the stated cost.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[Construction using the cyclotomic cofactor]
 \label{theorem-thm-small-cyclotomic-cofactor}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. The tame lift \(\omega_a(c)\) is the unique residue modulo \(r^a\) congruent to \(c\) modulo \(r\) whose multiplicative order divides \(r-1\).
+
 Let \(p\ne r\) be primes, with \(r\) odd, and put
 \[d=\operatorname{ord}_r(p),\qquad
  a=v_r(p^d-1),\qquad
@@ -4519,15 +4551,15 @@ time in \(r,\log p\); their bit lengths are at most a
 polynomial in these parameters. Factoring \(d\leq r-1\)
 by trial division gives \(t=2^{\omega(d)}\leq d\).
 If \(a=1\), take the tautological maximal unit \(U=Z\)
-and apply Theorem~\ref{theorem-thm-teich}.
+and apply Theorem~GRH-P004.
 
 If \(p<trM\), use the unconditional prime-field
 factorization-to-presentation reduction of
-Proposition~\ref{proposition-prop-tangpresentation}, with Berlekamp's
+Proposition~GRH-P012, with Berlekamp's
 deterministic factorization algorithm. Its bit cost is
 polynomial in \(p,r,\log p\), and therefore polynomial in
 \(r,M,\log p\), because \(p<drM\leq r^2M\).
-Theorem~\ref{theorem-thm-teich} gives the maximal equivariant unit
+Theorem~GRH-P004 gives the maximal equivariant unit
 from that field. Its \(r^{a-1}\)-th power is \(Z^j\) for
 some \(j\not\equiv0\pmod r\): every equivariant strict
 \(r\)-th root in \(\mathcal D\) is a power of \(Z\).
@@ -4539,7 +4571,7 @@ We may now assume \(p\geq trM\). Every component of
 \(\mathcal D\) is a field of cardinality \(p^d\), and
 \(Z\) is a primitive \(r\)-th root in each. In a single
 component, repeatedly apply
-Lemma~\ref{lemma-lem-projected-primary-root-extraction}, starting
+Lemma~GRH-P129, starting
 with \(Z\), exactly \(a-1\) times. At the \(j\)-th step
 the current element has order \(r^j\), so it is an
 \(r\)-th power while \(j<a\); every returned root has
@@ -4549,7 +4581,7 @@ This coefficient-field algorithm uses only arithmetic,
 equality tests, and non-field integers, with the same known
 field size \(p^d\) in every component. It can therefore
 be run over the explicit product algebra \(\mathcal D\)
-using Proposition~\ref{proposition-prop-structure-etale-simulation}.
+using Proposition~GRH-P108.
 Tests and divisions split its support only when necessary.
 There are at most \(r-1\) final blocks, and their returned
 elements are recombined using their idempotents. No field
@@ -4573,16 +4605,18 @@ in \((\mathbb Z/r\mathbb Z)^\times\) gives
 Thus \(U\) has the required normalization, equivariance,
 and componentwise order. Hensel lifting computes the tame
 exponents in polynomial time, since \(a\log r\leq d\log p\).
-Theorem~\ref{theorem-thm-teich} constructs the degree-\(r\) field.
+Theorem~GRH-P004 constructs the degree-\(r\) field.
 Taking the minimal polynomial of any element outside its
 scalar subspace produces a monic irreducible polynomial of
 degree \(r\). This proves the theorem with an absolute
 polynomial exponent.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Primary-projected root extraction in a presented field]
 \label{lemma-lem-projected-primary-root-extraction}
-Use \(p,r,d,a,M\) as above, let \(K\) be a presented field
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Let \(p\ne r\) be primes with \(r\) odd, \(d=\operatorname{ord}_r(p)\), \(a=v_r(p^d-1)\) and \(M=\Phi_d(p)/r^a\). The arithmetic function \(\omega(d)\) counts distinct prime divisors, \(\operatorname{rad}(d)\) is their product and \(\mu\) is the Mobius function.
+
+For these parameters, let \(K\) be a presented field
 of cardinality \(p^d\), and suppose a primitive \(r\)-th
 root \(\eta\in K\) is supplied. Put
 \(t=2^{\omega(d)}\), where \(\omega(d)\) counts distinct
@@ -4709,8 +4743,10 @@ and scalar tests use coefficient arithmetic and equality.
 These observations prove every asserted complexity bound.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A smooth-support construction for cubic extensions]
 \label{lemma-cor-fermat-supported-cubic}
+Here maximal three-power order means exact order \(3^{v_3(p^2-1)}=3^{v_3(p+1)}\) in the quadratic field, and all complexity claims use the stated prime-support promise. An explicit presentation of \(\mathbb F_{p^2}\) is constructed as part of the procedure.
+
 Let \(p\equiv-1\pmod3\) be prime. Suppose every odd prime
 \(\ell\mid p+1\) satisfies that \(\ell-1\) is a power of
 two, and let \(S\) be the largest prime divisor of \(p+1\).
@@ -4761,6 +4797,8 @@ uniform polynomial bound. No analytic assumption occurs.
 
 \begin{proposition}[Splitting from a maximal coefficient unit]
 \label{proposition-prop-zerodivisor}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.For odd \(r\), a maximal Teichmüller unit means an element \(\eta\) of exact order \(R=r^a\) satisfying \(\rho_b(\eta)=\eta^{\omega_a(b)}\) for every \(b\in(\mathbb Z/r\mathbb Z)^\times\), where \(\rho_b(T)=T^b\) and \(\omega_a(b)\) is the lift modulo \(r^a\) congruent to \(b\) with order dividing \(r-1\). Explicitly presented means that arithmetic and linear algebra are available from multiplication data; split coordinates need not be supplied.
+
 Let \(A_0\) be an explicitly presented split algebra
 \(\mathbb F_p^t\), with \(t>1\), and let \(\tau\) be an automorphism
 of prime order \(r\ne p\). Put
@@ -4861,6 +4899,8 @@ polynomial bit bound.
 
 \begin{proposition}[A factor-count witness gives the coefficient unit]
 \label{proposition-prop-factorcount-transfer}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Here \(\Phi_r\) is reduced over \(k\). Put \(s=\operatorname{ord}_r(q)\), \(a=v_r(q^s-1)\) and \(R=r^a\). The required maximal Teichmüller unit has exact order \(R\) and satisfies \(\rho_c(\eta)=\eta^{\omega_a(c)}\), where \(\rho_c(T)=T^c\) and \(\omega_a(c)\) is the tame lift modulo \(r^a\).
+
 Let \(k\) be a presented finite field of cardinality \(q\) and
 characteristic \(p\), let \(r\ne p\) be an odd prime, and let
 \(f\in k[X]\) be squarefree of degree \(N\).
@@ -4895,7 +4935,7 @@ has only length-\(r\) cycles on the geometric points of \(C\).
 Here \(r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  h\), since \(h\mid s\mid r-1\).
 With \(\zeta=T\bmod\Phi_r\), construct a unit
 \(\beta\in C\) satisfying \(\sigma(\beta)=\zeta\beta\).
-The support construction in Proposition~\ref{proposition-prop-zerodivisor}
+The support construction in Proposition~GRH-P007
 does this directly: on each remaining invariant ideal apply
 \(\sum_{i=0}^{r-1}\zeta^{-i}\sigma^i\) to basis vectors,
 take the identity of the nonzero image ideal, and continue on
@@ -4927,7 +4967,7 @@ Using the Teichmüller lifts modulo \(R\), put
 Reindexing proves \(\rho_c(\eta)=\eta^{\omega_a(c)}\),
 whereas
 \(\eta^{R/r}=\zeta^{nh(r-1)}=\zeta^{-nh}\) proves
-that its order is \(R\). Corollary~\ref{lemma-cor-teich-basefield} now constructs
+that its order is \(R\). Corollary~GRH-P022 now constructs
 the required field.
 
 All algebras have dimension at most \(N(r-1)\), and \(r\leq N\).
@@ -4937,14 +4977,14 @@ commutative algebra in polynomial time. The exponents have
 polynomially many bits. This proves the uniform bit bound.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A high-congruence auxiliary prime from a fixed strip]
 \label{proposition-prop-tangaux}
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.Here \(\mu_{12r}\) denotes all \(12r\)th roots of unity and \(\zeta_J\) the Dedekind zeta function of \(J\). The auxiliary-prime condition is \(\ell\notin\{2,3,p,r\}\), \(\ell\equiv1\pmod{12r}\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). The source scale \(B\) is not defined in the extraction; the supplied discriminant estimate states \(r(1+\log p)=O(B)\).
+
 Let \(n\geq2\), let \(p>\max(n,3)\) be prime, and let \(r\leq n\) be prime.
 Set
 \[K=\mathbb Q(\mu_{12r}),\qquad M=K(p^{1/r}).\]
-If both \(\zeta_K\) and \(\zeta_M\) have no nontrivial zero with real part
-greater than \(31/32\), then a prime satisfying [eq:tangaux]
-exists with \(\ell=O(B^{32})\). The implied constant is absolute.
+For \(r>2\), retain the hypothesis that \(\zeta_M\) has no nontrivial zero with real part greater than \(31/32\). For \(r=2\), no extra zero hypothesis is needed because \(M\) is an abelian compositum. Then a prime satisfying the auxiliary-prime condition above exists with \(\ell=O(B^{32})\). The implied constant is absolute.
 \end{proposition}
 
 
@@ -4985,7 +5025,7 @@ width. Applying it to \(K\) and \(M\), with their indicated weights, yields
  =(1-r^{-1})c_wx+O_w(Bx^{31/32}).
 \end{equation}
 
-Suppose no prime satisfying [eq:tangaux] lies in \((x,2x)\).
+Suppose no prime satisfying (auxiliary-prime conditions stated in the setup in GRH-P010) lies in \((x,2x)\).
 A degree-one prime of \(K\) above
 \(\ell\notin\{2,3,p,r\}\) has \(\ell\equiv1\pmod{12r}\).
 The supposition says that \(p\) is an \(r\)th power modulo \(\ell\).
@@ -5009,8 +5049,10 @@ fixed \(T\), both are less than \(c_w/4\), contradicting the main term
 \((1-r^{-1})c_w\geq c_w/2\). Thus \(\ell<2TB^{32}\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Reduction to split prime-field factorization queries]
 \label{proposition-prop-tangfrobenius}
+A prime-field factorization call means a call returning the complete factorization of its supplied polynomial over \(\mathbb F_p\). The cost statement counts those calls separately from the remaining deterministic bit operations.
+
 Given \(\mathbb F_q=\mathbb F_p[U]/(h)\), with \(h\) monic irreducible
 of degree \(m\), a nonzero degree-\(n\) polynomial over \(\mathbb F_q\)
 can be completely factored using at most \(\max(0,n-1)\) prime-field
@@ -5061,8 +5103,10 @@ root steps. Restoring the leading coefficient and multiplicities
 therefore preserves the claimed bound.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Field presentations from bounded-degree factorization queries]
 \label{proposition-prop-tangpresentation}
+A prime-field factorization call returns the complete factorization of the supplied polynomial over \(\mathbb F_p\); the stated additional bit cost excludes those oracle calls.
+
 For a prime \(p\) and an integer \(m\geq1\), a monic irreducible
 polynomial of degree \(m\) over \(\mathbb F_p\) can be constructed with
 \(O(m^2(1+\log_2p))\) prime-field factorization calls of degree at
@@ -5081,7 +5125,7 @@ most \(r-1\) containing a primitive \(r\)th root \(u\). Let
 \(t=v_r(|E|-1)\). An element of order \(r^j\), for \(j<t\), has an
 \(r\)th root in the cyclic group \(E^\times\), and every such root
 has order \(r^{j+1}\). Starting at \(u\), factor \(V^r-b\) over \(E\)
-by Proposition~\ref{proposition-prop-tangfrobenius} at each step. A linear
+by Proposition~GRH-P011 at each step. A linear
 factor gives the next root. After \(t-1\) steps this produces an
 element \(c\) of order \(r^t\).
 
@@ -5145,11 +5189,13 @@ tables consequently take polynomial bit time.
 
 \begin{proposition}[Failure of abelian character reconstruction]
 \label{proposition-prop-abelianobstruction}
+Here \(r\) is an odd prime, \(G\) is the affine group with multiplication \((c,b)(c',b')=(c+bc',bb')\), and \(N=\{(c,1):c\in\mathbb F_r\}\) is its translation subgroup. The Frobenius condition of the pure-field construction is membership in the nonidentity translations.
+
 Let \(G=\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), \(r\) odd, and
 \(N=\mathbb F_r\). The indicator of \(N\setminus\{0\}\) is not
 a complex linear combination of one-dimensional characters of \(G\).
 In particular, the condition on the Frobenius element in
-Theorem~\ref{theorem-thm-kummer} is not a class-function condition
+GRH-P001 is not a class-function condition
 on the abelian quotient alone.
 \end{proposition}
 
@@ -5165,8 +5211,10 @@ translation. The indicated function has values zero
 and one there, respectively. This is a contradiction.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Cyclotomic factor counts detect an auxiliary prime]
 \label{proposition-prop-cyclotomic-count}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.
+
 Let \(p\ne r\) be primes, let \(r\) be odd, and put
 \(s=\operatorname{ord}_r(p)\) and \(a=v_r(p^s-1)\ge2\).
 Let \(M\) be a finite set of distinct positive integers prime to \(p\), and put
@@ -5257,8 +5305,10 @@ exponentiation test all possible prime divisors in time polynomial in
 \(D\) and \(\log p\), since \(|M|\le D\) and each \(m\le2D^2\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Prime-power cyclotomic invariant algebras cannot give the witness]
 \label{proposition-prop-cyclotomic-compression}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.The factor-count property means that some irreducible factor degree is divisible by \(r\) while the number of factors of that degree is not divisible by \(r\). A simple field factor means a field in the finite reduced algebra decomposition.
+
 Let \(p\ne r\) be primes, \(r\) odd, put
 \(s=\operatorname{ord}_r(p)\) and \(a=v_r(p^s-1)\), and let \(k>a\).
 Set
@@ -5309,6 +5359,8 @@ before scalar extension as well.
 
 \begin{proposition}[Cyclic fields and the least auxiliary prime]
 \label{proposition-prop-cyclic-discriminant-gate}
+Here the absolute discriminant is the positive absolute value of the field discriminant. A cyclic degree-\(r\) field means a Galois extension of \(\mathbb Q\) with cyclic group of order \(r\).
+
 Let \(r\) be an odd prime, let \(p\ne r\) be prime, and suppose
 \[p^{r-1}\equiv1\pmod{r^2}.\]
 Let \(\ell_0\) be the least rational prime satisfying
@@ -5369,8 +5421,10 @@ Galois group is an \(r\)-cycle, so \(p\) is unramified and inert.
 Its discriminant is \(\ell_0^{r-1}\), proving equality.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Result GRH-P024]
 \label{proposition-prop-elliptic-trace-gate}
+The \(r\)-division polynomial is normalized to be monic; its roots are the x-coordinates of nonzero \(r\)-torsion points modulo sign. The trace is for the \(p^2\)-power Frobenius. The notation \(v_r\) denotes r-adic valuation.
+
 Let \(p>r\) be primes, with \(r\) odd, and let
 \(E/\mathbb F_{p^2}\) be an explicitly given elliptic curve of
 Frobenius trace \(t\). Suppose
@@ -5490,8 +5544,10 @@ formula above shows that it also permutes the three roots of
 \(g\) transitively. Thus \(g\) is irreducible.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Factor degrees on ordinary descending isogeny chains]
 \label{proposition-prop-cubic-volcano-count}
+Here \(v_3\) denotes 3-adic valuation. A strictly descending \(3\)-isogeny increases the 3-adic conductor of the geometric endomorphism order by one. The degree-three factor-count property means a factor degree divisible by 3 with a number of factors of that degree not divisible by 3.
+
 Let \(p>3\) be a prime with \(p\equiv-1\pmod9\), and let
 \(E/\mathbb F_p\) be ordinary, with a rational point of order \(3\).
 Write \(t=p+1-\#E(\mathbb F_p)\) and \(v=v_3(t)\), and suppose
@@ -5569,6 +5625,8 @@ root set, and proves all the asserted factor counts.
 
 \begin{theorem}[Selection on an ordinary descending chain]
 \label{theorem-thm-restricted-volcano-oracle}
+Here \(v_3\) denotes 3-adic valuation. A descending isogeny raises the local conductor of the geometric endomorphism order; its dual is the ascending isogeny. The floor is the depth where the three nonparent kernel lines cease to be rational over \(k\). A maximal 3-primary unit has order \(3^{v_3(|k^\times|)}\).
+
 Let \(p>3\) be prime with \(p\equiv-1\pmod9\), and present
 \(k=\mathbb F_p[\zeta]\), where \(\zeta^2+\zeta+1=0\).
 Suppose an ordinary elliptic curve \(E_0/\mathbb F_p\) and a
@@ -5635,7 +5693,7 @@ scale by the uniquely computable cube root of \(b\) to obtain
 \(c^3=K^3-27\) in \(\mathbb F_p\) and \(d=\zeta c\), the point
 \[Q=\left(-\frac3{K-d},\frac{K-c}{K-d}\right)\]
 generates a descending kernel; the identities are verified in
-Proposition~\ref{proposition-prop-restricted-mobius-family} below.
+Proposition~GRH-P065 below.
 Its \(x\)-coordinate is not in \(\mathbb F_p\), so it is not a
 horizontal kernel. Quotienting by this kernel is explicit.
 The image of the original rational point generates the dual
@@ -5679,11 +5737,13 @@ arithmetic require polynomial time in \(\log p\).
 
 \begin{proposition}[The first continuation instance]
 \label{proposition-prop-restricted-mobius-family}
-Under the same conditions on \(p\) and \(k\), let
+Let \(p>3\) be prime with \(p\equiv-1\pmod9\) and \(k=\mathbb F_p[\zeta]\), \(\zeta^2+\zeta+1=0\). The point referred to below is \(Q=(-3/(K-d),(K-c)/(K-d))\). The restricted selector chooses a nonparent cyclic order-three kernel on an ordinary descending chain after its first descent and strictly above its floor, with the incoming isogeny and its dual generator supplied, as in GRH-P064.
+
+For these \(p\) and \(k\), let
 \(E_K:y^2+Kxy+y=x^3\), where \(K\in\mathbb F_p\setminus\{3\}\).
 Put \(\delta=\zeta-\zeta^2\), let \(c\in\mathbb F_p\) be the
 unique cube root of \(K^3-27\), and put \(d=\zeta c\).
-The point \(Q\) in the preceding proof has order three. Moving
+The point \(Q\) specified above has order three. Moving
 \(Q\) and its tangent to the origin gives Tate coefficients
 \[a_0=\frac{K+2d}{\delta},\qquad
  b_0=\frac{\delta d}{K-d},\qquad
@@ -5762,6 +5822,8 @@ the proved reduction.
 
 \begin{proposition}[An ordinary Tate curve over a quartic extension]
 \label{proposition-prop-ordinary-quartic-start}
+A promised square-root or cube-root operation is used only when the input is known to be a power in the indicated field. The geometric invariant \(j\) is the usual elliptic-curve j-invariant.
+
 Let \(p>3\) be prime with \(p\equiv2\pmod3\).
 There is an unconditional deterministic algorithm, polynomial in
 \(\log p\), that constructs \(L=\mathbb F_{p^4}\) and an ordinary
@@ -5833,6 +5895,8 @@ or promised quadratic extraction in fields of bounded degree.
 
 \begin{proposition}[Infinitely many failures of the two noncube trials]
 \label{proposition-prop-quartic-finite-trial-failure}
+Here \(v_3\) is the exponent of 3 in an integer. The two-primary tower starts at \(-1\) in \(\mathbb F_{p^2}\), repeatedly takes square roots until obtaining a nonsquare there, and adjoins its square root to form \(\mathbb F_{p^4}\), as in GRH-P072.
+
 Fix \(a\ge2\). There are infinitely many primes \(p\) satisfying
 \[p\equiv5\pmod{48},\qquad v_3(p+1)=a,\]
 such that, for every primitive sixteenth root of unity
@@ -5841,7 +5905,7 @@ such that, for every primitive sixteenth root of unity
 For these primes \(U^2\) is a nonsquare in \(\mathbb F_{p^2}\),
 and at least one of the two curves
 \(y^2+tUxy+y=x^3\) is ordinary by
-Proposition~\ref{proposition-prop-ordinary-quartic-start}. Thus neither
+GRH-P072. Thus neither
 trial supplies a noncube, regardless of the square-root choices
 in the two-primary tower construction.
 \end{proposition}
@@ -5911,6 +5975,8 @@ All possible choices were included in \(\mathcal A\).
 
 \begin{proposition}[An ordinary Tate curve with prescribed radicand]
 \label{proposition-prop-ordinary-prescribed-radicand}
+For a field of characteristic different from \(3\), a Tate curve with its specified order-three point is \(E_{a,b}:y^2+axy+by=x^3\) with point \((0,0)\) and discriminant \(b^3(a^3-27b)\ne0\). Its other order-three kernel x-coordinates are the roots of \(3X^3+a^2X^2+3abX+3b^2\). Over a field containing a primitive cube root of unity they are \(x_c=-(a^2+ac+c^2)/9\), where \(c^3=a^3-27b\).Here a kernel selector returns a cyclic subgroup of order three distinct from the specified subgroup generated by \((0,0)\); its x-coordinate is sufficient for the inverse Tate formula.
+
 Let \(p>3\) be prime with \(p\equiv2\pmod3\), let
 \(k=\mathbb F_{p^2}\), and present \(L=k[U]\) with \(U^2\) a
 nonsquare in \(k\). Given any \(\gamma\in k^\times\), for each
@@ -5971,11 +6037,13 @@ Therefore the returned \(z\) belongs to the embedded copy of \(k\);
 extracting its coordinates in that subfield is immediate.
 The field construction, invariant tests, and formulas have the
 claimed deterministic complexity by
-Proposition~\ref{proposition-prop-ordinary-quartic-start}.
+Proposition~GRH-P072.
 \end{proof}
 
 \begin{proposition}[The ascending-parent selector over the quartic field]
 \label{proposition-thm-quartic-ascending-selector}
+For a field of characteristic different from \(3\), a Tate curve with its specified order-three point is \(E_{a,b}:y^2+axy+by=x^3\) with point \((0,0)\) and discriminant \(b^3(a^3-27b)\ne0\). Its other order-three kernel x-coordinates are the roots of \(3X^3+a^2X^2+3abX+3b^2\). Over a field containing a primitive cube root of unity they are \(x_c=-(a^2+ac+c^2)/9\), where \(c^3=a^3-27b\).A three-isogeny descends when it increases the local endomorphism-order conductor; its dual gives the ascending parent. At the rational volcano floor only the parent kernel is rational. A maximal three-primary unit in \(k\) has order \(3^{v_3(p+1)}\).
+
 Let \(p>3\) be prime with \(p\equiv-1\pmod9\), and put
 \(k=\mathbb F_{p^2}\) and \(L=\mathbb F_{p^4}\).
 Suppose a deterministic algorithm selects a cyclic order-three kernel other
@@ -6002,7 +6070,7 @@ geometric promise is assumed.
 
 
 \begin{proof}
-Use Proposition~\ref{proposition-prop-ordinary-prescribed-radicand} with
+Use Proposition~GRH-P080 with
 \(\gamma=1\). This constructs an ordinary curve
 \[E:y^2+Axy+By=x^3\quad\text{over }L,
  \qquad A^3-27B=1.\]
@@ -6110,6 +6178,8 @@ verification have polynomial complexity.
 
 \begin{proposition}[Complementary rational high torsion]
 \label{proposition-prop-complementary-torsion-gate}
+Here \(v_3\) denotes 3-adic valuation. The twist is equipped with its usual isomorphism to \(E\) over \(k\), under which prime-field Frobenius negates the twist points. Pairings and isogenies use the presented curve arithmetic.
+
 Let \(p>3\) be prime with \(p\equiv2\pmod3\), let
 \(a=v_3(p+1)\), \(n=3^a\), and
 \(k=\mathbb F_p(\sqrt{-3})\).
@@ -6228,6 +6298,8 @@ algebraic degree and polynomial arithmetic complexity.
 
 \begin{proposition}[The full local-order action on three-torsion]
 \label{proposition-prop-local-order-descending-lines}
+Here \(T,N\in\mathbb Z_3\), \(\mathbb Z_3[\omega]\) is the ambient quadratic local order, and \(I_k=\mathbb Z_3+3^k\mathbb Z_3\omega\) acts by multiplication on its identified Tate lattice. A line means a one-dimensional \(\mathbb F_3\) subspace.
+
 Suppose an ordinary three-adic Tate lattice is explicitly identified
 with \(I_k=\mathbb Z_3+3^k\mathbb Z_3\omega\), where \(k\geq1\) and
 \(\omega^2-T\omega+N=0\). On \(I_k/3I_k\), the image of the whole
@@ -6250,8 +6322,10 @@ The other lines have representatives \((1,c)\), \(c\in\mathbb F_3\);
 the action of \(1+\vartheta\) sends \(c\) to \(c+1\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A Tate trace criterion for an explicit cubic]
 \label{proposition-prop-tate-simplest-cubic}
+Here \(p\) is prime, \(v_3\) is 3-adic valuation and \(t(E)=p+1-\#E(\mathbb F_p)\) is the prime-field Frobenius trace.
+
 Let \(p>3\), \(p\equiv2\pmod3\), and \(k\in\mathbb F_p\) with
 \(k\ne3\). Set
 \[E_k:\quad y^2+kxy+y=x^3,
@@ -6319,6 +6393,8 @@ and the change \(x=c^2X\), \(y=c^3Y\) gives the normalization.
 
 \begin{proposition}[A supersingular point formulation]
 \label{proposition-prop-supersingular-point-gate}
+A maximal three-primary unit in \(k\) means an element of exact order \(3^{v_3(p+1)}\). The subgroup \(3E(\mathbb F_p)\) is the image of multiplication by three on the rational point group.
+
 Let \(p>3\) be prime with \(p\equiv2\pmod3\), put
 \(a=v_3(p+1)\), and present
 \(k=\mathbb F_p[\delta]\), where \(\delta^2=-3\).
@@ -6456,6 +6532,8 @@ All quadratic extraction uses the known nonsquare \(-3\).
 
 \begin{proposition}[Scalar Frobenius in the supersingular walk]
 \label{proposition-prop-supersingular-walk-scalar}
+For a field of characteristic different from \(3\), a Tate curve with its specified order-three point is \(E_{a,b}:y^2+axy+by=x^3\) with point \((0,0)\) and discriminant \(b^3(a^3-27b)\ne0\). Its other order-three kernel x-coordinates are the roots of \(3X^3+a^2X^2+3abX+3b^2\). Over a field containing a primitive cube root of unity they are \(x_c=-(a^2+ac+c^2)/9\), where \(c^3=a^3-27b\).Here \(p\) is prime, \([m]\) is multiplication by \(m\) on an elliptic curve, and a remaining Tate radicand is \(a^3-27b\) after moving a rational order-three point to \((0,0)\).
+
 Let \(p>3\), \(p\equiv2\pmod3\), and let \(E_0/\mathbb F_p\)
 be supersingular. Every curve reached by isogenies defined
 over \(k=\mathbb F_{p^2}\) has \(k\)-Frobenius \([-p]\).
@@ -6480,8 +6558,10 @@ Frobenius fixes all three-torsion points. The explicit Tate
 root formula then gives the last assertions.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A ramified CM conductor step gives a factor-count witness]
 \label{proposition-prop-cm-ring-class-gate}
+Here \(h(D)\) is the ideal class number of the maximal imaginary quadratic order of discriminant \(D\), and \(H_\Delta(X)\) is the monic ring-class polynomial whose roots are the j-invariants of complex elliptic curves with endomorphism order of discriminant \(\Delta\). The degree-\(r\) factor-count property means a factor degree divisible by \(r\) with a number of factors of that degree not divisible by \(r\).
+
 Let \(r\) be an odd prime and \(D<-4\) a negative fundamental
 discriminant with \(r\mid D\) and \(r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  h(D)\).
 Put \(K=\mathbb Q(\sqrt D)\), \(O=O_K\), and \(O_r=\mathbb Z+rO\).
@@ -6562,8 +6642,10 @@ The remaining algebra has polynomial cost in its degree and
 \(\log p\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[CM coset periods construct a prime-degree finite field]
 \label{proposition-prop-cm-period-gate}
+Here \(O_\Delta\) is the imaginary quadratic order of discriminant \(\Delta\), its ideal class group uses proper invertible ideal classes, and the CM j-values are the distinct modular invariants of complex elliptic curves with that endomorphism order.
+
 Let \(\Delta<-4\) be an imaginary quadratic order discriminant,
 \(A=\operatorname{Cl}(O_\Delta)\), and \(h=|A|\).
 Let \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax \Delta\) be a prime split in
@@ -6698,8 +6780,10 @@ exists. At least one test succeeds in the positive case.
 No chosen CM root and no computation of \(g\) are required.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A cubic discriminant criterion for the CM construction]
 \label{proposition-prop-cubic-cm-equivalent-gate}
+Here \(3\operatorname{Cl}(O_\Delta)\) denotes the subgroup of cubes in multiplicative notation. A complex cubic number field has one real embedding and one pair of nonreal conjugate embeddings. Inert means that the prime remains a single unramified prime of residue degree three.
+
 Let \(p\) be a prime and \(B\ge1\) a real number. The following
 conditions are equivalent.
 
@@ -6770,14 +6854,16 @@ ramification at \(3\), so neither direction discards these cases.
 
 For the algorithmic consequence, enumerate all negative order
 discriminants in the asserted range and apply
-Proposition~\ref{proposition-prop-cm-period-gate}.
+Proposition~GRH-P036.
 The work is polynomial in \(B\) and \(\log p\).
 The existence formulation does not require a given cubic field,
 its defining polynomial, or the ideal class \(g\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A norm-one or norm-minus-one cubic nonresidue test]
 \label{lemma-lem-unit-norm-cubic}
+Here \(p\) is prime, \(u^p\) is quadratic-field conjugation, and \(t=\operatorname{Tr}_{\mathbb F_{p^2}/\mathbb F_p}(u)\in\mathbb F_p\).
+
 Let \(p\equiv2\pmod3\) be prime, let
 \(u\in\mathbb F_{p^2}^*\), and suppose
 \(u^{p+1}=n\in\{1,-1\}\). Put \(t=u+u^p\).
@@ -6805,8 +6891,10 @@ are \(u,u^p\). In either case \(u\) is a cube in
 exactly when it has a root there.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A fundamental-unit cubic construction through ring classes]
 \label{proposition-prop-quadratic-unit-cm-gate}
+Here \(h(F)\) is the class number of the maximal order of the imaginary quadratic field \(F\), and the conductor-three ring class group is \(\operatorname{Cl}(\mathbb Z+3O_F)\). A nontrivial image in its cyclic cubic quotient is independent of the inversion convention for the chosen prime class.
+
 Let \(d>1\) be squarefree, \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  d\), and put
 \(C=\mathbb Q(\sqrt d)\) and \(F=\mathbb Q(\sqrt{-3d})\).
 Write \(D_F\) for the fundamental discriminant of \(F\) and
@@ -6883,6 +6971,8 @@ polynomial in \(d\). Arithmetic in
 
 \begin{proposition}[Cubic reciprocity and coefficient height]
 \label{proposition-prop-cubic-height-prime}
+A cubic nonresidue means an element outside the cubes of the nonzero multiplicative group; the coefficient height here is the maximum of the two integer coefficients in the displayed Eisenstein-integer basis.
+
 Let \(p\equiv-1\pmod 9\) be prime, put
 \(\mathcal O=\mathbb Z[\zeta]\) with \(\zeta^2+\zeta+1=0\), and identify
 \(\mathcal O/(p)\) with \(\mathbb F_{p^2}\).
@@ -7000,6 +7090,8 @@ of a running time polynomial in \(\log H\) or \(\log\ell\) is needed.
 
 \begin{proposition}[Exact density on an affine line]
 \label{proposition-prop-quadratic-affine-character}
+Here \(\mu_r\) denotes the complex group of \(r\)th roots of unity and the character is multiplicative. The integer \(r\) need not be prime.
+
 Let \(p\) be prime, \(r>1\) an odd divisor of \(p+1\), and
 \(\chi:\mathbb F_{p^2}^{\times}\to\mu_r\) a character of exact
 order \(r\). For \(\alpha\in\mathbb F_{p^2}\setminus\mathbb F_p\),
@@ -7027,6 +7119,8 @@ Removing the representative \(1\) proves both assertions.
 
 \begin{proposition}[An explicit cubic candidate family]
 \label{proposition-prop-cubic-torus-family}
+Here \(\zeta\) is a primitive cube root of unity, so \(\zeta^2+\zeta+1=0\) and \(\zeta\notin\mathbb F_p\). A noncube is a nonzero element not in the cube subgroup.
+
 Let \(p\equiv2\pmod3\) be an odd prime, put
 \(\mathbb F_{p^2}=\mathbb F_p(\zeta)\), and let \(u\in\mathbb F_p\).
 Set
@@ -7188,6 +7282,8 @@ upper bound; finally \(\mu(1-\mu)\le1/4\).
 
 \begin{lemma}[Large primes in the quadratic norms]
 \label{lemma-lem-tate-large-prime-norms}
+Here \(v_q\) is the exponent of \(q\) in a nonzero integer, and \(o(1)\) denotes a quantity tending to zero as the stated integer parameter \(K\) tends to infinity.
+
 For an integer \(K\ge4\), put
 \[N(k)=k^2+3k+9,\qquad
  \mathcal S_K=\{q>K+3:q\text{ prime},\ q\mid N(k)
@@ -7230,7 +7326,7 @@ and summation over \(q\le K+3\) is at most
 \[2\pi(K+3)\log N(K)=O(K).\]
 The prime number theorem in the fixed progression \(1\pmod3\),
 followed by partial summation, yields
-\[\sum_{\substack{q\le x\\q\equiv1\bmod3}}
+\[\sum_{\substack{q\le x\\ q\equiv1\bmod3}}
                   \frac{\log q}{q-1}
  =\frac12\log x+o(\log x).\]
 The prime three contributes only \(O(K)\): if \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k\) its
@@ -7260,12 +7356,14 @@ A prime occurring once consequently contributes at most
 at most \(2\log(2K+3)\). Therefore
 \[2|\mathcal S_K|\log(2K+3)
  \ge K\log K+o(K\log K),\]
-which proves [eq:tate-large-prime-count] and the remaining
+which proves (large-prime count in GRH-P093) and the remaining
 assertions.
 \end{proof}
 
 \begin{lemma}[Cyclic cubic characters and ramification]
 \label{lemma-lem-tate-cyclic-character}
+Put \(N(k)=k^2+3k+9\). A primitive cubic Dirichlet character means a primitive character of exact order three, extended by zero on nonunits.
+
 For every positive integer \(k\), there is a primitive cubic
 Dirichlet character \(\theta_k\) of conductor \(f_k\mid N(k)\)
 such that, for every prime \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N(k)\),
@@ -7299,7 +7397,7 @@ cycle type of the factorization of \(h_k\) modulo \(p\).
 The only possibilities in the cyclic group of order three are
 the identity and a three-cycle. A nontrivial character is
 faithful on that group, proving
-[eq:tate-global-character-test].
+(global cubic-character criterion in GRH-P094).
 
 Finally, direct expansion gives
 \begin{equation}
@@ -7316,6 +7414,8 @@ so \(q\mid\operatorname{disc}(L_k)\) and \(q\mid f_k\).
 
 \begin{lemma}[A linear-size independent parameter set]
 \label{lemma-cor-tate-linear-independent-set}
+For an integer \(k\ge1\), put \(N(k)=k^2+3k+9\) and \(h_k(Y)=Y^3-(k+3)Y^2+kY+1\). The root field of \(h_k\) is cyclic cubic; let \(\theta_k\) be either primitive order-three Dirichlet character cutting it out and let \(f_k\) be its conductor, so \(f_k\mid N(k)\).Linear independence over \(\mathbb F_3\) means that a product \(\prod_k\theta_k^{e_k}\) is principal only when every \(e_k=0\) modulo three, after viewing the characters on a common modulus.
+
 For every sufficiently large \(K\), there is a set
 \(\mathcal K_K\subset\{1,\ldots,K\}\setminus\{3\}\) of
 size at least \((1/2-o(1))K\) whose associated characters
@@ -7333,7 +7433,7 @@ For each \(q\in\mathcal S_K\), choose one \(k(q)\le K\) with
 \(q\mid N(k(q))\). These parameters are distinct, because a
 value has at most one prime divisor greater than \(K+3\).
 The valuation at \(q\) is one, so
-Lemma~\ref{lemma-lem-tate-cyclic-character} gives \(q\mid f_{k(q)}\).
+Lemma~GRH-P094 gives \(q\mid f_{k(q)}\).
 For a different selected parameter \(k(q')\), the value
 \(N(k(q'))\) contains \(q'>K+3\) and therefore cannot also
 contain \(q\). Consequently \(q\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  f_{k(q')}\).
@@ -7343,12 +7443,14 @@ product to be zero modulo three. Doing this for every selected
 \(q\) proves independence. The parameter three cannot occur,
 since \(N(3)=27\) has no prime factor exceeding \(K+3\).
 The size assertion follows from
-Lemma~\ref{lemma-lem-tate-large-prime-norms}, and the conductor
+Lemma~GRH-P093, and the conductor
 bound follows from \(f_k\mid N(k)\le N(K)\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A private-prime menu of cubic parameters]
 \label{lemma-lem-tate-private-prime-menu}
+Here \(v_\ell\) is the exponent of \(\ell\) in an integer. Linear independence of cubic characters means that a product with exponents in \(\{0,1,2\}\) is principal only when all exponents vanish. The finite set described in this result is the private-prime menu.
+
 Let \(K\ge4\) be an integer and put \(N(k)=k^2+3k+9\).
 For each prime
 \[\ell\in(K+3,2K+3],\qquad \ell\equiv1\pmod3,\]
@@ -7412,9 +7514,11 @@ This proves independence. A character may have additional
 conductor primes; only the designated prime is private to it.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A small prime in a compatible negative coset]
 \label{lemma-lem-compatible-bad-coset}
-Assume A. Let \(Q\ge2\), let \(H\le(\mathbb Z/Q\mathbb Z)^*\)
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.Here \(H^\perp\) denotes the Dirichlet characters trivial on \(H\), and characters modulo \(Q\) vanish on nonunits.
+
+Use rational Dirichlet GRH. Let \(Q\ge2\), let \(H\le(\mathbb Z/Q\mathbb Z)^*\)
 have index \(I\), and let \(J\ge I\). For an absolute sufficiently
 large \(C\), the coset \((-1)H\) contains a prime in \((x/4,x]\), where
 \[x=CJ^2\log^2(2Q).\]
@@ -7425,7 +7529,7 @@ large \(C\), the coset \((-1)H\) contains a prime in \((x/4,x]\), where
 Extended by zero on nonunits, the coset indicator is
 \[1_{(-1)H}(n)=I^{-1}\sum_{\chi\in H^\perp}\chi(-1)\chi(n).\]
 Its coefficients are real, equal to \(1/I\) or \(-1/I\), and have
-absolute-value sum one. Lemma~\ref{lemma-lem-dirichlet-log-weight} gives
+absolute-value sum one. Lemma~GRH-P056 gives
 \[S(y):=\sum_{n\le y}\Lambda(n)1_{(-1)H}(n)\log(y/n)
        =y/I+O(\sqrt y\log(2Q)).\]
 The nonnegative logarithmic tent
@@ -7439,9 +7543,11 @@ At the stated \(x\), the main term is at least
 the prime contribution positive.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Hard inputs with no short auxiliary prime]
 \label{proposition-prop-auxiliary-lower-comparison}
-Assume A and fix an odd prime \(r\). There are arbitrarily large
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.A good auxiliary prime for \(p,r\) is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\).
+
+Using rational Dirichlet GRH, fix an odd prime \(r\). There are arbitrarily large
 primes \(p\equiv-1\pmod{r^2}\) with no good auxiliary prime at
 most \(B\), where
 \[B=\left(\frac{r-1}{2\log r}+o(1)\right)
@@ -7461,7 +7567,7 @@ every selected \(\ell\) describe a compatible coset \((-1)H\):
 every odd-order residue character takes value one at \(-1\).
 The Chinese remainder theorem gives the exact index
 \[I=\varphi(r^2)r^m.\]
-Lemma~\ref{lemma-lem-compatible-bad-coset}, with \(J=I\), supplies a
+Lemma~GRH-P076, with \(J=I\), supplies a
 prime \(p\in(x/4,x]\) satisfying these conditions, for
 \(x=CI^2\log^2(2Q)\). The fixed-progression prime number theorem
 and Chebyshev's bound give
@@ -7474,10 +7580,12 @@ Inverting this relation gives the asserted scale and shows
 congruence and oddness of \(r\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Simultaneous failure of the private-prime menu]
 \label{proposition-prop-private-tate-lower-comparison}
-Assume A. For every sufficiently large integer \(K\), the private-prime
-menu of Lemma~\ref{lemma-lem-tate-private-prime-menu} has a hard prime
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. For an integer \(k\ge1\), put \(N(k)=k^2+3k+9\) and \(h_k(Y)=Y^3-(k+3)Y^2+kY+1\). The root field of \(h_k\) is cyclic cubic; let \(\theta_k\) be either primitive order-three Dirichlet character cutting it out and let \(f_k\) be its conductor, so \(f_k\mid N(k)\).For each prime \(\ell\in(K+3,2K+3]\) with \(\ell\equiv1\pmod3\), choose the smaller nonnegative root \(k_\ell\) of \(N(k)\equiv0\pmod\ell\). The menu consists of these \(h_{k_\ell}\), with the independent cubic characters of GRH-P070. A hard cubic input is a prime \(p\equiv-1\pmod9\).
+
+Use rational Dirichlet GRH. For every sufficiently large integer \(K\), the private-prime
+menu defined above has a hard prime
 \(p\equiv-1\pmod9\) at which all its cubics split, with
 \[\log p=(\log3+o(1))K/\log K,
  \qquad
@@ -7490,7 +7598,7 @@ Let \(m\) be the menu size and \(Q\) nine times the least common
 multiple of its character conductors. The private conductor primes
 give the bad coset exact index \(I=6\cdot3^m\). It is compatible
 with \(p\equiv-1\pmod9\) because cubic characters take value one
-at \(-1\). Apply Lemma~\ref{lemma-lem-compatible-bad-coset} with \(J=I\).
+at \(-1\). Apply Lemma~GRH-P076 with \(J=I\).
 Since \(m=(1/2+o(1))K/\log K\) and \(\log Q\ll K\), its prime
 satisfies \(\log p=2m\log3+O(\log K)\), giving the formulas.
 For large \(K\), \(p>K^2+3K+9\), so the cubics are unramified.
@@ -7500,9 +7608,11 @@ here; the nontrivial-character alternative is precisely the latter.
 Thus all menu cubics split.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A lower obstruction for logarithmic cubic scans]
 \label{proposition-prop-full-tate-lower-comparison}
-Assume A. There are arbitrarily large hard primes \(p\) such that
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. For an integer \(k\ge1\), put \(N(k)=k^2+3k+9\) and \(h_k(Y)=Y^3-(k+3)Y^2+kY+1\). The root field of \(h_k\) is cyclic cubic; let \(\theta_k\) be either primitive order-three Dirichlet character cutting it out and let \(f_k\) be its conductor, so \(f_k\mid N(k)\).A hard cubic input is a prime \(p\equiv-1\pmod9\). Common triviality is imposed on the cubic reciprocity characters of \(k-3\zeta_3\), allowing a principal character, on a common modulus.
+
+Use rational Dirichlet GRH. There are arbitrarily large hard primes \(p\) such that
 every \(h_k\) with \(1\le k\le K\) splits over \(\mathbb F_p\), where
 \[K=\left(\frac1{2\log3}+o(1)\right)\log p.\]
 Thus scanning only \(1\le k\le c\log p\) fails for infinitely
@@ -7521,7 +7631,7 @@ independence assumption. For \(Q\) nine times the least common
 multiple of the conductors,
 \[\log Q\le\log9+\sum_{k\le K}\log N(k)\ll K\log(2K).\]
 Choose the explicit upper index \(J=6\cdot3^K\) in
-Lemma~\ref{lemma-lem-compatible-bad-coset}, whether or not \(I=J\).
+Lemma~GRH-P076, whether or not \(I=J\).
 The resulting prime satisfies
 \(\log p=2K\log3+O(\log K)\), and all these cubics split by
 the unramified residue-character criterion. The parameter intervals
@@ -7530,8 +7640,10 @@ When interpreted via elliptic curves, the singular parameter \(k=3\)
 can be omitted; it causes no difficulty for the polynomial statement.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Rational functions noncubic at every base-field argument]
 \label{proposition-prop-rational-noncube-family}
+Here \(D\) is a nonnegative degree bound, \(\operatorname{lc}\) is the leading coefficient, and a valid argument is one where the reduced rational function is defined and nonzero.
+
 Let \(p>3\) be prime with \(p\equiv2\pmod3\), and put \(q=p^2\).
 Let \(C=A/B\in\mathbb F_q(T)^*\), where \(A,B\) are relatively
 prime polynomials of degrees at most \(D\). Suppose
@@ -7601,8 +7713,10 @@ the converse, including possible cancelling zeros or poles in the
 displayed factorization.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Prime parameters of either cubic factorization type]
 \label{proposition-prop-prime-parameter-congruence}
+A cube and a noncube refer to the multiplicative cube subgroup of \(\mathbb F_{p^2}^\times\). A split cubic here has three distinct linear factors because the selected residues avoid its discriminant.
+
 Let \(p>3\) be prime with \(p\equiv-1\pmod9\) and put
 \[h_k(Y)=Y^3-(k+3)Y^2+kY+1.\]
 Let \(m\ge1\) be prime to \(p\), and let \((a,m)=1\).
@@ -7634,8 +7748,10 @@ it with \(k\equiv a\pmod m\) to give a reduced class modulo \(mp\).
 Dirichlet's theorem gives infinitely many primes in each class.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A cubic-character detection counterexample]
 \label{proposition-prop-parameter-character-counterexample}
+Here \(\zeta\) is a primitive complex cube root of unity, the Eisenstein norm is \(N(A+B\zeta)=A^2-AB+B^2\), and \(h_k(Y)=Y^3-(k+3)Y^2+kY+1\).
+
 A small prime detected by a cubic character associated with
 \(p-3\zeta\) need not supply an irreducible polynomial \(h_k\) modulo \(p\).
 For \(p=17\), the norm of \(17-3\zeta\) is the prime \(349\).
@@ -7655,8 +7771,10 @@ character modulo \(349\) therefore detects \(7\), but its detection
 does not imply that \(h_7\) is irreducible at the prescribed input.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A splitting obstruction to a p-maximal monogenic order]
 \label{proposition-prop-split-index-obstruction}
+Here \(\mathcal O_L\) is the maximal order of the number field and an integral primitive element means \(L=\mathbb Q(\alpha)\) with \(\alpha\in\mathcal O_L\).
+
 Let a number field \(L\) of degree \(N\) split completely at a prime
 \(p\), and suppose \(N>p\). For every integral primitive element
 \(\alpha\) of \(L\), the index \([\mathcal O_L:\mathbb Z[\alpha]]\)
@@ -7677,6 +7795,8 @@ surjective, contradicting this dimension bound.
 
 \begin{proposition}[A finite menu of cyclotomic candidates]
 \label{proposition-prop-fixed-cyclotomic-menu}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.
+
 Fix an odd prime \(r\), an integer \(a\ge2\), and finitely many nonzero
 elements \(\alpha_1,\ldots,\alpha_m\) of \(K=\mathbb Q(\zeta_r)\).
 There is a positive-density set of rational primes \(p\) such that
@@ -7728,6 +7848,8 @@ the \(r\)th roots adjoined to \(M\) reduce into that same
 
 \begin{proposition}[A finite menu of fixed polynomials]
 \label{proposition-prop-fixed-polynomial-menu}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Reduction of each rational polynomial is considered only away from the finite set of primes dividing its denominators, leading coefficient or discriminant.
+
 Fix an odd prime \(r\), an integer \(a\ge2\), and finitely many
 separable polynomials in \(\mathbb Q[X]\), each of positive odd
 degree at most \(r\).
@@ -7764,8 +7886,10 @@ exactly the linear factors of the reduction.
 Thus every polynomial in the menu has a root.
 \end{proof}
 
-\begin{proposition}[Global $r$-units have small Teichm\"uller projection]
+\begin{proposition}[Global $r$-units have small Teichmüller projection]
 \label{proposition-prop-global-unit-teich-barrier}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Here \(\omega_a(b)\) is the unique lift of \(b\) modulo \(r^a\) with multiplicative order dividing \(r-1\), and \(\Phi_r\) in the quotient means \(\Phi_r(T)\). A maximal Teichmüller unit has exact order \(r^a\) together with the displayed equivariance.
+
 Let \(r\) be an odd prime, \(K=\mathbb Q(\zeta_r)\), and
 \(u\in\mathcal O_K[1/r]^\times\).
 Let \(p\ne r\) be prime, put
@@ -7834,8 +7958,10 @@ the prime-to-\(r\) part. Hence \(u\) is an \(r\)th power in that
 component.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Semiprimitive Jacobi sums are rational]
 \label{proposition-prop-semiprimitive-jacobi}
+Here \(a,b\) are integers, the sum is a Jacobi sum, and \(\zeta_m\) in the proof is a primitive complex \(m\)th root of unity.
+
 Let \(q=p^{2j}\), where \(p\) is prime and \(j\ge1\), and let
 \(m>2\) divide \(p^j+1\). Let \(\chi\) be a multiplicative character
 of exact order \(m\) on \(\mathbb F_q^\times\).
@@ -7873,9 +7999,11 @@ The real number in question has absolute value \(Q\), so it is
 \((p)^j\) in either case.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A quadratic auxiliary prime avoiding conjugation]
 \label{lemma-lem-quadratic-cm-auxiliary}
-Assume rational Dirichlet GRH. Let \(p,r\) be distinct odd primes,
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md. Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.The symbol \((p/q)\) is the quadratic Legendre symbol for the odd prime \(q\).
+
+Use the rational Dirichlet GRH theorem. Let \(p,r\) be distinct odd primes,
 let \(d=\operatorname{ord}_r(p)\) be even, and put \(t=v_2(d)\).
 There is a prime \(q\notin\{2,p,r\}\) such that
 \[q\equiv1\pmod{2^{t+1}},\qquad
@@ -7903,7 +8031,7 @@ Exactly one is principal, with coefficient
 that no term involving \(\kappa\) is principal.
 
 The complex smoothed Dirichlet estimate of
-Lemma~\ref{lemma-lem-complex-dirichlet-tent} gives
+Lemma~GRH-P086 gives
 \[\sum_{m\leq x}\Lambda(m)\log(x/m)\,
  1_{m\equiv1\bmod M_2}
  \frac{\kappa_0(m)-\kappa(m)}2
@@ -7929,9 +8057,11 @@ The same order comparison excludes \(q=r\), the quadratic
 condition excludes \(q=p\), and the progression excludes \(q=2\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A Jacobi sum detects the real cyclotomic layer]
 \label{proposition-prop-jacobi-wild-subfield}
-Let \(p,r,d,a,q\) satisfy Lemma~\ref{lemma-lem-quadratic-cm-auxiliary},
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Let \(p,r\) be distinct odd primes, \(d=\operatorname{ord}_r(p)\) even, \(a=v_r(p^d-1)\) and \(t=v_2(d)\). Choose a prime \(q\notin\{2,p,r\}\) with \(q\equiv1\pmod{2^{t+1}}\) and \((p/q)=-1\), with \(q\ll d^2\log^2(2pd)\) as in GRH-P102. The order-\(M\) residue character is normalized by reduction of \(M\)th roots of unity at \(\mathfrak P\), and is zero at zero.
+
+For these \(p,r,d,a,q\),
 let \(2\leq b\leq a\), and put
 \[M=r^bq,\qquad K_M=\mathbb Q(\zeta_M),\qquad
  G=(\mathbb Z/M\mathbb Z)^\times,\qquad H=\langle p\rangle.\]
@@ -8024,9 +8154,11 @@ differ amounts to replacing \(J\) by a Galois conjugate.
 That conjugate distinguishes the given pair.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The cyclic sextic CM field and its discriminant]
 \label{lemma-cor-sextic-cm-field}
-For \(r=3\) and \(b=2\), the field cut out by \(\psi\) above is
+Let \(p>3\) be prime with \(p\equiv-1\pmod9\), and choose an odd prime \(q\notin\{3,p\}\) with \(q\equiv1\pmod4\) and \((p/q)=-1\). Let \(\nu\) be a primitive cubic character of conductor nine, let \(\chi_{-3}\) be the quadratic character of conductor three, and let \(\chi_q\) be the quadratic character modulo \(q\). The field cut out by \(\psi=\nu\chi_{-3}\chi_q\) is the fixed field of its kernel.
+
+The field cut out by this \(\psi\) is
 \[L=\mathbb Q(\zeta_9+\zeta_9^{-1})
        \mathbb Q(\sqrt{-3q}).\]
 It is cyclic of degree \(6\), \(p\) splits completely in it, and
@@ -8050,8 +8182,10 @@ part cannot cancel the tame quadratic part; at \(q\), the
 quadratic part is nontrivial. This proves the conductor list.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Explicit periods for a primitive sextic CM family]
 \label{proposition-prop-explicit-sextic-cm-periods}
+Here \(\mathcal H_3\) is the Siegel upper half-space of symmetric complex three-by-three matrices with positive-definite imaginary part, \(\preceq\) is the order on real symmetric matrices, and \(S^{-T}=(S^T)^{-1}\). A CM type is primitive when it is not induced from a proper CM subfield. For a theta level \(r\in\{2,4\}\) and \(a,b\in\{0,\ldots,r-1\}^3\), the theta coordinate is \(\vartheta[a/r,b/r](\tau,0)=\sum_{n\in\mathbb Z^3}\exp(\pi i(n+a/r)^T\tau(n+a/r)+2\pi i(n+a/r)^Tb/r)\). Its theta-null point \(T_r\) is the projective vector of these coordinates, and \(h\) denotes absolute logarithmic projective height.
+
 Let \(q\ne3\) be an odd prime with \(q\equiv1\pmod4\), put
 \(D=3q\), and let
 \[f(X)=X^3-3X+1,\quad R=\mathbb Q(\theta),\quad f(\theta)=0,
@@ -8176,10 +8310,14 @@ finite sum and its tail bound with a polynomial cost in
 suffices. No assumption about a nonzero theta constant is used.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Exact recognition of the sextic theta point]
 \label{proposition-prop-sextic-theta-recognition}
-Assume rational Dirichlet GRH, and use the notation of
-Proposition~\ref{proposition-prop-explicit-sextic-cm-periods}.
+Let \(q\ne3\) be an odd prime with \(q\equiv1\pmod4\), put \(D=3q\), \(f(X)=X^3-3X+1\), \(R=\mathbb Q(\theta)\) with \(f(\theta)=0\), \(s=\sqrt{-D}\) and \(L=R(s)\). For the three real roots \(\theta_i\) of \(f\), put \(S=(\theta_i^{j-1})_{1\le i,j\le3}\) and
+\[B_0=\begin{pmatrix}0&0&1\\0&1&0\\1&0&3\end{pmatrix},\qquad
+\tau=\tfrac12B_0^{-1}+\tfrac{i\sqrt D}{2}S^{-1}\operatorname{diag}(|f'(\theta_i)|)S^{-T}.\]
+The associated principally polarized abelian variety is \(\mathbb C^3/(\mathbb Z^3+\tau\mathbb Z^3)\), with primitive CM by \(\mathbb Z[\theta,(1+s)/2]\). Here \(S^{-T}=(S^T)^{-1}\). For a theta level \(r\in\{2,4\}\) and \(a,b\in\{0,\ldots,r-1\}^3\), the theta coordinate is \(\vartheta[a/r,b/r](\tau,0)=\sum_{n\in\mathbb Z^3}\exp(\pi i(n+a/r)^T\tau(n+a/r)+2\pi i(n+a/r)^Tb/r)\). Its theta-null point \(T_r\) is the projective vector of these coordinates, and \(h\) denotes absolute logarithmic projective height. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+Use the rational Dirichlet GRH theorem and the explicit sextic CM data above.
 Fix \(r\in\{2,4\}\). Let
 \(T_r\in\mathbb P^{r^6-1}(\overline{\mathbb Q})\) be the theta-null point
 with coordinates
@@ -8307,14 +8445,19 @@ coefficient sizes are polynomial in these degree and height bounds.
 This proves the cost assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Unconditional recognition with a polynomial theta-height bound]
 \label{proposition-prop-unconditional-cm-recognition}
-For the sextic family of Proposition~\ref{proposition-prop-explicit-sextic-cm-periods},
+Let \(q\ne3\) be an odd prime with \(q\equiv1\pmod4\), put \(D=3q\), \(f(X)=X^3-3X+1\), \(R=\mathbb Q(\theta)\) with \(f(\theta)=0\), \(s=\sqrt{-D}\) and \(L=R(s)\). For the three real roots \(\theta_i\) of \(f\), put \(S=(\theta_i^{j-1})_{1\le i,j\le3}\) and
+\[B_0=\begin{pmatrix}0&0&1\\0&1&0\\1&0&3\end{pmatrix},\qquad
+\tau=\tfrac12B_0^{-1}+\tfrac{i\sqrt D}{2}S^{-1}\operatorname{diag}(|f'(\theta_i)|)S^{-T}.\]
+The associated principally polarized abelian variety is \(\mathbb C^3/(\mathbb Z^3+\tau\mathbb Z^3)\), with primitive CM by \(\mathbb Z[\theta,(1+s)/2]\). Here \(S^{-T}=(S^T)^{-1}\). For a theta level \(r\in\{2,4\}\) and \(a,b\in\{0,\ldots,r-1\}^3\), the theta coordinate is \(\vartheta[a/r,b/r](\tau,0)=\sum_{n\in\mathbb Z^3}\exp(\pi i(n+a/r)^T\tau(n+a/r)+2\pi i(n+a/r)^Tb/r)\). Its theta-null point \(T_r\) is the projective vector of these coordinates, and \(h\) denotes absolute logarithmic projective height. The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
+For the explicit sextic family above,
 exact algebraic recognition of its fixed-level theta point has
 deterministic cost polynomial in the numerical auxiliary prime \(q\)
 without any Riemann-hypothesis assumption. A sufficient unconditional
 height bound is \(h(T_4)\le Cq^3\). The sharper logarithmic height
-bound in Proposition~\ref{proposition-prop-sextic-theta-recognition} uses \(A\).
+bound in GRH-P115 uses the rational Dirichlet GRH theorem.
 \end{proposition}
 
 
@@ -8332,15 +8475,17 @@ analytic estimates; it assumes no zero hypothesis. The degree-three
 lattice isogeny and its reverse change the height by a constant.
 Pazuki's fixed-level comparison gives \(h(T_4)\le Cq^3\).
 The orbit degree and certified theta approximation in
-Proposition~\ref{proposition-prop-sextic-theta-recognition} are unconditional.
+Proposition~GRH-P115 are unconditional.
 Replacing its logarithmic height bound by \(Cq^3\) leaves the
 minimal-polynomial coefficient length, recognition precision, and
 all algebraic-number operations polynomial in \(q\). This proves
 the assertion.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A basis for a rank-one module over a product algebra]
 \label{lemma-lem-kummer-rank-one-patching}
+A finite étale algebra over \(\mathbb F_p\) is a finite product of finite fields, represented here by multiplication data. A rank-one module means rank one on every field component; its action and generators are part of the explicit input. The polynomial bound is in the dimensions and number of supplied generators.
+
 Let \(B\) be an explicitly presented finite étale algebra over
 \(\mathbb F_p\), and let \(M\) be an explicitly presented
 \(B\)-module of rank one, with specified generators
@@ -8375,8 +8520,10 @@ generated by the \(c_i\) onto the submodule generated by the
 \(x_i\), so that ideal is \(B\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Simultaneous projective reduction at every prime above p]
 \label{proposition-prop-kummer-simultaneous-projective-reduction}
+For a finite place \(v\) above \(p\), \(\kappa(v)\) is its residue field. Projective reduction first scales the homogeneous coordinates so their minimum v-adic valuation is zero, then reduces their residues; it is independent of that common scaling.
+
 Let a number field \(K\) be given by an irreducible rational
 polynomial or an explicit rational multiplication table. Given a
 rational prime \(p\) and explicit coordinates of a point
@@ -8439,7 +8586,7 @@ discrete valuation ring \(O_v\). Therefore
 \[M\otimes_B\kappa(v)=I_v/\mathfrak m_vI_v\]
 has dimension one over \(\kappa(v)\). Thus \(M\) has rank
 one over \(B\), and the images \(x_i\) of \(\beta_i\)
-generate it. Apply Lemma~\ref{lemma-lem-kummer-rank-one-patching} to
+generate it. Apply Lemma~GRH-P105 to
 obtain \(w\) and coordinates \(x_i=c_iw\).
 
 To verify the reduction, choose any lift \(\widetilde w\in I\)
@@ -8470,15 +8617,17 @@ of a common local factor. The output has at most \(n^3\)
 multiplication constants and \((m+1)n\) coordinate entries.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Odd-prime good reduction of a marked CM theta point]
 \label{proposition-prop-kummer-integral-cm-theta}
+Put \(\delta=(16,16,16)\). The scheme \(U_\delta\) is Mumford's open theta-null moduli space in \(\mathbb P^{4095}\) for abelian threefolds with a rigidified totally symmetric ample line bundle of polarization type \(\delta\) and a symmetric theta structure. Such a structure identifies the theta group with the standard Heisenberg extension whose finite quotient is \((\mathbb Z/16\mathbb Z)^3\times\mu_{16}^3\). The universal family carries that line bundle and marking. Normalized projective reduction divides local homogeneous coordinates by their common minimal valuation before reducing.
+
 Let \(H\) be a number field and let \(u\in U_\delta(H)\).
 Assume that its associated abelian variety has geometric complex
 multiplication. At every finite place \(v\) of \(H\) of odd
 residue characteristic, the normalized projective reduction of
 the theta-null point \(u\) belongs to \(U_\delta\).
 In particular, if the coordinates of \(u\) are given explicitly,
-Proposition~\ref{proposition-prop-kummer-simultaneous-projective-reduction}
+Proposition~GRH-P106
 computes, deterministically in polynomial bit time, a point of
 \(U_\delta\) over
 \[B=\prod_{v\mid p}\kappa(v)\]
@@ -8569,8 +8718,10 @@ algorithm gives coordinates over \(B\) whose component at every
 \(B\)-point factors through this open, proving the final claim.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A finite Fourier change to the standard theta marking]
 \label{lemma-lem-theta-fixed-fourier}
+For a symmetric \(g\)-by-\(g\) complex matrix \(\tau\) with positive-definite imaginary part, use \(\theta[a,b](\tau,z)=\sum_{k\in\mathbb Z^g}\exp(\pi i(k+a)^T\tau(k+a)+2\pi i(k+a)^T(z+b))\). All dot products below are the ordinary coordinate pairings, and sums modulo \(r\) range over \((\mathbb Z/r\mathbb Z)^g\).
+
 Fix an even positive integer \(r\), put \(n=r^2\), and let
 \(\tau\) be a point of the Siegel upper half space of degree \(g\).
 For \(A,B\in(\mathbb Z/r\mathbb Z)^g\), represented by vectors with
@@ -8610,8 +8761,10 @@ Mumford's type-\((n,\ldots,n)\) marking, rather than merely a projective
 coordinate change with an unspecified moduli interpretation.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A fixed arithmetic atlas from a valid level-sixteen theta point]
 \label{proposition-prop-fixed-theta-complete-atlas}
+Put \(\delta=(16,16,16)\). The scheme \(U_\delta\) is Mumford's open theta-null moduli space in \(\mathbb P^{4095}\) for abelian threefolds with a rigidified totally symmetric ample line bundle of polarization type \(\delta\) and a symmetric theta structure. Such a structure identifies the theta group with the standard Heisenberg extension whose finite quotient is \((\mathbb Z/16\mathbb Z)^3\times\mu_{16}^3\). The universal family carries that line bundle and marking. Normalized projective reduction divides local homogeneous coordinates by their common minimal valuation before reducing.For a projective variety an addition law is a tuple of bihomogeneous polynomials giving the group sum wherever the tuple is nonzero; complete means these domains cover every geometric pair. A finite étale algebra is a finite product of finite fields supplied by multiplication data.
+
 Fix \(g=3\) and \(n=8\). Let \(k\) be a field of characteristic
 different from two. Suppose a projective vector
 \[v=(v_a)_{a\in(\mathbb Z/2n\mathbb Z)^g}\]
@@ -8725,7 +8878,7 @@ All matrices have sizes depending only on \(g,n\): here
 diagonal entry of \(P\) require only arithmetic and zero tests.
 Over a finite étale algebra, perform these operations with the
 structure-constant simulation of
-Proposition~\ref{proposition-prop-structure-etale-simulation}. Split when a pivot
+Proposition~GRH-P108. Split when a pivot
 is zero on some components and nonzero on others, and invert it only
 on the latter factors. Surjectivity and the rank-one identity hold on
 every geometric component, so all branches terminate with the stated
@@ -8734,15 +8887,17 @@ arithmetic has polynomial bit cost. No search through the elements of
 a component field occurs.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A CM Frobenius polynomial yields a cubic-layer root]
 \label{proposition-prop-sextic-cm-output}
+The specified primitive CM type sends the three real roots \(\theta_i\) of \(X^3-3X+1\) to themselves and sends \(\sqrt{-3q}\) at the ith embedding to \(\operatorname{sign}(3\theta_i^2-3)\,i\sqrt{3q}\). Its order is \(\mathbb Z[\theta,(1+\sqrt{-3q})/2]\). Here \(v_3\) denotes 3-adic valuation and the given Frobenius polynomial is for the \(p^e\)-power Frobenius.
+
 Let \(p>3\) be prime with \(p\equiv-1\pmod9\), and let
 \(q\notin\{2,3,p\}\) be prime with
 \(q\equiv1\pmod4\) and \((p/q)=-1\).
 Put \(R=\mathbb Q(\theta)\), \(\theta^3-3\theta+1=0\),
 and \(L=R(\sqrt{-3q})\).
 Suppose a principally polarized abelian threefold of the primitive
-CM type in Proposition~\ref{proposition-prop-explicit-sextic-cm-periods}
+CM type specified above
 has been reduced with good reduction to a field \(\mathbb F_{p^e}\),
 and that its Frobenius characteristic polynomial is given.
 Then one can deterministically find a root of
@@ -8827,11 +8982,12 @@ square-root computations have the claimed polynomial cost.
 If \(v_3(p+1)=2\), then \(v_3(p^2-1)=2\), proving the last claim.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A residue map for a fixed totally real Galois field]
 \label{proposition-prop-fixed-real-residue}
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.
+
 Fix a totally real Galois number field \(K/\mathbb Q\) of degree \(m\geq3\),
-with an integral basis and its multiplication table. Assume the Riemann
-hypothesis for all Dirichlet \(L\)-functions over \(\mathbb Q\). There is a
+with an integral basis and its multiplication table. Use the rational Dirichlet GRH theorem. There is a
 deterministic algorithm which, on a prime \(p\) splitting completely in \(K\),
 constructs a ring homomorphism
 \[\lambda:\mathcal O_K\longrightarrow\mathbb F_p\]
@@ -9139,11 +9295,13 @@ fixed finite multiplication-table algebra finds one. This completes the
 proof.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A degree barrier for realizing a real cyclotomic layer]
 \label{proposition-prop-bounded-degree-wild-containment}
 \emph{In its source, before it:} The constants in this section depend on the fixed parameters; their dependence is displayed sufficiently to distinguish this result from a polynomial bound uniform in the cyclotomic degree.
 
-Let \(R_b\) be as above. If \(R_b\) is contained in the
+Fix an odd prime \(r\) and an integer \(b\ge2\). Let \(R_b\) be the unique subfield of \(\mathbb Q(\zeta_{r^b})\) of degree \(r^{b-1}\) over \(\mathbb Q\); it is cyclic. A CM field is a totally imaginary quadratic extension of a totally real field.
+
+For this \(R_b\), If \(R_b\) is contained in the
 compositum of finitely many number fields, each of degree at
 most \(D\), then \(D\geq r^{b-1}\).
 If all the fields are abelian CM fields of degree at most
@@ -9172,8 +9330,10 @@ be divisible by \(r^{b-1}\). That degree is even, and thus
 at least \(2r^{b-1}\), proving the second assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Successive three-power roots and their trace cubics]
 \label{proposition-prop-kummer-trace-cubic-lift}
+Here \(p\) is prime, \(v_3\) is 3-adic valuation, and the quadratic extension is given by an explicit presentation. The known prime-field nonsquare \(-3\) permits deterministic extraction of promised square roots.
+
 Let \(p>3\), \(p\equiv-1\pmod9\), and
 \(a=v_3(p+1)\). Suppose \(z_b\in\mathbb F_{p^2}\) has
 exact order \(3^b\), with \(2\le b\le a\), and put
@@ -9205,7 +9365,9 @@ order \(3^{a+1}\) in \(\mathbb F_{p^2}\), a contradiction.
 
 \begin{remark}[Statement; no proof was located in the run's text: Every fixed three-power stratum]
 \label{theorem-thm-kummer-fixed-three-power-stratum}
-Fix \(b\ge2\). Under rational Dirichlet GRH, there is an
+The symbol A denotes rational Dirichlet GRH, used here as the theorem of Alpöge (2026), https://alpo.ge/remark.pdf, in the scope of plan/RH\_STATUS.md.Here \(v_3\) denotes 3-adic valuation and the quadratic extension is supplied by an irreducible polynomial and polynomial-basis arithmetic.
+
+Fix \(b\ge2\). Using the rational Dirichlet GRH theorem, there is an
 effective deterministic algorithm which, given a prime
 \(p\equiv-1\pmod{3^b}\), constructs an element of exact order
 \(3^b\) in any presented quadratic extension of
@@ -9218,8 +9380,10 @@ as \(b\) varies is asserted.
 \end{remark}
 
 
-\begin{proposition}
+\begin{proposition}[A bound on reductions of higher cyclotomic 3-units]
 \label{proposition-prop-kummer-cyclotomic-three-unit-bound}
+Here \(p\) is prime, \(v_3\) is 3-adic valuation, and the three-primary part of a finite-field unit is its projection to the Sylow 3-subgroup. The inequalities \(2\le b\le v_3(p+1)\) imply \(p\equiv-1\pmod{3^b}\).
+
 Let \(2\le b\le a=v_3(p+1)\), with \(p>3\), and set
 \(K_b=\mathbb Q(\zeta_{3^b})\). The reduction of every
 \(v\in\mathcal O_{K_b}[1/3]^\times\) at a prime over
@@ -9240,8 +9404,10 @@ is therefore the square of that of \(v\); squaring preserves
 its order, which is at most \(3^b\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Fixed CM data can have only two-power residue degrees]
 \label{proposition-prop-kummer-fixed-cm-data-collapse}
+All coefficients, torsion levels and endomorphism data in this statement are fixed before the prime varies. Reduction omits the finitely many primes ramified in the common data field or dividing a denominator. The notation \(v_3\) is 3-adic valuation.
+
 Fix distinct primes \(q_i\equiv1\pmod4\), \(q_i\ne3\),
 and put \(R=\mathbb Q(\zeta_9+\zeta_9^{-1})\) and
 \(L_i=R(\sqrt{-3q_i})\). For each \(i\), fix algebraic
@@ -9303,9 +9469,11 @@ two-power degree, and the same holds for subfields. This proves
 the assertion for the stated finite-algebra operations.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The original CM Frobenius and its even residue degree]
 \label{lemma-lem-kummer-unpowered-cm-frobenius}
-In Proposition~\ref{proposition-prop-sextic-cm-output}, the original
+Let \(p>3\) be prime with \(p\equiv-1\pmod9\) and let \(q\notin\{2,3,p\}\) be prime with \(q\equiv1\pmod4\) and \((p/q)=-1\). Put \(L=\mathbb Q(\theta,\sqrt{-3q})\), \(\theta^3-3\theta+1=0\). Consider a good reduction over \(\mathbb F_{p^e}\) of the primitive sextic CM type with signs \(\operatorname{sign}(3\theta_i^2-3)\) at its three real embeddings. Its \(p^e\)-Frobenius is \(F\), and GRH-P113 proves \(F^6=\pi\in L\) with \(\mathbb Q(\pi)=L\).
+
+In this setup, the original
 \(p^e\)-Frobenius \(F\) already belongs to the embedded
 CM field \(L\). Its degree over \(\mathbb Q\) is six,
 and \(e\) is even.
@@ -9324,8 +9492,10 @@ Reducing \(F\overline F=p^e\) at that prime gives
 \(1=(-1)^e\), so \(e\) is even.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Residue degrees of radicals at a negative cyclotomic prime]
 \label{lemma-lem-kummer-split-field-radicals}
+Here \(a\ge1\) is an integer, \(p\) is a rational prime, and the roots of unity and conjugate radicals are taken in a fixed algebraic closure. Residue degrees refer to the unramified degrees of the local completions; ramification is allowed.
+
 Let a number field \(L\) split completely at a prime
 \(p\equiv-1\pmod{3^a}\). If \(1\le k\le a\), then
 adjoining \(3^k\)-th roots of finitely many elements of
@@ -9350,8 +9520,10 @@ has residue degree two, proving the claim for all subfields
 and finite composita in question.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Frobenius orbit counts on the sextic local torsion module]
 \label{proposition-prop-kummer-cm-torsion-counts}
+Use the sextic CM field \(L=\mathbb Q(\theta,\delta)\), where \(\theta^3-3\theta+1=0\), \(\delta^2=-3q\), and \(q\ne3\) is prime with \(q\equiv1\pmod4\). Its local maximal order \(O=\mathcal O_L\otimes\mathbb Z_3\) is a discrete valuation ring with residue field \(\mathbb F_3\), uniformizer \(\lambda=\delta/(\theta-2)\) and \(v_\lambda(3)=6\). The normalized valuation has \(v_\lambda(\lambda)=1\). All torsion modules considered over finite fields have characteristic different from three.Let \(h\ge1\) and let the indicated multiplication act on the additive finite module \(O/(\lambda^h)\). Orbit counts mean numbers of distinct Frobenius cycles of the specified lengths.
+
 Suppose Frobenius acts on \(O/(\lambda^h)\) by multiplication
 by \(\epsilon u\), where \(\epsilon\in\{1,-1\}\) and
 \(u\equiv1\pmod\lambda\). Put
@@ -9383,8 +9555,10 @@ Consequently \(t_{j-1}-j\ge t_0+j-2\), proving the
 necessity and the asserted converse.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[An invariant torsion quotient gives a cubic field exactly at a noncube unit]
 \label{proposition-prop-kummer-cm-unit-quotient}
+Use the sextic CM field \(L=\mathbb Q(\theta,\delta)\), where \(\theta^3-3\theta+1=0\), \(\delta^2=-3q\), and \(q\ne3\) is prime with \(q\equiv1\pmod4\). Its local maximal order \(O=\mathcal O_L\otimes\mathbb Z_3\) is a discrete valuation ring with residue field \(\mathbb F_3\), uniformizer \(\lambda=\delta/(\theta-2)\) and \(v_\lambda(3)=6\). The normalized valuation has \(v_\lambda(\lambda)=1\). All torsion modules considered over finite fields have characteristic different from three.The primitive torsion points are the generators of the cyclic module \(O/(\lambda^h)\) and form a torsor under its unit group. Their coordinate algebra is the finite étale algebra with those geometric points. The endomorphism action on that algebra is part of the input.
+
 Let a presented finite field \(k_0\), a fixed cyclic CM torsion
 module \(O/(\lambda^h)\), and its integral CM action be
 explicitly given. Put \(U_h=(O/(\lambda^h))^\times\),
@@ -9410,15 +9584,16 @@ of \(g-1\) for the given permutations \(g\in H\).
 No torsion point or residue-field component is selected.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The product-order torsion obstruction and its remaining unit test]
 \label{proposition-prop-kummer-original-cm-depth}
+Use the sextic CM field \(L=\mathbb Q(\theta,\delta)\), where \(\theta^3-3\theta+1=0\), \(\delta^2=-3q\), and \(q\ne3\) is prime with \(q\equiv1\pmod4\). Its local maximal order \(O=\mathcal O_L\otimes\mathbb Z_3\) is a discrete valuation ring with residue field \(\mathbb F_3\), uniformizer \(\lambda=\delta/(\theta-2)\) and \(v_\lambda(3)=6\). The normalized valuation has \(v_\lambda(\lambda)=1\). All torsion modules considered over finite fields have characteristic different from three.Assume the target prime \(p>3\) satisfies \(p\equiv-1\pmod9\), with \(q\ne p\) and \((p/q)=-1\). The model has the primitive CM type specified by the signs of \(3\theta_i^2-3\) at the real roots. Its good reduction has Frobenius \(F\in L\) and even residue degree \(e\) as in GRH-P133. The invariant-unit quotient test means the index-three quotient of the primitive torsion algebra in GRH-P136.
+
 Consider the specific sextic CM model with period lattice
 \[\mathcal O=\mathbb Z[\theta,(1+\delta)/2],\qquad
  \theta^3-3\theta+1=0,\quad\delta^2=-3q,\]
 and a good ordinary reduction at the target prime \(p\).
 Let \(F\in L=\mathbb Q(\theta,\delta)\) be its
-\(p^e\)-Frobenius as in
-Lemma~\ref{lemma-lem-kummer-unpowered-cm-frobenius}.
+\(p^e\)-Frobenius as specified above.
 With \(\lambda=\delta/(\theta-2)\) and
 \(O=\mathcal O_L\otimes\mathbb Z_3\), one has
 \[\mathcal O\otimes\mathbb Z_3=\mathbb Z_3+\lambda^2O,
@@ -9474,7 +9649,7 @@ six. Thus its normalized depth is at least two.
 An isogeny over the residue field does not change the element \(F\) of the rational
 CM algebra. If its field of definition is enlarged, Frobenius becomes
 a positive power of \(F\), whose normalized depth is still at least two. On a saturated local lattice the orbit-count
-formula in Proposition~\ref{proposition-prop-kummer-cm-torsion-counts}
+formula in Proposition~GRH-P135
 therefore excludes a count prime to three at every
 three-divisible orbit length. This assertion is about that
 full-order module; the original module
@@ -9495,11 +9670,13 @@ this ring are precisely
                                    \ c\in\mathbb F_3\},\]
 by the characteristic-three binomial identity. The unit is
 therefore a noncube exactly when \(c_5\ne0\), and
-Proposition~\ref{proposition-prop-kummer-cm-unit-quotient} applies.
+Proposition~GRH-P136 applies.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Maximal and product-order three-parts in the sextic CM family]
 \label{proposition-prop-kummer-varying-q-classnumber}
+Here \(h\) denotes the maximal-order ideal class number, \(\theta=\zeta_9+\zeta_9^{-1}\) satisfies \(\theta^3-3\theta+1=0\), and \(\operatorname{Pic}(\mathcal O)\) is the group of invertible ideal classes of the indicated nonmaximal order.
+
 Let \(q\equiv1\pmod4\) be prime, \(q\ne3\), and put
 \(E=\mathbb Q(\sqrt{-3q})\),
 \(R=\mathbb Q(\zeta_9+\zeta_9^{-1})\), and \(L=ER\).
@@ -9553,8 +9730,10 @@ ring is \(\mathbb Z[\theta]\subset\mathcal O\).
 The exact sequence now gives the asserted factor three.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Adjacent cyclotomic levels and their split coefficient algebra]
 \label{proposition-prop-sparse-wild-coefficient-algebra}
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Here \(\omega_j(c)\) is the lift of \(c\in(\mathbb Z/r\mathbb Z)^\times\) modulo \(r^j\) with order dividing \(r-1\). The superscript \(H\) denotes the subalgebra fixed by the indicated tame group.
+
 Let \(p\ne r\) be primes with \(r\) odd, and put
 \(d=\operatorname{ord}_r(p)\), \(a=v_r(p^d-1)\), and
 \(g=r^{a-1}\). For \(j=a,a+1\), write
@@ -9593,14 +9772,16 @@ permutes the factors of the displayed polynomial, proving
 the coefficient assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[A maximal cyclotomic root is equivalent to one consistent residue evaluation]
 \label{proposition-prop-succinct-selector-teich-correspondence}
-Use \(A,C_a,g\) as above and put
+Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer.Let \(p\ne r\) be primes with \(r\) odd, \(d=\operatorname{ord}_r(p)\), \(a=v_r(p^d-1)\) and \(g=r^{a-1}\). Put \(C_a=\mathbb F_p[X_a]/\Phi_{r^a}(X_a)\), let \(H=(\mathbb Z/r\mathbb Z)^\times\) act through \(X_a\mapsto X_a^{\omega_a(c)}\), and set \(A=C_a^H\simeq\mathbb F_p^g\). The tame lift \(\omega_a(c)\) has order dividing \(r-1\) and reduces to \(c\); on \(D\) write \(\sigma_c(Z)=Z^c\). Invariant circuits are arithmetic circuits in \(X_a\) whose value belongs to \(A\).
+
+For these \(A,C_a,g\), put
 \(D=\mathbb F_p[Z]/\Phi_r(Z)\). There is a natural bijection
 between unital \(\mathbb F_p\)-algebra homomorphisms
 \(\rho:A\to\mathbb F_p\) and elements \(U\in D\) satisfying
 \[U^g=Z,\qquad U^{r^a}=1,
- \qquad \sigma_c(U)=U^{\omega_a(c)}\quad(c\bmod r).\]
+ \qquad \sigma_c(U)=U^{\omega_a(c)}\quad(c\in(\mathbb Z/r\mathbb Z)^\times).\]
 From such a \(U\), evaluation of an invariant arithmetic
 circuit in \(C_a\) under its corresponding \(\rho\) costs
 polynomial time in the circuit size, \(r\), and \(\log p\).
@@ -9651,17 +9832,40 @@ equivariance, so its scalar coefficient gives the value of
 \(\rho\). The asserted bounds follow.
 \end{proof}
 
-\section{Giuga agoh: research}
-\label{section-giuga-agoh-research-3}
+\section{Relaxed Giuga prime-set witnesses and verification records}
+\label{section-relaxed-giuga-prime-set-witnesses-and-ve-3}
 
-\section{Size and counting bounds for Giuga–Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski}
-\label{section-size-and-counting-bounds-for-giuga-agoh--4}
+\noindent
+Results library, Chapter 93. The numerical witnesses in 93.1 and 93.3 test necessary conditions used in finite Giuga–Agoh searches; they are not counterexamples to the conjecture. This chapter continues the prime-support bounds and witness analysis in chapters 87 and 91. The source supplies a truncated verification fragment and a repeated assertion, so missing witness definitions and certificate inputs are recorded explicitly. The index row 93.2 contains no result.
 
-\begin{remark}[Statement; no proof was located in the run's text]
-\label{theorem-thm-giuga-size}
-Every \(n\in\mathcal C\) has \(n>10^{43750}\) and \(P(n)>475000\).
-\end{remark}
+\begin{example}[A relaxed prime-set witness at cutoff 321169]
+\label{example-bounds-witness321169-relaxed}
+For a finite set of primes \(P\), write \(\sigma(P)=\sum_{p\in P}p^{-1}\), \(n_P=\prod_{p\in P}p\), and call \(P\) normal when \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  q-1\) for distinct \(p,q\in P\). A cofactor residue at \(p\in P\) means \((n_P/p)\bmod p\); scaled excess here means \(\lfloor10^{18}(\sigma(P)-1)\rfloor\). For \(J\), the corresponding scaled excess is 10248978785746. Its cofactors at 5, 7 and 13 are all 1, its product is 1 modulo 12, and the same congruence and cardinality tests pass. However, \(\sigma(J)-1>1/321169\), so it fails strict deletion minimality. It therefore witnesses an actual gate of the forest relaxation used in the theorem, which omits deletion minimality. It is not a counterexample and is not claimed to meet every seven-rule condition. The next mathematical step is to add the necessary reciprocal upper bound, or more primewise cofactor conditions. The finite-cutoff result still gives no global finiteness or nonexistence theorem.
+\end{example}
 
+
+\noindent
+\textit{Argument.} \texttt{for\ name,deleted,added,minimal,cofactors\ in\ specs:}
+\texttt{\ assert\ deleted\ in\ g\ and\ not\ (g\ \&\ added)}
+\texttt{\ v=sorted((g-\{deleted\})\textbar{}added)}
+\texttt{\ assert\ len(v)==8138\ and\ 3\ not\ in\ v\ and\ set(v)\textless{}=prime\_set}
+\texttt{\ assert\ not\ bc.graph\_edges(v),\ ’Normality\ must\ hold\ in\ the\ full\ graph’}
+\texttt{\ total=sum((F(1,p)\ for\ p\ in\ v),F(0))}
+\texttt{\ n=prod(v);r3=sum(p\%4==3\ for\ p\ in\ v)}
+\texttt{\ assert\ total\textgreater{}1\ and\ (total\textless{}1+F(1,max(v)))==minimal}
+\texttt{\ assert\ r3==4032\ and\ sum(v)\%8==(1+n)\%8\ and\ n\%12==1}
+\texttt{\ for\ p,residue\ in\ cofactors.items():assert\ (n//p)\%p==residue}
+\texttt{\ if\ minimal:}
+\texttt{\ assert\ (n-5)\%(25*4)==0\ and\ (n-7)\%(49*6)==0}
+\texttt{\ assert\ (n-13)\%(169*12)!=0}
+\texttt{\ witnesses.append(\{’name’:name,’delete\_from\_greedy’:deleted,’add’:sorted(added),}
+\texttt{\ ’cardinality’:len(v),’maximum’:max(v),’normal’:True,}
+\texttt{\ ’reciprocal\_excess\_floor\_scaled\_10e18’:bc.floor\_frac((total-1)*10**18),}
+\texttt{\ ’strict\_single\_deletion\_minimal’:minimal,’primes\_3\_mod\_4’:r3,}
+\texttt{\ ’sum\_mod8’:sum(v)\%8,’product\_mod8’:n\%8,’product\_mod12’:n\%12,}
+\texttt{\ ’cofactor\_residues’:cofactors,}
+\texttt{\ ’prime\_sha256’:hashlib.sha256(’,’.join(map(str,v)).encode()).hexdigest()\})}
+\texttt{\ print(json.dumps(\{’cutoff’:321169,’noncritical\_cases’:results,}
 
 \bibliography{results-algorithms-number-theory}
 \bibliographystyle{amsalpha}

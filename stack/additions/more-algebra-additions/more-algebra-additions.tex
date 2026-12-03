@@ -24,16 +24,21 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{more-algebra-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 35 of them, from 14 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{more-algebra-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 29 of them, from 13 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
 \section{Cohen lifting for Grothendieck's adic algebras and Deligne's algebraic extensions}
 \label{section-cohen-lifting-for-grothendieck-s-adic-al-1}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 706. This chapter supplies two parts of the Cohen-lifting framework: polynomial presentations of algebraic field extensions and nilpotent lifting of topological module projectivity. The triangular theorem (thm:triangular) permits arbitrary polynomial lifts over an Artinian local base, including lifts which introduce later variables, and proves freeness without a finite-rank restriction. The formalproj and strictproj lemmas lift module projectivity across a square-zero ideal, with completeness required for the strict version. Their arguments use Artin–Rees, projective-module lifting, and field-extension constructions organized in the Stacks Project (2026), especially the chapters Fields, Commutative Algebra, and More on Algebra. Chapter 0707 develops the Noetherian adic presentation and complete algebraic-extension results, while chapter 0767 gives related pro-Tor comparison and residue-field lifting.
+
+\begin{lemma}[Formal projectivity across a square-zero ideal]
 \label{lemma-lem-formalproj}
 \emph{In its source, before it:} All rings in this paper are commutative with identity.
 
-Let \(A\) be noetherian, \(I^2=0\), and \(B\) a noetherian flat \(A\)-algebra endowed with the \(Q\)-adic topology for an ideal \(Q\). If \(B/IB\) is formally projective over \(A/I\) for its quotient topology, then \(B\) is formally projective over \(A\).
+A linearly topologized \(R\)-module \(V\) is formally projective if every continuous \(R\)-linear map \(V\to N\) to a discrete \(R\)-module lifts to a continuous \(R\)-linear map \(V\to M\) along every surjective \(R\)-linear map \(M\to N\) of discrete modules. Thus formal projectivity here is a property of the topological module.
+
+Let \(A\) be a noetherian ring, let \(I\subseteq A\) be an ideal with \(I^2=0\), and let \(B\) be a noetherian flat \(A\)-algebra endowed with the \(Q\)-adic topology for an ideal \(Q\subseteq B\). The quotient topology on \(B/IB\) has the neighborhoods \((Q^n+IB)/IB\) of zero. If \(B/IB\) is formally projective as a topological \(A/I\)-module for this quotient topology, then \(B\) is formally projective as a topological \(A\)-module for its \(Q\)-adic topology.
 \end{lemma}
 
 
@@ -55,11 +60,12 @@ Thus the transition map in the Tor system is zero after increasing the index by 
 For arbitrary \(M\), both \(IM\) and \(M/IM\) are killed by \(I\). The long exact Ext sequence, followed by the exact filtered colimit, now proves \(T_B^1(M)=0\). This is formal projectivity of \(B\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Lifting strict formal projectivity through a square-zero ideal]
 \label{lemma-lem-strictproj}
 \emph{In its source, before it:} All rings in this paper are commutative with identity.
 
-In Lemma~\ref{lemma-lem-formalproj}, suppose \(B\) is complete and separated for the \(Q\)-adic topology. If \(B/IB\) is strictly formally projective over \(A/I\), then \(B\) is strictly formally projective over \(A\).
+Let \(A\) be a commutative noetherian ring, let \(I\subset A\) be an ideal with \(I^2=0\), and let \(B\) be a commutative noetherian flat \(A\)-algebra. Fix an ideal \(Q\subset B\) and suppose that \(B\) is complete and separated for its \(Q\)-adic topology, so the natural map \(B\to\varprojlim_n B/Q^n\) is an isomorphism. Put \(B_0=B/IB\) and give it the quotient topology, equivalently the \(J\)-adic topology for \(J=QB_0\).
+A linearly topologized \(R\)-module \(M\) is called strictly formally projective here if it has a cofinal basis of open \(R\)-submodules \(V\) for which \(M/V\) is a projective \(R\)-module; these projective quotients need not be finitely generated. If \(B_0\) is strictly formally projective as a topological \(A/I\)-module, then \(B\) is strictly formally projective as a topological \(A\)-module. Thus \(B\) has a cofinal basis of open \(A\)-submodules whose quotients are projective over \(A\).
 \end{lemma}
 
 
@@ -167,15 +173,20 @@ The formal-disc coordinate ring \(\mathbb Z_p[[t]]\) does not have the identity 
 The coefficient of \(t\) in \(t^p-t\) is \(-1\), so \(t^p-t\notin p\mathbb Z_p[[t]]\). This violates DP11(ii). Independently, DP12 gives an integer-valued polynomial whose ordinary derivative is not integer-valued. These counterexamples refute the claimed identifications. They do not preclude a richer comparison functor with additional structure, but no such functor has been constructed here.
 \end{proof}
 
-\section{cote 66: algebraic cycles and the thesis subjects}
-\label{section-cote-66-algebraic-cycles-and-the-thesis--4}
+\section{Henselian comparison, determinants and Grothendieck’s anabelian thesis subjects}
+\label{section-henselian-comparison-determinants-and-gr-4}
 
-\begin{lemma}[Under stated hypotheses: a Witt-localization witness]
+\noindent
+Results library, Chapter 709. This chapter collects comparison theorems and counterexamples arising from Grothendieck’s thesis subjects, with a final sequence on anabelian compactification and nodal tensors. The henselian closed-point criterion and trait comparison (C:henselian-noetherian-closedpoint-criterion and C:henselian-trait-comparison) use the finite-clopen criterion of Hall and Rydh (2023), while the finite Greenberg and piecewise constructions use Bertapelle and González-Avilés (2022) and Ferrand (2003). The determinant results give graded signs, the precise trace-splitting obstruction, and Tor-independent base change, in relation to Knudsen and Mumford (1976). The coarse and intrinsic compactification theorems (A:polycurve-coarse-compactification and A:intrinsic-anabelian-compactification) use Mochizuki (1999) and the interior reconstruction theorem of Schmidt and Stix (2016). The tensor-log and tangential reconstruction results (A:tensor-log-comparison and A:tangential-anabelian) additionally use Mochizuki (2007), Hoshi and Mochizuki (2012), and the cited June 2026 tangential-functor preprint of Hoshi, Matsumoto, and Nakayama. Primary Stacks comparisons concern More on Morphisms, More on Algebra, Morphisms of Schemes, Derived Categories of Schemes, Resolution of Surfaces, and Simplicial Methods; the tagged results are generally inputs to the broader conclusions. The chapter continues the descent and henselian themes of chapters 0699 and 0702 and leads into the further geometric and equivalence investigations of chapter 0710.
+
+\begin{lemma}[A coordinate witness for failure of Witt localization]
 \label{lemma-b-witt-localization-witness}
+Fix a prime \(p\). For a commutative ring \(A\), \(W(A)\) denotes its ring of infinite \(p\)-typical Witt vectors in standard Witt coordinates; \(W(A)_{[f]}\) is localization at the powers of the Teichmüller element \([f]\), and \(A_f=A[1/f]\).
+
 Use standard \(p\)-typical Witt coordinates and write \([f]=(f,0,0,\ldots)\).
 For every commutative ring \(A\), every \(f\in A\), every \(N\geq0\), and every
 \(w=(w_i)_{i\geq0}\in W(A)\), one has
-\[([f]^Nw)_i=f^{Np^i}w_i.                                      \qquad(*)\]
+\[([f]^Nw)_i=f^{Np^i}w_i.                                      \qquad(\text{*})\]
 Consequently, for \(A=\mathbb F_p[f]\), with \(f\) an indeterminate, the
 canonical map
 \[W(A)_{[f]}\longrightarrow W(A_f)\]
@@ -228,24 +239,27 @@ Finally, for \(w_i=f^{-i}\), formula \((*)\) gives
 the source's displayed tuple; no assertion of priority is made.
 \end{proof}
 
-\begin{proposition}[Interchange of uniform finite partitions with infinite levels]
+\begin{proposition}[An infinite coefficient family with no uniform finite partition]
 \label{proposition-b-uniform-partition-obstruction}
 \emph{In its source, before it:} Throughout the following proposition \(k\) is algebraically closed, \(R_m=k[t]/(t^m)\), and \(m\geq1\).
 
-Put \(R=k[[t]]\), \(A=k[x]\), and let \(P\) range over the same finite reduced
-affine locally closed partitions of \(\operatorname{Spec}A\). The
-natural homomorphism
+Let \(k\) be algebraically closed. For a reduced affine finite-type \(k\)-scheme \(Y=\operatorname{Spec}B\), let a partition \(P\) mean a finite disjoint partition of \(Y\) into reduced affine locally closed subschemes \(Y_\alpha\). Put
+\[B_P=\prod_\alpha\Gamma(Y_\alpha,\mathcal O_{Y_\alpha}),
+ \qquad T(B)=\varinjlim_P B_P,\]
+with transition maps given by restriction under refinement. This is the absolutely flat hull of \(B\). Here an absolutely flat ring is a ring over which every module is flat; it is reduced and its local rings are fields. In \(T(B)\), \(c^{[-1]}\) denotes the unique pointwise inverse, equal to \(c^{-1}\) in residue fields where \(c\ne0\) and to zero where \(c=0\).
+
+Put \(R=k[[t]]\), with \(t\) a formal variable, and \(A=k[x]\). With \(A_P\) as defined above, the natural homomorphism
 \[D:=\varinjlim_P A_P[[t]]\longrightarrow T(A)[[t]]\]
-is injective but not surjective. Nevertheless, for every \(m\geq1\),
+is injective but not surjective. For every integer \(m\geq1\),
 \[D/t^mD\simeq T(A)[t]/(t^m),\qquad
- \widehat D^{\,(t)}\simeq T(A)[[t]].\]
-In particular \(D\) is a proper dense subring of its \(t\)-adic completion,
-and
+ \widehat D^{\,(t)}:=\varprojlim_mD/t^mD\simeq T(A)[[t]].\]
+Thus \(D\) is a proper dense subring of its \(t\)-adic completion, and
 \[\varinjlim_P\varprojlim_m A_P[t]/(t^m)
- \;\longrightarrow\;
+ \longrightarrow
  \varprojlim_m\varinjlim_P A_P[t]/(t^m)\]
-is not surjective. This is already the additive-group construction for
-\(\mathbb G_{a,R}\); it is not caused by singularities or non-affineness.
+is not surjective. Explicitly, choose pairwise distinct \(a_0,a_1,\ldots\in k\), put
+\[e_n=1-(x-a_n)(x-a_n)^{[-1]},\qquad z=\sum_{n\geq0}e_nt^n,\]
+and then \(z\) is outside the image, although every finite truncation lies in the image. This is already the additive-group construction for the group scheme \(\mathbb G_{a,R}\); it is not caused by singularities or non-affineness.
 \end{proposition}
 
 
@@ -282,17 +296,21 @@ by the partition isolating the finitely many points involved. What
 fails is the existence of one finite partition for all coefficients.
 \end{proof}
 
-\section{accessible categories and the relative classifying topos}
+\section{Accessible categories and the relative classifying topos}
 \label{section-accessible-categories-and-the-relative-c-5}
 
-\begin{theorem}[Openness of the formally smooth fibre locus]
+\noindent
+Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+
+\begin{theorem}[A nonopen formally smooth fiber locus]
 \label{theorem-sa23-a-11}
-For a flat map of noetherian rings \(A\to B\), the locus of points
-whose local ring in the fibre is formally smooth over the residue
-field, for its maximal-ideal topology, need not be open.
-Explicitly, let \(A=\mathbf F_p\) and let \(B=R\) in
-Lemma~[SA23-A-10] over \(k=\mathbf F_p\). The locus is exactly
-\(\{(0)\}\).
+Let \(p\) be a prime, let \(z_1,z_2,\ldots\) be algebraically independent over \(\mathbf F_p\), and put
+\[D=\mathbf F_p[z_i^2,z_i^3\mid i\geq1],\qquad
+P_i=(z_i^2,z_i^3)D,\qquad
+S=D\setminus\bigcup_{i\geq1}P_i,\qquad R=S^{-1}D.\]
+This is a one-dimensional noetherian domain whose maximal ideals are \(S^{-1}P_i\) and whose local rings there are
+\(L_i[z_i^2,z_i^3]_{(z_i^2,z_i^3)}\), where
+\(L_i=\operatorname{Frac}(\mathbf F_p[z_j^2,z_j^3\mid j\ne i])\). For a flat map of noetherian rings, the locus of points whose local ring in the fiber is formally smooth over the residue field for its maximal-ideal topology need not be open. For the flat map \(\mathbf F_p\to R\) above, this locus in \(\operatorname{Spec}R\) is exactly \(\{(0)\}\), which is not open.
 \end{theorem}
 
 
@@ -314,15 +332,19 @@ topologies, since discrete formal smoothness implies its
 maximal-ideal-topology version.
 \end{proof}
 
-\section{Research on Grothendieck's Descentes Cotes 126–133}
-\label{section-research-on-grothendieck-s-descentes-cot-6}
+\section{Descent in Grothendieck's cotes 126–133}
+\label{section-descent-in-grothendieck-s-cotes-126-133-6}
 
-\begin{theorem}[Ordinary arithmetic in henselized global fields and all finite extensions]
+\noindent
+Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+
+\begin{theorem}[Effective arithmetic in henselized global fields and finite towers]
 \label{theorem-c-henselian-global-field-arithmetic}
+The supplied place certificate consists of elements \(u,a\) with \(K=\mathbb F_q(u,a)\) and a monic polynomial \(f(U,T)\in\mathbb F_q[U,T]\) irreducible over \(\mathbb F_q(U)\) with \(f(u,a)=0\), rational expressions for the original tower generators in \(u,a\), and a finite residue field \(\kappa=\mathbb F_q(a_0)\) with \(f(0,a_0)=0\) and \(f_T(0,a_0)\ne0\). The place is obtained by sending \(u\) to \(U\) and \(a\) to the unique formal root with constant term \(a_0\). Here \(\mathcal O_{K,v}=\{0\}\cup\{x\in K^\times:v(x)\ge0\}\), and the superscript \(h\) denotes henselization of this local ring.
+
 Let \(K\) be a supplied finite field tower over
 \(\mathbf F_q(t)\), with \(q\) odd, and let \(v\) be
-a place supplied by one of the finite certificates
-of Lemma~[C:global-function-field-arithmetic].
+the place specified by such a finite certificate.
 Put
 \[A=\mathcal O_{K,v},\qquad
  H=\operatorname{Frac}(A^h).                              \qquad(\text{C.3.HA1})\]
@@ -627,10 +649,11 @@ tower validity and all the
 claimed ordinary algorithms.
 \end{proof}
 
-\begin{theorem}[Exact arithmetic and finite quotient tables with separably closed residue]
+\begin{theorem}[Effective henselian arithmetic with separably closed residue]
 \label{theorem-c-infinite-residue-henselian-arithmetic}
-Let \(r\ge1\), let \(S_r\) be the explicit field of
-Theorem~[C:separably-closed-effective-arithmetic],
+Here the superscript \(h\) denotes local henselization and \(\mathrm{sep}\) a separable algebraic closure. Finite-name presentations use finite-stage field coordinates; the \(p\)-basis component functions compute the unique coefficients \(c_a\) in \(x=\sum_{0\leq a_i<p}t_1^{a_1}\cdots t_r^{a_r}c_a^p\), where \(p=\operatorname{char}\mathbb F_q\).
+
+Let \(r\ge1\), let \(S_r=\mathbb F_q(t_1,\ldots,t_r)^{\mathrm{sep}}\) for an odd prime power \(q\), supplied with its countable finite-name presentation by successive finite separable extensions, with exact arithmetic, computable \(p\)-basis component functions and finite polynomial-system decisions,
 and let \(k_0/S_r\) be a supplied finite field
 extension. Set
 \[A=k_0[u]_{(u)},\qquad
@@ -985,8 +1008,10 @@ all claimed algorithms without
 circularity.
 \end{proof}
 
-\begin{lemma}[Exact names and full kernels for strict henselizations]
+\begin{lemma}[Exact names and matrix kernels in arithmetic strict henselizations]
 \label{lemma-c-arithmetic-strict-henselization-access}
+Here \(\Omega\) is a fixed effective algebraic closure of the finite field \(\kappa\), represented as the directed union of its explicitly computed finite extensions, and the superscript \(\mathrm{sh}\) denotes the strict henselization at the indicated geometric residue point.
+
 Let \(S=\mathbf Z[z_1,\ldots,z_s]/I\) be a supplied finite
 presentation, and let \(S\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \kappa\) be a
 supplied finite residue field of characteristic \(p>2\).
@@ -1106,9 +1131,11 @@ full actual kernel. All computations have finite
 names and the asserted termination proofs.
 \end{proof}
 
-\begin{lemma}[Exact arithmetic in affine local henselizations over $k$]
+\begin{lemma}[Exact names and matrix kernels in affine local henselizations]
 \label{lemma-c-c1-henselization-access}
 \emph{In its source, before it:} In this subsection \(k\) is an infinite countable \(C_1\) field of characteristic \(p>2\), with a computable surjective enumeration, exact decidable arithmetic and equality, and univariate factorization over every explicitly presented finite tower of field extensions of \(k\).
+
+The coefficient field \(k\) has the standing effective field data: an infinite countable \(C_1\) field of characteristic \(p>2\) with computable enumeration, exact decidable arithmetic and equality, and univariate factorization through every explicitly supplied finite tower, including inseparable towers. Here \(C_1\) means that every homogeneous form of degree \(d\) in more than \(d\) variables has a nonzero zero, and the superscript \(h\) denotes local henselization.
 
 Let \(S=k[z_1,\ldots,z_s]/I\) be a supplied finite
 presentation, let \(\kappa/k\) be a supplied finite
@@ -1338,12 +1365,15 @@ unit times a power of a uniformizer. The counterexample
 checks the higher-dimensional gap precisely.
 \end{proof}
 
-\section{Computing Artin–Mazur heights, after Katz, Stienstra and Kawakami–Takamatsu–Yoshikawa}
+\section{Computing Artin–Mazur heights, after Katz, Stienstra, and Kawakami–Takamatsu–Yoshikawa}
 \label{section-computing-artin-mazur-heights-after-katz-8}
+
+\noindent
+Results library, Chapter 654. This chapter studies the complexity of the height of the top Artin–Mazur formal group of a smooth anticanonical hypersurface over a prime field. Results 654.1 and 654.5 reduce counting modulo a fixed prime to the alternatives height one and infinite height, while 654.2 supplies finite-height realizations and a polynomial-space stopping rule. The height criterion in 654.3 is attributed in the source to Kawakami, Takamatsu, and Yoshikawa (2025) and Yobuko (2018). Results 654.6–654.7 address recovery of the coherent Frobenius scalar from sparse equations and saturation-preserving preprocessing. The chapter continues the run cited in its dependencies, whose earlier units are outside this package, and supplies the height background used in chapter 0683. Its divided-Frobenius algebra and formal-group applications continue the themes of More on Algebra and Crystalline Cohomology in the Stacks project; no identical Stacks theorem is asserted for these algorithmic results.
 
 \begin{lemma}[Divided Frobenius and monomial ideals]
 \label{lemma-fg-lem-delta-monomial}
-Let \(J\subset S\) be a monomial ideal.
+Let \(p\) be prime and let \(S\) be a polynomial ring over \(\mathbb F_p\). For a polynomial \(a\) over \(\mathbb F_p\), choose an integer coefficient lift \(A\) and set \(\Delta(a)=((A^p-A^{\langle p\rangle})/p)\bmod p\), where \(A^{\langle p\rangle}\) is the sum of the \(p\)th powers of the individual monomial terms of \(A\); this expression is independent of the chosen lifts. Let \(J\subset S\) be a monomial ideal.
 If \(a\equiv a'\pmod J\), then
 \(\Delta(a)\equiv\Delta(a')\pmod J\).
 For a coefficient-one monomial \(M\),
@@ -1383,11 +1413,16 @@ polynomial expression in their residues. This proves
 obstruction.
 \end{proof}
 
-\section{explicit equations, bounded excess, heights as counting problems}
-\label{section-explicit-equations-bounded-excess-height-9}
+\section{Explicit equations, bounded excess, and heights as counting problems}
+\label{section-explicit-equations-bounded-excess-and-he-9}
 
-\begin{lemma}[The degree-\(e\) annihilator line]
+\noindent
+Results library, Chapter 513. Results 513.1 and 513.14 encode Boolean witness counts in coherent Frobenius and explicit cubic varieties. The all-heights construction 513.54 supplies the seeds for the exact-height and threshold complexity theorems 513.63 and 513.74. Sparse algorithms 513.16,513.82 and 513.96 distinguish bounded degree excess in an actual input ideal from the weaker assertion that its saturation defines the desired variety. The supplied arguments use the counting constructions of Valiant (1979), the finite-field construction of Shoup (1990), and the matrix-space methods attributed to Kiefer (2020). The geometric background lies in the Stacks chapters The Trace Formula, Cohomology of Schemes, Commutative Algebra and Varieties; 513.37 is a checked specialization of 03V0, while 513.92 corrects an erroneous placement at 06AA in Morphisms of Schemes. This chapter complements the finite-field algorithmic questions of chapter 92, and the final support and projection bounds explain limits and alternatives to compact equation presentations.
+
+\begin{lemma}[The degree-e annihilator line]
 \label{lemma-sci-lem-annihilator}
+Here \(S=\mathbb F_p[x_0,\ldots,x_N]\) has its standard grading, \(S_a\) is its degree-\(a\) homogeneous part and is zero for \(a<0\), and saturation is with respect to the irrelevant ideal \((x_0,\ldots,x_N)\). An anticanonical complete intersection has minimal defining degrees summing to \(N+1\), so its top coherent cohomology in dimension \(n=N-c\ge1\) is a one-dimensional \(\mathbb F_p\)-space. Its coherent Frobenius scalar is the scalar of the \(p\)-power map on that line. Sparse input lists record coefficients, coordinate labels and exponents explicitly in binary. The colon ideal is \(J:q=\{f:qf\in J\}\). Let \(K\subset S\) be the homogeneous input ideal with \(K^{\mathrm{sat}}=I_X\), where \(X\) is a smooth geometrically integral anticanonical global complete intersection of codimension \(c\). Let \(f_1,\ldots,f_c\in K\) be a homogeneous regular sequence, put \(J=(f_1,\ldots,f_c)\), \(Y=\operatorname{Proj}(S/J)\), \(n=N-c\ge1\), and \(e=\sum_i\deg f_i-(N+1)\ge0\). The ideal quotient is \(J:K=\{a:aK\subset J\}\), and the subscript \(e\) denotes its degree-\(e\) part.
+
 Under the geometric and regularity hypotheses above,
 \[J:K=J:I_X,\qquad
  \dim_{\mathbb F_p}\bigl((J:K)_e/J_e\bigr)=1.\]
@@ -1420,6 +1455,8 @@ and has the same annihilator.
 
 \begin{lemma}[A common basis for finite fibres]
 \label{lemma-sci-lem-fibres}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).
+
 Let \(k\) be a finite field and let \(f_1,\ldots,f_c\) be a homogeneous
 regular sequence in \(k[x_0,\ldots,x_N]\), of positive degrees
 \(d_1,\ldots,d_c\). Put
@@ -1482,6 +1519,8 @@ only in these \(c\) variables and has the same polynomial bound.
 
 \begin{lemma}[A free residual quotient and its fibres]
 \label{lemma-sci-lem-residual-free}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). A good centre for a regular tuple \(f_1,\ldots,f_c\) is an \((N+1)\times c\) matrix \(U\) for which \(f_1(Uz),\ldots,f_c(Uz)\) have no common nonzero zero over an algebraic closure. Complete its columns to an invertible matrix \([U\ V]\), and write \(x=Uz+Vt\) with \(t=(t_0,\ldots,t_n)\), \(n=N-c\). The fibre at \(a\in k^n\) substitutes \(t=(1,a)\).
+
 Work over a finite field \(k\). Let \(J=(f_1,\ldots,f_c)\subseteq I\)
 be homogeneous complete-intersection ideals of codimension \(c\) in
 \(S=k[x_0,\ldots,x_N]\). Let the degree sums of their regular
@@ -1543,6 +1582,8 @@ proves \(I_a=K_a\) for every \(a\), as equality of ideals.
 
 \begin{lemma}[Removing monomial content and Frobenius powers]
 \label{lemma-sp-lem-preprocessing}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).
+
 Suppose a nonzero homogeneous sparse list over \(\mathbb F_p\) has saturation
 \((g)\), where \(g\) is geometrically integral of degree greater than one.
 One may replace any input by its quotient by its largest monomial
@@ -1612,6 +1653,8 @@ This proves the claimed total complexity.
 
 \begin{lemma}[Digit deflation for a radical saturation]
 \label{lemma-sci-lem-deflation}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).
+
 Let a homogeneous sparse ideal \(K\) over \(\mathbb F_p\) have radical
 saturated ideal \(I=K^{\mathrm{sat}}\), and discard any zero rows.
 For \(P=p^r\) with \(r\geq1\), split each exponent vector of one
@@ -1983,144 +2026,6 @@ Here \(a_m=0\) for \(m>r\). In the power basis the first matrix is the reduction
 A matrix over \(V\) and its reduction modulo \(p\) determine the same elementary exponents strictly below \(e=v(p)\). To see this, put the matrix in Smith form over \(V\). Reduction replaces each diagonal factor \(b^a\) by its image modulo \(b^e\); the isomorphism class of its cokernel over \(V/(b^e)\) records exactly \(\min\{a,e\}\). Conversely these truncated exponents are invariants of the reduced matrix. Applying the lemma, the elementary exponents of \(pg\) below \(e\) are precisely
 \[\lambda_j=S_{j-1}+j b_j<e.\]
 Subtracting \(e\) gives all negative exponents of \(g\). The same calculation for \(pg^{-1}\) gives exactly the same negative exponents of \(g^{-1}\). Inverting a comparison negates all its elementary exponents, so these are precisely the positive exponents of \(g\). All remaining exponents are zero. This proves the formula. It also ensures that the listed pairs fit in rank \(e\); directly, \(\lambda_j\geq j2^j\geq2j\), so \(\lambda_j<e\) implies \(2j<e\).
-\end{proof}
-
-\section{Integral and rational cohomology of Grothendieck's weak-formal site}
-\label{section-integral-and-rational-cohomology-of-grot-14}
-
-\begin{lemma}
-\label{lemma-lem-finite}
-Let \(A\to B\) be a homomorphism of integral dagger \(W\)-algebras. If \(B/pB\) is finite over \(A/pA\), then \(B\) is a finite \(A\)-module.
-\end{lemma}
-
-
-\begin{proof}
-Choose finitely many weak algebra generators \(y_1,\ldots,y_r\) of \(B\) over \(A\). Integrality modulo \(p\) gives a monic polynomial \(P_j(T)\in A[T]\) of degree \(d_j\) with \(P_j(y_j)\in pB\). Choose a dagger series \(G_j\) representing \(P_j(y_j)/p\) in the presentation by the \(y_j\). Then \(B\) is a quotient of
-\[A\langle y_1,\ldots,y_r\rangle^\dagger/
-        (P_j(y_j)-pG_j:1\leq j\leq r).\]
-We prove that the monomials \(y^\nu\) with \(0\leq\nu_j<d_j\) generate this quotient as an \(A\)-module.
-
-Present \(A\) as a quotient of an integral dagger algebra in finitely many base variables and lift all coefficients to that presentation. Choose radii greater than one at which the finitely many coefficients of the \(P_j\) and the series \(G_j\) converge. The radii can be chosen arbitrarily close to one. Choose each \(y_j\) radius \(\rho_j\) large enough relative to the base radii that every lower term of \(P_j\) has norm at most \(\rho_j^{d_j}\), and choose all radii still within the convergence range. Successive monic division is then bounded in the corresponding Gauss norms. Its remainder operator \(R\) has norm at most one, and its quotient operators \(Q_j\) have norm at most \(\rho_j^{-d_j}\). These inequalities follow by replacing \(y_j^{d_j}\) by the negative lower terms: each replacement weakly decreases the weighted norm and lowers that exponent.
-
-As the radii approach one, the norms of the integral \(G_j\) approach values at most one. We may consequently arrange that
-\[T(f)=p\sum_jG_jQ_j(f)
- \quad\text{has operator norm less than one}.\]
-The division identity becomes
-\[f=R(f)+\sum_j(P_j-pG_j)Q_j(f)+T(f).\]
-Iterating it yields a convergent remainder
-\[\sum_{a\geq0}R(T^af)\]
-with bounded \(y\)-degrees. Its coefficients converge in a fixed base Banach algebra at radii greater than one. The quotient series converge there too, so the resulting identity is an identity of dagger series, not only of completed series. All coefficients are integral: monic division by integral polynomials preserves integrality, and \(T^a\) introduces \(p^a\). Thus the remainder coefficients belong to the integral algebra \(A\). The stated finitely many monomials generate, proving the lemma.
-\end{proof}
-
-\begin{lemma}
-\label{lemma-lem-weak-log}
-\emph{In its source, before it:} Throughout this section put \(\mathcal F=\mathcal O[1/p]\) and write \(B_K=B[1/p]\) for a test algebra.
-
-If \(t\in B\) is nilpotent modulo \(p\), then \(\log(1+t)\) is a functorially defined element of \(B_K\). For commuting units congruent to one modulo a nilpotent ideal of \(B/pB\), it satisfies \(\log(uv)=\log(u)+\log(v)\).
-\end{lemma}
-
-
-\begin{proof}
-Choose \(N\geq1\) and \(b\in B\) with \(t^N=pb\). Group the logarithmic series by writing its exponent as \(Nq+r\), where \(q\geq0\) and \(1\leq r\leq N\):
-\begin{equation}
- \log(1+t)=\sum_{r=1}^N t^r
-   \sum_{q\geq0}\frac{(-1)^{Nq+r+1}p^q}{Nq+r}b^q.
-\end{equation}
-The valuation of an inner coefficient is
-\[q-v_p(Nq+r)\geq q-\log_p(Nq+r).\]
-It has a finite lower bound and grows linearly in \(q\). One common power of \(p\) therefore makes all the finitely many inner series integral dagger series. Weak completeness permits their evaluation at \(b\), proving that [eq:weak-log] belongs to \(B_K\).
-
-Flatness and separatedness give an injection \(B_K\hookrightarrow\widehat B[1/p]\). In this completion the expression is the usual convergent logarithm, so it is independent of \(N,b\) and functorial. For two topologically nilpotent elements, their generated ideal is nilpotent modulo \(p\). The valuations of monomials consequently grow linearly in total degree, faster than the logarithmic loss from the integer denominators. The formal identity for the logarithm of a product can be evaluated in the completion, and injectivity proves it in \(B_K\). This proof includes \(p=2\) and uses no inverse exponential.
-\end{proof}
-
-\begin{lemma}[A linear Taylor bound]
-\label{lemma-lem-smooth-taylor}
-\emph{In its source, before it:} Throughout this section, \(\mathcal X\) is a smooth separated \(W\)-scheme of finite type, \(X=\mathcal X_k\), and \(\mathcal X^\dagger\) is its weak completion.
-
-For the fixed generators above there is a constant \(c_0\) such that the coefficient of \(t^\nu\) in the Taylor expansion of any generator has a polynomial representative of degree at most \(c_0(|\nu|+1)\). If \(P\) is a polynomial of degree \(r\) in these generators, its coefficient has degree at most \(r+c_1|\nu|\), for a fixed \(c_1\). Consequently every \(f\in A\) has coefficient representations
-\[D_\nu f=\sum_{m\geq0}p^mP_{m,\nu},\qquad
- \deg P_{m,\nu}\leq c_f(m+|\nu|+1),\]
-with integral polynomial coefficients and one constant \(c_f\) independent of \(m\) and \(\nu\).
-\end{lemma}
-
-
-\begin{proof}
-Write the auxiliary Taylor solution as \(z+u(t)\) and expand its finite polynomial system. Multiplying the equations by the inverse Jacobian removes their linear term in \(u\) and yields a finite recursive system
-\[u=\sum_{\alpha,\beta}q_{\alpha,\beta}t^\alpha u^\beta.\]
-The coefficients \(q_{\alpha,\beta}\) are polynomials of bounded degree \(D\) in the fixed generators. Every term has \(|\alpha|+|\beta|\geq2\), apart from terms linear in \(t\), and there is no term with \(\alpha=0\) and \(|\beta|=1\). Thus homogeneous coefficients of \(u\) are determined successively.
-
-Expand a coefficient of total \(t\)-degree \(n\geq1\) recursively as a sum of products indexed by rooted trees. A terminal vertex contributes positive \(t\)-degree. Every nonterminal vertex either has at least two children or contributes additional positive \(t\)-degree. There are at most \(n\) vertices of the latter positive-degree kind, including all terminal vertices, and at most \(n-1\) remaining branching vertices. Each product therefore has at most \(2n-1\) factors \(q_{\alpha,\beta}\), so its polynomial degree is at most \(D(2n-1)\). Sums do not increase this bound. The equations for inverse generators have the same form.
-
-For a product of at most \(r\) generators, consider a coefficient of order \(n\). At most \(n\) factors contribute positive Taylor order; the other factors contribute their unchanged generators, of degree one. Adding the positive-order bounds therefore gives \(r+c_1n\) after increasing \(c_1\). Linearity proves the assertion for every polynomial \(P\).
-
-The defining growth condition for \(A\) gives a representation
-\[f=\sum_{m\geq0}p^mP_m,\qquad \deg P_m\leq c(m+1),\]
-where all polynomial coefficients are integral. One obtains it by grouping the monomials of a presenting dagger series according to their \(p\)-adic valuations. Conversely, such a representation is weakly convergent. Apply the polynomial Taylor bound to each \(P_m\). Its coefficients have degree at most \(c(m+1)+c_1|\nu|\), which gives the claimed double estimate. In particular each coefficient belongs to \(A\), and the Taylor map extends to \(A\) coefficient by coefficient. An element of \(A[1/p]\) only adds a single fixed initial denominator.
-\end{proof}
-
-\begin{lemma}[Finite sums on nilpotent differences]
-\label{lemma-lem-nilpotent-power-sum}
-Let \(R\) be a \(W_n(k)\)-algebra and let \(a,b\in R\) have nilpotent difference. Then
-\[U_n(a,b)=\sum_{j\geq0}\bigl(b^{p^j}-a^{p^j}\bigr)\]
-is an eventually finite sum. It is natural for ring maps, is compatible with reduction of coefficients, and satisfies
-\[U_n(a,a)=0,\qquad U_n(a,b)+U_n(b,c)=U_n(a,c)\]
-whenever the three differences are nilpotent.
-\end{lemma}
-
-
-\begin{proof}
-Write \(\delta=b-a\) and choose \(L\geq1\) with \(\delta^L=0\). If \(L=1\), every summand is zero. Otherwise expand \((a+\delta)^{p^j}-a^{p^j}\). Only terms with \(1\leq r<L\) can survive. For sufficiently large \(j\) we have \(p^j\geq r\), and the integer identity
-\[\binom{p^j}{r}=\frac{p^j}{r}\binom{p^j-1}{r-1}\]
-gives
-\[v_p\!\left(\binom{p^j}{r}\right)\geq j-v_p(r).\]
-This lower bound is at least \(n\) for all \(1\leq r<L\) when \(j\) is sufficiently large. Thus the entire summand is zero in \(R\). The formula defining \(U_n\) divides by no element of \(R\); the displayed identity is only an estimate of integer coefficients. In particular the proof includes \(p=2\).
-
-For a triple, choose one truncation after the eventual bounds for its three differences. The cocycle identity is then termwise telescoping. Ring maps preserve every sufficiently long finite truncation. A sufficiently long truncation likewise computes the value before and after coefficient reduction. These observations prove all assertions.
-\end{proof}
-
-\begin{lemma}[An integral intersection]
-\label{lemma-lem-integral-intersection}
-\emph{In its source, before it:} Throughout, \(k\) is perfect and \(W_n=W(k)/p^nW(k)\).
-
-Let \(B\) be a flat, separated integral dagger \(W\)-algebra and let \(\widehat B\) be its \(p\)-adic completion. Inside \(\widehat B[1/p]\) one has
-\[B[1/p]\cap\widehat B=B.\]
-\end{lemma}
-
-
-\noindent
-This is a special case of Lemma \ref{algebra-lemma-hathat-finitely-generated}.
-
-\begin{proof}
-Write a rational dagger element as \(b/p^r\). If it belongs to \(\widehat B\), then \(b\in p^r\widehat B\). Noetherian adic completion gives
-\[B/p^rB\simeq\widehat B/p^r\widehat B\]
-by Lemma \ref{algebra-lemma-completion-complete}; hence \(b\in p^rB\). Flatness makes division by \(p^r\) unique, and separatedness gives the displayed embeddings. The argument permits nilpotents in \(B\).
-\end{proof}
-
-\begin{lemma}[Regularity and principal parts]
-\label{lemma-lem-curve-principal-parts}
-\emph{In its source, before it:} Throughout this section put \[M(Y)=H^1(\mathcal C_Y,\mathcal O),\qquad W_n=W/p^nW.\] The maps \(\rho_n\) are the ordinary finite-diagonal reductions of Lemma~[lem:finite-diagonal-reduction]. Let \[\theta_n:A_n[t^{-1}]\longrightarrow R_n((t))\] be the map given by the displayed completion.
-
-An element \(q\in A_n[t^{-1}]\) belongs to \(A_n\) if and only if
-\(\theta_n(q)\in R_n[[t]]\). Every finite negative Laurent
-polynomial over \(R_n\), modulo \(R_n[[t]]\), is the image of an
-element of \(A_n[t^{-1}]\).
-\end{lemma}
-
-
-\begin{proof}
-One direction of the first assertion is immediate. For the
-other, write \(q=a/t^m\). Regularity of its expansion says
-that the image of \(a\) in \(R_n[[t]]\) is divisible by \(t^m\).
-Isomorphism~[eq:curve-boundary-jets] makes its class
-in \(A_n/t^mA_n\) zero. Thus \(a=t^ma'\) in \(A_n\), and
-\(q=a'\) after localization.
-
-If a finite negative polynomial \(h\) has pole order at most
-\(m\), then \(t^mh\) determines a class in \(R_n[t]/t^m\).
-Lift it through~[eq:curve-boundary-jets] to \(a\in A_n\).
-The function \(a/t^m\) has the required principal part.
-These arguments take place in the complete finite quotient
-rings, retaining every \(p\)-power nilpotent.
 \end{proof}
 
 \bibliography{more-algebra-additions}

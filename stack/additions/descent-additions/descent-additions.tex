@@ -61,11 +61,16 @@ This is a special case of Lemma \ref{descent-lemma-effective-for-fpqc-is-local-u
 Necessity follows by pulling back an affine cover of a descended scheme: finite field extension is affine and every such inverse image is \(G\)-stable. For sufficiency, descend each stable affine \(U_\alpha\) by the algebra descent proved in Proposition~[B:subject18], obtaining \(V_\alpha/k\). Each intersection \(U_\alpha\cap U_\beta\) is \(G\)-stable. Its image in \(V_\alpha\) is open, because the finite étale surjection \(U_\alpha\to V_\alpha\) is open; its full inverse image is the original intersection, because the fibres are Galois orbits. Thus the intersection descends as an open subscheme of \(V_\alpha\) and of \(V_\beta\). The identity between the two pullbacks descends uniquely by fpqc descent of morphisms (Stacks Lemma 35.35.4); the cocycle on triple intersections descends by the same uniqueness. Gluing these open subschemes gives a scheme \(Y/k\) whose base change, with its action, is \(X\). This criterion specifies the obstruction in the preceding example without asserting that arbitrary descent data are effective.
 \end{proof}
 
-\section{Research on Grothendieck's Descentes Cotes 126–133}
-\label{section-research-on-grothendieck-s-descentes-cot-2}
+\section{Descent in Grothendieck's cotes 126–133}
+\label{section-descent-in-grothendieck-s-cotes-126-133-2}
 
-\begin{lemma}[Formal lifting through an open fpqc refinement]
+\noindent
+Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
+
+\begin{lemma}[Formal étaleness descends through an open fpqc refinement]
 \label{lemma-a-fpqc-open-formal-descent}
+For a scheme \(Y\), \(h_Y(T)=\operatorname{Hom}(T,Y)\) denotes its represented functor. Formal étaleness on all nilpotent tests means unique lifting across every nilpotent closed immersion of test schemes with a specified compatible image in the target sheaf.
+
 \textbf{Status: Proved.}~
 Let \(A\to A'\) be flat, let \(X\) be an \(A\)-scheme, and let
 \(C\subset X_{A'}\) be an open subscheme for which \(C\to X\) is
@@ -104,8 +109,10 @@ lifts become maps to that same open \(C\) over \(V\) and are equal
 there, so they agree. This proves uniqueness as well.
 \end{proof}
 
-\begin{theorem}[Cote 127, Lemma 1.3, with weaker hypotheses]
+\begin{theorem}[Flat closure over an Artinian base with injective scalar extension]
 \label{theorem-a4-flatclosure}
+Here \(U'=U\times_Y Y'\) and \(j':U'\hookrightarrow X'\) are the base changes of \(U\) and \(j\), and subscripts on sheaves denote pullback. Retrocompact means that the open immersion is quasi-compact.
+
 Let \(A\) be Artinian, \(Y=\operatorname{Spec}A\), \(f:X\to Y\) any morphism of
 schemes, and \(j:U\hookrightarrow X\) a retrocompact open immersion. Let
 \(\mathcal F\) be a quasi-coherent \(\mathcal O_X\)-module and let
@@ -189,11 +196,11 @@ is finitely presented. No finite-presentation hypothesis on \(X\to Y\) was
 needed.
 \end{proof}
 
-\begin{proposition}[Vanishing over every reduced base]
+\begin{proposition}[Nilpotent descent over a reduced base]
 \label{proposition-a-fpqc-reduced-base}
 \textbf{Status: Proved.}~
 Let \(A\) be any reduced ring and let \(B\) be a flat \(A\)-algebra.
-Suppose \(b\in B\) is nilpotent and \(\delta b\) vanishes on an open
+Suppose \(b\in B\) is nilpotent and \(\delta b=b\otimes1-1\otimes b\in B\otimes_A B\) vanishes on an open
 neighborhood of the diagonal in \(\operatorname{Spec}(B\otimes_A B)\).
 Then \(b=0\).
 In particular, a nilpotent \(b\) satisfying the hypotheses of the
@@ -248,14 +255,14 @@ at primes is zero. Hence \(b=0\) in \(B'\), and the injection
 No commutation of tensor product with an infinite product is used.
 \end{proof}
 
-\begin{proposition}[Exact correction to the connecting maps]
+\begin{proposition}[Correct additive and multiplicative Amitsur kernels]
 \label{proposition-a4-boundary}
 Let \(A\to A'\) be a map of commutative rings, let \(I\subset A\) satisfy
 \(I^2=0\), and write \(C^q=(A')^{\otimes_A(q+1)}\), \(J^q=IC^q\) and
 \(\overline C^q=C^q/J^q\). Let
 \(C_0=H^0(\overline C^\bullet)\) and \(H=H^1(J^\bullet)\), where the
 cochain complexes use the usual alternating sums of cofaces. Then the
-two kernels in cote 128, scan 20, are canonically
+two kernels \(K_a=\ker(H^1(C^\bullet)\to H^1(\overline C^\bullet))\) and \(K_m=\ker(H^1((C^\bullet)^\times)\to H^1((\overline C^\bullet)^\times))\) are canonically
 \[K_a=H/\delta(C_0),\qquad
  K_m=H/\{u^{-1}\delta(u):u\in C_0^\times\},\]
 respectively. Here \(\delta:C_0\to H\) is the additive connecting map and
@@ -285,15 +292,16 @@ map of \(H\) descends to an isomorphism of its two quotients exactly when
 their kernel subgroups agree.
 \end{proof}
 
-\begin{lemma}[Reduction to a finite nilpotent ideal of the base]
+\begin{lemma}[A finite nilpotent base ideal controls diagonal-vanishing elements]
 \label{lemma-a-fpqc-nilpotent-base-reduction}
 \textbf{Status: Proved.}~
 Let \(A\to B\) be flat, with no assumption that \(A\) is reduced.
-If a nilpotent \(b\in B\) has \(\delta b=0\) on an open neighborhood
-of the diagonal, then
+If a nilpotent \(b\in B\) has \(\delta b=b\otimes1-1\otimes b=0\) on an open neighborhood of the diagonal in \(\operatorname{Spec}(B\otimes_A B)\), then
 \[b\in\operatorname{Nil}(A)B.\]
 There is consequently a finitely generated nilpotent ideal
 \(J\subset A\) such that \(b\in JB\).
+
+Here \(\operatorname{Nil}(A)\) is the ideal of nilpotent elements of \(A\).
 \end{lemma}
 
 
@@ -308,8 +316,10 @@ and nilpotent: if \(a_i^{n_i}=0\), every monomial of degree
 \(1+\sum_i(n_i-1)\) in the \(a_i\) is zero.
 \end{proof}
 
-\begin{proposition}[Counterexample: the canonical comparison in characteristic two]
+\begin{proposition}[Distinct additive and logarithmic boundaries in characteristic two]
 \label{proposition-a4-boundary-counterexample}
+For the ring map \(A\to A'\), write \(C^q=(A')^{\otimes_A(q+1)}\), \(J^q=IC^q\), and \(\overline C^q=C^q/J^q\), with the alternating coface differentials. Put \(C_0=H^0(\overline C^\bullet)\) and \(H=H^1(J^\bullet)\); let \(\delta:C_0\to H\) be the connecting map and \(\delta_{\log}(u)=u^{-1}\delta(u)\) for \(u\in C_0^\times\). The compared kernels are \(H/\delta(C_0)\) and \(H/\delta_{\log}(C_0^\times)\).
+
 The hypothesis of cote 128, Lemma 1, does not make the map \(1+z\mapsto z\)
 descend to the claimed canonical isomorphism, even for an Amitsur complex
 of commutative noetherian rings. An example is
@@ -389,17 +399,15 @@ Thus even the zero class has representatives giving different images
 under the proposed canonical construction.
 \end{proof}
 
-\begin{proposition}[The comparison fails in every positive characteristic]
+\begin{proposition}[Failure of square-zero comparison in every positive characteristic]
 \label{proposition-a4-all-primes}
-The restriction to characteristic two in the supplied status R2 is
-incorrect. For every prime \(p\), let
+For every prime \(p\), let
 \[\begin{gathered}
  k=\mathbf F_p,\quad R=k[x,y],\quad
  A=R[a,b]/\bigl(a^p,b^p,(ya-xb)^2\bigr),\\
  I=(\epsilon),\quad\epsilon=ya-xb,\quad A'=A_x\times A_y.
 \end{gathered}\]
-These noetherian rings satisfy every hypothesis of cote 128, Lemma 1,
-but its canonical square-zero comparison fails. In particular \(p=3\)
+Write \(C^q=(A')^{\otimes_A(q+1)}\), \(J^q=IC^q\), \(\overline C^q=C^q/J^q\), \(C_0=H^0(\overline C^\bullet)\), and \(B=H^0(C^\bullet)\); all cochain differentials are alternating sums of cofaces. Let \(\delta:C_0\to H^1(J^\bullet)\) be the connecting map and \(\delta_{\log}(u)=u^{-1}\delta(u)\). These noetherian rings have \(I^2=0\) and \(C_0=C_0^\times+\operatorname{im}B\), the hypotheses used in the square-zero comparison of cote 128, Lemma 1, but the rule \(1+x\mapsto x\) does not identify the multiplicative kernel \(H^1(J^\bullet)/\delta_{\log}(C_0^\times)\) with the additive kernel \(H^1(J^\bullet)/\delta(C_0)\). In particular \(p=3\)
 gives a counterexample with \(2\) invertible. More precisely, there are
 independent classes \(e_0,\ldots,e_{p-1}\) in \(H^1(IC^\bullet)\) such that
 the two full boundary images are
@@ -470,9 +478,8 @@ derivation identities. The argument above proves the assertion for
 every prime, without extrapolating from those finite enumerations.
 \end{proof}
 
-\begin{theorem}[The descent step actually needed in cote 131]
+\begin{theorem}[Effective locally quasi-finite descent along noetherian completion]
 \label{theorem-a-completion-descent}
-\textbf{Status: Known, with hypotheses checked.}~
 Let \((A,\mathfrak m)\) be noetherian local and let \(\widehat A\) be its
 \(\mathfrak m\)-adic completion. Every descent datum on a separated,
 locally quasi-finite \(\widehat A\)-scheme \(X'\) relative to
@@ -497,14 +504,9 @@ Stacks, Lemma 35.23.26, Tag 02VI [Stacks02VI].
 This proves lead L3 in the generality required by the manuscript's step 3.
 \end{proof}
 
-\begin{theorem}[The nonfinite quasi-projective descent question]
+\begin{theorem}[Ineffective projective descent after deleting a fibre point (Stacks 08KF)]
 \label{theorem-a-nonfinite-descent}
-\textbf{Status: Refuted, with the replacements below.}~
-In cote 126, scans 32--35, deleting all but one point of a fibre of a
-finite etale cover need not leave a morphism of effective descent for
-quasi-projective schemes. The failure already occurs for a projective
-scheme over a surjective, quasi-compact etale cover of a smooth complex
-scheme.
+There exist a smooth complex quasi-projective scheme \(S\), a finite etale double cover \(Y\to S\), and a fibre \(\{P,Q\}\) such that \(T'=Y\setminus\{Q\}\to S\) is a surjective quasi-compact etale cover and a projective \(T'\)-scheme has descent datum relative to this cover that is not effective as a scheme. Thus deleting all but one point of a fibre of a finite etale cover need not preserve effective descent for quasi-projective schemes. The example is the Stacks Project tag 08KF construction, restricted after deleting one of the two indicated fibre points.
 \end{theorem}
 
 
@@ -559,9 +561,8 @@ impossible scheme quotient above. This is exactly the operation of
 retaining one point in a fibre asked for in the manuscript.
 \end{proof}
 
-\begin{proposition}[Effective replacements]
+\begin{proposition}[Effective polarized descent (Stacks 0CCJ for finite covers)]
 \label{proposition-a-polarized-descent}
-\textbf{Status: Known, with hypotheses checked.}~
 Let \(S'\to S\) be faithfully flat and quasi-compact.
 
 \begin{enumerate}
@@ -596,7 +597,7 @@ example has neither finiteness of the cover nor a compatible ample
 bundle.
 \end{proof}
 
-\begin{proposition}[The finite-rank equivalences of cote 128]
+\begin{proposition}[Additive and finite-rank descent vanishing over Artinian quotients]
 \label{proposition-a4-finite-rank-equivalence}
 Let \(A\) be semilocal and noetherian, let \(\mathfrak m=\operatorname{rad}A\),
 and let \(A'\) be a finite \(A\)-algebra. Put
@@ -607,8 +608,7 @@ For any fixed integer \(r\geq1\), the following are equivalent:
  &H^1(A'_n/A_n,\mathrm{GL}_r)=\{1\}\quad\hbox{for every }n\geq0.
  \end{split}\]
 If they hold for one \(r\), they hold for all finite \(r\), including \(r=1\).
-Thus parts (i), \((\mathrm{ii}_1)\) and \((\mathrm{ii}_m)\) of the manuscript's
-Theorem (a) survive in characteristic two.
+The equivalence is valid also in characteristic two. Here \(H^1(A'_n/A_n,G)\) denotes the degree-one Amitsur cohomology (a pointed set for \(G=\mathrm{GL}_r\)) of the cosimplicial groups \(G((A'_n)^{\otimes_{A_n}(q+1)})\) with their standard coface maps; \(\mathbf G_a\) is the additive group.
 \end{proposition}
 
 
@@ -847,7 +847,7 @@ two alternative hypotheses without replacing one by the other.
 \label{section-from-grothendieck-s-manuscripts-montpell-5}
 
 \noindent
-Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Néron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
 
 \begin{proposition}[Fpqc Cartesian squares for vector bundles and Picard groups]
 \label{proposition-h0a2-1-39}
@@ -1342,9 +1342,12 @@ Weierstrass-change coefficients are also verified in
 \section{A counterexample and a dimension formula for Grothendieck's strong transcendence conjecture}
 \label{section-a-counterexample-and-a-dimension-formula-8}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 400. This chapter studies the dimensions of motivated comparison images and the failure of the strong period predictions, with the dimension table in 400.1 and the real elliptic example in 400.2. Its elliptic results identify splitting coefficients, analytic quotients and arithmetic leaf obstructions; its later results concern integral Betti diagrams, Hodge realizations and separation of complex places. The supplied arguments use Katz (1976), Masser (1975), Nesterenko (1996) and the other precisely identified source references, whose complete bibliography is not included in the extraction. Chapters 425, 429, 459, 466, 467 and 507 develop overlapping parts of these themes. The descent counterexample 400.62 complements the Stacks chapters Fundamental Groups of Schemes and Étale Cohomology, clarifying the continuity boundary of Tags 03QR and 03QT. Source-setup limitations are recorded in the affected rows.
+
+\begin{proposition}[A discontinuous action beyond Stacks Tags 03QT and 03QR]
 \label{proposition-proposition-60b079d0}
-An abstract automorphism-indexed semilinear action on a finite etale scheme need not be effective algebraic descent data.
+An abstract, not necessarily continuous, action of the Galois group of an infinite Galois extension \(L/K\), semilinear on a finite étale \(L\)-scheme, need not arise by base change from a finite étale \(K\)-scheme. This assertion concerns automorphism-indexed actions, not an fpqc descent cocycle.
 \end{proposition}
 
 
@@ -1357,13 +1360,14 @@ Let \(q_1,q_2,\ldots\) be distinct primes and \(L=\bigcup_n\mathbf Q(\sqrt{q_1},
 On \(L\times L\), let \(\sigma\) act on coefficients and additionally swap the factors when \(\eta(\sigma)=1\). These operations commute, and the homomorphism identity proves the semilinear action law. If this action came by base change from a \(\mathbf Q\)-scheme, faithful-flat descent of finite etale morphisms would make that scheme finite etale of degree two. Its two geometric points are defined over a finite extension, so their permutation action has open kernel. The specified permutation action has the dense proper kernel \(\ker\eta\), a contradiction. This example concerns abstract actions, not an fpqc cocycle satisfying the hypotheses of effective descent.
 \end{proof}
 
-\section{Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology : a proof audit of cotes 11, 12, and 15}
-\label{section-grothendieck-s-finite-field-motivic-gerb-9}
+\section{Finite-field motivic gerbes, absolute cohomology and cycle relations}
+\label{section-finite-field-motivic-gerbes-absolute-coh-9}
 
-\begin{lemma}[Rational sections descend through proper covers]
+\noindent
+Results library, Chapter 442. This chapter relates finite-field motivic gerbes, Brauer and torsor finiteness, and absolute cohomology. The prime-uniform surface-Tate reduction 442.17 and the abelian-type comparison 442.52 distinguish surface hypotheses from the source-reported van Hoften–Sempliner (2026) input, combined with Milne (1999) and Kahn (2003). Results 442.48, 442.54 and 442.72 identify Weil-number bands, the CM comparison and explicit local gerbe classes, complementing chapters 441 and 475. The finite point-and-diagonal criterion 442.95, cutoff 442.97 and computable bound 442.101 provide the full proofs for the earlier statements in chapter 430. Flach–Morin (2018) and Geisser–Schmidt (2018) underlie the cohomology tables and duality results 442.99–442.116. The weight and monodromy results 442.117–442.134 are consolidated with their full counterparts in chapter 432, retaining the conditional threefold pairing statements. Finally, 442.137 and 442.141–442.143 distinguish abelian-type unramifiedness from reductions requiring a finite-field correspondence-rank hypothesis, with the local-global formulation in 432.21.
+
+\begin{lemma}[Rational descent of abelian sections through proper covers]
 \label{lemma-lem-b-proper-section-descent}
-\noindent\textbf{Status: Proved.}
-
 Let \(S\) be a noetherian \(\mathbb F_p\)-scheme, let
 \(q:T\to S\) be proper and surjective, and let \(A/S\)
 be an abelian scheme. The sequence
@@ -1437,10 +1441,13 @@ attempt to clear arbitrary \(\mathbb Q_\ell\)-coefficients by an
 integer.
 \end{proof}
 
-\section{Local families and formal extension of abelian schemes, after Grothendieck and Moret–Bailly}
+\section{Local families and formal extension of abelian schemes}
 \label{section-local-families-and-formal-extension-of-a-10}
 
-\begin{proposition}[Proper descent]
+\noindent
+Results library, Chapter 306. This chapter studies when abelian schemes given over all local rings arise from one global family. The asserted nodal counterexample 306.1 contrasts with the positive effectivity statement retained in 266.2; its omitted global construction and the latter statement’s proof-scope gap are recorded explicitly. Results 306.6–306.10 supply infinitesimal rigidity, proper descent and local-section gluing, while the formal-model, nilpotent and elliptic criteria are retained with their fuller formulations in 266.5–266.7 and 266.18. The proofs invoke Grothendieck’s formal algebraization and Moret–Bailly’s gluing theorems; publication dates are not supplied in this extraction. Stacks tag01ZM supports the finite-presentation spreading step in 306.9, with related background in Limits of Schemes, More on Morphisms and formal geometry.
+
+\begin{proposition}[Proper descent for homomorphisms of p-divisible groups]
 \label{proposition-prop-proper}
 Let \(S\) be noetherian, let \(f:S'\to S\) be proper, and suppose \(\mathcal O_S\to f_*\mathcal O_{S'}\) is injective. Put \(S''=S'\times_S S'\). For \(p\)-divisible groups \(G,H\) over \(S\), the sequence
 \[\operatorname{Hom}_S(G,H)\longrightarrow\operatorname{Hom}_{S'}(G_{S'},H_{S'})
@@ -1465,9 +1472,9 @@ where the second summand is square-zero. This is a noetherian ring. Composing wi
 Thus \(\operatorname{Spec}B\to S\) is finite, radicial and unramified, hence a closed immersion. Since \(R\hookrightarrow B\), that closed immersion is an isomorphism. Therefore \(h'\) descends to \(S\). Uniqueness follows from \(R\hookrightarrow\Gamma(S',\mathcal O_{S'})\), applied to the finite projective coordinate modules at each torsion level. Local uniqueness glues the descended maps.
 \end{proof}
 
-\begin{lemma}[Compatible sections]
+\begin{lemma}[Gluing compatible local sections of an unramified morphism]
 \label{lemma-lem-sections}
-Let \(X\) be locally noetherian and let \(H\to X\) be separated, unramified and locally of finite presentation. Compatible sections over every \(\operatorname{Spec}\mathcal O_{X,x}\) are induced by a unique section over \(X\).
+Compatibility means that the given local sections agree after localization along every generization. Let \(X\) be locally noetherian and let \(H\to X\) be separated, unramified and locally of finite presentation. Compatible sections over every \(\operatorname{Spec}\mathcal O_{X,x}\) are induced by a unique section over \(X\).
 \end{lemma}
 
 
@@ -1478,12 +1485,15 @@ This is a special case of Lemma \ref{limits-lemma-descend-finite-presentation}.
 Fix \(x\). Finite presentation spreads its section to a neighborhood \(V\) of \(x\). Shrink \(V\) so that it meets no irreducible component not containing \(x\); there are only finitely many components near \(x\). At every generic point of \(V\), the spread section agrees with the prescribed section by generization compatibility. For \(y\in V\), compare the two sections over \(\operatorname{Spec}\mathcal O_{X,y}\). Their equalizer is closed because \(H\) is separated and open because \(H\) is unramified. It contains all generic points, so its complement, an open subset with no generic point, is empty. Thus the two sections agree. The locally constructed sections therefore agree on overlaps and glue. The same argument proves uniqueness.
 \end{proof}
 
-\section{Picard schemes, very ample surfaces and metabelian local groups After Grothendieck, Raynaud and Suzuki}
+\section{Picard schemes, very ample surfaces and metabelian local groups}
 \label{section-picard-schemes-very-ample-surfaces-and-m-11}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 390. This chapter combines schematic descent for abelian torsors, very ample Picard-restriction obstructions and local fundamental-group bounds. Its principal results are 390.3 on projective bundles, 390.4 on abelian-surface modifications, 390.11–390.12 on pushouts and Picard schemes, 390.19 on conductor equality, and 390.38 on the maximal metabelian quotient. The proofs use Grothendieck’s EGA and SGA 1, Raynaud’s schematic-descent theorem, the BLR affine-neighborhood theorem, Suzuki’s local finiteness input and the cited surface inequalities of Ekedahl, Shepherd-Barron and Gu–Sun–Zhou; bibliographic years are not supplied for these citation keys in the extracted packet. Related Stacks chapters are Morphisms of Schemes, More on Algebra, More on Morphisms of Spaces, Divisors on Algebraic Spaces and Étale Cohomology. Chapters 380 and 381 develop the logarithmic and endpoint inputs, 378 contains the fuller tame-generator proof, and 393 carries related torsor and polarization formulations. The conditional equality statements remain intact even where later strictness results exclude their premises.
+
+\begin{proposition}[The internal radial quotient obstructs Cartier descent]
 \label{proposition-prop-internal-cartier-descent-obstruction}
-Let \(X\) be a smooth projective integral surface over an algebraically
+Embed \(X\) by the complete system \(|\mathcal O_X(Y)|\). The equality proof supplies a common tangent point \(v=[1:0:\cdots:0]\), with \(Y=X\cap(x_0=0)\), and a \(\mu_p\)-action scaling \(x_0\) and fixing \(x_1,\ldots,x_r\). Write \(q:X\to S=X/\mu_p\) for its finite quotient; external means \(v\notin X\), and internal means \(v\in X\). Let \(X\) be a smooth projective integral surface over an algebraically
 closed field \(k\) of characteristic two. Let \(Y\subset X\) be a smooth
 integral very ample divisor, and let \(M\ne\mathcal O_X\) have order two with
 \(M|_Y\simeq\mathcal O_Y\). Let \(2a\) be the exact order along \(Y\) of its
@@ -1497,7 +1507,7 @@ sheaf \(P\) on \(S\) such that \(q^*P\simeq M\). Consequently
  [M]\notin 2\operatorname{NS}(X).\]
 Here \(2\operatorname{Pic}(X)\) denotes the subgroup of tensor squares. Equivalently,
 the conclusion applies to the case in which the distinguished
-normalized torsor has its single \(A_1\) singularity.
+normalized torsor has its single \(A_1\) singularity. The logarithmic form of an order-\(p\) line bundle is locally \(du_i/u_i\), where a chosen trivialization of its \(p\)th tensor power sends the \(p\)th power of a local frame to the unit \(u_i\); these local differentials glue. Its exact order along a divisor is its largest order of divisibility by the divisor ideal.
 \end{proposition}
 
 
@@ -1857,9 +1867,9 @@ Then \(M\simeq(L_0\otimes L_1)^{\otimes2}\), again a contradiction.
 This proves the Néron--Severi assertion.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[The radial linearization obstruction]
 \label{proposition-prop-radial-linearization-obstruction}
-Assume the hypotheses and equality of
+Let \(X\) be a smooth projective integral surface over an algebraically closed field \(k\) of characteristic \(p>0\), let \(Y\subset X\) be a smooth integral very ample divisor, and let \(M\ne\mathcal O_X\) be a line bundle of order \(p\) trivial on \(Y\). Let \(pa\) be the exact order of its logarithmic form and assume \(2g(Y)-2=paY^2\). Let \(\pi:N\to X\) be the normalization of the \(\mu_p\)-torsor associated with a chosen trivialization of \(M^p\), and put \(d=Y^2\). Embed \(X\) by the complete system \(|\mathcal O_X(Y)|\). The equality proof supplies a common tangent point \(v=[1:0:\cdots:0]\), with \(Y=X\cap(x_0=0)\), and a \(\mu_p\)-action scaling \(x_0\) and fixing \(x_1,\ldots,x_r\). Write \(q:X\to S=X/\mu_p\) for its finite quotient; external means \(v\notin X\), and internal means \(v\in X\). Assume the hypotheses and equality of
 Theorem~[thm:conductor-equality-structure].
 Let \(\delta\) be the radial derivation induced by
 \(x_0\partial/\partial x_0\) in the homogeneous coordinates used there, and
@@ -1874,7 +1884,7 @@ Moreover,
  p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a\quad\Longrightarrow\quad o_\delta(M)\ne0.
 \end{equation}
 Thus a linearization, and in particular descent of \(M\) to the
-radial quotient, requires \(p\mid a\).
+radial quotient, requires \(p\mid a\). The logarithmic form of an order-\(p\) line bundle is locally \(du_i/u_i\), where a chosen trivialization of its \(p\)th tensor power sends the \(p\)th power of a local frame to the unit \(u_i\); these local differentials glue. Its exact order along a divisor is its largest order of divisibility by the divisor ideal.
 \end{proposition}
 
 
@@ -1928,16 +1938,16 @@ A bundle pulled back from the quotient has its canonical
 linearization, giving the final assertion.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Descent of tensor powers across the radial quotient]
 \label{lemma-lem-radial-power-descent}
-Under the hypotheses and equality of
+Let \(X\) be a smooth projective integral surface over an algebraically closed field \(k\) of characteristic \(p>0\), let \(Y\subset X\) be a smooth integral very ample divisor, and let \(M\ne\mathcal O_X\) be a line bundle of order \(p\) trivial on \(Y\). Let \(pa\) be the exact order of its logarithmic form and assume \(2g(Y)-2=paY^2\). Let \(\pi:N\to X\) be the normalization of the \(\mu_p\)-torsor associated with a chosen trivialization of \(M^p\), and put \(d=Y^2\). Embed \(X\) by the complete system \(|\mathcal O_X(Y)|\). The equality proof supplies a common tangent point \(v=[1:0:\cdots:0]\), with \(Y=X\cap(x_0=0)\), and a \(\mu_p\)-action scaling \(x_0\) and fixing \(x_1,\ldots,x_r\). Write \(q:X\to S=X/\mu_p\) for its finite quotient; external means \(v\notin X\), and internal means \(v\in X\). Under the hypotheses and equality of
 Theorem~[thm:conductor-equality-structure], suppose
 \(M\simeq L^{\otimes p}\) for an invertible sheaf \(L\) on \(X\).
 Then \(M\) admits a radial \(\mu_p\)-linearization, \(p\mid a\),
 and \(M=q^*P\) for an invertible sheaf \(P\) on the radial quotient
 \(q:X\to S\). If the center is external, \(P\) is the nontrivial
 order-\(p\) descended bundle of
-Proposition~[prop:external-conductor-descent].
+Proposition~[prop:external-conductor-descent]. The logarithmic form of an order-\(p\) line bundle is locally \(du_i/u_i\), where a chosen trivialization of its \(p\)th tensor power sends the \(p\)th power of a local frame to the unit \(u_i\); these local differentials glue. Its exact order along a divisor is its largest order of divisibility by the divisor ideal.
 \end{lemma}
 
 

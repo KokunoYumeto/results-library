@@ -161,12 +161,17 @@ Thus reduced cardinality \(|X|-1\) is multiplicative. Ordinary cardinality \(N+1
 The support character is \(0\) at \(\tau\) and \(1\) on the ring summand. The fiber product therefore consists of the one pair \((\tau,\tau)\) and all pairs in \(A\times B\), with exactly the zero-adjoined operations. A pointed smash product keeps all pairs of non-basepoints and identifies the remaining pairs, proving its cardinality formula. Finally \((a,\tau)\) and \((\tau,b)\) both collapse to the basepoint, but their sum in the product semiring is \((a,b)\), which need not collapse. This disproves preservation of addition.
 \end{proof}
 
-\section{accessible categories and the relative classifying topos}
+\section{Accessible categories and the relative classifying topos}
 \label{section-accessible-categories-and-the-relative-c-5}
 
-\begin{theorem}[The corrected equivalence]
+\noindent
+Results library, Chapter 702. This chapter collects foundational results and counterexamples in commutative algebra, relative geometry, accessible categories, formal groupoids, and crystalline comparison. Its categorical core identifies accessible categories through presentable generators and Ind reconstruction (I1 and I5), proves the functor-extension criterion (I12), and constructs the relative classifying topos (I6) using the geometric-logic framework of Makkai and Reyes (1977). Using Raynaud (1967) and Hall and Rydh (2019), the geometric results distinguish fieldwise classification from descent over an arbitrary base, while the formal-category results relate conormal coalgebras, Lie algebroids, and connections. The final analytic results recover nuclear determinant and trace identities from Grothendieck’s Fredholm theory (1956), retaining counterexamples to insufficient continuity arguments. The chapter develops material organized in the Stacks chapters Categories, Commutative Algebra, More on Algebra, Local Cohomology, Stacks, and More on Morphisms. Its algebraic examples are developed further in chapters 0727 and 0761, its degree-zero and stalk corrections in chapters 0773 and 0774, and its trace identities in chapters 0703 and 0777.
+
+\begin{theorem}[Accessible categories, Ind completions, and dense presentables]
 \label{theorem-cat-i1}
 \emph{In its source, before it:} We fix a universe and use ``small'' relative to it.
+
+For an infinite regular cardinal \(\rho\), a category is \(\rho\)-filtered if every diagram with fewer than \(\rho\) arrows admits a cocone. An object \(c\) is \(\rho\)-presentable when \(\operatorname{Hom}(c,-)\) preserves \(\rho\)-filtered colimits. A locally small category is \(\rho\)-accessible when it has these colimits and a small set of \(\rho\)-presentable objects generates every object under them; \(E_\rho\) denotes its full subcategory of \(\rho\)-presentables, with a small skeleton chosen when needed. For small \(C\), \(\operatorname{Ind}_\rho(C)\) is the full subcategory of set-valued presheaves on \(C\) formed by \(\rho\)-filtered colimits of representables. Let \(\kappa\) be an infinite regular cardinal.
 
 For a locally small category \(E\) with small \(\kappa\)-filtered colimits,
 the following conditions are equivalent.
@@ -188,6 +193,8 @@ exactly the retracts of representables. If \(E\) is cocomplete, condition
 (3) may omit the last, slice-filteredness condition. In that case it
 also suffices that \(E\) have a small dense subcategory of
 \(\kappa\)-presentable objects.
+
+Here a full subcategory \(C\subseteq E\) is dense when the restricted Yoneda functor \(X\mapsto\operatorname{Hom}_E(-,X)|_C\) is fully faithful. The category \(E_\kappa/X\) has objects the maps \(c\to X\) with \(c\) \(\kappa\)-presentable, and morphisms the commuting triangles over \(X\).
 \end{theorem}
 
 
@@ -247,8 +254,10 @@ already proved argument to \(C'\) gives (1) and the required smallness
 of all presentables.
 \end{proof}
 
-\begin{lemma}[Small directed subdiagrams]
+\begin{lemma}[Small directed subdiagrams and their cofinality]
 \label{lemma-cat-i2}
+Let \(\kappa\) be an infinite regular cardinal. A poset is \(\kappa\)-directed if every subset of cardinality less than \(\kappa\), including the empty subset, has an upper bound. Write \([I]^{\leq\mu}\) and \([I]^{<\kappa}\) for the indicated families of subsets ordered by inclusion, and \(\operatorname{cf}\) for the least cardinality of a cofinal subset; \(\mu^{<\kappa}=\sup_{\alpha<\kappa}\mu^\alpha\).
+
 Let \(I\) be a \(\kappa\)-directed poset, let \(\mu\geq\kappa\) be infinite,
 and assume \(\mu^{<\kappa}=\mu\). Every subset of \(I\) of size at most
 \(\mu\) is contained in a \(\kappa\)-directed subset of size at most \(\mu\).
@@ -279,19 +288,14 @@ of size at most \(\mu\) in a set of size at most \(\nu\) is at most
 The last assertion is the definition of cofinality.
 \end{proof}
 
-\begin{proposition}[The comparison map in the cardinal filtration]
+\begin{proposition}[Reconstructing a directed colimit from small directed subdiagrams]
 \label{proposition-cat-i3}
-Under the hypotheses of Lemma~\ref{lemma-cat-i2}, let \(D:I\to E\) be a
-diagram in a category having the relevant directed colimits. Set
-\(X_J=\operatorname{colim}_{i\in J}D(i)\) for \(J\in J_\mu\).
-The canonical map
+Let \(\kappa\) be an infinite regular cardinal. A poset is \(\kappa\)-directed if every subset of cardinality less than \(\kappa\), including the empty subset, has an upper bound. Write \([I]^{\leq\mu}\) and \([I]^{<\kappa}\) for the indicated families of subsets ordered by inclusion, and \(\operatorname{cf}\) for the least cardinality of a cofinal subset; \(\mu^{<\kappa}=\sup_{\alpha<\kappa}\mu^\alpha\).
+
+Let \(I\) be a \(\kappa\)-directed poset, let \(\mu\geq\kappa\) be infinite with \(\mu^{<\kappa}=\mu\), and let \(J_\mu\) be the inclusion-ordered poset of \(\kappa\)-directed subsets of \(I\) of cardinality at most \(\mu\). This poset is \(\mu^+\)-directed and its union is \(I\). Let \(D:I\to E\) be a diagram in a category having the relevant directed colimits. Set \(X_J=\operatorname{colim}_{i\in J}D(i)\) for \(J\in J_\mu\). The canonical map
 \[\operatorname{colim}_{J\in J_\mu}X_J
  \longrightarrow\operatorname{colim}_{i\in I}D(i)\]
-is an isomorphism. Consequently the cardinal bound in the
-manuscript's strengthened axiom c) is justified by the two closure
-and indexing bounds of Lemma~\ref{lemma-cat-i2}. An equality such as
-\(\nu^\mu=\nu\) is a sufficient bound, not a necessary condition for an
-individual object to admit a small presentation.
+is an isomorphism. Each inner indexing poset has at most \(\mu\) elements. If \(|I|\leq\nu\) and \(\nu^\mu=\nu\), the outer indexing poset \(J_\mu\) has at most \(\nu\) elements. More precisely, it has a cofinal subposet of cardinality at most \(\nu\) if and only if \(\operatorname{cf}([I]^{\leq\mu},\subseteq)\leq\nu\). An equality such as \(\nu^\mu=\nu\) is a sufficient bound, not a necessary condition for an individual object to admit a small presentation.
 \end{proposition}
 
 
@@ -309,16 +313,13 @@ collection. These constructions are mutually inverse and natural in
 The bounds are then precisely those in the preceding lemma.
 \end{proof}
 
-\begin{proposition}[An accessible functor need not preserve all sufficiently large presentability ranks]
+\begin{proposition}[An accessible functor failing at arbitrarily large presentability ranks]
 \label{proposition-cat-i4}
-The scan-055 assertion
-\(\exists\kappa_0\ \forall\kappa\geq\kappa_0:
-F(E_\kappa)\subseteq F_\kappa\)
-is false even for an accessible endofunctor of \(\mathbf{Set}\).
-Take \(F(X)=X^{\mathbf N}\). This functor preserves
-\(\aleph_1\)-filtered colimits, but fails to preserve
-\(\mu^+\)-presentable objects for every infinite cardinal \(\mu\) of
-countable cofinality. Such \(\mu\) are arbitrarily large.
+For an infinite regular cardinal \(\rho\), a category is \(\rho\)-filtered if every diagram with fewer than \(\rho\) arrows admits a cocone. An object \(c\) is \(\rho\)-presentable when \(\operatorname{Hom}(c,-)\) preserves \(\rho\)-filtered colimits. A locally small category is \(\rho\)-accessible when it has these colimits and a small set of \(\rho\)-presentable objects generates every object under them; \(E_\rho\) denotes its full subcategory of \(\rho\)-presentables, with a small skeleton chosen when needed. For small \(C\), \(\operatorname{Ind}_\rho(C)\) is the full subcategory of set-valued presheaves on \(C\) formed by \(\rho\)-filtered colimits of representables.
+
+It is false that every accessible functor preserves all sufficiently large regular presentability ranks: there need not be a cardinal \(\kappa_0\) such that, for every regular cardinal \(\kappa\geq\kappa_0\), the functor sends \(\kappa\)-presentable objects to \(\kappa\)-presentable objects.
+
+Take the endofunctor \(F(X)=X^{\mathbf N}\) of \(\mathbf{Set}\), where \(\mathbf N\) is a countably infinite set. This functor preserves \(\aleph_1\)-filtered colimits, so it is accessible, but fails to preserve \(\mu^+\)-presentable objects for every infinite cardinal \(\mu\) of countable cofinality. Such \(\mu\) are arbitrarily large.
 \end{proposition}
 
 
@@ -343,17 +344,21 @@ Thus a set of size \(\mu\) is \(\mu^+\)-presentable but its image under
 cardinals produces arbitrarily large such \(\mu\).
 \end{proof}
 
-\begin{proposition}[Under stated hypotheses: reconstruction of functors]
+\begin{proposition}[Reconstructing functors that preserve a fixed presentability rank]
 \label{proposition-cat-i5}
+For an infinite regular cardinal \(\rho\), a category is \(\rho\)-filtered if every diagram with fewer than \(\rho\) arrows admits a cocone. An object \(c\) is \(\rho\)-presentable when \(\operatorname{Hom}(c,-)\) preserves \(\rho\)-filtered colimits. A locally small category is \(\rho\)-accessible when it has these colimits and a small set of \(\rho\)-presentable objects generates every object under them; \(E_\rho\) denotes its full subcategory of \(\rho\)-presentables, with a small skeleton chosen when needed. For small \(C\), \(\operatorname{Ind}_\rho(C)\) is the full subcategory of set-valued presheaves on \(C\) formed by \(\rho\)-filtered colimits of representables. Let \(\kappa\) be an infinite regular cardinal.
+
 If \(E\) and \(F\) are \(\kappa\)-accessible and
 \(T:E\to F\) preserves \(\kappa\)-filtered colimits and sends
 \(\kappa\)-presentables to \(\kappa\)-presentables, then the canonical
 comparison
 \(\operatorname{Ind}_\kappa(T|_{E_\kappa})\simeq T\)
-is a natural isomorphism under Theorem~\ref{theorem-cat-i1}'s equivalences.
+is a natural isomorphism under the canonical equivalences \(E\simeq\operatorname{Ind}_\kappa(E_\kappa)\) and \(F\simeq\operatorname{Ind}_\kappa(F_\kappa)\).
 Conversely every functor obtained by this Ind construction has these
 two properties. The qualification on the rank is essential, as
 Proposition~\ref{proposition-cat-i4} shows.
+
+The restriction \(T|_{E_\kappa}\) is regarded as a functor \(E_\kappa\to F_\kappa\), and its Ind extension sends a \(\kappa\)-filtered colimit of presentables to the colimit of their images.
 \end{proposition}
 
 
@@ -370,11 +375,9 @@ representable, and its image is consequently a retract of a
 presentable object of \(F\), hence presentable.
 \end{proof}
 
-\begin{lemma}[Directed-poset presentations]
+\begin{lemma}[Replacing a small filtered category by a directed poset at any regular rank]
 \label{lemma-cat-i7}
-Every small \(\kappa\)-filtered category admits a final functor from a
-small \(\kappa\)-directed poset. Thus the poset formulation used on
-161-2/060 and in Lemma~\ref{lemma-cat-i2} loses no presentations.
+Let \(\kappa\) be an infinite regular cardinal. A category is \(\kappa\)-filtered if every diagram with fewer than \(\kappa\) arrows admits a cocone, and a poset is \(\kappa\)-directed if every subset of cardinality less than \(\kappa\), including the empty subset, has an upper bound. Every small \(\kappa\)-filtered category \(D\) admits a final functor \(u:P\to D\) from a small \(\kappa\)-directed poset \(P\). Here finality means that, for every \(d\in D\), the comma category \(d/u\) is nonempty and connected; consequently precomposition with \(u\) preserves the colimit of every diagram on \(D\) whenever it exists. Thus \(\kappa\)-filtered presentations may be replaced by \(\kappa\)-directed-poset presentations without changing the object presented.
 \end{lemma}
 
 
@@ -413,8 +416,10 @@ of \(D\). This is exactly finality, directly from the colimit universal
 property.
 \end{proof}
 
-\begin{theorem}[The cofinal-rank replacement for the false corollary]
+\begin{theorem}[Cofinal regular ranks preserved by an accessible functor]
 \label{theorem-cat-i8}
+For an infinite regular cardinal \(\rho\), a category is \(\rho\)-filtered if every diagram with fewer than \(\rho\) arrows admits a cocone. An object \(c\) is \(\rho\)-presentable when \(\operatorname{Hom}(c,-)\) preserves \(\rho\)-filtered colimits. A locally small category is \(\rho\)-accessible when it has these colimits and a small set of \(\rho\)-presentable objects generates every object under them; \(E_\rho\) denotes its full subcategory of \(\rho\)-presentables, with a small skeleton chosen when needed. For small \(C\), \(\operatorname{Ind}_\rho(C)\) is the full subcategory of set-valued presheaves on \(C\) formed by \(\rho\)-filtered colimits of representables. Let \(\kappa\) be an infinite regular cardinal. A \(\kappa\)-directed presentation is a colimit indexed by a poset in which every subset of cardinality less than \(\kappa\) has an upper bound; \(\mu^{<\kappa}=\sup_{\alpha<\kappa}\mu^\alpha\).
+
 Let \(E,F\) be \(\kappa\)-accessible and let \(T:E\to F\) preserve
 \(\kappa\)-filtered colimits. There are arbitrarily large regular
 cardinals \(\lambda\) such that \(E,F\) are \(\lambda\)-accessible and
@@ -460,8 +465,10 @@ This replaces ``every sufficiently large rank'' by a proved cofinal
 family of ranks.
 \end{proof}
 
-\begin{proposition}[The exact uniform cardinal condition]
+\begin{proposition}[The sharp cardinal condition for uniformly small directed closures]
 \label{proposition-cat-i9}
+Write \([X]^{<\kappa}\) for the inclusion-ordered poset of subsets of \(X\) of cardinality less than \(\kappa\). A subset of a poset is cofinal if every element of the poset lies below one of its elements. A poset is \(\kappa\)-directed if every subset of cardinality less than \(\kappa\), including the empty subset, has an upper bound.
+
 For infinite regular cardinals \(\kappa<\lambda\), the following are
 equivalent:
 
@@ -478,8 +485,7 @@ equivalent:
 This condition is often written \(\kappa\mathrel{\triangleleft}\lambda\).
 It is the exact uniform closure condition; a power equality is a
 convenient sufficient cardinal bound, not its definition.
-The unrestricted closure step used on scan 061 is false for
-\(\kappa=\aleph_1\) and allowed subdiagram size \(\mu=\aleph_\omega\).
+The corresponding unrestricted closure assertion fails for \(\kappa=\aleph_1\) and allowed subdiagram size \(\mu=\aleph_\omega\): the poset \(I=[\mu]^{\leq\aleph_0}\) of countable subsets is \(\kappa\)-directed, but its subset of all singletons is not contained in any \(\kappa\)-directed subset of \(I\) of cardinality at most \(\mu\).
 \end{proposition}
 
 
@@ -513,12 +519,11 @@ provides the corrected closure estimate, while (1) gives its exact
 uniform form.
 \end{proof}
 
-\begin{proposition}[Small presentations need not exhaust presentables]
+\begin{proposition}[A cocomplete accessible category whose small presentations miss presentables]
 \label{proposition-cat-i10}
-The question on 161-2/060 whether
-\(\operatorname{Fil}^{\mu}(E)\ne E_{\mu^+}\) can occur has a positive
-answer. The margin claiming equality from cocompleteness alone is
-false. Let \(\kappa=\aleph_1\), \(\mu=\aleph_\omega\), let \(E\) be the
+For an infinite regular cardinal \(\rho\), a category is \(\rho\)-filtered if every diagram with fewer than \(\rho\) arrows admits a cocone. An object \(c\) is \(\rho\)-presentable when \(\operatorname{Hom}(c,-)\) preserves \(\rho\)-filtered colimits. A locally small category is \(\rho\)-accessible when it has these colimits and a small set of \(\rho\)-presentable objects generates every object under them; \(E_\rho\) denotes its full subcategory of \(\rho\)-presentables, with a small skeleton chosen when needed. For small \(C\), \(\operatorname{Ind}_\rho(C)\) is the full subcategory of set-valued presheaves on \(C\) formed by \(\rho\)-filtered colimits of representables.
+
+Cocompleteness alone does not imply \(\operatorname{Fil}^{\mu}_C(E)=E_{\mu^+}\). Here \(\operatorname{Fil}^{\mu}_C(E)\) consists of objects admitting a presentation by objects of \(C\) indexed by a \(\kappa\)-directed poset with a cofinal subset of cardinality at most \(\mu\); a poset is \(\kappa\)-directed if every subset of cardinality less than \(\kappa\), including the empty subset, has an upper bound. Let \(\kappa=\aleph_1\), \(\mu=\aleph_\omega\), let \(E\) be the
 poset category \(\mathcal P(\mu)\) ordered by inclusion, and let
 \(C=[\mu]^{<\kappa}\) be its full subcategory of countable subsets.
 Then \(E\) is cocomplete, \(E\simeq\operatorname{Ind}_\kappa(C)\), and
@@ -530,6 +535,8 @@ More generally, in \(\mathcal P(Z)\) an object \(S\) is
 infinite \(\lambda\), and its minimal size of a
 \(\kappa\)-directed cofinal presentation by \(<\kappa\)-subsets is
 \[\operatorname{cf}([S]^{<\kappa},\subseteq).\]
+
+The notation \([S]^{<\kappa}\) means the subsets of \(S\) of size less than \(\kappa\), ordered by inclusion, and \(\operatorname{cf}\) means the least cardinality of a cofinal subset.
 \end{proposition}
 
 
@@ -560,8 +567,10 @@ than \(\mu\), whereas the first paragraph here proves
 cocompleteness of the counterexample.
 \end{proof}
 
-\begin{theorem}[The positive cardinal-filtration equality]
+\begin{theorem}[Equality of small presentations and presentables at sharp cardinal ranks]
 \label{theorem-cat-i11}
+For an infinite regular cardinal \(\rho\), a category is \(\rho\)-filtered if every diagram with fewer than \(\rho\) arrows admits a cocone. An object \(c\) is \(\rho\)-presentable when \(\operatorname{Hom}(c,-)\) preserves \(\rho\)-filtered colimits. A locally small category is \(\rho\)-accessible when it has these colimits and a small set of \(\rho\)-presentable objects generates every object under them; \(E_\rho\) denotes its full subcategory of \(\rho\)-presentables, with a small skeleton chosen when needed. For small \(C\), \(\operatorname{Ind}_\rho(C)\) is the full subcategory of set-valued presheaves on \(C\) formed by \(\rho\)-filtered colimits of representables. Let \(\kappa\) be an infinite regular cardinal and \(C\) a small category, identified with its representables in \(\operatorname{Ind}_\kappa(C)\). A poset is \(\kappa\)-directed if every subset of cardinality less than \(\kappa\), including the empty subset, has an upper bound. Write \([X]^{<\kappa}\) for the inclusion-ordered subsets of \(X\) of size less than \(\kappa\), \(\operatorname{cf}\) for the least cardinality of a cofinal subset, and \(\mu^{<\kappa}=\sup_{\alpha<\kappa}\mu^\alpha\). For infinite regular \(\kappa<\lambda\), the notation \(\kappa\triangleleft\lambda\) means that \([X]^{<\kappa}\) has a cofinal subset of size less than \(\lambda\) whenever \(|X|<\lambda\).
+
 Let \(E=\operatorname{Ind}_\kappa(C)\), let \(\mu\geq\kappa\) be infinite,
 and let \(\operatorname{Fil}^{\mu}_C(E)\) consist of the objects admitting
 a \(\kappa\)-directed presentation by objects of \(C\) with a cofinal index
@@ -569,9 +578,7 @@ set of cardinal at most \(\mu\). Always
 \[\operatorname{Fil}^{\mu}_C(E)\subseteq E_{\mu^+}.\]
 If \(\kappa\triangleleft\mu^+\), equivalently
 \(\operatorname{cf}([\mu]^{<\kappa},\subseteq)\leq\mu\), then equality
-holds. In particular \(\mu^{<\kappa}=\mu\) suffices. This proves exactly
-the positive assertion on 161-2/060(b): with its convention
-\(\kappa=\pi^+\), every \(\mu=2^c\) with \(c\geq\pi\) satisfies the hypothesis.
+holds. In particular \(\mu^{<\kappa}=\mu\) suffices. In particular, if \(\kappa=\pi^+\) for a cardinal \(\pi\), every \(\mu=2^c\) with \(c\geq\pi\) satisfies the hypothesis.
 At these ranks \(E\) is \(\mu^+\)-accessible and
 \(E\simeq\operatorname{Ind}_{\mu^+}(E_{\mu^+})\).
 If \(E\) is cocomplete, the latter accessibility and Ind equivalence hold
@@ -653,8 +660,10 @@ For the final assertion, a small dense category of
 Theorem~\ref{theorem-cat-i1} applies at every such regular \(\lambda\).
 \end{proof}
 
-\begin{theorem}[The functor equivalences with their exact meaning]
+\begin{theorem}[Accessible functors as Ind extensions and pointwise Kan extensions]
 \label{theorem-cat-i12}
+For an infinite regular cardinal \(\rho\), a category is \(\rho\)-filtered if every diagram with fewer than \(\rho\) arrows admits a cocone. An object \(c\) is \(\rho\)-presentable when \(\operatorname{Hom}(c,-)\) preserves \(\rho\)-filtered colimits. A locally small category is \(\rho\)-accessible when it has these colimits and a small set of \(\rho\)-presentable objects generates every object under them; \(E_\rho\) denotes its full subcategory of \(\rho\)-presentables, with a small skeleton chosen when needed. For small \(C\), \(\operatorname{Ind}_\rho(C)\) is the full subcategory of set-valued presheaves on \(C\) formed by \(\rho\)-filtered colimits of representables. A category is accessible if it is \(\rho\)-accessible for some infinite regular \(\rho\), and a functor between accessible categories is accessible if it preserves \(\rho\)-filtered colimits for some such cardinal. The Ind extension is the functor determined by its values on presentables and preservation of the corresponding filtered colimits. Let \(T:E\to F\) be a functor.
+
 For accessible categories \(E,F\), the following are equivalent.
 
 \begin{enumerate}
@@ -668,9 +677,9 @@ For accessible categories \(E,F\), the following are equivalent.
   small full subcategory of \(E\).
 \end{enumerate}
 
-In (3), ``pointwise'' means that the canonical colimits over \(C/X\)
-exist and compute the extension; this specifies the meaning of the
-manuscript's \(i_!^F\) on scan 055.
+In (3), \(C\subseteq E\) is a small full subcategory, \(C/X\) is the category of maps \(c\to X\) with \(c\in C\) and commuting triangles, and ``pointwise'' means that the canonical colimits exist and the canonical maps
+\[\operatorname{colim}_{(c\to X)\in C/X}T(c)\longrightarrow T(X)\]
+are isomorphisms for all \(X\in E\).
 Moreover, if \(E\) is \(\kappa\)-accessible and a locally small category
 \(F\) has \(\kappa\)-filtered colimits, restriction is an equivalence
 \[\operatorname{Fun}_{\kappa\text{-filt}}(E,F)
@@ -724,14 +733,19 @@ now with \(C\) in place of \(E_\kappa\), shows that the pointwise Kan
 extension preserves those colimits. This is (1).
 \end{proof}
 
-\section{FINMON: proof investigations for classifying spaces of finite monoids and finite categories}
-\label{section-finmon-proof-investigations-for-classify-6}
+\section{Classifying spaces of finite monoids and finite categories}
+\label{section-classifying-spaces-of-finite-monoids-and-6}
 
-\begin{proposition}[An independent groupoid-suspension replacement for C.15]
+\noindent
+Results library, Chapter 592. This chapter studies finite categories and monoids through their classifying spaces, minimal ideals, module homology and explicit finite models. Result 592.175 identifies the finite universal group and the role of minimal corners, while 592.442 relates bounded integral homology to finite CW homotopy type. Results 592.284 and 592.329 classify the smallest stated models of the real projective plane and the three-sphere; the many adjacent obstruction results develop the corresponding size bounds. Result 592.345 addresses global representability by filtered diagrams and groupoids. These arguments use categorical homotopy-colimit comparisons, including Thomason (1979) and Chacholski and Scherer (2002), as cited in 592.325. The chapter extends the Stacks chapters Categories, Simplicial Methods and Homological Algebra, connects to the overview in chapter 591, and supplies methods used by the later projective-plane investigations.
+
+\begin{proposition}[Invariant diagram-localization presheaves with a non-discrete mapping space]
 \label{proposition-f-c15-groupoid-suspension}
-Let \(G\) be a nontrivial group. There is a marked ordinary category
-with a globally invariant diagram-localization presheaf on all small
-tests whose infinity localization has a mapping space \(BG\).
+Let \(G\) be a nontrivial group. Define the ordinary category \(\mathcal M\) with objects \(a,x,b\), endomorphism group \(\operatorname{End}(x)=G\), identity endomorphisms at \(a,b\), and unique other arrows \(u:x\to a\) and \(v:x\to b\), with \(ug=u\) and \(vg=v\) for every \(g\in G\). Mark all elements of \(G\), the identity arrows and \(u\), but not \(v\); write \(W\) for this marking. For a small category \(Y\), let \(W_Y\) consist of the natural transformations in \(\operatorname{Fun}(Y,\mathcal M)\) whose components are marked. For endpoints \(p,q\in\{a,x,b\}\), let
+\[H_{p,q}(Y)=\operatorname{Hom}_{\operatorname{Fun}(Y,\mathcal M)[W_Y^{-1}]}(p_Y,q_Y),\]
+where \(p_Y,q_Y\) are the constant diagrams and the brackets denote ordinary categorical localization. Each of these presheaves is globally invariant: precomposition by every functor inducing a weak homotopy equivalence of nerves gives a bijection on its values, for arbitrary small test categories. In particular
+\[H_{a,b}(Y)\cong\pi_0\operatorname{Fun}(Y,\mathbf BG),\]
+where \(\mathbf BG\) is the one-object groupoid with automorphism group \(G\) and \(\pi_0\) denotes connected components of a category. Nevertheless the infinity-category localization of \(\mathcal M\) at \(W\) has mapping space from \(a\) to \(b\) equivalent to the classifying space \(BG\). This mapping space has fundamental group \(G\ne1\) and is not discrete.
 \end{proposition}
 
 
@@ -852,17 +866,14 @@ rather than this finite bound, establishes the all-small-test claim.
 
 \begin{theorem}[Invariant paths with a nonlocal actual union]
 \label{theorem-f-c17-fence}
-Let \(C\) have objects \(0,1\), identities, and two distinct arrows
-\(f,g:0\to1\), and mark all its arrows. For every small category \(Y\),
-the constant-endpoint localization functor is naturally
-\[H_{0,0}(Y)=
- \mathop{\mathrm{Hom}}_{C^Y[\operatorname{Mor}(C^Y)^{-1}]}(0_Y,0_Y)
- \cong\{v:\pi_0Y\to\mathbb Z\mid v\text{ has finite image}\}.\]
-It is invariant under every nerve weak equivalence. Nevertheless,
-the actual symmetric alternating path union is not local and is not
-categorically homotopy equivalent to a local category. Its specified
-comparison on an infinite discrete test omits functions of infinite
-image. This supplies the two C.17 assertions used in C.28 directly.
+Let \(C\) have objects \(0,1\), their identity arrows and two distinct arrows \(f,g:0\to1\), and mark every arrow. For a small category \(Y\), write \(C^Y=\operatorname{Fun}(Y,C)\) and let \(0_Y\) be the constant diagram at \(0\). The constant-endpoint ordinary diagram-localization presheaf is naturally
+\[H_{0,0}(Y)=\operatorname{Hom}_{C^Y[\operatorname{Mor}(C^Y)^{-1}]}(0_Y,0_Y)
+ \cong\{v:\pi_0Y\to\mathbb Z\mid v\text{ has finite image}\},\]
+where \(\pi_0Y\) is the set of connected components and the localization inverts all natural transformations. This presheaf sends every nerve weak equivalence to a bijection, for all small \(Y\), including empty and disconnected ones.
+
+For \(n\geq0\), let \(I_n\) be the finite fence on vertices \(-2n,\ldots,2n\), with nonidentity arrows from each even vertex to its neighboring odd vertices. Let \(K_n\) be the category of functors \(I_n\to C\) with both endpoints equal to \(0\), and natural transformations with identity endpoint components. Extend paths by constant \(0\) at both ends to obtain full inclusions \(K_n\subseteq K_{n+1}\), and put \(U=\bigcup_nK_n\). Call a category \(L\) local when the canonical map \(\pi_0\operatorname{Fun}(X,L)\to[BX,BL]\) is bijective for every small category \(X\), where \(B\) is nerve realization and brackets denote homotopy classes. Then \(U\) is not local and is not categorically homotopy equivalent to a local category, where categorical homotopies are finite zigzags of natural transformations. Winding number identifies \(\pi_0U\) with \(\mathbb Z\). For the infinite discrete test \(Y=\mathbb N\), the specified path-union comparison
+\[H_{0,0}(Y)\longrightarrow[BY,BU]=\mathbb Z^{\mathbb N}\]
+is exactly the inclusion of finite-image functions and therefore omits every function of infinite image.
 \end{theorem}
 
 
@@ -987,17 +998,15 @@ also checked; the preceding formula proves the obstruction for
 every height, independently of this finite range.
 \end{proof}
 
-\begin{proposition}[Checking the projective-sequence classification C.21]
+\begin{proposition}[Run-count criterion for projective path-type sequences]
 \label{proposition-f-c21-sequences}
-For an actual projective sequence of types \(t_n\), let \(r_n\) count
-its nonempty constant-sign runs. The following are equivalent:
-\(r_n\) is unbounded; every type receives a map from some \(t_n\);
-and the all-small-test formula in Proposition~\ref{proposition-f-c20-paths}
-holds for every relative category and endpoint pair.
-If these conditions fail, the tail of the path diagram is
-isomorphic in \(\mathrm {Cat}_{\mathrm{hot}}\) to the constant diagram at
-one finite alternating type. The identifications commute with
-the actual transition maps and localization effects.
+A type is a finite word in \(+,-\), including the empty word. Its interval is the free category on the line of vertices \(0,\ldots,n\), with edge \(i\) directed forward for \(+\) and backward for \(-\). Let \(\mathrm{Ty}\) have these types as objects and endpoint-preserving nondecreasing interval functors as arrows. For an actual functor \(t:\mathbb N^{\mathrm{op}}\to\mathrm{Ty}\), write \(t_n=t(n)\) and let \(r_n\) count the nonempty maximal constant-sign runs in \(t_n\). The following conditions are equivalent: the run counts \(r_n\) are unbounded; every type receives a map from some \(t_n\); and the following formula holds for every small relative category \((M,\Sigma)\), every endpoint pair \(a,b\in M\) and every small category \(X\).
+
+Here \(\Sigma\) contains all identities and is closed under composition. Let \(K_n\) be the category of type-\(t_n\) paths from \(a\) to \(b\), with negative edges in \(\Sigma\), arbitrary interior vertical arrows and identity endpoint components, and let its transitions be pullback along the actual maps \(t_{n+1}\to t_n\). Let \(\Sigma_X\) denote pointwise marked natural transformations in \(M^X=\operatorname{Fun}(X,M)\). The specified word-effect map is a natural bijection
+\[\operatorname{colim}_n\pi_0\operatorname{Fun}(X,K_n)
+ \xrightarrow{\cong}
+ \operatorname{Hom}_{M^X[\Sigma_X^{-1}]}(a_X,b_X),\]
+where \(a_X,b_X\) are constant diagrams and the brackets denote ordinary localization. If the equivalent conditions fail, the run counts stabilize, and for each relative category and endpoint pair the tail path diagram is isomorphic in \(\mathrm{Cat}_{\mathrm{hot}}\) to the constant diagram at the path category of one finite alternating type. Here \(\mathrm{Cat}_{\mathrm{hot}}\) identifies functors joined by finite zigzags of natural transformations. These identifications commute with the actual transition maps and the localization word-effect maps; the zero-run case uses the empty type.
 \end{proposition}
 
 
@@ -1041,17 +1050,11 @@ effects have connected \(\sigma\) representatives; these are
 surjectivity and injectivity of the specified effect map.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The thirteen-element quotient preserving a three-point difference line]
 \label{lemma-b-three-point-triangular-target}
-Let a finite monoid act on a three-element set, and suppose the
-algebra generated on its rational augmentation module is the full
-triangular two-by-two matrix algebra. After relabeling the set as
-\(\{0,1,2\}\), every acting transformation \(s\) satisfies
-\[s(0)=s(1)\quad\hbox{or}\quad\{s(0),s(1)\}=\{0,1\}.\]
-Collapsing the three constant maps gives a thirteen-element monoid
-\(S_{13}\). The induced augmentation representation factors through
-this monoid. The only remaining relabeling that preserves the
-unique invariant line is the transposition of \(0\) and \(1\).
+Let a finite monoid act on a three-element set \(X\), and let \(V=\ker(\mathbb Q[X]\to\mathbb Q)\) be its rational augmentation module, where the map sums coefficients. Suppose the algebra generated by the induced action on \(V\) is the full upper triangular two-by-two matrix algebra in some basis. After relabeling \(X=\{0,1,2\}\), every acting transformation \(s\) satisfies
+\[s(0)=s(1)\quad\text{or}\quad\{s(0),s(1)\}=\{0,1\}.\]
+Let \(T\) be the monoid of all transformations of this three-point set satisfying this condition, with composition as multiplication. Its three constant maps form an ideal; their Rees quotient \(S_{13}\) has thirteen elements, consisting of twelve nonconstant transformations and zero. The augmentation representation of the original monoid factors through \(S_{13}\). The unique invariant line is \(\mathbb Q([1]-[0])\), and the only nonidentity relabeling preserving that line is the transposition of \(0\) and \(1\).
 \end{lemma}
 
 
@@ -1078,21 +1081,15 @@ line determines the unordered pair \(\{0,1\}\), proving the last
 assertion.
 \end{proof}
 
-\begin{lemma}[The minimal ideal of a finite strongly connected category]
+\begin{lemma}[A Rees presentation for a finite strongly connected category]
 \label{lemma-c-finite-category-rees}
-Let \(C\) be a nonempty finite category in which every hom-set is
-nonempty. There are a finite group \(G\), positive integers \(r_i,c_i\)
-for each object \(i\), and a least nonempty two-sided ideal \(K\) of
-arrows, with
-\[K(i,j)\cong R_j\times G\times C_i,
- \qquad |R_j|=r_j,\quad |C_i|=c_i.\]
-After choosing these coordinates, composition has the form
-\[(r_k,g,c_j)(r_j,h,c_i)
-       =(r_k,g\,p_{j,c_j,r_j}\,h,c_i),\qquad p_{j,c_j,r_j}\in G.\]
-In particular,
+Let \(C\) be a nonempty finite category in which every hom-set is nonempty. There are a finite group \(G\), nonempty finite sets \(R_i,C_i\) for each object \(i\), and a least nonempty two-sided ideal \(K\) of arrows, meaning a family closed under every compatible pre- and postcomposition, such that
+\[K(i,j)\cong R_j\times G\times C_i.\]
+Here \(K(i,j)\) consists of arrows from \(i\) to \(j\). Write \(r_i=|R_i|\) and \(c_i=|C_i|\). In suitable coordinates, for \(r\in R_k\), \(s\in R_j\), \(c\in C_j\) and \(d\in C_i\), composition of an arrow \(i\to j\) followed by an arrow \(j\to k\) is
+\[(r,g,c)(s,h,d)=(r,g\,p_{j,c,s}\,h,d),\qquad p_{j,c,s}\in G.\]
+Consequently
 \[|K|=|G|\Bigl(\sum_i r_i\Bigr)\Bigl(\sum_i c_i\Bigr).\]
-If every \(r_i=1\), or every \(c_i=1\), then \(BC\simeq BG\).
-If \(1_i\in K(i,i)\), object \(i\) is a retract of every object of \(C\).
+If every \(r_i=1\), or every \(c_i=1\), then \(BC\simeq BG\), where \(B\) denotes nerve realization and \(G\) is viewed as a one-object category. If \(1_i\in K(i,i)\), then object \(i\) is a retract of every object of \(C\): for each \(j\) there are arrows \(i\to j\to i\) whose composite is \(1_i\).
 \end{lemma}
 
 
@@ -1157,12 +1154,10 @@ The arrows \(u_jv:i\to j\) and \(uv_j:j\to i\) have composite
 \(uv_ju_jv=uv=1_i\), proving the retract assertion.
 \end{proof}
 
-\begin{lemma}[Boundary values distinguish degenerate cells]
+\begin{lemma}[Four retraction values distinguish the degenerate cells]
 \label{lemma-c-retraction-boundary-injective}
-For the commuting retractions in
-Lemma~[C:two-retraction-cubical-model], the map
-\[U\cup V\longrightarrow T^4,\qquad
- t\longmapsto(P_0t,P_1t,Q_0t,Q_1t)\]
+Let \(T\) be a finite set and let \(P_0,P_1,Q_0,Q_1:T\to T\) be retractions. Suppose \(P_0,P_1\) have common image \(U\), \(Q_0,Q_1\) have common image \(V\), and \(P_iQ_j=Q_jP_i\) for all \(i,j\in\{0,1\}\). Then the map
+\[U\cup V\longrightarrow T^4,\qquad t\longmapsto(P_0t,P_1t,Q_0t,Q_1t)\]
 is injective.
 \end{lemma}
 
@@ -1176,17 +1171,9 @@ Commutation gives
 These cases exhaust the union.
 \end{proof}
 
-\begin{lemma}[Right acts of the five-element sphere monoid]
+\begin{lemma}[Normal forms for finite right acts of the five-element sphere monoid]
 \label{lemma-c-p5-right-act-normal-forms}
-Let \(P=\{1\}\sqcup\{x_{ij}:i,j\in\{0,1\}\}\), with
-\(x_{ij}x_{kl}=x_{il}\), and let \(S\) be a finite nonempty right
-\(P\)-set. Its core \(SK\) is a disjoint union of fixed singleton
-orbits and two-point orbits whose points are labelled by the
-column \(j\). Each point of \(S\setminus SK\) is specified by an
-ordered pair of core orbits, one for each row \(i\); multiplication
-by \(x_{ij}\) sends it to the column-\(j\) point of the chosen orbit.
-Every such choice defines a right act. Up to state isomorphism,
-the seven- and eight-state right acts number \(383\) and \(1212\).
+Let \(P=\{1\}\sqcup K\), where \(K=\{x_{ij}:i,j\in\{0,1\}\}\) and \(x_{ij}x_{kl}=x_{il}\). Let \(S\) be a finite nonempty right \(P\)-set. Its core \(SK=\{sk:s\in S,\ k\in K\}\) is a disjoint union of fixed singleton orbits and two-point orbits with their points labelled by the column \(j\). For each state outside the core, choose an ordered pair of core orbits, one for each row \(i\); multiplication by \(x_{ij}\) sends that state to the column-\(j\) point of the chosen orbit, with the unique point used for a singleton orbit. These choices describe every such right act and always satisfy the action law. Up to right-\(P\)-set isomorphism, there are \(383\) seven-state acts and \(1212\) eight-state acts.
 \end{lemma}
 
 
@@ -1222,33 +1209,22 @@ and
 \texttt{code/outputs/b\_p5\_right\_catalog\_profile17\_independently\_verified.json}.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Labeled small-monoid counts and the stated connected-category census scopes]
 \label{proposition-prop-c-census}
-On a set of \(n\) labelled elements with identity fixed at \(0\), the numbers
-of monoid structures for \(1\le n\le7\) are
+For a fixed labeled set of \(n\) elements with its identity fixed at label \(0\), the numbers of monoid multiplication laws for \(n=1,\ldots,7\) are respectively
 \[1,\ 2,\ 11,\ 156,\ 4122,\ 208672,\ 18507440.\]
-For \(n\le6\) the numbers up to isomorphism and opposite are
-\(1,2,6,27,156,1373\). Every integral \((H_1,H_2,H_3)\) multiplicity
-in \texttt{OWN\_RESULTS.md}, Statement 6.1(a)--(c), is reproduced.
-The connected category counts, with object identities labelled and
-nonidentity arrows sorted by source and target, are as follows.
-
-\begin{tabular}{rrrrr}\hline
-Arrows & 2 objects & 3 objects & 4 objects & 5 objects\\\hline
+For \(n=1,\ldots,6\), the numbers modulo isomorphism and passage to the opposite monoid are respectively \(1,2,6,27,156,1373\). The source further asserts reproduction of every integral \((H_1,H_2,H_3)\) multiplicity listed in \texttt{OWN\_RESULTS.md}, Statement 6.1(a)--(c). For connected categories with object identities labeled and nonidentity arrows sorted by source and target, the counts in the displayed scopes are
+\[\begin{array}{c|rrrr}
+\text{total arrows}&2\text{ objects}&3\text{ objects}&4\text{ objects}&5\text{ objects}\\\hline
 3&2&0&0&0\\
 4&11&0&0&0\\
 5&76&6&0&0\\
 6&977&54&0&0\\
 7&22798&498&32&0\\
 8&1016844&6324&406&0\\
-9&\text{not enumerated}&133543&4468&250\\\hline
-\end{tabular}
-
-All connected categories with at most seven arrows are covered. The
-additional eight- and nine-arrow counts have only the scopes displayed;
-the two-object nine-arrow cell is not claimed. Cases with
-\(N<2k-1\) are zero because a connected graph on \(k\) objects needs at least
-\(k-1\) nonidentity arrows.
+9&\text{not enumerated}&133543&4468&250.
+\end{array}\]
+All connected categories with at most seven arrows are covered. The eight- and nine-arrow counts claim only the displayed scopes; the two-object nine-arrow count is not asserted. If \(N\) is the total arrow count and \(k\) the number of objects, there are no connected examples for \(N<2k-1\), because connectivity requires at least \(k-1\) nonidentity arrows in addition to the \(k\) identities.
 \end{proposition}
 
 
@@ -1284,14 +1260,7 @@ so there is no numerical disagreement with R7.
 
 \begin{lemma}[The type-map contraction]
 \label{lemma-f-type-contraction}
-A type is a finite word \(\sigma\) in \(+,-\), including the empty word.
-Its interval \(I_\sigma\) is the free category on the oriented line with
-vertices \(0,\ldots,|\sigma|\). Maps of types are endpoint-preserving,
-nondecreasing functors of these intervals. For fixed \(\sigma,\tau\), the
-category \(P(\sigma,\tau)\) of such functors and endpoint-fixed natural
-transformations is either empty or categorically contractible: its
-identity is connected to a constant functor by a finite zigzag of
-natural transformations.
+A type is a finite word \(\sigma\) in the symbols \(+,-\), including the empty word. Its interval \(I_\sigma\) is the free category on the line with vertices \(0,\ldots,|\sigma|\), whose \(i\)th edge is directed from \(i-1\) to \(i\) for \(\sigma_i=+\) and in the reverse direction for \(\sigma_i=-\). A map of types is a functor whose vertex map is nondecreasing and preserves the two endpoints. For fixed types \(\sigma,\tau\), let \(P(\sigma,\tau)\) be the category of these functors \(I_\sigma\to I_\tau\) and natural transformations whose endpoint components are identities. Then \(P(\sigma,\tau)\) is either empty or categorically contractible: its identity endofunctor is connected to a constant endofunctor by a finite zigzag of natural transformations.
 \end{lemma}
 
 
@@ -1330,20 +1299,16 @@ claimed contraction. No connectedness or coherence assertion is left
 to a choice of individual paths.
 \end{proof}
 
-\begin{proposition}[B.8 at the finite bound]
+\begin{proposition}[Finite-test criterion for an invariant ind-presentation]
 \label{proposition-f-b8}
 \emph{In its source, before it:} Throughout this section, \(\mathrm {Cat}_{\mathrm{hot}}\) means functors modulo finite zigzags of natural transformations, and \(\mathrm{Hot}\) means the ordinary unpointed homotopy category of spaces.
 
-Let \(\mathcal C\) be a skeleton of finite categories in
-\(\mathrm {Cat}_{\mathrm{hot}}\), and localize it at nerve equivalences. A presheaf
-\(F\) on this localization is the restriction of an ind-object invariant
-on finite tests if and only if its pullback has the following properties:
-\(F(\emptyset)=*\), it takes finite disjoint unions to products, and,
-for every \(u,v:A\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  B\), the map
-\[F(C)\longrightarrow\operatorname{Eq}(F(B)\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  F(A))\]
-is onto, where \(C\) is the finite Grothendieck homotopy coequalizer of
-\(u,v\). Every such restriction admits finite stages. This does not assert
-global invariance of that presentation on arbitrary small tests.
+Let \(\mathrm{Cat}_{\mathrm{hot}}\) have small categories as objects and morphism sets \(\pi_0\operatorname{Fun}(A,B)\), where finite zigzags of natural transformations identify functors. Let \(\mathcal C\) be a skeleton of its finite categories and let \(q:\mathcal C\to\mathcal L\) invert the functors inducing weak homotopy equivalences of nerves. Let \(F:\mathcal L^{\mathrm{op}}\to\mathbf{Set}\) be a presheaf and use the same letter for \(q^*F\). An ind-presentation on finite tests is a small filtered diagram \((K_i)\) of categories with natural bijections
+\[F(X)\cong\operatorname{colim}_i\pi_0\operatorname{Fun}(X,K_i)
+ \quad(X\in\mathcal C);\]
+its finite-test invariance means that these values invert every nerve equivalence between finite categories. Such a presentation exists if and only if \(F(\emptyset)\) is a singleton, \(F\) takes finite disjoint unions to products, and for every pair of functors \(u,v:A\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  B\) between finite categories the map
+\[F(C)\longrightarrow\operatorname{Eq}\bigl(F(B)\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  F(A)\bigr)\]
+is surjective. Here \(C\) is the finite Grothendieck homotopy coequalizer: take the Grothendieck construction of the diagram with value \(A\) at the source, value \(B\) at the target, and two parallel indexing arrows acting by \(u,v\). The map is restriction to its copy of \(B\). Every such restriction has a presentation with all \(K_i\) finite. No invariance of this presentation on arbitrary small test categories is asserted.
 \end{proposition}
 
 
@@ -1386,12 +1351,10 @@ finite-stage presentation and completes all steps of B.8 used here.
 
 \begin{lemma}[Constant profiles force constant composition]
 \label{lemma-c-linear-constant-profiles}
-In the setting of Lemma~[C:linear-constant-composition-retract],
-suppose there is \(t_0\in T\) such that for every \(s\in S\) some
-\(n_s\in N\) acts constantly on \(S\) with value \(s\) and constantly
-on \(T\) with value \(t_0\). Then all composites \(ts\) have the same
-value. The analogous assertion holds after interchanging \(S,T\)
-and taking the opposite category.
+Let \(C\) be a finite category with objects \(0,1,2\), trivial endomorphism monoids at \(0,2\), and middle endomorphism monoid \(N\). Its nonempty cross-hom sets are \(S=C(0,1)\), \(T=C(1,2)\), and \(U=C(0,2)\), with no other arrows between distinct objects. Thus \(N\) acts on the left of \(S\) and on the right of \(T\), and composition is a balanced map \(\beta:T\times S\to U\), \(\beta(t,s)=ts\). Suppose there is \(t_0\in T\) such that for every \(s\in S\) some element \(n_s\in N\) satisfies
+\[n_s s'=s\quad\text{for all }s'\in S,
+ \qquad t n_s=t_0\quad\text{for all }t\in T.\]
+Then all composites \(ts\) have the same value in \(U\). The analogous assertion holds after interchanging \(S,T\) and taking the opposite category.
 \end{lemma}
 
 
@@ -1405,14 +1368,9 @@ left side is constant. Apply the same argument to \(C^{\mathrm{op}}\)
 for the symmetric form.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[Seven-element monoids with nontrivial universal group]
 \label{theorem-thm-a-seven-census}
-The independent exhaustive search of monoids on seven labelled elements,
-with identity fixed to label zero, finds \(18\,507\,440\) associative tables.
-Exactly \(1\,846\) isomorphism-or-opposition classes have nontrivial universal
-group. Their labelled multiplicities are as follows. The last columns give,
-for every prime dividing the universal group order, the first positive degree
-of nonzero homology over that prime field.
+On the labelled set \(\{0,1,\ldots,6\}\) with identity fixed at \(0\), there are exactly \(18\,507\,440\) associative monoid tables. Let \(U(M)\) be the universal group of \(M\), obtained by imposing the monoid multiplication relations in a group. Exactly \(1\,846\) classes under monoid isomorphism and passage to the opposite multiplication have \(U(M)\ne1\). Their labelled multiplicities and first positive homology degrees are as follows. Here \(C_m\) is the cyclic group of order \(m\), \(S_3\) is the symmetric group on three letters, and \(H_n(M;\mathbb F_p)\) means \(H_n(BM;\mathbb F_p)\) for the classifying space of \(M\). The prime and degree lists are paired in order and cover every prime dividing \(|U(M)|\).
 \[\begin{array}{c|r|c|c}
  U(M)&\text{labelled tables}&p&\min\{n>0:H_n(M;\mathbb F_p)\ne0\}\\\hline
  C_2&1\,470\,630&2&1\\
@@ -1424,9 +1382,7 @@ of nonzero homology over that prime field.
  S_3&120&2,3&1,3\\
  C_7&120&7&1
 \end{array}\]
-Every one of these classes is supplied with its complete multiplication table,
-labelled multiplicity, universal-group order and reducing group corner in the
-machine-readable output. The \(U=1\) labelled count is \(16\,917\,290\).
+The number of labelled tables with trivial universal group is \(16\,917\,290\).
 \end{theorem}
 
 
@@ -1470,23 +1426,7 @@ at both primes also follows from Theorem~[A:bounded].
 
 \begin{proposition}[One-sign paths and the exact universal comparison]
 \label{proposition-f-one-sign-paths}
-For any positive length, the all-positive endpoint-fixed path
-category is categorically homotopy equivalent to the discrete set
-\(\mathop{\mathrm{Hom}}_M(a,b)\). The all-negative one is equivalent to the discrete
-set \(\Sigma(b,a)\). These identifications commute with every
-same-sign type pullback after passage to
-\(\mathrm {Cat}_{\mathrm{hot}}\), and hence hold after applying
-\(\pi_0\operatorname{Fun}(X,-)\) for every small \(X\).
-
-The comparison of positive paths with localization mapping spaces
-is an equivalence at all endpoints exactly when every marked arrow
-is already an isomorphism in \(M\). For negative paths the analogous
-all-endpoint condition is that \(M\) is a groupoid and
-\(\Sigma=\operatorname{Mor}M\). At one endpoint pair the exact
-condition is that the specified effect map is bijective on
-components and every component of the localization mapping space
-is contractible. In particular, when all arrows are marked, the
-positive comparison holds everywhere exactly for groupoids.
+Let \(M\) be a small category and let \(\Sigma\) be a subcategory containing all objects and identities and closed under composition. For objects \(a,b\) and an integer \(n\geq1\), a positive endpoint-fixed path is a string of \(n\) forward arrows from \(a\) to \(b\); a negative path is a string of \(n\) backward arrows from \(a\) to \(b\), all lying in \(\Sigma\). In each path category, morphisms are natural transformations with arbitrary interior components in \(M\) and identity components at the two endpoints. The positive path category is categorically homotopy equivalent to the discrete set \(\operatorname{Hom}_M(a,b)\) by composition, and the negative one to the discrete set \(\Sigma(b,a)\) of marked arrows \(b\to a\). Here categorical homotopy means a finite zigzag of natural transformations. These identifications commute, after passage to \(\mathrm{Cat}_{\mathrm{hot}}\), with pullback along endpoint-preserving nondecreasing maps of oriented intervals of the same sign. Consequently they also hold after applying \(\pi_0\operatorname{Fun}(X,-)\) for every small category \(X\). Let \(L(M,\Sigma)\) denote the localization obtained by inverting \(\Sigma\), with its derived mapping spaces. The positive comparison, sending a path to its composite in \(\operatorname{Map}_{L(M,\Sigma)}(a,b)\), is an equivalence for all endpoint pairs if and only if every arrow of \(\Sigma\) is already an isomorphism in \(M\). The negative comparison sends a marked composite \(b\to a\) to its inverse; it is an equivalence for all endpoint pairs if and only if \(M\) is a groupoid and \(\Sigma=\operatorname{Mor}(M)\). For one fixed endpoint pair, either comparison is an equivalence exactly when its effect map is bijective on components and every component of the localization mapping space is contractible. In particular, if all arrows are marked, the positive comparison holds everywhere exactly when \(M\) is a groupoid.
 \end{proposition}
 
 
@@ -1530,13 +1470,11 @@ circle as a space, whose endpoint mapping space has components
 This replaces any reliance on the unavailable crown example.
 \end{proof}
 
-\begin{proposition}[B.9, including its strict idempotent step]
+\begin{proposition}[A uniform finite arrow bound makes an ind-category constant]
 \label{proposition-f-b9}
 \emph{In its source, before it:} Throughout this section, \(\mathrm {Cat}_{\mathrm{hot}}\) means functors modulo finite zigzags of natural transformations, and \(\mathrm{Hot}\) means the ordinary unpointed homotopy category of spaces.
 
-A filtered ind-object of \(\mathrm {Cat}_{\mathrm{hot}}\) with at most \(m\) arrows
-at every stage is isomorphic to a constant category with at most \(m\)
-arrows.
+Let \(\mathrm{Cat}_{\mathrm{hot}}\) be the category of small categories and functors modulo finite zigzags of natural transformations. Fix an integer \(m\geq0\). If a filtered ind-object of \(\mathrm{Cat}_{\mathrm{hot}}\) is represented by categories having at most \(m\) morphisms each, including identities, then it is isomorphic in \(\operatorname{Ind}(\mathrm{Cat}_{\mathrm{hot}})\) to the constant ind-object represented by a category with at most \(m\) morphisms.
 \end{proposition}
 
 
@@ -1574,14 +1512,9 @@ identify \(F\) with \(h_L\) in the full ind-category. This confirms the
 supplied proof without confusing a homotopy idempotent with a strict one.
 \end{proof}
 
-\begin{proposition}[The union and uniqueness counterexample in C.24/C.28]
+\begin{proposition}[A full union of finite local Thomason-fibrant categories need not be local, and an ind-identity can fail on the union]
 \label{proposition-f-c28-union-counterexample}
-There is a sequence of finite local fibrant categories with full
-inclusions whose fibrant union \(T\) is not local. It has an endofunctor
-\(s\) equal to the identity as an ind-morphism in
-\(\operatorname{Ind}(\mathrm {Cat}_{\mathrm{hot}})\) but not a nerve weak
-equivalence. Thus ind-isomorphisms do not give the asserted uniqueness
-of unions at V ms.~46--49.
+For \(n\geq0\) let \(G_n=\operatorname{Sym}\{0,\ldots,n\}\), with the inclusions fixing new letters. Define \(T_n\) on objects \(0,\ldots,n\) by \(T_n(i,j)=G_j\) for \(i\leq j\) and no arrows otherwise, with composition \(h\circ g=h\,\iota_{jk}(g)\) for \(g:i\to j\), \(h:j\to k\). These are finite local Thomason-fibrant categories and the transitions \(T_n\hookrightarrow T_{n+1}\) are full inclusions. Their union \(T\) is Thomason-fibrant but not local. Here local means that for every small category \(A\), the natural comparison from functors \(A\to T\) modulo finite zigzags of natural transformations to unpointed homotopy classes \([BA,BT]\) is a bijection; Thomason-fibrant means that \(\operatorname{Ex}^2NT\) is a Kan complex, where \(N\) is the nerve and \(\operatorname{Ex}\) is right adjoint to simplicial subdivision. Let \(\mathrm{Cat}_{\mathrm{hot}}\) denote categories with functors identified under finite zigzags of natural transformations. The functor \(s:T\to T\) sending \(i\) to \(i+1\) and shifting each finite permutation one place while fixing \(0\) represents the identity endomorphism of the sequence \((T_n)\) in \(\operatorname{Ind}(\mathrm{Cat}_{\mathrm{hot}})\), but \(Bs\) is not a weak homotopy equivalence. Indeed \(BT\simeq B\operatorname{Sym}_{\mathrm{fin}}(\mathbb N)\), and the induced group shift has image fixing \(0\). Thus equality, even with an ind-identity, does not ensure the corresponding union functor is a nerve weak equivalence.
 \end{proposition}
 
 
@@ -1636,13 +1569,11 @@ are connected but have no arrow in either direction. This separately
 refutes the one-transformation inference.
 \end{proof}
 
-\begin{theorem}[The global ind-groupoid comparison used in C.28]
+\begin{theorem}[Global weak-equivalence invariance forces an ind-groupoid comparison]
 \label{theorem-f-global-ind-groupoids}
-Let \(K:I\to\mathrm {Cat}_{\mathrm{hot}}\) be a small filtered diagram. If
-\(H(X)=\mathop{\mathrm{colim}}_i\pi_0\operatorname{Fun}(X,K_i)\) inverts every nerve
-weak equivalence between small categories, then the canonical
-ind-morphism \((K_i)\to(\Pi_1K_i)\) is an isomorphism. The global
-quantifier on tests is essential.
+Let \(\mathrm{Cat}_{\mathrm{hot}}\) be the category of small categories with morphisms \(\operatorname{Hom}(X,Y)=\pi_0\operatorname{Fun}(X,Y)\), where \(\operatorname{Fun}(X,Y)\) is the category of functors and natural transformations and \(\pi_0\) identifies objects connected by finite zigzags of arrows. Let \(I\) be a small filtered category and \(K:I\to\mathrm{Cat}_{\mathrm{hot}}\) a diagram. Define the contravariant set-valued functor on all small categories by
+\[H(X)=\operatorname{colim}_{i\in I}\pi_0\operatorname{Fun}(X,K_i).\]
+A nerve weak equivalence is a functor inducing a weak homotopy equivalence on nerve realizations. If \(H\) sends every nerve weak equivalence between small categories to a bijection, then the canonical ind-morphism \((K_i)\to(\Pi_1K_i)\) is an isomorphism in \(\operatorname{Ind}(\mathrm{Cat}_{\mathrm{hot}})\), the category of filtered diagrams viewed as ind-objects. Here \(\Pi_1K_i\) is the groupoid completion obtained by inverting all arrows, and the canonical morphism is induced by its unit functors. The assumption quantifies over all small test categories and does not follow from invariance on finite tests alone.
 \end{theorem}
 
 
@@ -1699,18 +1630,13 @@ This verifies the filtered proof of INDLOCAL B.1 used in C.28; it does
 not apply this theorem to a presheaf invariant only on finite tests.
 \end{proof}
 
-\begin{proposition}[C.22: exactly the strict colimit assertion]
+\begin{proposition}[Functor categories commute with the stated strict filtered colimits]
 \label{proposition-f-c22}
 \emph{In its source, before it:} Throughout this section, \(\mathrm {Cat}_{\mathrm{hot}}\) means functors modulo finite zigzags of natural transformations, and \(\mathrm{Hot}\) means the ordinary unpointed homotopy category of spaces.
 
-For full subcategory inclusions \(K_0\subset K_1\subset\cdots\) and a
-category \(X\) with finitely many objects, the canonical functor
-\[\mathop{\mathrm{colim}}_n\operatorname{Fun}(X,K_n)\longrightarrow
- \operatorname{Fun}(X,\mathop{\mathrm{colim}}_n K_n)\]
-is an isomorphism. For an arbitrary filtered diagram, it is an
-isomorphism if \(X\) has finitely many arrows. The corresponding assertion
-on components holds. These statements do not identify components with
-derived mapping classes.
+Let \(K_0\subset K_1\subset\cdots\) be inclusions of full small subcategories, and let \(X\) be a small category with finitely many objects. With ordinary categorical colimits in \(\mathbf{Cat}\) and functor categories whose arrows are natural transformations, the canonical functor
+\[\operatorname{colim}_n\operatorname{Fun}(X,K_n)\longrightarrow\operatorname{Fun}\bigl(X,\operatorname{colim}_n K_n\bigr)\]
+is an isomorphism. For any small filtered diagram of small categories, the analogous canonical functor is an isomorphism if \(X\) has finitely many arrows. The corresponding canonical maps on \(\pi_0\), defined by finite zigzags of natural transformations, are also bijections. These assertions about ordinary components do not identify them with derived mapping classes.
 \end{proposition}
 
 
@@ -1727,16 +1653,9 @@ witnessing a component equality is finite. These are respectively the
 surjectivity, injectivity, and composition checks in C.22.
 \end{proof}
 
-\begin{proposition}[C.22, the remaining type and colimit assertions]
+\begin{proposition}[Type intervals, failure of total asphericity and sequential path colimits]
 \label{proposition-f-c22-types}
-Concatenation of types and their interval functors is strictly
-associative and unital. The empty type is terminal. The opposite type
-category is neither filtered nor totally \(W_\infty\)-aspherical.
-Nevertheless every actual projective sequence of types gives a
-covariant path diagram indexed by the filtered category \(\mathbb N\); its
-ordinary categorical colimit has the homotopy type of its homotopy
-colimit. Together with Proposition~\ref{proposition-f-c22}, these statements check
-all assertions of {\textsc{INDLOCAL}} C.22.
+A type is a finite word in the signs \(+,-\), including the empty word. Its interval category is the free category on the line with vertices \(0,\ldots,r\), whose \(i\)th edge is directed \(i-1\to i\) for sign \(+\) and \(i\to i-1\) for sign \(-\). A type map replaces each source sign by a possibly empty consecutive block of that same sign in the target; equivalently, the opposite category \(J=\mathrm{Ty}^{\mathrm{op}}\) is the category of finite linearly ordered sets colored \(+,-\) and monotone color-preserving maps. Type maps induce nondecreasing endpoint-preserving interval functors. Concatenation of types and these functors is strictly associative and unital, and the empty type is terminal in \(\mathrm{Ty}\). The category \(J\) is neither filtered nor totally \(W_\infty\)-aspherical: there exists a covariant set-valued functor on \(J\) whose category of elements is connected and has first integral homology \(\mathbb Z\), so its connected component is not weakly contractible. Nevertheless any actual projective sequence of types gives, by pullback along its interval functors, a covariant sequential diagram of path categories indexed by the filtered category \(\mathbb N\). Its ordinary categorical colimit has the homotopy type of its homotopy colimit. Here a path of a given type in a category is a functor from that type's interval category, and arrows between paths are natural transformations. The sequential conclusion requires no cofinality of the sequence inside all types.
 \end{proposition}
 
 
@@ -1834,13 +1753,11 @@ triples and first mod-two Betti number one. These are checks on fixed
 finite instances; the universal assertions use the arguments above.
 \end{proof}
 
-\begin{proposition}[C.25 checked by explicit prisms]
+\begin{proposition}[Failure of invariance for constant-endpoint localization]
 \label{proposition-f-c25}
 \emph{In its source, before it:} Throughout this section, \(\mathrm {Cat}_{\mathrm{hot}}\) means functors modulo finite zigzags of natural transformations, and \(\mathrm{Hot}\) means the ordinary unpointed homotopy category of spaces.
 
-Weak-equivalence invariance of the constant-endpoint localization functor
-can fail for a finite relative category, even with all arrows marked,
-and for an equivalence between finite test categories.
+Let \(M\) be the six-element poset obtained from the four-element crown \(Y=\{r_0,r_1<q_0,q_1\}\) by adjoining two elements \(s,n\), each above every element of \(Y\), and mark every morphism of \(M\). For a finite category \(A\), let \(M^A\) be the functor category, let \(s_A\) be the constant functor with value \(s\), and set \(H_{s,s}(A)=\operatorname{Aut}_{(M^A)[\operatorname{Mor}(M^A)^{-1}]}(s_A)\), where the subscript denotes ordinary localization at all morphisms. Let \(B\) have objects \(a,b\) and two nonidentity arrows \(f,g:a\to b\). Define \(u:Y\to B\) by sending \(r_0,r_1\) to \(a\), \(q_0,q_1\) to \(b\), the arrow \(r_0\to q_1\) to \(g\), and the other three nonidentity arrows to \(f\). Then \(Bu\) is a homotopy equivalence, but restriction \(u^*:H_{s,s}(B)\to H_{s,s}(Y)\) is not surjective: \(H_{s,s}(B)=0\), whereas \(H_{s,s}(Y)\) admits a homomorphism to \(\mathbb Z\) taking one explicit loop to \(1\). Thus constant-endpoint localization need not be invariant under a weak equivalence of finite test categories, even for a finite relative category with all arrows marked.
 \end{proposition}
 
 
@@ -1879,21 +1796,9 @@ transformations, all prism coefficients and boundaries, and the counts
 C.25, rather than accepting the cited PATHS result as an authority.
 \end{proof}
 
-\begin{proposition}[The representation and retraction qualifications in C.28]
+\begin{proposition}[Ind-object representations and strict retractions]
 \label{proposition-f-c28-retractions}
-For full-inclusion sequences, an ind-morphism in \(\mathrm {Cat}\) is exactly a
-functor on unions whose restriction to each source stage lands in some
-target stage. Equality in \(\operatorname{Ind}(\mathrm {Cat}_{\mathrm{hot}})\)
-does not imply equality or homotopy of the induced union functors.
-A globally invariant ind-object is represented in \(\mathrm {Cat}_{\mathrm{hot}}\)
-exactly when it is isomorphic to a constant ind-object.
-
-If \(A\) is Thomason-fibrant, \(i:A\hookrightarrow B\) is a Thomason
-cofibration, and \(p:B\to A\) has \(pi\) categorically homotopic to \(1_A\),
-there is a strict retraction \(r\) in the same ordinary homotopy class as
-\(p\). If \(A\) is also local, the equality holds in
-\(\mathrm {Cat}_{\mathrm{hot}}\). For a groupoid target the latter assertion
-holds for any full inclusion injective on objects.
+Write \(\mathrm {Cat}_{\mathrm{hot}}\) for the category of small categories with morphisms \(\pi_0\operatorname{Fun}(A,B)\), where components are defined by finite zigzags of natural transformations. For sequences of literal full inclusions \(A_0\subseteq A_1\subseteq\cdots\) and \(B_0\subseteq B_1\subseteq\cdots\), an ind-morphism in \(\operatorname{Ind}(\mathrm {Cat})\) is exactly a functor \(\bigcup_nA_n\to\bigcup_mB_m\) whose restriction to each \(A_n\) lands in some \(B_m\). Equality in \(\operatorname{Ind}(\mathrm {Cat}_{\mathrm{hot}})\) need not imply equality of the resulting union functors, or even homotopy of their classifying-space maps. For a filtered ind-object \((K_i)\), put \(H(Y)=\mathop{\mathrm{colim}}_i\pi_0\operatorname{Fun}(Y,K_i)\) and call it globally invariant when \(H\) sends every nerve weak equivalence between small categories to a bijection. A globally invariant ind-object has \(H\) represented by an object of \(\mathrm {Cat}_{\mathrm{hot}}\) if and only if it is isomorphic to a constant ind-object. Call a category \(A\) local when the natural map \(\pi_0\operatorname{Fun}(Y,A)\to[BY,BA]\) is a bijection for every small category \(Y\), where brackets denote ordinary homotopy classes of maps. Suppose \(A\) is fibrant in the Thomason model structure, \(i:A\hookrightarrow B\) is a Thomason cofibration, and \(p:B\to A\) satisfies \(pi\simeq1_A\) by a finite zigzag of natural transformations. Then there is a functor \(r:B\to A\) with \(ri=1_A\) strictly and \(Br\) homotopic to \(Bp\). If \(A\) is also local, \(r\) and \(p\) represent the same morphism in \(\mathrm {Cat}_{\mathrm{hot}}\). If \(A\) is a groupoid, the latter strict-retraction conclusion holds for any full inclusion \(i\) injective on objects, and \(r\) may be chosen naturally isomorphic to \(p\).
 \end{proposition}
 
 
@@ -1949,16 +1854,13 @@ specified natural isomorphism. These check every qualification of the
 retraction sentences used in C.28.
 \end{proof}
 
-\begin{proposition}[C.28: the finite-test comparison under global invariance]
+\begin{proposition}[Finite-test comparison under global invariance]
 \label{proposition-f-c28}
-Suppose a sequence \((K_n)\) has globally invariant ind-presheaf \(H\) as
-above. Put \(Z=\mathop{\mathrm{hocolim}}_n BK_n\) and
-\(\Gamma=\mathop{\mathrm{colim}}_n\Pi_1K_n\). The canonical map \(Z\to B\Gamma\) is a
-homotopy equivalence. For every finite category \(Y\) the specified map
-\[c_Y:H(Y)\longrightarrow[BY,Z]\]
-is a bijection. The same conclusion holds when \(\Pi_1Y\) is finitely
-presented. This is the valid finite-category formula at VII
-ms.~129--132, under the global invariance premise of that paragraph.
+Let \(K_0\to K_1\to\cdots\) be a sequence of small categories and define the contravariant ind-presheaf \(H(Y)=\mathop{\mathrm{colim}}_n\pi_0\operatorname{Fun}(Y,K_n)\), where \(\pi_0\) uses finite zigzags of natural transformations. Assume global invariance: every functor between small categories inducing a nerve weak homotopy equivalence induces a bijection on \(H\). Let \(\Pi_1K\) denote the groupoid completion of a category \(K\), obtained by inverting all its arrows, and put
+\[Z=\mathop{\mathrm{hocolim}}_n BK_n,\qquad \Gamma=\mathop{\mathrm{colim}}_n\Pi_1K_n.\]
+The canonical map \(Z\to B\Gamma\) induced by the stagewise groupoid-completion units is a homotopy equivalence. For every finite category \(Y\), the specified map
+\[c_Y:H(Y)\longrightarrow[BY,Z],\]
+sending a stage functor \(Y\to K_n\) to its classifying map followed by \(BK_n\to Z\), is bijective. The same conclusion holds for every small category \(Y\) whose groupoid completion \(\Pi_1Y\) is finitely presented. Here brackets mean ordinary unpointed homotopy classes. Global invariance alone does not assert this comparison for arbitrary small tests.
 \end{proposition}
 
 
@@ -1997,12 +1899,11 @@ image. This is a fully explicit failure of the unrestricted version of
 necessary.
 \end{proof}
 
-\begin{lemma}[Checks of the algebraic construction and Lemma 3.6]
+\begin{lemma}[The source monoid construction and corner retractions]
 \label{lemma-lem-b-monoid}
-Definition~3.3 defines an associative unital finite monoid of the stated
-order. Its corners \(e_iM(Y,f)e_i\) are isomorphic to \(L\) as unital
-monoids, and every object of the retraction category is a retract of
-\([n]\).
+For the data \((Y,f,L,n)\) permitted by Definition3.3 of the supplied manuscript, its normal-form construction \(M(Y,f)\) is an associative unital finite monoid. Writing \([n]=\{0,\ldots,n\}\), \(Y_n\) for the set of \(n\)-simplices, and \(O_{n+1}\) for the monoid of order-preserving self-maps of \([n]\), its underlying normal forms are the disjoint union
+\[O_{n+1}^{\mathrm {op}}\ \sqcup\ \bigl(Y_n\times L\times[n]\bigr),\]
+with the source's multiplication. Its order is \(\binom{2n+1}{n}+(n+1)|L||Y_n|\), and its identity is \(\mathrm{id}_{[n]}^{\mathrm {op}}\). For each vertex \(i\in[n]\), the specified idempotent \(e_i=s_n r_i\) has a corner \(e_iM(Y,f)e_i\) isomorphic to \(L\) as a unital monoid. Every object of the source's retraction category is a retract of \([n]\); hence its classifying space is identified by the retract-generator comparison with \(BM(Y,f)\).
 \end{lemma}
 
 
@@ -2057,13 +1958,18 @@ identifies the classifying space of this endomorphism monoid with that
 of the retraction category.
 \end{proof}
 
-\begin{proposition}[The five-arrow counterexample in C.26]
+\begin{proposition}[Five-arrow relative category satisfying the three mapping tests]
 \label{proposition-f-c26-finite}
 \emph{In its source, before it:} Throughout this section, \(\mathrm {Cat}_{\mathrm{hot}}\) means functors modulo finite zigzags of natural transformations, and \(\mathrm{Hot}\) means the ordinary unpointed homotopy category of spaces.
 
-There is a nontrivial finite pointed relative category satisfying all
-three printed tests at IX ms.~22--23, including global invariance and
-both loop and suspension formulas.
+Let \(E\) be the full category of pointed sets on the one-point set \(0\) and a fixed two-point set \(x\), and mark only identity morphisms. Its five morphisms are
+\[1_0,\quad 1_x,\quad u:0\to x,\quad v:x\to0,\quad z=uv:x\to x,
+\qquad vu=1_0,\quad z^2=z\ne1_x.\]
+All compositions are the actual pointed-set compositions, and \(0\) is a zero object. For every small category \(X\), including the empty category, and \(a,b\in E\), let \(a_X,b_X\) denote the constant diagrams. Localization at the marked identities leaves \(E\) and \(E^X\) unchanged, and
+\[H_{a,b}(X):=\mathop{\mathrm{Hom}}_{E^X}(a_X,b_X)=\mathop{\mathrm{Hom}}_E(a,b)^{\pi_0X},\]
+where \(\pi_0X\) is the set of connected components of the nerve. Thus \(H_{a,b}\) is invariant under every functor inducing a weak homotopy equivalence of nerves. The localized mapping spaces are the discrete spaces \(\operatorname{Map}_E(a,b)=\mathop{\mathrm{Hom}}_E(a,b)\), based at the zero map \(a\to0\to b\). Their fundamental groups are trivial and are represented in both variables by \(0\). With \(\Sigma a=0=\Omega b\), there are natural equivalences
+\[\operatorname{Map}_E(\Sigma a,b)\simeq\Omega\operatorname{Map}_E(a,b)\simeq\operatorname{Map}_E(a,\Omega b),\]
+with the unique group coherences on these contractible spaces. Hence this finite pointed relative category satisfies the three mapping tests described in the source, including global invariance and both loop and suspension formulas, but its localized category is not equivalent to a point.
 \end{proposition}
 
 
@@ -2105,21 +2011,11 @@ Hom sets. Finally \(1_x\ne z\) survives
 localization, so the resulting category is not equivalent to a point.
 \end{proof}
 
-\begin{proposition}[The first proof of C.20, with its missing prerequisite supplied]
+\begin{proposition}[Actual path stages compute constant-diagram localization morphisms]
 \label{proposition-f-c20-paths}
-Let \((M,\Sigma)\) be a small relative category with all identities and
-composites in its marking. Let \(t:\mathbb N^{\mathrm {op}}\to\mathrm{Ty}\) be an actual
-sequence such that every type receives a map from some \(t_n\).
-Write \(K_n=F_{t_n}(a,b)\) for paths with marked negative edges, arbitrary
-interior vertical arrows, and identity endpoint components. For every
-small category \(X\), including infinite and empty ones, effect of words
-gives a natural bijection
-\[\mathop{\mathrm{colim}}_n\pi_0\operatorname{Fun}(X,K_n)
- \cong
- \mathop{\mathrm{Hom}}_{M^X[\Sigma_X^{-1}]}(a_X,b_X).\]
-Here \(\Sigma_X\) consists of the pointwise marked transformations.
-The comparison respects constant paths, concatenation, and restriction
-in \(X\).
+Let \(M\) be a small category and let \(\Sigma\) be a wide subcategory of marked arrows, containing identities and closed under composition. A type is a finite word \(\tau\) in \(+,-\), including the empty word; \(I_\tau\) is the free category on its oriented line of vertices \(0,\ldots,|\tau|\). The category \(\mathrm{Ty}\) has these types as objects and endpoint-preserving nondecreasing functors of their intervals as morphisms. Fix \(a,b\in M\). Let \(F_\tau(a,b)\) have as objects functors \(I_\tau\to M\) with endpoints \(a,b\) and marked negative edges, and as arrows natural transformations whose endpoint components are identities; interior components may be arbitrary arrows of \(M\). Suppose \(t:\mathbb N^{\mathrm {op}}\to\mathrm{Ty}\) is an actual sequence such that every type receives a map from some \(t_n\), and put \(K_n=F_{t_n}(a,b)\) with the direct transition functors given by type pullback. For every small category \(X\), including infinite and empty ones, composition of forward arrows and inverses of marked backward arrows gives a natural bijection
+\[\mathop{\mathrm{colim}}_n\pi_0\operatorname{Fun}(X,K_n)\cong\mathop{\mathrm{Hom}}_{M^X[\Sigma_X^{-1}]}(a_X,b_X).\]
+Here \(a_X,b_X\) are constant diagrams, \(\pi_0\) means connected components under zigzags of natural transformations, and \(\Sigma_X\) consists of the pointwise marked transformations in \(M^X\). The comparison respects constant paths, concatenation and restriction in \(X\).
 \end{proposition}
 
 
@@ -2175,9 +2071,9 @@ of the supplied first proof of C.20; its alternative proof via C.3
 is not needed for this assertion.
 \end{proof}
 
-\begin{lemma}[A3.5: Sch\"utzenberger induction and apex filtration]
+\begin{lemma}[Schützenberger induction and the apex filtration]
 \label{lemma-a-apex}
-Let \(M\) be a finite monoid, \(k\) a field, and \(e\in M\) idempotent. Set
+For an idempotent \(e\) of a finite monoid, let \(G_e\) denote the group of units of the corner monoid \(eMe\). All modules below are left modules unless a right action is stated. For a finite set \(T\), \(kT\) denotes its free \(k\)-vector space. A regular \(\mathcal J\)-class is a class containing an idempotent under equality of principal two-sided ideals. Let \(M\) be a finite monoid, \(k\) a field, and \(e\in M\) idempotent. Set
 \[I_e=\{m\in M:e\notin MmM\},\quad
  A_e=kM/kI_e,\quad L_e=Me\setminus I_e.\]
 Then \(I_e\) is a two-sided ideal, \(eA_ee=kG_e\), and \(L_e\) is a free right
@@ -2190,7 +2086,7 @@ and there is an exact sequence
 \[0\longrightarrow K\longrightarrow\operatorname{Ind}_e(eS)
    \longrightarrow S\longrightarrow0.                 \qquad(\text{A.1})\]
 Every composition factor of \(K\) has apex in a strictly larger regular
-\(\mathcal J\)-class, where \(e\leq_{\mathcal J}f\) means \(e\in MfM\).
+\(\mathcal J\)-class, where \(e\leq_{\mathcal J}f\) means \(e\in MfM\).In the induction formula the left \(kM\)-action on \(kL_e\) is the quotient action: \(m\cdot l=ml\) if \(ml\in L_e\), and zero otherwise.
 \end{lemma}
 
 
@@ -8650,10 +8546,13 @@ Finally, II ms.~36ter literally conjectures
 This is false for the countable category \(\Delta_{\mathrm{inj}}\), whose verified affine-cone proof is given in Proposition~[A:semisimplicial-total]. The true strengthened statement, established by Proposition~[F:RAAG-audit], is: for nonempty connected \(X\), the canonical comparison \(\int_X D\to\operatorname*{colim}_X^{\mathbf{Cat}}D\) is a weak equivalence for every category-valued diagram if and only if \(X\) is filtered. Without the nonempty connected hypothesis, the exact statement is componentwise filteredness. Terminal-object-valued diagrams give totality instead, as in Theorem~[F:terminal-tests], so these two hypotheses cannot be interchanged.
 \end{proof}
 
-\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
-\label{section-cohomological-dimension-picard-group-sch-18}
+\section{Tame fundamental groups, surface ramification and categorical counterexamples}
+\label{section-tame-fundamental-groups-surface-ramifica-18}
 
-\begin{proposition}[An exact uniform-Hom replacement]
+\noindent
+Results library, Chapter 358. This chapter develops tame fundamental groups, surface ramification, finite generation and boundary cohomology, with categorical and profinite counterexamples that delimit the arguments. The main geometric results include surface detection in 358.4 and 358.9, generic-fibre generation in 358.70 and 358.73, and finite-cone boundary criteria in 358.77–78; the categorical reconstruction results occupy 358.85–98, and 358.102–105 distinguish global boundary acyclicity from pointwise vanishing and constructibility. The proofs use the Stacks Project chapters Fundamental Groups of Schemes, Varieties, More on Morphisms, More on Algebra, Descent, Resolution of Surfaces, Cohomology of Schemes and Étale Cohomology. Named outside inputs include SGA 1, Raynaud (1972), Langer (2004, 2025, 2026), Hu–Teyssier (2025), Hoshi (2006), and Lucchini–Marion–Tracey (2020). The geometric bounds supply inputs for the quantitative representation-counting chapters and subsequent refinements; absent canonical-extension, sequence and auxiliary-example inputs are recorded on the affected units. The generic source metadata does not identify a separate paper title, so the chapter title describes this extracted collection.
+
+\begin{proposition}[A uniform Hom bound is equivalent to the finite-degree axiom]
 \label{proposition-d-g5-uniform-hom}
 Assume G0--G4 and also the following connected-probe condition:
 every noninitial object receives a morphism from a noninitial connected
@@ -8664,6 +8563,7 @@ an integer \(N(d)\) such that
 for every noninitial connected \(T\) equipped with a morphism \(T\to Y\).
 In particular the uniform condition implies G5. Mere finiteness of
 each displayed set cannot replace its uniform bound.
+The conditions G0--G4 used here are the essentially small categorical structure with finite limits and finite sums, disjoint universal sums, effective equivalence-relation quotients, factorization of every map as an effective-descent epimorphism followed by a summand inclusion, and connected terminal object. Condition G5 bounds, for each map between noninitial connected objects, the number of copies of a noninitial base change which can occur as a summand of that base-changed map. Condition G5-prime asks for an exact functor to finite sets carrying the terminal object to a singleton.
 \end{proposition}
 
 

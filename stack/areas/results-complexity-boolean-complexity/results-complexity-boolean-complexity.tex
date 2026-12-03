@@ -1,0 +1,860 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{complexity/boolean complexity}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter collects the results of this project's AI research runs in this area, 18 of them, from 2 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+
+\section{Boolean OR and rational points on affine hyperplane complements}
+\label{section-boolean-or-and-rational-points-on-affine-1}
+
+\noindent
+Results library, Chapter 416. The first theorem gives the exact maximum arity of Boolean OR representable by affine nonvanishing conditions on a fixed Boolean cube and the minimum number of forms. The second uses unique gate extensions to transfer Boolean counts to rational points of smooth geometrically integral affine hyperplane complements over every fixed field with more than two elements. It also isolates the polynomial-time counting algorithm over the binary field.
+
+\begin{theorem}[Exact arity and form count for Boolean OR on a finite-field cube]
+\label{theorem-thm-arr-arity}
+Let \(q=p^d\), where \(p\) is prime and \(d\ge1\), and let \(r\ge1\). In \(\{0,1\}^{r+1}\subset\mathbb A^{r+1}(\mathbf F_q)\) use coordinates \(x_1,\ldots,x_r,z\). The graph \(z=x_1\lor\cdots\lor x_r\) is the common nonvanishing set on this cube of affine forms over \(\mathbf F_q\) if and only if \(r\le d(p-1)\). In that range the minimum number of forms is \(r\). There are no auxiliary coordinates, and the cube is the domain before any forms are imposed.
+\end{theorem}
+
+
+\begin{proof}
+Suppose \(s\) forms describe the graph. On \(z=0\) their common nonvanishing set must be the origin. Each restricted form is nonzero at the origin. The nonconstant restrictions therefore give a hyperplane cover of the punctured input cube, none passing through the origin. Theorem 4 of [ag-af], applied to \(r\) two-element sets, gives \(s\ge r\); see also [ag-grid, Theorem 6.1(c)].
+
+Some form vanishes at \((0,\ldots,0,1)\), since that point is excluded. Its restriction to \(z=1\) has zero constant term and is therefore \(\sum_{i=1}^r a_i x_i\). Every other point of this slice is valid. Consequently the sum of the \(a_i\) indexed by any nonempty subset of \(\{1,\ldots,r\}\) is nonzero. In the additive group \((\mathbf Z/p\mathbf Z)^d\) such a sequence has length at most \(d(p-1)\) by the \(p\)-group zero-sum theorem [ag-sum, Theorem 2.1].
+
+For the converse, take a basis of \(\mathbf F_q\) over \(\mathbf F_p\) and use each basis element up to \(p-1\) times to fill \(r\) positions. The resulting sequence has no nonempty zero subsum: in basis coordinates, an occupied value has multiplicity between one and \(p-1\). Multiply all entries by the inverse of the last entry, obtaining \(a_r=1\) without changing this property. If \(r>1\), the bound implies \(q>2\), so choose \(\eta\notin\{0,1\}\). Take the \(r\) forms
+\[x_i-1+\eta z\quad(1\le i<r),\qquad
+ \sum_{i=1}^r a_i x_i+z-1 .\]
+At \(z=0\), nonvanishing of the first \(r-1\) forms forces \(x_i=0\) for \(i<r\). The last form then forces \(x_r=0\). At \(z=1\) the first forms have values \(\eta-1\) or \(\eta\), and the last form is the zero-sum-free linear combination. Their common nonvanishing set is the required one on both slices. For \(r=1\) the single form \(x_1+z-1\) works in every characteristic. This includes the only permitted arity over \(\mathbf F_2\).
+\end{proof}
+
+\begin{theorem}[Parsimonious Boolean counting on smooth affine hyperplane complements]
+\label{theorem-thm-arr-points}
+A width-at-most-three formula means a Boolean formula in conjunctive normal form with at most three literals per clause; a parsimonious reduction preserves the exact integer number of satisfying assignments. Fix a prime power \(q>2\). From a width-at-most-three formula with \(n\) declared variables, \(M\) clauses and \(S\) satisfying assignments, one can construct in deterministic polynomial bit time nonzero affine forms \(L_1,\ldots,L_m\) in \(v\le n+2M\) variables over \(\mathbf F_q\) for which
+\[U=\operatorname{Spec}\mathbf F_q[x_1,\ldots,x_v,1/(L_1\cdots L_m)],
+ \qquad \#U(\mathbf F_q)=S .\]
+Here \(m=O(q(n+M))\), and each form involves at most three variables and a constant. Empty clauses, repeated literals and unused variables are allowed. The scheme \(U\) is isomorphic to the smooth geometrically integral affine complete intersection
+\[w_i-L_i(x)=0\quad(1\le i\le m),\qquad y\prod_{i=1}^m w_i-1=0.\]
+For explicitly listed coordinates and forms, rational-point existence is NP-complete and the integer point count is parsimoniously \(\#\mathrm P\)-complete, even with the stated support restriction. For \(q=2\) the exact integer count for every explicit list of affine forms is computable in polynomial time.
+\end{theorem}
+
+
+\begin{proof}
+Choose \(\eta\in\mathbf F_q\setminus\{0,1\}\). Introduce a coordinate for every declared variable. For each intermediate value introduce a fresh output coordinate, and for every coordinate \(u\) impose \(u-c\ne0\) for all \(c\in\mathbf F_q\setminus\{0,1\}\). Precisely the two ground-field bits remain. Represent a negated literal by \(1-u\). For input literals or preceding outputs \(a,b\) and a fresh output \(z\), take
+\[b-1+\eta z\ne0,\qquad a-\eta b+z-1\ne0 .\]
+At \(z=0\) the first inequality gives \(b=0\), then the second gives \(a=0\). At \(z=1\) the first always holds on the Boolean inputs, and \(a-\eta b\) vanishes only when \(a=b=0\). This is the two-input instance of the construction in Theorem~\ref{theorem-thm-arr-arity}, with the coefficients and the order of inputs chosen explicitly. The fresh \(z\) has nonzero coefficient in both forms, including when \(a\) and \(b\) use the same variable.
+
+First suppose that all clauses are nonempty. For a clause of length \(j\) compose \(j-1\) binary gates and require its last output to be nonzero. For a unit clause require its literal to be nonzero directly. If \(g\) is the sum of \(j-1\) over the clauses, there are \(v=n+g\) coordinates, and the list before deletion of repetitions has
+\[(q-2)v+2g+M\]
+members. Since \(0\le g\le2M\), these sizes give the claimed bounds. At most three coordinates enter a form. All coefficients have fixed bit size in the chosen field model. The list can be generated in polynomial time in the explicit formula, including its declared inputs. Every assignment extends to exactly one set of gate values before the clause assertions. It satisfies all assertions exactly when it gives a point of \(U\). Unused variables still have two choices. When \(M=0\) there are only unary exclusions, including the empty list if \(n=0\).
+
+If a clause is empty, the formula has no satisfying assignment. Use one coordinate and the \(q\) forms \(x-c\) for all \(c\in\mathbf F_q\). No ground-field point survives. Here \(M\ge1\), so \(1\le n+2M\) and \(q\le q(n+M)\). The product of these forms is a nonzero polynomial; in particular the open subscheme over the algebraic closure is still nonempty.
+
+Put \(D=\prod_i L_i\), with the empty product equal to one. Eliminate the \(w_i\) by their equations. The last equation becomes \(yD-1=0\), so the coordinate ring is the localization \(\mathbf F_q[x_1,\ldots,x_v,D^{-1}]\). The equations \(w_i-L_i\) are successively monic in distinct variables with polynomial-ring quotients. After them \(yD-1\) is a nonzero nonunit in a polynomial domain. This proves regularity of the sequence, including the case \(D=1\). Over any extension the product is nonzero and the resulting scheme is a nonempty open of affine space. It is smooth and geometrically integral, and its additional coordinates are uniquely determined by \(x\).
+
+The reduction preserves the integer count, and width-three satisfiability is complete for \(\#\mathrm P\) under parsimonious reductions [ag-sat, Theorems 1--2]. Conversely, guess one binary encoding per field coordinate, rejecting invalid encodings, and test each listed form. Each point gives exactly one accepting witness. This proves the counting and the decision claims. Finally, for \(q=2\) the only nonzero value is one, so the entire system is \(L_i(x)=1\). If it is inconsistent the answer is zero. Otherwise elimination gives the answer \(2^{v-k}\), where \(k\) is the rank of its linear part, in polynomial bit time.
+\end{proof}
+
+\section{Counting Boolean witnesses in the motives of smooth cubics}
+\label{section-counting-boolean-witnesses-in-the-motive-2}
+
+\noindent
+Results library, Chapter 420. A Boolean verifier with unique wire extension defines a smooth geometrically integral cubic whose point count and cohomology record the exact number of accepting words. Its framed motivic homotopy type is a wedge of projective-line spheres, leading to integral Chow and K-theory formulas and explicit affine coordinates in the empty-witness case. Gamma-filtration torsion and Frobenius-equivariant map comparison yield further counting and decision complexity results. All complexity assertions retain the prescribed verifier presentation, and no efficient procedure for finding the exponentially sized inverse-map data is claimed.
+
+\begin{theorem}[Exact Boolean witness counts in smooth integral cubic schemes]
+\label{theorem-thm-cm-count}
+\emph{In its source, before it:} Let \(\mathbb L=[\mathbf A^1_{\mathbf Z}]\) in the Grothendieck ring of finite-type \(\mathbf Z\)-schemes, with multiplication by fibre product and the relation \([T]=[W]+[T\setminus W]\) for a closed subscheme \(W\).
+
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). The construction [eq-cm-construction] has the following properties.
+The scheme \(Y\) is a disjoint union of \(S\) copies of \(\operatorname{Spec}\mathbf Z\).
+The scheme \(X\) is smooth over \(\mathbf Z\), every geometric fibre is
+integral of dimension \(d=v+h\), and its sparse cubic equation is
+computable in polynomial bit time from the verifier. Moreover
+\[[X]=\mathbb L^d+S\mathbb L^h,\qquad
+ \#X(\mathbf F_q)=q^d+Sq^h\]
+for every prime power \(q\), including every extension field.
+
+As Galois representations, the geometric compactly supported
+cohomology groups are
+\[H_c^i(X_{\bar k},\mathbf Q_\ell)=
+ \begin{cases}
+ \mathbf Q_\ell(-h)^S,&i=2h,\\
+ \mathbf Q_\ell(-d),&i=2d,\\
+ 0,&\text{otherwise}.
+ \end{cases}\]
+Thus the local and arithmetic zeta functions are
+\[Z(X/\mathbf F_q,T)=\frac{1}{(1-q^dT)(1-q^hT)^S},\qquad
+ \zeta_X(s)=\zeta(s-d)\zeta(s-h)^S,\]
+where the arithmetic Euler product initially converges for
+\(\operatorname{Re}s>d+1\).
+
+For each fixed finite field, exact witness counting reduces to one
+exact point count by
+\[S=\frac{\#X(\mathbf F_q)-q^d}{q^h}.\]
+This reduction has polynomial bit overhead. In the verifier
+presentation, the rank of \(H_c^{2h}\) is the corresponding
+\(\#\mathrm P\) count and is \(\#\mathrm P\)-complete.
+\end{theorem}
+
+
+\begin{proof}
+The geometric and cohomological assertions are
+Lemma~\ref{lemma-lemma-cm-boolean} and
+Propositions~\ref{proposition-prop-cm-smooth}--\ref{proposition-prop-cm-cohomology}.
+For every \(r\ge1\), Proposition~\ref{proposition-prop-cm-strata} gives
+\(\#X(\mathbf F_{q^r})=q^{rd}+Sq^{rh}\). Substitution into
+\[Z(X/\mathbf F_q,T)=
+ \exp\left(\sum_{r\ge1}\#X(\mathbf F_{q^r})\,\frac{T^r}{r}\right)\]
+and the formal identity \(\sum_{r\ge1}z^r/r=-\log(1-z)\)
+give the local formula. Multiplying it at \(T=p^{-s}\) over all
+primes gives the arithmetic formula in the half-plane
+\(\operatorname{Re}s>d+1\), where the two Riemann zeta Euler
+products converge absolutely.
+
+The displayed subtraction and division recover \(S\) from one
+point count. The count is at most \(q^{d}+2^v q^h\), so at fixed
+\(q\) it has polynomial bit length in the verifier size. Exact
+integer arithmetic therefore has polynomial overhead.
+The rank of \(H_c^{2h}\) is \(S\) itself. Every \(\#\mathrm P\)
+function is the number of accepting words of a polynomial-time
+verifier, and its computation can be written as a polynomial-size
+Boolean circuit with deterministic wire extension. This gives
+hardness preserving the count. Membership follows by counting
+that verifier's accepting primary words.
+\end{proof}
+
+\begin{theorem}[Integral motivic spheres and affine-space recognition for verifier cubics]
+\label{theorem-thm-cm-motive}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Point \(X\) at \(x=t=y=0\). In the pointed unstable
+\(\mathbf A^1\)-homotopy category over \(\mathbf Z\), there is an equivalence
+\[(X,0)\simeq
+ \operatorname{Wedge}_{a\in Y}(\mathbf P^1,\infty)^{\wedge v}.\]
+The wedge is indexed by the \(S\) accepting words. An empty wedge is
+the pointed base. This equivalence remains an equivalence after
+every base change, with the same indexing and the normal-coordinate
+framing given by the Boolean equations.
+
+For every perfect field \(k\), it follows that
+\[M(X_k)\simeq\mathbf Z\oplus\mathbf Z(v)[2v]^S,\qquad
+ \operatorname{CH}^j(X_k,r)\simeq
+ \operatorname{CH}^j(k,r)\oplus\operatorname{CH}^{j-v}(k,r)^S
+ \quad(j,r\ge0).\]
+The complex space \(X(\mathbf C)\) has homotopy type a wedge of \(S\)
+spheres of real dimension \(2v\).
+
+The following conditions are equivalent:
+
+\begin{enumerate}
+\item
+  \(S=0\);
+\item
+  \(X\simeq\mathbf A^d_{\mathbf Z}\) as \(\mathbf Z\)-schemes;
+\item
+  \(X_k\simeq\mathbf A^d_k\) for any one specified field \(k\);
+\item
+  \(X\) is \(\mathbf A^1\)-contractible over \(\mathbf Z\).
+\end{enumerate}
+
+When \(S=0\), there exist explicit inverse polynomial maps over \(\mathbf Z\).
+For inputs carrying the prescribed verifier presentation,
+affine-space recognition and \(\mathbf A^1\)-contractibility are
+coNP-complete. No polynomial-time procedure for finding the inverse
+maps is asserted.
+\end{theorem}
+
+
+\begin{proof}
+Proposition~\ref{proposition-prop-cm-wedge},
+Corollary~\ref{lemma-cor-cm-realizations}, and
+Proposition~\ref{proposition-prop-cm-affine} prove the geometric assertions.
+In the verifier presentation, each recognition question is
+equivalent to the absence of an accepting primary word.
+Its complement has such a word as a polynomially checkable
+certificate, proving coNP membership. Every coNP decision problem
+is the absence of a word accepted by some polynomial-time verifier;
+applying the circuit construction gives the corresponding
+many-one reduction and hence coNP hardness.
+Lemma~\ref{lemma-lemma-cm-bezout} bounds the degree and coefficient
+height of inverse data but permits exponential size, so it does
+not provide an efficient inverse finder.
+\end{proof}
+
+\begin{lemma}[The verifier zero scheme is the split accepting-word scheme]
+\label{lemma-lemma-cm-boolean}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). For the verifier construction, \(Y\simeq\coprod_S\operatorname{Spec}\mathbf Z\).
+Every accepting primary word indexes exactly one component.
+This description is preserved by every base change.
+\end{lemma}
+
+
+\begin{proof}
+The ideals \((x_j)\) and \((x_j-1)\) are comaximal over \(\mathbf Z\).
+Applying the Chinese remainder theorem successively gives
+\[\mathbf Z[x_1,\ldots,x_v]/(x_j^2-x_j:1\le j\le v)
+ \simeq\prod_{a\in\{0,1\}^v}\mathbf Z,\]
+where the factor maps evaluate at the Boolean words \(a\).
+Each gate, acceptance, or forced-zero equation takes value
+\(0\), \(1\), or \(-1\) in a factor. Quotienting therefore keeps
+that factor if all equations vanish, and deletes it if a condition
+fails. The unique extension of primary words to gate wires
+identifies the surviving factors with the accepting primary words.
+Tensoring the resulting product of \(S\) copies of \(\mathbf Z\) with any
+base ring proves the base-change assertion.
+\end{proof}
+
+\begin{proposition}[Smoothness and geometric integrality of the verifier cubic]
+\label{proposition-prop-cm-smooth}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). The map \(\pi:X\to\mathbf A^v_{\mathbf Z}\) is smooth of relative dimension \(h\).
+Every geometric fibre of \(X\to\operatorname{Spec}\mathbf Z\) is integral of dimension
+\(v+h\). The cubic equation has polynomial sparse bit size.
+\end{proposition}
+
+
+\begin{proof}
+Put \(G=t^2-t-\sum_i y_i f_i\). In the coordinate ring of \(X\),
+\[(2t-1)\frac{\partial G}{\partial t}
+    +4\sum_i y_i\frac{\partial G}{\partial y_i}
+ =(2t-1)^2-4\sum_i y_i f_i=1.\]
+Thus the relative partial derivatives in \(t,y_1,\ldots,y_h\)
+generate the unit ideal. The hypersurface Jacobian criterion
+makes \(\pi\) smooth of relative dimension \(h\). In characteristic
+two the derivative in \(t\) is already a unit. Composing with the
+smooth affine base proves that \(X\) is smooth over \(\mathbf Z\).
+
+Fix an algebraically closed field \(K\), and regard \(G\) as a
+polynomial in \(y_1\) over
+\(R=K[x_1,\ldots,x_v,t,y_2,\ldots,y_h]\).
+Its leading coefficient is the nonzero polynomial
+\(-f_1=-x_1(x_1-1)\). Its constant coefficient is monic of degree
+two in \(t\). Each irreducible factor of \(f_1\) depends only on
+\(x\), and so cannot divide that constant coefficient.
+The two coefficients are coprime in the unique factorization
+domain \(R\). The primitive polynomial \(G\) is linear and
+irreducible over \(\operatorname{Frac}(R)\), and hence irreducible
+and prime in \(R[y_1]\). The quotient is a domain of dimension
+\(v+h\).
+
+There are polynomially many wire variables and equations in the
+input circuit size. Each \(y_i f_i\) contributes at most three
+monomials of degree at most three, with bounded coefficients.
+The term \(y_1x_1^2\) has degree three. The exponents and variable
+indices, as well as all coefficients, have polynomial total bit
+length. Writing the equation therefore takes polynomial bit time.
+\end{proof}
+
+\begin{proposition}[Affine-bundle strata and point counts of verifier cubics]
+\label{proposition-prop-cm-strata}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Off \(Y\), the map \(\pi\) is a Zariski locally trivial
+\(\mathbf A^h\)-bundle. Over \(Y\), its inverse image is the disjoint union
+of two copies of \(Y\times\mathbf A^h\), labelled by \(t=0\) and \(t=1\).
+Consequently
+\[[X]=\mathbb L^{v+h}+S\mathbb L^h,\qquad
+ \#X(\mathbf F_q)=q^{v+h}+Sq^h\]
+for every finite field.
+\end{proposition}
+
+
+\begin{proof}
+On \(D(f_i)\subset\mathbf A^v\), solve the defining equation uniquely for
+\(y_i\). The remaining \(h-1\) variables \(y_j\) and \(t\) are free.
+These opens cover the complement of \(Y\). A finite stratification
+obtained by choosing the first invertible \(f_i\) makes the
+trivializations disjoint, so the scissor relation gives
+\([\pi^{-1}(\mathbf A^v\setminus Y)]=([\mathbf A^v]-[Y])\mathbb L^h\).
+Over \(Y\), the ideals \((t)\) and \((t-1)\) are comaximal, and
+\(t(t-1)=0\) gives the stated two components. By
+Lemma~\ref{lemma-lemma-cm-boolean}, their contribution is \(2S\mathbb L^h\).
+Adding the two contributions proves the class formula. The same
+fibre count over \(\mathbf F_q\) proves the numerical formula, uniformly
+in the characteristic and extension degree.
+\end{proof}
+
+\begin{proposition}[The compact-support direct image of the verifier projection]
+\label{proposition-prop-cm-cohomology}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Over a field \(k\), let \(i:Y_k\hookrightarrow\mathbf A^v_k\) be the
+closed immersion. There is a Galois-compatible isomorphism
+\[R\pi_!\mathbf Q_\ell
+ \simeq\bigl(\mathbf Q_\ell\oplus i_*\mathbf Q_\ell\bigr)(-h)[-2h].\]
+It gives precisely the compactly supported groups in
+Theorem~\ref{theorem-thm-cm-count}.Consequently \(H_c^{2h}(X_{\bar k},\mathbf Q_\ell)=\mathbf Q_\ell(-h)^S\), \(H_c^{2d}(X_{\bar k},\mathbf Q_\ell)=\mathbf Q_\ell(-d)\), and all other compactly supported groups vanish.
+\end{proposition}
+
+
+\begin{proof}
+Compact-support base change identifies the stalks of
+\(R^j\pi_!\mathbf Q_\ell\) with the compact cohomology of the geometric
+fibres. Each fibre is one or two affine \(h\)-spaces by
+Proposition~\ref{proposition-prop-cm-strata}; all these stalks vanish unless
+\(j=2h\). Put \(\mathcal T=R^{2h}\pi_!\mathbf Q_\ell\).
+The base-change and affine-space facts follow from SGA~4,
+Exposé~XVII, Theorem~5.2.6 and Proposition~5.2.8, and
+Exposé~XVIII, (2.8.1), with Künneth in Exposé~XVII,
+Theorem~5.4.3 [cm-sga4]. They apply first to coefficients
+\(\mathbf Z/\ell^n\), and then to their \(\ell\)-adic limit and to
+\(\mathbf Q_\ell\). All our morphisms are separated of finite type over
+a field and admit compactifications.
+
+The involution \(\iota:t\mapsto1-t\) splits \(\mathcal T\) by the
+projectors \((1+\iota)/2\) and \((1-\iota)/2\).
+These projectors are defined also for \(\ell=2\), since the
+coefficient field is \(\mathbf Q_2\).
+Off \(Y\), any automorphism of an affine-space fibre acts trivially
+on its top compact cohomology, by compatibility with its trace.
+Over \(Y\), the involution exchanges the labelled components.
+
+The relative trace
+\(\mathcal T(h)\to\mathbf Q_\ell\), as constructed in SGA~4,
+Exposé~XVIII, Theorem~2.9 [cm-sga4], is an isomorphism on the
+plus eigensheaf. On a fibre off \(Y\) it is the affine-space trace;
+on the diagonal in two components it is multiplication by two,
+which is invertible in \(\mathbf Q_\ell\). The minus eigensheaf has zero
+restriction to \(\mathbf A^v\setminus Y\). Its restriction to \(Y\) is the
+constant anti-diagonal line with twist \(-h\), using the two
+integral labels and the affine-space traces. Localization
+identifies a sheaf supported on \(Y\) with the direct image of its
+restriction, so
+\[\mathcal T\simeq\mathbf Q_\ell(-h)\oplus i_*\mathbf Q_\ell(-h).\]
+Since all other cohomology sheaves vanish, this proves the
+derived isomorphism. The maps and both labels are defined over
+\(k\), so the isomorphism respects Galois action.
+
+Taking compact supports on \(\mathbf A^v_{\bar k}\) sends the first
+summand to \(\mathbf Q_\ell(-v-h)[-2v-2h]\) and the second to
+\(\mathbf Q_\ell(-h)^S[-2h]\). The two degrees differ because \(v\ge1\).
+This proves the stated list of groups.
+\end{proof}
+
+\begin{lemma}[A quadratic Artin twist of the verifier cubic]
+\label{lemma-cor-cm-quadratic}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Over \(B=\operatorname{Spec}\mathbf Z[1/2]\), put
+\[X^-=\left\{t^2+1=\sum_i y_i f_i(x)\right\}.\]
+This is smooth over \(B\), with geometrically integral fibres
+of dimension \(d\). For a field \(k\) of characteristic
+different from two, let \(\chi_k\) be the quadratic character
+on the anti-diagonal line of the two roots of \(t^2+1\);
+it is trivial when both roots belong to \(k\).
+Then its only nonzero geometric compactly supported groups are
+\[H_c^{2h}(X^-_{\bar k},\mathbf Q_\ell)
+   =(\chi_k\otimes\mathbf Q_\ell(-h))^S,\qquad
+ H_c^{2d}(X^-_{\bar k},\mathbf Q_\ell)=\mathbf Q_\ell(-d).\]
+For odd \(q\), write \(\chi_{-4}(q)=(-1)^{(q-1)/2}\). One has
+\[\#X^-(\mathbf F_q)=q^d+\chi_{-4}(q)S q^h,\]
+and
+\[\zeta_{X^-}(s)=\zeta^{(2)}(s-d)L(s-h,\chi_{-4})^S,
+ \qquad \zeta^{(2)}(s)=(1-2^{-s})\zeta(s),\]
+initially for \(\operatorname{Re}s>d+1\).
+Here \(L(s,\chi_{-4})\) is the Dirichlet Euler product
+\(\prod_{p\ {\rm odd}}(1-\chi_{-4}(p)p^{-s})^{-1}\).
+In particular, \(\#X^-(\mathbf F_3)\equiv1+S\pmod2\).
+\end{lemma}
+
+
+\begin{proof}
+For \(G=t^2+1-\sum_i y_i f_i\), the identity
+\[-\frac t2 G_t-\sum_i y_iG_{y_i}=1\]
+holds on \(X^-\). It proves smoothness over \(B\).
+The primitive linear-polynomial argument of
+Proposition~\ref{proposition-prop-cm-smooth} applies unchanged, since the
+constant coefficient is still monic in \(t\).
+Off \(Y_B\), solving for a \(y_i\) again gives an affine
+\(h\)-space bundle. Set
+\(T=\operatorname{Spec}(\mathbf Z[1/2,t]/(t^2+1))\), a finite étale double
+cover of \(B\). The whole closed inverse image is
+\[X^-_{Y_B}=Y_B\times_B T\times_B\mathbf A^h_B.\]
+
+Apply the proof of Proposition~\ref{proposition-prop-cm-cohomology} with
+the involution \(t\mapsto-t\).
+The plus eigensheaf is the constant trace summand; the minus
+eigensheaf over \(Y_k\) is now the anti-diagonal character
+\(\chi_k\), with twist \(-h\).
+Both projectors are available over \(\mathbf Q_\ell\), including
+\(\ell=2\). Thus compact supports on the base give the displayed
+two groups, with their Galois actions.
+Over \(\mathbf F_q\), the quadratic equation has
+\(1+\chi_{-4}(q)\) roots, so counting the fibres gives the
+stated formula. For extensions \(\mathbf F_{q^r}\), the character is
+\(\chi_{-4}(q)^r\); hence the local factors are
+\[(1-q^dT)^{-1}(1-\chi_{-4}(q)q^hT)^{-S}.\]
+Multiplying over the odd primes gives the convergent Euler
+product assertion. At \(q=3\) it gives \(3^d-S3^h\),
+whose parity is \(1+S\).
+\end{proof}
+
+\begin{proposition}[The framed pointed motivic wedge over every base]
+\label{proposition-prop-cm-wedge}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). The asserted pointed equivalence is \((X,0)\simeq\operatorname{Wedge}_{a\in Y}(\mathbf P^1,\infty)^{\wedge v}\), indexed by accepting words; an empty wedge is the pointed base. This equivalence holds over \(\mathbf Z\) and after every base change, with the Boolean normal-coordinate framing.
+\end{proposition}
+
+
+\begin{proof}
+The smooth map \(\pi\) has the section \(s(x)=(x,0,0)\).
+Let \(B=\mathbf A^v_{\mathbf Z}\setminus Y\). By
+Proposition~\ref{proposition-prop-cm-strata}, \(\pi^{-1}(B)\to B\) is a Zariski
+locally trivial affine-space bundle, and hence an
+\(\mathbf A^1\)-weak equivalence. The base \(\mathbf A^v_{\mathbf Z}\), pointed at
+zero, is \(\mathbf A^1\)-contractible.
+
+The scheme \(Y\) is smooth and finitely presented over \(\mathbf Z\).
+Its conormal bundle in \(\mathbf A^v_{\mathbf Z}\) has the frame given by the
+Boolean equations. Indeed, on the component \(x=a\),
+\[d(x_j^2-x_j)=(2a_j-1)\,dx_j,\]
+and each \(2a_j-1\) is an integral unit. Near that component the
+other Boolean components are absent, so these \(v\) classes are
+a basis of the conormal bundle. Smooth base change along \(\pi\)
+pulls this frame back to \(X_Y\subset X\).
+
+Theorem~3.1.1 of Asok, Dubouloz and Østvær, with the
+normal-bundle compatibility in Remark~3.1.3
+[cm-ado], applies to these smooth finitely presented schemes,
+the section, and the equivalence over \(B\). It gives the pointed
+homotopy cofiber sequence
+\[\operatorname{Th}(N_{Y/\mathbf A^v})\longrightarrow
+ \operatorname{Th}(N_{X_Y/X})\longrightarrow (X,s(0)).\]
+Here \(X_Y=D_0\amalg D_1\), with
+\(D_e=Y\times\mathbf A^h\) defined by \(t=e\).
+The first map is induced by the restriction of \(s\), which
+lands in \(D_0\), at \(y=0\), and is the identity on the pulled-back
+normal coordinates.
+
+A framed trivial bundle of rank \(v\) on \(Y\) has Thom space
+\((\mathbf P^1,\infty)^{\wedge v}\wedge Y_+\).
+Contracting the affine \(y\) coordinates in \(D_0\) and \(D_1\)
+identifies the first map with
+\[W\longrightarrow W\vee W,\qquad
+ W=\operatorname{Wedge}_{a\in Y}(\mathbf P^1,\infty)^{\wedge v},\]
+where the map includes the first summand. Its homotopy cofiber
+is the second \(W\). This proves the desired equivalence,
+including the empty case.
+
+All maps, contractions, disjoint-component labels, and normal
+frames are defined over \(\mathbf Z\). Alternatively the same
+cofiber theorem applies over any base scheme to their base
+changes. Its hypotheses of smoothness, finite presentation,
+and equivalence on the complement are preserved, and the
+normal frame still consists of units. The resulting
+equivalence has the same accepting-word indexing.
+\end{proof}
+
+\begin{lemma}[Integral motive, higher Chow groups and complex homotopy of the wedge]
+\label{lemma-cor-cm-realizations}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). For every perfect field \(k\), \(M(X_k)\simeq\mathbf Z\oplus\mathbf Z(v)[2v]^S\) and \(\operatorname{CH}^j(X_k,r)\simeq\operatorname{CH}^j(k,r)\oplus\operatorname{CH}^{j-v}(k,r)^S\) for \(j,r\ge0\), with negative-codimension Chow groups zero. The complex space \(X(\mathbf C)\) has the homotopy type of a wedge of \(S\) spheres of real dimension \(2v\).
+\end{lemma}
+
+
+\begin{proof}
+Over a perfect field, the reduced motive of
+\((\mathbf P^1,\infty)\) is \(\mathbf Z(1)[2]\); see
+Mazza--Voevodsky--Weibel, Example~13.17 and Theorem~15.2
+[cm-mvw]. The monoidal motive functor sends its \(v\)-fold
+smash to \(\mathbf Z(v)[2v]\). A rational point splits the unit from
+the unpointed motive. Applying this to
+Proposition~\ref{proposition-prop-cm-wedge} gives
+\(M(X_k)=\mathbf Z\oplus\mathbf Z(v)[2v]^S\).
+
+For \(j,r\ge0\), the comparison of motivic cohomology and higher
+Chow groups identifies
+\[\operatorname{CH}^j(X_k,r)=
+ \operatorname{Hom}\bigl(M(X_k),\mathbf Z(j)[2j-r]\bigr)\]
+by [cm-mvw, Theorem~19.1].
+Cancellation over every perfect field is
+[cm-voevodsky-cancellation, Corollary~4.10];
+see also [cm-mvw, Remark~16.26].
+If \(j\ge v\), cancelling \(v\) twists identifies a Tate
+summand's contribution with
+\(\operatorname{Hom}(\mathbf Z,\mathbf Z(j-v)[2(j-v)-r])\),
+which is \(\operatorname{CH}^{j-v}(k,r)\).
+If \(j<v\), cancel \(j\) twists and put \(n=v-j>0\).
+The contribution becomes
+\(\operatorname{Hom}(\mathbf Z(n)[2n],\mathbf Z[-r])\).
+By the projective-space decomposition
+[cm-mvw, Corollary~15.5], this is a summand of
+\(\operatorname{Hom}(M(\mathbf P^n),\mathbf Z[-r])\).
+Definition~3.1 and Proposition~14.16 of [cm-mvw]
+identify the latter group with
+\(H_{\mathrm{Zar}}^{-r}(\mathbf P^n,\mathbf Z)\).
+It is zero if \(r>0\); if \(r=0\), it is \(\mathbf Z\), entirely
+accounted for by the split unit summand because \(\mathbf P^n\)
+is connected. The positive Tate summand therefore contributes
+zero in either case. Taking the direct sum proves the higher
+Chow formula without a resolution-of-singularities hypothesis.
+
+Complex realization takes algebraic \(\mathbf A^1\)-homotopy equivalences
+to topological weak equivalences and takes
+\((\mathbf P^1,\infty)\) to the pointed two-sphere
+[cm-morel-voevodsky, \S3.3, pp.~120--121].
+It preserves the finite pointed smash products and wedges here.
+Smooth complex varieties have the homotopy type of CW complexes,
+so the resulting weak equivalence gives the stated homotopy type.
+\end{proof}
+
+\begin{proposition}[Explicit inverse affine maps when no word is accepted]
+\label{proposition-prop-cm-affine}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). The four conditions are \(S=0\), \(X\simeq\mathbf A^d_{\mathbf Z}\), \(X_k\simeq\mathbf A^d_k\) for one specified field \(k\), and \(\mathbf A^1\)-contractibility of \(X\) over \(\mathbf Z\). The four conditions in Theorem~\ref{theorem-thm-cm-motive} are equivalent.
+If \(S=0\) and \(a=(a_1,\ldots,a_h)^{\mathsf T}\) satisfies
+\(\sum_i a_i f_i=1\), inverse maps between \(X\) and \(\mathbf A^{v+h}_{\mathbf Z}\)
+are
+\[(x,y,t)\longmapsto (x,z),\quad z=y+a(2t-t^2),\]
+and
+\[(x,z)\longmapsto(x,y,t),\quad
+ t=\sum_i f_i z_i,\quad y=z+a(t^2-2t).\]
+\end{proposition}
+
+
+\begin{proof}
+If \(S=0\), Lemma~\ref{lemma-lemma-cm-boolean} says that the quotient
+\(\mathbf Z[x]/(f_1,\ldots,f_h)\) is the zero ring, so such a column \(a\)
+exists. On \(X\), the first map satisfies
+\[f\cdot z=f\cdot y+(f\cdot a)(2t-t^2)
+          =t^2-t+2t-t^2=t.\]
+For the second map, \(f\cdot a=1\) gives
+\(f\cdot y=t+t^2-2t=t^2-t\), so its image lies in \(X\).
+Substitution into the two displayed formulas recovers \(t\), \(y\),
+and \(z\) in both directions. These are polynomial maps over \(\mathbf Z\).
+They prove (i)\(\Rightarrow\)(ii), which implies (iii) and (iv).
+
+If \(S>0\), the group \(H_c^{2h}(X_{\bar k},\mathbf Q_\ell)\)
+in Theorem~\ref{theorem-thm-cm-count} is nonzero and \(2h<2d\).
+Affine \(d\)-space has no compactly supported cohomology in that
+degree. Thus (iii) implies (i), over every specified field, and
+(ii) cannot hold either. If \(X\) were \(\mathbf A^1\)-contractible over
+\(\mathbf Z\), base change and complex realization would make \(X(\mathbf C)\)
+contractible. Corollary~\ref{lemma-cor-cm-realizations} identifies its
+reduced cohomology with that of \(S>0\) even-dimensional spheres.
+This excludes (iv) and completes the equivalence.
+\end{proof}
+
+\begin{lemma}[Degree and coefficient-height bounds for Boolean Bezout identities]
+\label{lemma-lemma-cm-bezout}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). For the canonical AND/NOT verifier presentation with \(S=0\),
+the identity \(\sum_i a_i f_i=1\) can be chosen with
+\(\deg a_i\le v\) and coefficient bit length \(O(v)\).
+The number of monomials is allowed to be exponential in \(v\).
+\end{lemma}
+
+
+\begin{proof}
+For each Boolean word \(b\in\{0,1\}^v\), choose an equation
+\(f_{i(b)}\) with value \(\epsilon_b\in\{1,-1\}\).
+Such an equation exists because \(S=0\).
+Set
+\[e_b(x)=\prod_{b_j=1}x_j\prod_{b_j=0}(1-x_j),\qquad
+ a_i^{(0)}=\sum_{b:\,i(b)=i}\epsilon_b e_b.\]
+At every Boolean word, \(\sum_i a_i^{(0)}f_i\) evaluates to one.
+Thus \(N=\sum_i a_i^{(0)}f_i-1\) has zero multilinear remainder
+modulo the Boolean equations.
+
+Here is an integral reduction with the claimed degree bound.
+For \(m\ge2\),
+\[x^m-x=(x^2-x)(1+x+\cdots+x^{m-2}).\]
+For a monomial, replace one variable power at a time by its
+Boolean remainder, using this identity and telescoping the
+differences. Every quotient has total degree at most two less
+than the monomial being reduced. Since \(\deg N\le v+2\), this
+writes
+\[N=\sum_{j=1}^v b_j(x)(x_j^2-x_j),\qquad \deg b_j\le v.\]
+Subtract \(b_j\) from the coefficient of the corresponding
+Boolean equation in \(a^{(0)}\). The resulting column \(a\) has
+degree at most \(v\) and satisfies \(f\cdot a=1\).
+
+For coefficient size, let \(\|P\|_1\) be the sum of absolute values
+of the coefficients. The identities
+\[\sum_b\|e_b\|_1=3^v,\qquad \|f_i\|_1\le3\]
+give \(\|N\|_1\le3^{v+1}+1\).
+In the monomial reduction just described, the sum of the lengths
+of the geometric sums is at most the total monomial degree.
+Consequently the sum of the quotient norms is at most
+\((v+2)\|N\|_1\). Every final coefficient is bounded in absolute
+value by \(3^v+(v+2)(3^{v+1}+1)\), which has \(O(v)\) bits.
+The construction enumerates all \(2^v\) words and supplies no
+polynomial bound on the number of monomials.
+\end{proof}
+
+\begin{proposition}[The integral Chow ring and geometric cycle classes of verifier cubics]
+\label{proposition-prop-cm-chow}
+\emph{In its source, before it:} Let \(u_a=[D_{a,0}]\in\operatorname{CH}^v(X)\).
+
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). For an accepting word \(a\) and \(e\in\{0,1\}\) put \(D_{a,e}=\pi^{-1}(a)\cap\{t=e\}\simeq\mathbf A^h\) and \(u_a=[D_{a,0}]\). For every field \(k\),
+\[\operatorname{CH}^*(X_k)\simeq
+ \mathbf Z[u_a:a\in Y]/(u_a u_b:a,b\in Y),\qquad \deg u_a=v,\]
+and \([D_{a,1}]=-u_a\). For every \(j\ge0\), the cycle map
+\[\operatorname{CH}^j(X_k)\otimes\mathbf Q_\ell
+ \longrightarrow H^{2j}(X_{\bar k},\mathbf Q_\ell(j))\]
+is an isomorphism. The odd geometric cohomology groups vanish.
+\end{proposition}
+
+
+\begin{proof}
+Let \(B=\mathbf A^v_k\setminus Y_k\) and \(U=\pi^{-1}(B)\).
+Localization and homotopy invariance for Chow groups give
+\(\operatorname{CH}^j(B)=0\) for \(j>0\); the exact interfaces are
+Lemma \ref{chow-lemma-restrict-to-open}, Lemma \ref{chow-lemma-vectorbundle}.
+By Proposition~\ref{proposition-prop-cm-strata}, \(U\to B\) is a
+Zariski locally trivial \(\mathbf A^h\)-bundle.
+Surjectivity of flat pullback for such bundles
+Lemma \ref{chow-lemma-pullback-affine-fibres-surjective} therefore gives
+\(\operatorname{CH}^j(U)=0\) for \(j>0\).
+
+The complement of \(U\) is the disjoint union of the \(2S\)
+copies \(D_{a,e}\) of \(\mathbf A^h\).
+The Chow localization sequence shows that the only possibly
+nonzero positive-codimension group of \(X\) is \(\operatorname{CH}^v(X)\),
+generated by their fundamental classes. Flat pullback along
+the smooth map \(\pi\) of the relation
+\([a]=0\in\operatorname{CH}^v(\mathbf A^v_k)\) gives
+\([D_{a,0}]+[D_{a,1}]=0\).
+
+It remains to rule out further integral relations. Smooth
+duality, in SGA~4, Exposé~XVIII, Theorem~3.2.5 and
+(3.2.6.2) [cm-sga4], applied to
+Theorem~\ref{theorem-thm-cm-count} gives
+\[H^{2v}(X_{\bar k},\mathbf Q_\ell)=\mathbf Q_\ell(-v)^S.\]
+Purity for smooth pairs, in SGA~4, Exposé~XVI,
+Theorem~3.7 and Corollary~3.8 [cm-sga4],
+and localization for the smooth closed complement of
+\(U_{\bar k}\) give a surjection from its \(2S\) fundamental
+classes to this group: the next term is \(H^{2v}(U_{\bar k})=0\).
+For that vanishing, the affine-space cohomological invariance
+of SGA~4, Exposé~XV, Corollary~2.2 [cm-sga4],
+applied to the local trivializations, reduces to
+\(B_{\bar k}=\mathbf A^v_{\bar k}\setminus Y_{\bar k}\); the purity
+sequence for the finite set \(Y_{\bar k}\) gives
+\(H^{2v}(B_{\bar k},\mathbf Q_\ell)=0\).
+The opposite-component relations leave \(S\) classes spanning
+an \(S\)-dimensional vector space. They are therefore linearly
+independent. Any integral relation between the \(u_a\) would
+give a rational \(\ell\)-adic relation and so has all coefficients
+zero. This proves \(\operatorname{CH}^v(X_k)=\mathbf Z^S\), including the absence of
+torsion, without using perfect-field motivic comparison.
+
+Geometric integrality gives \(\operatorname{CH}^0(X_k)=\mathbf Z\).
+All other positive Chow groups vanish, so products of two
+\(u_a\)'s vanish. Duality also says that the only nonzero
+ordinary geometric cohomology degrees are \(0\) and \(2v\).
+The same spanning argument proves the cycle-map assertion.
+\end{proof}
+
+\begin{proposition}[The square-zero K0 ideal and its Adams eigenvalues]
+\label{proposition-prop-cm-kzero}
+\emph{In its source, before it:} Let \(\psi^m\) denote the \(m\)th Adams operation.
+
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Let \(I=\ker(\operatorname{rank}:K_0(X)\to\mathbf Z)\), the rank-zero ideal in the Grothendieck ring of vector bundles; it is a free group of rank \(S\) with \(I^2=0\). Write \(\psi^m\) for Adams operations, \(\lambda_t\) for total exterior powers and \(\gamma_t(z)=\lambda_{t/(1-t)}(z)\); \(F_\gamma^i\) is the gamma filtration and braces \(\{\begin{smallmatrix}v\\ j\end{smallmatrix}\}\) denote Stirling numbers of the second kind. Over \(\mathbf Z\), and after base change to every field,
+\[K_0(X)=\mathbf Z\oplus I,\qquad I\simeq\mathbf Z^S,\qquad I^2=0,
+ \qquad \psi^m(z)=m^v z\quad(z\in I,\ m\ge1).\]
+The splitting is by the rank and the class of the trivial line.
+\end{proposition}
+
+
+\begin{proof}
+The base \(\operatorname{Spec}\mathbf Z\), or the spectrum of a field, is regular.
+Algebraic \(K\)-theory is represented in the pointed
+\(\mathbf A^1\)-homotopy category over such a base, and projective-line
+Bott periodicity identifies the reduced \(K_0\) of
+\((\mathbf P^1,\infty)^{\wedge v}\) with \(K_0\) of the base.
+We use the representability statement in
+[cm-riou, Theorem~0.1], the projective-bundle calculation in
+[cm-riou, Proposition~5.1.1], and the integral Bott map in
+[cm-riou, \S5.2].
+Each of our bases has \(K_0=\mathbf Z\).
+Proposition~\ref{proposition-prop-cm-wedge} therefore gives \(I=\mathbf Z^S\).
+
+Since \(v\ge1\), the sphere
+\((\mathbf P^1,\infty)^{\wedge v}\) is a simplicial suspension:
+\((\mathbf P^1,\infty)\simeq S^1\wedge\mathbb G_m\).
+Its reduced diagonal is null-homotopic.
+The reduced diagonal of a wedge restricts to that of each
+summand, so it is null here as well. Products in a represented
+cohomology ring are induced by the diagonal; hence \(I^2=0\).
+
+For the Adams operation, on \((\mathbf P^1)^v\) set
+\(b_j=[\mathcal O(1)_j]-1\).
+The projective-bundle formula gives \(b_j^2=0\), and the
+Bott generator from the pointed smash pulls back, up to sign,
+to \(b_1\cdots b_v\). Since Adams operations respect products
+and take a line bundle to its \(m\)th power,
+\[\psi^m(b_1\cdots b_v)
+ =\prod_{j=1}^v\bigl((1+b_j)^m-1\bigr)
+ =m^v b_1\cdots b_v.\]
+The exterior-power and Adams operations are natural on the
+represented \(\lambda\)-ring in the unstable homotopy category
+by [cm-riou, Theorem~2.3.1 and Proposition~2.3.2].
+Thus this formula transports through the motivic equivalence
+to each generator of \(I\), proving the result integrally.
+\end{proof}
+
+\begin{proposition}[Gamma-filtration indices and torsion from Stirling coefficients]
+\label{proposition-prop-cm-gamma}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Let \(I=\ker(\operatorname{rank}:K_0(X)\to\mathbf Z)\), the rank-zero ideal in the Grothendieck ring of vector bundles; it is a free group of rank \(S\) with \(I^2=0\). Write \(\psi^m\) for Adams operations, \(\lambda_t\) for total exterior powers and \(\gamma_t(z)=\lambda_{t/(1-t)}(z)\); \(F_\gamma^i\) is the gamma filtration and braces \(\{\begin{smallmatrix}v\\ j\end{smallmatrix}\}\) denote Stirling numbers of the second kind. For \(z\in I\),
+\begin{align*}
+ \lambda_t(z)&=1+z\sum_{m\ge1}(-1)^{m-1}m^{v-1}t^m,\\
+ \gamma_t(z)&=1+z\sum_{j=1}^v(-1)^{j-1}(j-1)!
+                  \left\{\begin{matrix}v\\ j\end{matrix}\right\}t^j.
+\end{align*}
+Put
+\[d_i(v)=\gcd_{i\le j\le v}
+ \left((j-1)!\left\{\begin{matrix}v\\ j\end{matrix}\right\}\right)
+ \quad(1\le i\le v),\qquad d_{v+1}(v)=0.\]
+Then \(F_\gamma^iK_0=d_i(v)I\) for \(1\le i\le v\), and
+\(F_\gamma^{v+1}K_0=0\). In particular,
+\[\operatorname{gr}_\gamma^vK_0\simeq\mathbf Z^S,
+ \qquad
+ \operatorname{gr}_\gamma^{v-1}K_0\simeq(\mathbf Z/2)^S
+ \quad\hbox{if \(v\ge3\) is odd}.\]
+\end{proposition}
+
+
+\begin{proof}
+In the torsion-free ring \(K_0(X)\) tensored with \(\mathbf Q\), Newton's
+identity gives
+\[\log\lambda_t(z)
+ =\sum_{m\ge1}\frac{(-1)^{m-1}}{m}\psi^m(z)t^m.\]
+By Proposition~\ref{proposition-prop-cm-kzero}, every coefficient lies in the
+square-zero ideal \(I\), so the logarithm equals
+\(\lambda_t(z)-1\). Substitution of \(\psi^m(z)=m^vz\)
+proves the first formula. Its coefficients are integral and
+\(K_0(X)\) is torsion-free, so it holds before rationalization.
+
+Substitute \(t/(1-t)\) for \(t\). If \(P_v(t)\) is the scalar
+series multiplying \(z\) in \(\gamma_t(z)-1\), then
+\(P_1(t)=t\) and differentiation of the preceding series gives
+\[P_{v+1}(t)=t(1-t)P_v'(t).\]
+The coefficient formula
+\[P_v(t)=\sum_{j=1}^v(-1)^{j-1}(j-1)!
+       \left\{\begin{matrix}v\\ j\end{matrix}\right\}t^j\]
+follows by induction from
+\(\left\{\begin{smallmatrix}v+1\\ j\end{smallmatrix}\right\}
+ =j\left\{\begin{smallmatrix}v\\ j\end{smallmatrix}\right\}
+  +\left\{\begin{smallmatrix}v\\ j-1\end{smallmatrix}\right\}\).
+In particular, \(P_v\) is a polynomial of degree \(v\).
+
+All products involving two positive-index gamma factors vanish,
+since their values lie in \(I\) and \(I^2=0\).
+The filtration is therefore the subgroup generated by the
+individual scalar coefficients of indices at least \(i\)
+times \(I\). Bezout's identity for integers identifies it
+with \(d_i(v)I\), and all coefficients of higher index vanish.
+At the top, \(d_v(v)=(v-1)!\), giving
+\(\operatorname{gr}_\gamma^vK_0\simeq\mathbf Z^S\).
+For odd \(v\ge3\),
+\[d_{v-1}(v)=
+ \gcd\left((v-2)!\binom v2,(v-1)!\right)
+ =\frac{(v-1)!}{2}.\]
+Its quotient by \(d_v(v)I\) is \((\mathbf Z/2)^S\).
+This torsion belongs to the associated graded, while \(K_0\)
+and the Chow groups themselves are torsion-free.
+\end{proof}
+
+\begin{lemma}[Counting complexity of cohomology, Chow and K-theory ranks]
+\label{lemma-cor-cm-complexity}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Let \(I=\ker(\operatorname{rank}:K_0(X)\to\mathbf Z)\), the rank-zero ideal in the Grothendieck ring of vector bundles; it is a free group of rank \(S\) with \(I^2=0\). Write \(\psi^m\) for Adams operations, \(\lambda_t\) for total exterior powers and \(\gamma_t(z)=\lambda_{t/(1-t)}(z)\); \(F_\gamma^i\) is the gamma filtration and braces \(\{\begin{smallmatrix}v\\ j\end{smallmatrix}\}\) denote Stirling numbers of the second kind. On verifier presentations, each of the following functions is
+\(\#\mathrm P\)-complete under count-preserving polynomial
+reductions:
+\[\operatorname{rank}H_c^{2h}(X_{\bar k},\mathbf Q_\ell),\quad
+ \operatorname{rank}\operatorname{CH}^v(X_k),\quad
+ \operatorname{rank}I,\quad
+ \operatorname{rank}\operatorname{gr}_\gamma^vK_0.\]
+When \(v\ge3\) is odd, the same holds for
+\(\dim_{\mathbf F_2}\operatorname{gr}_\gamma^{v-1}K_0\).
+The nonvanishing of any listed group is NP-complete, and its
+vanishing is coNP-complete.
+\end{lemma}
+
+
+\begin{proof}
+Each displayed integer equals \(S\) by
+Theorem~\ref{theorem-thm-cm-count} and
+Propositions~\ref{proposition-prop-cm-chow}--\ref{proposition-prop-cm-gamma}.
+Membership follows by using the encoded verifier.
+For hardness apply the construction to a verifier for the
+given counting problem; wire extension is unique, so the
+count is preserved. Existence of an accepting word and its
+negation give the NP and coNP assertions.
+For the gamma torsion statement, append forced-zero variables
+until \(v\) is odd and at least three. Every old accepting word
+has one extension, so this padding leaves \(S\) unchanged.
+\end{proof}
+
+\begin{proposition}[PP-completeness of Frobenius-equivariant injection comparison]
+\label{proposition-prop-cm-pp}
+Encode a Boolean verifier using AND and NOT gates, with \(v\ge1\) variables for primary bits, uniquely determined gate wires and any forced-zero padding. Let \(f_1,\ldots,f_h\in\mathbf Z[x_1,\ldots,x_v]\) be the Boolean equations \(x_j^2-x_j\), the gate equations \(c-ab\) and \(c+a-1\), the acceptance equation and the forced-zero equations; number \(f_1=x_1(x_1-1)\). Let \(S\) be the number of accepting primary words, and define \(Y=\operatorname{Spec}(\mathbf Z[x]/(f_1,\ldots,f_h))\) and \(X=\{t^2-t=\sum_{i=1}^h y_i f_i(x)\}\subset\mathbf A^{v+h+1}_{\mathbf Z}\). Write \(\pi:X\to\mathbf A^v\) for projection, \(d=v+h\), and \(\mathbb L=[\mathbf A^1]\) in the Grothendieck ring of varieties. For cohomology over a field \(k\), choose \(\ell\ne\operatorname{char}k\). Fix \(\mathbf F_q\) and \(\ell\ne\operatorname{char}\mathbf F_q\).
+For two cubic schemes from verifier presentations padded to the
+same \(v,h\), deciding whether there is a Frobenius-equivariant
+injection
+\[H_c^{2h}(X_{1,\overline{\mathbf F}_q},\mathbf Q_\ell)
+ \hookrightarrow
+ H_c^{2h}(X_{2,\overline{\mathbf F}_q},\mathbf Q_\ell)\]
+is PP-complete under polynomial many-one reductions.
+Hardness persists when both ranks are positive.
+For odd \(q\), the same statement holds for the quadratic
+variants of Corollary~\ref{lemma-cor-cm-quadratic}. The quadratic variant replaces the equation by \(t^2+1=\sum_i y_i f_i(x)\) over \(\mathbf Z[1/2]\).
+\end{proposition}
+
+
+\begin{proof}
+Pad a shorter variable list with forced-zero variables, including
+their Boolean and zero equations. Then repeat an existing
+Boolean equation to equalize \(h\). Both operations preserve
+\(S\), the split scheme \(Y\), and the hypotheses of the
+construction. By Theorem~\ref{theorem-thm-cm-count}, the two
+representations are \(\mathbf Q_\ell(-h)^{S_1}\) and
+\(\mathbf Q_\ell(-h)^{S_2}\). Frobenius acts on both by the scalar \(q^h\).
+Thus every linear map is equivariant and an injection exists
+precisely when \(S_1\le S_2\).
+For the quadratic variants the common Frobenius scalar is
+\(\chi_{-4}(q)q^h\), so the same criterion holds.
+
+For hardness, take a verifier on \(n\ge1\) primary bits with
+\(a\) accepting words. A tagged disjoint union with one forced
+word gives a verifier of count \(S_R=a+1\).
+A tagged union of a half-cube and two forced distinct words
+gives one of count \(S_L=2^{n-1}+2\).
+Tags can have a fixed additional number of bits, and unused
+branch bits are forced, so both constructions have polynomial
+size and unique wire extension. Now
+\[S_L\le S_R\quad\Longleftrightarrow\quad a>2^{n-1}.\]
+This is the PP majority question, with both counts positive.
+The padding of the first paragraph puts the cubics in matching
+dimensions and cohomological degrees.
+
+For membership, let \(A,B\) be the two counts after forcing
+extra primary bits to zero to give a common primary length \(w\).
+Introduce a bit \(r\), and require \(r=0\) in both predicates.
+Their common domain now has size \(M=2^{w+1}\), with counts
+still \(A,B\).
+A selector accepts the second predicate on one branch and the
+complement of the first on the other. There are \(M+B-A\)
+accepting paths among \(2M\). Add a free bit to double both
+numbers. Among these \(4M\) paths, the second-predicate branch
+with \(r=1\), all original bits zero, and the new bit zero is
+a known rejecting path. Change exactly that path to accepting.
+The resulting count is
+\[2M+2(B-A)+1.\]
+It is strictly larger than \(2M\) exactly when \(A\le B\).
+This polynomial-size majority verifier proves PP membership
+and includes the equality case.
+\end{proof}
+
+\bibliography{results-complexity-boolean-complexity}
+\bibliographystyle{amsalpha}
+
+\end{document}

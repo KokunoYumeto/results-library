@@ -24,46 +24,19 @@
 \label{section-introduction}
 
 \noindent
-This chapter collects the results of this project's AI research runs in this area, 75 of them, from 3 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+This chapter collects the results of this project's AI research runs in this area, 73 of them, from 3 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
 
-\section{Permanent level spaces after Mirandola and Zémor, with graph-circuit and arithmetic obstructions}
-\label{section-permanent-level-spaces-after-mirandola-a-1}
+\section{Permanent level spaces, graph circuits, and arithmetic obstructions}
+\label{section-permanent-level-spaces-graph-circuits-an-1}
 
-\begin{theorem}[Promised height three]
-\label{theorem-fleetgadget-thm-height-three}
-For smooth homogeneous circuit hypersurfaces over \(\mathbb F_2\),
-deciding height exactly three is \(\oplus\mathrm P\)-complete even
-under the promise that the height is at least three.
-\end{theorem}
+\noindent
+Results library, Chapter 683. This chapter combines permanent level-space geometry with detailed monotone graph-circuit reductions and arithmetic tests of proposed complexity arguments. Results 683.1–683.11 introduce the Klein slice, moment and parity methods, and coherent Frobenius calculations; the graph-circuit records then analyze how missing quadratic witnesses interact with cuts, sharing, and cover numbers. The geometric statements are read in the Mirandola–Zémor setting named by the source, without inventing missing bibliographic years. The coherent calculations extend the projective-space description in the Stacks Project chapter Cohomology of Schemes, with the equation character retained explicitly in 683.10. This chapter connects with the border-rank constructions in chapters 0671 and0688 and the exact circuit-size and extraction results in chapters0689–0693. Repeated proof-bearing records are consolidated, while finite certificates and constructions absent from the package are identified as specific supporting-data limitations.
 
-
-\begin{proof}
-Let \(\Phi\) be a width-three formula, and use its incidence form
-\(G_\Phi\) in characteristic two, with its displayed integer lift.
-Write \(u=\deg G_\Phi\) for its number of variables. Put
-\(K=H(v)G_\Phi(w)\) in disjoint variable blocks and apply the smooth
-stabilization with any even
-\[Q\ge\max\{u+9,8\}.\]
-The output has degree \(Q+1\) in \(Q+1\) variables, is smooth over the
-algebraic closure, and has polynomial circuit size. Since the
-central coefficients multiply on disjoint blocks and the
-stabilization preserves them through index eight,
-\[B_2(X)=B_4(X)=0,\qquad
- \frac{B_8(X)}4=315\,B_8(G_\Phi).\]
-The previously proved incidence identity gives
-\(B_8(G_\Phi)\equiv S(\Phi)^3\pmod2\). The logarithmic height
-criterion therefore gives \(h(X)\ge3\) for every input, and
-\[h(X)=3\quad\Longleftrightarrow\quad S(\Phi)\equiv1\pmod2.\]
-This is a promise-respecting polynomial-time reduction from parity
-counting. The fixed-height membership result already proved in the
-unary-height theorem supplies membership in \(\oplus\mathrm P\).
-\end{proof}
-
-\begin{theorem}[Uniform exact counting from smooth height-two queries]
+\begin{theorem}[Uniform exact counting from promised smooth height-two queries]
 \label{theorem-countshared-thm-uniform-circuit-two}
 \emph{In its source, before it:} Let \(\mathcal D_2\) be the promise problem given a prime \(p\) in unary and a division-free homogeneous circuit of degree \(d\) in \(d\) listed variables, promised to define a smooth anticanonical hypersurface of height at least two, asking whether its height is exactly two.
 
-With promise-respecting oracle calls,
+Let p be prime and let a division-free arithmetic circuit over \(\mathbb F_p\) in d explicitly listed variables, \(d\ge3\), be promised to define a homogeneous degree-d polynomial F whose hypersurface \(X=\{F=0\}\subset\mathbb P^{d-1}\) is smooth. Let h(X) be the height of its one-dimensional Artin--Mazur formal group, with infinity allowed. For an integral lift \(\widetilde F\), put \(a_{p^j}=[(x_1\cdots x_d)^{p^j-1}]\widetilde F^{p^j-1}\). The proof uses \(\mathcal D_2\) for the smooth height-two promise decisions with \(h(X)\ge2\) and invokes unary-prime membership for its reverse containment; a separate formal declaration of the oracle input encoding is not extracted. With promise-respecting oracle calls,
 \[\mathrm{FP}^{\mathcal D_2}=\mathrm{FP}^{\#\mathrm P}.\]
 The reduction from exact counting uses polynomially many nonadaptive
 calls, all in polynomially bounded characteristic. The same equality
@@ -123,12 +96,15 @@ valid \(\mathcal D_2\) or general unary-height query. Polynomial-time
 oracle composition gives the asserted equalities of function classes.
 \end{proof}
 
-\section{Computing Artin–Mazur heights, after Katz, Stienstra and Kawakami–Takamatsu–Yoshikawa}
+\section{Computing Artin–Mazur heights, after Katz, Stienstra, and Kawakami–Takamatsu–Yoshikawa}
 \label{section-computing-artin-mazur-heights-after-katz-2}
+
+\noindent
+Results library, Chapter 654. This chapter studies the complexity of the height of the top Artin–Mazur formal group of a smooth anticanonical hypersurface over a prime field. Results 654.1 and 654.5 reduce counting modulo a fixed prime to the alternatives height one and infinite height, while 654.2 supplies finite-height realizations and a polynomial-space stopping rule. The height criterion in 654.3 is attributed in the source to Kawakami, Takamatsu, and Yoshikawa (2025) and Yobuko (2018). Results 654.6–654.7 address recovery of the coherent Frobenius scalar from sparse equations and saturation-preserving preprocessing. The chapter continues the run cited in its dependencies, whose earlier units are outside this package, and supplies the height background used in chapter 0683. Its divided-Frobenius algebra and formal-group applications continue the themes of More on Algebra and Crystalline Cohomology in the Stacks project; no identical Stacks theorem is asserted for these algorithmic results.
 
 \begin{remark}[Statement; no proof was located in the run's text: Recovery with a bounded cofactor or bounded excess]
 \label{theorem-main-saturation-recovery}
-Fix \(p\) and nonnegative integers \(B,E\).
+Let \(p\) be a fixed prime and let \(S=\mathbb F_p[x_0,\ldots,x_N]\). The input rows are homogeneous sparse polynomials generating an ideal \(K\subset S\), with coefficients and exponents encoded in bits; sparse-bit time refers to this encoding length. Let \(K^{\mathrm{sat}}=\bigcup_{r\ge0}(K:(x_0,\ldots,x_N)^r)\) and write \(K_1\) for its degree-one input-ideal component. The coherent Frobenius scalar is the scalar of Frobenius on the one-dimensional top coherent cohomology \(H^{\dim X}(X,\mathcal O_X)\) over \(\mathbb F_p\). Fix nonnegative integers \(B,E\).
 
 \begin{enumerate}
 \item
@@ -139,13 +115,13 @@ Fix \(p\) and nonnegative integers \(B,E\).
   In the second setting the algorithm is deterministic if \(\dim K_1=c-1\), or if the maximum input degree \(\delta\) satisfies \(0\le c\delta-(N+1)\le E\). It is also deterministic for a designated bounded-excess regular tuple whose first \(c-1\) forms are given as products of linear forms.
 \end{enumerate}
 
-The bounded-excess hypothesis can be imposed after the certified coordinate, Frobenius-digit and prime-field relation reductions proved below. These reductions preserve saturation and have polynomial sparse-bit cost.
+The bounded-excess hypothesis can be imposed after the certified coordinate, Frobenius-digit and prime-field relation reductions cited in the source as saturation-preserving preprocessing. These reductions preserve saturation and have polynomial sparse-bit cost.
 \end{remark}
 
 
 \begin{theorem}[A zero-sum relation with controlled support growth]
 \label{theorem-sp-thm-zero-sum-preprocessing}
-Fix \(p\) and let a homogeneous sparse binary-exponent list generate
+Let \(p\) be a fixed prime, \(S=\mathbb F_p[x_0,\ldots,x_N]\) with \(\mathbb F_p=\mathbb F_p\), and let saturation mean \(K^{\mathrm{sat}}=\bigcup_{r\ge0}(K:(x_0,\ldots,x_N)^r)\). A sparse binary-exponent list records each nonzero coefficient and its monomial exponents in binary, and its support is the list of nonzero monomials. Let a homogeneous sparse binary-exponent list generate
 \(K\subset\mathbb F_p[x_0,\ldots,x_N]\), with \(I=K^{\mathrm{sat}}\) and \(S/I\)
 geometrically integral. Suppose a nonzero row admits
 \[F=U^Q+\sum_{i=0}^{s}a_i V^{Q-p^i}U^{p^i},
@@ -161,7 +137,7 @@ one exists, normalizes \(U\) to exclude the monomial \(V\), and replaces
 \begin{equation}
  G=U^p-V^{p-1}U.
 \end{equation}
-It satisfies
+Let \(K^{\prime}\) be the ideal generated by the list after replacing the row \(F\) by \(G\). It satisfies
 \[K\subseteq K'\subseteq I,
  \qquad (K')^{\mathrm{sat}}=I,
  \qquad \deg G=\frac{p\deg F}{Q}<\deg F.\]
@@ -169,8 +145,7 @@ No coordinate index is added, and the output has at most twice the
 input support. A deterministic convention can minimize the output
 degree among passing representations. Despite this possible increase,
 repeated use has polynomial total sparse-bit cost, also when
-interleaved with the preceding coordinate, digit, linearized and
-affine reductions. If \(T_0\) is the original total support and \(D_0\)
+interleaved with the source's coordinate-content, Frobenius-digit, linearized-relation, and affine-relation reductions. If \(T_0\) is the original total support and \(D_0\)
 the largest original degree, the total support throughout any such
 interleaved computation is at most
 \[16T_0\max\{1,\log_p D_0\}.\]
@@ -314,11 +289,16 @@ successful operation or cleanup batch, and a complete unsuccessful
 scan terminates. This proves the full interleaved bit bound.
 \end{proof}
 
-\section{explicit equations, bounded excess, heights as counting problems}
-\label{section-explicit-equations-bounded-excess-height-3}
+\section{Explicit equations, bounded excess, and heights as counting problems}
+\label{section-explicit-equations-bounded-excess-and-he-3}
+
+\noindent
+Results library, Chapter 513. Results 513.1 and 513.14 encode Boolean witness counts in coherent Frobenius and explicit cubic varieties. The all-heights construction 513.54 supplies the seeds for the exact-height and threshold complexity theorems 513.63 and 513.74. Sparse algorithms 513.16,513.82 and 513.96 distinguish bounded degree excess in an actual input ideal from the weaker assertion that its saturation defines the desired variety. The supplied arguments use the counting constructions of Valiant (1979), the finite-field construction of Shoup (1990), and the matrix-space methods attributed to Kiefer (2020). The geometric background lies in the Stacks chapters The Trace Formula, Cohomology of Schemes, Commutative Algebra and Varieties; 513.37 is a checked specialization of 03V0, while 513.92 corrects an erroneous placement at 06AA in Morphisms of Schemes. This chapter complements the finite-field algorithmic questions of chapter 92, and the final support and projection bounds explain limits and alternatives to compact equation presentations.
 
 \begin{remark}[Statement; no proof was located in the run's text: Counting on a coherent line]
 \label{theorem-thm-main}
+Here \(|\Phi|\) is the written Boolean formula length, including its declared variable list; free unused variables count toward satisfying assignments. A homogeneous arithmetic circuit represents the polynomial without expanding all its monomials. The symbols \(\mathcal O_X\) and \(\omega_X\) denote the structure and canonical sheaves, and the top line is \(H^{d-2}(X,\mathcal O_X)\). For fixed \(p\), \(\operatorname{Mod}_p\mathrm P\) is the class whose accepting-path count is nonzero modulo \(p\); the associated function class outputs that residue.
+
 Fix a prime \(p\). Given a Boolean formula \(\Phi\) with an explicitly declared set of \(n\) variables and \(S\) satisfying assignments, one can construct in deterministic polynomial bit time a homogeneous arithmetic circuit over \(\mathbb F_p\) for a degree-\(d\) polynomial in \(d\) variables, defining
 \[X\subset\mathbb P^{d-1}_{\mathbb F_p},\qquad d\ge3,\]
 such that \(X\) is smooth and geometrically integral, \(\omega_X\simeq\mathcal O_X\), and
@@ -326,12 +306,14 @@ such that \(X\) is smooth and geometrically integral, \(\omega_X\simeq\mathcal O
 \begin{cases}\mathbb F_p,&i=0,d-2,\\0,&0<i<d-2.\end{cases}\]
 On the top line the \(p\)-power Frobenius is multiplication by \(S\bmod p\), and
 \[\#X(\mathbb F_p)\equiv1+S\pmod p.\]
-The construction is uniform in a varying prime with running time polynomial in \(|\Phi|+p\). Evaluation of the scalar is complete for the function class consisting of accepting-path counts modulo \(p\); deciding its nonvanishing is \(\mathrm{Mod}_p\mathrm P\)-complete under deterministic many-one reductions on the stated smoothness promise. Smoothness recognition is not required of either oracle.
+The construction is uniform in a varying prime with running time polynomial in \(|\Phi|+p\). Evaluation of the scalar is complete for the function class consisting of accepting-path counts modulo \(p\); deciding its nonvanishing is \(\operatorname{Mod}_p\mathrm P\)-complete under deterministic many-one reductions on the stated smoothness promise. Smoothness recognition is not required of either oracle.
 \end{remark}
 
 
 \begin{lemma}[Unique gate extensions]
 \label{lemma-lem-tseitin}
+A width-three CNF is a conjunction of clauses containing at most three literals, and primary inputs include every declared input bit, including unused ones. General bounded-fan-in Boolean gates may first be expressed by fixed-size AND, OR and NOT circuits.
+
 Any fan-in-two Boolean circuit can be converted in linear time to a width-three CNF whose satisfying assignments correspond bijectively to primary inputs on which the circuit outputs one.
 \end{lemma}
 
@@ -346,6 +328,8 @@ For \(t=\neg u\) use \((t\vee u)\) and \((\neg t\vee\neg u)\). A constant is enf
 
 \begin{lemma}[Two explicit prime-field relations]
 \label{lemma-sp-thm-constant-field-preprocessing}
+Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\). In a rank-one digit reduction, the polynomial is decomposed into its coordinatewise base-\(p\) digit sections and a verified common Frobenius root is extracted; only the saturation-preserving version with geometrically integral target is used. The support is the set of monomials with nonzero coefficient. In the first displayed identity the degree decreases by a factor \(P\), and in the second by a factor \(P^2\).
+
 Fix a prime \(p\). Let a homogeneous sparse list with binary exponents
 generate \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), and suppose that
 \(I=K^{\mathrm{sat}}\) has geometrically integral quotient \(S/I\).
@@ -392,6 +376,8 @@ of \(U\) is required as input.
 
 \begin{theorem}[A parsimonious affine complement]
 \label{theorem-ar-complement}
+Here a width-three Boolean formula is a conjunction of clauses of at most three literals, with its declared variables counted even when unused. The displayed complement is the open set where every \(L_i\) is nonzero. A parsimonious reduction preserves the exact number of solutions. The ground finite field is fixed, so uniquely encoded field words give polynomial-size witnesses.
+
 For every fixed prime power \(q>2\), a width-three Boolean formula with \(n\) variables, \(M\) clauses, and \(S\) satisfying assignments determines in deterministic polynomial bit time nonzero affine forms \(L_1,\ldots,L_m\) on \(\mathbb A^v_{\mathbb F_q}\) such that
 \[\#\operatorname{Spec}\mathbb F_q[x_1,\ldots,x_v,1/\prod_iL_i]
                  (\mathbb F_q)=S.\]
@@ -418,6 +404,8 @@ For fixed \(q\), guessing a uniquely encoded field word and checking all forms p
 
 \begin{theorem}[Sparse recognition of an affine relation]
 \label{theorem-sp-thm-affine-preprocessing}
+Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\). The divided pure \(Q\)-section \(E_Q(F)\) keeps the monomials whose exponents are all divisible by \(Q\), divides those exponents by \(Q\), and takes the unique \(Q\)th roots of coefficients in the prime field. All mentioned preceding reductions are accepted only with their stated saturation certificates. The support and row count refer to nonzero terms and nonzero rows.
+
 Fix \(p\) and let a homogeneous sparse binary-exponent list generate
 \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), with \(I=K^{\mathrm{sat}}\) and
 \(S/I\) geometrically integral. Suppose a nonzero row has a representation
@@ -428,7 +416,7 @@ Fix \(p\) and let a homogeneous sparse binary-exponent list generate
 where \(U\) is homogeneous, \(V\) is a coefficient-one monomial of the
 same degree \(d\ge1\), and
 \[(d+1)p^s\le Q,\qquad a_i\in\mathbb F_p,\qquad
- 1+\sum_i a_i=0,\qquad \beta\in{\mathbb F_p}^\times.\]
+ 1+\sum_i a_i=0,\qquad \beta\in\mathbb F_p^\times.\]
 None of these data is given. A deterministic polynomial sparse-bit
 algorithm finds and verifies a representation whenever one exists,
 normalizing \(U\) so that \(V\) is absent from its support, and replaces
@@ -513,6 +501,8 @@ all intervening recognition scans are polynomial.
 
 \begin{theorem}[Recognizing a low-degree selector]
 \label{theorem-st-selector}
+Here \(V\subseteq\mathbb F_2^n\) is the affine solution space of the displayed affine wiring equations. The remaining AND gates are partitioned into \(g\) blocks of at most \(b\) gates. A gate with affine input/output bits \((a,b',c)\) is legal when \(c=ab'\). The block failure function is \(f_i=1+\prod_{(a,b',c)\text{ in block }i}(1+c+ab')\), so a word is legal exactly when \(f=(f_1,\ldots,f_g)=0\). The input length \(L\) includes this wiring and grouping; \(\mathbf1\) denotes a Boolean indicator.
+
 For \(t\ge1\), there is a deterministic algorithm which either constructs a multilinear \(H\in\mathbb F_2[Y_1,\ldots,Y_g]\) of degree at most \(t\) such that
 \[H(0)=1,\qquad H(f(x))=\mathbf1_{f(x)=0}\quad(x\in V),\]
 or proves that no such \(H\) exists. Its bit cost is
@@ -540,6 +530,8 @@ Each has codimension at most two. On a current affine domain, test all these int
 
 \begin{lemma}[Incidence coefficient]
 \label{lemma-lem-incidence}
+Let \(\Phi\) be the retained width-three Boolean CNF with all primary variables declared and \(S\) satisfying assignments. For each variable-clause incidence \((i,f)\) introduce two variables \(z_{if,0},z_{if,1}\). Let \(P_f\) be the sum, over satisfying assignments \(a\) on the scope of clause \(f\), of \(\prod_{i\in\operatorname{scope}(f)}z_{if,a_i}\). Put \(Q_i=\prod_{f\ni i}z_{if,0}+\prod_{f\ni i}z_{if,1}\), \(P=\prod_fP_f\prod_iQ_i\) and \(Z=\prod_{(i,f)}z_{if,0}z_{if,1}\). Empty products are one, so an unused variable contributes the factor two. Coefficient notation \([M]F\) means the coefficient of monomial \(M\) in \(F\).
+
 The integer coefficient \([Z]P\) equals \(S\). The factored expression for \(P\) is a homogeneous arithmetic circuit of size polynomial in \(|\Phi|\). Every clause factor has at most eight monomials and every variable factor has two.
 \end{lemma}
 
@@ -550,6 +542,8 @@ A term selected from \(Q_i\) uses one common label at all incidences of \(i\). T
 
 \begin{theorem}[Sparse recognition of a linearized relation]
 \label{theorem-sp-thm-linearized-preprocessing}
+Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\). The divided pure \(Q\)-section keeps monomials whose coordinate exponents are divisible by \(Q\), divides those exponents by \(Q\) and retains their prime-field coefficients. The rank-one digit and whole-Frobenius reductions are used only with their stated radical/saturation hypotheses.
+
 Fix a prime \(p\). Let a homogeneous sparse list with binary exponents
 generate \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), and suppose that
 \(I=K^{\mathrm{sat}}\) has geometrically integral quotient \(S/I\).
@@ -663,7 +657,7 @@ obtained by subtracting one coordinate unit, retaining only
 nonnegative vectors of total degree \(d\). There are at most \(v_0+1\)
 candidates, where \(v_0\) is the number of active coordinates in
 the input row. For each candidate \(V\) and each
-\(\lambda\in{\mathbb F_p}^*\), solve [sp:eq:linearized-system] and
+\(\lambda\in\mathbb F_p^*\), solve [sp:eq:linearized-system] and
 verify the full identity. This includes the boundary case of
 equality in the degree gap and the true absent-support representation.
 
@@ -692,6 +686,8 @@ degree \(D_0\), proving polynomial termination and the combined cost.
 
 \begin{lemma}[An exact additive shift]
 \label{lemma-lem-shift}
+Here \(p\) is a prime, \(|\Phi|\) includes the declared primary-variable list, and a width-three formula is a CNF with at most three literals per clause. Auxiliary circuit variables are counted as part of the satisfying assignments, with their values uniquely forced.
+
 Given a formula \(\Phi\) on \(n\) primary bits with \(S\) solutions and an integer \(0\le a<p\), a width-three formula with exactly \(S+a\) solutions can be constructed with \(O(|\Phi|+\log p)\) variables and clauses.
 \end{lemma}
 
@@ -708,6 +704,8 @@ using the old \(E\) in the first update. At most four elementary gates per bit s
 
 \begin{remark}[Statement; no proof was located in the run's text: Fixed height predicates]
 \label{theorem-fg-thm-complexity-intro}
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). The group \(\Phi_X\) is the one-dimensional Artin--Mazur formal group \(A\mapsto\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of its multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Put \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\). Circuit bit length is the written division-free circuit length, with its input coordinates declared. An explicit sparse equation lists all nonzero terms. For fixed \(p\), \(\operatorname{Mod}_p\mathrm P\) is the decision class defined by a nondeterministic polynomial-time accepting-path count nonzero modulo \(p\).
+
 Fix a prime \(p\). Inputs are division-free arithmetic circuits over \(\mathbb F_p\)
 promised to compute homogeneous degree-\(d\) polynomials in \(d\ge3\)
 variables defining smooth geometrically integral projective
@@ -716,15 +714,15 @@ hold under deterministic polynomial-time many-one reductions.
 
 \begin{enumerate}
 \item
-  Deciding \(h(X)=1\) is \(\mathrm{Mod}_p\mathrm P\)-complete, and
+  Deciding \(h(X)=1\) is \(\operatorname{Mod}_p\mathrm P\)-complete, and
   \(h(X_\Phi)=1\) in Theorem~\ref{theorem-thm-main} precisely when
   \(S\not\equiv0\pmod p\).
 \item
   For every fixed integer \(r\ge2\), deciding \(h(X)\ge r\) is
-  \(\mathrm{Mod}_p\mathrm P\)-complete; the predicate includes infinite height.
+  \(\operatorname{Mod}_p\mathrm P\)-complete; the predicate includes infinite height.
 \item
   For every fixed finite \(h\ge1\), deciding \(h(X)=h\) is
-  \(\mathrm{Mod}_p\mathrm P\)-complete. Hardness in these statements persists after
+  \(\operatorname{Mod}_p\mathrm P\)-complete. Hardness in these statements persists after
   imposing any fixed lower bound on the dimension.
 \end{enumerate}
 
@@ -738,6 +736,8 @@ parameter statements.
 
 \begin{remark}[Statement; no proof was located in the run's text: Stabilization over the coefficient space]
 \label{theorem-thm-stabilization-intro}
+For a homogeneous degree-\(u\) polynomial \(G\) in \(u\ge1\) variables, choose a positive multiple \(Q\) of \(p\) with \(Q\ge u+2\), set \(m=Q-1\), \(d=Q+1\), and put \(A_G=G\prod_{i=u+1}^m x_i+x_1^m\) and \(F_G=yzA_G+y^{Q+1}+\sum_{i=1}^m x_i^{Q+1}-x_1z^Q\). For a degree-\(a\) polynomial \(H\) in \(a\) variables define \(B_t(H)=[(x_1\cdots x_a)^{t-1}]H^{t-1}\); when \(H\) is the stabilized equation this coefficient is denoted \(b_t(H)\). Here \(h_p(G)=B_p(G)\), \(V_u\) is the coefficient affine space of all degree-\(u\) forms, and the coefficient chart is normalized by the coefficient of \(y^d\). An anticanonical hypersurface in \(\mathbb P^{d-1}\) has degree \(d\); the top coherent direct image is in degree \(d-2\).
+
 Let \(V_u\) be the affine space of homogeneous degree-\(u\) polynomials in \(u\ge1\) variables over \(\mathbb F_p\). If \(Q\) is any positive multiple of \(p\) with \(Q\ge u+2\), there is an explicit affine-linear embedding of \(V_u\) into the coefficient chart of degree-\(d\) forms in \(d\) variables with one prescribed coefficient equal to one, where \(d=Q+1\). Every geometric fibre is a smooth anticanonical hypersurface. The top coherent direct image is a canonically trivialized line, and its Frobenius coefficient pulls back to
 \[h_p(G)=[(x_1\cdots x_u)^{p-1}]G^{p-1}.\]
 The least admissible \(Q\) gives \(d\le u+p+2\). A sparse input gains only \(O(d)\) terms; a circuit gains \(O(d\log d)\) gates.
@@ -746,6 +746,10 @@ The least admissible \(Q\) gives \(d\le u+p+2\). A sparse input gains only \(O(d
 
 \begin{theorem}[Recovery from a regular sublist with a bounded degree gap]
 \label{theorem-sci-thm-gap}
+Here \(S=\mathbb F_p[x_0,\ldots,x_N]\) has its standard grading, \(S_a\) is its degree-\(a\) homogeneous part and is zero for \(a<0\), and saturation is with respect to the irrelevant ideal \((x_0,\ldots,x_N)\). An anticanonical complete intersection has minimal defining degrees summing to \(N+1\), so its top coherent cohomology in dimension \(n=N-c\ge1\) is a one-dimensional \(\mathbb F_p\)-space. Its coherent Frobenius scalar is the scalar of the \(p\)-power map on that line. Sparse input lists record coefficients, coordinate labels and exponents explicitly in binary. The colon ideal is \(J:q=\{f:qf\in J\}\).
+
+The prime-field Cartier coefficient map is \(\mathcal T(x^a)=x^{(a-(p-1)\mathbf1)/p}\) if every coordinate of \(a\) is congruent to \(p-1\) modulo \(p\), and is zero otherwise, extended \(\mathbb F_p\)-linearly.
+
 Fix a prime \(p\), a codimension \(c\geq2\), and integers \(e,B\geq0\).
 Let \(K=(u_1,\ldots,u_m)\), where the \(u_i\) are nonzero homogeneous
 sparse forms. Promise that \(K^{\mathrm{sat}}=I_X\), where
@@ -809,6 +813,10 @@ No verification of the geometric or regularity promises is asserted.
 
 \begin{theorem}[Certified coordinate division before saturation recovery]
 \label{theorem-sci-thm-certified-preprocessing}
+Here \(S=\mathbb F_p[x_0,\ldots,x_N]\) has its standard grading, \(S_a\) is its degree-\(a\) homogeneous part and is zero for \(a<0\), and saturation is with respect to the irrelevant ideal \((x_0,\ldots,x_N)\). An anticanonical complete intersection has minimal defining degrees summing to \(N+1\), so its top coherent cohomology in dimension \(n=N-c\ge1\) is a one-dimensional \(\mathbb F_p\)-space. Its coherent Frobenius scalar is the scalar of the \(p\)-power map on that line. Sparse input lists record coefficients, coordinate labels and exponents explicitly in binary. The colon ideal is \(J:q=\{f:qf\in J\}\).
+
+For a protected-coordinate set \(H\), \(\mathcal P_H\) denotes the source's fixed deterministic preprocessing convention, which interleaves maximal eligible coordinate-content divisions outside \(H\), radical digit reductions, and the specified linearized, affine, and zero-sum row reductions. The coordinate set \(H_X\) consists precisely of coordinates vanishing on \(X\). The supplied units describe several constituent reductions but do not include the referenced zero-sum-preprocessing theorem specifying and bounding the entire convention.
+
 Fix a prime \(p\), a codimension \(c\ge2\), and \(E\ge0\). Let a homogeneous
 sparse list with binary exponents generate
 \(K\subset\mathbb F_p[x_0,\ldots,x_N]\), with
@@ -943,7 +951,9 @@ bit bounds. This completes the proof.
 
 \begin{proposition}[Uniform reconstruction]
 \label{proposition-prop-uniform}
-A scalar-evaluation oracle for the smooth circuit hypersurfaces, uniform over polynomially bounded primes, computes \(\#\mathrm{SAT}\) with \(n+1\) queries and polynomial additional work. A uniform yes-or-no oracle for nonvanishing, or equivalently for Frobenius splitting on these inputs, decides satisfiability with \(n+1\) queries and computes \(\#\mathrm{SAT}\) with
+A Boolean formula has an explicitly declared set of \(n\) primary variables and an exact satisfying-assignment count \(S\). The scalar oracle, on the promised smooth geometrically integral degree-\(d\) hypersurface in \(\mathbb P^{d-1}_{\mathbb F_p}\) given by an arithmetic circuit, returns the scalar of \(p\)-power Frobenius on the one-dimensional group \(H^{d-2}(X,\mathcal O_X)\). Its yes-or-no version tests nonvanishing of that scalar; for these hypersurfaces this is equivalent to Frobenius splitting. Uniformity means that the prime is also an input. The formula shift adds any prescribed integer \(0\le a<p\) to \(S\) by a disjoint switch construction with unique extensions.
+
+A scalar-evaluation oracle for the smooth circuit hypersurfaces, uniform over polynomially bounded primes, computes \(\#\operatorname{SAT}\) with \(n+1\) queries and polynomial additional work. A uniform yes-or-no oracle for nonvanishing, or equivalently for Frobenius splitting on these inputs, decides satisfiability with \(n+1\) queries and computes \(\#\operatorname{SAT}\) with
 \[O(n^2\log(n+2))\]
 queries. The reductions use only primes of polynomial magnitude, and every query is a proved smooth instance.
 \end{proposition}
@@ -959,6 +969,8 @@ For exact reconstruction from a yes-or-no oracle, for each selected prime query 
 
 \begin{theorem}[Exact arity on the input-output cube]
 \label{theorem-ar-arity}
+Here \(p\) is prime, \(d\ge1\), \(q=p^d\), and the Boolean coordinates take values in \(\{0,1\}\subset\mathbb F_q\). The OR graph is the set of \((x_1,\ldots,x_r,z)\) with \(z=1\) exactly when at least one \(x_i=1\). A description by common nonvanishing of affine forms means that all listed degree-at-most-one polynomials in precisely these coordinates must be nonzero; the separate unary conditions restricting coordinates to \(\{0,1\}\) are not counted.
+
 Let \(q=p^d\) and \(r\ge1\). On the Boolean cube with coordinates \(x_1,\ldots,x_r,z\), the graph of \(z=x_1\lor\cdots\lor x_r\) is the common nonvanishing set of affine forms over \(\mathbb F_q\) if and only if
 \[r\le d(p-1).\]
 In this range the least number of forms is exactly \(r\). Unary restrictions enforcing membership in the Boolean cube are not counted in this statement, and no additional coordinates are allowed.
@@ -980,6 +992,8 @@ At \(z=0\), the first \(r-1\) inequations force the corresponding inputs to zero
 
 \begin{remark}[Statement; no proof was located in the run's text: A small cofactor in a saturated presentation]
 \label{theorem-thm-saturation-intro}
+Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\). Here \(X=V(g)\subset\mathbb P^N_{\mathbb F_p}\) has dimension \(N-1\ge1\), and the Frobenius scalar is that of the \(p\)-power map on \(H^{N-1}(X,\mathcal O_X)\simeq\mathbb F_p\). A cofactor is the exact polynomial quotient \(f_i/g\); its individual degree is the maximum of its degrees in the separate variables.
+
 Fix a prime \(p\) and a nonnegative integer \(B\). Let \(f_1,\ldots,f_s\in\mathbb F_p[x_0,\ldots,x_N]\) be explicit homogeneous sparse polynomials, with binary exponents, such that
 \[(f_1,\ldots,f_s):(x_0,\ldots,x_N)^\infty=(g),\]
 where \(g\) defines a smooth geometrically integral hypersurface of degree \(N+1\) and positive dimension. If at least one nonzero \(f_j\) has degree at most \(N+1+B\), its cofactor \(f_j/g\) can be recovered up to a ground-field unit, and the scalar of Frobenius on \(H^{N-1}(X,\mathcal O_X)\) can be computed, in deterministic polynomial bit time. The degrees of the other inputs are unrestricted. Consequently the scalar is polynomial-time computable if every cofactor \(f_i/g\) has individual degree at most \(B\).
@@ -988,6 +1002,8 @@ where \(g\) defines a smooth geometrically integral hypersurface of degree \(N+1
 
 \begin{remark}[Statement; no proof was located in the run's text: Explicit realization of every finite height]
 \label{theorem-fg-thm-seeds-intro}
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). The group \(\Phi_X\) is the one-dimensional Artin--Mazur formal group \(A\mapsto\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of its multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Put \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\).
+
 For every prime \(p\) and every finite integer \(h\ge1\), there is an
 explicit smooth geometrically integral hypersurface over \(\mathbb F_p\) of
 degree \(p^h+p+1\) in \(p^h+p+1\) homogeneous variables whose
@@ -999,8 +1015,10 @@ binary length of a varying \(h\) is asserted.
 \end{remark}
 
 
-\begin{proposition}[Unique primary input does not bound selector degree]
+\begin{proposition}[An AND chain requiring full selector degree]
 \label{proposition-st-chain}
+Boolean wire words and their affine parametrizations are taken over \(\mathbb F_2\); a selector may have coefficients in any chosen field, evaluating the Boolean defect labels as zero or one in that field. For the displayed AND chain \(z_i=z_{i-1}b_i\), group consecutive pairs of gates and let \(f_j\) be the zero-or-one indicator that at least one equation in pair \(j\) fails on a Boolean wire assignment. A group selector is a polynomial in these indicators that equals one when every group is legal and zero on every attainable nonzero defect vector; its minimum degree is taken after multilinear reduction on the Boolean group cube. The terminal wire is fixed to \(z_{2g}=1\), and the primary variables are \(z_0,b_1,\ldots,b_{2g}\).
+
 For every \(g\ge1\) there is an acyclic chain of \(2g\) AND gates, grouped in consecutive pairs, with a unique accepting primary input but minimum group-selector degree \(g\) over every field.
 \end{proposition}
 
@@ -1011,6 +1029,10 @@ Use \(z_i=z_{i-1}b_i\) for \(1\le i\le2g\) and require \(z_{2g}=1\). The primari
 
 \begin{proposition}[Separate tags give sparse lists]
 \label{proposition-prop-sparse-tags}
+Let \(\Phi\) be the retained width-three Boolean CNF with all primary variables declared and \(S\) satisfying assignments. For each variable-clause incidence \((i,f)\) introduce two variables \(z_{if,0},z_{if,1}\). Let \(P_f\) be the sum, over satisfying assignments \(a\) on the scope of clause \(f\), of \(\prod_{i\in\operatorname{scope}(f)}z_{if,a_i}\). Put \(Q_i=\prod_{f\ni i}z_{if,0}+\prod_{f\ni i}z_{if,1}\), \(P=\prod_fP_f\prod_iQ_i\) and \(Z=\prod_{(i,f)}z_{if,0}z_{if,1}\). Empty products are one, so an unused variable contributes the factor two. Coefficient notation \([M]F\) means the coefficient of monomial \(M\) in \(F\).
+
+For a homogeneous degree-\(u\) polynomial \(G\) in \(u\ge1\) variables, choose a positive multiple \(Q\) of \(p\) with \(Q\ge u+2\), set \(m=Q-1\), \(d=Q+1\), and put \(A_G=G\prod_{i=u+1}^m x_i+x_1^m\) and \(F_G=yzA_G+y^{Q+1}+\sum_{i=1}^m x_i^{Q+1}-x_1z^Q\). For a degree-\(a\) polynomial \(H\) in \(a\) variables define \(B_t(H)=[(x_1\cdots x_a)^{t-1}]H^{t-1}\); when \(H\) is the stabilized equation this coefficient is denoted \(b_t(H)\).The coherent scalar of the smooth stabilization is its diagonal coefficient modulo \(p\). A sparse-list input explicitly lists its nonzero coefficient/exponent pairs in binary. Uniform scalar reconstruction recovers the exact Boolean count from residue queries at varying primes; the yes-or-no version uses shifted formulas and a nonvanishing oracle. A primary input count \(n\) and written formula length are included in those complexity bounds.
+
 Let the local factors \(P_f,Q_i\) in [eq:incidence] be \(A_1,\ldots,A_s\), of degrees \(k_i\) summing to \(b\). If \(p>s\), there is a polynomial-length explicit sparse polynomial whose smooth stabilization has coherent scalar \(S\bmod p\). Both scalar and yes-or-no uniform reconstruction can be performed using only such sparse-list inputs at polynomially bounded primes.
 \end{proposition}
 
@@ -1035,6 +1057,8 @@ Thus \(\lceil\log_2p\rceil\le\lceil\log_2P\rceil\), and the displayed factor bou
 
 \begin{theorem}[Sparse readout, witnesses and an exact-count separation]
 \label{theorem-st-register}
+The primary word is \(x\in\mathbb F_2^n\). A reversible homogeneous two-bit register has one of the three nonzero states of \(\mathbb F_2^2\); each instruction chooses between two invertible linear state maps according to a specified affine parity of \(x\). Identify its three states with \(\mathbb F_3\), so every state permutation is \(z\mapsto sz+c\) with \(s\in\{1,-1\}\), and start from a fixed nonzero-register label. For \(a\in\mathbb F_2^n\), put \(\chi_a(x)=(-1)^{a\cdot x}\in\mathbb F_3\). An explicit affine restriction is given by an affine parametrization of a subset of the primary cube. A one-call metric reduction permits polynomial-time postprocessing of the one exact counting answer.
+
 For a length-\(m\) reversible homogeneous two-bit program, the terminal label has an explicitly computable expression
 \[z_m(x)=\sum_{a\in B}c_a\chi_a(x),\qquad |B|\le m+1.\]
 Given any accepted subset of the three terminal labels, existence, witness search, and the count modulo three are computable in polynomial bit time, on the full primary cube or any explicit affine restriction. Exact integer counting for this model is \(\#\mathrm P\)-complete under polynomial-time one-call metric reductions, already for rotations controlled by parities of at most two primary bits.
@@ -1073,6 +1097,8 @@ Selecting one terminal label gives \(W\). All postprocessing integers have polyn
 
 \begin{theorem}[A space bound for the full height]
 \label{theorem-fg-thm-space}
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). The group \(\Phi_X\) is the one-dimensional Artin--Mazur formal group \(A\mapsto\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of its multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Put \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\).
+
 Fix \(p\). Let \(L\) be the complete bit length of a division-free arithmetic
 circuit over \(\mathbb F_p\), with addition, subtraction and multiplication gates,
 and with its declared variable count \(d\) and all indices encoded in
@@ -1183,6 +1209,10 @@ operator over an extension field has been silently substituted.
 
 \begin{remark}[Statement; no proof was located in the run's text: Bounded excess after certified sparse reduction]
 \label{theorem-thm-saturation-random-intro}
+Here \(S=\mathbb F_p[x_0,\ldots,x_N]\) has its standard grading, \(S_a\) is its degree-\(a\) homogeneous part and is zero for \(a<0\), and saturation is with respect to the irrelevant ideal \((x_0,\ldots,x_N)\). An anticanonical complete intersection has minimal defining degrees summing to \(N+1\), so its top coherent cohomology in dimension \(n=N-c\ge1\) is a one-dimensional \(\mathbb F_p\)-space. Its coherent Frobenius scalar is the scalar of the \(p\)-power map on that line. Sparse input lists record coefficients, coordinate labels and exponents explicitly in binary. The colon ideal is \(J:q=\{f:qf\in J\}\).
+
+For a protected-coordinate set \(H\), \(\mathcal P_H\) denotes the source's fixed deterministic preprocessing convention, which interleaves maximal eligible coordinate-content divisions outside \(H\), radical digit reductions, and the specified linearized, affine, and zero-sum row reductions. The coordinate set \(H_X\) consists precisely of coordinates vanishing on \(X\). The supplied units describe several constituent reductions but do not include the referenced zero-sum-preprocessing theorem specifying and bounding the entire convention.
+
 Fix a prime \(p\), a codimension \(c\ge2\), and an integer \(E\ge0\).
 Let \(K\subset\mathbb F_p[x_0,\ldots,x_N]\) be given by an explicit
 homogeneous sparse list with binary exponents. Suppose that its
@@ -1208,17 +1238,19 @@ in polynomial bit time.
 \end{remark}
 
 
-\begin{theorem}
+\begin{theorem}[The motivic type of the cubic verifier]
 \label{theorem-thm-motivic}
+Let \(\Phi\) be a Boolean circuit with \(S\) accepting assignments on its declared primary variables. Its \(v\ge1\) primary and wire-bit coordinates \(x_1,\ldots,x_v\) satisfy the quadrics \(f_1,\ldots,f_h\): all bit equations \(x_j^2-x_j\), the gate equations \(c-ab\) for AND, \(c-a-b+ab\) for OR, \(c+a-1\) for NOT, and the output equation \(c-1\), with the prescribed constants fixed. A uniquely fixed dummy bit may be used to ensure \(v\ge1\). The common zero scheme \(Y\subset\mathbb A^v_{\mathbb Z}\) is the disjoint union of \(S\) copies of \(\operatorname{Spec}\mathbb Z\), since gate values extend a primary assignment uniquely. Define \(X_\Phi\subset\mathbb A^{v+h+1}_{\mathbb Z}\) by \(t^2-t=\sum_{i=1}^h y_i f_i(x)\), let \(\pi\) be projection to \(x\), and put \(D_{a,e}=\{x=a,t=e\}\simeq\mathbb A^h\) for \(a\in Y\), \(e\in\{0,1\}\).The wedge and smash products are pointed products in the unstable \(\mathbb A^1\)-homotopy category; \(M\) denotes the integral motive, \(\mathbb Z(v)[2v]\) its Tate twist and shift, and \(\operatorname{CH}^j(-,r)\) denotes the higher Chow group. The chosen point is the origin in the displayed coordinates.
+
 Point \(X_\Phi\) at \(x=t=y=0\). In the pointed unstable \(\mathbb A^1\)-homotopy category over \(\mathbb Z\),
-\[(X_\Phi,0)\simeq\bigvee_{a\in Y}(\mathbb P^1,\infty)^{\wedge v}.\]
+\[(X_\Phi,0)\simeq\mathop{\vee}_{a\in Y}(\mathbb P^1,\infty)^{\wedge v}.\]
 The empty wedge is the pointed base. The equivalence holds after every base change with the same indexing and framing. Over a perfect field \(k\) it gives
 \[M(X_{\Phi,k})\simeq\mathbb Z\oplus\mathbb Z(v)[2v]^S,\]
 and
 \[\operatorname{CH}^j(X_{\Phi,k},r)
  \simeq\operatorname{CH}^j(k,r)
        \oplus\operatorname{CH}^{j-v}(k,r)^S.\]
-Over \(\mathbb C\), \(X_\Phi(\mathbb C)\) has homotopy type \(\bigvee_S S^{2v}\). Moreover \(S=0\) if and only if \(X_\Phi\simeq\mathbb A^{v+h}_{\mathbb Z}\), and if and only if its fiber over any specified field is isomorphic to affine space.
+Over \(\mathbb C\), \(X_\Phi(\mathbb C)\) has homotopy type \(\mathop{\vee}_S S^{2v}\). Moreover \(S=0\) if and only if \(X_\Phi\simeq\mathbb A^{v+h}_{\mathbb Z}\), and if and only if its fiber over any specified field is isomorphic to affine space.
 \end{theorem}
 
 
@@ -1231,9 +1263,9 @@ The homotopy-purity cofiber theorem of Asok, Dubouloz, and Østvær, Theorem~3.1
 \[\operatorname{Th}(N_{Y/\mathbb A^v})\longrightarrow
  \operatorname{Th}(N_{X_Y/X})\longrightarrow(X,s(0)).\]
 Now \(X_Y=D_0\amalg D_1\) with \(D_e=Y\times\mathbb A^h\) given by \(t=e\), and the section lands in \(D_0\). Contracting the affine factors and using the compatible normal frames identifies the first map with inclusion of the first summand
-\[\bigvee_S(\mathbb P^1)^{\wedge v}\longrightarrow
- \left(\bigvee_S(\mathbb P^1)^{\wedge v}\right)
- \vee\left(\bigvee_S(\mathbb P^1)^{\wedge v}\right).\]
+\[\mathop{\vee}_S(\mathbb P^1)^{\wedge v}\longrightarrow
+ \left(\mathop{\vee}_S(\mathbb P^1)^{\wedge v}\right)
+ \vee\left(\mathop{\vee}_S(\mathbb P^1)^{\wedge v}\right).\]
 Its cofiber is the second summand, proving the equivalence. This explicitly checks the map of Thom spaces, which is indispensable for the wedge count. Over a perfect field, the reduced motive of the pointed \(v\)-fold projective-line smash is \(\mathbb Z(v)[2v]\); the rational point splits the unit motive. Motivic cohomology and its higher-Chow comparison give the stated groups [ff-mvw, Theorem~19.1, p.~159]. Complex realization sends this motivic sphere to \(S^{2v}\), giving the topological assertion.
 
 If \(S=0\), the ideal \((f_1,\ldots,f_h)\) is the whole integral polynomial ring, since its quotient is the empty product, namely the zero ring. Choose a column \(a(x)\) with \(\sum a_if_i=1\). The maps
@@ -1244,6 +1276,12 @@ are inverse polynomial maps between \(X\) and \(\mathbb A^{v+h}_{\mathbb Z}\). I
 
 \begin{remark}[Statement; no proof was located in the run's text: The second height counts cyclic orbits]
 \label{theorem-fg-thm-orbit-intro}
+Let \(\Phi\) be the retained width-three Boolean CNF with all primary variables declared and \(S\) satisfying assignments. For each variable-clause incidence \((i,f)\) introduce two variables \(z_{if,0},z_{if,1}\). Let \(P_f\) be the sum, over satisfying assignments \(a\) on the scope of clause \(f\), of \(\prod_{i\in\operatorname{scope}(f)}z_{if,a_i}\). Put \(Q_i=\prod_{f\ni i}z_{if,0}+\prod_{f\ni i}z_{if,1}\), \(P=\prod_fP_f\prod_iQ_i\) and \(Z=\prod_{(i,f)}z_{if,0}z_{if,1}\). Empty products are one, so an unused variable contributes the factor two. Coefficient notation \([M]F\) means the coefficient of monomial \(M\) in \(F\). Write \(b\) for the number of incidence coordinates, so \(P\) has degree \(b\) and \(Z\) is their product. Over the integers put \(G_\Phi=-Pt_1^{p-1}+Z\sum_{j=2}^{p-1}t_j^{p-1}\), a degree-\(u\) polynomial in \(u=b+p-1\) variables; the sum is empty at \(p=2\). Write \(G=G_\Phi\) and \(h_p(G)=[(Zt_1\cdots t_{p-1})^{p-1}]G^{p-1}\) reduced modulo \(p\).
+
+For a homogeneous degree-\(u\) polynomial \(G\) in \(u\ge1\) variables, choose a positive multiple \(Q\) of \(p\) with \(Q\ge u+2\), set \(m=Q-1\), \(d=Q+1\), and put \(A_G=G\prod_{i=u+1}^m x_i+x_1^m\) and \(F_G=yzA_G+y^{Q+1}+\sum_{i=1}^m x_i^{Q+1}-x_1z^Q\). For a degree-\(a\) polynomial \(H\) in \(a\) variables define \(B_t(H)=[(x_1\cdots x_a)^{t-1}]H^{t-1}\); when \(H\) is the stabilized equation this coefficient is denoted \(b_t(H)\).
+
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). The group \(\Phi_X\) is the one-dimensional Artin--Mazur formal group \(A\mapsto\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of its multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Put \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\). In the orbit assertion \(X_\phi=V(F_{G_\Phi}\bmod p)\), with the displayed integer equation as its lift. A local configuration is a choice of one summand from every factor of \(P\), counted with its original multiplicity. For the indicated integer stabilization, write \(b_m=[(\prod v_j)^{m-1}]\widetilde F^{m-1}\) before reduction modulo \(p\); the second normalized invariant is considered only when \(p\mid b_{p^2}\).
+
 Fix \(p\), and let \(S\) be the number of satisfying assignments of \(\phi\).
 Set \(A_2(\phi)=[Z^{p+1}]P^{p+1}\). There is a function
 \(C(\phi)\in\#\mathrm P\) satisfying the exact integer identity
@@ -1262,26 +1300,16 @@ degree and ambient dimension.
 \end{remark}
 
 
-\begin{remark}[Statement; no proof was located in the run's text: The full height in polynomial space]
-\label{theorem-fg-thm-space-intro}
-Fix \(p\) and the circuit promise of Theorem~\ref{theorem-fg-thm-complexity-intro}.
-If \(L\) is the complete binary input length, the finite height can be
-output in binary, or infinity identified, with
-\(O_p(L^2\log(L+2))\) working bits. Every finite height is at most
-\(\binom{pd-1}{d-1}\). The algorithm halts on all syntactically valid
-inputs, with correctness required on the promise. In particular,
-infinite-height decision belongs to polynomial space.
-\end{remark}
-
-
 \begin{remark}[Statement; no proof was located in the run's text: Integral derivatives of a height-$h$ lift]
 \label{theorem-fg-thm-derivative-intro}
+Let \(p\) be a prime, \(k\) a perfect field of characteristic \(p\), and \(R=W(k)\) its Witt-vector ring, with valuation normalized by \(v_p(p)=1\). Let \(\mathcal F\) be a one-dimensional commutative formal-group law over \(R\), with normalized logarithm \(L(T)=T+O(T^2)\) and integral invariant derivation \(D=(L'(T))^{-1}d/dT\). The height of its reduction is \(h\) if the first nonzero term of the reduced multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series vanishes. For an integer \(h\ge1\), set \(q=p^h\), \(c_h=1/(p-1)-1/(p^h-1)\) and \(E_h(a)=v_p(a!)-\sum_{r\ge1}\lfloor a/p^{hr}\rfloor=\sum_{j\ge1,\,h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}\lfloor a/p^j\rfloor\).For the Stienstra part, let \(X\) be a smooth geometrically integral degree-\(d\) hypersurface in \(\mathbb P^{d-1}_k\), \(d\ge3\), choose its homogeneous lift \(\widetilde F\in R[x_1,\ldots,x_d]\), and put \(b_m=[(x_1\cdots x_d)^{m-1}]\widetilde F^{m-1}\). A Stienstra lift here is the one-dimensional formal-group law whose logarithm is \(L(T)=\sum_{m\ge1}(b_m/m)T^m\) and whose reduction is the top Artin--Mazur group of \(X\); height refers to that reduction. In the last assertion \(r\ge1\) and its \(q=p^r\) replaces the earlier \(p^h\).
+
 Let \(R=W(k)\) for a perfect characteristic-\(p\) field, let \(\mathcal F\) be
 a one-dimensional commutative formal-group law over \(R\), and let
 \(D=(L'(T))^{-1}d/dT\) be its normalized integral invariant derivation.
 If the reduction has height at least \(h\ge1\), put
 \[c_h=\frac1{p-1}-\frac1{p^h-1},\qquad
- E_h(a)=\sum_{\substack{j\ge1\\h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\lfloor a/p^j\rfloor.\]
+ E_h(a)=\sum_{\substack{j\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\lfloor a/p^j\rfloor.\]
 For every \(f\in R[[T]]\) and \(a\ge0\),
 \[D^af\in p^{\max\{0,E_h(a),\lceil c_ha-(h-1)\rceil\}}R[[T]].\]
 At exact height \(h\), for \(j=hr+s\), \(0\le s<h\),
@@ -1297,6 +1325,8 @@ For a Stienstra lift of height at least \(r\), with \(q=p^r\),
 \begin{theorem}[Empty-fibre hardness with zero traces]
 \label{theorem-st-empty-hard}
 \emph{In its source, before it:} Let \(Y_x=\{z:F(x,z)\ne0\}\) and \(H(x)=|Y_x|\).
+
+Write primary words as \(x\in\mathbb F_2^n\) and private words as \(z\in\mathbb F_2^t\). Walsh characters take values in \(\mathbb F_3\) and are \(\chi_{\alpha,\beta}(x,z)=(-1)^{\alpha\cdot x+\beta\cdot z}\), with dot products in \(\mathbb F_2\). A joint sparse Walsh polynomial is \(F(x,z)=\sum_{\alpha,\beta}c_{\alpha,\beta}\chi_{\alpha,\beta}(x,z)=\sum_\beta Q_\beta(x)\chi_\beta(z)\) after collecting equal masks. Its fibre over \(x\) is \(\{z:F(x,z)\ne0\}\) and its population is the integer \(H(x)\); the split finite \(\mathbb F_3\)-scheme representing that fibre has coherent Frobenius trace \(H(x)\bmod3\). Masks and coefficients are explicitly written, and \(L\) denotes their complete input bit length.The split binary base is \(\operatorname{Spec}\bigl(\mathbb F_3[X_1,\ldots,X_n]/(X_i^2-1:1\le i\le n)\bigr)\), whose rational points correspond to the primary words by \(X_i=(-1)^{x_i}\). A split finite étale fibre is a disjoint union of rational points, so its coherent \(H^0\) is a product of copies of \(\mathbb F_3\) and Frobenius acts as the identity. The input formula has at most three literals in each clause, with every primary variable declared.
 
 From a width-three formula with \(M\ge1\) clauses one can construct, in polynomial bit time, a split finite etale morphism over the split binary base such that its empty fibres are exactly the satisfying primary words and every positive Frobenius iterate has trace zero on every fibre's coherent \(H^0\). Empty-fibre existence for the resulting presentations is NP-complete, and counting the empty base points is parsimoniously \(\#\mathrm P\)-complete.
 \end{theorem}
@@ -1318,6 +1348,8 @@ Membership in NP follows by guessing the base word and testing all private coeff
 
 \begin{remark}[Statement; no proof was located in the run's text: A maximum-degree bound for saturation]
 \label{theorem-thm-saturation-ci-intro}
+Here \(S=\mathbb F_p[x_0,\ldots,x_N]\) has its standard grading, \(S_a\) is its degree-\(a\) homogeneous part and is zero for \(a<0\), and saturation is with respect to the irrelevant ideal \((x_0,\ldots,x_N)\). An anticanonical complete intersection has minimal defining degrees summing to \(N+1\), so its top coherent cohomology in dimension \(n=N-c\ge1\) is a one-dimensional \(\mathbb F_p\)-space. Its coherent Frobenius scalar is the scalar of the \(p\)-power map on that line. Sparse input lists record coefficients, coordinate labels and exponents explicitly in binary. The colon ideal is \(J:q=\{f:qf\in J\}\).
+
 Fix a prime \(p\), a codimension \(c\ge2\), and an integer \(E\ge0\). Let an explicit homogeneous sparse list over \(\mathbb F_p\), with binary exponents, have saturation equal to the ideal of a smooth geometrically integral anticanonical global complete intersection \(X\subset\mathbb P^N\), of dimension \(N-c\ge1\). Let \(\delta\) be the largest degree of a nonzero input. If
 \[0\le c\delta-(N+1)\le E,\]
 the Frobenius scalar on \(H^{N-c}(X,\mathcal O_X)\) is computable in deterministic polynomial bit time. Neither minimal generators nor a regular sublist need be given.
@@ -1326,6 +1358,8 @@ the Frobenius scalar on \(H^{N-c}(X,\mathcal O_X)\) is computable in determinist
 
 \begin{proposition}[A dense iterate from one monomial]
 \label{proposition-sp-prop-cartier-states}
+Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\).For \(Q=7^s\), the Cartier map is \(\mathcal C_Q(x^a y^b z^c)=x^{(a-Q+1)/Q}y^{(b-Q+1)/Q}z^{(c-Q+1)/Q}\) if all three exponents are congruent to \(Q-1\) modulo \(Q\), and zero otherwise, extended \(\mathbb F_7\)-linearly. To form the radix-\(Q\) digit matrix of a sparse polynomial, uniquely write every exponent vector as \(Qb+r\) with \(0\le r_i<Q\) and put its coefficient at row \(r\), column \(b\). A nontrivial rank-one digit reduction requires this matrix to have rank one and the high-exponent factor to be nonconstant. Monomial content is the greatest common monomial divisor of all nonzero terms.
+
 Over \(\mathbb F_7\), let \(P=7^r\), \(r\ge1\), and set
 \[g=x^3+y^3+z^3,\qquad b=3(P-1),\qquad
  f_j=gx_j^b+g^P\quad(x_0=x,x_1=y,x_2=z).\]
@@ -1423,6 +1457,8 @@ problem.
 
 \begin{theorem}[Bounded sparse systems]
 \label{theorem-sp-thm-bounded}
+Here \(\mathbb F_p\) is the prime field. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with coordinate labels and exponents encoded in binary; sparse-bit cost is measured in this written input length. For a homogeneous ideal \(K\subset S=\mathbb F_p[x_0,\ldots,x_N]\), its saturation is \(K^{\mathrm{sat}}=\{f\in S:(x_0,\ldots,x_N)^m f\subseteq K\text{ for some }m\ge0\}\). A geometrically integral quotient means that \(S/I\) remains an integral domain after algebraic closure of the coefficient field. Coordinate-content division is accepted only when the divided coordinate is proved to be a non-zero-divisor modulo \(I\).Here \(r\ge1\) is the number of homogeneous coordinates, a rational point means an \(\mathbb F_p\)-point of the projective common zero scheme, and \(L\) is the complete written sparse input length, including coordinate indices. The constants \(p,c\), and the implicit constant in the logarithmic equation-count bound are fixed independently of the input.
+
 Fix a prime \(p\) and an integer \(c\geq0\). The number modulo \(p\) of common
 rational points of at most \(c\) homogeneous sparse equations in
 \(\mathbb P^{r-1}_{\mathbb F_p}\) is computable in deterministic polynomial bit time.
@@ -1439,7 +1475,7 @@ where \(L\) is the total input bit length.
 Discard zero equations. A nonzero constant gives the empty scheme.
 For the remaining forms \(f_1,\ldots,f_b\), the polynomial
 \[D(x)=\prod_{i=1}^b(1-f_i(x)^{p-1})\]
-is the zero-set indicator on \({\mathbb F_p}^r\). For a nonnegative exponent \(e\),
+is the zero-set indicator on \(\mathbb F_p^r\). For a nonnegative exponent \(e\),
 \[\sum_{a\in\mathbb F_p}a^e=
  \begin{cases}-1,&e>0\text{ and }p-1\mid e,\\0,&\text{otherwise}.
  \end{cases}\]
@@ -1473,6 +1509,8 @@ For \(b\leq C\log L\) the total is at most
 
 \begin{proposition}[Recognizing when a trace or a rank bound suffices]
 \label{proposition-st-trace-cap}
+Write primary words as \(x\in\mathbb F_2^n\) and private words as \(z\in\mathbb F_2^t\). Walsh characters take values in \(\mathbb F_3\) and are \(\chi_{\alpha,\beta}(x,z)=(-1)^{\alpha\cdot x+\beta\cdot z}\), with dot products in \(\mathbb F_2\). A joint sparse Walsh polynomial is \(F(x,z)=\sum_{\alpha,\beta}c_{\alpha,\beta}\chi_{\alpha,\beta}(x,z)=\sum_\beta Q_\beta(x)\chi_\beta(z)\) after collecting equal masks. Its fibre over \(x\) is \(\{z:F(x,z)\ne0\}\) and its population is the integer \(H(x)\); the split finite \(\mathbb F_3\)-scheme representing that fibre has coherent Frobenius trace \(H(x)\bmod3\). Masks and coefficients are explicitly written, and \(L\) denotes their complete input bit length.The \(s\) terms are the nonzero collected joint Walsh coefficients. Zero trace detects emptiness if \(H(x)\equiv0\pmod3\) implies \(H(x)=0\) for every primary word. The population cap \(C\) is a fixed nonnegative integer, and a completion means a distinct private word in the fibre.
+
 Given an \(s\)-term joint Walsh polynomial, one can test in polynomial time whether zero trace detects emptiness on every fibre. On failure the algorithm returns a nonempty zero-trace fibre and a point on it; on success it decides empty-fibre existence and finds a base word if one exists. For every fixed \(C\), one can also test whether all fibre populations are at most \(C\), returning \(C+1\) completions over one base word on failure and an explicit empty-fibre indicator on success.
 \end{proposition}
 
@@ -1491,6 +1529,10 @@ is the empty-fibre indicator: at a base word it is the complete binomial sum for
 
 \begin{lemma}[A deterministic processed linear prefix]
 \label{lemma-sci-cor-certified-linear}
+Here \(S=\mathbb F_p[x_0,\ldots,x_N]\) has its standard grading, \(S_a\) is its degree-\(a\) homogeneous part and is zero for \(a<0\), and saturation is with respect to the irrelevant ideal \((x_0,\ldots,x_N)\). An anticanonical complete intersection has minimal defining degrees summing to \(N+1\), so its top coherent cohomology in dimension \(n=N-c\ge1\) is a one-dimensional \(\mathbb F_p\)-space. Its coherent Frobenius scalar is the scalar of the \(p\)-power map on that line. Sparse input lists record coefficients, coordinate labels and exponents explicitly in binary. The colon ideal is \(J:q=\{f:qf\in J\}\).
+
+For a protected-coordinate set \(H\), \(\mathcal P_H\) denotes the source's fixed deterministic preprocessing convention, which interleaves maximal eligible coordinate-content divisions outside \(H\), radical digit reductions, and the specified linearized, affine, and zero-sum row reductions. The coordinate set \(H_X\) consists precisely of coordinates vanishing on \(X\). The supplied units describe several constituent reductions but do not include the referenced zero-sum-preprocessing theorem specifying and bounding the entire convention.Fix \(p\), \(c\ge2\) and \(E\ge0\). The input is a homogeneous sparse generating list for \(K\) with \(K^{\mathrm{sat}}=I_X\), where \(X\) is smooth and geometrically integral of codimension \(c\) and dimension \(N-c\ge1\). Put \(H_X=\{j:x_j\in I_X\}\) and \(K^\circ=\mathcal P_{H_X}(K)\). The inherited promise is that after some finite field extension \(K^\circ\) contains a homogeneous regular sequence of length \(c\) and degree sum at most \(N+1+E\), with neither the sequence nor the protected set given. The subscript \(1\) denotes the degree-one vector space.
+
 Under the hypotheses of Theorem~\ref{theorem-sci-thm-certified-preprocessing},
 if \(c\ge2\) and \(\dim(K^\circ)_1=c-1\), the scalar is computable
 deterministically in polynomial bit time.
@@ -1513,6 +1555,8 @@ promises; only verified centres and coordinate certificates are used.
 
 \begin{theorem}[A short private multiplier]
 \label{theorem-st-multiplier}
+For \(z\in\{0,1\}^t\) and a mask \(\beta\in\{0,1\}^t\), set \(\chi_\beta(z)=(-1)^{\beta\cdot z}\in\mathbb F_3\), with the dot product taken modulo two. A ternary Walsh polynomial is a finite \(\mathbb F_3\)-linear combination of these characters. Its nonzero population is \(H_P=\#\{z:P(z)\ne0\}\) and \(v_3\) is the ordinary integer three-adic valuation. A joint presentation has primary bits \(x\in\{0,1\}^n\) and private bits \(z\in\{0,1\}^t\), with fibre consisting of the private assignments on which its polynomial is nonzero. An empty fibre means that this set is empty for some primary assignment. Such a split finite fibre of size \(H\) has reciprocal zeta polynomial \((1-T)^H\). The term count \(s\) counts nonzero characters in the collected spectrum; multiplication uses fresh private variables disjoint from all existing variables.
+
 For every \(a\ge1\), a deterministic construction polynomial in \(a\) gives a ternary Walsh polynomial \(P\) on \(O(a)\) bits with \(O(a)\) terms and positive support size \(H_P\) satisfying \(v_3(H_P)=a\). Conversely an \(s\)-term nonzero ternary Walsh polynomial satisfies
 \[v_3(H_P)\le\lfloor(s-1)\log_3 2\rfloor.\]
 Consequently, for any \(K\ge1\), an \(s\)-term joint presentation can preserve all its empty fibres while erasing reciprocal-zeta coefficients in degrees \(1,\ldots,K\) modulo three, with \(O(s\log(K+1))\) terms and \(O(\log(K+1))\) fresh private bits.
@@ -1538,6 +1582,8 @@ Finally take \(a=1+\lfloor\log_3K\rfloor\) and multiply the original joint polyn
 
 \begin{lemma}[Polynomial time in sparse or fixed-dimensional input]
 \label{lemma-fg-cor-elementary-p}
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). Its top Artin--Mazur formal group is \(\Phi_X(A)=\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of the multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Write \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\), where \([M]P\) means the coefficient of the monomial \(M\) in \(P\). The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).
+
 Fix \(p\). Every fixed finite exact-height predicate and every fixed
 height-threshold predicate is decidable in deterministic polynomial time
 for an explicitly listed sparse equation in the geometric promise above.
@@ -1575,6 +1621,8 @@ failures above and halt with arbitrary output outside the promise.
 
 \begin{proposition}
 \label{proposition-prop-pp-tate}
+For a Boolean verifier, let \(x_1,\ldots,x_v\) be its primary and wire bits, and let \(f_1,\ldots,f_h\) be its verification quadrics: bit equations \(x_j^2-x_j\), AND equations \(c-ab\), OR equations \(c-a-b+ab\), NOT equations \(c+a-1\), constants and the accepting-output equation. Each accepting primary assignment extends uniquely to the wire bits. A fixed dummy bit ensures \(v\ge1\). The associated cubic scheme over \(\mathbb F_q\) is the hypersurface \(X_\Phi\subset\mathbb A^{v+h+1}\) with coordinates \((x,y_1,\ldots,y_h,t)\) and equation \(t^2-t=\sum_{i=1}^h y_i f_i(x)\). The notation \(H_c^i(-,\mathbb Q_\lambda)\) denotes compactly supported étale cohomology; PP is the class defined by strict majority acceptance of a polynomial-time probabilistic verifier.
+
 Fix a finite field \(\mathbb F_q\) and a prime \(\lambda\) different from its characteristic. For two cubic schemes constructed from Boolean verifiers over this field and padded to the same \(v,h\), deciding whether there exists a Frobenius-equivariant injection
 \[H_c^{2h}(X_1,\mathbb Q_\lambda)\hookrightarrow
  H_c^{2h}(X_2,\mathbb Q_\lambda)\]
@@ -1592,6 +1640,8 @@ For membership, let \(A,B\) be the two counts after zero-padding to a common wit
 
 \begin{lemma}[An obstruction to sparse compression]
 \label{lemma-sp-cor-compression}
+The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication. A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). For a Boolean formula \(\Phi\), write \(S=\#\operatorname{SAT}(\Phi)\), including all declared variables. The congruence of the main construction is \(\#X(\mathbb F_p)\equiv1+S\pmod p\); its rank-one coherent cohomology line has Frobenius scalar \(S\bmod p\). A trinomial has at most three nonzero terms.
+
 Assume \(\mathrm{Mod}_p\mathrm P\not\subseteq\mathrm P\) for a fixed prime
 \(p\). There is no deterministic polynomial-time transformation of every
 formula into a polynomial-length explicit sparse projective system with
@@ -1613,6 +1663,8 @@ assumption.
 
 \begin{proposition}[A private multiplier of degree five]
 \label{proposition-st-local-multiplier}
+For \(z\in\{0,1\}^t\) and a mask \(\beta\in\{0,1\}^t\), set \(\chi_\beta(z)=(-1)^{\beta\cdot z}\in\mathbb F_3\), with the dot product taken modulo two. A ternary Walsh polynomial is a finite \(\mathbb F_3\)-linear combination of these characters. Its nonzero population is \(H_P=\#\{z:P(z)\ne0\}\) and \(v_3\) is the ordinary integer three-adic valuation. A joint presentation has primary bits \(x\in\{0,1\}^n\) and private bits \(z\in\{0,1\}^t\), with fibre consisting of the private assignments on which its polynomial is nonzero. An empty fibre means that this set is empty for some primary assignment. Such a split finite fibre of size \(H\) has reciprocal zeta polynomial \((1-T)^H\). The weight of a mask is its number of nonzero coordinates.
+
 For every \(a\ge1\), one can construct in deterministic time polynomial in \(a\) a
 ternary Walsh polynomial on \(4(a+1)\) bits with at most \(32a+16\) terms,
 every mask of weight at most five, whose positive nonzero population has
@@ -1687,11 +1739,13 @@ local transforms have constant size. The complete mask list has
 
 \begin{lemma}[Completeness at every fixed exact height]
 \label{lemma-fg-cor-exact-height-complete}
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). Its top Artin--Mazur formal group is \(\Phi_X(A)=\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of the multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Write \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\), where \([M]P\) means the coefficient of the monomial \(M\) in \(P\). The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication.
+
 Fix a prime \(p\) and a finite integer \(h\ge1\).
 For division-free arithmetic circuits over \(\mathbb F_p\) promised to define
 smooth geometrically integral anticanonical hypersurfaces of positive
 dimension, with dimension allowed to grow, deciding \(h(X)=h\) is
-\(\mathrm{Mod}_p\mathrm P\)-complete under deterministic polynomial-time many-one
+\(\operatorname{Mod}_p\mathrm P\)-complete under deterministic polynomial-time many-one
 reductions. Hardness persists after imposing any fixed lower bound
 on the dimension.
 \end{lemma}
@@ -1707,6 +1761,8 @@ identities through \(p^h\) and the polynomial circuit-size bound.
 
 \begin{lemma}[An explicit colon certificate without a degree gap]
 \label{lemma-sci-cor-certificate}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below. Put \(J=(f_1,\ldots,f_c)\); the additional data in the following statement replace the other numerical-degree hypotheses of the bounded-gap theorem.
+
 Fix \(p,c,e\). In the same geometric setting, give a homogeneous sparse
 regular sequence \(f_1,\ldots,f_c\) with degree sum \(N+1+e\), and an
 explicit homogeneous \(q\in S_e\) promised to satisfy
@@ -1731,6 +1787,8 @@ space, while fixed \(p,c\) bounds the number of sparse product choices.
 \begin{lemma}[Fixed prime-power tests]
 \label{lemma-fg-lem-digits}
 \emph{In its source, before it:} Throughout this section \(p\) is fixed.
+
+The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication. Fix the prime \(p\) throughout; each divisibility assertion is evaluated pointwise on the nonnegative integer value of the counting function \(f\).
 
 Let \(f\) be a \(\#\mathrm P\) function, and fix an integer \(a\ge1\).
 The function
@@ -1775,6 +1833,8 @@ used.
 
 \begin{theorem}[A balanced maximum-degree bound]
 \label{theorem-sci-thm-balanced}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below.
+
 Fix \(p,c\) and \(E\geq0\). Let a nonzero homogeneous sparse list
 \(u_1,\ldots,u_m\) have saturation \(I_X\) with the geometric promises
 of Theorem~\ref{theorem-sci-thm-gap}. Put \(\delta=\max_i\deg u_i\), and suppose
@@ -1881,6 +1941,8 @@ also have polynomial bit cost in this explicit field representation.
 \label{lemma-fg-lem-circuit-coeff}
 \emph{In its source, before it:} Throughout this section \(p\) is fixed.
 
+The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication. The prime \(p\) is fixed. An integer lift reduces coefficientwise to the given polynomial modulo \(p\); \(p\)-primitive means that its coefficients are not all divisible by \(p\).
+
 Fix \(J\ge1\). Suppose an arithmetic circuit over \(\mathbb F_p\) is promised to
 define a homogeneous degree-\(d\) polynomial in \(d\ge3\) variables whose
 projective hypersurface is smooth and geometrically integral.
@@ -1949,6 +2011,8 @@ integer evaluation of the original circuit is part of the input.
 
 \begin{proposition}[Recovery without knowing the private multiplier]
 \label{proposition-st-row-recovery}
+For \(z\in\{0,1\}^t\) and a mask \(\beta\in\{0,1\}^t\), set \(\chi_\beta(z)=(-1)^{\beta\cdot z}\in\mathbb F_3\), with the dot product taken modulo two. A ternary Walsh polynomial is a finite \(\mathbb F_3\)-linear combination of these characters. Its nonzero population is \(H_P=\#\{z:P(z)\ne0\}\) and \(v_3\) is the ordinary integer three-adic valuation. A joint presentation has primary bits \(x\in\{0,1\}^n\) and private bits \(z\in\{0,1\}^t\), with fibre consisting of the private assignments on which its polynomial is nonzero. An empty fibre means that this set is empty for some primary assignment. Such a split finite fibre of size \(H\) has reciprocal zeta polynomial \((1-T)^H\). Write the collected spectrum as \(F(x,z)=\sum_\beta Q_\beta(x)\chi_\beta(z)\); these coefficient polynomials are the primary rows. Here \(M\in\operatorname{GL}_t(\mathbb F_2)\), \(A\) is a binary \(t\times n\) matrix, and \(c\in\mathbb F_2^t\). The size \(s\) is the number of nonzero terms in the supplied transformed joint spectrum.
+
 The set of normalized nonzero primary rows is invariant when a joint Walsh polynomial is multiplied by a nonzero private Walsh polynomial on fresh bits and then subjected to an invertible binary private change
 \[z\longmapsto Mz+Ax+c,\]
 with the primary coordinates fixed. From the transformed sparse spectrum one can recover that set without recovering the multiplier or the change. If its rows have rank \(R\) over \(\mathbb F_3\), empty-fibre existence and a witness can be computed in \((1+s)^{2R+O(1)}\operatorname{poly}(n+t)\) time.
@@ -1961,6 +2025,8 @@ Before the change, a multiplier term with coefficient \(p_\gamma\ne0\) creates t
 
 \begin{theorem}[Sparse equations in displayed split coordinates]
 \label{theorem-st-split-rank}
+All polynomial functions are reduced modulo the displayed Boolean and sign equations, so the mixed monomial basis has exponents zero or one in each variable and \(Z^\beta=\prod_j Z_j^{\beta_j}\) for \(\beta\in\{0,1\}^t\). An empty fibre is a primary Boolean assignment for which no private sign assignment satisfies all equations. The private changes are \(z\mapsto Mz+Ax+c\) in Boolean sign indices, with \(M\) invertible over \(\mathbb F_2\) and primary coordinates fixed; the row-power rank is linear rank over \(\mathbb F_p\) in the reduced primary-function space.
+
 Fix an odd prime \(p\) and positive integers \(e,r\). Give the base equations \(x_i^2=x_i\), the private equations \(Z_j^2=1\), and \(e\) further sparse polynomial equations \(P_l(x,Z)=0\) over \(\mathbb F_p\), with binary exponents. Let \(T\) count their terms and \(L\) their input bits. In the reduced mixed basis write
 \[B=\prod_{l=1}^e(1-P_l^{p-1})=\sum_\beta B_\beta(x)Z^\beta,
  \qquad U_\beta=B_\beta^{p-1}.\]
@@ -1982,6 +2048,8 @@ The multiplier and private change replace each nonzero row by a scalar times a p
 
 \begin{theorem}[Recovery from a complete split-quadric span]
 \label{theorem-st-hidden-quadrics}
+The symbols \(A_i,B_i\) denote rows of the affine-coordinate coefficient matrices. Let \(T\) count the nonzero terms of the extra sparse equations. A split scheme here has displayed Boolean primary coordinates and sign private coordinates, with relations \(x_i^2=x_i\) and \(Z_j^2=1\); row-power rank means the rank of the reduced \((p-1)\)st powers of its collected private-character coefficient polynomials. Empty-fibre search asks for a primary assignment with no private solution.
+
 Fix an odd prime \(p\). Let \(t\ge1\). The base coordinates \(x_1,\ldots,x_n\) and their equations \(x_i^2=x_i\) are displayed. In private coordinates \(y_1,\ldots,y_t\), give a designated list of quadratic polynomials whose \(\mathbb F_p\)-linear span is
 \[\operatorname{span}_{\mathbb F_p}
  \{\ell_i(x,y)^2-1:1\le i\le t\},
@@ -2025,8 +2093,10 @@ For the last assertion, every coordinate of the split scheme has values in \(\ma
 \label{theorem-fg-thm-threshold}
 \emph{In its source, before it:} Throughout this section \(p\) is fixed.
 
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). Its top Artin--Mazur formal group is \(\Phi_X(A)=\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of the multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Write \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\), where \([M]P\) means the coefficient of the monomial \(M\) in \(P\). The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication.
+
 Fix a prime \(p\) and an integer \(r\ge2\). The following promise problem
-is \(\mathrm{Mod}_p\mathrm P\)-complete under deterministic polynomial-time many-one
+is \(\operatorname{Mod}_p\mathrm P\)-complete under deterministic polynomial-time many-one
 reductions: given a homogeneous arithmetic circuit over \(\mathbb F_p\) for a
 degree-\(d\) polynomial in \(d\ge3\) variables, promised to define a smooth
 geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\), decide whether
@@ -2036,7 +2106,7 @@ allowed to grow, and hardness persists after imposing any fixed lower
 bound on it.
 
 For every fixed finite \(h\ge1\), the exact-height predicate \(h(X)=h\)
-on the same circuit promise belongs to \(\mathrm{Mod}_p\mathrm P\).
+on the same circuit promise belongs to \(\operatorname{Mod}_p\mathrm P\).
 \end{theorem}
 
 
@@ -2072,7 +2142,7 @@ is at least \(r\). If \(S\not\equiv0\pmod p\), its first numerator
 The product input itself need not be smooth; its stabilization is the
 promised output.
 
-To give the reduction in the nonzero-residue convention for \(\mathrm{Mod}_p\mathrm P\),
+To give the reduction in the nonzero-residue convention for \(\operatorname{Mod}_p\mathrm P\),
 let \(q\) be any source accepting-path count and form
 \(q'=1+(p-1)q^{p-1}\). This is a \(\#\mathrm P\) count and
 \(q'\equiv0\pmod p\) exactly when \(q\not\equiv0\pmod p\).
@@ -2090,6 +2160,8 @@ this cost.
 
 \begin{theorem}[Sparse generators before saturation]
 \label{theorem-sp-thm-generators}
+Let \(g_1,\ldots,g_c\in\mathbb F_p[x_0,\ldots,x_N]\) be a homogeneous regular sequence of positive degrees with sum \(N+1\), defining a smooth geometrically integral complete intersection \(X\subset\mathbb P^N\) of dimension \(n=N-c\ge1\). Put \(I_X=(g_1,\ldots,g_c)\) and \(C(g)=[(x_0\cdots x_N)^{p-1}](g_1\cdots g_c)^{p-1}\). For any other \(c\)-tuple \(u\) of the same total degree, \(C(u)\) is defined by the identical coefficient formula. The coherent Frobenius scalar \(\alpha\) is the scalar of the \(p\)-power map on \(H^n(X,\mathcal O_X)\). A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).
+
 Suppose nonzero homogeneous sparse forms \(f_1,\ldots,f_s\) generate
 \(I_X\) as an ideal, and \(c\) is known. Enumerate the \(c\)-element sublists
 \(u\) whose degrees sum to \(N+1\). If any \(C(u)\) is nonzero, return that
@@ -2149,6 +2221,8 @@ exponents each have polynomial bit cost.
 
 \begin{proposition}[One bilinear equation without the rank bound]
 \label{proposition-st-bilinear-hard}
+Work over \(\mathbb F_3\), with primary coordinates \(x_i\in\{0,1\}\) given by \(x_i^2=x_i\) and private signs \(Z_j\in\{1,-1\}\) given by \(Z_j^2=1\). Empty-fibre existence asks whether some primary assignment has no private solution of the additional equation. Bidegree at most \((1,1)\) refers separately to the primary and private variable groups. A split fibre with \(H\) points has reciprocal zeta polynomial \((1-T)^H\), and the first nonzero coefficient means the first positive-degree coefficient after reduction modulo three.
+
 Over \(\mathbb F_3\), empty-fibre existence is NP-complete for displayed split coordinates with one additional equation of bidegree \((1,1)\). In this reduction every specified fibre has a polynomial-time exact count, and every nonempty fibre has a nonzero reciprocal-zeta coefficient modulo three in degree at most the number of private signs.
 \end{proposition}
 
@@ -2166,12 +2240,9 @@ It is zero precisely when \(k=0\), which proves the reduction. More generally, a
 \label{theorem-fg-thm-exact-seed}
 \emph{In its source, before it:} Throughout this section \(p\) is fixed.
 
-Fix a prime \(p\) and a finite integer \(h\ge1\). If there exists a smooth
-geometrically integral anticanonical hypersurface over \(\mathbb F_p\) of
-positive dimension whose top formal group has height \(h\), then
-deciding exact height \(h\) in the growing-dimensional circuit class
-of Theorem~\ref{theorem-fg-thm-threshold} is \(\mathrm{Mod}_p\mathrm P\)-complete. If no such
-hypersurface exists, its promise yes-locus is empty.
+Let \(p\) be a prime and let \(F\in\mathbb F_p[x_1,\ldots,x_d]\) be homogeneous of degree \(d\ge3\), defining a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\) of dimension \(n=d-2\). Its top Artin--Mazur formal group is \(\Phi_X(A)=\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\) on local Artin \(\mathbb F_p\)-algebras with residue field \(\mathbb F_p\), where \(X_A=X\times\operatorname{Spec}A\). Its height \(h(X)\) is \(h\) if the first nonzero term of the multiplication-by-\(p\) series has degree \(p^h\), and is infinity if that series is zero. Write \(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\), where \([M]P\) means the coefficient of the monomial \(M\) in \(P\). The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication.
+
+Fix a prime \(p\) and a finite integer \(h\ge1\). Given a division-free arithmetic circuit over \(\mathbb F_p\) for a degree-\(d\) homogeneous polynomial in \(d\ge3\) variables, promised to define a smooth geometrically integral hypersurface \(X\subset\mathbb P^{d-1}\), deciding \(h(X)=h\) is \(\operatorname{Mod}_p\mathrm P\)-complete when the dimension is allowed to grow. The required positive-dimensional seed of height \(h\) exists by the explicit all-heights theorem. If no such hypersurface exists, the promise yes-locus is empty; this conditional branch does not occur for the stated \(p,h\).
 \end{theorem}
 
 
@@ -2204,6 +2275,8 @@ Theorem~\ref{theorem-fg-thm-threshold}.
 
 \begin{proposition}[A deterministic grid from a good centre]
 \label{proposition-sci-prop-fibre-grid}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below. A good centre for a regular tuple \(f_1,\ldots,f_c\) is an \((N+1)\times c\) matrix \(U\) for which \(f_1(Uz),\ldots,f_c(Uz)\) have no common nonzero zero over an algebraic closure. Complete its columns to an invertible matrix \([U\ V]\), and write \(x=Uz+Vt\) with \(t=(t_0,\ldots,t_n)\), \(n=N-c\). The fibre at \(a\in k^n\) substitutes \(t=(1,a)\).
+
 Fix \(p,c,E\). Under the geometric saturation hypotheses of
 Theorem~\ref{theorem-sci-thm-gap}, give a
 regular sublist \(f_1,\ldots,f_c\) of total degree \(N+1+e\),
@@ -2294,6 +2367,8 @@ Theorem~\ref{theorem-sci-thm-random-excess}.
 
 \begin{theorem}[Explicit recovery with bounded total cofactor degrees]
 \label{theorem-sp-thm-bounded-cofactors}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).The coherent Frobenius scalar is \([(x_0\cdots x_N)^{p-1}]g^{p-1}\) on the top coherent cohomology line. Here \(t_j\) counts the nonzero terms of the selected form \(f_j\).
+
 Fix \(p\) and \(B\geq0\). Let \(g\in\mathbb F_p[x_0,\ldots,x_N]\) have degree
 \(\delta=N+1\) and define a smooth geometrically integral hypersurface of
 positive dimension. Suppose a nonempty list of nonzero homogeneous
@@ -2332,7 +2407,7 @@ solution is \((H_i)=q(h_i)\). Write \(q=a/b\) with coprime polynomials.
 Since all \(H_i\) are polynomials, \(b\) divides every \(h_i\) and is therefore
 constant. Hence \(q\) is a polynomial. The prescribed homogeneous degrees
 force \(q\) to be a scalar. Consequently any nonzero solution is
-\(H_i=\lambda h_i\) with \(\lambda\in{\mathbb F_p}^*\).
+\(H_i=\lambda h_i\) with \(\lambda\in\mathbb F_p^*\).
 
 The absence of a common projective zero implies that some \(H_j\) is
 nonzero at \(e_0=[1:0:\cdots:0]\). Choose such a \(j\) by reading the
@@ -2368,6 +2443,8 @@ every coordinate. Hence \(N+1\) is bounded by the displayed input length.
 
 \begin{proposition}[A designated regular tuple with unrestricted other degrees]
 \label{proposition-sci-prop-random-designated}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below.
+
 Fix \(p,c,E\), with \(c\geq2\) and \(E\geq0\). Let
 \(K=(u_1,\ldots,u_m)\) have the geometric saturation promise of
 Theorem~\ref{theorem-sci-thm-gap}. Give an indexed regular sublist
@@ -2428,6 +2505,8 @@ Repeating with \(a=1\) gives expected at most two runs.
 
 \begin{lemma}[Evaluation of a cofactor by univariate gcds]
 \label{lemma-sp-lem-line-gcd}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).
+
 Suppose \(F_i=G H_i\in\mathbb F_p[z_1,\ldots,z_N]\) and
 \((H_1,\ldots,H_s)=(1)\). Assume that a selected nonzero explicit sparse input
 \(F_j\) has total degree at most \(D\). Over a finite extension \(K/\mathbb F_p\)
@@ -2482,6 +2561,8 @@ satisfy the claimed bound.
 
 \begin{theorem}[One multiple of bounded degree excess]
 \label{theorem-sp-thm-one-cofactor}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). The principal saturation presentation consists of a nonempty homogeneous sparse list \((f_i)\) over \(\mathbb F_p\) with \((f_i)^{\mathrm{sat}}=(g)\), where \(g\) has degree \(N+1\) and defines a smooth geometrically integral hypersurface \(X\subset\mathbb P^N\) of positive dimension \(N-1\). Its cofactors are \(h_i=f_i/g\). The coherent Frobenius scalar is \(\alpha=[(x_0\cdots x_N)^{p-1}]g^{p-1}\in\mathbb F_p\), the scalar on \(H^{N-1}(X,\mathcal O_X)\).
+
 Fix \(p\) and \(B\geq0\). Let a nonempty homogeneous sparse list over
 \(\mathbb F_p\) have saturation \((g)\), where \(g\) is a smooth geometrically
 integral anticanonical hypersurface equation in \(\mathbb P^N\) of positive
@@ -2559,6 +2640,8 @@ translated \(f_j\). The final scalar belongs to \(\mathbb F_p\), and replacing
 
 \begin{theorem}[A linear prefix in the actual input ideal]
 \label{theorem-sci-thm-linear-prefix}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below.
+
 Fix \(p,c,E\), with \(c\geq2\) and \(E\geq0\).
 Let \(K=(u_1,\ldots,u_m)\)
 satisfy the geometric saturation hypotheses of
@@ -2658,6 +2741,8 @@ algebras. The preceding bounds prove deterministic polynomial bit cost.
 
 \begin{lemma}[Sparse interpolation with numerical degree bounds]
 \label{lemma-sp-lem-sparse-interpolation}
+An exact evaluation oracle returns the value of the unknown polynomial at each queried point in the explicitly represented coefficient extension. The asserted bound counts oracle calls and field operations; the separate fixed-prime finite-field construction in the proof supplies its bit-cost application.
+
 Let \(P\in K[z_1,\ldots,z_n]\) have total degree at most \(b\) and at
 most \(R\) nonzero terms. Given exact evaluations over a sufficiently
 large explicit extension of \(K\), its sparse list can be recovered
@@ -2711,6 +2796,8 @@ defining polynomials and testing irreducibility.
 
 \begin{theorem}[A supplied factored prefix]
 \label{theorem-sci-thm-factored-prefix}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below.
+
 Fix \(p,c,E\), with \(c\geq2\) and \(E\geq0\), and let \(K\)
 satisfy the geometric saturation hypotheses of
 Theorem~\ref{theorem-sci-thm-gap}. Suppose distinct supplied indices designate
@@ -2719,7 +2806,7 @@ sequence with
 \[\sum_{i=1}^c\deg f_i=N+1+e,\qquad 0\leq e\leq E.\]
 For each \(i<c\), also supply a promised exact factorization
 \[f_i=a_i\prod_{t=1}^{s_i}L_{it}^{m_{it}},
- \qquad a_i\in{\mathbb F_p}^*,\quad m_{it}\geq1,\]
+ \qquad a_i\in\mathbb F_p^*,\quad m_{it}\geq1,\]
 where the nonzero homogeneous linear forms \(L_{it}\) are given by
 their coefficient vectors over \(\mathbb F_p\), and the positive multiplicities
 are given in binary. Repeated factors are permitted. Then the coherent
@@ -2809,7 +2896,7 @@ It maps onto \(W_A\), fixes \(W_A\), and kills the column span of
 \(B\). We combine the separate points into one vector \(v\) such
 that
 \[f_c(P_Av)\ne0\qquad\hbox{for all }A.
- \qquad(\clubsuit)\]
+ \qquad(\text{♣})\]
 Order the matrices as \(A_1,\ldots,A_T\) and start with \(v=0\).
 At stage \(j\), replace \(v\) by \(v+t a_{A_j}\).
 For each already satisfied condition \(i<j\), the polynomial
@@ -2822,10 +2909,10 @@ at most \(d\), so the \(j\) conditions together forbid at most
 \(jd\leq Td\) values. Test \(Td+1\) values and keep one satisfying
 them all. These tests evaluate the original sparse \(f_c\) at explicit
 vectors; they do not expand any projected polynomial. After \(T\)
-stages, \((\clubsuit)\) holds. All loops have polynomial bounds.
+stages, \((\text{♣})\) holds. All loops have polynomial bounds.
 
 Set \(U=[B\ v]\). Its columns are independent: otherwise
-\(P_Av=0\) for every \(A\), contradicting \((\clubsuit)\) and
+\(P_Av=0\) for every \(A\), contradicting \((\text{♣})\) and
 \(d>0\). At a common geometric zero \(z=(z',z_c)\) of the restricted
 tuple, each product \(f_i(Uz)\), \(i<c\), supplies a vanishing
 listed linear factor. The resulting matrix \(A\) gives
@@ -2853,6 +2940,8 @@ This proves the full polynomial sparse-bit bound.
 
 \begin{theorem}[A designated sparse cofactor]
 \label{theorem-sp-thm-sparse-cofactor}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). The principal saturation presentation consists of a nonempty homogeneous sparse list \((f_i)\) over \(\mathbb F_p\) with \((f_i)^{\mathrm{sat}}=(g)\), where \(g\) has degree \(N+1\) and defines a smooth geometrically integral hypersurface \(X\subset\mathbb P^N\) of positive dimension \(N-1\). Its cofactors are \(h_i=f_i/g\). The coherent Frobenius scalar is \(\alpha=[(x_0\cdots x_N)^{p-1}]g^{p-1}\in\mathbb F_p\), the scalar on \(H^{N-1}(X,\mathcal O_X)\).
+
 Fix \(p\). In the principal saturation problem of
 Theorem~\ref{theorem-sp-thm-one-cofactor}, designate an index \(j\) with \(f_j\ne0\) and supply a
 valid bound \(R\) on the number of monomials of \(h_j=f_j/g\).
@@ -2912,6 +3001,8 @@ proves the stated running time.
 
 \begin{lemma}[An unspecified sparse cofactor]
 \label{lemma-sp-cor-unspecified-cofactor}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). The principal saturation presentation consists of a nonempty homogeneous sparse list \((f_i)\) over \(\mathbb F_p\) with \((f_i)^{\mathrm{sat}}=(g)\), where \(g\) has degree \(N+1\) and defines a smooth geometrically integral hypersurface \(X\subset\mathbb P^N\) of positive dimension \(N-1\). Its cofactors are \(h_i=f_i/g\). The coherent Frobenius scalar is \(\alpha=[(x_0\cdots x_N)^{p-1}]g^{p-1}\in\mathbb F_p\), the scalar on \(H^{N-1}(X,\mathcal O_X)\).
+
 Fix \(p\) and let the principal saturation presentation satisfy the
 geometric hypotheses of Theorem~\ref{theorem-sp-thm-one-cofactor}. Suppose
 that some nonzero residual cofactor, whose index is not supplied, has total
@@ -2978,6 +3069,8 @@ All queries, checks, and random-bit counts satisfy the displayed bound.
 
 \begin{lemma}[Explicit recovery under degree and support bounds]
 \label{lemma-sp-cor-sparse-tuple}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). The principal saturation presentation consists of a nonempty homogeneous sparse list \((f_i)\) over \(\mathbb F_p\) with \((f_i)^{\mathrm{sat}}=(g)\), where \(g\) has degree \(N+1\) and defines a smooth geometrically integral hypersurface \(X\subset\mathbb P^N\) of positive dimension \(N-1\). Its cofactors are \(h_i=f_i/g\). The coherent Frobenius scalar is \(\alpha=[(x_0\cdots x_N)^{p-1}]g^{p-1}\in\mathbb F_p\), the scalar on \(H^{N-1}(X,\mathcal O_X)\).The prime \(p\) is fixed, and the total-degree and support bounds apply to every nonzero \(h_i=f_i/g\); zero rows have zero cofactors.
+
 If valid degree and support bounds \(b,R\) apply to every cofactor,
 the entire cofactor tuple is recoverable, up to one common nonzero
 \(\mathbb F_p\) scalar, in \(\operatorname{poly}_p(L,N+b,R)\) bit time.
@@ -2988,7 +3081,7 @@ the entire cofactor tuple is recoverable, up to one common nonzero
 Discard zero input forms, whose cofactors are zero, and renumber the
 remaining forms. Apply Theorem~\ref{theorem-sp-thm-sparse-cofactor} to every
 remaining index. Its outputs
-are \(H_i=\lambda_i h_i\) with \(\lambda_i\in{\mathbb F_p}^*\).
+are \(H_i=\lambda_i h_i\) with \(\lambda_i\in\mathbb F_p^*\).
 For each \(i\), the sparse products \(f_1H_i\) and \(f_iH_1\) are nonzero
 constant multiples. Reading and checking their coefficient ratio
 allows one to rescale \(H_i\) so that \(f_1H_i=f_iH_1\).
@@ -2997,6 +3090,8 @@ All components then have the same normalization.
 
 \begin{lemma}[Deterministic candidates for unequal degree profiles]
 \label{lemma-sci-lem-profile-candidates}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below.
+
 Fix \(p,c,E\), and let \(K\) satisfy the geometric saturation
 hypotheses above. Put \(R=N+1+E\). For every nondecreasing positive
 profile \(d_1\leq\cdots\leq d_c\) with sum in \([N+1,R]\),
@@ -3079,6 +3174,8 @@ at least one profile satisfying \((\star)\), completing the claim.
 
 \begin{lemma}[Polynomial scalar computation from bounded individual degrees]
 \label{lemma-sp-cor-individual-scalar}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). The principal saturation presentation consists of a nonempty homogeneous sparse list \((f_i)\) over \(\mathbb F_p\) with \((f_i)^{\mathrm{sat}}=(g)\), where \(g\) has degree \(N+1\) and defines a smooth geometrically integral hypersurface \(X\subset\mathbb P^N\) of positive dimension \(N-1\). Its cofactors are \(h_i=f_i/g\). The coherent Frobenius scalar is \(\alpha=[(x_0\cdots x_N)^{p-1}]g^{p-1}\in\mathbb F_p\), the scalar on \(H^{N-1}(X,\mathcal O_X)\).
+
 Fix \(p\) and \(b\). For the smooth principal saturation problem, if every
 cofactor has individual degrees at most \(b\), then the coherent scalar
 is computable in deterministic polynomial bit time. The same holds
@@ -3096,6 +3193,8 @@ The stated input bound implies the cofactor bound by the same lemma.
 
 \begin{lemma}[Rational cofactor oracle]
 \label{lemma-sp-lem-cofactor-oracle}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). The principal saturation presentation consists of a nonempty homogeneous sparse list \((f_i)\) over \(\mathbb F_p\) with \((f_i)^{\mathrm{sat}}=(g)\), where \(g\) has degree \(N+1\) and defines a smooth geometrically integral hypersurface \(X\subset\mathbb P^N\) of positive dimension \(N-1\). Its cofactors are \(h_i=f_i/g\). The coherent Frobenius scalar is \(\alpha=[(x_0\cdots x_N)^{p-1}]g^{p-1}\in\mathbb F_p\), the scalar on \(H^{N-1}(X,\mathcal O_X)\).
+
 Let \(f_i=g h_i\) be a homogeneous principal saturation presentation as
 in Theorem~\ref{theorem-sp-thm-bounded-cofactors}, with no bound on cofactor
 degrees. Dehomogenize at \(x_0=1\), writing \(F_i,G,H_i\) for the resulting
@@ -3131,6 +3230,8 @@ exponentiation, so binary exponents cause no additional degree factor.
 
 \begin{theorem}[Bounded complete-intersection excess in the input ideal]
 \label{theorem-sci-thm-random-excess}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\). Here \(k=\mathbb F_p\) and the geometric saturation promise is \(K^{\mathrm{sat}}=I_X\), with \(X\subset\mathbb P^N_{\mathbb F_p}\) a smooth geometrically integral global complete intersection of codimension \(c\ge2\), dimension \(n=N-c\ge1\), and minimal defining degrees summing to \(N+1\). The coherent Frobenius scalar \(\alpha\in\mathbb F_p\) is the scalar of the \(p\)-power map on the one-dimensional space \(H^n(X,\mathcal O_X)\). Only the geometric saturation promise is imported when a later result refers to the setting of the bounded-gap theorem; its additional degree-gap and supplied-sublist conditions are replaced by the conditions explicitly stated below.
+
 Fix \(p,c,E\), with \(c\geq2\) and \(E\geq0\). Let a homogeneous
 sparse ideal \(K=(u_1,\ldots,u_m)\) have the geometric saturation
 promise of Theorem~\ref{theorem-sci-thm-gap}. Suppose that, after some finite
@@ -3229,6 +3330,8 @@ gives expected at most two runs.
 
 \begin{theorem}[Explicit recovery of all bounded-individual-degree cofactors]
 \label{theorem-sp-thm-individual-cofactors}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).Write \(t_i\) for the number of nonzero terms of \(f_i\). The coherent Frobenius scalar is the coefficient of \((x_0\cdots x_N)^{p-1}\) in \(g^{p-1}\) and is unchanged when \(g\) is multiplied by a nonzero prime-field scalar.
+
 Fix a prime \(p\) and an integer \(b\geq0\). Suppose a nonempty sparse
 homogeneous list over \(\mathbb F_p\) satisfies
 \[(f_1,\ldots,f_s):\mathfrak m^\infty=(g),\qquad
@@ -3329,6 +3432,8 @@ Lemma~[sp:lem:coordinate-degree].
 
 \begin{theorem}[Binary linear constraints]
 \label{theorem-sp-thm-binary}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).
+
 Fix \(c,b\geq1\). Given any number of homogeneous linear equations over
 \(\mathbb F_2\) and at most \(c\) additional homogeneous sparse equations,
 one can compute the projective point count modulo \(2^b\) in deterministic
@@ -3364,6 +3469,8 @@ Subtracting one gives the projective count modulo \(2^b\).
 
 \begin{proposition}[A determinant over binary extension fields]
 \label{proposition-sp-prop-binary-extension}
+A homogeneous linear subspace with \(r\) coordinates is a projective \((r-1)\)-space after choosing a linear basis of its underlying vector space. For restricted equations \(g_1,\ldots,g_c\) whose degrees sum to \(r\), the Koszul residue basis is the generator obtained from the inverse monomial \(1/(w_1\cdots w_r)\) in the top projective-space cohomology of their Koszul resolution.
+
 Let \(k=\mathbb F_{2^h}\) be explicitly represented. Suppose linear
 equations cut out a subspace with \(r\) homogeneous coordinates, and a
 fixed number \(c\) of sparse forms restrict there to a smooth
@@ -3401,6 +3508,8 @@ counts points over the binary prime field.
 
 \begin{theorem}[Odd-characteristic hardness with one nonlinear equation]
 \label{theorem-sp-thm-odd-linears}
+The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication.A width-three Boolean formula is a conjunctive normal form with at most three literals per clause; all variables to be counted are declared. The notation \((1^k,d)\) means k independent linear equations and one degree-d equation. The top coherent line is \(H^{d-2}(X,\mathcal O_X)\).
+
 Fix an odd prime \(p\). From a width-three Boolean formula \(\Phi\) one
 can construct a smooth geometrically integral complete intersection
 \[X\subset\mathbb P^{d+k-1}_{\mathbb F_p}\]
@@ -3474,6 +3583,8 @@ hypothesis of Theorem~\ref{theorem-sp-thm-bounded}.
 
 \begin{theorem}[Support-sensitive modular counting]
 \label{theorem-sp-thm-support}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).The support of a monomial is the set of coordinate variables with nonzero exponent. The affine cone count is the number of solutions in the vector space, including its origin; its relation to the projective count is \(\#\mathrm{cone}=1+(p-1)\#\mathrm{projective}\). On an anticanonical complete intersection the coherent scalar \(\alpha\) satisfies \(\#X(\mathbb F_p)\equiv1+(-1)^{\dim X}\alpha\pmod p\).
+
 Fix \(p,c\). Let homogeneous linear equations over \(\mathbb F_p\) cut out a vector
 space \(V\) of dimension \(m\), and let at most \(c\) additional nonzero
 homogeneous sparse equations of positive degree have at most
@@ -3495,7 +3606,7 @@ Expand the nonlinear zero indicator on \(V\). At fixed \(p,c\) it has
 polynomially many ordered monomial choices. Each selected product
 involves a coordinate set \(I\) of size at most \(c(p-1)\sigma\).
 Its value depends only on the projection
-\(\pi_I:V\to{\mathbb F_p}^I\), whose rank \(\rho\) is computed by Gaussian
+\(\pi_I:V\to\mathbb F_p^I\), whose rank \(\rho\) is computed by Gaussian
 elimination. Every value in its image has \(p^{m-\rho}\) inverse images.
 If \(m>\rho\), its contribution to the sum is therefore zero modulo \(p\).
 Otherwise \(m=\rho\leq|I|\), and enumerate the at most \(p^\rho\) points
@@ -3509,6 +3620,8 @@ to vanish.
 
 \begin{theorem}[Counting near the minimum possible support]
 \label{theorem-sp-thm-support-strip}
+A sparse polynomial is given by its nonzero coefficient/exponent pairs, with variable labels and exponents encoded in binary; \(L\) denotes the total written input length. In a standard graded polynomial ring \(S=k[x_0,\ldots,x_N]\), put \(\mathfrak m=(x_0,\ldots,x_N)\) and \(K^{\mathrm{sat}}=K:\mathfrak m^\infty=\{f:\mathfrak m^a f\subseteq K\text{ for some }a\ge0\}\). The symbol \(S_e\) denotes the homogeneous degree-\(e\) part, and \(J:q=\{f:qf\in J\}\), while \(J:I=\{f:fI\subseteq J\}\).The coherent Frobenius scalar is the coefficient of \((w_1\cdots w_m)^{p-1}\) in \((f_1\cdots f_c)^{p-1}\) after restricting to any prime-field linear coordinate basis \(w\) of the solution space. The support of a monomial counts its distinct original ambient coordinates.
+
 Fix a prime \(p\) and an integer \(c\). Suppose homogeneous linear equations
 over \(\mathbb F_p\) cut out a vector space of dimension \(m\), and the restrictions
 of sparse homogeneous forms \(f_1,\ldots,f_c\), of degrees
@@ -3578,15 +3691,15 @@ question is thus the top coefficient of
 For every homogeneous polynomial of degree \(m(p-1)\) over \(\mathbb F_p\),
 the coordinate power-sum identities give
 \[[(z_1\cdots z_m)^{p-1}]H
-   =(-1)^m\sum_{z\in{\mathbb F_p}^m} H(z).\]
+   =(-1)^m\sum_{z\in\mathbb F_p^m} H(z).\]
 Indeed, a monomial can have nonzero sum only when every exponent
 is a positive multiple of \(p-1\). At this total degree every exponent
 must then be exactly \(p-1\).
 
-The sum can be evaluated without enumerating \({\mathbb F_p}^m\).
-For \(s\in{\mathbb F_p}^k\), maintain the weighted distribution
+The sum can be evaluated without enumerating \(\mathbb F_p^m\).
+For \(s\in\mathbb F_p^k\), maintain the weighted distribution
 \[D_i(s)=
- \sum_{\substack{(z_1,\ldots,z_i)\in{\mathbb F_p}^i\\
+ \sum_{\substack{(z_1,\ldots,z_i)\in\mathbb F_p^i\\
                   \sum_{a=1}^i A_{\bullet a}z_a=s}}
        \prod_{a=1}^i z_a^{e_a},
  \qquad D_0(0)=1.\]
@@ -3594,7 +3707,7 @@ Each new coordinate gives the update
 \[D_i(s)=\sum_{u\in\mathbb F_p}u^{e_i}
            D_{i-1}(s-uA_{\bullet i}).\]
 Finally the required coefficient is
-\[(-1)^m\sum_{s\in{\mathbb F_p}^k}D_m(s)
+\[(-1)^m\sum_{s\in\mathbb F_p^k}D_m(s)
                     \prod_{j=1}^k s_j^{e_{m+j}}.\]
 The computation takes \(O(mp^{k+1})\) field operations and \(O(p^k)\)
 storage, with polynomial overhead for linear algebra. All states lie
@@ -3609,6 +3722,8 @@ Proposition~\ref{proposition-sp-prop-binary-extension}.
 
 \begin{theorem}[Hardness with small proportional support excess]
 \label{theorem-sp-thm-support-hardness}
+The class \(\operatorname{Mod}_p\mathrm P\) consists of decision problems whose yes instances have a number of accepting paths of a polynomial-time nondeterministic verifier that is nonzero modulo the fixed prime \(p\). A \(\#\mathrm P\) function counts accepting paths of such a verifier. A division-free arithmetic circuit uses field constants, variables, addition, subtraction and multiplication.The promise problem has smooth geometrically integral complete intersections in \(\mathbb P^{d+k-1}_{\mathbb F_p}\) of multidegree \((1^k,d)\) and dimension \(d-2\), presented by independent linear equations with at most three terms each and one nonlinear equation with at most \(d+p\) terms. It asks whether Frobenius on the one-dimensional top coherent cohomology is nonzero. Monomial support counts distinct ambient coordinates; the excess parameter discards nonlinear monomials with any exponent at least \(p\).
+
 Fix an odd prime \(p\) and a real constant \(\varepsilon>0\).
 The nonvanishing problem in Theorem~\ref{theorem-sp-thm-odd-linears} remains
 \(\mathrm{Mod}_p\mathrm P\)-complete when every monomial of the single
