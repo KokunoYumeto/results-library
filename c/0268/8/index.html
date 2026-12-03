@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frobenius ranks of curves on abelian surfaces in characteristic two, after Grothendieck and Cartier (page 8) | Results library</title><link rel="stylesheet" href="../../../assets/ref.css"><link rel="stylesheet" href="../../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../../index.html">Results library</a>
+<nav><a href="../../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../../index.html">Home</a> › <a href="../../../p/q-area-algebraic-geometry/index.html">Algebraic geometry</a> › <a href="../../../p/q-area-padic-crystalline/index.html">P-adic and crystalline cohomology, divided powers, Frobenius and inertia</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 268. Frobenius ranks of curves on abelian surfaces in characteristic two, after Grothendieck and Cartier</h2>
+<p class="meta">Area: <a href="../../../p/q-area-padic-crystalline/index.html">P-adic and crystalline cohomology, divided powers, Frobenius and inertia</a>. 434 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25–2026-12-01.</p>
+<nav class="prevnext" data-pagefind-ignore>Pages: <a href="../../../c/0268/index.html">1</a> <a href="../../../c/0268/2/index.html">2</a> <a href="../../../c/0268/3/index.html">3</a> <a href="../../../c/0268/4/index.html">4</a> <a href="../../../c/0268/5/index.html">5</a> <a href="../../../c/0268/6/index.html">6</a> <a href="../../../c/0268/7/index.html">7</a> <strong>8</strong></nav>
+<section class="unit" id="e-vol-iii-b-crystals-papers-lem-p3b-prime-nineteen-cover"><h3>268.421 Lemma (The twenty-group cover)</h3><div class="stmt"><p>Over every extension field <span class="math inline">\(K/K_0\)</span>, every nonzero column
+<span class="math inline">\(d\in K^9\)</span> either has all nine coordinates nonzero, or admits
+a phase <span class="math inline">\(c\)</span> such that <span class="math inline">\(L_{c,r}d\ne0\)</span> for all <span class="math inline">\(r=1,\ldots,9\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Nonzero indices are represented modulo sign in <span class="math inline">\(\{1,\ldots,9\}\)</span>.
+The displayed expression is unchanged on replacing <span class="math inline">\(r\)</span> or <span class="math inline">\(t\)</span>
+by its negative, and direct substitution gives
+<span class="math display">\[\begin{equation}
+\label{eq-p3b-prime-nineteen-index-permutation}
+ L_{c,r}(a t)=L_{ca^2,ra}(t)
+ \qquad(a\in(\mathbf Z/19\mathbf Z)^*).
+\end{equation}\]</span>
+Thus index multiplication permutes the twenty groups.
+A nonzero vector failing the assertion has a zero coordinate;
+replacing <span class="math inline">\(d_t\)</span> by <span class="math inline">\(d_{at}\)</span> puts a zero at <span class="math inline">\(d_1\)</span> while
+preserving failure of all groups.</p>
+<p>We specify the finite calculation. A state is a <span class="math inline">\(K_0\)</span>-linear
+row space <span class="math inline">\(W\subset K_0^9\)</span> of rank at most eight, stored in
+reduced row-echelon form. Start at <span class="math inline">\(W=K_0e_1^t\)</span>.
+A phase is hit if one of its nine rows belongs to <span class="math inline">\(W\)</span>.
+Use phases in increasing order and rows in the order <span class="math inline">\(1,\ldots,9\)</span>:</p>
+<blockquote>
+<p>Search(W):<br />
+Find the first phase c not hit by W.<br />
+If there is none, return an obstruction.<br />
+If rank(W) = 8, reject this state.<br />
+For r = 1,...,9:<br />
+Search(W + span(L[c,r])).</p>
+</blockquote>
+<p>All nine branches are retained, including repeated row spaces.
+Every child increases rank because no row of the chosen phase
+lies in <span class="math inline">\(W\)</span>. The complete tree therefore has at most
+<span class="math display">\[1+9+9^2+9^3+9^4+9^5+9^6+9^7=5380840\]</span>
+states. Already hit phases remain hit in every child. Recording
+them, and recording the phase of the row just added, changes
+neither the first unhit phase nor the branches visited.</p>
+<p>Field elements are binary polynomials of degree less than
+eighteen. Addition is exclusive-or; multiplication is polynomial
+multiplication followed by reduction by <span class="math inline">\(p\)</span>, whose binary
+encoding is hexadecimal <span class="math inline">\(7\mathrm{ffff}\)</span>. The element <span class="math inline">\(\zeta\)</span>
+has encoding <span class="math inline">\(2\)</span>. Row membership is zero remainder under the
+normalized pivot rows. To insert a row, reduce it, normalize its
+first nonzero coordinate, remove that pivot from the old rows,
+and insert it in pivot order. Old pivots remain unchanged because
+the new row has zero old pivot coordinates. At rank eight, set
+the unique free coordinate of the annihilator to one and each
+pivot coordinate to the corresponding free-column entry. A row
+belongs to <span class="math inline">\(W\)</span> precisely when its dot product with this vector is
+zero.</p>
+<p>The implementation uses exact logarithm tables as an arithmetic
+optimization. The identity
+<span class="math display">\[2^{18}-1=262143=3^3\cdot7\cdot19\cdot73\]</span>
+shows that an element is a multiplicative generator precisely
+when its powers with exponents <span class="math inline">\(262143/q\)</span> differ from one for
+<span class="math inline">\(q=3,7,19,73\)</span>. The first such element among encodings
+<span class="math inline">\(2,\ldots,1024\)</span> has encoding <span class="math inline">\(19\)</span>. Its complete orbit is
+constructed by polynomial multiplication; every nonzero field
+element occurs exactly once and the next product is one.
+Every table-derived inverse is checked by polynomial
+multiplication. These checks justify multiplication by addition
+of exponents; no field representation is assumed from its name.</p>
+<p>Before searching, the exact source checks all nineteen row
+matrices have rank nine, the root has order nineteen, and all
+<span class="math inline">\(18\cdot19\cdot9\cdot9=27702\)</span> instances of
+<a href="#eq-p3b-prime-nineteen-index-permutation" data-reference-type="eqref" data-reference="eq-p3b-prime-nineteen-index-permutation">[eq-p3b-prime-nineteen-index-permutation]</a> hold.
+The complete execution gives
+<span class="math display">\[\begin{equation}
+\label{eq-p3b-prime-nineteen-search-counts}
+\begin{array}{c|rrrrrrrr}
+ \dim W&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7&amp;8\\ \hline
+ \text{states}&amp;1&amp;9&amp;81&amp;729&amp;6561&amp;59049&amp;531441&amp;4782969.
+\end{array}
+\end{equation}\]</span>
+All <span class="math inline">\(5380840\)</span> states are exhausted and no state hits all
+nineteen phases. The first-unhit-phase counts for <span class="math inline">\(c=0,\ldots,8\)</span>
+are
+<span class="math display">\[1,\ 9,\ 81,\ 729,\ 6561,\ 59049,\ 531441,\ 4782778,\ 191;\]</span>
+the counts for <span class="math inline">\(c=9,\ldots,18\)</span> are zero. A limit return is
+distinct from successful exhaustion, and the complete run admits
+the entire displayed tree bound. No random choice or coefficient
+sampling occurs.</p>
+<p>It remains to justify the extension-field conclusion. If a
+normalized failure <span class="math inline">\(d\)</span> existed over <span class="math inline">\(K\)</span>, let <span class="math inline">\(Z\)</span> be the
+<span class="math inline">\(K_0\)</span>-span of all displayed rows annihilating <span class="math inline">\(d\)</span>.
+It is proper, since otherwise every coordinate row would
+annihilate <span class="math inline">\(d\)</span>. It contains <span class="math inline">\(e_1^t\)</span> and meets every phase.
+At a state <span class="math inline">\(W\subset Z\)</span>, the first unhit phase has a row in
+<span class="math inline">\(Z\)</span>, so one of the nine children remains in <span class="math inline">\(Z\)</span> while its rank
+increases. When <span class="math inline">\(W\)</span> reaches <span class="math inline">\(\dim Z\)</span>, it equals <span class="math inline">\(Z\)</span> and hits
+every phase. The algorithm would return an obstruction before
+rank-eight rejection; if <span class="math inline">\(\dim Z&lt;8\)</span>, it does so earlier.
+The exhausted tree excludes this possibility. The argument is
+valid over every extension, since rank is preserved under field
+extension by the minor criterion. This proves the lemma.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-lem-p3a-fixed-product-certificate80"><h3>268.422 Lemma (The rank-eighty certificate)</h3><div class="stmt"><p>Let <span class="math inline">\(P_{80},P_{79}\in\mathbf F_2[T]\)</span> be specified by
+<span class="math display">\[[P_{80}]_2=1820833520684237166386675,\qquad
+ [P_{79}]_2=912888032570741061416175.\]</span>
+Then
+<span class="math display">\[\begin{aligned}
+ \det(TI_{81}-N_3(S_3))&amp;=T P_{80}(T),\\
+ \det(TI_{81}-N_3(S_4))&amp;=T(T+1)P_{79}(T).
+\end{aligned}\]</span>
+Both specializations have relative stable rank eighty.
+The degree-eighty polynomial is primitive and the degree-seventy-nine
+polynomial is irreducible.</p></div><details class="proof"><summary>Proof</summary><p>We give the complete finite procedure and the exact order data.
+Build the one-factor table by <a href="#eq-p3a-fixed-product-cubiccartier" data-reference-type="eqref" data-reference="eq-p3a-fixed-product-cubiccartier">[eq-p3a-fixed-product-cubiccartier]</a> and then
+<a href="#eq-p3a-fixed-product-matrix80" data-reference-type="eqref" data-reference="eq-p3a-fixed-product-matrix80">[eq-p3a-fixed-product-matrix80]</a>. Field multiplication is reduced by
+<span class="math inline">\(a^3+a+1\)</span>. For an efficient determinant calculation, conjugate each
+norm matrix to upper Hessenberg form <span class="math inline">\(H\)</span>: in column <span class="math inline">\(j\)</span>, swap a
+nonzero entry below the diagonal into row <span class="math inline">\(j+1\)</span>, swapping the same
+columns; then eliminate every entry below it by a row operation
+and the inverse column operation. If no such entry exists, no
+operation is required. These are similarity transformations and
+preserve all earlier zero entries below the subdiagonal.</p>
+<p>Let <span class="math inline">\(D_k(T)\)</span> be the characteristic polynomial of the leading
+<span class="math inline">\(k\)</span>-by-<span class="math inline">\(k\)</span> block of <span class="math inline">\(H\)</span>, and put <span class="math inline">\(D_0=1\)</span>. Expansion of the last
+column, using the zeros below the subdiagonal, gives
+<span class="math display">\[\begin{equation}
+\label{eq-p3a-fixed-product-hessenberg}
+ D_k=(T+h_{k-1,k-1})D_{k-1}
+     +\sum_{i=0}^{k-2}h_{i,k-1}
+       \left(\prod_{j=i}^{k-2}h_{j+1,j}\right)D_i.
+\end{equation}\]</span>
+Indeed the cofactor for entry <span class="math inline">\((i,k-1)\)</span> consists of the leading
+<span class="math inline">\(i\)</span>-by-<span class="math inline">\(i\)</span> determinant and the intervening subdiagonal product;
+all signs are one in characteristic two. This proves the recurrence,
+including its initial case <span class="math inline">\(D_1=T+h_{00}\)</span>.
+Applied to the displayed inputs, it gives relative polynomial
+encodings
+<span class="math display">\[1820833520684237166386675,\qquad
+ 1529166392989317594848561.\]</span>
+Binary polynomial multiplication verifies that the second is
+<span class="math inline">\([(T+1)P_{79}]_2\)</span>. All characteristic coefficients are explicitly
+zero or one. The simple zero root and the nonzero relative constant
+terms give stable rank eighty; direct elimination also gives
+<span class="math inline">\(\operatorname{rank}N_3(S_i)=\operatorname{rank}N_3(S_i)^2=80\)</span> for <span class="math inline">\(i=3,4\)</span>.</p>
+<p>Repeated squaring and Euclidean division in <span class="math inline">\(\mathbf F_2[T]\)</span> give
+<span class="math display">\[\begin{array}{c|c|c}
+ P&amp;T^{2^{\deg P}}\bmod P&amp;\gcd(T^{2^j}-T,P)\\\hline
+ P_{80}&amp;T&amp;1\quad(1\leq j\leq40)\\
+ P_{79}&amp;T&amp;1\quad(1\leq j\leq39).
+\end{array}\]</span>
+Any reducible polynomial has an irreducible factor of at most half
+its degree; such a factor of degree <span class="math inline">\(j\)</span> divides <span class="math inline">\(T^{2^j}-T\)</span>.
+The displayed checks therefore prove both irreducibilities.</p>
+<p>The complete prime factorization is
+<span class="math display">\[\begin{equation}
+\label{eq-p3a-fixed-product-factor80}
+ 2^{80}-1=3\cdot5^2\cdot11\cdot17\cdot31\cdot41\cdot257
+                       \cdot61681\cdot4278255361.
+\end{equation}\]</span>
+The product is checked as an integer identity, and exhaustive trial
+division through the integer square root proves primality of each
+listed factor. The following encodings are the exact residues,
+all different from one, <span class="math inline">\([T^{(2^{80}-1)/q}\bmod P_{80}]_2\)</span>:
+<span class="math display">\[\begin{array}{r|r}
+ q&amp;\text{residue encoding}\\\hline
+ 3&amp;122447762839973566925345\\
+ 5&amp;451041391825165158833085\\
+ 11&amp;302084391749574531443468\\
+ 17&amp;542854752905887440535790\\
+ 31&amp;660457233375433444134327\\
+ 41&amp;173208690310391339569143\\
+ 257&amp;372003876660283007123847\\
+ 61681&amp;1103419830880118622631662\\
+ 4278255361&amp;28163120451422999412139.
+\end{array}\]</span>
+A root already belongs to <span class="math inline">\(\mathbf F_{2^{80}}^\times\)</span>. The nine tests
+exclude every proper divisor of its maximal possible order,
+so the order is <span class="math inline">\(2^{80}-1\)</span>. This proves primitivity.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-prop-p3b-prime-degree23-phase-cover"><h3>268.423 Proposition (The twenty-four-family cover)</h3><div class="stmt"><p>For every extension field <span class="math inline">\(K/K_0\)</span> and every nonzero column
+<span class="math inline">\(d\in K^{11}\)</span>, either every coordinate of <span class="math inline">\(d\)</span> is nonzero,
+or some phase <span class="math inline">\(c\)</span> satisfies <span class="math inline">\(L_{c,r}d\ne0\)</span> for every
+<span class="math inline">\(r=1,\ldots,11\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>A failure is a nonzero column on which at least one row in
+each of the twenty-four families vanishes.
+There are finitely many ways to choose one row from each family.
+Distributing intersections over unions writes the failure locus
+as a finite union of kernels of matrices over <span class="math inline">\(K_0\)</span>.
+A selected matrix has a nonzero kernel after extension precisely
+when its rank over <span class="math inline">\(K_0\)</span> is less than eleven: ranks are determined
+by nonzero minors. This is the arbitrary-extension reduction.
+It does not replace the coefficient space by a sample of points.</p>
+<p>We first normalize a hypothetical failure. For a nonzero residue
+<span class="math inline">\(a\)</span>, let <span class="math inline">\((P_a d)_t=d_{at}\)</span>, with indices represented modulo sign.
+Reindexing the sum gives
+<span class="math display">\[\begin{equation}
+\label{eq-p3b-prime-twenty-three-normalizations}
+ L_{c,r}(P_ad)=L_{ca^{-2},ra^{-1}}d,\qquad
+ L_{2c,2r}(d^{[2]})=(L_{c,r}d)^2.
+\end{equation}\]</span>
+The first operation permutes all families and moves any chosen
+zero coordinate to the first one. The second operation also
+permutes all families, preserves that zero coordinate, and
+preserves nonzeroness because positive Frobenius powers are
+injective. Multiplication by two is transitive on the eleven
+row classes modulo sign. A suitable positive Frobenius power
+therefore moves a chosen zero row in phase zero to row one.
+Every failure would consequently yield one satisfying
+<span class="math display">\[d_1=0,\qquad L_{0,1}d=0.\]</span>
+These two constraints are independent. Indeed every coordinate
+of <span class="math inline">\(L_{0,1}\)</span> is nonzero: equality <span class="math inline">\(\zeta^t=\zeta^{-t}\)</span> for
+<span class="math inline">\(t\ne0\)</span> would imply <span class="math inline">\(\zeta^{2t}=1\)</span>.
+The normalized initial row space has rank two.</p>
+<p>Here is the exact exhaustive search. A state is a constraint row
+space <span class="math inline">\(R\subset K_0^{11}\)</span>, stored in reduced row-echelon form.
+Its possible coefficient columns lie in <span class="math inline">\(U=\ker R\)</span>.
+A family is already satisfied if one of its rows lies in <span class="math inline">\(R\)</span>;
+that row vanishes on every column in <span class="math inline">\(U\)</span>.
+For each other family, reduce its rows modulo <span class="math inline">\(R\)</span> and divide
+by the first nonzero entry. These normalized remainders represent
+the distinct projective restrictions to <span class="math inline">\(U\)</span>.
+Two proportional remainders give the same new constraint space,
+so retaining one representative loses no possible failure.
+Choose an unsatisfied family with the fewest distinct remainders
+and adjoin each in turn. Every child increases rank by one.
+Every failure in <span class="math inline">\(U\)</span> annihilates one row of that family and
+therefore follows at least one child.</p>
+<p>At rank nine, <span class="math inline">\(U\)</span> has dimension two. A nonzero column in <span class="math inline">\(U\)</span>
+has a unique annihilator line in <span class="math inline">\(U^*\)</span>.
+For each unsatisfied family, form the finite projective set of
+its nonzero restrictions to <span class="math inline">\(U\)</span>, using the same normalized
+remainders. A failure exists precisely when those projective
+sets have a common member. Empty intersection closes the state.
+A common member gives a rank-ten row space with a nonzero
+kernel annihilating a row of every family. If every family is
+already satisfied, every nonzero column in <span class="math inline">\(U\)</span> is a failure.
+In either failure case the program constructs a kernel column
+and checks all twenty-four original family conditions directly.
+Proportionality of base-field rows is unchanged by extension,
+so the same terminal argument is valid over every <span class="math inline">\(K\)</span>.</p>
+<p>The procedure can be written as follows.</p>
+<blockquote>
+<p>Search(R):<br />
+Discard families containing a row in R.<br />
+If no families remain, return a failure.<br />
+Compute their distinct projective remainders modulo R.<br />
+If rank(R) = 9, intersect these projective sets.<br />
+Close exactly when the intersection is empty.<br />
+Otherwise return a checked failure.<br />
+Below rank nine, choose a family with the fewest remainders.<br />
+For each remainder v, run Search(R + span(v)).<br />
+Close R only when every child closes.</p>
+</blockquote>
+<p>Starting at rank two and stopping at rank nine, with at most
+eleven children per state, gives the proved bound
+<span class="math display">\[\sum_{j=0}^{7}11^j=21435888.\]</span>
+Induction on the remaining dimension proves exhaustiveness:
+a nonzero failure must survive one child at every internal state,
+and the terminal test closes only when none can survive.</p>
+<p>We specify the arithmetic and the completed calculation.
+Field elements are eleven-bit coefficient vectors modulo <span class="math inline">\(g\)</span>,
+whose binary encoding is hexadecimal <span class="math inline">\(\mathrm{ae3}\)</span>.
+Addition is exclusive-or. For each element, repeated multiplication
+by <span class="math inline">\(X\)</span> with reduction by <span class="math inline">\(g\)</span>, followed by distributivity, constructs
+the exact multiplication table. The inverse of each nonzero
+<span class="math inline">\(a\)</span> is computed as <span class="math inline">\(a^{2046}\)</span> and checked by multiplication.
+The source checks <span class="math inline">\(gg^*=1+X+\cdots+X^{22}\)</span>, all twenty-three
+distinct powers of <span class="math inline">\(\zeta\)</span>, rank eleven for every family matrix,
+and that the phase-zero cosine matrix squares to the identity.
+These are exact polynomial-quotient calculations.</p>
+<p>Row reduction subtracts a multiple of each normalized pivot row.
+Insertion first reduces and normalizes the new row, eliminates
+its pivot from the old rows, and inserts it in pivot order.
+The new row has zero entries at all old pivots, so this preserves
+the old pivots and the row space. Normalized remainders are compared
+entry by entry. At a potential failure, setting the first free
+variable to one and the others to zero gives a kernel column;
+the pivot variables are its corresponding free-column entries,
+since the characteristic is two.</p>
+<p>The complete execution has the following counts:
+<span class="math display">\[\begin{equation}
+\label{eq-p3b-prime-twenty-three-search-counts}
+\begin{array}{c|rrrr}
+ \dim R&amp;2&amp;3&amp;4&amp;5\\ \hline
+ \text{states}&amp;1&amp;11&amp;121&amp;1331\\[2pt]
+ \dim R&amp;6&amp;7&amp;8&amp;9\\ \hline
+ \text{states}&amp;14641&amp;161051&amp;1771561&amp;19486770.
+\end{array}
+\end{equation}\]</span>
+All <span class="math inline">\(19486770\)</span> rank-nine states close by the projective
+intersection test. Every child of each of the <span class="math inline">\(1948717\)</span>
+internal states completes, for a total of <span class="math inline">\(21435487\)</span> states.
+The difference from the upper bound is due to merging
+proportional remainders. There is no memoization or unproved
+symmetry reduction. Budget or interruption returns are distinct
+from successful exhaustion. The complete run performs no
+coefficient sampling or probabilistic pruning.
+The exact source and output are the Degree-twenty-three
+stable-corank cover certificate.</p>
+<p>Thus the normalized failure locus is empty. The two proved
+normalizations exclude every failure over <span class="math inline">\(K_0\)</span>, and the finite
+union of linear kernels excludes every extension-field failure.
+Equivalently, a hypothetical failure over an extension would
+follow the same exhaustive branch argument and contradict its
+terminal test. This proves the cover.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-prop-p3a-fixed-product-ambient"><h3>268.424 Proposition (The specified ambient cubic system)</h3><div class="stmt"><p>Restriction for the fixed Segre embedding is surjective:
+<span class="math display">\[H^0(\mathbf P^8,\mathcal O(3))\longrightarrow H^0(A,L^3).\]</span>
+Pulling back the smooth maximal-rank family along its projective
+parameter map preserves the full geometric and arithmetic
+<span class="math inline">\(\operatorname{GL}_{80}(\mathbf F_2)\)</span> images. The images remain full if the ambient
+cubic hypersurface itself is also required to be smooth.</p></div><details class="proof"><summary>Proof</summary><p>The plane cubic ideal sequence
+<span class="math inline">\(0\to\mathcal O_{\mathbf P^2}\to\mathcal O_{\mathbf P^2}(3)\to\mathcal O_E(9O)\to0\)</span>
+and <span class="math inline">\(H^1(\mathbf P^2,\mathcal O)=0\)</span> prove surjectivity on each elliptic factor.
+Tensor products give all bidegree-<span class="math inline">\((3,3)\)</span> sections on the product.
+Every bidegree-<span class="math inline">\((3,3)\)</span> monomial is a product of three Segre
+coordinate functions: pair its three first-factor variables with
+its three second-factor variables. This proves the asserted
+surjectivity, with no division by a factorial.</p>
+<p>Write <span class="math inline">\(V=H^0(\mathbf P^8,\mathcal O(3))\)</span> and let <span class="math inline">\(K\)</span> be the restriction kernel.
+Their dimensions are <span class="math inline">\(165\)</span> and <span class="math inline">\(84\)</span>. Choose a linear splitting
+over <span class="math inline">\(k\)</span>. The induced morphism
+<span class="math display">\[\mathbf P(V)\setminus\mathbf P(K)\longrightarrow\mathbf P(W_3)\]</span>
+is the total space of the vector bundle with fibre
+<span class="math inline">\(\operatorname{Hom}(\ell,K)\)</span> over the line <span class="math inline">\(\ell\subset W_3\)</span>.
+It has a section induced by the splitting. The family of curve
+sections is the pullback of the complete family. The map on
+fundamental groups is surjective, geometrically and arithmetically,
+because it has a section. Thus its pulled-back local system has
+the same full images. This argument uses the section and does not
+assume that affine-space fibres have trivial fundamental group.</p>
+<p>The open parametrizing smooth ambient cubic hypersurfaces is
+nonempty: <span class="math inline">\(\sum_{i=0}^8 Z_i^3=0\)</span> is smooth in characteristic two,
+since its gradient has coordinates <span class="math inline">\(Z_i^2\)</span>. Its intersection with
+the preceding nonempty open of the irreducible ambient parameter
+space is nonempty. The finite-cover connectedness argument again
+preserves both images on this smaller open.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-lem-p3a-fixed-product-inertia"><h3>268.425 Lemma (A derivative test)</h3><div class="stmt"><p>Let <span class="math inline">\(R=k[[t]]\)</span>, with <span class="math inline">\(k\)</span> algebraically closed of characteristic
+two, and let <span class="math inline">\(F\)</span> be a regular semilinear Frobenius on <span class="math inline">\(R^r\)</span>.
+Suppose its special fibre has stable rank <span class="math inline">\(r-1\)</span>, its linearized
+kernel has dimension one, and its determinant has valuation one.
+Let <span class="math inline">\(u\)</span> generate the semilinear kernel in the special fibre and
+let <span class="math inline">\(v\)</span> be the coefficient of <span class="math inline">\(t\)</span> in <span class="math inline">\(F(\widetilde u)\)</span>, for a
+regular lift <span class="math inline">\(\widetilde u\)</span>. If <span class="math inline">\(v\notin ku\)</span>, the generic
+Frobenius-fixed local system has a nontrivial transvection in
+its inertia group.</p></div><details class="proof"><summary>Proof</summary><p>The special stable space has a basis of Frobenius-fixed vectors.
+Each lifts uniquely to a fixed vector over <span class="math inline">\(R\)</span>: to solve
+<span class="math inline">\(F(x)-x=0\)</span> one applies Hensel’s lemma, whose Jacobian here is
+<span class="math inline">\(-I\)</span>. Equivalently the coefficient of <span class="math inline">\(t^n\)</span> is uniquely determined
+by earlier coefficients, because squaring a correction divisible
+by <span class="math inline">\(t^n\)</span> makes it divisible by <span class="math inline">\(t^{2n}\)</span>. These <span class="math inline">\(r-1\)</span> lifts are
+linearly independent modulo <span class="math inline">\(t\)</span> and form a direct summand.
+The special kernel line is disjoint from the stable space,
+since Frobenius is invertible on that space. Completing by a
+lift of <span class="math inline">\(u\)</span> gives the matrix
+<span class="math display">\[F=\begin{pmatrix}I_{r-1}&amp;b(t)\\0&amp;a(t)\end{pmatrix},\qquad
+ a(t)=a_1t+O(t^2),\quad b(t)=b_1t+O(t^2),\quad a_1\ne0.\]</span>
+Here the matrix acts on squared coordinates. Changing the lift
+of <span class="math inline">\(u\)</span> changes its Frobenius image only by <span class="math inline">\(O(t^2)\)</span>, so the
+derivative condition is precisely <span class="math inline">\(b_1\ne0\)</span>.</p>
+<p>The nonzero fixed vector of the one-dimensional generic
+quotient has coordinate <span class="math inline">\(z=a^{-1}\)</span>. A lift has coordinates
+satisfying
+<span class="math display">\[y_i^2+y_i=b_i/a^2.\]</span>
+At least one right side has a nonzero simple pole. Such an
+Artin–Schreier equation has no solution in an unramified
+extension of <span class="math inline">\(k((t))\)</span>: a negative integral valuation of <span class="math inline">\(y_i\)</span>
+would give an even pole order for <span class="math inline">\(y_i^2+y_i\)</span>, whereas a
+nonnegative valuation gives no pole. Thus inertia acts
+nontrivially. It fixes both the regular <span class="math inline">\((r-1)\)</span>-dimensional
+subspace and the one-dimensional quotient. Any nonidentity
+element consequently has the form <span class="math inline">\(I+N\)</span>, with <span class="math inline">\(N\)</span> of rank one
+and <span class="math inline">\(N^2=0\)</span>, which is a transvection.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-prop-p3a-fixed-product-witness"><h3>268.426 Proposition (A geometric transvection)</h3><div class="stmt"><p>In the same field notation as <a href="#eq-p3a-fixed-product-samples" data-reference-type="eqref" data-reference="eq-p3a-fixed-product-samples">[eq-p3a-fixed-product-samples]</a>, let
+<span class="math display">\[s_0=(0,6,4,5,5,5,3,3,4)^t,\qquad
+ \delta=(1,0,0,0,0,0,0,0,0)^t.\]</span>
+After extension to <span class="math inline">\(\overline{\mathbf F}_2((t))\)</span>, the Frobenius-fixed
+local system along <span class="math inline">\(s(t)=s_0+t\delta\)</span> has a nontrivial
+transvection in its inertia image.</p></div><details class="proof"><summary>Proof</summary><p>Substitution in the displayed cubic and matrix formulas gives
+<span class="math inline">\(D(s_0)=2\)</span>, <span class="math inline">\(Q(s_0)=0\)</span>, and <span class="math inline">\(dQ_{s_0}(\delta)=6\)</span>.
+The full matrix <span class="math inline">\(M(s_0)^t\)</span> has rank eight; its second and subsequent
+semilinear iterates have rank seven.
+Its semilinear kernel is generated by
+<span class="math display">\[u=(2,7,7,3,3,3,2,4,0)^t=(Js_0)^{[1/2]},\qquad s_0^tu=0.\]</span>
+Along <span class="math inline">\(s(t)=s_0+t\delta\)</span>, its image derivative is
+<span class="math display">\[v=M(\delta)^tu^{[2]}=(0,0,0,0,4,3,0,5,5)^t.\]</span>
+The vectors <span class="math inline">\(u,v\)</span> are independent. The relative special rank is
+seven, since the full image is in the relative bundle and its
+stable space has dimension seven; the relative kernel has
+dimension one. Proposition <a href="#prop-p3a-fixed-product-hasse" data-reference-type="ref" data-reference="prop-p3a-fixed-product-hasse">[prop-p3a-fixed-product-hasse]</a> gives determinant
+valuation one on this line. A lift of <span class="math inline">\(u\)</span> in <span class="math inline">\(s(t)^\perp\)</span> has
+square <span class="math inline">\(u^{[2]}+O(t^2)\)</span>, so the displayed derivative is also
+the derivative in a regular relative frame. A change of output
+frame has no first-order effect because the image at <span class="math inline">\(t=0\)</span>
+vanishes. Lemma <a href="#lem-p3a-fixed-product-inertia" data-reference-type="ref" data-reference="lem-p3a-fixed-product-inertia">[lem-p3a-fixed-product-inertia]</a> now gives the claimed
+geometric transvection.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../../../c/0268/7/index.html#e-vol-iii-b-crystals-papers-prop-p3a-fixed-product-hasse">268.407</a>, <a href="../../../c/0268/8/index.html#e-vol-iii-b-crystals-papers-lem-p3a-fixed-product-inertia">268.425</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-thm-p3a-fixed-products-123"><h3>268.427 Theorem</h3><div class="stmt"><p>On the smooth maximal-rank locus of <span class="math inline">\(|3d\Theta|\)</span> on either of these fixed products, the relative geometric group is <span class="math inline">\(\operatorname{GL}_{9d^2-1}(\mathbf F_2)\)</span> for <span class="math inline">\(d=1,3\)</span>. For <span class="math inline">\(d=2\)</span> it is the full group fixing the <span class="math inline">\(2^f\)</span> labelled covectors pointwise. In the dual representation it is
+<span class="math display">\[\operatorname{Hom}(\mathbf F_2^{32},I_f)\rtimes\operatorname{GL}_{32}(\mathbf F_2),\qquad \dim I_f=2^f.\]</span>
+The arithmetic groups over <span class="math inline">\(\mathbf F_2\)</span> are the same.</p></div><details class="proof"><summary>Proof</summary><p>Put <span class="math inline">\(b=3d\)</span>. Use <span class="math inline">\(x^i y^j\)</span>, first <span class="math inline">\(j=0\)</span> then <span class="math inline">\(j=1\)</span> and <span class="math inline">\(0\le 2i\le b-3j\)</span>, in each <span class="math inline">\(H^0(E_f,bO)\)</span>; take row-major tensor order. These bases follow from the pole orders <span class="math inline">\(2,3\)</span>. Let <span class="math inline">\(D_0\)</span> be the invariant derivation dual to <span class="math inline">\(dx\)</span> and <span class="math inline">\(D_1\)</span> the derivation dual to <span class="math inline">\(dx/x\)</span>. Thus
+<span class="math display">\[D_0x=1,\quad D_0y=x^2,\qquad D_1x=x,\quad D_1y=x^2+y.\]</span>
+For a product <span class="math inline">\(u\)</span> of basis monomials the squared Cartier coefficient with respect to the chosen differential is <span class="math inline">\(D_0u\)</span> on <span class="math inline">\(E_0\)</span> and <span class="math inline">\(u+D_1u\)</span> on <span class="math inline">\(E_1\)</span>. Indeed on the first curve this is the formula <span class="math inline">\(C(u\,dx)^2/(dx)^2=du/dx\)</span> and on the second it follows by applying that formula to <span class="math inline">\(u/x\)</span>. Reduce using the cubic equation and decompose the result in squares of the basis. Taking tensor products of these two multiplication tables gives the relative Cartier matrix <span class="math inline">\(T_s\)</span> on the <span class="math inline">\(b^2\)</span> tensor basis, linear in the section <span class="math inline">\(s\)</span>. Since <span class="math inline">\(A_f\)</span> is nonordinary, the matrix defines
+<span class="math display">\[H/\langle s\rangle\longrightarrow H^{(2)}/\langle s^{[2]}\rangle .\]</span>
+On a point over <span class="math inline">\(\mathbf F_{2^k}\)</span>, take the linearized <span class="math inline">\(k\)</span>th iterate (in the dual convention the successive matrices multiply on the left, with their entries raised to <span class="math inline">\(2,\ldots,2^{k-1}\)</span>). Its invertible part yields the Frobenius element on the dual unit group.</p>
+<p>In even degree the Frobenius kernel distributions also act on <span class="math inline">\(H\)</span>. This is the action on <span class="math inline">\(F_*F^*M=M\otimes F_*\mathcal O\)</span> used in Theorem <a href="#thm-p3a-invariants-main" data-reference-type="ref" data-reference="thm-p3a-invariants-main">[thm-p3a-invariants-main]</a>. After evaluation at a general section the four-dimensional regular distribution module maps injectively to <span class="math inline">\(H\)</span>, since evaluation at a Frobenius fibre is onto and its regular module has a cyclic vector. Global generation here follows directly from the projection formula: <span class="math inline">\(M\)</span> has degree three on both factors, and the degree-zero character filtration of <span class="math inline">\(F_*\mathcal O\)</span> has quotients whose twists by <span class="math inline">\(M\)</span> are globally generated with no higher cohomology. The regular module is stable for the Cartier map: for the perfect trace pairing <span class="math inline">\(\tau\)</span> on the kernel algebra its operator <span class="math inline">\(C_D\)</span> satisfies <span class="math inline">\(\tau(C_D(a)z)^2=\tau(az^2)\)</span>. Thus its stable rank is the rank of stable squaring on the finite algebra, namely the reduced length <span class="math inline">\(2^f\)</span>. The element <span class="math inline">\(1\)</span> maps to <span class="math inline">\(s\)</span> and has Cartier image zero. The quotient by <span class="math inline">\(s\)</span> therefore has stable rank at most <span class="math inline">\(32+2^f\)</span> in degree two. A sufficiently long iterate gives the same upper bound on all fibres by the determinantal rank condition. The invariant labels on the square of <span class="math inline">\(E_0\)</span> are <span class="math inline">\((D_0\otimes D_0)s\)</span>; on the mixed surface they are <span class="math inline">\((D_1\otimes D_0)s\)</span> and <span class="math inline">\(((1+D_1)\otimes D_0)s\)</span> in that order. To see the normalization, <span class="math inline">\(D_0^2=0\)</span>, <span class="math inline">\(D_1^2=D_1\)</span>, and applying the single-curve Cartier formulas to <span class="math inline">\(uD_0u\)</span>, <span class="math inline">\(uD_1u\)</span>, <span class="math inline">\(u(1+D_1)u\)</span> gives the square of the indicated label. The trace-product pairing, or its adjoint identity in Theorem <a href="#thm-p3a-invariants-main" data-reference-type="ref" data-reference="thm-p3a-invariants-main">[thm-p3a-invariants-main]</a>, gives the tensor formulas and identifies these labels across fibres.</p>
+<p>Here are finite witnesses. In the tables a hexadecimal integer encodes coefficients in ascending order of powers, and a section over <span class="math inline">\(\mathbf F_2\)</span> is encoded by the same rule in tensor basis order. For degree one the entries of the section are elements of <span class="math inline">\(\mathbf F_8\)</span>, written in the basis <span class="math inline">\(1,T,T^2\)</span> with <span class="math inline">\(T^3+T+1=0\)</span>. For odd <span class="math inline">\(d\)</span> on <span class="math inline">\(A_1\)</span> the indicated cyclic polynomials on the full quotient give a Singer element and a transvection power, respectively:
+<span class="math display">\[\begin{array}{c|c|c}
+ b&amp; s&amp;\text{polynomial}\\\hline
+ 3&amp;(0,1,6,4,7,6,1,7,2)&amp;\mathtt{1f5}\\
+ 3&amp;(3,1,0,2,3,1,0,5,0)&amp;\mathtt{173}\\
+ 9&amp;\mathtt{1610734a2f3a3e2ee36d2}&amp;\mathtt{158ddfeab87d0ec79967b}\\
+ 9&amp;\mathtt{cfc54854917c88e1e9a3}&amp;\mathtt{1e1fb06c8f2022d814ad7}
+\end{array}\]</span>
+The odd systems on <span class="math inline">\(A_0\)</span> were proved in Theorem <a href="#thm-p3a-fixed-product-main" data-reference-type="ref" data-reference="thm-p3a-fixed-product-main">[thm-p3a-fixed-product-main]</a>. For <span class="math inline">\(b=6\)</span> take the image of the <span class="math inline">\(35\)</span>th matrix power on the quotient over <span class="math inline">\(\mathbf F_2\)</span>. Its dimension at every listed section is <span class="math inline">\(32+2^f\)</span>. In a basis beginning with the displayed invariant labels, let <span class="math inline">\(S\)</span> denote its restriction, and <span class="math inline">\(P\)</span> its quotient by the labels. The polynomial column is the cyclic polynomial of <span class="math inline">\(P\)</span>.
+<span class="math display">\[\begin{array}{c|c|c|l}
+ f&amp;s&amp;h&amp;\text{class}\\\hline
+ 0&amp;\mathtt{a57ecfab2}&amp;\mathtt{1786edfa5}&amp;\text{Singer}\\
+ 0&amp;\mathtt{39cf888cb}&amp;\mathtt{1d785268f}&amp;\text{transvection power}\\
+ 0&amp;\mathtt{eca40e178}&amp;\mathtt{1d4678fd5}&amp;\text{translation }1\\
+ 1&amp;\mathtt{be1d92ba9}&amp;\mathtt{1a3dc2fff}&amp;\text{Singer}\\
+ 1&amp;\mathtt{3f5b9a9a6}&amp;\mathtt{11c942c27}&amp;\text{transvection power}\\
+ 1&amp;\mathtt{7c1e43d29}&amp;\mathtt{1930445f7}&amp;\text{translation }2\\
+ 1&amp;\mathtt{d18143f72}&amp;\mathtt{145c1920f}&amp;\text{translation }3
+\end{array}\]</span>
+These tables can be checked by the following finite operations. For a section vector choose its first nonzero index <span class="math inline">\(i\)</span>. From each column <span class="math inline">\(v\)</span> of <span class="math inline">\(T_s\)</span> subtract <span class="math inline">\((v_i/s_i^2)s^{[2]}\)</span>, then delete row and column <span class="math inline">\(i\)</span>. For each tabulated polynomial <span class="math inline">\(h\)</span> check <span class="math inline">\(h(P)=0\)</span> and cyclicity by row reduction of the Krylov columns <span class="math inline">\(v,Pv,\ldots,P^{r-1}v\)</span>, where <span class="math inline">\(r=\deg h\)</span>. One may enumerate all binary vectors <span class="math inline">\(v\)</span> in the binary cases; it also suffices to compute the invariant factors of <span class="math inline">\(XI-P\)</span>. For a Singer row check <span class="math inline">\(X^{2^r-1}=1\bmod h\)</span> and <span class="math inline">\(X^{(2^r-1)/q}\ne1\bmod h\)</span> at every prime divisor <span class="math inline">\(q\)</span> of <span class="math inline">\(2^r-1\)</span>, and the usual irreducibility test <span class="math inline">\(\gcd(X^{2^{r/q}}-X,h)=1\)</span> for <span class="math inline">\(q\mid r\)</span>. For <span class="math inline">\(r=32\)</span> the first list is <span class="math inline">\(3,5,17,257,65537\)</span>; the lists for <span class="math inline">\(r=8,80\)</span> also follow by trial division. For a transvection row, <span class="math inline">\(h/(X+1)^2\)</span> is squarefree and coprime to <span class="math inline">\(X(X+1)\)</span>, so raising to the odd order of the semisimple part leaves a single Jordan block of size two. On a translation row <span class="math inline">\(h\)</span> is squarefree with <span class="math inline">\(X+1\)</span> a factor, and the columns of <span class="math inline">\(h(S)\)</span> span the indicated labelled line (digits are coordinates in the label basis, least significant bit first). Here the odd-order power kills the semisimple part and leaves a nontrivial translation with that same image since <span class="math inline">\(h&#39;(1)=1\)</span>. These operations involve only the cubic multiplication tables above and polynomials of degrees at most eighty.</p>
+<p>In dimension <span class="math inline">\(r&gt;2\)</span> an extension-field linear transformation over <span class="math inline">\(\mathbf F_{2^e}\)</span> with <span class="math inline">\(e&gt;1\)</span> has fixed codimension zero or at least <span class="math inline">\(e\)</span>. A semilinear transformation with nontrivial field part has at most <span class="math inline">\(r/2\)</span> fixed dimensions: a linearly independent family of fixed vectors over the fixed field stays independent over the extension, by applying the automorphism to a shortest normalized dependence. Thus a Singer cycle and a transvection generate a group contained in no proper Singer overgroup, by <span class="citation" data-cites="Gill2016"></span>. In degree two their images on the quotient yield the full <span class="math inline">\(\operatorname{GL}_{32}\)</span>. A translation with values in a fixed label line generates, under conjugation by that quotient, all linear functionals with values in the line. The indicated lines span <span class="math inline">\(I_f\)</span>, giving the entire translation group. The resulting semidirect product is perfect because <span class="math inline">\(\operatorname{GL}_{32}(2)\)</span> is perfect and its commutators span the translation module. The odd-degree groups are perfect as well. The arithmetic quotient by geometric monodromy is cyclic, proving equality. The witnesses lie in the same open of maximal stable rank. Intersecting this open with the dense smooth-member locus preserves its geometric group by connectedness of finite êtale covers on a dense open of a normal integral base. This proves the assertion for smooth members without a smoothness assumption on individual witnesses.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../../../c/0268/6/index.html#e-vol-iii-b-crystals-papers-thm-p3a-invariants-main">268.343</a>, <a href="../../../c/0268/7/index.html#e-vol-iii-b-crystals-papers-thm-p3a-fixed-product-main">268.405</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-lem-p3a-ordinary-seventeen-every-field"><h3>268.428 Lemma</h3><div class="stmt"><p>Let <span class="math inline">\(k\)</span> be any field, let <span class="math inline">\(a_0=1\)</span> and <span class="math inline">\(a_d=a_{-d}\)</span> for
+<span class="math inline">\(d\in\mathbf Z/17\)</span>, and let <span class="math inline">\(x_0,\ldots,x_{16}\)</span> be independent
+variables. Put
+<span class="math display">\[M(x)_{qj}=a_{j-q}x_{2q-j},\qquad q,j\in\mathbf Z/17.\]</span>
+If <span class="math inline">\(\det M(x)=c\prod_{i=0}^{16}x_i\)</span> for a scalar <span class="math inline">\(c\in k\)</span>, then
+<span class="math inline">\(a_d=0\)</span> for every <span class="math inline">\(d\ne0\)</span> and <span class="math inline">\(c=1\)</span>. Conversely, those vanishing
+conditions give this determinant. The assertion has no restriction on
+the characteristic of <span class="math inline">\(k\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>We first give an elementary certificate criterion for any square
+matrix whose nonzero entries are nonzero scalar multiples of
+variables. Let <span class="math inline">\(E\)</span> be its set of nonzero positions, and suppose the
+entry in position <span class="math inline">\((q,j)\in E\)</span> is <span class="math inline">\(c_{qj}z_{\lambda(q,j)}\)</span>, where
+<span class="math inline">\(c_{qj}\ne0\)</span>. Assign each variable an integer weight <span class="math inline">\(w_i\)</span>.
+An allowed permutation is a permutation <span class="math inline">\(\sigma\)</span> with
+<span class="math inline">\((q,\sigma(q))\in E\)</span> for every <span class="math inline">\(q\)</span>.</p>
+<p>Suppose that an allowed <span class="math inline">\(\sigma\)</span>, integer vectors <span class="math inline">\(u,v\)</span>, and an
+ordering <span class="math inline">\(\tau\)</span> of the rows satisfy
+<span class="math display">\[\begin{align*}
+ u_q+v_j&amp;\le w_{\lambda(q,j)}&amp;&amp;((q,j)\in E),\\
+ u_q+v_{\sigma(q)}&amp;=w_{\lambda(q,\sigma(q))}&amp;&amp;\text{for every }q.
+\end{align*}\]</span>
+For each other allowed equality position <span class="math inline">\((q,j)\)</span>, require that <span class="math inline">\(q\)</span>
+precede <span class="math inline">\(\sigma^{-1}(j)\)</span> in <span class="math inline">\(\tau\)</span>. Every allowed permutation has
+weight at least <span class="math inline">\(\sum_q u_q+\sum_j v_j\)</span>, and <span class="math inline">\(\sigma\)</span> attains this
+bound. If another permutation attained it, all its entries would be
+equality positions. Its difference from <span class="math inline">\(\sigma\)</span> would contain a
+nontrivial cycle in the directed graph
+<span class="math inline">\(q\longrightarrow\sigma^{-1}(j)\)</span> of unmatched equality positions.
+The strict increase along <span class="math inline">\(\tau\)</span> forbids such a cycle. Thus <span class="math inline">\(\sigma\)</span>
+is the unique permutation of minimum weight.</p>
+<p>The corresponding determinant monomial consequently has exactly one
+term: any other term giving the same monomial would have the same
+integer weight. Its coefficient is
+<span class="math inline">\(\operatorname{sgn}(\sigma)\prod_q c_{q,\sigma(q)}\ne0\)</span>.
+In particular, if its weight is less than the weight of a prescribed
+target monomial, the determinant cannot be a scalar multiple of that
+target. Negative integer weights cause no difficulty, since the
+determinant has finitely many terms. The weights are never interpreted
+as elements of <span class="math inline">\(k\)</span>, and this reasoning works in every characteristic.</p>
+<p>Apply this criterion with <span class="math inline">\(\lambda(q,j)=2q-j\)</span> and
+<span class="math inline">\(c_{qj}=a_{j-q}\)</span>. Encode the nonzero off-diagonal parameters by a mask
+<span class="math inline">\(b\in\{0,\ldots,255\}\)</span>: bit <span class="math inline">\(r-1\)</span> is one exactly when <span class="math inline">\(a_r\ne0\)</span>,
+for <span class="math inline">\(1\le r\le8\)</span>. Set
+<span class="math display">\[S_b=\{0\}\cup\{\,r,-r:1\le r\le8,\text{ bit }r-1
+                    \text{ of }b\text{ is one}\,\}.\]</span>
+The allowed positions are precisely <span class="math inline">\(j-q\in S_b\)</span>. The identity
+permutation is allowed and its monomial is <span class="math inline">\(\prod_i x_i\)</span>, with
+weight <span class="math inline">\(D=\sum_iw_i\)</span>.</p>
+<p>Simultaneously multiplying <span class="math inline">\(q,j\)</span> and all variable indices by a
+nonzero residue modulo seventeen relabels the matrix and replaces
+<span class="math inline">\(S_b\)</span> by its corresponding multiplicative translate. It is therefore
+enough to certify one representative of each nonempty support orbit.
+The thirty-five records below do so. Each record gives <span class="math inline">\(b\)</span>, its full
+orbit <span class="math inline">\(O\)</span>, a weight vector <span class="math inline">\(w\)</span>, an allowed permutation <span class="math inline">\(\sigma\)</span>, both
+potential vectors <span class="math inline">\(u,v\)</span>, a row ordering <span class="math inline">\(\tau\)</span>, and the exponent
+vector <span class="math inline">\(e\)</span> of the selected monomial. Their meanings are
+<span class="math display">\[e_i=\#\{q:2q-\sigma(q)=i\},\qquad
+ W=\sum_q w_{2q-\sigma(q)}=\sum_q u_q+\sum_j v_j,
+ \qquad D=\sum_iw_i.\]</span>
+All array subscripts and the entries of <span class="math inline">\(\sigma,\tau\)</span> are <span class="math inline">\(0,\ldots,16\)</span>.
+Index arithmetic in these formulas is modulo seventeen; sums and
+comparisons of weights are in the ordinary integers.</p>
+<p>The records satisfy the following exact finite checks. Each <span class="math inline">\(\sigma\)</span>
+and <span class="math inline">\(\tau\)</span> is a permutation. Every selected position is allowed.
+For every allowed <span class="math inline">\((q,j)\)</span> the integer
+<span class="math inline">\(w_{2q-j}-u_q-v_j\)</span> is nonnegative, is zero when <span class="math inline">\(j=\sigma(q)\)</span>,
+and, when zero at any other position, has <span class="math inline">\(q\)</span> before
+<span class="math inline">\(\sigma^{-1}(j)\)</span> in <span class="math inline">\(\tau\)</span>. The displayed values satisfy <span class="math inline">\(W&lt;D\)</span>.
+For each displayed <span class="math inline">\(b\)</span>, multiplying its signed residue support by
+each of <span class="math inline">\(1,\ldots,16\)</span> gives precisely the displayed <span class="math inline">\(O\)</span>. These
+orbits are disjoint and together contain all masks <span class="math inline">\(1,\ldots,255\)</span>.
+Thus the integer comparisons, permutation checks and orbit checks
+can all be made from the following data within the paper.</p>
+<p>For example, the first record uses <span class="math inline">\(w_i=\min(i,17-i)^2\)</span> and the
+permutation that exchanges <span class="math inline">\(8\)</span> and <span class="math inline">\(9\)</span> and fixes every other index.
+The selected determinant term is
+<span class="math display">\[-a_1^2x_7^2x_{10}^2
+       \prod_{i\notin\{7,8,9,10\}}x_i,
+ \qquad W=408-64-64+49+49=378&lt;408=D.\]</span>
+Its potentials and ordering certify uniqueness, so its nonzero
+coefficient cannot cancel for any nonzero value of <span class="math inline">\(a_1\)</span>.</p>
+<h4 id="weight-vectors.">Weight vectors.</h4>
+<p>Identical vectors are printed once. The superscript is an identifier,
+not an exponent: <span class="math inline">\(w^{(r)}\)</span> denotes the complete vector printed on
+that line. Each record explicitly names its vector. This is the only
+data compression used below.</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(w^{(1)}\)</span></td>
+<td style="text-align: left;"><code>(0,1,4,9,16,25,36,49,64,64,49,36,25,16,9,4,1)</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(w^{(46)}\)</span></td>
+<td style="text-align: left;"><code>(588,233,279,-155,33,-10557,-752,312,64,-847,197,562,580,-284,845,996,-391)</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(w^{(47)}\)</span></td>
+<td style="text-align: left;"><code>(879,-862,-995,-624,-840,824,-92,-657,725,-97,-952,-28,-90,-9440,767,659,475)</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(w^{(95)}\)</span></td>
+<td style="text-align: left;"><code>(-265,-566,474,212,-9233,-250,-869,-529,481,-815,-122,-120,193,468,209,311,-161)</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(w^{(117)}\)</span></td>
+<td style="text-align: left;"><code>(579,-46,-394,-494,-615,51,354,82,-795,915,211,534,-114,510,-196,262,-9895)</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(w^{(125)}\)</span></td>
+<td style="text-align: left;"><code>(-531,717,-929,630,810,696,741,503,-177,-644,-320,516,367,-922,-364,-9563,981)</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(w^{(127)}\)</span></td>
+<td style="text-align: left;"><code>(-10000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="complete-certificates.">Complete certificates.</h4>
+<p>In each ordering <span class="math inline">\(\tau\)</span>, earlier entries precede later entries.
+The orbit list <span class="math inline">\(O\)</span> consists of ordinary decimal support masks.
+The vectors <span class="math inline">\(u,v,e\)</span> and the entries of the weight vectors are
+ordinary integers.</p>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(1,2,4,8,16,32,64,128)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,5,6,7,9,8,10,11,12,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,41,61,85,98,98,85,61,41,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-25,-36,-49,-49,-36,-25,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,12,11,10,8,1,2,3,4,5,6,7,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,1,1,1,1,1,1,2,0,0,2,1,1,1,1,1,1)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(3,10,36,48,68,80,129,136)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,5,6,9,10,7,8,11,12,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,41,61,70,72,72,70,61,41,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-25,-36,-45,-45,-36,-25,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,12,11,8,7,1,2,3,4,5,6,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,1,1,1,1,2,2,0,0,0,0,2,2,1,1,1,1)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(5,18,24,33,34,72,132,192)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,5,9,10,11,6,7,8,12,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,41,46,40,50,50,40,46,41,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-25,-24,-37,-37,-24,-25,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,12,8,6,7,1,2,3,4,10,5,11,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,1,1,2,2,2,0,0,0,0,0,0,2,2,2,1,1)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(6,12,17,40,65,66,144,160)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,5,9,10,11,6,7,8,12,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,4,9,20,33,38,40,41,41,40,38,33,20,9,4,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,-4,-8,-16,-24,-29,-29,-24,-16,-8,-4,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,14,12,7,6,15,13,8,2,4,9,1,3,5,11,10,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,1,1,2,2,2,0,0,0,0,0,0,2,2,2,1,1)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(7,42,49,76,82,152,164,193)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,5,9,10,11,6,7,8,12,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,41,46,48,50,50,48,46,41,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-25,-32,-37,-37,-32,-25,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,12,8,7,6,1,2,3,4,5,11,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,1,1,2,2,2,0,0,0,0,0,0,2,2,2,1,1)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(9,20,96,130)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,9,10,11,12,5,6,7,8,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,26,16,19,32,32,19,16,26,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-10,-12,-25,-25,-12,-10,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,8,5,10,6,1,2,3,11,4,12,7,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,2,2,2,2,0,0,0,0,0,0,0,0,2,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(11,52,84,100,112,131,137,138)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,9,10,11,12,5,6,7,8,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,26,21,30,32,32,30,21,26,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-21,-17,-25,-25,-17,-21,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,8,7,5,11,1,2,3,4,12,6,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,2,2,2,2,0,0,0,0,0,0,0,0,2,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(13,22,25,97,104,148,162,194)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,9,10,11,12,5,6,7,8,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,26,28,22,32,32,22,28,26,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-13,-24,-25,-25,-24,-13,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,8,6,5,7,1,2,3,10,4,12,11,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,2,2,2,2,0,0,0,0,0,0,0,0,2,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(14,44,67,70,81,145,168,176)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,9,10,11,12,5,6,7,8,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,4,9,20,21,23,25,24,24,25,23,21,20,9,4,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,-4,-8,-16,-19,-20,-20,-19,-16,-8,-4,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,14,8,15,13,7,6,5,2,4,12,11,10,1,3,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,2,2,2,2,0,0,0,0,0,0,0,0,2,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(15,86,108,113,153,170,180,195)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,4,9,10,11,12,5,6,7,8,13,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,25,26,28,30,32,32,30,28,26,25,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-16,-21,-24,-25,-25,-24,-21,-16,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,8,7,6,5,1,2,3,4,12,11,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,2,2,2,2,0,0,0,0,0,0,0,0,2,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(19,38,56,69,74,140,161,208)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,9,10,11,12,13,4,5,6,7,8,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,10,0,7,16,18,18,16,7,0,10,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-12,-6,0,-9,-9,0,-6,-12,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,8,7,4,11,12,5,1,2,3,13,6,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(3,3,2,2,0,0,0,0,0,0,0,0,0,0,2,2,3)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(21,28,41,73,98,134,146,224)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,9,10,11,12,13,4,5,6,7,8,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,10,9,14,8,18,18,8,14,9,10,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-4,-13,-9,-9,-9,-9,-13,-4,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,8,6,4,12,7,1,2,10,3,13,5,11,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(3,3,2,2,0,0,0,0,0,0,0,0,0,0,2,2,3)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(23,57,77,106,156,166,210,225)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,9,10,11,12,13,4,5,6,7,8,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,10,9,14,16,18,18,16,14,9,10,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-12,-13,-9,-9,-9,-9,-13,-12,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,8,7,6,4,12,1,2,3,13,5,11,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(3,3,2,2,0,0,0,0,0,0,0,0,0,0,2,2,3)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(26,35,37,50,88,133,196,200)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,8,10,11,12,13,4,5,6,7,9,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,4,9,7,8,4,12,13,13,12,4,8,7,9,4,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,-4,-8,-3,-8,-7,-7,-8,-3,-8,-4,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,14,7,5,13,6,15,8,2,9,1,3,12,4,10,11,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,2,2,2,0,0,0,0,0,0,0,0,0,0,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(27,54,101,120,141,163,202,212)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,8,10,11,12,13,4,5,6,7,9,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,11,12,8,16,18,18,16,8,12,11,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-12,-7,-12,-11,-11,-12,-7,-12,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,8,7,5,13,6,1,2,3,12,4,10,11,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,2,2,2,0,0,0,0,0,0,0,0,0,0,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(29,105,150,226)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,8,10,11,12,13,4,5,6,7,9,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,11,12,14,8,18,18,8,14,12,11,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-4,-13,-12,-11,-11,-12,-13,-4,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,8,6,5,13,7,1,2,10,3,12,4,11,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,2,2,2,0,0,0,0,0,0,0,0,0,0,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(30,45,89,99,149,178,198,232)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,8,10,11,12,13,4,5,6,7,9,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,4,9,7,8,10,12,13,13,12,10,8,7,9,4,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,-4,-8,-9,-8,-7,-7,-8,-9,-8,-4,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,14,7,6,5,13,15,8,2,9,1,3,12,4,11,10,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,2,2,2,0,0,0,0,0,0,0,0,0,0,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(31,109,121,157,182,214,227,234)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,3,8,10,11,12,13,4,5,6,7,9,14,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,13,11,12,14,16,18,18,16,14,12,11,13,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-9,-12,-13,-12,-11,-11,-12,-13,-12,-9,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,8,7,6,5,13,1,2,3,12,4,11,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,2,2,2,0,0,0,0,0,0,0,0,0,0,2,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(39,51,58,90,165,197,204,216)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,6,7,8,12,13,14,3,4,5,9,10,11,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,3,1,4,4,6,8,8,6,4,4,1,3,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-5,-4,-3,0,0,0,0,-3,-4,-5,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,8,7,6,13,12,3,5,14,4,1,2,11,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,3,3,0,0,0,0,0,0,0,0,0,0,0,0,3,3)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(43,53,92,114,135,154,201,228)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,7,8,11,12,13,14,3,4,5,6,9,10,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,1,1,2,0,6,8,8,6,0,2,1,1,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-5,0,-1,0,-1,-1,0,-1,0,-5,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,8,7,5,13,14,6,3,11,1,2,12,4,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,4,2,0,0,0,0,0,0,0,0,0,0,0,0,2,4)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(46,71,78,83,172,177,184,209)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(6,14,16,1,2,5,3,9,11,13,12,0,15,7,8,4,10)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(562,-9505,-9891,-10351,-201,-10557,-847,-10282,-9243,-9410,300,-8847,-546,863,-155,-1,-9303)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(-1710,-206,-551,0,-846,0,0,-584,0,-275,-1254,-1314,-236,-1147,-1052,-301,-666)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(14,10,1,13,2,12,3,9,16,7,4,11,6,5,0,8,15)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(0,0,1,1,0,9,1,0,1,3,0,1,0,0,0,0,0)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(47,94,115,181,186,199,217,236)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(4,12,8,16,6,3,10,1,14,5,7,9,11,13,15,0,2)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(-9102,-657,-9102,-657,-812,-657,-995,-9235,-995,-9235,-9390,-9235,-9440,-9440,-9257,-9102,-9257)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(-338,-205,-183,0,-338,-205,-183,-50,-338,-205,0,0,0,0,0,-183,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(13,12,8,6,5,11,2,4,10,3,9,0,16,1,14,7,15)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(0,0,3,0,0,0,0,3,0,0,0,0,0,11,0,0,0)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(55,59,122,167,205,218,220,229)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,6,9,10,12,13,14,3,4,5,7,8,11,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,3,1,0,4,6,8,8,6,4,0,1,3,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-5,-4,-3,0,0,0,0,-3,-4,-5,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,8,7,6,14,13,5,4,12,1,2,11,3,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(7,3,2,0,0,0,0,0,0,0,0,0,0,0,0,2,3)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(60,75,85,102,142,147,169,240)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,6,8,10,12,13,14,3,4,5,7,9,11,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,4,2,0,1,3,1,4,4,1,3,1,0,2,4,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,0,-3,-2,-1,0,0,-1,-2,-3,0,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,6,14,5,13,10,9,8,7,2,11,3,12,4,1,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(9,2,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(61,93,107,151,158,230,233,242)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,6,8,10,12,13,14,3,4,5,7,9,11,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,3,1,2,4,1,8,8,1,4,2,1,3,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,0,-4,-3,-2,-1,-1,-2,-3,-4,0,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,8,6,14,5,13,10,7,1,2,11,3,12,4,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(9,2,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(62,91,103,173,179,206,213,248)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,6,8,10,12,13,14,3,4,5,7,9,11,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,4,2,0,1,3,5,4,4,5,3,1,0,2,4,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,-4,-3,-2,-1,0,0,-1,-2,-3,-4,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,8,15,7,6,14,5,13,2,11,3,12,4,10,1,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(9,2,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(63,123,183,221,222,231,237,250)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,2,6,8,10,12,13,14,3,4,5,7,9,11,15,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,5,3,1,2,4,6,8,8,6,4,2,1,3,5,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,-4,-5,-4,-3,-2,-1,-1,-2,-3,-4,-5,-4,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,8,7,6,14,5,13,1,2,11,3,12,4,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(9,2,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(79,87,110,174,185,188,211,241)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,5,6,7,9,13,14,15,2,3,4,8,10,11,12,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,1,0,1,2,2,0,2,2,0,2,2,1,0,1,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,0,-1,0,0,0,-1,-1,0,0,0,-1,0,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,8,15,7,6,14,13,5,4,12,3,2,11,1,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(5,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(95,111,189,190,215,238,243,249)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(13,15,0,2,4,6,8,10,12,14,9,1,5,3,7,16,11)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(-8639,-7944,-8230,-8509,-9233,-9233,-8598,-8968,-8458,-8321,43,-9217,474,-538,-8494,209,-8375)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(-1003,-16,-724,-331,0,0,0,-739,-635,-163,-265,-858,-775,-594,-912,-1289,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(15,8,13,11,12,1,0,7,10,9,16,6,14,3,2,5,4)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(0,0,1,0,13,0,1,0,0,0,0,1,0,0,1,0,0)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(116,139)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,5,6,9,10,13,14,15,2,3,4,7,8,11,12,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,2,0,1,0,1,0,1,1,0,1,0,1,0,2,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,0,-1,0,0,0,0,0,0,-1,0,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,13,5,11,3,2,10,9,8,7,6,15,14,4,12,1,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(7,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(117,118,124,143,155,171,203,244)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(1,15,5,3,9,11,13,12,8,2,4,6,0,10,7,14,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(-9895,-134,-9159,-314,-9815,-9234,-9787,62,-795,-9594,-9815,-9038,342,-9218,-615,-9895,-9895)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(-260,0,-301,-180,-80,-736,-857,0,0,-80,-677,-661,-456,-108,0,-481,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,3,1,5,12,7,6,13,11,4,2,10,9,8,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(0,0,1,1,2,0,0,1,1,0,0,0,0,0,0,0,11)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(119,126,175,187,207,219,245,252)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,1,4,6,9,10,12,14,15,2,3,5,7,8,11,13,16)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(0,1,0,0,1,0,0,0,2,2,0,0,0,1,0,0,1)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,8,7,15,14,13,5,11,6,4,12,3,2,1,10,9,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(11,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(125,159,235,246)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(11,4,6,8,10,12,2,14,1,3,5,7,9,16,13,15,0)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(741,-7900,-9338,-9563,-8954,-8917,-320,-420,-9061,-8458,-9189,-8352,-8750,282,-8359,-9563,-8291)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(-1272,-502,0,-1105,-1663,-374,-225,-1211,0,-813,-609,0,-646,-1204,-111,0,-602)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(15,6,13,14,5,12,11,4,3,0,7,8,2,10,1,9,16)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(1,0,0,0,0,0,1,0,0,0,2,0,0,0,0,13,0)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(127,191,223,239,247,251,253,254)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,2,4,6,8,10,12,14,1,16,3,5,7,9,11,13,15)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,0,0,-10000,-10000,-10000,-10000,-10000,-10000,-10000)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(9,8,16,7,15,6,14,5,13,4,12,3,11,2,10,1,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(15,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0)</code><br />
+</p>
+</div>
+</div>
+<div class="minipage">
+<div class="tabular">
+<p><span>@r l@</span><br />
+<span class="math inline">\(O\)</span>&amp;<code>(255)</code><br />
+<span class="math inline">\(\sigma\)</span>&amp;<code>(0,2,4,6,8,10,12,14,16,1,3,5,7,9,11,13,15)</code><br />
+<span class="math inline">\(u\)</span>&amp;<code>(-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000,-10000)</code><br />
+<span class="math inline">\(v\)</span>&amp;<code>(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)</code><br />
+<span class="math inline">\(\tau\)</span>&amp;<code>(16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0)</code><br />
+<span class="math inline">\(e\)</span>&amp;<code>(17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)</code><br />
+</p>
+</div>
+</div>
+<p>The certificate criterion excludes every nonempty off-diagonal
+support over every field and for every choice of its nonzero
+parameter values. Consequently <span class="math inline">\(b=0\)</span>, so <span class="math inline">\(M\)</span> is diagonal with
+diagonal entries <span class="math inline">\(x_0,\ldots,x_{16}\)</span>. This gives <span class="math inline">\(c=1\)</span> and also
+proves the converse.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-prop-p2-liu-endpoint"><h3>268.429 Proposition (A height-one endpoint)</h3><div class="stmt"><p>Let <span class="math inline">\(p\)</span> be any prime, let <span class="math inline">\(K=\mathbf Q_p(\zeta_{p^2})\)</span>, and
+<span class="math inline">\(R=\mathcal O_K\)</span>. The level-two height-one truncated
+Barsotti–Tate groups
+<span class="math display">\[G=(\mathbf Z/p^2\mathbf Z)_R,\qquad H=\mu_{p^2,R}\]</span>
+have isomorphic generic fibres, but their special dimensions are
+zero and one. There is a morphism <span class="math inline">\(f:G\to H\)</span> whose generic fibre
+is an isomorphism and whose special fibre is the zero group
+morphism. The selected value <a href="#eq-p2-liu-selected" data-reference-type="eqref" data-reference="eq-p2-liu-selected">[eq-p2-liu-selected]</a> is <span class="math inline">\(r_2=2\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The groups are the indicated truncations of
+<span class="math inline">\((\mathbf Q_p/\mathbf Z_p)_R\)</span> and <span class="math inline">\(\mu_{p^\infty,R}\)</span>.
+On the component indexed by <span class="math inline">\(j\)</span> define <span class="math inline">\(f\)</span> to be the section
+<span class="math inline">\(\zeta_{p^2}^j\)</span>. The coordinate-algebra homomorphism is
+<span class="math display">\[R[t]/(t^{p^2}-1)\longrightarrow
+       \prod_{j\in\mathbf Z/p^2\mathbf Z}R,
+ \qquad t\longmapsto(\zeta_{p^2}^j)_j.\]</span>
+Multiplication of the sections for <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> gives the section
+for <span class="math inline">\(i+j\)</span>, so this is a group morphism. Over <span class="math inline">\(K\)</span>, the distinct
+roots of <span class="math inline">\(t^{p^2}-1\)</span> give its inverse by the Chinese remainder
+decomposition. On the residue field each root becomes <span class="math inline">\(1\)</span>;
+the reduced morphism therefore factors through the identity
+section of <span class="math inline">\(H\)</span>.</p>
+<p>Relative Frobenius on the constant group <span class="math inline">\(G_k\)</span> is an isomorphism,
+so its kernel has rank one. On <span class="math inline">\(H_k\)</span>, put <span class="math inline">\(y=t-1\)</span>; the algebra is
+<span class="math inline">\(k[y]/(y^{p^2})\)</span>, and relative Frobenius pulls the target
+coordinate back to <span class="math inline">\(y^p\)</span>. Its kernel has algebra <span class="math inline">\(k[y]/(y^p)\)</span>
+and rank <span class="math inline">\(p\)</span>. With dimension defined by the logarithm to base
+<span class="math inline">\(p\)</span> of this rank, the dimensions are zero and one. The polynomial
+<span class="math inline">\(\Phi_{p^2}(1+X)\)</span> is Eisenstein at <span class="math inline">\(p\)</span>, so
+<span class="math inline">\(e=p(p-1)\)</span>. Substituting <span class="math inline">\(h=1\)</span> gives <span class="math inline">\(r_2=2\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-12-01.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, Claude Opus 5.5 at effort max: targeted proof check (the example by hand against Liu&#x27;s TeX: e = p(p-1), the chosen r_2 = 2, the generic fibres isomorphic since zeta_{p^2} is in K, the dimensions 0 and 1, the morphism i -&gt; zeta^i zero on the special fibre)</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-prop-p2-liu-endpoint"><h3>268.430 Proposition (A height-one endpoint)</h3><div class="stmt"><p>Let <span class="math inline">\(p\)</span> be any prime, let <span class="math inline">\(K=\mathbf Q_p(\zeta_{p^2})\)</span>, and
+<span class="math inline">\(R=\mathcal O_K\)</span>. The level-two height-one truncated
+Barsotti–Tate groups
+<span class="math display">\[G=(\mathbf Z/p^2\mathbf Z)_R,\qquad H=\mu_{p^2,R}\]</span>
+have isomorphic generic fibres, but their special dimensions are
+zero and one. There is a morphism <span class="math inline">\(f:G\to H\)</span> whose generic fibre
+is an isomorphism and whose special fibre is the zero group
+morphism. The selected value <a href="#eq-p2-liu-selected" data-reference-type="eqref" data-reference="eq-p2-liu-selected">[eq-p2-liu-selected]</a> is <span class="math inline">\(r_2=2\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The groups are the indicated truncations of
+<span class="math inline">\((\mathbf Q_p/\mathbf Z_p)_R\)</span> and <span class="math inline">\(\mu_{p^\infty,R}\)</span>.
+On the component indexed by <span class="math inline">\(j\)</span> define <span class="math inline">\(f\)</span> to be the section
+<span class="math inline">\(\zeta_{p^2}^j\)</span>. The coordinate-algebra homomorphism is
+<span class="math display">\[R[t]/(t^{p^2}-1)\longrightarrow
+       \prod_{j\in\mathbf Z/p^2\mathbf Z}R,
+ \qquad t\longmapsto(\zeta_{p^2}^j)_j.\]</span>
+Multiplication of the sections for <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> gives the section
+for <span class="math inline">\(i+j\)</span>, so this is a group morphism. Over <span class="math inline">\(K\)</span>, the distinct
+roots of <span class="math inline">\(t^{p^2}-1\)</span> give its inverse by the Chinese remainder
+decomposition. On the residue field each root becomes <span class="math inline">\(1\)</span>;
+the reduced morphism therefore factors through the identity
+section of <span class="math inline">\(H\)</span>.</p>
+<p>Relative Frobenius on the constant group <span class="math inline">\(G_k\)</span> is an isomorphism,
+so its kernel has rank one. On <span class="math inline">\(H_k\)</span>, put <span class="math inline">\(y=t-1\)</span>; the algebra is
+<span class="math inline">\(k[y]/(y^{p^2})\)</span>, and relative Frobenius pulls the target
+coordinate back to <span class="math inline">\(y^p\)</span>. Its kernel has algebra <span class="math inline">\(k[y]/(y^p)\)</span>
+and rank <span class="math inline">\(p\)</span>. With dimension defined by the logarithm to base
+<span class="math inline">\(p\)</span> of this rank, the dimensions are zero and one. The polynomial
+<span class="math inline">\(\Phi_{p^2}(1+X)\)</span> is Eisenstein at <span class="math inline">\(p\)</span>, so
+<span class="math inline">\(e=p(p-1)\)</span>. Substituting <span class="math inline">\(h=1\)</span> gives <span class="math inline">\(r_2=2\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-prop-p2-repaired-dimension-bound"><h3>268.431 Proposition (A sufficient dimension bound)</h3><div class="stmt"><p>Let <span class="math inline">\(R\)</span> be a complete discrete valuation ring of mixed characteristic
+<span class="math inline">\((0,p)\)</span> with perfect residue field, fraction field <span class="math inline">\(K\)</span>, and absolute
+ramification index <span class="math inline">\(e\)</span>. Let <span class="math inline">\(G,H\)</span> be truncated Barsotti–Tate groups
+of height <span class="math inline">\(h\)</span> and level <span class="math inline">\(n\ge1\)</span> over <span class="math inline">\(R\)</span> with isomorphic generic fibres.
+Write <span class="math inline">\(I_K\)</span> for inertia and <span class="math inline">\(\chi_n\)</span> for the cyclotomic character
+modulo <span class="math inline">\(p^n\)</span>. Their dimensions are equal if the exponent of the finite
+group <span class="math inline">\(\chi_n(I_K)\)</span> exceeds <span class="math inline">\(h\)</span>. In particular it suffices that
+<span class="math display">\[n\ \ge\
+ \begin{cases}
+ \lfloor\log_p(eh/(p-1))\rfloor+2,&amp;p\ \text{odd},\\
+ \lfloor\log_2(eh)\rfloor+3,&amp;p=2.
+ \end{cases}\]</span></p></div><details class="proof"><summary>Proof</summary><p>Write <span class="math inline">\(d_G,d_H\)</span> for the dimensions. For a truncated
+Barsotti–Tate group of dimension <span class="math inline">\(d\)</span> the determinant of the generic
+fibre on inertia equals <span class="math inline">\(\chi_n^d\)</span>
+<span class="citation" data-cites="Raynaud1985BT"></span>. The isomorphism at level <span class="math inline">\(n\)</span> gives
+<span class="math inline">\(\chi_n^{d_G-d_H}|_{I_K}=1\)</span>. Thus the exponent of the inertia
+image divides <span class="math inline">\(d_G-d_H\)</span>, whose absolute value is at most <span class="math inline">\(h\)</span>.</p>
+<p>Put <span class="math inline">\(\varphi=(p-1)p^{n-1}\)</span>. The Eisenstein polynomial
+<span class="math inline">\(\Phi_{p^n}(1+X)\)</span> gives <span class="math inline">\(v_K(\zeta_{p^n}-1)=e/\varphi\)</span>, in the
+normalization <span class="math inline">\(v_K(K^\times)=\mathbf Z\)</span>. Its denominator in lowest
+terms divides the ramification index of <span class="math inline">\(K(\zeta_{p^n})/K\)</span>.
+This index is the order of the inertia image, since the extension is
+Galois and the residue field is perfect. For odd <span class="math inline">\(p\)</span> the image is
+cyclic, so its exponent is at least <span class="math inline">\(\varphi/\gcd(\varphi,e)
+\ge\varphi/e\)</span>. The displayed bound makes this strictly greater
+than <span class="math inline">\(h\)</span>, including when <span class="math inline">\(eh&lt;p-1\)</span>.</p>
+<p>In particular, for odd <span class="math inline">\(p\)</span> one may use the stronger numerical test
+<span class="math inline">\(\varphi/\gcd(e,\varphi)&gt;h\)</span>. It distinguishes the prime-to-<span class="math inline">\(p\)</span> and
+<span class="math inline">\(p\)</span>-primary factors of the ramification index.</p>
+<p>For <span class="math inline">\(p=2\)</span> the stated bound ensures <span class="math inline">\(n\ge3\)</span>. In
+<span class="math inline">\((\mathbf Z/2^n\mathbf Z)^\times\simeq C_2\times C_{2^{n-2}}\)</span>,
+projection of the image to the second factor has kernel of size
+at most two. Its exponent is therefore at least
+<span class="math inline">\(2^{n-2}/e\)</span>, which again exceeds <span class="math inline">\(h\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-thm-p2-all-wild-sharp-formal-rigidity"><h3>268.432 Theorem (Uniform sharp formal rigidity)</h3><div class="stmt"><p>Let the formal comparison data of
+Definitions <a href="#def-p2-formal" data-reference-type="ref" data-reference="def-p2-formal">[def-p2-formal]</a> and <a href="#def-p2-coefficients" data-reference-type="ref" data-reference="def-p2-coefficients">[def-p2-coefficients]</a> have
+<span class="math inline">\(v\ge1\)</span>, <span class="math inline">\(N\ge v+2\)</span>, and
+<span class="math display">\[e&lt;p^{2N-3-v},\qquad
+                  z_i&gt;(p-1)p^{N-1}\quad(i=1,2).\]</span>
+The two special characters are equal.</p></div><details class="proof"><summary>Proof</summary><p>Suppose that the characters differ. Write <span class="math inline">\(N=v+r\)</span>, <span class="math inline">\(P=p^v\)</span> and
+<span class="math inline">\(E=e/P\)</span>. Theorem <a href="#thm-p2-optimal-central" data-reference-type="ref" data-reference="thm-p2-optimal-central">[thm-p2-optimal-central]</a> and
+Corollary <a href="#cor-p2-sharp-outer-divisibility" data-reference-type="ref" data-reference="cor-p2-sharp-outer-divisibility">[cor-p2-sharp-outer-divisibility]</a> give
+<span class="math display">\[z_i&lt;e,\qquad v_p(z_i)\ge v+2.\]</span>
+Propositions <a href="#prop-p2-sharp-original-canonical-matching" data-reference-type="ref" data-reference="prop-p2-sharp-original-canonical-matching">[prop-p2-sharp-original-canonical-matching]</a> and
+<a href="#prop-p2-sharp-first-quotient-matching" data-reference-type="ref" data-reference="prop-p2-sharp-first-quotient-matching">[prop-p2-sharp-first-quotient-matching]</a> identify the original
+canonical kernels and the first quotient canonical kernels. Let
+<span class="math inline">\(c_i=\min\{c\ge1:p^cz_i&gt;e\}\)</span> be the first central depths.
+Equality at an endpoint is impossible, since <span class="math inline">\(v_p(z_i)&gt;v_p(e)\)</span>.
+Proposition <a href="#prop-p2-sharp-first-central-depth" data-reference-type="ref" data-reference="prop-p2-sharp-first-central-depth">[prop-p2-sharp-first-central-depth]</a> gives <span class="math inline">\(c_i\ge2\)</span>.
+The pointwise bound gives
+<span class="math display">\[p^{r-2}z_i&gt;(p-1)p^{v+2r-3}&gt;e,\]</span>
+so <span class="math inline">\(c_i\le r-2\)</span>. In particular <span class="math inline">\(r\ge4\)</span>. Lemma
+<a href="#lem-p2-maximal-central-depth-exclusion" data-reference-type="ref" data-reference="lem-p2-maximal-central-depth-exclusion">[lem-p2-maximal-central-depth-exclusion]</a> excludes
+<span class="math inline">\(c_1=c_2=r-2\)</span>; hence
+<span class="math inline">\(\min(c_1,c_2)\le r-3\)</span>, and <span class="math inline">\(r\ge5\)</span>.</p>
+<p>Follow the two canonical cyclic paths from their common length-two
+prefix. Before the shallower central entry, either a first outward
+kernel differs, or all kernels agree. The first possibility is
+excluded by Proposition <a href="#prop-p2-all-outward-divergent-quotients" data-reference-type="ref" data-reference="prop-p2-all-outward-divergent-quotients">[prop-p2-all-outward-divergent-quotients]</a>.
+In the second possibility, different first central depths give
+the mixed entry of Proposition <a href="#prop-p2-all-mixed-entry-quotients" data-reference-type="ref" data-reference="prop-p2-all-mixed-entry-quotients">[prop-p2-all-mixed-entry-quotients]</a>,
+which is also excluded. Equal first central depths give the common
+central entry of Proposition <a href="#prop-p2-all-matched-central-quotients" data-reference-type="ref" data-reference="prop-p2-all-matched-central-quotients">[prop-p2-all-matched-central-quotients]</a>.
+Its exclusion finishes the proof.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../../../c/0268/4/index.html#e-vol-iii-b-crystals-papers-thm-p2-optimal-central">268.198</a>, <a href="../../../c/0268/4/index.html#e-vol-iii-b-crystals-papers-cor-p2-sharp-outer-divisibility">268.203</a>, <a href="../../../c/0268/4/index.html#e-vol-iii-b-crystals-papers-prop-p2-sharp-original-canonical-matching">268.222</a>, <a href="../../../c/0268/4/index.html#e-vol-iii-b-crystals-papers-prop-p2-sharp-first-quotient-matching">268.230</a>, <a href="../../../c/0268/5/index.html#e-vol-iii-b-crystals-papers-prop-p2-sharp-first-central-depth">268.260</a>, <a href="../../../c/0268/5/index.html#e-vol-iii-b-crystals-papers-lem-p2-maximal-central-depth-exclusion">268.265</a>, <a href="../../../c/0268/7/index.html#e-vol-iii-b-crystals-papers-prop-p2-all-outward-divergent-quotients">268.413</a>, <a href="../../../c/0268/7/index.html#e-vol-iii-b-crystals-papers-prop-p2-all-mixed-entry-quotients">268.409</a>, <a href="../../../c/0268/7/index.html#e-vol-iii-b-crystals-papers-prop-p2-all-matched-central-quotients">268.385</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-lem-p2-point-oscillation"><h3>268.433 Lemma</h3><div class="stmt"><p>Suppose all finite <span class="math inline">\(R(\sigma)\)</span> are strictly less than <span class="math inline">\(w(p)\)</span>. Let <span class="math inline">\(\mathcal S\)</span> be a set of finite levels <span class="math inline">\(a=R(\sigma)\)</span> at which the sign of <span class="math inline">\(R_1(\sigma)-R_2(\sigma)\)</span> is nonzero and depends only on <span class="math inline">\(a\)</span>. In increasing order on <span class="math inline">\(\mathcal S\)</span> the number of sign changes is at most <span class="math inline">\(2h_0\)</span>, where
+<span class="math display">\[h_0=\min\{k_i+v_p(n_i):\gamma_i=\min(\gamma_1,\gamma_2)\}.\]</span></p></div><details class="proof"><summary>Proof</summary><p>Fix a uniformizer <span class="math inline">\(\varpi\)</span> of <span class="math inline">\(E\)</span>, and write <span class="math inline">\(s(\sigma)=w(\sigma\varpi/\varpi-1)\)</span>. Wild inertia acts trivially on each graded valuation line of <span class="math inline">\(\Omega\)</span>, by the wild uniformizer criterion in this finite Galois extension. Thus every finite <span class="math inline">\(s(\sigma)\)</span> is positive. Its infinite locus is <span class="math inline">\(J\)</span>: expansions in <span class="math inline">\(\varpi\)</span> with residue representatives in <span class="math inline">\(L\)</span> recover every element of <span class="math inline">\(E\)</span>.</p>
+<p>Write <span class="math inline">\(x_i=\sum_{j\ge n_i}c_{ij}\varpi^j\)</span>, using zero and representatives of nonzero residues in <span class="math inline">\(L^\times\)</span> of value zero. In particular <span class="math inline">\(c_{i,n_i}\ne0\)</span>. Use the increasing concave function
+<span class="math display">\[g(u)=\min_{i,j:\,c_{ij}\ne0}
+ \left\{\gamma_i+p^{k_i}(j-n_i)+p^{k_i+v_p(j)}u\right\},\qquad u&gt;0 .\]</span>
+The line with <span class="math inline">\(j=n_i\)</span> dominates all subsequent lines on that coordinate having at least its slope. For each remaining slope only the smallest intercept is needed. Hence <span class="math inline">\(g\)</span> is a finite lower envelope, with initial slope <span class="math inline">\(p^{h_0}\)</span>. Let <span class="math inline">\(h_-(u)\ge h_+(u)\)</span> be the extreme exponent indices of its minimizing lines at <span class="math inline">\(u\)</span>. Write <span class="math inline">\(\Delta(u)=h_-(u)-h_+(u)\)</span>; its sum over the bends is at most <span class="math inline">\(h_0\)</span>.</p>
+<p>For <span class="math inline">\(u=s(\sigma)\)</span>, substitute <span class="math inline">\(\sigma\varpi=\varpi(1+Z)\)</span> into the two expansions. A summand of the unscaled difference ratio is
+<span class="math display">\[c_{ij}\varpi^j\big((1+Z)^j-1\big)/x_i.\]</span>
+The smallest positive binomial exponent with unit coefficient is <span class="math inline">\(p^{v_p(j)}\)</span>, since in characteristic <span class="math inline">\(p\)</span> the polynomial <span class="math inline">\((1+Z)^j\)</span> begins with <span class="math inline">\(1+(j/p^{v_p(j)})Z^{p^{v_p(j)}}\)</span>. Binomial coefficients divisible by <span class="math inline">\(p\)</span> contribute at value at least <span class="math inline">\(w(p)\)</span>, also after the nonnegative shifts and scales. It follows that <span class="math inline">\(R(\sigma)\ge\min(g(u),w(p))\)</span>, and therefore <span class="math inline">\(g(u)&lt;w(p)\)</span> at every finite intrinsic grade that occurs.</p>
+<p>Choose a generator for the line of value <span class="math inline">\(u\)</span> and compatible residue coordinates on the target graded lines. When a coordinate attains <span class="math inline">\(g(u)\)</span>, its leading residue is an additive polynomial <span class="math inline">\(L_i(z)\)</span> on the residue <span class="math inline">\(z\)</span> of <span class="math inline">\(Z\)</span> at grade <span class="math inline">\(u\)</span>. To account for the scaling, raise the ordinary leading coefficient to <span class="math inline">\(p^{k_i}\)</span> in the residue field. The shifts <span class="math inline">\(\gamma_i\)</span> simply relabel the target grades. An inactive coordinate gives the zero polynomial. Only powers <span class="math inline">\(z^{p^h}\)</span> with <span class="math inline">\(h_+\le h\le h_-\)</span> occur; their combined extreme indices are <span class="math inline">\(h_+,h_-\)</span>. For a fixed coordinate and index there is only one minimizing <span class="math inline">\(j\)</span>. In particular at least one leading polynomial is nonzero.</p>
+<p>The functions <span class="math inline">\(s,R\)</span> give finite decreasing filtrations by the subgroups <span class="math inline">\(W_{\ge u},W_{&gt;u}\)</span> and <span class="math inline">\(H_{\ge a},H_{&gt;a}\)</span>, respectively. For <span class="math inline">\(R\)</span> these are intersections of the two coordinate conditions in <a href="#eq-p2-point-variation" data-reference-type="eqref" data-reference="eq-p2-point-variation">[eq-p2-point-variation]</a>. The multiplicative difference rule and triviality of the wild action on graded lines identify each source quotient with an additive <span class="math inline">\(\mathbf F_p\)</span>-subspace of the residue field, and each target quotient with a subspace of a pair of residue lines. A target threshold below the first possible value for one coordinate means that coordinate contributes zero. The inequalities just proved and strict increase of <span class="math inline">\(g\)</span> induce a graded map
+<span class="math display">\[W_{\ge u}/W_{&gt;u}\ \longrightarrow\
+ H_{\ge g(u)}/H_{&gt;g(u)},\qquad z\longmapsto (L_1(z),L_2(z)).\]</span>
+Write <span class="math inline">\(k(u)\)</span> for its kernel dimension, taking <span class="math inline">\(k=0\)</span> at bends without an intrinsic grade. Removing the <span class="math inline">\(h_+\)</span>-fold Frobenius from any nonzero <span class="math inline">\(L_i\)</span> leaves a polynomial of degree at most <span class="math inline">\(p^\Delta\)</span> over the perfect residue field. Thus <span class="math inline">\(k(u)\le\Delta(u)\)</span>.</p>
+<p>Each filtration starts at <span class="math inline">\(W\)</span> and ends at <span class="math inline">\(J\)</span>, so both sums of graded dimensions are <span class="math inline">\(\log_p[W:J]\)</span>. Distinct <span class="math inline">\(u\)</span> have distinct target grades <span class="math inline">\(g(u)\)</span>. Subtracting the total rank of the graded images proves that the sum of target dimensions left outside those images is exactly <span class="math inline">\(\sum k(u)\)</span>. In particular there are at most <span class="math inline">\(\sum k(u)\)</span> nonzero target grades without image. This counts possible extra cancellation of arbitrary order, including cancellation in directions that are roots of both leading polynomials.</p>
+<p>On a linear interval of <span class="math inline">\(g\)</span> the active coordinates are constant: a line that touches the linear envelope at an interior point coincides with it on the whole interval. One active coordinate fixes the sign for every nonzero graded image there. If both are active, each leading polynomial is a nonzero monomial and both residues are nonzero on every nonzero input; the two values are equal.</p>
+<p>At a bend with <span class="math inline">\(k=\Delta&gt;0\)</span>, every nonzero <span class="math inline">\(L_i\)</span>, after removing Frobenius, has <span class="math inline">\(p^\Delta\)</span> distinct roots in the common kernel and degree at most <span class="math inline">\(p^\Delta\)</span>. Consequently all nonzero polynomials are proportional, have both extreme exponents, and have simple roots after the removal of Frobenius. If only one is nonzero it is the sole active coordinate on both adjacent intervals, with the same sign on every nonzero image at the bend. If both are nonzero both are active on both sides, and both residues are nonzero on any nonzero image at the bend. This creates no sign in <span class="math inline">\(\mathcal S\)</span>.</p>
+<p>Remove all bends with <span class="math inline">\(k&lt;\Delta\)</span>. There are at most <span class="math inline">\(D=\sum(\Delta-k)\)</span> of them. In each complementary interval all selected levels with nonzero image have at most one sign by the two preceding paragraphs. Each removed bend contributes at most one selected sign, because the sign is determined by its target level. Thus such levels have at most <span class="math inline">\(2D\)</span> changes. Inserting the at most <span class="math inline">\(\sum k\)</span> selected levels without image increases their number by at most <span class="math inline">\(2\sum k\)</span>. The result is at most <span class="math inline">\(2\sum\Delta\le2h_0\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-b-crystals-papers-cor-p2-point-common"><h3>268.434 Corollary (A common canonical direction)</h3><div class="stmt"><p>Let two supersingular formal groups over <span class="math inline">\(R=\mathcal O_L\)</span> have an equivariant identification of their <span class="math inline">\(p^N\)</span>-torsion <span class="math inline">\(M\)</span>, with <span class="math inline">\(v_L(p)=(p^2-1)e\)</span>. Suppose that their two-slope parameters <span class="math inline">\(z_i\)</span> satisfy
+<span class="math display">\[e&lt;p^c z_i&lt;pe,\qquad v_p(z_i)&gt; v_p(e)=v,\qquad N\ge v+c+3,\]</span>
+where <span class="math inline">\(c\ge1\)</span>. If the highest-value cyclic subgroups of order <span class="math inline">\(p^{c+1}\)</span> coincide in <span class="math inline">\(M\)</span>, then <span class="math inline">\(z_1=z_2\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Set <span class="math inline">\(l=c+1\)</span>, <span class="math inline">\(d=2N-c-2\)</span>, <span class="math inline">\(A_i=(p+1)e-p^c z_i\)</span>, <span class="math inline">\(B_i=p^{c+1}z_i\)</span>. Then <span class="math inline">\(e&lt;A_i&lt;pe&lt;B_i&lt;p^2e\)</span>, <span class="math inline">\(A_i&lt;B_i&lt;p^2A_i\)</span> and <span class="math inline">\(v_p(A_i)=v\)</span>. Choose a basis <span class="math inline">\(P,Q\)</span> of <span class="math inline">\(M\)</span> with <span class="math inline">\(p^{N-l}P\)</span> a generator of the common highest subgroup. Let <span class="math inline">\(E=L(P)\)</span>, <span class="math inline">\(\beta=v_p([E:L])\)</span>. Both coordinates of <span class="math inline">\(P\)</span> generate <span class="math inline">\(E\)</span>, so wild inertia in its normal closure has an orbit of size <span class="math inline">\(p^\beta\)</span> on <span class="math inline">\(P\)</span>, since the tame quotient has order prime to <span class="math inline">\(p\)</span>. Put
+<span class="math display">\[H=\langle P,p^lQ\rangle,\qquad F=\langle pP,p^lQ\rangle,\qquad K=N-l.\]</span>
+The groups <span class="math inline">\(H\)</span> and <span class="math inline">\(F\)</span> are stable: <span class="math inline">\(H\)</span> is the inverse image of the common subgroup under <span class="math inline">\(p^{N-l}\)</span> and <span class="math inline">\(F=H[p^{N-1}]\)</span>. Wild inertia fixes <span class="math inline">\(H/F\)</span>, of order <span class="math inline">\(p\)</span>. Consider the chain starting at <span class="math inline">\(F\)</span> whose rows alternate between <span class="math inline">\(p^hH\supset p^hF\)</span> and <span class="math inline">\(p^hF\supset p^{h+1}H\)</span>, ending at <span class="math inline">\(p^KH\)</span>. Each step has index <span class="math inline">\(p\)</span>.
+In units <span class="math inline">\(p^{-d}\)</span> of the <span class="math inline">\(L\)</span>-valuation, the absolute values of the <span class="math inline">\(i\)</span>th coordinate in the two successive differences are <span class="math inline">\(p^{2h}A_i\)</span> and <span class="math inline">\(p^{2h}B_i\)</span>. Indeed the <span class="math inline">\(P\)</span>-direction follows the larger inverse root for <span class="math inline">\(c\)</span> steps and then divides by <span class="math inline">\(p^2\)</span>; the <span class="math inline">\(Q\)</span>-direction begins at the noncanonical <span class="math inline">\(p\)</span>-value <span class="math inline">\(z_i/p\)</span> and thereafter divides by <span class="math inline">\(p^2\)</span>. The smaller of the two axis values in each difference is strict by <span class="math inline">\(A_i&lt;B_i&lt;p^2A_i\)</span> and determines the value of the formal sum. On the terminal <span class="math inline">\(P\)</span>-axis the smallest value is <span class="math inline">\(p^{2K}A_i\)</span>.</p>
+<p>Write <span class="math inline">\(x_i\)</span> for the two coordinates of <span class="math inline">\(P\)</span> and use <span class="math inline">\(R_i=w(\sigma x_i/x_i-1)\)</span> in Lemma <a href="#lem-p2-point-oscillation" data-reference-type="ref" data-reference="lem-p2-point-oscillation">[lem-p2-point-oscillation]</a>. Formal subtraction has the form <span class="math inline">\((T-S)U(T,S)\)</span> for a unit <span class="math inline">\(U\)</span> at the origin. Up to the same positive factor, <span class="math inline">\(R_i\)</span> is the displayed coordinate value on <span class="math inline">\(\sigma P-P\)</span> minus <span class="math inline">\(A_i\)</span>. Every finite minimum is below <span class="math inline">\(w(p)\)</span> since even the largest value of an order-<span class="math inline">\(p\)</span> point is less than <span class="math inline">\((p+1)e\)</span>. If <span class="math inline">\(A_1\ne A_2\)</span>, the signs are opposite on the two consecutive kinds of differences: their coefficients of <span class="math inline">\(A_1-A_2\)</span> are respectively <span class="math inline">\(p^{2h}-1\)</span> for <span class="math inline">\(h\ge1\)</span> and <span class="math inline">\(-p^{2h+1}-1\)</span>, since <span class="math inline">\(B_i=p((p+1)e-A_i)\)</span>. The minima strictly increase along the chain. For any successive pair <span class="math inline">\(V\supset V&#39;\)</span> the orbit stabilizer of <span class="math inline">\(P+V&#39;\)</span> in the stabilizer of <span class="math inline">\(P+V\)</span> has index at most <span class="math inline">\(p\)</span>, and index one if the difference is missed. The orbit has size <span class="math inline">\(p^\beta\)</span> and <span class="math inline">\(|F|=p^d\)</span>. Multiplying these indices, with the final index bounded by <span class="math inline">\(|p^KH|\)</span>, shows that at most <span class="math inline">\(d-\beta\)</span> of the <span class="math inline">\(2K-1\)</span> differences can be missed. Deleting a sign removes at most two changes. We obtain at least <span class="math inline">\(2K-2-2(d-\beta)=2(\beta-N)\)</span> changes. But the point valuations satisfy <span class="math inline">\(v_p(w(x_i))=\beta-d+v\)</span>, since <span class="math inline">\(w(x_i)=[E:L]p^{-d}A_i\)</span>. The lemma allows at most <span class="math inline">\(2(\beta-d+v)\)</span> changes. As <span class="math inline">\(d-N=N-c-2&gt;v\)</span>, this is a contradiction. It follows that <span class="math inline">\(A_1=A_2\)</span>, hence <span class="math inline">\(z_1=z_2\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../../../c/0268/8/index.html#e-vol-iii-b-crystals-papers-lem-p2-point-oscillation">268.433</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-02, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<nav class="prevnext" data-pagefind-ignore>Pages: <a href="../../../c/0268/index.html">1</a> <a href="../../../c/0268/2/index.html">2</a> <a href="../../../c/0268/3/index.html">3</a> <a href="../../../c/0268/4/index.html">4</a> <a href="../../../c/0268/5/index.html">5</a> <a href="../../../c/0268/6/index.html">6</a> <a href="../../../c/0268/7/index.html">7</a> <strong>8</strong></nav>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>
