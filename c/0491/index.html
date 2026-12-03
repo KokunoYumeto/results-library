@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovering Katz&#x27;s Hasse invariant from sparse multiples, after Kaltofen–Trager and Bisht–Volkovich | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebraic-geometry/index.html">Algebraic geometry</a> › <a href="../../p/q-area-motives-periods/index.html">Motives, periods and transcendence</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 491. Recovering Katz&#x27;s Hasse invariant from sparse multiples, after Kaltofen–Trager and Bisht–Volkovich</h2>
+<p class="meta">Area: <a href="../../p/q-area-motives-periods/index.html">Motives, periods and transcendence</a>. 13 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
+<section class="unit" id="e-vol-iii-a-motives-thm-cofactor-designated"><h3>491.1 Theorem</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and designate a nonzero input <span class="math inline">\(f_j\)</span>. Put <span class="math inline">\(d=\deg f_j-(N+1)\)</span> and let <span class="math inline">\(R\ge1\)</span> be a valid bound on the number of terms of <span class="math inline">\(h_j\)</span>. From the displayed multiples alone one can recover <span class="math inline">\(h_j\)</span> up to a nonzero <span class="math inline">\(\mathbf F_p\)</span> scalar and compute <span class="math inline">\(\alpha\)</span> deterministically in <span class="math inline">\(\operatorname{poly}_p(L,N+d,R)\)</span> bit operations, without expanding <span class="math inline">\(g\)</span>. There is no numerical bound on the other degrees.</p></div><details class="proof"><summary>Proof</summary><p>Write <span class="math inline">\(b=d\)</span> for the total degree of the designated cofactor. The case <span class="math inline">\(b=0\)</span> is immediate from
+Proposition <a href="#prop-cofactor-short" data-reference-type="ref" data-reference="prop-cofactor-short">[prop-cofactor-short]</a>. Otherwise, dehomogenization leaves
+<span class="math inline">\(H_j\)</span> with at most <span class="math inline">\(R\)</span> terms and individual degrees at most <span class="math inline">\(b\)</span>.
+Lemma <a href="#lem-cofactor-line" data-reference-type="ref" data-reference="lem-cofactor-line">[lem-cofactor-line]</a> constructs an exact evaluation algorithm
+for <span class="math inline">\(H_j/H_j(a)\)</span> in time polynomial in <span class="math inline">\(L,N+b\)</span> for each query.
+Instead of total-degree interpolation, apply
+Lemma <a href="#lem-cofactor-interpolation" data-reference-type="ref" data-reference="lem-cofactor-interpolation">[lem-cofactor-interpolation]</a>. Choose its common extension
+also to satisfy <span class="math inline">\(|K|&gt;N+1+b\)</span> before constructing the evaluation oracle.
+At fixed <span class="math inline">\(p\)</span>, construction and arithmetic have polynomial cost in
+<span class="math inline">\(N+b,R\)</span>. The line evaluation algorithm supplies every required
+evaluation, including at zeros of <span class="math inline">\(G\)</span> or <span class="math inline">\(H_j\)</span>.</p>
+<p>The recovered polynomial is exactly <span class="math inline">\(H_j/H_j(a)\)</span> under the given
+valid sparsity bound. Homogenize it to degree <span class="math inline">\(b\)</span> and normalize one
+nonzero coefficient, obtaining a cofactor <span class="math inline">\(\widehat h_j\)</span> over <span class="math inline">\(\mathbf F_p\)</span> as in
+Proposition <a href="#prop-cofactor-short" data-reference-type="ref" data-reference="prop-cofactor-short">[prop-cofactor-short]</a>. Write <span class="math inline">\(f_j=g&#39;\widehat h_j\)</span>, where
+<span class="math inline">\(g&#39;\)</span> differs from <span class="math inline">\(g\)</span> by a nonzero <span class="math inline">\(\mathbf F_p\)</span> scalar.</p>
+<p>For the scalar calculation put <span class="math inline">\(\mathbf 1=(1,\ldots,1)\)</span> and define
+the <span class="math inline">\(\mathbf F_p\)</span>-linear Cartier operator
+on monomials by
+<span class="math display">\[\mathcal C_p(x^\nu)=
+ \begin{cases}
+ x^{(\nu-(p-1)\mathbf 1)/p},&amp;
+          \nu_i\equiv p-1\pmod p\text{ for every }i,\\
+ 0,&amp;\text{otherwise}.
+ \end{cases}\]</span>
+The monomial definition gives
+<span class="math inline">\(\mathcal C_p(AH^p)=H\mathcal C_p(A)\)</span> for polynomials over <span class="math inline">\(\mathbf F_p\)</span>.
+Since <span class="math inline">\(\deg g&#39;=N+1\)</span>, homogeneity and Katz’s coefficient formula give
+<span class="math inline">\(\mathcal C_p((g&#39;)^{p-1})=\alpha\)</span>, the coherent scalar. Hence
+<span class="math display">\[\mathcal C_p(f_j^{p-1}\widehat h_j)
+   =\mathcal C_p((g&#39;)^{p-1}\widehat h_j^p)
+   =\alpha\widehat h_j.\]</span>
+Compute the left side from at most <span class="math inline">\(t_j^{p-1}R\)</span> term choices and
+read its coefficient at the monomial normalized to coefficient one
+in <span class="math inline">\(\widehat h_j\)</span>. This gives <span class="math inline">\(\alpha\)</span> without expanding <span class="math inline">\(g&#39;\)</span> and
+proves the stated running time.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0491/index.html#e-vol-iii-a-motives-prop-cofactor-short">491.6</a>, <a href="../0491/index.html#e-vol-iii-a-motives-lem-cofactor-line">491.5</a>, <a href="../0491/index.html#e-vol-iii-a-motives-lem-cofactor-interpolation">491.7</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-thm-cofactor-individual"><h3>491.2 Theorem</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and a nonnegative integer <span class="math inline">\(b\)</span>. If every nonzero <span class="math inline">\(h_i\)</span> has degree at most <span class="math inline">\(b\)</span> in each variable, a deterministic algorithm recovers the entire tuple as explicit sparse polynomials, up to one common nonzero prime-field scalar, and computes <span class="math inline">\(\alpha\)</span> in polynomial time in <span class="math inline">\(L\)</span>. No bound on the number of terms of any <span class="math inline">\(h_i\)</span> is given. The same conclusion holds if every input has degree at most <span class="math inline">\(N+b\)</span> in each variable. Neither computation expands <span class="math inline">\(g\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Remove zero rows and restore their zero cofactors at the end. Each <span class="math inline">\(h_i\)</span> has total degree at most <span class="math inline">\((N+1)b\)</span>. Proposition <a href="#prop-cofactor-support" data-reference-type="ref" data-reference="prop-cofactor-support">[prop-cofactor-support]</a> supplies the explicit bound
+<span class="math display">\[R_i=(b+1)(N+b+2)t_i\binom{N+2b}{2b}.\]</span>
+Even with sparsely encoded indices, <span class="math inline">\(N+1\le L\)</span>: Lemma <a href="#lem-cofactor-coordinate" data-reference-type="ref" data-reference="lem-cofactor-coordinate">[lem-cofactor-coordinate]</a> shows every coordinate occurs in each nonzero multiple. The bounds on total degree and support are polynomial in <span class="math inline">\(L\)</span> at fixed <span class="math inline">\(b\)</span>. Apply Theorem <a href="#thm-cofactor-designated" data-reference-type="ref" data-reference="thm-cofactor-designated">[thm-cofactor-designated]</a> and Corollary <a href="#cor-cofactor-tuple" data-reference-type="ref" data-reference="cor-cofactor-tuple">[cor-cofactor-tuple]</a> to recover the tuple and synchronize all prime-field scales. The same calculation returns <span class="math inline">\(\alpha\)</span> from any nonzero row. The visible bound <span class="math inline">\(\deg_{x_j} f_i\le N+b\)</span> implies the cofactor bound since <span class="math inline">\(\deg_{x_j}g\ge N\)</span> and degrees add. This proves all assertions.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0491/index.html#e-vol-iii-a-motives-prop-cofactor-support">491.12</a>, <a href="../0491/index.html#e-vol-iii-a-motives-lem-cofactor-coordinate">491.10</a>, <a href="../0491/index.html#e-vol-iii-a-motives-thm-cofactor-designated">491.1</a>, <a href="../0491/index.html#e-vol-iii-a-motives-cor-cofactor-tuple">491.9</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-cofactor-preprocess"><h3>491.3 Lemma (Removing monomial content and Frobenius powers)</h3><div class="stmt"><p>Suppose a nonzero homogeneous sparse list over <span class="math inline">\(\mathbf F_p\)</span> has saturation
+<span class="math inline">\((g)\)</span>, where <span class="math inline">\(g\)</span> is geometrically integral of degree greater than one.
+One may replace any input by its quotient by its largest monomial
+divisor. One may also replace an input all of whose exponent vectors
+are divisible by <span class="math inline">\(p\)</span> by its polynomial <span class="math inline">\(p\)</span>th root.</p>
+<p>More generally, fix <span class="math inline">\(e\geq1\)</span> and write each exponent vector uniquely
+as <span class="math inline">\(r+p^e q\)</span>, with <span class="math inline">\(0\leq r_k&lt;p^e\)</span>. Regard the coefficients of one
+input as a sparse matrix indexed by <span class="math inline">\(r\)</span> and <span class="math inline">\(q\)</span>. If that matrix has
+rank one, reconstruct
+<span class="math display">\[f_i=U(x)V(x)^{p^e}\]</span>
+and replace <span class="math inline">\(f_i\)</span> by <span class="math inline">\(U(x)V(x)\)</span> whenever <span class="math inline">\(V\)</span> is nonconstant.
+Repeatedly applying any available operations preserves the saturated
+ideal, never increases term counts, and terminates in polynomial time
+in the sparse bit length. More generally, if the saturation of a homogeneous list is any radical ideal, the rank-one and whole-power replacements alone preserve that saturation, never increase term counts, and have the same deterministic polynomial cost. Discard zero rows before performing these operations.</p></div><details class="proof"><summary>Proof</summary><p>No coordinate divides <span class="math inline">\(g\)</span>. Thus the monomial content of <span class="math inline">\(f_i=g h_i\)</span>
+belongs entirely to <span class="math inline">\(h_i\)</span>, and the divided polynomial still belongs
+to <span class="math inline">\((g)\)</span>. Over <span class="math inline">\(\mathbf F_p\)</span>, an input with all exponents divisible by <span class="math inline">\(p\)</span>
+is a <span class="math inline">\(p\)</span>th power. Primality of <span class="math inline">\((g)\)</span> implies that its <span class="math inline">\(p\)</span>th root
+also belongs to <span class="math inline">\((g)\)</span>.</p>
+<p>For the general operation put <span class="math inline">\(P=p^e\)</span>. A nonzero rank-one coefficient
+matrix has Cartesian support: if its nonzero row and column sets have
+sizes <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>, then all <span class="math inline">\(uv\)</span> entries in their product are nonzero.
+Thus <span class="math inline">\(uv\)</span> is the original term count. Choose a nonzero pivot, factor
+the matrix as a column times a row, and use these coefficients as those
+of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span>. Coefficients lie in <span class="math inline">\(\mathbf F_p\)</span>, so their <span class="math inline">\(P\)</span>th powers are
+themselves, giving <span class="math inline">\(f_i=UV^P\)</span> exactly. Homogeneity and the Cartesian
+support imply that all row exponents have one common total degree
+and all column exponents have one common total degree. Hence <span class="math inline">\(U,V\)</span>
+are homogeneous. Expanding <span class="math inline">\(UV\)</span> uses only <span class="math inline">\(uv\)</span> term pairs, and
+collecting them cannot increase the original term count.</p>
+<p>If <span class="math inline">\(I\)</span> is a radical saturated ideal and <span class="math inline">\(UV^P\in I\)</span>, then
+<span class="math inline">\((UV)^P=U^{P-1}(UV^P)\in I\)</span> implies <span class="math inline">\(UV\in I\)</span>.
+Moreover <span class="math inline">\(UV^P\)</span> is a multiple of <span class="math inline">\(UV\)</span>. In every operation the old
+ideal <span class="math inline">\(J\)</span> and its enlargement <span class="math inline">\(J&#39;\)</span> therefore satisfy
+<span class="math display">\[J\subset J&#39;\subset I,\]</span>
+where <span class="math inline">\(I=(g)\)</span> for monomial stripping. Since <span class="math inline">\(J^{\mathrm{sat}}=I\)</span>,
+the same equality holds for <span class="math inline">\(J&#39;\)</span>.</p>
+<p>We give an iteration bound because the exponents may be binary.
+Let <span class="math inline">\(n\)</span> be the number of coordinate indices actually occurring in
+the input being processed, and put <span class="math inline">\(a=\deg U\)</span> and <span class="math inline">\(b=\deg V\geq1\)</span>.
+No operation introduces a new coordinate index, and <span class="math inline">\(n\leq L\)</span> even
+when the ambient dimension is recorded sparsely. Residue exponents
+are smaller than <span class="math inline">\(P\)</span>, so <span class="math inline">\(a\leq n(P-1)\)</span>. If the degree before a
+rank-one step is <span class="math inline">\(D=a+Pb\)</span>, its decrease is <span class="math inline">\((P-1)b\)</span>, and
+<span class="math display">\[D\leq n(P-1)b+2(P-1)b=(n+2)(P-1)b.\]</span>
+Each nontrivial step therefore decreases the degree by at least the
+fraction <span class="math inline">\(1/(n+2)\)</span>. There are <span class="math inline">\(O(n\log(D+1))\)</span> such steps from initial
+degree <span class="math inline">\(D\)</span>. Whole-power extraction is included in this bound, and
+complete monomial stripping is needed at most once between such steps.
+For each step one tests only
+<span class="math inline">\(e\leq\lfloor\log_p(\max\hbox{ exponent})\rfloor\)</span>; larger <span class="math inline">\(e\)</span>
+give a constant <span class="math inline">\(V\)</span>. The sparse rank-one test checks Cartesian support
+and the pivot factorization in polynomial time. After a step every exponent is bounded by the original total degree, whose bit length is polynomial in the input length. A deterministic choice tests rows in input order and digit scales from largest to smallest.
+This proves the claimed total complexity.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-prop-cofactor-bounded"><h3>491.4 Proposition (Explicit recovery with bounded total cofactor degrees)</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and <span class="math inline">\(B\geq0\)</span>. Let <span class="math inline">\(g\in\mathbf F_p[x_0,\ldots,x_N]\)</span> have degree
+<span class="math inline">\(\delta=N+1\)</span> and define a smooth geometrically integral hypersurface of
+positive dimension. Suppose a nonempty list of nonzero homogeneous
+sparse forms satisfies
+<span class="math display">\[(f_1,\ldots,f_s):\mathfrak m^\infty=(g),\qquad
+ \delta\leq\deg f_i\leq\delta+B.\]</span>
+From this list alone, the tuple of cofactors <span class="math inline">\(f_i/g\)</span> can be recovered
+up to a common nonzero scalar, and the coherent Frobenius scalar can be
+computed, in deterministic polynomial bit time. If the bounds hold only after Lemma <a href="#lem-cofactor-preprocess" data-reference-type="ref" data-reference="lem-cofactor-preprocess">[lem-cofactor-preprocess]</a>, the tuple refers to the resulting rows and the scalar still refers to <span class="math inline">\(X\)</span>. The algorithm does not expand <span class="math inline">\(g\)</span>.
+More generally, its running time is polynomial in <span class="math inline">\(L\)</span> and
+<span class="math display">\[U=\sum_i\binom{N+b_i}{b_i},\qquad b_i=\deg f_i-\delta,\]</span>
+followed by at most <span class="math inline">\(t_j^{p-1}\binom{N+b_j}{b_j}\)</span> coefficient choices
+for one selected input form <span class="math inline">\(f_j\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Since each <span class="math inline">\(f_i\)</span> belongs to <span class="math inline">\((g)\)</span>, write <span class="math inline">\(f_i=g h_i\)</span>, where <span class="math inline">\(h_i\)</span> is
+homogeneous of degree <span class="math inline">\(b_i\)</span>. These cofactors are unknown. Put
+<span class="math inline">\(K=(h_1,\ldots,h_s)\)</span>. As <span class="math inline">\(g\)</span> belongs to the saturation of <span class="math inline">\(gK\)</span>, there
+is an <span class="math inline">\(a\)</span> with <span class="math inline">\(\mathfrak m^a g\subset gK\)</span>. Cancellation in the
+polynomial domain gives <span class="math inline">\(\mathfrak m^a\subset K\)</span>. Thus the <span class="math inline">\(h_i\)</span>
+have no common projective zero and have greatest common divisor one.</p>
+<p>Introduce an unknown coefficient for every monomial of degree <span class="math inline">\(b_i\)</span>
+in a form <span class="math inline">\(H_i\)</span>. Solve the homogeneous linear equations
+<span class="math display">\[\begin{equation}
+ f_1 H_i-f_i H_1=0\qquad(2\leq i\leq s).
+ \label{eq-cofactor-cross}
+\end{equation}\]</span>
+There are <span class="math inline">\(U\)</span> unknowns. Coefficients of the products can be collected
+from sparse lists with polynomial work in <span class="math inline">\(L,U\)</span>; no factorization or
+expansion of <span class="math inline">\(g\)</span> is used. The vector <span class="math inline">\((h_i)\)</span> is a nonzero solution.
+We claim the solution space is a line. In the fraction field, every
+solution is <span class="math inline">\((H_i)=q(h_i)\)</span>. Write <span class="math inline">\(q=a/b\)</span> with coprime polynomials.
+Since all <span class="math inline">\(H_i\)</span> are polynomials, <span class="math inline">\(b\)</span> divides every <span class="math inline">\(h_i\)</span> and is therefore
+constant. Hence <span class="math inline">\(q\)</span> is a polynomial. The prescribed homogeneous degrees
+force <span class="math inline">\(q\)</span> to be a scalar. Consequently any nonzero solution is
+<span class="math inline">\(H_i=\lambda h_i\)</span> with <span class="math inline">\(\lambda\in\mathbf F_p^*\)</span>.</p>
+<p>The absence of a common projective zero implies that some <span class="math inline">\(H_j\)</span> is
+nonzero at <span class="math inline">\(e_0=[1:0:\cdots:0]\)</span>. Choose such a <span class="math inline">\(j\)</span> by reading the
+coefficient <span class="math inline">\(c\)</span> of <span class="math inline">\(x_0^{b_j}\)</span>. Dehomogenize at <span class="math inline">\(x_0=1\)</span> and write bars
+for the resulting polynomials. Then <span class="math inline">\(\bar f_j=\bar g&#39;\bar H_j\)</span>,
+where <span class="math inline">\(g&#39;=g/\lambda\)</span>.
+In the finite ring
+<span class="math display">\[A=\mathbf F_p[z_1,\ldots,z_N]/(z_1^p,\ldots,z_N^p)\]</span>
+we have <span class="math inline">\(\bar H_j^p=c^p\)</span> because all its nonconstant monomials vanish
+after taking <span class="math inline">\(p\)</span>th powers. Therefore
+<span class="math display">\[\begin{equation}
+ (\bar g&#39;)^{p-1}
+   =c^{-p}\bar f_j^{p-1}\bar H_j\quad\text{in }A.
+ \label{eq-cofactor-trunc}
+\end{equation}\]</span>
+The coefficient of <span class="math inline">\((z_1\cdots z_N)^{p-1}\)</span> on the left is the desired
+homogeneous coefficient: homogeneity of <span class="math inline">\(g&#39;\)</span> forces the missing
+<span class="math inline">\(x_0\)</span> exponent to be <span class="math inline">\(p-1\)</span>. Scaling by <span class="math inline">\(\lambda\)</span> does not change it
+over <span class="math inline">\(\mathbf F_p\)</span>, since <span class="math inline">\(\lambda^{p-1}=1\)</span>.</p>
+<p>Compute the right side by choosing an ordered <span class="math inline">\((p-1)\)</span>-tuple of terms
+of <span class="math inline">\(f_j\)</span> and one term of <span class="math inline">\(H_j\)</span>. Accept a choice precisely when the
+exponent sum in every coordinate <span class="math inline">\(x_1,\ldots,x_N\)</span> is <span class="math inline">\(p-1\)</span>; the
+<span class="math inline">\(x_0\)</span> exponent is ignored after dehomogenization. Multiply the sum by
+<span class="math inline">\(c^{-p}\)</span>. Equation <a href="#eq-cofactor-trunc" data-reference-type="eqref" data-reference="eq-cofactor-trunc">[eq-cofactor-trunc]</a> proves correctness.
+Since <span class="math inline">\(B\)</span> is fixed, <span class="math inline">\(U\leq s\binom{N+B}{B}\)</span> is polynomial in the input
+length, and so are the linear system and coefficient enumeration.
+This remains true with sparsely indexed coordinates: smoothness and
+<span class="math inline">\(\deg g=N+1&gt;1\)</span> force <span class="math inline">\(g\)</span> to involve every coordinate, since an omitted
+coordinate would give a singular vertex. Degrees in each coordinate
+add under multiplication, so every nonzero <span class="math inline">\(f_i=g h_i\)</span> also involves
+every coordinate. Hence <span class="math inline">\(N+1\)</span> is bounded by the displayed input length.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-cofactor-line"><h3>491.5 Lemma (Evaluation of a cofactor by univariate gcds)</h3><div class="stmt"><p>Suppose <span class="math inline">\(F_i=G H_i\in\mathbf F_p[z_1,\ldots,z_N]\)</span> and
+<span class="math inline">\((H_1,\ldots,H_s)=(1)\)</span>. Assume that a selected nonzero explicit sparse input
+<span class="math inline">\(F_j\)</span> has total degree at most <span class="math inline">\(D\)</span>. Over a finite extension <span class="math inline">\(K/\mathbf F_p\)</span>
+with <span class="math inline">\(|K|&gt;D\)</span>, one can choose <span class="math inline">\(a\in K^N\)</span> with <span class="math inline">\(F_j(a)\ne0\)</span> and
+construct an exact evaluation algorithm for
+<span class="math display">\[H_j(z)/H_j(a).\]</span>
+Each evaluation has bit cost polynomial in <span class="math inline">\(D\)</span>, the sparse bit length
+of all <span class="math inline">\(F_i\)</span>, and the explicit field representation. No numerical bound
+on the degrees of the other inputs is required.</p></div><details class="proof"><summary>Proof</summary><p>On the standard affine chart the projective coordinates are ordinary affine coordinates <span class="citation" data-cites="cof-stacks"></span>. Find <span class="math inline">\(a\)</span> by successively specializing the variables of the known sparse
+polynomial <span class="math inline">\(F_j\)</span>. At each stage the current polynomial is nonzero and
+has degree at most <span class="math inline">\(D\)</span> in the next variable. At most <span class="math inline">\(D\)</span> choices can
+make it the zero polynomial in the remaining variables: choose any
+nonzero coefficient polynomial in that variable to see this bound.
+Since <span class="math inline">\(|K|&gt;D\)</span>, testing any <span class="math inline">\(D+1\)</span> distinct field values and collecting
+equal sparse terms finds a specialization preserving nonzeroness.
+This takes polynomial work in <span class="math inline">\(D\)</span> and the explicit field representation.
+For the stated applications one may choose the least power of <span class="math inline">\(p\)</span>
+exceeding <span class="math inline">\(D\)</span>, so that <span class="math inline">\(|K|\leq p(D+1)\)</span>.</p>
+<p>For a query <span class="math inline">\(z\in K^N\)</span>, put <span class="math inline">\(v=z-a\)</span> and
+<span class="math display">\[q_i(t)=F_i(a+tv),\qquad G_v(t)=G(a+tv),\qquad
+ H_{i,v}(t)=H_i(a+tv).\]</span>
+The chosen <span class="math inline">\(q_j\)</span> is nonzero, has degree at most <span class="math inline">\(D\)</span>, and has
+<span class="math inline">\(q_j(0)\ne0\)</span>. The unit-ideal identity for the <span class="math inline">\(H_i\)</span> restricts to one
+for the <span class="math inline">\(H_{i,v}\)</span>, so
+<span class="math display">\[\gcd_i q_i(t)=G_v(t)\]</span>
+up to a nonzero constant. This holds for every query line, including
+lines on which degrees drop. Moreover <span class="math inline">\(G_v\)</span> is nonzero because
+<span class="math inline">\(G_v(0)H_{j,v}(0)=q_j(0)\ne0\)</span>.</p>
+<p>Construct <span class="math inline">\(q_j\)</span> as a dense univariate polynomial of degree at most
+<span class="math inline">\(D\)</span>. For every other input, compute <span class="math inline">\(r_i=q_i\bmod q_j\)</span> directly in
+<span class="math inline">\(K[t]/(q_j)\)</span>. A sparse monomial becomes a product of powers of the
+linear polynomials <span class="math inline">\(a_k+t v_k\)</span>; repeated squaring uses a number of
+operations polynomial in the binary exponent length, with all
+remainders of degree less than <span class="math inline">\(D\)</span>. Thus one never constructs the
+possibly enormous <span class="math inline">\(q_i\)</span>. Compute the monic polynomial
+<span class="math display">\[d_v=\gcd(q_j,r_1,\ldots,r_s).\]</span>
+There is a nonzero constant <span class="math inline">\(\lambda_v\)</span> with
+<span class="math inline">\(G_v=\lambda_v d_v\)</span>, and hence
+<span class="math display">\[Q_v=q_j/d_v=\lambda_v H_{j,v},\qquad
+ \frac{Q_v(1)}{Q_v(0)}=\frac{H_j(z)}{H_j(a)}.\]</span>
+The denominator is nonzero. If <span class="math inline">\(q_j\)</span> is constant, the same formula
+holds with monic gcd one. Univariate arithmetic and Euclidean gcds
+satisfy the claimed bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-prop-cofactor-short"><h3>491.6 Proposition (One multiple of bounded degree excess)</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and <span class="math inline">\(B\geq0\)</span>. Let a nonempty homogeneous sparse list over
+<span class="math inline">\(\mathbf F_p\)</span> have saturation <span class="math inline">\((g)\)</span>, where <span class="math inline">\(g\)</span> is a smooth geometrically
+integral anticanonical hypersurface equation in <span class="math inline">\(\mathbf P^N\)</span> of positive
+dimension. If at least one listed nonzero form satisfies
+<span class="math display">\[\deg f_j\leq N+1+B,\]</span>
+then its cofactor up to prime-field scale and the coherent Frobenius scalar are computable in deterministic
+polynomial bit time. The other input degrees may be arbitrarily large
+and binary-encoded. The same assertion holds when this degree bound
+is obtained after Lemma <a href="#lem-cofactor-preprocess" data-reference-type="ref" data-reference="lem-cofactor-preprocess">[lem-cofactor-preprocess]</a>, with cofactor output for the processed row.</p></div><details class="proof"><summary>Proof</summary><p>Write <span class="math inline">\(f_i=g h_i\)</span>. As in
+Proposition <a href="#prop-cofactor-bounded" data-reference-type="ref" data-reference="prop-cofactor-bounded">[prop-cofactor-bounded]</a>, saturation implies
+<span class="math inline">\(\mathfrak m^a\subset(h_i)\)</span> for some <span class="math inline">\(a\)</span>. Set <span class="math inline">\(x_0=1\)</span> and denote the
+resulting polynomials by <span class="math inline">\(F_i,G,H_i\)</span>. Then <span class="math inline">\((H_i)=(1)\)</span>.
+The selected cofactor has homogeneous degree
+<span class="math inline">\(b_j=\deg f_j-(N+1)\leq B\)</span>; its dehomogenization has total degree
+at most <span class="math inline">\(B\)</span>.</p>
+<p>Choose the least power <span class="math inline">\(q\)</span> of <span class="math inline">\(p\)</span> exceeding <span class="math inline">\(N+1+B\)</span> and work over
+an explicit <span class="math inline">\(K=\mathbb F_q\)</span>. Its extension degree is <span class="math inline">\(O(\log(N+B+2))\)</span>,
+and even exhaustive search for an irreducible defining polynomial
+has polynomial cost at fixed <span class="math inline">\(p,B\)</span>. Lemma <a href="#lem-cofactor-line" data-reference-type="ref" data-reference="lem-cofactor-line">[lem-cofactor-line]</a>
+finds <span class="math inline">\(a\)</span> with <span class="math inline">\(F_j(a)\ne0\)</span> and evaluates <span class="math inline">\(H_j/H_j(a)\)</span> at any point.</p>
+<p>We recall a deterministic interpolation procedure to keep the degree
+bound explicit. Choose <span class="math inline">\(B+1\)</span> distinct elements
+<span class="math inline">\(u_0,\ldots,u_B\in K\)</span>. For every multi-index <span class="math inline">\(\alpha\in\mathbb N^N\)</span>
+with <span class="math inline">\(|\alpha|\leq B\)</span>, query the polynomial at
+<span class="math inline">\((u_{\alpha_1},\ldots,u_{\alpha_N})\)</span>.
+Use the Newton basis
+<span class="math display">\[P_\beta(z)=\prod_{i=1}^N\prod_{k=0}^{\beta_i-1}(z_i-u_k),
+ \qquad |\beta|\leq B.\]</span>
+Ordered by total degree, its evaluation matrix on these points is
+triangular: <span class="math inline">\(P_\beta(u_\alpha)=0\)</span> if some <span class="math inline">\(\beta_i&gt;\alpha_i\)</span>,
+and its diagonal entries are nonzero. There are
+<span class="math inline">\(\binom{N+B}{B}\)</span> basis elements. Solve this system and expand the
+basis elements, each of which has at most <span class="math inline">\(2^B\)</span> monomials.
+Homogenize to the known degree <span class="math inline">\(b_j\)</span>. Dividing by one nonzero
+coefficient produces a homogeneous <span class="math inline">\(H\in\mathbf F_p[x_0,\ldots,x_N]\)</span>:
+indeed it is the true <span class="math inline">\(h_j\)</span> divided by the corresponding original
+<span class="math inline">\(\mathbf F_p\)</span> coefficient. Thus <span class="math inline">\(f_j=g&#39;H\)</span>, where <span class="math inline">\(g&#39;\)</span> differs from <span class="math inline">\(g\)</span> by
+a nonzero <span class="math inline">\(\mathbf F_p\)</span> scalar.</p>
+<p>It remains to compute the scalar without expanding a translated input.
+Put <span class="math inline">\(c=H(1,a)\ne0\)</span>. In the ring
+<span class="math inline">\(K[z_1,\ldots,z_N]/(z_1^p,\ldots,z_N^p)\)</span>,
+<span class="math display">\[g&#39;(1,a+z)^{p-1}
+   =c^{-p}F_j(a+z)^{p-1}H(1,a+z).\]</span>
+The homogeneous coordinate transformation
+<span class="math inline">\(x_i\mapsto x_i+a_i x_0\)</span> has determinant one and preserves the Hasse
+coefficient. To verify this directly, the top-degree line of
+<span class="math inline">\(K[x_0,\ldots,x_N]/(x_0^p,\ldots,x_N^p)\)</span> is spanned by
+<span class="math inline">\((x_0\cdots x_N)^{p-1}\)</span>, and a linear transformation <span class="math inline">\(A\)</span> acts on it
+by <span class="math inline">\(\det(A)^{p-1}\)</span>. This identity holds for diagonal matrices,
+permutations and elementary shears, which generate the general linear
+group. It therefore holds over <span class="math inline">\(K\)</span>, and our shear has factor one.
+Homogeneity of <span class="math inline">\(g&#39;\)</span> then identifies the desired scalar with the
+coefficient of <span class="math inline">\((z_1\cdots z_N)^{p-1}\)</span> in the displayed identity.</p>
+<p>Choose an ordered <span class="math inline">\((p-1)\)</span>-tuple of terms of <span class="math inline">\(f_j\)</span> and one term of
+<span class="math inline">\(H\)</span>, and let <span class="math inline">\(e_i\)</span> be the resulting exponent sum in <span class="math inline">\(x_i\)</span> for
+<span class="math inline">\(i\geq1\)</span>. After the affine translation its contribution to the target,
+in addition to its coefficient, is
+<span class="math display">\[\prod_{i=1}^N\binom{e_i}{p-1}a_i^{\,e_i-p+1},\]</span>
+with contribution zero if any <span class="math inline">\(e_i&lt;p-1\)</span>. Sum these contributions and
+multiply by <span class="math inline">\(c^{-p}\)</span>. This uses at most
+<span class="math inline">\(t_j^{p-1}\binom{N+B}{B}\)</span> choices. It neither expands <span class="math inline">\(g&#39;\)</span> nor the
+translated <span class="math inline">\(f_j\)</span>. The final scalar belongs to <span class="math inline">\(\mathbf F_p\)</span>, and replacing
+<span class="math inline">\(g\)</span> by <span class="math inline">\(g&#39;\)</span> leaves it unchanged because their scaling ratio has
+<span class="math inline">\((p-1)\)</span>st power one. All steps have polynomial sparse-bit cost.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0491/index.html#e-vol-iii-a-motives-prop-cofactor-bounded">491.4</a>, <a href="../0491/index.html#e-vol-iii-a-motives-lem-cofactor-line">491.5</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-cofactor-interpolation"><h3>491.7 Lemma (Sparse interpolation with numerical degree bounds)</h3><div class="stmt"><p>Let <span class="math inline">\(P\in K[z_1,\ldots,z_n]\)</span> have total degree at most <span class="math inline">\(b\)</span> and at
+most <span class="math inline">\(R\)</span> nonzero terms. Given exact evaluations over a sufficiently
+large explicit extension of <span class="math inline">\(K\)</span>, its sparse list can be recovered
+deterministically using <span class="math inline">\(\operatorname{poly}(n,b,R)\)</span> evaluations and
+field operations. A field cardinality greater than a polynomial threshold in
+<span class="math inline">\(n,b,R\)</span> suffices. This assertion holds in every characteristic.</p></div><details class="proof"><summary>Proof</summary><p>The zero-variable or degree-zero cases are immediate. Assume
+<span class="math inline">\(n,b,R\geq1\)</span>, put <span class="math inline">\(m=(n-1)\binom R2+1\)</span>, and choose an ordinary
+integer prime <span class="math inline">\(\ell&gt;\max(b,m)\)</span> of polynomial size. For
+<span class="math inline">\(t=0,\ldots,m-1\)</span> define integer weights
+<span class="math display">\[w_k(t)=t^{k-1}\bmod\ell\in\{0,\ldots,\ell-1\}
+ \qquad(1\leq k\leq n).\]</span>
+For two different exponent vectors <span class="math inline">\(\alpha,\beta\)</span> of total degree
+at most <span class="math inline">\(b\)</span>, the polynomial
+<span class="math display">\[\sum_{k=1}^n(\alpha_k-\beta_k)T^{k-1}\in\mathbb F_\ell[T]\]</span>
+is nonzero, since <span class="math inline">\(\ell&gt;b\)</span>, and has at most <span class="math inline">\(n-1\)</span> roots. Fewer than
+<span class="math inline">\(m\)</span> values of <span class="math inline">\(t\)</span> can therefore cause a collision for any pair of
+monomials in the support of <span class="math inline">\(P\)</span>. For at least one tested <span class="math inline">\(t\)</span>, the
+integer weights <span class="math inline">\(\sum_k\alpha_k w_k(t)\)</span> are distinct on that support.
+The auxiliary prime <span class="math inline">\(\ell\)</span> is unrelated to the characteristic of <span class="math inline">\(K\)</span>.</p>
+<p>Each univariate image
+<span class="math inline">\(P(y^{w_1(t)},\ldots,y^{w_n(t)})\)</span> has degree at most
+<span class="math inline">\(D=b(\ell-1)\)</span>. Interpolate all these images over a field with more
+than <span class="math inline">\(D\)</span> elements and choose an image with the largest number of
+nonzero terms. A substitution cannot increase the term count, and
+one tested substitution separates the whole support. Thus a maximizing
+choice is itself collision-free, even when other choices exhibit
+coefficient cancellation. If every image is zero, then <span class="math inline">\(P=0\)</span>.</p>
+<p>Fix a maximizing weight vector <span class="math inline">\(w\)</span>. For each coordinate <span class="math inline">\(k\)</span>,
+interpolate the bivariate polynomial
+<span class="math display">\[P(y^{w_1},\ldots,y^{w_{k-1}},u y^{w_k},
+                 y^{w_{k+1}},\ldots,y^{w_n}).\]</span>
+Its degrees in <span class="math inline">\(y,u\)</span> are at most <span class="math inline">\(D,b\)</span>. For every distinct label
+<span class="math inline">\(e=\sum_i\alpha_iw_i\)</span>, the coefficient of <span class="math inline">\(y^e\)</span> is exactly
+<span class="math inline">\(c_\alpha u^{\alpha_k}\)</span>. It reveals <span class="math inline">\(\alpha_k\)</span> and <span class="math inline">\(c_\alpha\)</span>.
+Reading these coefficients for all <span class="math inline">\(k\)</span> recovers every exponent vector.
+Ordinary univariate and bivariate interpolation uses at most
+<span class="math inline">\(m(D+1)+n(D+1)(b+1)\)</span> evaluations, a polynomial bound.
+The proof uses no fixed scalar whose powers might collide in small
+characteristic. At fixed <span class="math inline">\(p\)</span>, a common extension of <span class="math inline">\(\mathbf F_p\)</span> with the
+required polynomial cardinality can be constructed deterministically
+in polynomial time by searching its polynomially many monic candidate
+defining polynomials and testing irreducibility.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-cor-cofactor-unspecified"><h3>491.8 Corollary (An unspecified sparse cofactor)</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and let the principal saturation presentation satisfy the
+geometric hypotheses of Proposition <a href="#prop-cofactor-short" data-reference-type="ref" data-reference="prop-cofactor-short">[prop-cofactor-short]</a>. Suppose
+that some nonzero residual cofactor, whose index is not supplied, has total
+degree at most <span class="math inline">\(b\)</span> and at most <span class="math inline">\(R\)</span> nonzero terms. Given these bounds
+and <span class="math inline">\(0&lt;\epsilon&lt;1\)</span>, there is a Monte Carlo algorithm returning the
+coherent scalar correctly with probability at least <span class="math inline">\(1-\epsilon\)</span>.
+Every run has bit cost
+<span class="math inline">\(\operatorname{poly}_p(L,N+b,R,\log(1/\epsilon))\)</span>.
+The other cofactor degrees are unrestricted binary integers.
+The bounds may be imposed after Lemma <a href="#lem-cofactor-preprocess" data-reference-type="ref" data-reference="lem-cofactor-preprocess">[lem-cofactor-preprocess]</a>.</p></div><details class="proof"><summary>Proof</summary><p>Discard zero input rows. Try every remaining row whose displayed degree satisfies
+<span class="math inline">\(0\leq b_i:=\deg f_i-(N+1)\leq b\)</span>. There is a promised good row
+among them. If <span class="math inline">\(b=0\)</span>, any such row gives the deterministic computation
+of Proposition <a href="#prop-cofactor-short" data-reference-type="ref" data-reference="prop-cofactor-short">[prop-cofactor-short]</a>, so assume <span class="math inline">\(b\geq1\)</span>.
+Choose a common explicit extension <span class="math inline">\(K/\mathbf F_p\)</span> large enough for
+Lemma <a href="#lem-cofactor-interpolation" data-reference-type="ref" data-reference="lem-cofactor-interpolation">[lem-cofactor-interpolation]</a>, with <span class="math inline">\(|K|&gt;N+1+b\)</span> and
+<span class="math inline">\(|K|&gt;4b\)</span>. Its cardinality is polynomial in <span class="math inline">\(N+b,R\)</span>.
+For each eligible <span class="math inline">\(i\)</span>, Lemma <a href="#lem-cofactor-line" data-reference-type="ref" data-reference="lem-cofactor-line">[lem-cofactor-line]</a> constructs the
+exact evaluation oracle for
+<span class="math inline">\(P_i(z)=h_i(1,z)/h_i(1,a_i)\)</span>, where <span class="math inline">\(f_i(1,a_i)\ne0\)</span>.
+The polynomial <span class="math inline">\(P_i\)</span> has total degree at most <span class="math inline">\(b_i\)</span>, even if it has
+more than <span class="math inline">\(R\)</span> terms.</p>
+<p>Run the explicit interpolation procedure with parameters <span class="math inline">\(b_i,R\)</span>.
+Its fixed finite lists of univariate and bivariate evaluations have
+the stated polynomial bound without a sparsity promise. Reject a
+row if an image has more than <span class="math inline">\(R\)</span> terms, if a labelled bivariate
+coefficient is not a single monomial with consistent coefficient, or
+if the resulting candidate <span class="math inline">\(C_i\)</span> has more than <span class="math inline">\(R\)</span> terms or degree
+greater than <span class="math inline">\(b_i\)</span>. Also require <span class="math inline">\(C_i(a_i)=1\)</span>. A promised good row
+returns its exact <span class="math inline">\(P_i\)</span> and passes every such check.</p>
+<p>For a candidate, compare its evaluations with the oracle at
+<span class="math display">\[k=\left\lceil\log_2(s/\epsilon)\right\rceil\]</span>
+fresh independent random points, where <span class="math inline">\(s\)</span> is the number of input
+rows. If <span class="math inline">\(C_i\ne P_i\)</span>, their difference is a nonzero polynomial of
+degree at most <span class="math inline">\(b\)</span>. For uniform coordinates its probability of
+vanishing is at most <span class="math inline">\(b/|K|\)</span>. A bounded-bit implementation also
+suffices: identify the field elements with <span class="math inline">\(0,\ldots,|K|-1\)</span>, choose
+<span class="math inline">\(\lceil\log_2|K|\rceil\)</span> random bits, and reduce the resulting integer
+modulo <span class="math inline">\(|K|\)</span> to select an element. Each value has probability at most
+<span class="math inline">\(2/|K|\)</span>. For independent coordinates with maximum point mass <span class="math inline">\(\mu\)</span>,
+the root bound is <span class="math inline">\(b\mu\)</span>: induct on the variables, separating failure
+of the leading coefficient from the roots of each remaining univariate
+specialization. It therefore gives vanishing probability
+at most <span class="math inline">\(2b/|K|&lt;1/2\)</span>. Thus an incorrect candidate passes all comparisons
+with probability at most <span class="math inline">\(2^{-k}\)</span>, and a union bound over the rows
+bounds any false acceptance by <span class="math inline">\(\epsilon\)</span>.</p>
+<p>For an accepted candidate, homogenize to degree <span class="math inline">\(b_i\)</span>, normalize a
+nonzero coefficient, and require that every normalized coefficient
+belongs to <span class="math inline">\(\mathbf F_p\)</span>. The condition at <span class="math inline">\(a_i\)</span> ensures that the translated
+quotient calculation has a nonzero denominator. Compute the scalar
+as in Proposition <a href="#prop-cofactor-short" data-reference-type="ref" data-reference="prop-cofactor-short">[prop-cofactor-short]</a>, reject the row if this value
+does not belong to <span class="math inline">\(\mathbf F_p\)</span>, and otherwise return it. The good row is always
+accepted. Outside the false-acceptance event, the first accepted row
+is its true normalized cofactor, so the returned scalar is correct.
+All queries, checks, and random-bit counts satisfy the displayed bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0491/index.html#e-vol-iii-a-motives-prop-cofactor-short">491.6</a>, <a href="../0491/index.html#e-vol-iii-a-motives-lem-cofactor-interpolation">491.7</a>, <a href="../0491/index.html#e-vol-iii-a-motives-lem-cofactor-line">491.5</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-cor-cofactor-tuple"><h3>491.9 Corollary (Explicit recovery under degree and support bounds)</h3><div class="stmt"><p>If valid degree and support bounds <span class="math inline">\(b,R\)</span> apply to every cofactor,
+the entire cofactor tuple is recoverable, up to one common nonzero
+<span class="math inline">\(\mathbf F_p\)</span> scalar, in <span class="math inline">\(\operatorname{poly}_p(L,N+b,R)\)</span> bit time.</p></div><details class="proof"><summary>Proof</summary><p>Discard zero input forms, whose cofactors are zero, and renumber the
+remaining forms. Apply Theorem <a href="#thm-cofactor-designated" data-reference-type="ref" data-reference="thm-cofactor-designated">[thm-cofactor-designated]</a> to every
+remaining index. Its outputs
+are <span class="math inline">\(H_i=\lambda_i h_i\)</span> with <span class="math inline">\(\lambda_i\in\mathbf F_p^*\)</span>.
+For each <span class="math inline">\(i\)</span>, the sparse products <span class="math inline">\(f_1H_i\)</span> and <span class="math inline">\(f_iH_1\)</span> are nonzero
+constant multiples. Reading and checking their coefficient ratio
+allows one to rescale <span class="math inline">\(H_i\)</span> so that <span class="math inline">\(f_1H_i=f_iH_1\)</span>.
+All components then have the same normalization.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0491/index.html#e-vol-iii-a-motives-thm-cofactor-designated">491.1</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-cofactor-coordinate"><h3>491.10 Lemma (Coordinate degrees forced by smoothness)</h3><div class="stmt"><p>Let a homogeneous polynomial <span class="math inline">\(g\)</span> of degree <span class="math inline">\(\delta&gt;1\)</span> define a smooth
+hypersurface in <span class="math inline">\(\mathbf P^N\)</span> over a field. Then
+<span class="math display">\[\delta-1\leq\deg_{x_j}g\leq\delta\qquad(0\leq j\leq N).\]</span>
+For every nonzero polynomial <span class="math inline">\(h\)</span>, one has
+<span class="math inline">\(\deg_{x_j}(gh)=\deg_{x_j}g+\deg_{x_j}h\)</span>.
+Consequently a fixed individual-degree bound <span class="math inline">\(D\)</span> on even one nonzero
+multiple of a smooth anticanonical equation forces <span class="math inline">\(N\leq D\)</span>.
+If all the cofactors of a principal saturation presentation have
+individual degrees at most <span class="math inline">\(b\)</span>, then for each coordinate point some
+cofactor has total degree at most <span class="math inline">\(b\)</span> and is nonzero at that point.</p></div><details class="proof"><summary>Proof</summary><p>At <span class="math inline">\(e_j\)</span>, either the coefficient of <span class="math inline">\(x_j^\delta\)</span> is nonzero, or
+<span class="math inline">\(e_j\)</span> lies on the hypersurface. In the second case smoothness requires
+some nonzero first derivative there, which can only be supplied by a
+monomial <span class="math inline">\(x_j^{\delta-1}x_k\)</span>, <span class="math inline">\(k\ne j\)</span>. This proves the lower bound.
+The degree identity follows by treating the polynomials as univariate
+in <span class="math inline">\(x_j\)</span> over the domain generated by the other variables. For the
+last assertion, the cofactors have no common projective zero. A
+homogeneous cofactor nonzero at <span class="math inline">\(e_j\)</span> contains a pure power
+<span class="math inline">\(x_j^{\deg h_i}\)</span>; its exponent is at most <span class="math inline">\(b\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-cor-cofactor-individual-scalar"><h3>491.11 Corollary (Polynomial scalar computation from bounded individual degrees)</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and <span class="math inline">\(b\)</span>. For the smooth principal saturation problem, if every
+cofactor has individual degrees at most <span class="math inline">\(b\)</span>, then the coherent scalar
+is computable in deterministic polynomial bit time. The same holds
+if, after Lemma <a href="#lem-cofactor-preprocess" data-reference-type="ref" data-reference="lem-cofactor-preprocess">[lem-cofactor-preprocess]</a>, every input has individual
+degrees at most <span class="math inline">\(N+b\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Some cofactor is nonzero at <span class="math inline">\(e_0\)</span>, so
+Lemma <a href="#lem-cofactor-coordinate" data-reference-type="ref" data-reference="lem-cofactor-coordinate">[lem-cofactor-coordinate]</a> bounds its total degree by <span class="math inline">\(b\)</span>.
+Proposition <a href="#prop-cofactor-short" data-reference-type="ref" data-reference="prop-cofactor-short">[prop-cofactor-short]</a> applies to the corresponding input.
+The stated input bound implies the cofactor bound by the same lemma.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0491/index.html#e-vol-iii-a-motives-lem-cofactor-coordinate">491.10</a>, <a href="../0491/index.html#e-vol-iii-a-motives-prop-cofactor-short">491.6</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-prop-cofactor-support"><h3>491.12 Proposition (A support bound from a smooth divisor)</h3><div class="stmt"><p>Let <span class="math inline">\(k\)</span> be any field. Suppose that a homogeneous polynomial <span class="math inline">\(g\)</span> of degree <span class="math inline">\(\delta&gt;1\)</span> defines a smooth hypersurface in <span class="math inline">\(\mathbf P^N_k\)</span>. Let <span class="math inline">\(h\)</span> be a nonzero homogeneous polynomial of individual degrees at most <span class="math inline">\(b\)</span>. If <span class="math inline">\(f=gh\)</span> has <span class="math inline">\(T\)</span> terms, then
+<span class="math display">\[|\operatorname{supp}h|\ \le\ (b+1)(\delta+b+1)T\binom{N+2b}{2b}.\]</span>
+Here <span class="math inline">\(\operatorname{supp}h\)</span> denotes the exponent vectors of its nonzero monomials.</p></div><details class="proof"><summary>Proof</summary><p>At <span class="math inline">\(e_0=[1:0:\cdots:0]\)</span> either <span class="math inline">\(g(e_0)\ne0\)</span>, or <span class="math inline">\(e_0\)</span> lies on the smooth hypersurface. In the second case the affine polynomial <span class="math inline">\(g(1,x_1,\ldots,x_N)\)</span> has a nonzero first derivative there, in some coordinate <span class="math inline">\(x_j\)</span>. Its restriction to that coordinate axis is therefore not identically zero. In either case, over the algebraic closure there are an index <span class="math inline">\(j&gt;0\)</span> and a scalar <span class="math inline">\(t\)</span> such that <span class="math inline">\(g(e_0+t e_j)\ne0\)</span>. A finite extension of cardinality greater than <span class="math inline">\(\delta\)</span> suffices over a finite field. This choice is only used to bound support; an algorithm does not need access to <span class="math inline">\(g\)</span> to choose it.</p>
+<p>In all three polynomials replace <span class="math inline">\(x_j\)</span> by <span class="math inline">\(x_j+t x_0\)</span> and write <span class="math inline">\(g&#39;,h&#39;,f&#39;\)</span> for the results. The coefficient of <span class="math inline">\(x_0^\delta\)</span> in <span class="math inline">\(g&#39;\)</span> is <span class="math inline">\(c=g(e_0+t e_j)\ne0\)</span>. The exponent of <span class="math inline">\(x_j\)</span> in every term of <span class="math inline">\(f\)</span> is at most <span class="math inline">\(\delta+b\)</span>, so
+<span class="math inline">\(|\operatorname{supp}f&#39;|\le(\delta+b+1)T\)</span>. Also <span class="math inline">\(m=\deg_{x_0}h&#39;\le 2b\)</span> and <span class="math inline">\(\deg_{x_j}h&#39;\le b\)</span>. Vanishing binomial coefficients in positive characteristic only decrease these bounds.</p>
+<p>We use the truncated-division principle of Bisht and Volkovich <span class="citation" data-cites="cof-bv"></span>, with the following support count for a homogeneous divisor. For a nonzero polynomial <span class="math inline">\(P\)</span> in <span class="math inline">\(x_0\)</span> with coefficients in <span class="math inline">\(k&#39;[x_1,\ldots,x_N]\)</span>, where <span class="math inline">\(k&#39;\)</span> contains <span class="math inline">\(t\)</span>, put <span class="math inline">\(P^*(u)=u^{\deg_{x_0}P}P(1/u)\)</span>. This is multiplicative, because degrees in <span class="math inline">\(x_0\)</span> add over a domain, and preserves the term count. Write
+<span class="math display">\[(g&#39;)^*=c+\sum_{\ell=1}^\delta A_\ell u^\ell.\]</span>
+Homogeneity gives <span class="math inline">\(\deg A_\ell=\ell\)</span> whenever <span class="math inline">\(A_\ell\ne0\)</span>. Its inverse modulo <span class="math inline">\(u^{m+1}\)</span> has coefficients <span class="math inline">\(B_0=c^{-1}\)</span> and
+<span class="math inline">\(B_\ell=-c^{-1}\sum_{i=1}^{\min(\ell,\delta)}A_i B_{\ell-i}\)</span>.
+Thus <span class="math inline">\(B_\ell\)</span> is zero or homogeneous of degree <span class="math inline">\(\ell\)</span>. The sum of the numbers of possible monomials in these coefficients through order <span class="math inline">\(m\)</span> is <span class="math inline">\(\binom{N+m}{m}\)</span>. Since <span class="math inline">\((h&#39;)^*\)</span> has degree at most <span class="math inline">\(m\)</span> in <span class="math inline">\(u\)</span>, it is exactly the degree-<span class="math inline">\(m\)</span> truncation of <span class="math inline">\((f&#39;)^*\sum_{\ell=0}^mB_\ell u^\ell\)</span>. Multiplication gives at most the product of the two term counts and truncation does not increase it. Reversing and then undoing the shear gives the required bound: undoing the shear expands each remaining term by at most <span class="math inline">\(b+1\)</span>, since <span class="math inline">\(\deg_{x_j}h&#39;\le b\)</span>. Field extension has not changed the support of the original polynomial.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-cofactor-ratio"><h3>491.13 Lemma (Rational cofactor oracle)</h3><div class="stmt"><p>Let <span class="math inline">\(f_i=g h_i\)</span> be a homogeneous principal saturation presentation as
+in Proposition <a href="#prop-cofactor-bounded" data-reference-type="ref" data-reference="prop-cofactor-bounded">[prop-cofactor-bounded]</a>, with no bound on cofactor
+degrees. Dehomogenize at <span class="math inline">\(x_0=1\)</span>, writing <span class="math inline">\(F_i,G,H_i\)</span> for the resulting
+polynomials. From the sparse input one can simulate, over any explicit
+finite extension of <span class="math inline">\(\mathbf F_p\)</span>, simultaneous evaluation of
+<span class="math display">\[H_1/H_j,\ldots,H_s/H_j\]</span>
+at any query point, returning a pole symbol exactly when <span class="math inline">\(H_j=0\)</span>.
+Each query has polynomial bit cost in the input length and extension
+representation. One can also choose <span class="math inline">\(j\)</span> for which <span class="math inline">\(H_j(0)\ne0\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The <span class="math inline">\(H_i\)</span> generate the unit ideal: a power of the irrelevant ideal
+lies in <span class="math inline">\((h_i)\)</span>, and dehomogenizing its power of <span class="math inline">\(x_0\)</span> gives <span class="math inline">\(1\)</span>.
+If some <span class="math inline">\(F_i(a)\)</span> is nonzero, then <span class="math inline">\(G(a)\ne0\)</span>. In that case
+<span class="math inline">\(H_j(a)\ne0\)</span> precisely when <span class="math inline">\(F_j(a)\ne0\)</span>, and the ordinary ratios
+<span class="math inline">\(F_i(a)/F_j(a)\)</span> give the required answers.</p>
+<p>If all <span class="math inline">\(F_i(a)\)</span> vanish, then <span class="math inline">\(G(a)=0\)</span>, since the <span class="math inline">\(H_i(a)\)</span> do not all
+vanish. Smoothness of the affine hypersurface gives
+<span class="math inline">\(\nabla G(a)\ne0\)</span>, and differentiation gives
+<span class="math display">\[\nabla F_i(a)=H_i(a)\nabla G(a).\]</span>
+Hence <span class="math inline">\(H_j(a)=0\)</span> exactly when <span class="math inline">\(\nabla F_j(a)=0\)</span>. Otherwise choose
+<span class="math inline">\(k\)</span> with <span class="math inline">\(\partial_kF_j(a)\ne0\)</span> and return
+<span class="math inline">\(\partial_kF_i(a)/\partial_kF_j(a)\)</span> for each <span class="math inline">\(i\)</span>.
+This is also a deterministic way to select a denominator nonzero at
+<span class="math inline">\(a=0\)</span>: choose a nonzero <span class="math inline">\(F_j(0)\)</span> if one exists, and otherwise choose a
+nonzero gradient. Such a <span class="math inline">\(j\)</span> exists by the preceding argument.
+Sparse polynomials and their first derivatives are evaluated by binary
+exponentiation, so binary exponents cause no additional degree factor.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

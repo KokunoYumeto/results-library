@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computing formal height in polynomial space after Batubara, Garzella and Pan | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebraic-geometry/index.html">Algebraic geometry</a> › <a href="../../p/q-area-motives-periods/index.html">Motives, periods and transcendence</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 419. Computing formal height in polynomial space after Batubara, Garzella and Pan</h2>
+<p class="meta">Area: <a href="../../p/q-area-motives-periods/index.html">Motives, periods and transcendence</a>. 11 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
+<section class="unit" id="e-vol-iii-a-motives-thm-hs-space"><h3>419.1 Theorem (Full formal height)</h3><div class="stmt"><p>For every fixed prime <span class="math inline">\(p\)</span>, there is a deterministic algorithm with
+the following property. On a division-free acyclic circuit of complete
+binary length <span class="math inline">\(L\)</span> promised to compute a homogeneous degree-<span class="math inline">\(d\)</span> form
+in <span class="math inline">\(d\ge3\)</span> variables defining a smooth geometrically connected
+hypersurface in <span class="math inline">\(\mathbf P^{d-1}_{\mathbf F_p}\)</span>, it outputs <span class="math inline">\(h(X)\)</span> in binary or the
+symbol <span class="math inline">\(\infty\)</span>, using
+<span class="math display">\[O_p\bigl(L^2\log(L+2)\bigr)\]</span>
+working bits. Every finite height satisfies
+<span class="math display">\[\begin{equation}
+             1\le h(X)\le B:=\binom{pd-1}{d-1}.
+\end{equation}\]</span>
+The algorithm halts on every syntactically valid circuit input and
+may have arbitrary output outside the promise. Consequently
+<span class="math inline">\(h(X)=\infty\)</span>, <span class="math inline">\(h(X)=r\)</span> and <span class="math inline">\(h(X)\ge r\)</span> are decidable in polynomial
+space on the promise, with a positive queried integer <span class="math inline">\(r\)</span> in binary
+and its encoding included in the query input length. If both <span class="math inline">\(p\)</span> and
+<span class="math inline">\(d\)</span> are fixed, the full height is computable in deterministic
+polynomial time in <span class="math inline">\(L\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Make the elementary size rejections following
+Lemma <a href="#lem-hs-variable-bound" data-reference-type="ref" data-reference="lem-hs-variable-bound">[lem-hs-variable-bound]</a>, and compute <span class="math inline">\(B\)</span>. If <span class="math inline">\(B\le L\)</span>,
+use the dense branch constructed in
+Proposition <a href="#prop-hs-fixed-dimension" data-reference-type="ref" data-reference="prop-hs-fixed-dimension">[prop-hs-fixed-dimension]</a>, which satisfies the same
+space bound. Otherwise use the following entrywise branch. For
+<span class="math inline">\(j=0,\ldots,B-1\)</span>, compute
+<span class="math display">\[\begin{equation}
+\label{eq-hs-target-evaluation}
+             a_j=\sum_{|\beta|=D}P(j,\tau,\beta)c_\beta
+\end{equation}\]</span>
+one summand at a time, using Lemmas <a href="#lem-hs-coefficient" data-reference-type="ref" data-reference="lem-hs-coefficient">[lem-hs-coefficient]</a> and
+<a href="#lem-hs-power" data-reference-type="ref" data-reference="lem-hs-power">[lem-hs-power]</a>. At the first nonzero value, output <span class="math inline">\(j+1\)</span>.
+If all <span class="math inline">\(B\)</span> values vanish, output <span class="math inline">\(\infty\)</span>. Proposition
+<a href="#prop-hs-criterion" data-reference-type="ref" data-reference="prop-hs-criterion">[prop-hs-criterion]</a> identifies the output with the height on
+the promise, and Proposition <a href="#prop-hs-stopping" data-reference-type="ref" data-reference="prop-hs-stopping">[prop-hs-stopping]</a> proves both
+finite stopping and <a href="#eq-hs-height-bound" data-reference-type="eqref" data-reference="eq-hs-height-bound">[eq-hs-height-bound]</a>.</p>
+<p>The outer counters and the vector <span class="math inline">\(\tau\)</span> require
+<span class="math inline">\(O_p(d\log(d+2))\)</span> additional bits. Combining the coefficient and
+power stacks gives
+<span class="math display">\[O_p\bigl(Ld\log(d+2)+L\log(L+2)+d^2\log(d+2)\bigr).\]</span>
+By Lemma <a href="#lem-hs-variable-bound" data-reference-type="ref" data-reference="lem-hs-variable-bound">[lem-hs-variable-bound]</a>, <span class="math inline">\(d=O(L)\)</span> after the initial
+rejections, so this is <span class="math inline">\(O_p(L^2\log(L+2))\)</span>. The finite answer has
+<span class="math inline">\(O_p(d)\)</span> bits. The entrywise branch never stores all <span class="math inline">\(B\)</span>
+coefficients of a vector.</p>
+<p>On an off-promise input passing the size checks, let <span class="math inline">\(g\)</span> mean the
+degree-<span class="math inline">\(D\)</span> homogeneous component of the circuit polynomial
+<span class="math inline">\(F^{p-1}\)</span>. Use its coefficients to define the same finite procedure.
+All loops have explicit finite endpoints, coefficient recursion
+follows an acyclic graph, and matrix-power recursion strictly
+decreases the positive exponent. Thus it halts on every syntactically
+valid input without deciding smoothness or homogeneity.</p>
+<p>For a binary queried positive integer <span class="math inline">\(r\)</span>, first compare it with
+<span class="math inline">\(B\)</span>. If <span class="math inline">\(r&gt;B\)</span>, no finite output can equal <span class="math inline">\(r\)</span>, and <span class="math inline">\(h\ge r\)</span> holds
+exactly for output <span class="math inline">\(\infty\)</span>. If <span class="math inline">\(r\le B\)</span>, compare the computed
+output with <span class="math inline">\(r\)</span>, ordering <span class="math inline">\(\infty\)</span> above the finite integers.
+These operations use polynomial space in the complete query length.
+They also decide whether the output is <span class="math inline">\(\infty\)</span>, proving the three
+decision assertions. The fixed-dimensional time assertion is proved
+in Proposition <a href="#prop-hs-fixed-dimension" data-reference-type="ref" data-reference="prop-hs-fixed-dimension">[prop-hs-fixed-dimension]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0419/index.html#e-vol-iii-a-motives-lem-hs-variable-bound">419.4</a>, <a href="../0419/index.html#e-vol-iii-a-motives-prop-hs-fixed-dimension">419.9</a>, <a href="../0419/index.html#e-vol-iii-a-motives-lem-hs-coefficient">419.5</a>, <a href="../0419/index.html#e-vol-iii-a-motives-lem-hs-power">419.7</a>, <a href="../0419/index.html#e-vol-iii-a-motives-prop-hs-stopping">419.3</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-hs-representative"><h3>419.2 Lemma (Compatibility of representatives)</h3><div class="stmt"><p>Replacing <span class="math inline">\(\Delta\)</span> by a homogeneous representative
+<span class="math inline">\(\Delta+H^p\)</span> of the same class modulo Frobenius images preserves the
+first nonzero index of <span class="math inline">\(\ell(T^jg)\)</span> and preserves its vanishing for
+all <span class="math inline">\(j\)</span>. The divided polynomial formed from collected monomials in
+<a href="#eq-hs-delta" data-reference-type="eqref" data-reference="eq-hs-delta">[eq-hs-delta]</a> represents the class obtained by first grouping
+monomials according to their exponent residues modulo <span class="math inline">\(p\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>For the second assertion, partition the integer monomials of <span class="math inline">\(G\)</span>
+by <span class="math inline">\(\beta\bmod p\)</span>, and let <span class="math inline">\(G_r\)</span> be their sum in a residue class
+<span class="math inline">\(r\in\{0,\ldots,p-1\}^d\)</span>. The identity
+<span class="math display">\[\frac{G^p-\sum_\beta(\widehat c_\beta x^\beta)^p}{p}
+ =\frac{G^p-\sum_rG_r^p}{p}
+  +\sum_r\frac{G_r^p-\sum_{\beta\equiv r}
+                          (\widehat c_\beta x^\beta)^p}{p}\]</span>
+holds over <span class="math inline">\(\mathbf Z\)</span>. Every exponent in a summand of the last sum is
+divisible by <span class="math inline">\(p\)</span>: it is a sum of <span class="math inline">\(p\)</span> exponent vectors with the same
+residue <span class="math inline">\(r\)</span>. After reduction modulo <span class="math inline">\(p\)</span>, that sum is a <span class="math inline">\(p\)</span>th power
+over <span class="math inline">\(\mathbf F_p\)</span>. The first term is the divided difference for the grouped
+decomposition. Lift independence, proved after Definition
+<a href="#def-hs-operator" data-reference-type="ref" data-reference="def-hs-operator">[def-hs-operator]</a>, allows any lifts of its grouped terms.</p>
+<p>For the first assertion, direct application of
+<a href="#eq-hs-extractor" data-reference-type="eqref" data-reference="eq-hs-extractor">[eq-hs-extractor]</a> gives <span class="math inline">\(u(H^pa)=H u(a)\)</span>. Homogeneity makes
+<span class="math inline">\(H\)</span> a degree-<span class="math inline">\(D\)</span> form when the difference is nonzero. Hence the
+new operator is <span class="math inline">\(T&#39;=T+H\ell\)</span> on <span class="math inline">\(V\)</span>. Both recursions start at <span class="math inline">\(g\)</span>.
+As long as their common target coefficient is zero, their next
+vectors coincide. Induction proves equality through the first
+nonzero target; if no target is nonzero, the induction continues
+for every index. No equality of the later vectors is asserted after
+the first nonzero target.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-prop-hs-stopping"><h3>419.3 Proposition (Inclusive stopping bound)</h3><div class="stmt"><p>Let <span class="math inline">\(V\)</span> be a vector space of dimension <span class="math inline">\(B&gt;0\)</span> over a field, <span class="math inline">\(T\)</span> an
+endomorphism, <span class="math inline">\(g\in V\)</span> and <span class="math inline">\(\ell\in V^*\)</span>. If
+<span class="math inline">\(\ell(g),\ell(Tg),\ldots,\ell(T^{B-1}g)\)</span> vanish, then
+<span class="math inline">\(\ell(T^jg)=0\)</span> for every <span class="math inline">\(j\ge0\)</span>. Consequently the criterion
+<a href="#eq-hs-criterion" data-reference-type="eqref" data-reference="eq-hs-criterion">[eq-hs-criterion]</a> detects finite height among exactly the first
+<span class="math inline">\(B\)</span> target coefficients, with a finite value at most <span class="math inline">\(B\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Write the characteristic polynomial as
+<span class="math inline">\(t^B+c_{B-1}t^{B-1}+\cdots+c_0\)</span>. Cayley–Hamilton, multiplied by
+<span class="math inline">\(T^j\)</span> and applied to <span class="math inline">\(g\)</span> and then <span class="math inline">\(\ell\)</span>, gives
+<span class="math display">\[\ell(T^{j+B}g)=-\sum_{i=0}^{B-1}c_i\ell(T^{j+i}g)
+ \qquad(j\ge0).\]</span>
+The matrix identity is <span class="citation" data-cites="hs-stacks"></span>.
+Induction proves the assertion. The first nonzero coefficient,
+if any, has index <span class="math inline">\(j\le B-1\)</span> and height <span class="math inline">\(j+1\le B\)</span>. The argument
+does not require computing or storing the characteristic polynomial.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-hs-variable-bound"><h3>419.4 Lemma (The number of variables)</h3><div class="stmt"><p>On the geometric promise of Theorem <a href="#thm-hs-space" data-reference-type="ref" data-reference="thm-hs-space">[thm-hs-space]</a>, every one of
+the <span class="math inline">\(d\)</span> variables occurs in the polynomial <span class="math inline">\(F\)</span>. In particular <span class="math inline">\(d\)</span>
+is at most the number of variable occurrences in its circuit and
+<span class="math inline">\(d=O(L)\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>If <span class="math inline">\(F\)</span> is independent of <span class="math inline">\(x_i\)</span>, the coordinate vertex with <span class="math inline">\(x_i=1\)</span>
+and all other coordinates zero lies on <span class="math inline">\(V(F)\)</span>. Homogeneity and
+<span class="math inline">\(d\ge3\)</span> make every first partial derivative vanish there: the
+<span class="math inline">\(x_i\)</span> derivative is zero and the others have positive degree in
+the remaining variables. The vertex would be singular. Thus each
+variable is essential in the polynomial and must occur in the
+circuit. Its encoding has length at least a constant times the
+number of such occurrences.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-hs-coefficient"><h3>419.5 Lemma (Circuit coefficient access)</h3><div class="stmt"><p>Let a division-free acyclic circuit have complete binary length
+<span class="math inline">\(L\)</span> and <span class="math inline">\(d=O(L)\)</span> variables. For a gate <span class="math inline">\(v\)</span> and a nonnegative
+exponent vector <span class="math inline">\(\alpha\)</span> with <span class="math inline">\(|\alpha|=O_p(d)\)</span>, its coefficient
+<span class="math inline">\(C(v,\alpha)\)</span> modulo <span class="math inline">\(p\)</span> can be computed in
+<span class="math display">\[\begin{equation}
+       O_p\bigl(Ld\log(d+2)+L\log(L+2)\bigr)
+\end{equation}\]</span>
+working bits. The formal degrees of intermediate gates need not be
+bounded.</p></div><details class="proof"><summary>Proof</summary><p>At a constant or variable gate, return the appropriate coefficient.
+At an addition or subtraction gate, evaluate the two requested
+coefficients successively and add or subtract their residues. At
+a multiplication gate with predecessors <span class="math inline">\(v_1,v_2\)</span>, use
+<span class="math display">\[\begin{equation}
+\label{eq-hs-coefficient-convolution}
+ C(v,\alpha)=\sum_{0\le\beta\le\alpha}
+                    C(v_1,\beta)C(v_2,\alpha-\beta).
+\end{equation}\]</span>
+The inequality is componentwise. Evaluate one summand at a time,
+and evaluate its two factors successively. A recursion frame stores
+the current gate reference, a bounded number of exponent vectors,
+the enumeration position, an accumulator and one field element for
+the first factor. This requires
+<span class="math inline">\(O_p(d\log(d+2)+\log(L+2))\)</span> bits.</p>
+<p>Each recursive call moves to a predecessor gate. An acyclic graph
+has no repeated vertex on a dependency path, so there are at most
+<span class="math inline">\(O(L)\)</span> active frames, whether or not its gate labels are topologically
+ordered. Multiplying the frame bound by this depth proves
+<a href="#eq-hs-coefficient-space" data-reference-type="eqref" data-reference="eq-hs-coefficient-space">[eq-hs-coefficient-space]</a>. All enumeration endpoints are finite.</p>
+<p>For correctness, induct on the acyclic dependency order. Formula
+<a href="#eq-hs-coefficient-convolution" data-reference-type="eqref" data-reference="eq-hs-coefficient-convolution">[eq-hs-coefficient-convolution]</a> is the coefficient identity
+for a product of polynomials. Only nonnegative exponent vectors
+componentwise at most <span class="math inline">\(\alpha\)</span> can contribute. Higher-degree terms
+and cancellations at other monomials therefore cause no difficulty.
+No expansion of an intermediate polynomial is necessary.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-hs-delta-coefficient"><h3>419.6 Lemma (Divided-polynomial coefficient access)</h3><div class="stmt"><p>For <span class="math inline">\(|\gamma|=pD\)</span>, one coefficient <span class="math inline">\([x^\gamma]\Delta\)</span> in
+<a href="#eq-hs-delta" data-reference-type="eqref" data-reference="eq-hs-delta">[eq-hs-delta]</a> can be computed using
+<a href="#eq-hs-coefficient-space" data-reference-type="eqref" data-reference="eq-hs-coefficient-space">[eq-hs-coefficient-space]</a> plus
+<span class="math inline">\(O_p(d\log(d+2))\)</span> working bits.</p></div><details class="proof"><summary>Proof</summary><p>Enumerate ordered <span class="math inline">\(p\)</span>-tuples
+<span class="math inline">\((\beta_1,\ldots,\beta_p)\)</span> of weak compositions of <span class="math inline">\(D\)</span>. Keep those
+with <span class="math inline">\(\sum_i\beta_i=\gamma\)</span>. For each retained tuple, multiply
+the canonical integer representatives of the coefficients
+<span class="math inline">\(c_{\beta_i}\)</span>, and add the product to an accumulator modulo <span class="math inline">\(p^2\)</span>.
+This computes <span class="math inline">\([x^\gamma]G^p\)</span> modulo <span class="math inline">\(p^2\)</span>, including all
+multinomial multiplicities. Subtract
+<span class="math inline">\(\widehat c_{\gamma/p}^{\,p}\)</span> if every coordinate of <span class="math inline">\(\gamma\)</span> is
+divisible by <span class="math inline">\(p\)</span>, and subtract zero otherwise.</p>
+<p>The result is the residue of the numerator in
+<a href="#eq-hs-delta" data-reference-type="eqref" data-reference="eq-hs-delta">[eq-hs-delta]</a>. Its canonical representative between zero and
+<span class="math inline">\(p^2-1\)</span> is divisible by <span class="math inline">\(p\)</span>. Dividing that integer by <span class="math inline">\(p\)</span> and reducing
+modulo <span class="math inline">\(p\)</span> gives <span class="math inline">\([x^\gamma]\Delta\)</span> exactly. This is integer
+division after computation modulo <span class="math inline">\(p^2\)</span>, never division by zero
+in <span class="math inline">\(\mathbf F_p\)</span>.</p>
+<p>Because <span class="math inline">\(p\)</span> is fixed, the tuple counters occupy
+<span class="math inline">\(O_p(d\log(d+2))\)</span> bits. Compute the coefficients one at a time by
+Lemma <a href="#lem-hs-coefficient" data-reference-type="ref" data-reference="lem-hs-coefficient">[lem-hs-coefficient]</a>, retaining only their running product.
+The coefficient stack is reused, not duplicated for the <span class="math inline">\(p\)</span> factors.
+All coefficients refer to the collected polynomial <span class="math inline">\(g\)</span>, so separate
+parse-tree occurrences of the same monomial are already combined
+modulo <span class="math inline">\(p\)</span> before their canonical integer lift is used.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0419/index.html#e-vol-iii-a-motives-lem-hs-coefficient">419.5</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-hs-power"><h3>419.7 Lemma (An entry of a power)</h3><div class="stmt"><p>For <span class="math inline">\(0\le e&lt;B\)</span>, an entry <span class="math inline">\((M^e)_{\alpha\beta}\)</span> is computable with
+the coefficient-space bound <a href="#eq-hs-coefficient-space" data-reference-type="eqref" data-reference="eq-hs-coefficient-space">[eq-hs-coefficient-space]</a> plus
+<span class="math inline">\(O_p(d^2\log(d+2))\)</span> working bits.</p></div><details class="proof"><summary>Proof</summary><p>Denote the requested entry by <span class="math inline">\(P(e,\alpha,\beta)\)</span>. At <span class="math inline">\(e=0\)</span>, return
+the Kronecker delta. At <span class="math inline">\(e=1\)</span>, use
+<a href="#eq-hs-matrix-entry" data-reference-type="eqref" data-reference="eq-hs-matrix-entry">[eq-hs-matrix-entry]</a>. At <span class="math inline">\(e\ge2\)</span>, let
+<span class="math inline">\(a=\lfloor e/2\rfloor\)</span> and <span class="math inline">\(b=e-a\)</span>. Matrix multiplication gives
+<span class="math display">\[\begin{equation}
+\label{eq-hs-balanced-power}
+ P(e,\alpha,\beta)=\sum_{|\eta|=D}
+                 P(a,\alpha,\eta)P(b,\eta,\beta).
+\end{equation}\]</span>
+Evaluate its summands successively, and its two factors successively.
+Store only the first factor while computing the second, together
+with the current partial sum. Each frame uses
+<span class="math inline">\(O_p(d\log(d+2))\)</span> bits for exponent vectors and counters, including
+the binary exponent <span class="math inline">\(e\)</span>, whose length is <span class="math inline">\(O_p(d)\)</span>.</p>
+<p>At every nontrivial recursion, the exponent is at most halved,
+up to rounding. The depth is <span class="math inline">\(O(\log(e+2))=O_p(d)\)</span>.
+Thus the power recursion has stack size
+<span class="math inline">\(O_p(d^2\log(d+2))\)</span>. At a leaf, the coefficient routine runs while
+the ancestor power frames remain stored. Its stack adds
+<a href="#eq-hs-coefficient-space" data-reference-type="eqref" data-reference="eq-hs-coefficient-space">[eq-hs-coefficient-space]</a>; it is not multiplied by the
+number of ancestors. The base cases and the matrix multiplication
+identity prove correctness by induction on <span class="math inline">\(e\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-cor-hs-time"><h3>419.8 Corollary (A time upper bound)</h3><div class="stmt"><p>For fixed <span class="math inline">\(p\)</span>, the algorithm in Theorem <a href="#thm-hs-space" data-reference-type="ref" data-reference="thm-hs-space">[thm-hs-space]</a> can be
+implemented in deterministic time
+<span class="math inline">\(2^{O_p(L^2\log(L+2))}\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The dense branch of Proposition <a href="#prop-hs-fixed-dimension" data-reference-type="ref" data-reference="prop-hs-fixed-dimension">[prop-hs-fixed-dimension]</a> has
+polynomial running time. For the entrywise branch, argue as follows.
+At a coefficient frame, the number of exponent splittings is at
+most <span class="math inline">\((O_p(d)+1)^d=2^{O_p(d\log(d+2))}\)</span>. There are <span class="math inline">\(O_p(L)\)</span>
+levels, and the work at each individual branch is polynomial in
+the encoded counters. Hence coefficient access has time
+<span class="math inline">\(2^{O_p(Ld\log(d+2)+L\log(L+2))}\)</span>. Enumerating <span class="math inline">\(p\)</span> basis monomials
+for a divided-polynomial coefficient contributes <span class="math inline">\(B^p=2^{O_p(d)}\)</span>.
+The power recursion has depth <span class="math inline">\(O_p(d)\)</span> and at most <span class="math inline">\(2B\)</span> children
+per nonleaf frame, so it has <span class="math inline">\(2^{O_p(d^2)}\)</span> nodes. The outer <span class="math inline">\(B\)</span>
+height tests and their <span class="math inline">\(B\)</span> summands add a factor <span class="math inline">\(B^2\)</span>.
+Using <span class="math inline">\(d=O(L)\)</span> gives the claimed bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0419/index.html#e-vol-iii-a-motives-prop-hs-fixed-dimension">419.9</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-prop-hs-fixed-dimension"><h3>419.9 Proposition (Fixed dimension)</h3><div class="stmt"><p>The algorithm in Theorem <a href="#thm-hs-space" data-reference-type="ref" data-reference="thm-hs-space">[thm-hs-space]</a> can be chosen so that,
+for fixed <span class="math inline">\(p\)</span> and fixed <span class="math inline">\(d\ge3\)</span>, it computes the full finite height
+or infinity in time polynomial in the complete circuit length.</p></div><details class="proof"><summary>Proof</summary><p>Use a dense branch whenever <span class="math inline">\(B\le L\)</span>. In this branch, evaluate
+the circuit and a circuit for <span class="math inline">\(F^{p-1}\)</span> in the truncated ring
+<span class="math display">\[\mathbf F_p[x_1,\ldots,x_d]/(
+        x^\alpha:|\alpha|&gt;D).\]</span>
+The number of its basis monomials is
+<span class="math display">\[C=\binom{D+d}{d}=\binom{pd}{d}=pB.\]</span>
+Truncation is a ring homomorphism, so a topological evaluation is
+exact through degree <span class="math inline">\(D\)</span>, regardless of intermediate formal
+degrees. Keeping the coefficient table of each gate uses
+<span class="math inline">\(O_p(LC)=O_p(L^2)\)</span> bits in this branch. Explicit indexing data and
+the topological order also fit within
+<span class="math inline">\(O_p(L^2\log(L+2))\)</span> bits.</p>
+<p>The degree-<span class="math inline">\(D\)</span> output gives the collected vector <span class="math inline">\(g\)</span>. Construct the
+<span class="math inline">\(B\)</span> by <span class="math inline">\(B\)</span> matrix using <a href="#eq-hs-matrix-entry" data-reference-type="eqref" data-reference="eq-hs-matrix-entry">[eq-hs-matrix-entry]</a> and the ordered
+tuple formula of Lemma <a href="#lem-hs-delta-coefficient" data-reference-type="ref" data-reference="lem-hs-delta-coefficient">[lem-hs-delta-coefficient]</a>, now looking
+up coefficients in the stored table. The matrix uses <span class="math inline">\(O_p(B^2)\)</span>
+bits; no table of every coefficient of <span class="math inline">\(\Delta\)</span> is required.
+Ordinary matrix-vector multiplication tests the first <span class="math inline">\(B\)</span> target
+coefficients. Propositions <a href="#prop-hs-criterion" data-reference-type="ref" data-reference="prop-hs-criterion">[prop-hs-criterion]</a> and
+<a href="#prop-hs-stopping" data-reference-type="ref" data-reference="prop-hs-stopping">[prop-hs-stopping]</a> prove correctness. Since <span class="math inline">\(p\)</span> is fixed and
+<span class="math inline">\(B\le L\)</span>, all table operations, the at most <span class="math inline">\(B^p\)</span> tuples for an
+entry, and the <span class="math inline">\(B\)</span> matrix-vector steps take polynomial time in <span class="math inline">\(L\)</span>.
+This branch also halts outside the promise.</p>
+<p>For fixed <span class="math inline">\(p,d\)</span>, the number <span class="math inline">\(B\)</span> is constant, so every sufficiently
+long input enters the dense branch. There are only finitely many
+shorter binary strings with <span class="math inline">\(L&lt;B\)</span>; the entrywise branch halts on
+each of them. Its maximum running time on those strings is a
+constant depending only on <span class="math inline">\(p,d\)</span>. Thus the single algorithm,
+including both branches, has polynomial running time for fixed
+<span class="math inline">\(p,d\)</span> and retains the stated space bound in growing dimension.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0419/index.html#e-vol-iii-a-motives-lem-hs-delta-coefficient">419.6</a>, <a href="../0419/index.html#e-vol-iii-a-motives-prop-hs-stopping">419.3</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-hs-slope-test"><h3>419.10 Lemma (An exact slope test)</h3><div class="stmt"><p>Let <span class="math inline">\(C(t)=1+\sum_{i=1}^m c_i t^i\)</span> be an integer polynomial.
+Every reciprocal root <span class="math inline">\(\alpha\)</span> of <span class="math inline">\(C\)</span> has <span class="math inline">\(v_p(\alpha)\ge1\)</span>
+if and only if <span class="math inline">\(p^i\)</span> divides <span class="math inline">\(c_i\)</span> for every <span class="math inline">\(i\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>If all reciprocal roots have valuation at least one, each
+<span class="math inline">\(i\)</span>th elementary symmetric function in them has valuation at
+least <span class="math inline">\(i\)</span>. Those functions, up to sign, are the coefficients
+<span class="math inline">\(c_i\)</span>, which proves necessity.</p>
+<p>Conversely, the divisibilities make <span class="math inline">\(C(u/p)\)</span> an integer
+polynomial. Its reciprocal polynomial is monic with integer
+coefficients and has roots <span class="math inline">\(\alpha/p\)</span>, where the <span class="math inline">\(\alpha\)</span> are the
+reciprocal roots of <span class="math inline">\(C\)</span>. Such roots are integral over <span class="math inline">\(\mathbf Z_p\)</span>,
+so their valuations are nonnegative. Thus <span class="math inline">\(v_p(\alpha)\ge1\)</span>.
+The constant polynomial one satisfies both conditions vacuously.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-prop-hs-zeta"><h3>419.11 Proposition (The zeta-function test)</h3><div class="stmt"><p>For the smooth hypersurface <span class="math inline">\(X\)</span> in Theorem <a href="#thm-hs-space" data-reference-type="ref" data-reference="thm-hs-space">[thm-hs-space]</a>,
+<span class="math display">\[\begin{equation}
+ h(X)=\infty
+ \quad\Longleftrightarrow\quad
+           \bigl((1-t)Z(X,t)\bigr)^{&lt;1}=1.
+\end{equation}\]</span>
+For fixed <span class="math inline">\(p\)</span>, this equivalence and the Lauder–Wan zeta algorithm
+give a deterministic infinity test in time
+<span class="math inline">\(2^{O_p(L^2\log(L+2))}\)</span> from the circuit input.</p></div><details class="proof"><summary>Proof</summary><p>Put <span class="math inline">\(n=d-2&gt;0\)</span>. Let <span class="math inline">\(W_s\mathcal O_X\)</span> denote the sheaf of length-<span class="math inline">\(s\)</span>
+<span class="math inline">\(p\)</span>-typical Witt vectors and let <span class="math inline">\(W\mathcal O_X\)</span> be its inverse limit.
+The restriction sequences of abelian sheaves are
+<span class="math display">\[0\longrightarrow\mathcal O_X\longrightarrow W_s\mathcal O_X
+       \longrightarrow W_{s-1}\mathcal O_X\longrightarrow0.\]</span>
+Using the coherent vanishings in the proof of
+Proposition <a href="#prop-hs-criterion" data-reference-type="ref" data-reference="prop-hs-criterion">[prop-hs-criterion]</a>, induction gives
+<span class="math inline">\(H^i(X,W_s\mathcal O_X)=0\)</span> outside degrees zero and <span class="math inline">\(n\)</span>.
+The global sections are <span class="math inline">\(W_s(\mathbf F_p)\)</span>, and the degree-<span class="math inline">\(n\)</span>
+restriction maps are surjective because <span class="math inline">\(H^{n+1}(X,\mathcal O_X)=0\)</span>.
+Thus the inverse systems satisfy the Mittag–Leffler condition.
+The inverse-limit cohomology comparison
+<span class="citation" data-cites="hs-bbe"></span> therefore gives
+<span class="math display">\[H^i(X,W\mathcal O_X)[1/p]=0\quad(i\ne0,n),\qquad
+ H^0(X,W\mathcal O_X)[1/p]=\mathbf Q_p.\]</span>
+The Frobenius on the last space is the identity.</p>
+<p>Artin–Mazur identify the Dieudonné module of <span class="math inline">\(\Phi_X\)</span> with
+<span class="math inline">\(H^n(X,W\mathcal O_X)\)</span> <span class="citation" data-cites="hs-am"></span>.
+Its rationalization has dimension <span class="math inline">\(h(X)\)</span> when the height is
+finite and is zero when the height is infinite
+<span class="citation" data-cites="hs-yobuko"></span>. Artin–Mazur’s identification is over a
+perfect field. Yobuko states the height dichotomy over an
+algebraically closed field; it applies here after extending the
+coefficient field, since formal height and the dimension of the
+rational Dieudonné module are preserved.</p>
+<p>The Witt-cohomology comparison of Berthelot, Bloch and Esnault
+<span class="citation" data-cites="hs-bbe"></span> identifies the
+slope-less-than-one part of the zeta function with the alternating
+product of the Frobenius characteristic polynomials on rational
+Witt cohomology. As <span class="math inline">\(X\)</span> is proper, compact supports do not change
+these groups. The degree-zero factor is <span class="math inline">\((1-t)^{-1}\)</span>.
+After removing it, only degree <span class="math inline">\(n\)</span> remains, so
+<span class="math display">\[\bigl((1-t)Z(X,t)\bigr)^{&lt;1}
+ =\det\bigl(1-t\operatorname{Fr}\mid
+                   H^n(X,W\mathcal O_X)[1/p]\bigr)^{(-1)^{n+1}}.\]</span>
+Frobenius is invertible on this finite-dimensional rational
+module. At finite height <span class="math inline">\(h\)</span>, its determinant polynomial has
+degree <span class="math inline">\(h&gt;0\)</span>; it is constant precisely when the module is zero.
+There is only one cohomological parity left,
+so no cancellation with another degree is possible. This proves
+<a href="#eq-hs-zeta-infinity" data-reference-type="eqref" data-reference="eq-hs-zeta-infinity">[eq-hs-zeta-infinity]</a>.</p>
+<p>To compute the zeta function, first expand the input circuit in
+the quotient by monomials of total degree greater than <span class="math inline">\(d\)</span>.
+There are <span class="math inline">\(\binom{2d}{d}\le4^d\)</span> basis monomials. Truncation is a
+ring homomorphism, so this gives the full promised equation in
+time polynomial in <span class="math inline">\(L\)</span> times <span class="math inline">\(2^{O(d)}\)</span>.
+Partition projective space according to its first nonzero
+coordinate, scale that coordinate to one, and set the preceding
+coordinates to zero. The resulting <span class="math inline">\(d\)</span> pieces are disjoint affine
+hypersurfaces in at most <span class="math inline">\(d-1\)</span> variables, with equation degree at
+most <span class="math inline">\(d\)</span>. Their zeta functions multiply. An identically zero
+equation gives affine space, and a nonzero constant gives the
+empty set; both zeta functions are immediate.</p>
+<p>For every other chart, Lauder–Wan, Theorem 37
+<span class="citation" data-cites="hs-lauder-wan"></span>, computes the full zeta function of a
+degree-<span class="math inline">\(e&gt;0\)</span> equation in <span class="math inline">\(r\)</span> affine variables over <span class="math inline">\(\mathbf F_{p^a}\)</span>,
+given as an explicit list of nonzero terms, in
+<span class="math display">\[\widetilde O\!\left(
+    2^{13r^2}a^{3r+7}e^{3r^2+9r}p^{2r+4}\right)\]</span>
+bit operations. No smoothness assumption is required of a chart.
+Here <span class="math inline">\(a=1\)</span>, <span class="math inline">\(r&lt;d\)</span> and <span class="math inline">\(e\le d\)</span>, so the chart cost is
+<span class="math inline">\(2^{O_p(d^2\log(d+2))}\)</span>. Combining the charts and the circuit
+expansion, and using <span class="math inline">\(d=O(L)\)</span>, gives
+<span class="math inline">\(2^{O_p(L^2\log(L+2))}\)</span> for the explicit rational function.
+The circuit expansion’s polynomial dependence on <span class="math inline">\(L\)</span> is included
+in this bound.</p>
+<p>Finally reduce <span class="math inline">\((1-t)Z(X,t)\)</span> to coprime integer polynomials
+<span class="math inline">\(A(t)/C(t)\)</span> with constant coefficient one. Exact products,
+polynomial gcds and divisions have polynomial bit cost in their
+explicit input lengths. Coprimeness over <span class="math inline">\(\mathbf Q\)</span> persists
+over <span class="math inline">\(\mathbf Q_p\)</span>, so no slope factors cancel between <span class="math inline">\(A\)</span> and
+<span class="math inline">\(C\)</span>. By Lemma <a href="#lem-hs-slope-test" data-reference-type="ref" data-reference="lem-hs-slope-test">[lem-hs-slope-test]</a>, their slope-less-than-one
+parts are both trivial exactly when every coefficient of index
+<span class="math inline">\(i\)</span> in each polynomial is divisible by <span class="math inline">\(p^i\)</span>. These finite
+integer divisibility tests decide <a href="#eq-hs-zeta-infinity" data-reference-type="eqref" data-reference="eq-hs-zeta-infinity">[eq-hs-zeta-infinity]</a>
+within the same time bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0419/index.html#e-vol-iii-a-motives-lem-hs-slope-test">419.10</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

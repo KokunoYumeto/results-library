@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local cusp detection on Fermat curves, after Coleman and Stoll | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-anabelian/index.html">Anabelian geometry and the Grothendieck-Teichmuller group</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 127. Local cusp detection on Fermat curves, after Coleman and Stoll</h2>
+<p class="meta">Area: <a href="../../p/q-area-anabelian/index.html">Anabelian geometry and the Grothendieck-Teichmuller group</a>. 24 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
+<section class="unit" id="e-vol-i-b-sections-lem-cyclic-good"><h3>127.1 Lemma (Good reduction and four residue points)</h3><div class="stmt"><p>The smooth proper curve <span class="math inline">\(C_d:v^2+v=u^d\)</span> has genus
+<span class="math inline">\((d-1)/2\)</span> and good reduction at three. Its reduction
+has exactly four <span class="math inline">\(\mathbb F_3\)</span>-points:
+<span class="math display">\[\infty,\quad(0,0),\quad(0,-1),\quad(-1,1).\]</span></p></div><details class="proof"><summary>Proof</summary><p>Set <span class="math inline">\(y=2v+1\)</span>. The equation is <span class="math inline">\(y^2=1+4u^d\)</span>.
+Use this affine chart and, at infinity, the chart
+<span class="math display">\[t=u^{-1},\qquad w=yt^{(d+1)/2},\qquad
+ w^2=t^{d+1}+4t.\]</span>
+They glue to a finite double cover of
+<span class="math inline">\(\mathbb P^1_{\mathbb Z_3}\)</span>, hence to a proper model.
+On the first chart a common zero of the two relative
+partial derivatives would have <span class="math inline">\(y=0\)</span> and <span class="math inline">\(u=0\)</span> in
+the residue field, which contradicts the equation;
+we use that <span class="math inline">\(2\)</span> and <span class="math inline">\(d\)</span> are units.
+At <span class="math inline">\(t=0\)</span> the derivative with respect to <span class="math inline">\(t\)</span> is
+<span class="math inline">\(-4\)</span>, a unit. The model is smooth.
+There are <span class="math inline">\(d+1\)</span> simple branch points on the geometric
+generic fibre, so the Riemann–Hurwitz formula
+<span class="citation" data-cites="Stacks"></span> gives <span class="math inline">\((d-1)/2\)</span>.
+Reduction modulo three and testing <span class="math inline">\(u=0,1,-1\)</span>
+gives the stated affine points; the second chart
+has the unique point <span class="math inline">\(\infty\)</span> above <span class="math inline">\(t=0\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-affine-cusps"><h3>127.2 Proposition (Affine cusp packets)</h3><div class="stmt"><p>Theorem <a href="#thm-separation-main" data-reference-type="ref" data-reference="thm-separation-main">[thm-separation-main]</a><span class="upright">(i)</span> holds.</p></div><details class="proof"><summary>Proof</summary><p>If <span class="math inline">\(3\mid n\)</span>, compactification and the power map
+to <span class="math inline">\(F_3\)</span> send the three rational cusp centres to
+the three distinct points of
+Proposition <a href="#prop-cubic-global" data-reference-type="ref" data-reference="prop-cubic-global">[prop-cubic-global]</a>.
+Their local Kummer classes are distinct by
+Proposition <a href="#prop-cubic-local" data-reference-type="ref" data-reference="prop-cubic-local">[prop-cubic-local]</a>.
+Proper pushforward forgets the cusp parameters,
+so this separates the full packets.</p>
+<p>Suppose <span class="math inline">\(3\nmid n\)</span> and choose a prime <span class="math inline">\(q\geq5\)</span>
+dividing <span class="math inline">\(n\)</span>. The coordinate-power map to <span class="math inline">\(U_q\)</span>
+sends the three rational cusp centres to the
+corresponding centres. It is therefore enough
+to distinguish them on <span class="math inline">\(U_q\)</span>.
+Over <span class="math inline">\(L=\mathbb Q_3(\zeta_q)\)</span> use the regular unit
+<span class="math display">\[\phi=\frac{Y+\zeta_qZ}{Y+\zeta_q^2Z}.\]</span>
+The zeros of either linear form on <span class="math inline">\(F_q\)</span> lie on
+<span class="math inline">\(X=0\)</span>, hence outside <span class="math inline">\(U_q\)</span>.
+At <span class="math inline">\(P=(0:-1:1)\)</span> and <span class="math inline">\(R=(-1:0:1)\)</span> the function
+has order zero and values
+<span class="math display">\[\phi(P)=\frac{1}{1+\zeta_q},\qquad
+ \phi(R)=\zeta_q^{-1}.\]</span>
+For a cusp section, the Kummer class of a unit
+of order zero is the Kummer class of its value
+at the centre. Indeed the unit extends invertibly
+to a neighbourhood of that centre and kills its
+inertia. Thus equal abelian section classes would
+give
+<span class="math display">\[\left[\frac{\zeta_q}{1+\zeta_q}\right]=0
+ \quad\hbox{in }\varprojlim_rL^\times/L^{\times3^r}.\]</span></p>
+<p>The kernel of this completion map is precisely
+the finite prime-to-three roots of unity.
+The valuation factor <span class="math inline">\(\mathbb Z\)</span> injects into <span class="math inline">\(\mathbb Z_3\)</span>,
+and a sufficiently small principal-unit group
+is a finite-rank <span class="math inline">\(\mathbb Z_3\)</span>-lattice under the local
+logarithm. The same finite-index argument as
+Lemma <a href="#lem-local-completion" data-reference-type="ref" data-reference="lem-local-completion">[lem-local-completion]</a> then identifies
+the kernel. The displayed algebraic number
+cannot be a root of unity: under a complex
+embedding with <span class="math inline">\(\zeta_q=e^{2\pi i/q}\)</span> its
+absolute value is
+<span class="math inline">\(1/(2\cos(\pi/q))&lt;1\)</span>.
+This contradiction separates <span class="math inline">\(P\)</span> and <span class="math inline">\(R\)</span>.
+Permuting coordinates separates each other pair.
+If global packets coincided, their localizations
+would coincide, proving the global consequence.</p>
+<p>For the compact assertion, a tangent line at
+any coordinate cusp meets <span class="math inline">\(F_n\)</span> only there,
+with intersection multiplicity <span class="math inline">\(n\)</span>.
+For example the tangent <span class="math inline">\(Y+Z=0\)</span> at
+<span class="math inline">\((0:-1:1)\)</span> leaves <span class="math inline">\(X^n=0\)</span> on the Fermat
+equation. Coordinate permutations and roots
+of unity give every other cusp.
+The ratio of the tangent lines at two cusps
+therefore has divisor <span class="math inline">\(n(P-Q)\)</span>.
+Their Jacobian difference is killed by <span class="math inline">\(n\)</span>.
+If <span class="math inline">\(3\nmid n\)</span>, it has zero three-adic Kummer
+class by Lemma <a href="#lem-local-completion" data-reference-type="ref" data-reference="lem-local-completion">[lem-local-completion]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-prop-cubic-global">127.4</a>, <a href="../0127/index.html#e-vol-i-b-sections-prop-cubic-local">127.10</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-local-completion">127.6</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-i-b-sections-prop-geometric-transfer"><h3>127.3 Proposition (Integral geometric transfer)</h3><div class="stmt"><p>Let <span class="math inline">\(n=dm\)</span>, where <span class="math inline">\(d\geq1\)</span> and <span class="math inline">\(3\nmid m\)</span>.
+The coordinate-power map <span class="math inline">\(f:U_n\to U_d\)</span> induces
+a surjection <span class="math inline">\(N_n\to N_d\)</span> and an integral
+<span class="math inline">\(G_\mathbb Q\)</span>-equivariant splitting
+<span class="math display">\[A_n\simeq A_d\oplus M,\qquad
+ M=\ker(A_n\to A_d),\qquad
+ \operatorname{rank}_{\mathbb Z_3}M=n^2-d^2.\]</span></p></div><details class="proof"><summary>Proof</summary><p>On the affine chart <span class="math inline">\(Z\ne0\)</span>, the map is
+<span class="math inline">\((x,y)\mapsto(x^m,y^m)\)</span> on
+<span class="math inline">\(x^n+y^n+1=0\)</span> with <span class="math inline">\(xy\ne0\)</span>.
+It is the pullback of the coordinate-power
+isogeny of <span class="math inline">\(\mathbb G_m^2\)</span>, so is finite étale of
+degree <span class="math inline">\(m^2\)</span>, geometrically Galois with
+group <span class="math inline">\(\mu_m^2\)</span>.
+Smooth plane Fermat curves are geometrically
+irreducible: two projective plane components
+would intersect over an algebraic closure,
+making their union singular.
+The cover is therefore geometrically connected.</p>
+<p>For compatible geometric base points put
+<span class="math inline">\(G=\pi_1(U_{d,\overline\mathbb Q})\)</span> and
+<span class="math inline">\(H=\pi_1(U_{n,\overline\mathbb Q})\)</span>.
+Then <span class="math inline">\(H\)</span> is open of index <span class="math inline">\(m^2\)</span> in <span class="math inline">\(G\)</span>
+<span class="citation" data-cites="SGA1"></span>.
+Its image in any finite three-group quotient
+of <span class="math inline">\(G\)</span> has index dividing <span class="math inline">\(m^2\)</span>, hence index one.
+Its image in <span class="math inline">\(G^{\mathrm{pro}\text{-}3}\)</span> is
+therefore dense; compactness makes it closed.
+Factoring through the maximal pro-three
+quotient of <span class="math inline">\(H\)</span> gives the desired surjection.</p>
+<p>Finite-index transfer gives a continuous map
+<span class="math inline">\(G^{\mathrm{ab}}\to H^{\mathrm{ab}}\)</span>.
+Explicitly, choose representatives <span class="math inline">\(t\)</span> for
+<span class="math inline">\(H\backslash G\)</span>, write <span class="math inline">\(tg=h_{t,g}t&#39;\)</span>, and
+take the product of the <span class="math inline">\(h_{t,g}\)</span> modulo
+the closed commutator subgroup of <span class="math inline">\(H\)</span>.
+Permutation of cosets proves multiplicativity;
+changing representatives changes only
+commutators. Under the inclusion into
+<span class="math inline">\(G^{\mathrm{ab}}\)</span> the representatives cancel, leaving
+<span class="math inline">\(m^2[g]\)</span>. Passing to pro-three abelian quotients
+therefore gives
+<span class="math display">\[\operatorname{tr}:A_d\longrightarrow A_n,\qquad
+ f_*\operatorname{tr}=m^2\operatorname{id}.\]</span></p>
+<p>For arithmetic equivariance, lift
+<span class="math inline">\(\sigma\in G_\mathbb Q\)</span> to the arithmetic fundamental
+group of <span class="math inline">\(U_n\)</span>; its image downstairs conjugates
+<span class="math inline">\(G\)</span> and preserves <span class="math inline">\(H\)</span>. Transfer is natural
+under this automorphism of the pair.
+Another lift changes the induced action on
+an abelianization only by an inner
+automorphism, which is trivial.
+This proves equivariance without choosing
+an arithmetic splitting.
+Since <span class="math inline">\(m^2\)</span> is a unit in <span class="math inline">\(\mathbb Z_3\)</span>,
+<span class="math inline">\(s=m^{-2}\operatorname{tr}\)</span> is an integral
+right inverse. The maps
+<span class="math display">\[(a,z)\longmapsto s(a)+z,\qquad
+ x\longmapsto(f_*x,x-s(f_*x))\]</span>
+give the asserted decomposition.</p>
+<p>The rank is
+<span class="math inline">\(\operatorname{rank}A_a=2g(F_a)+3a-1=a^2+1\)</span>.
+For completeness the boundary sequence giving
+this formula is proved in the next lemma.
+Subtracting the two ranks proves the formula
+for <span class="math inline">\(M\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-cubic-global"><h3>127.4 Proposition (The cubic model and its global classes)</h3><div class="stmt"><p>The smooth projective model of <span class="math inline">\(x^3+y^3=1\)</span>
+is isomorphic over <span class="math inline">\(\mathbb Q\)</span> to
+<span class="math display">\[E:\quad v^2+v=u^3-7.\]</span>
+Its three rational coordinate cusps correspond to
+<span class="math inline">\(O\)</span>, <span class="math inline">\(P=(3,4)\)</span> and <span class="math inline">\(-P=(3,-5)\)</span>. Moreover
+<span class="math display">\[E(\mathbb Q)=\{O,P,-P\},\qquad T_3\mathop{\mathrm{Sha}}(E/\mathbb Q)=0.\]</span>
+Consequently <span class="math inline">\(\operatorname{Sel}(T_3E)\)</span> consists of their three
+Kummer classes.</p></div><details class="proof"><summary>Proof</summary><p>The substitutions
+<span class="math display">\[X=\frac{12}{x+y},\qquad
+ Y=\frac{36(x-y)}{x+y}\]</span>
+give <span class="math inline">\(Y^2=X^3-432\)</span>. Their inverse is
+<span class="math display">\[x=\frac{Y+36}{6X},\qquad
+ y=\frac{36-Y}{6X}.\]</span>
+These inverse rational maps extend to inverse
+morphisms between the smooth proper curves.
+Finally <span class="math inline">\(X=4u\)</span>, <span class="math inline">\(Y=8v+4\)</span> gives the equation of <span class="math inline">\(E\)</span>.
+The points <span class="math inline">\((x,y)=(1,0),(0,1)\)</span> map to <span class="math inline">\(P,-P\)</span>,
+and the third rational cusp maps to <span class="math inline">\(O\)</span>.</p>
+<p><span class="citation" data-cites="KrizLi2019"></span> identify
+<span class="math inline">\(Y^2=X^3-432\)</span> with <span class="math inline">\(X_0(27)\)</span>.
+<span class="citation" data-cites="Stoll2007"></span> says that this modular
+curve is excellent with respect to abelian coverings.
+By his Corollary 6.2, for this elliptic curve this
+means that <span class="math inline">\(E(\mathbb Q)\)</span> is finite and the divisible subgroup
+of <span class="math inline">\(\mathop{\mathrm{Sha}}(E/\mathbb Q)\)</span> is zero. These uses are unaffected
+by the corrections in <span class="citation" data-cites="Stoll2017"></span>.
+A nonzero compatible tower in <span class="math inline">\(T_3\mathop{\mathrm{Sha}}\)</span> would generate
+a divisible three-primary subgroup, so <span class="math inline">\(T_3\mathop{\mathrm{Sha}}=0\)</span>.</p>
+<p>The discriminant of the displayed integral equation is
+<span class="math inline">\(-3^9\)</span>, so five and seven are good primes.
+For each residue <span class="math inline">\(u=0,1,\ldots,p-1\)</span>, the numbers of
+solutions in <span class="math inline">\(v\)</span> are
+<span class="math display">\[\begin{array}{c|rrrrrrr|c}
+p&amp;0&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;\#E(\mathbb F_p)\\ \hline
+5&amp;0&amp;0&amp;1&amp;2&amp;2&amp;&amp;&amp;6\\
+7&amp;2&amp;0&amp;0&amp;2&amp;0&amp;2&amp;2&amp;9
+\end{array}\]</span>
+where the last column also counts <span class="math inline">\(O\)</span>.
+For example at five the equation is
+<span class="math inline">\(v^2+v=u^3+3\)</span>, which gives the first row by testing
+the five values of <span class="math inline">\(u\)</span>. Prime-to-<span class="math inline">\(p\)</span> torsion injects
+under good reduction
+<span class="citation" data-cites="MilneAV2022"></span>.
+The prime-to-five part of <span class="math inline">\(E(\mathbb Q)\)</span> therefore has order
+dividing six, and its prime-to-seven part has order
+dividing nine. The seven-primary part is excluded by
+the first count and the five-primary part by the
+second; all remaining parts have order dividing three.
+The tangent line <span class="math inline">\(v=3u-5\)</span> has triple contact at <span class="math inline">\(P\)</span>,
+since substitution leaves <span class="math inline">\((u-3)^3=0\)</span>.
+Thus <span class="math inline">\(P\)</span> has exact order three, proving the assertion
+about <span class="math inline">\(E(\mathbb Q)\)</span>. Equation <a href="#eq-local-selmer-sequence" data-reference-type="eqref" data-reference="eq-local-selmer-sequence">[eq-local-selmer-sequence]</a>
+now gives the Selmer assertion.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-cubic-finite-selmer"><h3>127.5 Proposition (The finite three-power Selmer groups)</h3><div class="stmt"><p>For the curve <span class="math inline">\(E\)</span> of Proposition <a href="#prop-cubic-global" data-reference-type="ref" data-reference="prop-cubic-global">[prop-cubic-global]</a>,
+and every <span class="math inline">\(r\geq1\)</span>,
+<span class="math display">\[\operatorname{Sel}_{3^r}(E/\mathbb Q)=
+ \{\delta_{3^r}(O),\delta_{3^r}(P),\delta_{3^r}(-P)\},
+ \qquad \mathop{\mathrm{Sha}}(E/\mathbb Q)[3^r]=0.\]</span>
+Here <span class="math inline">\(\delta_{3^r}:E(\mathbb Q)/3^rE(\mathbb Q)\to H^1(\mathbb Q,E[3^r])\)</span>
+is the point Kummer map, and <span class="math inline">\(\operatorname{Sel}_{3^r}\)</span> is the subgroup of
+<span class="math inline">\(H^1(\mathbb Q,E[3^r])\)</span> whose restriction at every place is
+in the point Kummer image. The three displayed
+classes are distinct, and the transition maps
+preserve their point labels.</p></div><details class="proof"><summary>Proof</summary><p>Use the coordinates <span class="math inline">\((z,w)=(4u,8v+4)\)</span>, so that
+<span class="math inline">\(E:w^2=z^3-432\)</span> and <span class="math inline">\(P=(12,36)\)</span>.
+Put <span class="math inline">\(A:b^2=a^3+16\)</span> and <span class="math inline">\(T=(0,4)\)</span>.
+The cited isogenies specialize to
+<span class="math display">\[\begin{align}
+ \phi:A&amp;\longrightarrow E,&amp;
+ (a,b)&amp;\longmapsto
+ \left(\frac{a^3+64}{a^2},
+       \frac{b(a^3-128)}{a^3}\right),
+ \label{eq-cubic-isogeny-phi}\\
+ \psi:E&amp;\longrightarrow A,&amp;
+ (z,w)&amp;\longmapsto
+ \left(\frac{z^3-1728}{9z^2},
+       \frac{w(z^3+3456)}{27z^3}\right).
+ \label{eq-cubic-isogeny-psi}
+\end{align}\]</span>
+They satisfy <span class="math inline">\(\psi\phi=[3]_A\)</span> and <span class="math inline">\(\phi\psi=[3]_E\)</span>.
+Their kernels, with their full Galois actions, are
+<span class="math display">\[A[\phi]=\{O,T,-T\}\simeq\mathbb Z/3,
+ \qquad
+ E[\psi]=\{O,(0,12\sqrt{-3}),(0,-12\sqrt{-3})\}
+ \simeq\mu_3.\]</span>
+Direct substitution gives <span class="math inline">\(\psi(P)=T\)</span>.
+The notation <span class="math inline">\(\operatorname{Sel}_\psi(E/\mathbb Q)\)</span> refers to the
+subgroup of <span class="math inline">\(H^1(\mathbb Q,E[\psi])\)</span> defined by the
+local images of <span class="math inline">\(A(\mathbb Q_v)/\psi E(\mathbb Q_v)\)</span>;
+<span class="math inline">\(\operatorname{Sel}_\phi(A/\mathbb Q)\)</span> is defined with the other
+isogeny and its corresponding target points.</p>
+<p><em>The <span class="math inline">\(\psi\)</span>-Selmer group.</em>
+For a characteristic-zero field <span class="math inline">\(k\)</span>, under the identification
+<span class="math inline">\(H^1(k,E[\psi])=k^\times/k^{\times3}\)</span>,
+the <span class="math inline">\(\psi\)</span>-Kummer map is <span class="math inline">\([b-4]\)</span> away from
+<span class="math inline">\(O,T\)</span>, with trivial values at <span class="math inline">\(O,T,-T\)</span>.
+In particular the exceptional values follow
+from <span class="math inline">\(\psi(\pm P)=\pm T\)</span>.
+The identity behind this formula is
+<span class="math display">\[(b-4)\circ\psi=
+ \left(\frac{w-36}{3z}\right)^3.\]</span>
+Indeed, using <span class="math inline">\(z^3=w^2+432\)</span>, the numerator after
+multiplication by <span class="math inline">\(27z^3\)</span> is
+<span class="math inline">\(w^3-108w^2+3888w-46656=(w-36)^3\)</span>.</p>
+<p>The descent equation of
+<span class="citation" data-cites="CohenPazuki2009"></span>
+in this case is
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-descent-torsor}
+ dR^3+d^{-1}S^3+8W^3=0.
+\end{equation}\]</span>
+Over every characteristic-zero field <span class="math inline">\(k\)</span>, a class
+<span class="math inline">\(d\in k^\times/k^{\times3}\)</span> is in the local
+<span class="math inline">\(\psi\)</span>-Kummer image exactly when this equation
+has a <span class="math inline">\(k\)</span>-point. To check the local form, for
+nontrivial <span class="math inline">\(d\)</span> a solution has <span class="math inline">\(RSW\ne0\)</span>, since
+a zero coordinate would make <span class="math inline">\(d\)</span> a cube.
+It gives
+<span class="math display">\[a=-RS/W^2,\qquad
+ b=(dR^3-d^{-1}S^3)/(2W^3),\qquad
+ b-4=d(R/W)^3.\]</span>
+Conversely, if <span class="math inline">\(b-4=dh^3\)</span> with <span class="math inline">\(h\ne0\)</span>,
+then <span class="math inline">\((R,S,W)=(h^2,-a,h)\)</span> solves
+<a href="#eq-cubic-descent-torsor" data-reference-type="eqref" data-reference="eq-cubic-descent-torsor">[eq-cubic-descent-torsor]</a>.
+The trivial class has the solution <span class="math inline">\((1:-1:0)\)</span>
+when <span class="math inline">\(d=1\)</span>.</p>
+<p>Choose the positive cubefree integer representing
+a global <span class="math inline">\(\psi\)</span>-Selmer class. If a prime
+<span class="math inline">\(\ell\ne2\)</span> divides it to exponent <span class="math inline">\(e\in\{1,2\}\)</span>,
+the three terms of <a href="#eq-cubic-descent-torsor" data-reference-type="eqref" data-reference="eq-cubic-descent-torsor">[eq-cubic-descent-torsor]</a>,
+after multiplication by <span class="math inline">\(d\)</span>, have finite valuations
+<span class="math display">\[2e+3v_\ell(R),\qquad3v_\ell(S),\qquad
+ e+3v_\ell(W).\]</span>
+Their residues modulo three are distinct. A
+nonzero local solution would have a unique term
+of smallest valuation, which is impossible.
+Omitting a zero term gives the same contradiction.
+Thus <span class="math inline">\(d\)</span> is one of <span class="math inline">\(1,2,4\)</span>.</p>
+<p>For <span class="math inline">\(d=2\)</span> and <span class="math inline">\(d=4\)</span>, respectively, multiplying
+the equation by <span class="math inline">\(d\)</span> and using coordinates
+<span class="math inline">\((S,2W,R)\)</span> and <span class="math inline">\((S,2R,2W)\)</span> gives
+<span class="math display">\[X^3+2Y^3+4Z^3=0.\]</span>
+There is no <span class="math inline">\(\mathbb Q_3\)</span>-point. Normalize a proposed
+point to integral coordinates with at least one
+unit. Cubes modulo nine are <span class="math inline">\(0,1,-1\)</span>.
+For <span class="math inline">\(a,b,c\in\{0,1,-1\}\)</span> the integer
+<span class="math inline">\(a+2b+4c\)</span> lies between <span class="math inline">\(-7\)</span> and <span class="math inline">\(7\)</span>.
+If it is zero modulo nine it is zero as an integer;
+then <span class="math inline">\(|a+2b|\leq3\)</span> forces <span class="math inline">\(c=0\)</span>, and
+<span class="math inline">\(a+2b=0\)</span> forces <span class="math inline">\(a=b=0\)</span>.
+All coordinates would be divisible by three.
+We have proved
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-psi-selmer}
+ \operatorname{Sel}_\psi(E/\mathbb Q)=0.
+\end{equation}\]</span></p>
+<p><em>The other isogeny.</em>
+The changes of variables <span class="math inline">\((a,b)=(4x,8y+4)\)</span>
+and <span class="math inline">\((z,w)=(4x,8y+4)\)</span> give, respectively,
+<span class="math display">\[A_0:y^2+y=x^3,\quad\Delta(A_0)=-27;
+ \qquad
+ E_0:y^2+y=x^3-7,\quad\Delta(E_0)=-3^9.\]</span>
+Both have good reduction outside three.
+A class of <span class="math inline">\(\operatorname{Sel}_\phi(A/\mathbb Q)\)</span> is a character
+<span class="math inline">\(G_\mathbb Q\to\mathbb Z/3\)</span> unramified at every prime
+<span class="math inline">\(\ell\ne3\)</span>. Indeed a local point <span class="math inline">\(Q\)</span> of <span class="math inline">\(E\)</span>
+extends over <span class="math inline">\(\mathbb Z_\ell\)</span> by properness.
+Over the algebraic closure of the residue
+field it has a division point for <span class="math inline">\([3]\)</span>.
+That point is defined over a finite residue
+extension, and Hensel’s lemma lifts it over
+the corresponding unramified extension:
+the differential of <span class="math inline">\([3]\)</span> is multiplication
+by three and hence invertible.
+If <span class="math inline">\(3R=Q\)</span> is this lift, then <span class="math inline">\(\psi(R)\)</span> is
+a <span class="math inline">\(\phi\)</span>-preimage of <span class="math inline">\(Q\)</span> over the same
+unramified field. Its Kummer cocycle is
+therefore trivial on inertia.</p>
+<p>There are at most three such characters.
+Here is a direct proof of that bound.
+Let <span class="math inline">\(L=\mathbb Q(\zeta)\)</span>, where <span class="math inline">\(\zeta^2+\zeta+1=0\)</span>,
+and put <span class="math inline">\(\lambda=1-\zeta\)</span>.
+Restriction to <span class="math inline">\(G_L\)</span> is injective on the characters:
+its kernel factors through a group of order two.
+Use <span class="math inline">\(\zeta\)</span> to express the restriction as a
+Kummer class <span class="math inline">\([r]\in L^\times/L^{\times3}\)</span>.
+The ring <span class="math inline">\(\mathbb Z[\zeta]\)</span> is norm-Euclidean.
+Indeed, rounding the two real coordinates
+of an element in the basis <span class="math inline">\((1,\zeta)\)</span> gives
+an error with norm <span class="math inline">\(s^2-st+t^2\leq3/4&lt;1\)</span>.
+Its units are <span class="math inline">\(\{\pm1,\pm\zeta,\pm\zeta^2\}\)</span>,
+and <span class="math inline">\(\lambda\)</span> is the unique prime above three.
+For any other prime ideal, unramifiedness
+requires its valuation of <span class="math inline">\(r\)</span> to be divisible
+by three: a cube root in an unramified extension
+has integral valuation. Principality of ideals gives
+<span class="math display">\[[r]=[\zeta]^i[\lambda]^j,
+ \qquad i,j\in\mathbb Z/3.\]</span>
+Let <span class="math inline">\(\tau\)</span> be complex conjugation.
+The original character has constant coefficients,
+whereas <span class="math inline">\(\tau(\zeta)=\zeta^{-1}\)</span>, so
+<span class="math inline">\([\tau r]=[r]^{-1}\)</span>.
+For example, if <span class="math inline">\(\rho^3=r\)</span> and
+<span class="math inline">\(\sigma\rho/\rho=\zeta^{\chi(\sigma)}\)</span>,
+the corresponding ratio for <span class="math inline">\(\tau\rho\)</span> is
+<span class="math inline">\(\zeta^{-\chi(\sigma)}\)</span>.
+Valuation at the unique prime above three
+therefore gives <span class="math inline">\(j=-j\)</span> in <span class="math inline">\(\mathbb Z/3\)</span>, so <span class="math inline">\(j=0\)</span>.
+Only the three classes <span class="math inline">\([\zeta]^i\)</span> remain.
+Consequently
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-phi-selmer}
+ \#\operatorname{Sel}_\phi(A/\mathbb Q)\leq3.
+\end{equation}\]</span></p>
+<p><em>The three-Selmer group and higher powers.</em>
+The dual factorization gives
+<span class="math display">\[0\longrightarrow E[\psi]\longrightarrow E[3]
+ \xrightarrow{\psi}A[\phi]\longrightarrow0.\]</span>
+The kernel of
+<span class="math inline">\(\operatorname{Sel}_3(E/\mathbb Q)\to\operatorname{Sel}_\phi(A/\mathbb Q)\)</span>
+is an image of <span class="math inline">\(\operatorname{Sel}_\psi(E/\mathbb Q)\)</span>.
+To check the local condition, lift a kernel class
+<span class="math inline">\(c\)</span> to <span class="math inline">\(d\in H^1(\mathbb Q,E[\psi])\)</span>.
+Locally write <span class="math inline">\(c_v=\delta_3(Q_v)\)</span>.
+Its image is <span class="math inline">\(\delta_\phi(Q_v)=0\)</span>, so
+<span class="math inline">\(Q_v=\phi(R_v)\)</span> for <span class="math inline">\(R_v\in A(\mathbb Q_v)\)</span>.
+The images of <span class="math inline">\(d_v\)</span> and <span class="math inline">\(\delta_\psi(R_v)\)</span>
+in <span class="math inline">\(H^1(\mathbb Q_v,E[3])\)</span> agree.
+Their difference is a connecting class from
+<span class="math inline">\(A[\phi](\mathbb Q_v)\)</span>; that connecting map is
+the restriction of <span class="math inline">\(\delta_\psi\)</span>.
+Thus <span class="math inline">\(d_v\)</span> is a <span class="math inline">\(\psi\)</span>-Kummer class at every place.
+Equations <a href="#eq-cubic-psi-selmer" data-reference-type="eqref" data-reference="eq-cubic-psi-selmer">[eq-cubic-psi-selmer]</a> and
+<a href="#eq-cubic-phi-selmer" data-reference-type="eqref" data-reference="eq-cubic-phi-selmer">[eq-cubic-phi-selmer]</a> imply
+<span class="math inline">\(\#\operatorname{Sel}_3(E/\mathbb Q)\leq3\)</span>.</p>
+<p>The rational point <span class="math inline">\(P\)</span> is not divisible by three
+in <span class="math inline">\(E(\mathbb Q)\)</span>. The good model <span class="math inline">\(E_0\)</span> has exactly
+three points over <span class="math inline">\(\mathbb F_2\)</span>: <span class="math inline">\(O,(1,0),(1,1)\)</span>.
+Good reduction injects on three-primary torsion
+<span class="citation" data-cites="MilneAV2022"></span>.
+A rational point with triple <span class="math inline">\(P\)</span> would have
+order nine, contradicting that count.
+Hence <span class="math inline">\(O,P,-P\)</span> give three distinct
+three-Selmer classes. The finite Kummer
+exact sequence
+<span class="citation" data-cites="CohenPazuki2009"></span>
+now yields
+<span class="math display">\[E(\mathbb Q)/3E(\mathbb Q)=\langle P\rangle,
+ \qquad\mathop{\mathrm{Sha}}(E/\mathbb Q)[3]=0.\]</span>
+A group with no three-torsion has no
+<span class="math inline">\(3^r\)</span>-torsion. Further, writing any <span class="math inline">\(Q\)</span> as
+<span class="math inline">\(kP+3Q_1\)</span> and iterating, using <span class="math inline">\(3P=0\)</span>,
+gives <span class="math inline">\(Q\equiv kP\pmod{3^rE(\mathbb Q)}\)</span>.
+The three point classes remain distinct
+because they are distinct modulo three.
+Applying the same finite Kummer sequence
+at <span class="math inline">\(3^r\)</span> proves the proposition.
+The transition maps keep the same point,
+so the compatible inverse limit has the
+same three classes. All local conditions
+include the real place; odd multiplication
+there is surjective and the relevant
+cohomology of <span class="math inline">\(G_{\mathbb R}\)</span> vanishes.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-lem-local-completion"><h3>127.6 Lemma (The zero fibre of local completion)</h3><div class="stmt"><p>If <span class="math inline">\(K/\mathbb Q_3\)</span> is finite and <span class="math inline">\(B/K\)</span> is an abelian variety, then
+<span class="math display">\[\ker\bigl(B(K)\longrightarrow B(K)^{\wedge3}\bigr)
+ =B(K)[3&#39;],\]</span>
+the finite group of torsion points of order prime to three.</p></div><details class="proof"><summary>Proof</summary><p>By <span class="citation" data-cites="Mattuck1955"></span>, equivalently
+<span class="citation" data-cites="MilneADT2006"></span>,
+<span class="math inline">\(B(K)\)</span> has an open subgroup <span class="math inline">\(H\)</span> isomorphic to
+<span class="math inline">\(\mathbb Z_3^{[K:\mathbb Q_3]\dim B}\)</span>. Put <span class="math inline">\(e=[B(K):H]\)</span>.
+If <span class="math inline">\(x\in\bigcap_r3^rB(K)\)</span>, then
+<span class="math inline">\(ex\in\bigcap_r3^rH=0\)</span>. Writing <span class="math inline">\(x=3^ry_r\)</span>, we have
+<span class="math inline">\(ey_r\in H\)</span> and <span class="math inline">\(3^rey_r=ex=0\)</span>; the torsion freeness
+of <span class="math inline">\(H\)</span> gives <span class="math inline">\(ey_r=0\)</span>. Consequently
+<span class="math display">\[x\in\bigcap_r3^rB(K)[e].\]</span>
+The group <span class="math inline">\(B(K)[e]\)</span> is finite, and this intersection is
+its subgroup of order prime to three. Conversely,
+multiplication by three is an automorphism of any finite
+group of order prime to three, so every such point
+belongs to the kernel. Finiteness follows from the
+open torsion-free subgroup.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-i-b-sections-lem-cyclic-fourpoints"><h3>127.7 Lemma (The four-point zero-Kummer fibre)</h3><div class="stmt"><p>Let <span class="math inline">\(B_d=\operatorname{Jac}(C_d)\)</span> and use <span class="math inline">\(\infty\)</span> for its
+Abel–Jacobi embedding. There is a unique
+<span class="math inline">\(a\in\mathbb Q_3\)</span> with <span class="math inline">\(a^d=-1/4\)</span>. Put <span class="math inline">\(W=(a,-1/2)\)</span>.
+Then
+<span class="math display">\[\left\{Q\in C_d(\mathbb Q_3):
+ \kappa_{B_d}([Q-\infty])=0\right\}
+ =\{\infty,(0,0),(0,-1),W\}.\]</span></p></div><details class="proof"><summary>Proof</summary><p>Any such <span class="math inline">\(a\)</span> is a unit. The power map <span class="math inline">\(x\mapsto x^d\)</span>
+is bijective on <span class="math inline">\(\mathbb Z_3^\times=\{\pm1\}(1+3\mathbb Z_3)\)</span>:
+it is bijective on <span class="math inline">\(\{\pm1\}\)</span> since <span class="math inline">\(d\)</span> is odd,
+and Hensel’s lemma gives a unique lift for each
+unit residue since <span class="math inline">\(3\nmid d\)</span>.
+Thus <span class="math inline">\(a\)</span> exists uniquely.</p>
+<p>Writing <span class="math inline">\(Q_0=(0,0)\)</span> and <span class="math inline">\(Q_1=(0,-1)\)</span>, we have
+<span class="math display">\[\begin{equation}
+\label{eq-cyclic-divisors}
+ \operatorname{div}(v)=d(Q_0-\infty),\qquad
+ \operatorname{div}(v+1)=d(Q_1-\infty),\qquad
+ \operatorname{div}(u-a)=2(W-\infty).
+\end{equation}\]</span>
+For the first identity, <span class="math inline">\(v\)</span> has order <span class="math inline">\(d\)</span> at <span class="math inline">\(Q_0\)</span>
+by <span class="math inline">\(v(v+1)=u^d\)</span>, and has its only pole, of order
+<span class="math inline">\(d\)</span>, at <span class="math inline">\(\infty\)</span>. The second is identical.
+The third follows because <span class="math inline">\(W\)</span> is the simple branch
+point above <span class="math inline">\(u=a\)</span>, whereas <span class="math inline">\(u\)</span> has pole order two
+at <span class="math inline">\(\infty\)</span>. Thus all four points have
+prime-to-three torsion classes, and their Kummer
+classes vanish by Lemma <a href="#lem-local-completion" data-reference-type="ref" data-reference="lem-local-completion">[lem-local-completion]</a>.
+Their reductions are the four distinct points
+in Lemma <a href="#lem-cyclic-good" data-reference-type="ref" data-reference="lem-cyclic-good">[lem-cyclic-good]</a>.</p>
+<p>Conversely, a point with zero Kummer class has
+prime-to-three torsion Abel–Jacobi class.
+The Jacobian has good reduction, by
+<span class="citation" data-cites="MilneJV2021"></span>.
+Choose the point <span class="math inline">\(Q_i\)</span> in the displayed four-point
+set with the same reduction as <span class="math inline">\(Q\)</span>.
+The difference <span class="math inline">\([Q-Q_i]\)</span> is prime-to-three torsion
+and reduces to zero. Injectivity of reduction on
+such torsion makes this difference zero.
+The Abel–Jacobi map of a positive-genus curve
+is injective <span class="citation" data-cites="MilneJV2021"></span>; hence <span class="math inline">\(Q=Q_i\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-lem-local-completion">127.6</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-cyclic-good">127.1</a>.</p></section>
+<section class="unit" id="e-vol-i-b-sections-lem-proper-pushforward"><h3>127.8 Lemma (Proper pushforward of local representatives)</h3><div class="stmt"><p>Let <span class="math inline">\(h:F_n\to B\)</span> be a morphism to an abelian variety over
+<span class="math inline">\(\mathbb Q\)</span>. A point-or-cusp Selmer section of the geometrically
+abelian pro-three quotient of <span class="math inline">\(U_n\)</span> gives a class
+<span class="math inline">\(c_h\in\operatorname{Sel}(T_3B)\)</span>. For every full local representative
+with centre <span class="math inline">\(P_v\in F_n(\mathbb Q_v)\)</span>,
+<span class="math display">\[(c_h)_v=\kappa_B(h(P_v)).\]</span>
+The formula is independent of the cusp parameter.</p></div><details class="proof"><summary>Proof</summary><p>The geometric fundamental group of <span class="math inline">\(B\)</span> completed at three
+is <span class="math inline">\(T_3B\)</span>, with the arithmetic splitting defined by the
+origin <span class="citation" data-cites="MilneAV2022"></span>. Thus the map induced by <span class="math inline">\(h\)</span>
+on the geometric group factors through <span class="math inline">\(A_n\)</span>; its
+arithmetic map still induces the identity on <span class="math inline">\(G_\mathbb Q\)</span>.
+Composing the given section gives <span class="math inline">\(c_h\)</span>.</p>
+<p>For a point section, the pullbacks of the covers
+<span class="math inline">\([3^r]:B\to B\)</span> are the division-point torsors of
+<span class="math inline">\(h(P_v)\)</span>, so its image is the displayed Kummer class.
+At a cusp, <span class="math inline">\(h\)</span> extends over the centre on the proper
+curve. It kills the cusp inertia, and the decomposition
+group section maps to the ordinary point section at
+<span class="math inline">\(h(P_v)\)</span>. This proves the formula for every splitting
+of that decomposition group. Since the formula holds
+at every place, <span class="math inline">\(c_h\)</span> satisfies
+<a href="#eq-local-compact-selmer" data-reference-type="eqref" data-reference="eq-local-compact-selmer">[eq-local-compact-selmer]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-thm-local-main"><h3>127.9 Theorem (Local cusp criterion)</h3><div class="stmt"><p>Let <span class="math inline">\(n\geq3\)</span> be odd, and suppose that at least one of the
+following conditions holds:</p>
+<ol>
+<li><p><span class="math inline">\(3\mid n\)</span>;</p></li>
+<li><p><span class="math inline">\(n\)</span> is divisible by an odd integer <span class="math inline">\(d\geq5\)</span> with
+<span class="math inline">\(3\nmid d\)</span>, and
+<span class="math display">\[\operatorname{Sel}(T_3B_d)=0,\qquad
+ B_d=\operatorname{Jac}(C_d),\qquad C_d:\ v^2+v=u^d\]</span>
+where <span class="math inline">\(C_d\)</span> denotes the smooth proper model.</p></li>
+</ol>
+<p>Let <span class="math inline">\(J\subseteq\overline{[N_n,N_n]}\)</span> be closed, normal and
+Galois stable. Every point-or-cusp Selmer section of the
+arithmetic quotient with geometric kernel <span class="math inline">\(N_n/J\)</span> is
+locally cuspidal at three. Every local representative at three has
+one of the three centres
+<span class="math display">\[(0:-1:1),\qquad(-1:0:1),\qquad(-1:1:0).\]</span>
+In particular the conclusion holds already at the
+geometrically abelian level.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-i-b-sections-prop-cubic-local"><h3>127.10 Proposition (Injectivity at the bad prime)</h3><div class="stmt"><p>For <span class="math inline">\(E:v^2+v=u^3-7\)</span>, the map
+<span class="math display">\[E(\mathbb Q_3)\longrightarrow E(\mathbb Q_3)^{\wedge3}
+ \longrightarrow H^1(\mathbb Q_3,T_3E)\]</span>
+is injective.</p></div><details class="proof"><summary>Proof</summary><p>Put <span class="math inline">\(x=u\)</span>, <span class="math inline">\(y=v+\tfrac12\)</span> and <span class="math inline">\(c=27/4\)</span>, so
+<span class="math inline">\(y^2=x^3-c\)</span>. Near the point at infinity let
+<span class="math inline">\(z=x/y\)</span> and <span class="math inline">\(w=1/y\)</span>. The equation becomes
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-formal}
+ w=z^3-cw^3.
+\end{equation}\]</span>
+It has a unique solution
+<span class="math inline">\(w(z)\in z^3\mathbb Z_3[[z]]\)</span>, by coefficient recursion,
+because the coefficient of <span class="math inline">\(w\)</span> in the linearized
+equation is one. Uniqueness also gives <span class="math inline">\(w(-z)=-w(z)\)</span>.
+The series converges on <span class="math inline">\(3\mathbb Z_3\)</span>; alternatively, for
+fixed such <span class="math inline">\(z\)</span> the right side of
+<a href="#eq-cubic-formal" data-reference-type="eqref" data-reference="eq-cubic-formal">[eq-cubic-formal]</a> is a strict contraction in <span class="math inline">\(w\)</span>.
+For <span class="math inline">\(z\ne0\)</span>,
+<span class="math inline">\(v_3(w(z))=3v_3(z)\)</span>.</p>
+<p>These parameters describe exactly the points reducing
+to <span class="math inline">\(O\)</span>. Indeed, a nonintegral affine point has
+<span class="math inline">\(v_3(x)=-2a\)</span> and <span class="math inline">\(v_3(y)=-3a\)</span> for some <span class="math inline">\(a\geq1\)</span>,
+by comparing the valuations in <span class="math inline">\(y^2=x^3-c\)</span>.
+Thus <span class="math inline">\(z\in3\mathbb Z_3\)</span>, and the converse follows from
+<span class="math inline">\(x=z/w\)</span>, <span class="math inline">\(y=1/w\)</span>. The parameter zero represents <span class="math inline">\(O\)</span>.</p>
+<p>For two formal points write <span class="math inline">\(w_i=w(z_i)\)</span> and set
+<span class="math display">\[a=\frac{w_2-w_1}{z_2-z_1},\qquad b=w_1-az_1.\]</span>
+The divided difference is an integral series even on
+the diagonal. Its total degree is at least two, and
+that of <span class="math inline">\(b\)</span> is at least three. Substituting the line
+<span class="math inline">\(w=az+b\)</span> in <a href="#eq-cubic-formal" data-reference-type="eqref" data-reference="eq-cubic-formal">[eq-cubic-formal]</a> gives
+<span class="math display">\[(1-ca^3)z^3-3ca^2bz^2-(a+3cab^2)z-(b+cb^3)=0.\]</span>
+For a generic chord the roots are <span class="math inline">\(z_1,z_2,z_R\)</span>.
+Negation is <span class="math inline">\((z,w)\mapsto(-z,-w)\)</span>, so the group law
+in this parameter is
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-formal-law}
+ F(z_1,z_2)=z_1+z_2-\frac{3ca^2b}{1-ca^3}.
+\end{equation}\]</span>
+The denominator has constant term one.
+The chord identity extends to tangents, opposite
+points and zero by continuity of the integral
+series and density of the generic pairs.
+Thus every nonlinear coefficient is divisible by
+<span class="math inline">\(3c=81/4\)</span>, and its degree is at least seven.</p>
+<p>Let <span class="math inline">\(E_r\)</span>, for <span class="math inline">\(r\geq1\)</span>, be the points with parameter
+in <span class="math inline">\(3^r\mathbb Z_3\)</span>. Formula <a href="#eq-cubic-formal-law" data-reference-type="eqref" data-reference="eq-cubic-formal-law">[eq-cubic-formal-law]</a>
+gives subgroups with
+<span class="math inline">\(E_r/E_{r+1}\simeq\mathbb F_3\)</span> and intersection <span class="math inline">\(\{O\}\)</span>.
+In particular <span class="math inline">\(E_1\)</span> is pro-three.
+It also gives
+<span class="math display">\[[3](z)=3z+\text{terms of degree at least seven
+ with coefficients in }3^4\mathbb Z_3.\]</span>
+If <span class="math inline">\(v_3(z)=a\geq1\)</span>, the nonlinear terms have
+valuation at least <span class="math inline">\(4+7a&gt;a+1\)</span>. Hence
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-tripling-valuation}
+ v_3([3](z))=v_3(z)+1\qquad(z\ne0).
+\end{equation}\]</span></p>
+<p>We next determine the points outside <span class="math inline">\(E_1\)</span>.
+The reduction <span class="math inline">\(y^2=x^3\)</span> has smooth points
+<span class="math inline">\(O,(1,1),(1,-1)\)</span> and singular point <span class="math inline">\((0,0)\)</span>.
+By Hensel’s lemma choose <span class="math inline">\(y_0\in\mathbb Z_3^\times\)</span> with
+<span class="math inline">\(y_0^2=-23/4\)</span> and <span class="math inline">\(y_0\equiv1\pmod3\)</span>; put
+<span class="math inline">\(S=(1,y_0)\)</span>.
+If <span class="math inline">\(Q=(x,y)\)</span> reduces to <span class="math inline">\(S\)</span> and <span class="math inline">\(x\ne1\)</span>, the slope
+for <span class="math inline">\(Q-S\)</span> is <span class="math inline">\((y+y_0)/(x-1)\)</span>, of negative valuation.
+The addition formula
+<span class="math inline">\(x(Q-S)=((y+y_0)/(x-1))^2-x-1\)</span> shows
+<span class="math inline">\(Q-S\in E_1\)</span>. If <span class="math inline">\(x=1\)</span>, the residue of <span class="math inline">\(y\)</span> forces
+<span class="math inline">\(Q=S\)</span>. The same argument treats <span class="math inline">\(-S\)</span>.</p>
+<p>The reverse containments follow directly from the
+addition formulas. Write <span class="math inline">\(w=z^3h(z)\)</span>, where
+<span class="math inline">\(h\in1+z^6\mathbb Z_3[[z]]\)</span>. For an integral point
+<span class="math inline">\(R=(s,t)\)</span> and a formal point <span class="math inline">\(T=(z/w,1/w)\)</span>,
+<span class="math display">\[x(R+T)=
+ \frac{s+s^2z^2h-2tzh-2cz^4h^2}{(1-sz^2h)^2}
+ =s-2tz+O(z^2).\]</span>
+Also
+<span class="math display">\[y(R+T)=-t+
+ \frac{1-tw}{z-sw}\bigl(s-x(R+T)\bigr)=t+O(z).\]</span>
+The second expression is integral because its
+apparent factor <span class="math inline">\(z^{-1}\)</span> cancels. Thus translating
+<span class="math inline">\(E_1\)</span> by <span class="math inline">\(S\)</span> or <span class="math inline">\(-S\)</span> gives exactly the corresponding
+smooth residue class. The doubling slope at <span class="math inline">\(S\)</span> is
+<span class="math inline">\(3/(2y_0)\in3\mathbb Z_3\)</span>, and <span class="math inline">\(2S\)</span> reduces to <span class="math inline">\(-S\)</span>.
+Consequently <span class="math inline">\(3S\in E_1\)</span>, and the points with
+nonsingular reduction form the subgroup
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-E0}
+ E_0=E_1\sqcup(S+E_1)\sqcup(-S+E_1).
+\end{equation}\]</span></p>
+<p>For the singular residue class return to <span class="math inline">\((u,v)\)</span>.
+Write <span class="math inline">\(u=3a\)</span>, <span class="math inline">\(v=1+3b\)</span>. The equation is
+<span class="math inline">\(b^2+b+1=3a^3\)</span>. Thus <span class="math inline">\(b=1+3w\)</span> and
+<span class="math inline">\(a^3=1+3w+3w^2\)</span>.
+Modulo three, <span class="math inline">\(a\equiv1\)</span>; modulo nine the last
+equation then implies <span class="math inline">\(w\equiv0\)</span> or <span class="math inline">\(-1\pmod3\)</span>.
+Write <span class="math inline">\(u=3+9z\)</span> and <span class="math inline">\(v=4+9w\)</span>.
+The exact equation is
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-singular}
+ w^2+w=3z+9z^2+9z^3.
+\end{equation}\]</span>
+If <span class="math inline">\(w\equiv0\)</span> and <span class="math inline">\(z\ne0\)</span>, the slope for <span class="math inline">\(Q-P\)</span> is
+<span class="math inline">\((w+1)/z\)</span>. When <span class="math inline">\(z\)</span> is a unit, the resulting
+<span class="math inline">\(u\)</span>-coordinate is a unit congruent to one, so
+<span class="math inline">\(Q-P\in E_0\)</span>. When <span class="math inline">\(3\mid z\)</span>, the slope has
+negative valuation, so <span class="math inline">\(Q-P\in E_1\)</span>.
+If <span class="math inline">\(z=0\)</span>, <a href="#eq-cubic-singular" data-reference-type="eqref" data-reference="eq-cubic-singular">[eq-cubic-singular]</a> and <span class="math inline">\(w\equiv0\)</span>
+give <span class="math inline">\(Q=P\)</span>. This branch lies in <span class="math inline">\(P+E_0\)</span>.
+For <span class="math inline">\(w\equiv-1\)</span>, the slope for <span class="math inline">\(Q+P\)</span> is <span class="math inline">\(w/z\)</span>;
+the identical argument gives the coset <span class="math inline">\(-P+E_0\)</span>,
+including the exceptional point <span class="math inline">\(-P\)</span>.</p>
+<p>Since <span class="math inline">\(P\notin E_0\)</span> and <span class="math inline">\(P\)</span> has order three, these
+cosets are distinct. They exhaust all points:
+<span class="math display">\[\begin{equation}
+\label{eq-cubic-all-cosets}
+ E(\mathbb Q_3)=E_0\sqcup(P+E_0)\sqcup(-P+E_0).
+\end{equation}\]</span>
+In particular <span class="math inline">\([E(\mathbb Q_3):E_1]=9\)</span>, and the quotient
+is generated by <span class="math inline">\(S\)</span> and <span class="math inline">\(P\)</span>, both killed by three.
+Thus <span class="math inline">\(3E(\mathbb Q_3)\subseteq E_1\)</span>.</p>
+<p>If <span class="math inline">\(Q\in\bigcap_r3^rE(\mathbb Q_3)\)</span>, write <span class="math inline">\(Q=3^rR_r\)</span>.
+For <span class="math inline">\(r\geq1\)</span>, <span class="math inline">\(3R_r\in E_1\)</span>.
+If <span class="math inline">\(Q\ne O\)</span>, <a href="#eq-cubic-tripling-valuation" data-reference-type="eqref" data-reference="eq-cubic-tripling-valuation">[eq-cubic-tripling-valuation]</a>
+would force its parameter to have valuation at least
+<span class="math inline">\(r\)</span> for every <span class="math inline">\(r\)</span>. This is impossible.
+The kernel of completion is therefore zero, and
+the Kummer injection proves the proposition.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-lem-relative-boundary"><h3>127.11 Lemma (The relative boundary lattice)</h3><div class="stmt"><p>Let <span class="math inline">\(S_a=D_a(\overline\mathbb Q)\)</span> and <span class="math inline">\(J_a=\operatorname{Jac}(F_a)\)</span>.
+There is a natural exact sequence
+<span class="math display">\[\begin{equation}
+ 0\longrightarrow I_a\longrightarrow A_a
+ \longrightarrow T_3J_a\longrightarrow0,\qquad
+ I_a=\left(\mathbb Z_3[S_a]/\mathbb Z_3\sum_{s\in S_a}s\right)(1).
+\end{equation}\]</span>
+For <span class="math inline">\(n=dm\)</span> with <span class="math inline">\(3\nmid m\)</span>, the map <span class="math inline">\(I_n\to I_d\)</span>
+is surjective and sends <span class="math inline">\(e_s\)</span> to <span class="math inline">\(m e_{f(s)}\)</span>.
+If <span class="math inline">\(m&gt;1\)</span>, its kernel <span class="math inline">\(D\)</span> has positive rank
+<span class="math inline">\(3(n-d)\)</span>, lies in <span class="math inline">\(M\)</span>, and <span class="math inline">\(M/D\)</span> embeds into
+<span class="math inline">\(T_3J_n\)</span>. Moreover <span class="math inline">\(D=W(1)\)</span> for a finite free
+lattice <span class="math inline">\(W\)</span> whose Galois action factors through
+<span class="math inline">\(\operatorname{Gal}(\mathbb Q(\zeta_{2n})/\mathbb Q)\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>For <span class="math inline">\(\Lambda=\mathbb Z/3^b\mathbb Z\)</span>, localization and purity
+on the smooth geometric curve give
+<span class="math display">\[0\longrightarrow H^1(F_a,\Lambda)
+ \longrightarrow H^1(U_a,\Lambda)
+ \longrightarrow\Lambda(-1)[S_a]
+ \xrightarrow{\sum}\Lambda(-1)\longrightarrow0.\]</span>
+Here cohomology is over <span class="math inline">\(\overline\mathbb Q\)</span>.
+Every boundary point has degree one, giving
+the final sum map. The exact inputs are
+<span class="citation" data-cites="MilneLEC2013"></span>.
+The kernel of the sum map and
+<span class="math inline">\(H^1(F_a,\Lambda)\)</span> are free <span class="math inline">\(\Lambda\)</span>-modules,
+so dualizing this sequence is exact.
+The proper abelian fundamental group is the
+Tate module of the Jacobian
+<span class="citation" data-cites="MilneJV2021"></span>;
+the identification is Galois compatible
+<span class="citation" data-cites="MilneAV2022"></span>.
+Taking inverse limits proves
+<a href="#eq-relative-boundary" data-reference-type="eqref" data-reference="eq-relative-boundary">[eq-relative-boundary]</a>. In particular
+the inertia lattice is the quotient by the
+diagonal, not the degree-zero sublattice.
+It has rank <span class="math inline">\(3a-1\)</span>, proving the rank formula
+used above.</p>
+<p>Above each target cusp there are <span class="math inline">\(m\)</span> cusps,
+each of ramification index <span class="math inline">\(m\)</span>.
+For example at <span class="math inline">\(X=0\)</span>, the local parameter
+<span class="math inline">\(X/Z\)</span> maps to its <span class="math inline">\(m\)</span>th power.
+Thus inertia sends <span class="math inline">\(e_s\)</span> to <span class="math inline">\(m e_{f(s)}\)</span>.
+The sum of all source generators maps to
+<span class="math inline">\(m^2\)</span> times the target sum, so this is
+well defined on the diagonal quotients.
+It is surjective because <span class="math inline">\(m\)</span> is a unit
+and every target cusp has a preimage.
+Its kernel is free of rank <span class="math inline">\(3(n-d)\)</span>.</p>
+<p>Restricting <span class="math inline">\(A_n\to T_3J_n\)</span> to <span class="math inline">\(M\)</span> gives
+kernel exactly <span class="math inline">\(M\cap I_n=D\)</span>, hence the
+stated injection of <span class="math inline">\(M/D\)</span>.
+All source cusps are defined over
+<span class="math inline">\(L=\mathbb Q(\zeta_{2n})\)</span>, including when <span class="math inline">\(n\)</span> is
+even. After removing the Tate twist, their
+permutation modules and the kernel map have
+action through <span class="math inline">\(\operatorname{Gal}(L/\mathbb Q)\)</span>.
+This gives <span class="math inline">\(D=W(1)\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-two-maps"><h3>127.12 Proposition (The two-map criterion)</h3><div class="stmt"><p>If <span class="math inline">\(\operatorname{Sel}(T_3B_d)=0\)</span>, then every odd multiple
+<span class="math inline">\(n\)</span> of <span class="math inline">\(d\)</span> satisfies the conclusion of
+Theorem <a href="#thm-local-main" data-reference-type="ref" data-reference="thm-local-main">[thm-local-main]</a>.</p></div><details class="proof"><summary>Proof</summary><p>On <span class="math inline">\(F_d\)</span>, define the two rational maps
+<span class="math display">\[\phi_Z(X:Y:Z)=
+ \left(-\frac{XY}{Z^2},\frac{X^d}{Z^d}\right),
+ \qquad
+ \phi_Y(X:Y:Z)=
+ \left(-\frac{XZ}{Y^2},\frac{X^d}{Y^d}\right).\]</span>
+For the first map, Fermat’s equation gives
+<span class="math display">\[\frac{X^d}{Z^d}\left(1+\frac{X^d}{Z^d}\right)
+ =-\frac{X^dY^d}{Z^{2d}}
+ =\left(-\frac{XY}{Z^2}\right)^d.\]</span>
+The second identity follows by interchanging <span class="math inline">\(Y\)</span>
+and <span class="math inline">\(Z\)</span>. Both maps extend to the smooth proper
+curves: a rational map from a smooth curve to a
+proper curve extends at each missing point by
+the valuative criterion of properness.</p>
+<p>Write <span class="math inline">\(n=de\)</span> and let
+<span class="math inline">\(q:F_n\to F_d\)</span> send coordinates to their <span class="math inline">\(e\)</span>th
+powers. Let <span class="math inline">\(j:C_d\to B_d\)</span> be the Abel–Jacobi map.
+The maps <span class="math inline">\(j\phi_Zq\)</span> and <span class="math inline">\(j\phi_Yq\)</span> send the
+abelian image of a given Selmer section to two
+classes in <span class="math inline">\(\operatorname{Sel}(T_3B_d)\)</span> by
+Lemma <a href="#lem-proper-pushforward" data-reference-type="ref" data-reference="lem-proper-pushforward">[lem-proper-pushforward]</a>.
+Both are zero. For every chosen local
+representative at three, with centre <span class="math inline">\(P\)</span>,
+<span class="math display">\[\kappa_{B_d}(j\phi_Zq(P))=
+ \kappa_{B_d}(j\phi_Yq(P))=0.\]</span></p>
+<p>Suppose <span class="math inline">\(P\)</span> has no zero coordinate and write
+<span class="math inline">\(q(P)=(x:y:z)\)</span> with <span class="math inline">\(xyz\ne0\)</span>.
+Each cyclic image is affine and has nonzero
+<span class="math inline">\(u\)</span>-coordinate. Lemma <a href="#lem-cyclic-fourpoints" data-reference-type="ref" data-reference="lem-cyclic-fourpoints">[lem-cyclic-fourpoints]</a>
+therefore forces both images to be <span class="math inline">\(W\)</span>.
+Their <span class="math inline">\(v\)</span>-coordinates give
+<span class="math display">\[2x^d+z^d=0,\qquad 2x^d+y^d=0.\]</span>
+Combining these with <span class="math inline">\(x^d+y^d+z^d=0\)</span> gives
+<span class="math inline">\(-3x^d=0\)</span>, a contradiction in characteristic zero.
+Thus <span class="math inline">\(P\)</span> is a coordinate cusp. For odd <span class="math inline">\(n\)</span> its
+centre is one of the three rational cusps by
+the root-of-unity argument in
+Proposition <a href="#prop-torsionpacket" data-reference-type="ref" data-reference="prop-torsionpacket">[prop-torsionpacket]</a>.</p>
+<p>All maps used have geometric abelian target.
+Consequently the proof applies to any quotient
+retaining <span class="math inline">\(A_n\)</span>, and it applies separately to
+every full local representative. This proves
+the proposition and condition (ii) of
+Theorem <a href="#thm-local-main" data-reference-type="ref" data-reference="thm-local-main">[thm-local-main]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-lem-proper-pushforward">127.8</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-cyclic-fourpoints">127.7</a>, <a href="../0127/index.html#e-vol-i-b-sections-prop-torsionpacket">127.13</a>, <a href="../0127/index.html#e-vol-i-b-sections-thm-local-main">127.9</a>.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-torsionpacket"><h3>127.13 Proposition (A torsion-packet criterion)</h3><div class="stmt"><p>Let <span class="math inline">\(n\geq4\)</span>, suppose <span class="math inline">\(O\in D_n(\mathbb Q)\)</span>, and put
+<span class="math inline">\(J_n=\operatorname{Jac}(F_n)\)</span>. Assume
+<span class="math display">\[\operatorname{rank}J_n(\mathbb Q)=0,\qquad T_3\mathop{\mathrm{Sha}}(J_n/\mathbb Q)=0,\]</span>
+and suppose that every <span class="math inline">\(P\in F_n(\overline{\mathbb Q}_3)\)</span>
+with <span class="math inline">\([P-O]\)</span> torsion in <span class="math inline">\(J_n\)</span> is a coordinate cusp.
+Then every point-or-cusp Selmer section, already at
+geometrically abelian pro-three level, is locally
+cuspidal at three. For odd <span class="math inline">\(n\)</span>, the centre is one of
+the three rational coordinate cusps.</p></div><details class="proof"><summary>Proof</summary><p>The group <span class="math inline">\(J_n(\mathbb Q)\)</span> is finite. By
+<a href="#eq-local-selmer-sequence" data-reference-type="eqref" data-reference="eq-local-selmer-sequence">[eq-local-selmer-sequence]</a>, the compact class of
+the section is the Kummer class of a rational
+three-primary torsion point <span class="math inline">\(T\)</span>. If <span class="math inline">\(P\)</span> is the centre
+of any local representative, then
+<span class="math inline">\(\kappa_{J_n}([P-O]-T)=0\)</span> by
+Lemma <a href="#lem-proper-pushforward" data-reference-type="ref" data-reference="lem-proper-pushforward">[lem-proper-pushforward]</a>.
+Lemma <a href="#lem-local-completion" data-reference-type="ref" data-reference="lem-local-completion">[lem-local-completion]</a> makes <span class="math inline">\([P-O]-T\)</span>
+prime-to-three torsion, and hence <span class="math inline">\([P-O]\)</span> torsion.
+The packet hypothesis gives <span class="math inline">\(P\in D_n\)</span>.</p>
+<p>For odd <span class="math inline">\(n\)</span>, a rational coordinate cusp over <span class="math inline">\(\mathbb Q_3\)</span>
+has a ratio <span class="math inline">\(t\)</span> with <span class="math inline">\(t^n=-1\)</span>. Then <span class="math inline">\(-t\)</span> is an
+odd-order root of unity. The reduction of such a
+root in <span class="math inline">\(\mathbb F_3^\times\)</span> is one. The group
+<span class="math inline">\(1+3\mathbb Z_3\)</span> is torsion free: if <span class="math inline">\(v_3(a-1)=b\geq1\)</span>
+and <span class="math inline">\(a\ne1\)</span>, the binomial theorem gives
+<span class="math inline">\(v_3(a^3-1)=b+1\)</span> and
+<span class="math inline">\(v_3(a^k-1)=b\)</span> for <span class="math inline">\(3\nmid k\)</span>.
+No positive power of <span class="math inline">\(a\)</span> is one.
+Thus <span class="math inline">\(t=-1\)</span>, which gives exactly the three centres
+in Theorem <a href="#thm-local-main" data-reference-type="ref" data-reference="thm-local-main">[thm-local-main]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-lem-proper-pushforward">127.8</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-local-completion">127.6</a>, <a href="../0127/index.html#e-vol-i-b-sections-thm-local-main">127.9</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-i-b-sections-thm-separation-main"><h3>127.14 Theorem (Separation of local packets)</h3><div class="stmt"><ol>
+<li><p>For every odd <span class="math inline">\(n\geq3\)</span>, the three rational cusp packets
+of <span class="math inline">\(U_n/\mathbb Q_3\)</span> are pairwise disjoint in the geometrically
+abelian pro-three quotient. Their global rational packets
+are therefore pairwise disjoint at that level.
+If <span class="math inline">\(3\nmid n\)</span>, the compact Jacobian Kummer images of the
+three cusps nevertheless agree.</p></li>
+<li><p>On <span class="math inline">\(\mathbb P^1_{\mathbb Q_3}\setminus\{0,1,\infty\}\)</span>,
+no ordinary point section belongs to a cusp packet in the
+geometrically pro-three metabelian quotient. Its three full
+cusp packets are pairwise disjoint in that quotient.</p></li>
+</ol></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-i-b-sections-thm-relative-main"><h3>127.15 Theorem (The relative localization obstruction)</h3><div class="stmt"><p>Suppose either
+<span class="math display">\[d=3^r\geq3,\quad n=dm,\quad m&gt;1,\quad3\nmid m,\]</span>
+with no parity restriction on <span class="math inline">\(m\)</span>, or
+<span class="math inline">\(d=1\)</span> and <span class="math inline">\(n&gt;1\)</span> is odd and prime to three.
+For the coordinate-power map <span class="math inline">\(f:U_n\to U_d\)</span>, put
+<span class="math inline">\(M=\ker(A_n\to A_d)\)</span>. Then <span class="math inline">\(N_n\to N_d\)</span> is surjective and
+there is an integral <span class="math inline">\(G_\mathbb Q\)</span>-equivariant decomposition
+<span class="math display">\[A_n\simeq A_d\oplus M,\qquad
+ \operatorname{rank}_{\mathbb Z_3}M=n^2-d^2.\]</span>
+Moreover,
+<span class="math display">\[\ker\bigl(H^1(\mathbb Q,M)\longrightarrow H^1(\mathbb Q_3,M)\bigr)
+ \ne0.\]</span></p></div><details class="proof"><summary>Proof</summary><p>The splitting and rank formula are
+Proposition <a href="#prop-geometric-transfer" data-reference-type="ref" data-reference="prop-geometric-transfer">[prop-geometric-transfer]</a>.
+By Lemma <a href="#lem-relative-boundary" data-reference-type="ref" data-reference="lem-relative-boundary">[lem-relative-boundary]</a>, its
+relative module contains <span class="math inline">\(D=W(1)\)</span> with
+<span class="math inline">\(W\ne0\)</span> of finite action through
+<span class="math inline">\(\mathbb Q(\zeta_{2n})\)</span>.
+Lemma <a href="#lem-finite-action-kernel" data-reference-type="ref" data-reference="lem-finite-action-kernel">[lem-finite-action-kernel]</a>
+provides a nonzero class in the localization
+kernel for <span class="math inline">\(D\)</span>, with nonzero rational image.</p>
+<p>We show that this class stays nonzero in
+<span class="math inline">\(H^1(\mathbb Q,M)\)</span>. First
+<span class="math inline">\((T_3J_n)^{G_\mathbb Q}=0\)</span>.
+Choose a good prime <span class="math inline">\(\ell\nmid3n\)</span>.
+Prime-to-<span class="math inline">\(\ell\)</span> torsion specializes
+injectively into the finite group
+<span class="math inline">\(J_n(\mathbb F_\ell)\)</span>
+<span class="citation" data-cites="MilneAV2022"></span>.
+Thus the rational three-primary torsion
+has bounded exponent, say killed by <span class="math inline">\(3^c\)</span>.
+For an invariant Tate-module family
+<span class="math inline">\((P_a)_a\)</span> with <span class="math inline">\(3P_{a+1}=P_a\)</span>, this gives
+<span class="math inline">\(P_a=3^cP_{a+c}=0\)</span> for every <span class="math inline">\(a\)</span>.
+Since <span class="math inline">\(M/D\)</span> embeds in <span class="math inline">\(T_3J_n\)</span>,
+<span class="math inline">\((M/D)^{G_\mathbb Q}=0\)</span> as well.</p>
+<p>If a <span class="math inline">\(D\)</span>-valued cocycle is the coboundary
+of some <span class="math inline">\(m_0\in M\)</span>, the image of <span class="math inline">\(m_0\)</span>
+in <span class="math inline">\(M/D\)</span> is invariant, hence zero.
+Its primitive already lies in <span class="math inline">\(D\)</span>.
+Therefore <span class="math inline">\(H^1(\mathbb Q,D)\to H^1(\mathbb Q,M)\)</span>
+is injective. The constructed class
+has nonzero image and zero localization,
+proving the theorem in both of its
+stated cases, including the even
+mixed exponents.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-prop-geometric-transfer">127.3</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-relative-boundary">127.11</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-finite-action-kernel">127.17</a>.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-endpoint-exponents"><h3>127.16 Proposition (The endpoint exponents)</h3><div class="stmt"><p>For even <span class="math inline">\(n\geq2\)</span>, every all-place point-or-cusp Selmer
+set of an arithmetic quotient of <span class="math inline">\(\pi_1(U_n)\)</span> is empty.
+For <span class="math inline">\(n=1\)</span>, there is an ordinary rational point section
+which is noncuspidal already in the geometrically
+abelian pro-three quotient.</p></div><details class="proof"><summary>Proof</summary><p>If <span class="math inline">\(n\)</span> is even, the sum of three real <span class="math inline">\(n\)</span>th powers
+vanishes only when all three coordinates vanish.
+Thus <span class="math inline">\(F_n(\mathbb R)\)</span> is empty, and there is no real
+point-or-cusp representative.</p>
+<p>For <span class="math inline">\(n=1\)</span>, identify <span class="math inline">\(U_1\)</span> with the tripod using
+<span class="math inline">\(t=-X/Z\)</span>, so <span class="math inline">\(1-t=-Y/Z\)</span>. In the local Kummer coordinates over <span class="math inline">\(\mathbb Q_3\)</span>,
+<span class="math inline">\((t,1-t)\)</span>, the point <span class="math inline">\(t=3\)</span> has image <span class="math inline">\(([3],[-2])\)</span>.
+The three cusp packets have images
+<span class="math display">\[(\alpha,0),\qquad(0,\beta),\qquad(-\gamma,-\gamma).\]</span>
+Here brackets denote completed three-adic Kummer
+classes. The first coordinate of the point has
+three-adic valuation one; the second has valuation
+zero and has nonzero three-adic logarithm.
+Indeed <span class="math inline">\(\log_3(-2)\ne0\)</span> since <span class="math inline">\(-2\in1+3\mathbb Z_3\)</span>
+and this logarithm is injective there.
+The pair lies on none of the three displayed lines.
+The rational point section is Selmer at every place.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-lem-finite-action-kernel"><h3>127.17 Lemma (Global classes and exact local vanishing)</h3><div class="stmt"><p>Let <span class="math inline">\(L=\mathbb Q(\zeta_N)\)</span> with <span class="math inline">\(N&gt;1\)</span>, and let <span class="math inline">\(W\ne0\)</span>
+be a finite free <span class="math inline">\(\mathbb Z_3\)</span>-module with action
+through <span class="math inline">\(\Gamma=\operatorname{Gal}(L/\mathbb Q)\)</span>.
+For <span class="math inline">\(D=W(1)\)</span>,
+<span class="math display">\[\ker\bigl(H^1(\mathbb Q,D)\longrightarrow
+ H^1(\mathbb Q_3,D)\bigr)\ne0.\]</span>
+The kernel contains a class with nonzero image
+in <span class="math inline">\(H^1(\mathbb Q,D\otimes\mathbb Q_3)\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Put <span class="math inline">\(V=D\otimes\mathbb Q_3\)</span> and <span class="math inline">\(t=\operatorname{rank}W&gt;0\)</span>.
+For a profinite group <span class="math inline">\(G\)</span>, continuous cohomology
+satisfies
+<span class="math display">\[\begin{equation}
+\label{eq-rational-cohomology}
+ H^1(G,D)\otimes_{\mathbb Z_3}\mathbb Q_3\simeq H^1(G,V).
+\end{equation}\]</span>
+A continuous <span class="math inline">\(V\)</span>-valued cocycle has compact,
+hence bounded, image, so a power of three
+puts it in <span class="math inline">\(D\)</span>. If a <span class="math inline">\(D\)</span>-valued cocycle
+becomes a coboundary with primitive in <span class="math inline">\(V\)</span>,
+a power of three also puts that primitive
+in <span class="math inline">\(D\)</span>. These two observations prove the
+surjectivity and injectivity in
+<a href="#eq-rational-cohomology" data-reference-type="eqref" data-reference="eq-rational-cohomology">[eq-rational-cohomology]</a>.</p>
+<p>There are infinitely many primes
+<span class="math inline">\(q\equiv1\pmod N\)</span>, all splitting completely
+in <span class="math inline">\(L\)</span>. The particular existence assertion
+has an elementary proof. Given a finite
+set of primes, choose <span class="math inline">\(A\geq3\)</span> divisible
+by them and by <span class="math inline">\(N\)</span>. The cyclotomic
+polynomial <span class="math inline">\(\Phi_N\)</span> has constant term one
+and <span class="math inline">\(|\Phi_N(A)|&gt;1\)</span>, since each complex
+factor <span class="math inline">\(A-\zeta\)</span> has absolute value at
+least <span class="math inline">\(A-1&gt;1\)</span>.
+Any prime divisor <span class="math inline">\(q\)</span> of this value lies
+outside the chosen set and does not divide
+<span class="math inline">\(N\)</span>. Because <span class="math inline">\(X^N-1\)</span> is separable modulo
+<span class="math inline">\(q\)</span>, its cyclotomic factors are pairwise
+coprime; a root of <span class="math inline">\(\Phi_N\)</span> has order
+exactly <span class="math inline">\(N\)</span>. Thus <span class="math inline">\(N\mid q-1\)</span>.
+Hensel lifting of the simple roots of
+<span class="math inline">\(X^N-1\)</span> in <span class="math inline">\(\mathbb F_q\)</span> shows that <span class="math inline">\(q\)</span> splits
+completely in <span class="math inline">\(L\)</span>.</p>
+<p>Let <span class="math inline">\(h\)</span> be the ideal class number of <span class="math inline">\(L\)</span>,
+which is finite by
+<span class="citation" data-cites="MilneANT2020"></span>.
+For each such <span class="math inline">\(q\ne3\)</span>, choose a prime
+<span class="math inline">\(\mathfrak q\)</span> above it and
+<span class="math inline">\(\alpha_q\in L^\times\)</span> with
+<span class="math inline">\((\alpha_q)=\mathfrak q^h\)</span>.
+In <span class="math inline">\(H^1(L,\mathbb Q_3(1))\)</span>, let
+<span class="math inline">\(b_{q,\gamma}\)</span> be the Kummer class of
+<span class="math inline">\(\gamma\alpha_q\)</span>, for <span class="math inline">\(\gamma\in\Gamma\)</span>.
+Prime-ideal valuations of finite Kummer
+classes pass to <span class="math inline">\(\mathbb Z_3\)</span> and then to <span class="math inline">\(\mathbb Q_3\)</span>,
+and give
+<span class="math display">\[\operatorname{ord}_{\delta\mathfrak q}(b_{q,\gamma})
+ =\begin{cases}h&amp;\delta=\gamma,\\0&amp;\delta\ne\gamma.\end{cases}\]</span>
+Hence these classes are independent even
+if three divides <span class="math inline">\(h\)</span>. Their span <span class="math inline">\(B_q\)</span>
+is the regular <span class="math inline">\(\mathbb Q_3[\Gamma]\)</span>-representation.
+Distinct <span class="math inline">\(q\)</span> give independent subspaces
+because their valuation supports are disjoint.</p>
+<p>Write <span class="math inline">\(W_\mathbb Q=W\otimes\mathbb Q_3\)</span>.
+Since <span class="math inline">\(G_L\)</span> acts trivially on <span class="math inline">\(W_\mathbb Q\)</span>,
+<span class="math display">\[H^1(L,V)=H^1(L,\mathbb Q_3(1))\otimes W_\mathbb Q.\]</span>
+For each <span class="math inline">\(q\)</span>, the map
+<span class="math display">\[w\longmapsto
+ \sum_{\gamma\in\Gamma}b_{q,\gamma}\otimes\gamma w\]</span>
+identifies <span class="math inline">\(W_\mathbb Q\)</span> with
+<span class="math inline">\((B_q\otimes W_\mathbb Q)^\Gamma\)</span>.
+Indeed an invariant vector is determined
+by its coefficient at the identity element,
+and the other coefficients are its translates.
+Restriction induces an isomorphism
+<span class="math display">\[H^1(\mathbb Q,V)\simeq H^1(L,V)^\Gamma.\]</span>
+Restriction followed by corestriction
+is multiplication by <span class="math inline">\(|\Gamma|\)</span>; in the
+other order it is the sum of the conjugate
+actions. These finite sums of continuous
+cocycles prove injectivity and, after
+division by <span class="math inline">\(|\Gamma|\)</span> in <span class="math inline">\(\mathbb Q_3\)</span>, surjectivity
+onto the invariants.
+No invertibility of <span class="math inline">\(|\Gamma|\)</span> in <span class="math inline">\(\mathbb Z_3\)</span>
+has been assumed.
+Any <span class="math inline">\(k\)</span> distinct split primes thus give
+a <span class="math inline">\(kt\)</span>-dimensional subspace of <span class="math inline">\(H^1(\mathbb Q,V)\)</span>.</p>
+<p>In contrast, local cohomology is finite
+dimensional. For a finite extension
+<span class="math inline">\(E/\mathbb Q_3\)</span>,
+<span class="math display">\[\begin{equation}
+\label{eq-local-kummer-dimension}
+ \dim_{\mathbb Q_3}H^1(E,\mathbb Q_3(1))=[E:\mathbb Q_3]+1.
+\end{equation}\]</span>
+Finite-level Kummer theory and Hilbert 90
+identify it with the rationalized pro-three
+completion of <span class="math inline">\(E^\times\)</span>.
+The valuation contributes one dimension.
+For sufficiently large <span class="math inline">\(a\)</span>, the convergent
+logarithm and exponential identify
+<span class="math inline">\(1+\mathfrak p_E^a\)</span> with the additive
+lattice <span class="math inline">\(\mathfrak p_E^a\)</span>, of
+<span class="math inline">\(\mathbb Z_3\)</span>-rank <span class="math inline">\([E:\mathbb Q_3]\)</span>; the remaining
+unit quotient is finite.
+For example <span class="math inline">\(a&gt;e(E/\mathbb Q_3)/2\)</span> suffices:
+<span class="math inline">\(v_3(j!)\leq j/2\)</span> ensures exponential
+convergence, and the usual logarithm
+estimates give its inverse.
+This proves <a href="#eq-local-kummer-dimension" data-reference-type="eqref" data-reference="eq-local-kummer-dimension">[eq-local-kummer-dimension]</a>.</p>
+<p>Choose a place <span class="math inline">\(w\mid3\)</span> of <span class="math inline">\(L\)</span> and let
+<span class="math inline">\(E=L_w\)</span>, <span class="math inline">\(b=[E:\mathbb Q_3]\)</span>. It trivializes
+<span class="math inline">\(W\)</span>. Restriction on rational cohomology
+is injective by corestriction, so
+<span class="math display">\[\dim H^1(\mathbb Q_3,V)\leq(b+1)t.\]</span>
+Taking <span class="math inline">\(k=b+2\)</span> split primes gives a
+nonzero rational kernel vector
+<span class="math inline">\(\xi\in H^1(\mathbb Q,V)\)</span>.
+Choose a continuous cocycle <span class="math inline">\(c\)</span> for it
+and a local primitive <span class="math inline">\(u\in V\)</span> with
+<span class="math inline">\(c(\sigma)=\sigma u-u\)</span> on <span class="math inline">\(G_{\mathbb Q_3}\)</span>.
+Choose <span class="math inline">\(a\)</span> so large that both
+<span class="math inline">\(3^ac(G_\mathbb Q)\subset D\)</span> and <span class="math inline">\(3^au\in D\)</span>.
+The integral cocycle <span class="math inline">\(3^ac\)</span> then has
+an integral local coboundary primitive.
+Its class is nonzero because its rational
+image is <span class="math inline">\(3^a\xi\ne0\)</span>.
+This is the required exact integral
+localization kernel.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-lem-metabelian-cover"><h3>127.18 Lemma (An abelian cover tests metabelian equality)</h3><div class="stmt"><p>Let <span class="math inline">\(U/K\)</span> be a smooth affine curve in characteristic
+zero, with geometric pro-three group <span class="math inline">\(N\)</span>.
+Let <span class="math inline">\(V\to U\)</span> be a geometrically connected finite
+étale cover that is geometrically Galois, with an
+abelian three-group as geometric Galois group.
+Suppose a full point or cusp
+section <span class="math inline">\(s\)</span> lifts to <span class="math inline">\(V\)</span>.
+If another full point or cusp section <span class="math inline">\(t\)</span> has
+the same image as <span class="math inline">\(s\)</span> modulo <span class="math inline">\(N&#39;&#39;\)</span>, then, after
+geometric conjugation, <span class="math inline">\(t\)</span> also lifts to <span class="math inline">\(V\)</span>.
+The two lifted sections agree in the geometric
+abelian quotient of <span class="math inline">\(V\)</span>, and hence in the
+three-adic Kummer target of its proper Jacobian.
+Their lifted centres are rational over <span class="math inline">\(K\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Let <span class="math inline">\(H\)</span> be the subgroup of <span class="math inline">\(N\)</span> defined by the
+geometric cover. The pro-three topology induced
+on the corresponding full geometric subgroup
+is its full pro-three topology. To see this,
+take a normal subgroup of three-power index
+in that subgroup and intersect its finitely
+many ambient conjugates. The quotient of the
+cover subgroup by this intersection embeds in
+a product of three-groups. Extending by the
+three-group deck quotient still gives a
+three-group. These intersections are therefore
+cofinal, proving the topology assertion.
+Thus <span class="math inline">\(H\)</span> is the geometric pro-three group of
+<span class="math inline">\(V\)</span>, and it is open and normal in <span class="math inline">\(N\)</span>.</p>
+<p>Since <span class="math inline">\(N/H\)</span> is abelian,
+<span class="math inline">\(N&#39;\subseteq H\)</span>, and therefore
+<span class="math inline">\(N&#39;&#39;\subseteq\overline{[H,H]}=H&#39;\)</span>.
+Lift a geometric conjugator from <span class="math inline">\(N/N&#39;&#39;\)</span> to
+<span class="math inline">\(N\)</span>, and replace <span class="math inline">\(t\)</span> by that conjugate.
+For every <span class="math inline">\(\sigma\in G_K\)</span>,
+<span class="math inline">\(t(\sigma)s(\sigma)^{-1}\in N&#39;&#39;\subseteq H&#39;\)</span>.
+The arithmetic subgroup defining <span class="math inline">\(V\)</span> contains
+<span class="math inline">\(s(G_K)\)</span> and <span class="math inline">\(H\)</span>, hence also <span class="math inline">\(t(G_K)\)</span>.
+The same membership in the full fundamental
+group is detected by the finite cover, so
+the full section lifts.</p>
+<p>If the lifted section is through a decomposition
+group, that group has arithmetic image all of
+<span class="math inline">\(G_K\)</span>. The corresponding centre of the
+compactification of <span class="math inline">\(V\)</span> is therefore <span class="math inline">\(K\)</span>-rational.
+This argument applies to an interior point
+as well as to a boundary point.
+The displayed differences lie in <span class="math inline">\(H&#39;\)</span>, so the
+lifted sections agree in <span class="math inline">\(H^{\mathrm{ab}}\)</span>.
+Compactification and the Abel–Jacobi map give
+the final assertion.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-tripod-point-cusp"><h3>127.19 Proposition (Ordinary points on the tripod)</h3><div class="stmt"><p>No ordinary point section of
+<span class="math inline">\(U=\mathbb P^1_{\mathbb Q_3}\setminus\{0,1,\infty\}\)</span>
+is cuspidal in its geometrically pro-three
+metabelian quotient.</p></div><details class="proof"><summary>Proof</summary><p>Let <span class="math inline">\(a\in\mathbb Q_3\setminus\{0,1\}\)</span>. The cover
+<span class="math display">\[V_a:\ ax^9+(1-a)y^9=1,\qquad xy\ne0,\qquad t=ax^9\]</span>
+is finite étale over <span class="math inline">\(U\)</span> of degree <span class="math inline">\(81\)</span>,
+geometrically Galois with group <span class="math inline">\((\mathbb Z/9)^2\)</span>.
+Its compactification is geometrically isomorphic
+to the degree-nine Fermat curve, and
+<span class="math inline">\(Q=(1,1)\)</span> is a rational interior point above <span class="math inline">\(a\)</span>.
+The cover is geometrically connected by that
+Fermat description.</p>
+<p>Suppose the point section of <span class="math inline">\(a\)</span> agrees with
+a full cusp section in the metabelian quotient.
+Lemma <a href="#lem-metabelian-cover" data-reference-type="ref" data-reference="lem-metabelian-cover">[lem-metabelian-cover]</a> gives a rational
+boundary point <span class="math inline">\(P\)</span> on the compactification whose
+compact Kummer class equals that of <span class="math inline">\(Q\)</span>.
+By Lemma <a href="#lem-local-completion" data-reference-type="ref" data-reference="lem-local-completion">[lem-local-completion]</a>, the difference
+<span class="math inline">\([Q-P]\)</span> is prime-to-three torsion.</p>
+<p><span class="citation" data-cites="Coleman1986"></span> applies
+to degree <span class="math inline">\(9=(19-1)/2\)</span>: nineteen is prime
+and <span class="math inline">\(2\leq8\)</span>. It says that a point
+torsion-equivalent to a coordinate cusp
+is itself a coordinate cusp.
+This property is preserved by the geometric
+isomorphism from the compactification of
+<span class="math inline">\(V_a\)</span> to the Fermat curve. It forces <span class="math inline">\(Q\)</span>
+to lie on the boundary, contrary to
+<span class="math inline">\(x(Q)y(Q)=1\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-lem-metabelian-cover">127.18</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-local-completion">127.6</a>.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-tripod-cusp-cusp"><h3>127.20 Proposition (The three tripod cusp packets)</h3><div class="stmt"><p>The three full cusp packets of the tripod over
+<span class="math inline">\(\mathbb Q_3\)</span> are pairwise disjoint in its geometrically
+pro-three metabelian quotient.</p></div><details class="proof"><summary>Proof</summary><p>The functions <span class="math inline">\(t\)</span> and <span class="math inline">\(1-t\)</span> identify its geometric
+abelianization with <span class="math inline">\(\mathbb Z_3(1)^2\)</span>.
+With the usual tangent parameters at <span class="math inline">\(0,1,\infty\)</span>,
+the three packet images are
+<span class="math display">\[(\alpha,0),\qquad(0,\beta),\qquad
+ (-\gamma,-\gamma)
+ \quad\text{in }H^1(\mathbb Q_3,\mathbb Z_3(1))^2.\]</span>
+At infinity the constant <span class="math inline">\(-1\)</span> has zero class
+in the pro-three completion.
+The intersection of any two displayed lines
+is the zero class. Therefore equality of two
+metabelian cusp sections would force the two
+completed parameters to be zero.</p>
+<p>Both sections then lift to the standard cubic
+cover <span class="math inline">\(x^3+y^3=1\)</span>, <span class="math inline">\(t=x^3\)</span>, <span class="math inline">\(xy\ne0\)</span>.
+Indeed the two Kummer classes defining its
+deck quotient are zero for either section.
+The rational boundary centres above the two
+different tripod cusps are distinct.
+Lemma <a href="#lem-metabelian-cover" data-reference-type="ref" data-reference="lem-metabelian-cover">[lem-metabelian-cover]</a> says that their
+compact Kummer classes agree.
+But their difference on the smooth cubic has
+exact order three. A tangent-line ratio shows
+that it is killed by three, and it is nonzero
+because the Abel–Jacobi map of a genus-one
+curve is injective.
+Lemma <a href="#lem-local-completion" data-reference-type="ref" data-reference="lem-local-completion">[lem-local-completion]</a> says that such
+a nonzero three-primary torsion point cannot
+vanish in the local completion.
+This contradiction proves the proposition.
+Together with Proposition <a href="#prop-tripod-point-cusp" data-reference-type="ref" data-reference="prop-tripod-point-cusp">[prop-tripod-point-cusp]</a>,
+it proves Theorem <a href="#thm-separation-main" data-reference-type="ref" data-reference="thm-separation-main">[thm-separation-main]</a><span class="upright">(ii)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-lem-metabelian-cover">127.18</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-local-completion">127.6</a>, <a href="../0127/index.html#e-vol-i-b-sections-prop-tripod-point-cusp">127.19</a>, <a href="../0127/index.html#e-vol-i-b-sections-thm-separation-main">127.14</a>.</p></section>
+<section class="unit" id="e-vol-i-b-sections-cor-cubic-locality"><h3>127.21 Corollary (Odd multiples of three)</h3><div class="stmt"><p>Theorem <a href="#thm-local-main" data-reference-type="ref" data-reference="thm-local-main">[thm-local-main]</a> holds under condition
+<span class="upright">(i)</span>.</p></div><details class="proof"><summary>Proof</summary><p>It suffices to consider the abelian image of the
+section. The coordinate-power map <span class="math inline">\(F_n\to F_3\)</span>
+followed by the cubic isomorphism gives a proper
+morphism to <span class="math inline">\(E\)</span>. Its compact Selmer class is one
+of the three classes in Proposition <a href="#prop-cubic-global" data-reference-type="ref" data-reference="prop-cubic-global">[prop-cubic-global]</a>;
+Proposition <a href="#prop-cubic-finite-selmer" data-reference-type="ref" data-reference="prop-cubic-finite-selmer">[prop-cubic-finite-selmer]</a> gives
+the same conclusion through all finite levels.
+By Lemma <a href="#lem-proper-pushforward" data-reference-type="ref" data-reference="lem-proper-pushforward">[lem-proper-pushforward]</a>, any local
+representative maps to a point with that Kummer
+class. Proposition <a href="#prop-cubic-local" data-reference-type="ref" data-reference="prop-cubic-local">[prop-cubic-local]</a> forces
+its image to be the corresponding coordinate cusp.
+A point with all coordinates nonzero cannot map
+to a coordinate cusp under a coordinate-power map.
+Thus the centre upstairs is a cusp. The root-of-unity
+argument in Proposition <a href="#prop-torsionpacket" data-reference-type="ref" data-reference="prop-torsionpacket">[prop-torsionpacket]</a>
+identifies the three possible centres.
+The argument applies to each local representative
+and hence to every quotient in the main theorem.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-prop-cubic-global">127.4</a>, <a href="../0127/index.html#e-vol-i-b-sections-prop-cubic-finite-selmer">127.5</a>, <a href="../0127/index.html#e-vol-i-b-sections-lem-proper-pushforward">127.8</a>, <a href="../0127/index.html#e-vol-i-b-sections-prop-cubic-local">127.10</a>, <a href="../0127/index.html#e-vol-i-b-sections-prop-torsionpacket">127.13</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-i-b-sections-prop-explicit-relative"><h3>127.22 Proposition (An explicit class for odd mixed exponents)</h3><div class="stmt"><p>Under the hypotheses of
+Theorem <a href="#thm-relative-main" data-reference-type="ref" data-reference="thm-relative-main">[thm-relative-main]</a>, suppose also
+that <span class="math inline">\(n\)</span> is odd.
+There is an explicit map
+<span class="math inline">\(j:\mathbb Z_3(1)\to M\)</span> for which
+<span class="math display">\[j_*\bigl(\log_3(-5)[2]-\log_3(-2)[5]\bigr)\]</span>
+is nonzero in the integral localization
+kernel at three.
+Here <span class="math inline">\([2]\)</span> and <span class="math inline">\([5]\)</span> are global completed
+Kummer classes.</p></div><details class="proof"><summary>Proof</summary><p>Choose a prime <span class="math inline">\(q\mid m\)</span>; in the case
+<span class="math inline">\(d=1\)</span> take <span class="math inline">\(m=n\)</span>. Then <span class="math inline">\(q\)</span> is odd.
+The cusps
+<span class="math inline">\(P_\zeta=(0:-\zeta:1)\)</span>, <span class="math inline">\(\zeta^q=1\)</span>,
+are on <span class="math inline">\(F_n\)</span> and all map to one cusp
+on <span class="math inline">\(F_d\)</span>.
+In the boundary module put
+<span class="math display">\[w=\sum_{\substack{\zeta^q=1\\\zeta\ne1}}e_\zeta
+       -(q-1)e_1.\]</span>
+Its coefficients sum to zero, so its
+pushforward, which multiplies each
+inertia generator by <span class="math inline">\(m\)</span>, is zero.
+It is fixed by the permutation action,
+so <span class="math inline">\(w\)</span> defines <span class="math inline">\(j:\mathbb Z_3(1)\to M\)</span>.</p>
+<p>The unit
+<span class="math display">\[u=\frac{Y^q+Z^q}{(Y+Z)^q}\]</span>
+on <span class="math inline">\(U_n\)</span> has divisor
+<span class="math display">\[n\left(
+ \sum_{\substack{\zeta^q=1\\\zeta\ne1}}P_\zeta
+ -(q-1)P_1\right).\]</span>
+Indeed its line factors are the tangent
+lines at precisely these cusps, each
+with intersection multiplicity <span class="math inline">\(n\)</span>.
+The induced geometric Kummer homomorphism
+<span class="math inline">\(h:M\to\mathbb Z_3(1)\)</span> sends their inertia
+generators to these multiplicities.
+Thus
+<span class="math inline">\(h\circ j=n((q-1)+(q-1)^2)=nq(q-1)\)</span>.</p>
+<p>Put <span class="math inline">\(a=\log_3(-2)\)</span> and <span class="math inline">\(b=\log_3(-5)\)</span>.
+Both are nonzero, since <span class="math inline">\(-2,-5\)</span> lie
+in the torsion-free group <span class="math inline">\(1+3\mathbb Z_3\)</span>
+where the logarithm is injective.
+The class <span class="math inline">\(\kappa=b[2]-a[5]\)</span> has
+completed valuation <span class="math inline">\(b\ne0\)</span> at two,
+so has infinite order.
+At three its valuation is zero and
+its logarithm is <span class="math inline">\(ba-ab=0\)</span>.
+The order-two signs disappear in
+the pro-three completion, so its
+local class is zero.
+Applying <span class="math inline">\(h_*\)</span> to <span class="math inline">\(j_*\kappa\)</span> gives
+the nonzero infinite-order class
+<span class="math inline">\(nq(q-1)\kappa\)</span>. This proves the
+assertion.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-vol-i-b-sections-cor-no-rational-lift"><h3>127.23 Corollary (An obstruction to rational-point pushdown)</h3><div class="stmt"><p>Suppose every point-or-cusp Selmer section of
+<span class="math inline">\(U_n/\mathbb Q\)</span> at geometric pro-three level is locally
+cuspidal at three. Its pushdown under
+<span class="math inline">\(t=-X^n/Z^n\)</span> cannot be the section of an ordinary
+rational point of the tripod, even if equality
+is required only in the geometrically pro-three
+metabelian quotient. In particular, <span class="math inline">\(t=2\)</span>
+has no such Selmer lift.</p></div><details class="proof"><summary>Proof</summary><p>Localize a proposed equality at three.
+By the hypothesis the section upstairs has
+a full local cusp representative.
+The coordinate map sends its decomposition
+group into a cusp decomposition group on
+the tripod. Its metabelian image would
+therefore be both a cusp section and an
+ordinary point section, contrary to
+Proposition <a href="#prop-tripod-point-cusp" data-reference-type="ref" data-reference="prop-tripod-point-cusp">[prop-tripod-point-cusp]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0127/index.html#e-vol-i-b-sections-prop-tripod-point-cusp">127.19</a>.</p></section>
+<section class="unit" id="e-vol-i-b-sections-prop-good-quotient"><h3>127.24 Proposition (A restriction on compact quotient methods)</h3><div class="stmt"><p>If <span class="math inline">\(3\nmid n\)</span>, the Jacobian <span class="math inline">\(J_n=\operatorname{Jac}(F_n)\)</span> has
+no positive-dimensional abelian quotient over
+<span class="math inline">\(\mathbb Q\)</span> with good reduction outside three.
+In particular, there is no nonconstant
+<span class="math inline">\(\mathbb Q\)</span>-morphism from <span class="math inline">\(F_n\)</span> to a genus-one curve
+whose Jacobian has good reduction outside three.</p></div><details class="proof"><summary>Proof</summary><p>The Fermat equation is smooth over <span class="math inline">\(\mathbb Z_3\)</span>:
+its three partial derivatives cannot vanish
+simultaneously in a projective special-fibre
+point when <span class="math inline">\(n\)</span> is a unit.
+The relative Jacobian is an abelian scheme
+<span class="citation" data-cites="MilneJV2021"></span>, so <span class="math inline">\(J_n\)</span> has good
+reduction at three.
+Any abelian quotient has good reduction there
+by <span class="citation" data-cites="SerreTate1968"></span>. Together with good
+reduction outside three, this would give
+good reduction everywhere over <span class="math inline">\(\mathbb Q\)</span>.
+<span class="citation" data-cites="Fontaine1985"></span>
+excludes this in positive dimension.
+A nonconstant morphism to a genus-one curve
+induces a nonzero, and hence surjective,
+map to its elliptic Jacobian. This would
+give the excluded quotient.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting counterexamples to the Giuga–Agoh conjecture, after Luca, Pomerance, Shparlinski and Pollack | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-number-theory/index.html">Number theory</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 2. Counting counterexamples to the Giuga–Agoh conjecture, after Luca, Pomerance, Shparlinski and Pollack</h2>
+<p class="meta">Area: <a href="../../p/q-area-number-theory/index.html">Number theory</a>. 13 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-29.</p>
+<section class="unit" id="e-giuga-agoh-lambda-modulus-count"><h3>2.1 Lemma (Small residue-class moduli)</h3><div class="stmt"><p>As <span class="math inline">\(X\to\infty\)</span>,
+<span class="math display">\[B(X):=\#\{d\geq1:d^2\lambda(d)\leq X\}
+ \leq\sqrt X\exp\bigl(-(1/2+o(1))F(X)\bigr).\]</span></p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{lemma}
+\begin{proof}
+Put \(U=\sqrt X\) and \(V=\exp(2F(U))\).
+Every integer counted has \(d\leq U\).
+Split at \(d=U\exp(-F(U))\). The lower part has at most
+\(U\exp(-F(U))\) elements; in the upper part,
+\(\lambda(d)\leq X/d^2&lt;V\).
+Consequently
+\[
+ B(X)\leq Ue^{-F(U)}+A(U,V).
+\]
+The range conditions in Pollack&#x27;s theorem hold for \(U,V\),
+because \(F(U)=o(\log U)\) while \(F(U)\) grows faster
+than every fixed power of \(\log_2U\).
+Moreover \(V=\exp(2F(U))\) is exactly the boundary of
+the first case of that theorem. It gives
+\[
+ A(U,V)\leq U\exp\bigl(-(1+o(1))F(U/V)\bigr).
+\]
+Since \(\log(U/V)=\log U-2F(U)=(1+o(1))\log U\),
+direct substitution gives \(F(U/V)=(1+o(1))F(U)\).
+Thus \(B(X)\leq U\exp(-(1+o(1))F(U))\).
+Finally \(F(\sqrt X)=(1/2+o(1))F(X)\), proving the claim.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Original event type targeted-full-proof-check; lem:lambda-modulus; exact-ID record of complete counting-paper proof review completed 2026-11-29 by23:52:58UTC)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-lambda-exception-weighted-tail"><h3>2.2 Lemma (Weighted exceptional divisors)</h3><div class="stmt"><p>Fix <span class="math inline">\(0&lt;\theta&lt;1\)</span> and <span class="math inline">\(0&lt;a&lt;1-\theta\)</span>, and put
+<span class="math display">\[\mathcal B_\theta=\{d\geq1:\lambda(d)&lt;d^\theta\}.\]</span>
+For all sufficiently large <span class="math inline">\(D\)</span>, uniformly over integers
+<span class="math inline">\(m\geq2\)</span>,
+<span class="math display">\[\sum_{\substack{d\geq D\\d\in\mathcal B_\theta}}
+ d^{-2-1/m}
+ \leq4D^{-1-1/m}\exp(-aF(D)).\]</span></p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{lemma}
+\begin{proof}
+If \(d\leq t\) belongs to \(\mathcal B_\theta\), then
+\(\lambda(d)&lt;d^\theta\leq t^\theta\). Consequently,
+\eqref{eq:pollack-fixed-theta} bounds the counting function of
+\(\mathcal B_\theta\) by \(t\exp(-aF(t))\) for every
+sufficiently large \(t\).
+The function \(F\) is increasing eventually. Indeed, with
+\(u=\log t\) and \(\ell=\log u\),
+\[
+ \frac{dF(t)}{du}
+ =\frac{\log\ell}{\ell}
+       +\frac{1-\log\ell}{\ell^2}&gt;0.
+\]
+The number of exceptional integers in
+\([2^jD,2^{j+1}D)\) is at most
+\(2^{j+1}D\exp(-aF(D))\).
+Their contribution is therefore at most
+\(2(2^jD)^{-1-1/m}\exp(-aF(D))\).
+Sum over \(j\geq0\) and use
+\(\sum_j2^{-j(1+1/m)}\leq2\).
+The bound and its lower threshold are independent of \(m\).</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Original event type targeted-full-proof-check; lem:lambda-tail; exact-ID record of complete counting-paper proof review completed 2026-11-29 by23:52:58UTC)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-analytic-comparison-support"><h3>2.3 Proposition</h3><div class="stmt"><p>There is an infinite set of composite integers whose counting
+function satisfies the bound of Theorem <a href="#thm:adaptive-counting" data-reference-type="ref" data-reference="thm:adaptive-counting">[thm:adaptive-counting]</a>
+for every <span class="math inline">\(0&lt;c&lt;1/2\)</span>, but whose Dirichlet series has abscissa
+of convergence <span class="math inline">\(1/2\)</span> and is singular at the real point <span class="math inline">\(1/2\)</span>.
+It and all termwise derivatives converge on the closed right
+half-plane, and it has the boundary properties of
+Theorem <a href="#thm:quasianalytic" data-reference-type="ref" data-reference="thm:quasianalytic">[thm:quasianalytic]</a>.</p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{proposition}
+\begin{proof}
+For sufficiently large integers \(j\), set
+\[
+ n_j=6\left\lceil\frac{j^2e^{2F(j)}}6\right\rceil.
+\]
+The sequence is strictly increasing eventually: the derivative
+of \(t^2e^{2F(t)}\) exceeds \(2t\), so successive unrounded
+values differ by more than six. Every term is composite and
+divisible by both two and three. The rounding error is at most six,
+and
+\[
+ \log n_j=2\log j+2F(j)+o(1),\quad
+ F(n_j)=(2+o(1))F(j),\quad
+ \log(\sqrt{n_j}/j)=F(j)+o(1).
+\]
+Thus, for every fixed \(c&lt;1/2\),
+\(j\leq\sqrt{n_j}\exp(-cF(n_j))\) eventually.
+The comparison function \(\sqrt x\exp(-cF(x))\) is increasing
+eventually, so the counting bound holds between consecutive terms
+as well. The proofs of the moment and boundary estimates depend
+only on this counting bound and therefore apply to this set.
+
+Since \(\log n_j/\log j\to2\), comparison with ordinary
+\(p\)-series gives convergence for real \(s&gt;1/2\) and
+divergence for \(s&lt;1/2\). To see singularity at the real
+abscissa, suppose the series continued holomorphically across it.
+Choose a real point \(s_1&gt;1/2\) sufficiently close that its
+Taylor disk reaches \(s_1-t&lt;1/2\), with \(t&gt;0\).
+Taylor expansion to the left and nonnegativity would give
+\[
+ \sum_{r\geq0}\frac{t^r}{r!}
+       \sum_j(\log n_j)^r n_j^{-s_1}
+ =\sum_jn_j^{-(s_1-t)}&lt;\infty,
+\]
+where nonnegative terms justify the interchange. This contradicts
+the abscissa. This is Landau&#x27;s positivity argument.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Explicit infinite composite comparison support and Landau argument)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-adaptive-counting-refinement"><h3>2.4 Theorem</h3><div class="stmt"><p>Let <span class="math inline">\(\mathcal C\)</span> be the set of composite integers satisfying
+<a href="#eq:local" data-reference-type="eqref" data-reference="eq:local">[eq:local]</a>, and, for sufficiently large <span class="math inline">\(x\)</span>, put
+<span class="math display">\[F(x)=\frac{\log x\,\log_3x}{\log_2x}.\]</span>
+For every fixed real <span class="math inline">\(c\)</span> with <span class="math inline">\(0&lt;c&lt;1/2\)</span>, there are
+constants <span class="math inline">\(K_c,x_c&gt;0\)</span> such that
+<span class="math display">\[C(x)\leq K_c\sqrt x\exp(-cF(x))\qquad(x\geq x_c).\]</span></p></div><details class="proof"><summary>Proof</summary><p>Fix <span class="math inline">\(c&lt;b&lt;1/2\)</span>, and for sufficiently large <span class="math inline">\(x\)</span> put
+<span class="math display">\[L=\log x,\quad\ell=\log L,\quad W=F(x)=L\log\ell/\ell,
+ \quad Z=e^{bW},\quad Y=x^{1/4}Z^{-1/2},\quad D=Z^2,\]</span>
+<span class="math display">\[T=\lfloor\ell\rfloor,\qquad
+ M=\left\lfloor\frac{\ell^2}{4\log\ell}\right\rfloor.\]</span>
+Eventually <span class="math inline">\(2\leq T&lt;M\)</span>, and <span class="math inline">\(W=o(L)\)</span>.
+Proposition <a href="#prop:large-prime" data-reference-type="ref" data-reference="prop:large-prime">[prop:large-prime]</a> applies, since
+<span class="math inline">\((L/\log3)D^2&lt;Y\)</span>, and bounds the integers with
+largest prime exceeding <span class="math inline">\(Y\)</span> by
+<span class="math display">\[O\!\left(\sqrt x/Z+x^{1/3}LZ^4\right)
+ =O(\sqrt x/Z).\]</span>
+The equality follows because the logarithm of the ratio of the
+second term to <span class="math inline">\(\sqrt x/Z\)</span> is
+<span class="math inline">\(-L/6+5bW+\log L\to-\infty\)</span>.</p>
+<p>For the remaining integers in <span class="math inline">\((x/2,x]\)</span>, use the descending
+prefixes and stopping index from <a href="#eq:prefix-count" data-reference-type="eqref" data-reference="eq:prefix-count">[eq:prefix-count]</a>.
+First consider those with stopping index <span class="math inline">\(m&lt;M\)</span>.
+Their additive-one contributions total at most <span class="math inline">\(\sqrt x/Z\)</span>.
+Apply Lemma <a href="#lem:few-factors" data-reference-type="ref" data-reference="lem:few-factors">[lem:few-factors]</a> with <span class="math inline">\(t=\min(T,m)\)</span>.
+Its condition <span class="math inline">\(y=D_m^{t/m}/2^t\geq e\)</span> holds uniformly.
+For <span class="math inline">\(m&lt;T\)</span>,
+<span class="math display">\[\log y\geq L/3-bW-T\log2\longrightarrow\infty;\]</span>
+for <span class="math inline">\(m\geq T\)</span>, the lower bound is
+<span class="math inline">\((T/M)(L/3-bW)-T\log2\to\infty\)</span>.
+Also <span class="math inline">\(\log y\leq L\)</span>, so the logarithm of the extra factor
+in that lemma is
+<span class="math display">\[O(2^T\ell)=o(W),\]</span>
+since <span class="math inline">\(2^T\leq L^{\log2}\)</span> and <span class="math inline">\(\log2&lt;1\)</span>.
+For <span class="math inline">\(m&lt;T\)</span>, this gives
+<span class="math display">\[L_m\leq\exp(L/(m+1)+2bW+o(W))
+       \leq\exp(L/3+o(L)).\]</span>
+For <span class="math inline">\(T\leq m&lt;M\)</span>, it gives
+<span class="math display">\[L_m\leq\sqrt x\exp\!\left(
+ -\frac{(T-1)L}{2m+2}+b\left(1+\frac Tm\right)W+o(W)\right).\]</span>
+The principal exponent is increasing with real <span class="math inline">\(m\geq T\)</span>
+eventually: its derivative is
+<span class="math display">\[\frac{(T-1)L}{2(m+1)^2}-\frac{bTW}{m^2}&gt;0,\]</span>
+uniformly, because <span class="math inline">\(L/W\to\infty\)</span>.
+At <span class="math inline">\(m=M\)</span>, the exponent is <span class="math inline">\((b-2+o(1))W\)</span>.
+As <span class="math inline">\(b&lt;1/2\)</span>, this is strictly less than <span class="math inline">\(-bW\)</span>.
+There are at most <span class="math inline">\(L/\log2\)</span> factor counts, and
+<span class="math inline">\(\log L=o(W)\)</span>. The total weighted contribution with
+<span class="math inline">\(m&lt;M\)</span> is therefore <span class="math inline">\(o(\sqrt x/Z)\)</span>.</p>
+<p>Now consider a remaining integer whose stopping index satisfies
+<span class="math inline">\(m\geq M\)</span>. Set <span class="math inline">\(a=d_{M-1}\)</span>. Minimality gives
+<span class="math display">\[\begin{equation}
+\label{eq:adaptive-base}
+ a&lt;D_{M-1}=x^{(M-1)/(2M)}/Z&lt;\sqrt x/Z.
+\end{equation}\]</span>
+Every later prime factor satisfies
+<span class="math display">\[\begin{equation}
+\label{eq:adaptive-prime}
+ p_j\leq a^{1/(M-1)}&lt;x^{1/(2M)}\qquad(j\geq M).
+\end{equation}\]</span>
+If <span class="math inline">\(a^2\lambda(a)\geq x\)</span>, choose <span class="math inline">\(a\)</span> as the divisor.
+There are at most <span class="math inline">\(\sqrt x/Z\)</span> such choices, and each
+permits at most two integers <span class="math inline">\(n\leq x\)</span> by
+Lemma <a href="#lem:preliminaries" data-reference-type="ref" data-reference="lem:preliminaries">[lem:preliminaries]</a>.</p>
+<p>If <span class="math inline">\(a^2\lambda(a)&lt;x\)</span>, continue adjoining the primes in
+descending order until the first index <span class="math inline">\(j\geq M\)</span> with
+<span class="math inline">\(d_j^2\lambda(d_j)\geq x\)</span>.
+The index exists: at the final prefix, <span class="math inline">\(d_k=n&gt;x/2\)</span>,
+so <span class="math inline">\(n^2\lambda(n)\geq n^2&gt;x\)</span> for <span class="math inline">\(x&gt;4\)</span>.
+The preceding modulus is less than <span class="math inline">\(x\)</span>, and
+<span class="math display">\[\lambda(d_{j-1}p_j)
+ =\operatorname{lcm}(\lambda(d_{j-1}),p_j-1)
+ \leq\lambda(d_{j-1})(p_j-1).\]</span>
+Hence <a href="#eq:adaptive-prime" data-reference-type="eqref" data-reference="eq:adaptive-prime">[eq:adaptive-prime]</a> bounds the selected divisor
+<span class="math inline">\(d=d_j\)</span> by
+<span class="math display">\[x\leq d^2\lambda(d)&lt;xe^E,
+ \qquad E=\frac{3L}{2M}=o(W).\]</span>
+Each such <span class="math inline">\(d\)</span> again permits at most two integers in its
+single residue class. Their number is at most <span class="math inline">\(B(xe^E)\)</span>.
+Dropping normality and squarefreeness only enlarges this count.
+Lemma <a href="#lem:lambda-modulus" data-reference-type="ref" data-reference="lem:lambda-modulus">[lem:lambda-modulus]</a> gives
+<span class="math display">\[B(xe^E)\leq\sqrt x\,
+       \exp\bigl(-(1/2+o(1))W\bigr),\]</span>
+because <span class="math inline">\(E=o(W)=o(L)\)</span>,
+<span class="math inline">\(F(xe^E)=(1+o(1))F(x)\)</span>, and <span class="math inline">\(e^{E/2}=\exp(o(W))\)</span>.
+This is <span class="math inline">\(O(\sqrt x\,e^{-cW})\)</span> for the fixed <span class="math inline">\(c&lt;1/2\)</span>.
+All cases together prove
+<span class="math display">\[C(x)-C(x/2)\ll_c\sqrt x\,e^{-cF(x)}.\]</span></p>
+<p>For completeness, put <span class="math inline">\(f_c(t)=\sqrt t\,e^{-cF(t)}\)</span>.
+With <span class="math inline">\(u=\log t\)</span> and <span class="math inline">\(\ell=\log u\)</span>,
+<span class="math display">\[\frac{d\log f_c(t)}{d\log t}
+ =\frac12-c\left(\frac{\log\ell}{\ell}
+                 +\frac{1-\log\ell}{\ell^2}\right)
+ \geq\frac13\]</span>
+eventually. Thus <span class="math inline">\(f_c(x/2^j)\leq2^{-j/3}f_c(x)\)</span>
+above a fixed threshold. Summing the dyadic bounds gives a
+geometric series; the bounded remaining interval is absorbed
+as <span class="math inline">\(f_c(x)\to\infty\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0002/index.html#e-giuga-agoh-prop-large-prime">2.10</a>, <a href="../0002/index.html#e-giuga-agoh-lem-preliminaries">2.8</a>, <a href="../0002/index.html#e-giuga-agoh-lem-few-factors">2.12</a>, <a href="../0002/index.html#e-giuga-agoh-lambda-modulus-count">2.1</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete proof, including both Pollack ranges and variable stopping divisor)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Full statement reconstructed before author proof or new paper was opened)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Entire author proof after independent reconstruction)</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other (Original event type visual-delta-check; First and last pages of counting PDF SHA2562958897e8c54ca09bde5824bb7afaed388e182fae728d28d7fe0ed615d70ecbd)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-counting-refinement"><h3>2.5 Theorem</h3><div class="stmt"><p>Let <span class="math inline">\(\mathcal C\)</span> be the set of composite integers satisfying
+<a href="#eq:local" data-reference-type="eqref" data-reference="eq:local">[eq:local]</a>. Put
+<span class="math display">\[c_0=\frac1{4\sqrt{2\log2}}.\]</span>
+For every fixed real <span class="math inline">\(c\)</span> with <span class="math inline">\(0&lt;c&lt;c_0\)</span>, there are constants
+<span class="math inline">\(K_c,x_c&gt;0\)</span> such that for every <span class="math inline">\(x\geq x_c\)</span>,
+<span class="math display">\[C(x)\leq K_c\sqrt{x}
+       \exp\!\bigl(-c\sqrt{\log x}\log\log x\bigr).\]</span></p></div><details class="proof"><summary>Proof</summary><p>Fix <span class="math inline">\(0&lt;c&lt;c_0\)</span>. Choose a fixed <span class="math inline">\(\tau\)</span> with
+<span class="math display">\[16c^2&lt;\tau&lt;\frac1{2\log2},
+ \qquad \alpha=\sqrt\tau,\qquad b=\frac{\sqrt\tau}{4}&gt;c.\]</span>
+For sufficiently large <span class="math inline">\(x\)</span>, put
+<span class="math display">\[L=\log x,\quad \ell=\log L,\quad W=\sqrt L\,\ell,
+ \quad Z=e^{bW},\quad Y=x^{1/4}Z^{-1/2},\quad D=Z^2,\]</span>
+and take the integer cutoffs
+<span class="math display">\[T=\lfloor\tau\ell\rfloor,\qquad M=\lfloor\alpha\sqrt L\rfloor.\]</span>
+All estimates below are uniform in the indicated integer ranges;
+their fixed constants may depend on <span class="math inline">\(\tau\)</span>.
+Since <span class="math inline">\(W=o(L)\)</span>, the hypothesis
+<span class="math inline">\((L/\log3)D^2&lt;Y\)</span> of Proposition <a href="#prop:large-prime" data-reference-type="ref" data-reference="prop:large-prime">[prop:large-prime]</a>
+holds eventually. That proposition bounds its contribution by
+<span class="math display">\[O\!\left(\sqrt x\,e^{-bW}+x^{1/3}Le^{4bW}\right).\]</span>
+The second term is <span class="math inline">\(o(\sqrt x\,e^{-cW})\)</span>, since
+<span class="math inline">\(-L/6+(4b+c)W+\log L\to-\infty\)</span>.</p>
+<p>For the small-largest-prime part, use <a href="#eq:prefix-count" data-reference-type="eqref" data-reference="eq:prefix-count">[eq:prefix-count]</a>.
+For <span class="math inline">\(2\leq m\leq M\)</span>, apply Lemma <a href="#lem:few-factors" data-reference-type="ref" data-reference="lem:few-factors">[lem:few-factors]</a>
+with <span class="math inline">\(t=\min(T,m)\)</span>.
+Its condition <span class="math inline">\(y\geq e\)</span> holds uniformly: for large <span class="math inline">\(x\)</span>,
+<span class="math inline">\(\log D_m\geq L/3-bW\)</span>; when <span class="math inline">\(m&lt;T\)</span>,
+<span class="math inline">\(\log y=\log D_m-m\log2\to\infty\)</span> uniformly, and
+when <span class="math inline">\(m\geq T\)</span>,
+<span class="math display">\[\log y\geq\frac{T}{M}(L/3-bW)-T\log2\to\infty.\]</span>
+Also <span class="math inline">\(\log y\leq L\)</span>.
+The logarithm of the extra factor in that lemma is at most
+<span class="math display">\[(T+1)\log2+1+(2^T-1)\log(1+L)
+ =O(2^T\ell)=o(W),\]</span>
+because <span class="math inline">\(2^T\leq L^{\tau\log2}\)</span> and
+<span class="math inline">\(\tau\log2&lt;1/2\)</span>.</p>
+<p>If <span class="math inline">\(m&lt;T\)</span>, then <span class="math inline">\(t=m\)</span>, so
+<span class="math display">\[L_m\leq\exp\bigl(L/(m+1)+2bW+o(W)\bigr)
+ \leq\exp\bigl(L/3+2bW+o(W)\bigr).\]</span>
+The sum of these terms is negligible compared with
+<span class="math inline">\(\sqrt x\,e^{-cW}\)</span>.
+For <span class="math inline">\(T\leq m\leq M\)</span>, the same lemma gives
+<span class="math display">\[L_m\leq\sqrt x\,
+ \exp\!\left(-\frac{(T-1)L}{2m+2}
+          +\left(1+\frac Tm\right)bW+o(W)\right).\]</span>
+The main exponent is increasing with real <span class="math inline">\(m\geq T\)</span> for
+large <span class="math inline">\(x\)</span>: its derivative is
+<span class="math display">\[\frac{(T-1)L}{2(m+1)^2}-\frac{bTW}{m^2}&gt;0,\]</span>
+uniformly in this range, since <span class="math inline">\(L/W\to\infty\)</span>.
+At <span class="math inline">\(m=M\)</span>, it equals
+<span class="math display">\[\left(-\frac{\tau}{2\alpha}+b+o(1)\right)W
+ =(-b+o(1))W.\]</span>
+There are only <span class="math inline">\(O(L)\)</span> values of <span class="math inline">\(m\)</span>, and
+<span class="math inline">\(\log L=o(W)\)</span>, so the sum over <span class="math inline">\(m\leq M\)</span> has this
+same exponential bound.</p>
+<p>For <span class="math inline">\(m&gt;M\)</span>, use Lemma <a href="#lem:many-factors" data-reference-type="ref" data-reference="lem:many-factors">[lem:many-factors]</a>.
+The function
+<span class="math inline">\(g(m)=m\log(m/(eC_1\ell))\)</span> is increasing when
+<span class="math inline">\(m&gt;C_1\ell\)</span>. At the lower endpoint,
+<span class="math display">\[g(M)=\alpha\sqrt L\bigl(\tfrac12\ell-\log\ell+O(1)\bigr)
+     =\left(\frac\alpha2+o(1)\right)W.\]</span>
+The positive term <span class="math inline">\(bW/m\)</span> is <span class="math inline">\(o(W)\)</span> uniformly for
+<span class="math inline">\(m&gt;M\)</span>. Again there are at most <span class="math inline">\(L/\log2\)</span> possible
+values of <span class="math inline">\(m\)</span>. Thus the sum of these terms is at most
+<span class="math display">\[\sqrt x\exp\!\left(\left(b-\frac\alpha2+o(1)\right)W\right)
+ =\sqrt x\exp((-b+o(1))W).\]</span>
+Together with the divisor count <span class="math inline">\(\sqrt x/Z\)</span>, this proves
+<span class="math display">\[C(x)-C(x/2)\ll_c\sqrt x\,e^{-c\sqrt{\log x}\log\log x},\]</span>
+since <span class="math inline">\(b&gt;c\)</span>.</p>
+<p>Finally put <span class="math inline">\(f_c(t)=\sqrt t\exp(-c\sqrt{\log t}\log\log t)\)</span>.
+For all sufficiently large <span class="math inline">\(t\)</span>,
+<span class="math display">\[\frac{d\log f_c(t)}{d\log t}
+ =\frac12-c\frac{\log\log t+2}{2\sqrt{\log t}}
+ \geq\frac13.\]</span>
+Hence <span class="math inline">\(f_c(x/2^j)\leq2^{-j/3}f_c(x)\)</span> whenever the
+argument is above a fixed threshold. Summing the dyadic bounds
+gives a geometric series. The bounded remaining interval contributes
+a fixed finite number, absorbed because <span class="math inline">\(f_c(x)\to\infty\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0002/index.html#e-giuga-agoh-lem-many-factors">2.13</a>, <a href="../0002/index.html#e-giuga-agoh-prop-large-prime">2.10</a>, <a href="../0002/index.html#e-giuga-agoh-lem-few-factors">2.12</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Whole strengthened counting statement before reading the root proof or paper)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete proof after independent reconstruction)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-counting-moments"><h3>2.6 Corollary</h3><div class="stmt"><p>For every nonnegative integer <span class="math inline">\(r\)</span>,
+<span class="math display">\[\sum_{n\in\mathcal C}\frac{(\log n)^r}{\sqrt n}&lt;\infty.\]</span>
+Consequently the Dirichlet series
+<span class="math display">\[D(s)=\sum_{n\in\mathcal C}n^{-s}\]</span>
+and each of its termwise derivatives converge absolutely and
+uniformly on the closed half-plane <span class="math inline">\(\operatorname{Re}s\geq1/2\)</span>.
+In the open half-plane they are its holomorphic derivatives, and
+each extends continuously to the boundary. In particular the
+boundary function <span class="math inline">\(t\mapsto D(1/2+it)\)</span> is smooth.</p></div><details class="proof"><summary>Proof</summary><p>Choose any <span class="math inline">\(0&lt;c&lt;c_0\)</span>. Partial summation and
+Theorem <a href="#thm:counting" data-reference-type="ref" data-reference="thm:counting">[thm:counting]</a> bound the tail of each asserted sum by
+a constant multiple of an integral of the form
+<span class="math display">\[\int_{u_0}^{\infty}(1+u)^r
+           e^{-c\sqrt u\log u}\,du,\]</span>
+which converges. For example, its exponential factor is eventually
+less than <span class="math inline">\(u^{-r-2}\)</span>.
+For <span class="math inline">\(\operatorname{Re}s\geq1/2\)</span>, the absolute value of the
+<span class="math inline">\(r\)</span>-th differentiated summand is at most
+<span class="math inline">\((\log n)^r/\sqrt n\)</span>. The Weierstrass test gives uniform
+absolute convergence. On the open half-plane the usual uniform
+convergence theorem permits differentiation; the same majorants
+give continuous boundary values and all derivatives along the
+boundary line.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0002/index.html#e-giuga-agoh-counting-refinement">2.5</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (All logarithmic moments and uniform boundary derivatives)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-quasianalytic-boundary"><h3>2.7 Theorem</h3><div class="stmt"><p>With <span class="math inline">\(\mathcal C,D\)</span> as above, define the positive Borel measure
+<span class="math display">\[\mu=\sum_{n\in\mathcal C}n^{-1/2}\delta_{\log n},\qquad
+ M_r=\int_{\mathbb R}u^r\,d\mu(u).\]</span>
+There is a constant <span class="math inline">\(A&gt;0\)</span> such that
+<span class="math inline">\(M_r^{1/r}\leq Ar\log(r+2)\)</span> for every integer <span class="math inline">\(r\geq1\)</span>.
+The measure <span class="math inline">\(\mu\)</span> is uniquely determined among positive
+Borel measures on <span class="math inline">\(\mathbb R\)</span> by the moments <span class="math inline">\((M_r)_{r\geq0}\)</span>.
+If <span class="math inline">\(\mathcal C\ne\varnothing\)</span>, the function
+<span class="math inline">\(f(t)=D(1/2+it)\)</span> belongs to the quasianalytic class
+<span class="math display">\[\mathcal Q_M=\left\{g\in C^\infty(\mathbb R;\mathbb C):
+ \exists B&gt;0\ \forall r\geq0,\quad
+ \sup_{t\in\mathbb R}|g^{(r)}(t)|\leq B^{r+1}M_r\right\}.\]</span>
+In particular, the derivatives of every order at one point
+determine <span class="math inline">\(f\)</span> within this class.</p></div><details class="proof"><summary>Proof</summary><p>The assertion is immediate when <span class="math inline">\(\mathcal C\)</span> is empty, so assume
+it is not. Put <span class="math inline">\(N(u)=C(e^u)\)</span>. Fix one positive constant
+in Theorem <a href="#thm:adaptive-counting" data-reference-type="ref" data-reference="thm:adaptive-counting">[thm:adaptive-counting]</a>. Since <span class="math inline">\(\log\log u\)</span>
+tends to infinity, its bound implies, for some fixed <span class="math inline">\(K,U_0&gt;0\)</span>,
+<span class="math display">\[N(u)\leq Ke^{u/2}\exp(-u/\log u)\qquad(u\geq U_0).\]</span>
+Partial summation of <span class="math inline">\(u^re^{-u/2}\)</span> against <span class="math inline">\(N(u)\)</span>
+and Corollary <a href="#cor:moments" data-reference-type="ref" data-reference="cor:moments">[cor:moments]</a> give
+<span class="math display">\[\begin{equation}
+\label{eq:moment-integrals}
+ M_r\leq K_0U_0^r+K(J_r/2+rJ_{r-1}),
+ \qquad
+ J_r=\int_{U_0}^{\infty}u^re^{-u/\log u}\,du.
+\end{equation}\]</span>
+Here the absolute value of the derivative of the weight is at
+most <span class="math inline">\(e^{-u/2}(u^r/2+ru^{r-1})\)</span>, which handles its change
+of sign. The boundary term at infinity vanishes by the same
+counting estimate.</p>
+<p>Increase <span class="math inline">\(U_0\)</span> if necessary and substitute <span class="math inline">\(u=v\log v\)</span>,
+so that <span class="math inline">\(v\geq e\)</span>. Then
+<span class="math display">\[\log(v\log v)\leq2\log v,\qquad
+ u/\log u\geq v/2,\qquad du\leq2\log v\,dv.\]</span>
+Consequently
+<span class="math display">\[J_r\leq2\int_e^{\infty}v^r(\log v)^{r+1}e^{-v/2}\,dv.\]</span>
+Set <span class="math inline">\(R=r+1\)</span>. Concavity of the logarithm gives
+<span class="math inline">\(\log v\leq\log R+v/R\)</span>; hence, for <span class="math inline">\(R\geq2\)</span>,
+<span class="math display">\[(\log v)^R\leq(\log R)^R\exp(v/\log R).\]</span>
+For <span class="math inline">\(\log R\geq4\)</span>, it follows that
+<span class="math display">\[J_r\leq2(\log R)^R\int_0^{\infty}v^re^{-v/4}\,dv
+       =2(\log R)^R4^{r+1}r!.\]</span>
+The same estimate applies to <span class="math inline">\(J_{r-1}\)</span> for large <span class="math inline">\(r\)</span>.
+Taking <span class="math inline">\(r\)</span>-th roots in <a href="#eq:moment-integrals" data-reference-type="eqref" data-reference="eq:moment-integrals">[eq:moment-integrals]</a>, using
+<span class="math inline">\((r!)^{1/r}\leq r\)</span>, and increasing the constant to include
+the finitely many smaller indices proves
+<span class="math inline">\(M_r^{1/r}=O(r\log(r+2))\)</span>.</p>
+<p>Hölder’s inequality gives
+<span class="math inline">\(M_r^2\leq M_{r-1}M_{r+1}\)</span>, so the sequence is positive
+and log-convex. The moment estimate implies
+<span class="math display">\[\sum_{r\geq1}M_r^{-1/r}=\infty,
+ \qquad
+ \sum_{r\geq1}M_{2r}^{-1/(2r)}=\infty,\]</span>
+by comparison with <span class="math inline">\(\sum_{r\geq1}1/(r\log(r+2))\)</span>.
+Termwise differentiation on the boundary gives
+<span class="math inline">\(\sup_t|f^{(r)}(t)|\leq M_r\)</span>.
+The Denjoy–Carleman theorem, in its log-convex form and
+equivalent root criterion, proves quasianalyticity
+<span class="citation" data-cites="sodin"></span>.
+Apply it to real and imaginary parts for the complex-valued
+class. Carleman’s moment criterion gives the asserted
+uniqueness of the positive measure
+<span class="citation" data-cites="sodin"></span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0002/index.html#e-giuga-agoh-adaptive-counting-refinement">2.4</a>, <a href="../0002/index.html#e-giuga-agoh-counting-moments">2.6</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Moment growth estimate and both Carleman criteria)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-lem-preliminaries"><h3>2.8 Lemma</h3><div class="stmt"><p>Every <span class="math inline">\(n\in\mathcal C\)</span> is odd and squarefree, and
+<span class="math display">\[\sum_{p\mid n}\frac1p-\frac1n\in\mathbb Z_{&gt;0}.\]</span>
+For every divisor <span class="math inline">\(d\mid n\)</span>, one has
+<span class="math inline">\(\gcd(d,\lambda(d))=1\)</span>. For a fixed squarefree <span class="math inline">\(d\)</span>, all
+members of <span class="math inline">\(\mathcal C\)</span> divisible by <span class="math inline">\(d\)</span>, if any exist, belong
+to a single residue class modulo <span class="math inline">\(d^2\lambda(d)\)</span>.
+For every prime <span class="math inline">\(p\mid n\)</span>,
+<span class="math display">\[n&gt;p^2(p-1).\]</span></p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{lemma}
+\begin{proof}
+If \(p^2\mid n\), then \(v_p(n-p)=1\), contradicting
+\eqref{eq:local}. Hence \(n\) is squarefree.
+If \(n\) were even and composite, an odd prime \(q\mid n\)
+would give \(q-1\mid n-q\), although the first number is even
+and the second odd. Therefore \(n\) is odd.
+The integer \(\sum_{p\mid n}n/p-1\) is divisible by every
+prime divisor of \(n\), since \(n/p\equiv1\pmod p\).
+Squarefreeness proves integrality of the displayed reciprocal
+expression. It is positive, since even one reciprocal \(1/p\)
+is greater than \(1/n\).
+
+If distinct \(p,q\mid n\) had \(p\mid q-1\), the condition
+\(q-1\mid n-1\) would give \(p\mid n-1\), a contradiction.
+This proves the gcd assertion. The congruences
+\(n\equiv p\pmod{p^2}\) for \(p\mid d\) specify a unique
+class modulo \(d^2\), and \(n\equiv1\pmod{\lambda(d)}\)
+specifies a compatible class with coprime modulus. The Chinese
+remainder theorem proves the residue-class assertion.
+Finally, \(n-p\) is a positive multiple of \(p^2(p-1)\).</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Original event type targeted-full-proof-check; lem:preliminaries; exact-ID record of complete counting-paper proof review completed 2026-11-29 by23:52:58UTC)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-lem-prefix"><h3>2.9 Lemma (A controlled prime prefix)</h3><div class="stmt"><p>Suppose <span class="math inline">\(n=q_1\cdots q_k\)</span> is squarefree and composite,
+<span class="math inline">\(q_1&lt;\cdots&lt;q_k\)</span>, and
+<span class="math inline">\(v=\sum_iq_i^{-1}-n^{-1}\)</span> is an integer.
+For every real <span class="math inline">\(D\)</span> with <span class="math inline">\(1&lt;D&lt;n\)</span>, there is a divisor
+<span class="math inline">\(d\mid n\)</span> with
+<span class="math display">\[D\leq d&lt;kD^2.\]</span></p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{lemma}
+\begin{proof}
+Put \(P_j=\prod_{i=1}^jq_i\), with \(P_0=1\).
+For \(0\leq j&lt;k\),
+\[
+ 0&lt;v-\sum_{i=1}^j\frac1{q_i}
+   =\sum_{i=j+1}^k\frac1{q_i}-\frac1n
+   &lt;\frac{k-j}{q_{j+1}}.
+\]
+The rational number on the left has denominator dividing \(P_j\),
+so it is at least \(1/P_j\). Thus
+\(q_{j+1}&lt;(k-j)P_j\) and
+\(P_{j+1}&lt;(k-j)P_j^2\).
+Take the first \(P_j\geq D\). Its preceding prefix is less than
+\(D\), giving the assertion.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Original event type targeted-full-proof-check; lem:prefix; exact-ID record of complete counting-paper proof review completed 2026-11-29 by23:52:58UTC)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-prop-large-prime"><h3>2.10 Proposition (The large-prime part)</h3><div class="stmt"><p>Suppose <span class="math inline">\(x\geq3\)</span>, <span class="math inline">\(D\geq2\)</span>, and
+<span class="math display">\[U=\frac{\log x}{\log3}D^2&lt;Y.\]</span>
+The number of <span class="math inline">\(n\in\mathcal C\)</span>, <span class="math inline">\(n\leq x\)</span>, with largest prime
+factor greater than <span class="math inline">\(Y\)</span> is
+<span class="math display">\[O\!\left(x^{1/3}(\log x)D^2+\frac{x}{Y^2D}\right),\]</span>
+with an absolute implied constant.</p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{proposition}
+\begin{proof}
+For any such \(n\), let \(p&gt;Y\) be its largest prime factor.
+Lemma~\ref{lem:prefix} gives \(D\leq d&lt;U&lt;p\), because
+\(k\leq\log x/\log3\). Thus \(p\nmid d\).
+By Lemma~\ref{lem:preliminaries}, \(p&lt;(2x)^{1/3}\) and the
+possible \(n\) for a fixed pair \((p,d)\) lie in one residue
+class modulo \(p^2d^2\lambda(pd)\), which is at least
+\(p^2d^2(p-1)\). Their number is therefore at most
+\(1+x/(p^2d^2(p-1))\).
+There are \(O(x^{1/3}U)\) pairs even if every integer in the two
+ranges is allowed. For the weighted term, use \(p-1\geq p/2\)
+and the elementary tails
+\(\sum_{j&gt;Y}j^{-3}=O(Y^{-2})\),
+\(\sum_{j\geq D}j^{-2}=O(D^{-1})\).
+Counting an integer more than once only increases the upper bound.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0002/index.html#e-giuga-agoh-lem-preliminaries">2.8</a>, <a href="../0002/index.html#e-giuga-agoh-lem-prefix">2.9</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Original event type targeted-full-proof-check; prop:large-prime; exact-ID record of complete counting-paper proof review completed 2026-11-29 by23:52:58UTC)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-lcm-tuple-sum"><h3>2.11 Lemma</h3><div class="stmt"><p>For every integer <span class="math inline">\(t\geq1\)</span> and real <span class="math inline">\(y\geq e\)</span>,
+<span class="math display">\[\sum_{\substack{a_1,\ldots,a_t\geq1\\a_1\cdots a_t\geq y}}
+ \frac1{a_1\cdots a_t\,\operatorname{lcm}(a_1,\ldots,a_t)}
+ \leq\frac e y(1+\log y)^{2^t-1}.\]</span></p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{lemma}
+\begin{proof}
+Set \(\delta=1/\log y\), so \(0&lt;\delta\leq1\).
+On the indicated summation range,
+\[
+ \frac1{a_1\cdots a_t\,\lcm(a_1,\ldots,a_t)}
+ \leq y^{-1+\delta}
+ \frac1{(a_1\cdots a_t)^\delta\lcm(a_1,\ldots,a_t)}.
+\]
+We bound the sum of the right-hand factor over all tuples.
+For a prime \(\ell\), write \(e_i=v_\ell(a_i)\).
+At each level \(j=1,\ldots,\max_i e_i\), let
+\(S_j=\{i:e_i\geq j\}\). For every nonempty subset
+\(S\subseteq\{1,\ldots,t\}\), place one factor \(\ell\)
+in \(b_S\) for each level with \(S_j=S\). Doing this at
+every prime gives a canonical tuple of positive integers \(b_S\)
+with
+\[
+ a_i=\prod_{S\ni i}b_S,\qquad
+ \lcm(a_1,\ldots,a_t)=\prod_{S\ne\varnothing}b_S.
+\]
+The assignment is injective, since the first identities recover
+every \(a_i\). Dropping all restrictions on the \(b_S\) thus gives
+\[
+ \sum_{a_1,\ldots,a_t\geq1}
+ \frac1{(a_1\cdots a_t)^\delta\lcm(a_1,\ldots,a_t)}
+ \leq\prod_{S\ne\varnothing}\zeta(1+\delta|S|)
+ \leq\zeta(1+\delta)^{2^t-1}.
+\]
+All series have nonnegative terms and converge, so these comparisons
+are also valid by monotone limits of finite sums.
+The integral estimate
+\(\zeta(1+\delta)\leq1+1/\delta\) and
+\(y^\delta=e\) finish the proof.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete proof after independent reconstruction)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-lem-few-factors"><h3>2.12 Lemma (Using \(t\) large factors)</h3><div class="stmt"><p>Let <span class="math inline">\(2\leq t\leq m\)</span>, and suppose
+<span class="math inline">\(y=D_m^{t/m}/2^t\geq e\)</span>. Then
+<span class="math display">\[L_m\leq 2^{t+1}e\,xD_m^{-1-t/m}
+             (1+\log y)^{2^t-1}.\]</span></p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{lemma}
+\begin{proof}
+For a selected \(d=p_1\cdots p_m\), put
+\(P=p_1\cdots p_t\). The order of the primes gives
+\(P\geq d^{t/m}\geq D_m^{t/m}\), and
+\(\lambda(d)\geq\lcm(p_1-1,\ldots,p_t-1)\).
+For fixed first \(t\) primes, the remaining decreasing prime tuple
+is determined by its product \(r\), and \(r\geq D_m/P\).
+For every \(R&gt;0\),
+\[
+ \sum_{j\geq\max(1,R)}j^{-2}\leq2/R.
+\]
+Thus the reciprocal-square sum over the possible tails is at most
+\(2P/D_m\). When \(t=m\), the empty tail contributes either
+zero or one; the same bound holds since a permitted prefix has
+\(P\geq D_m\).
+It follows that
+\[
+ L_m\leq\frac{2x}{D_m}
+ \sum_{\substack{p_1&gt;\cdots&gt;p_t\\P\geq D_m^{t/m}}}
+ \frac1{P\,\lcm(p_1-1,\ldots,p_t-1)}.
+\]
+Set \(a_i=p_i-1\). Since \(p_i\leq2a_i\), their product
+is at least \(y\), while \(P\geq\prod_i a_i\).
+Drop primality and ordering and apply Lemma~\ref{lem:lcm-sum}.
+Substituting \(1/y=2^tD_m^{-t/m}\) gives the result.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0002/index.html#e-giuga-agoh-lcm-tuple-sum">2.11</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Original event type targeted-full-proof-check; lem:few-factors; exact-ID record of complete counting-paper proof review completed 2026-11-29 by23:52:58UTC)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-lem-many-factors"><h3>2.13 Lemma (Using many factors)</h3><div class="stmt"><p>There is an absolute constant <span class="math inline">\(C_1\)</span> such that, for all
+sufficiently large <span class="math inline">\(x\)</span> and every <span class="math inline">\(m\geq2\)</span>,
+<span class="math display">\[L_m\leq2\sqrt x\,Z^{1+1/m}
+       \left(\frac{eC_1\log\log x}{m}\right)^m.\]</span></p></div><details class="proof"><summary>Proof</summary><pre class="tex">\end{lemma}
+\begin{proof}
+The largest prime of \(d\) is at least \(d^{1/m}\), so
+\(\lambda(d)\geq d^{1/m}/2\). Hence
+\[
+ L_m\leq2xD_m^{-1-1/m}
+ \sum_{\substack{d\leq x\text{ squarefree}\\\omega(d)=m}}\frac1d
+ =2\sqrt x\,Z^{1+1/m}
+ \sum_{\substack{d\leq x\text{ squarefree}\\\omega(d)=m}}\frac1d.
+\]
+The cancellation in the equality uses
+\(D_m^{1+1/m}=\sqrt x\,Z^{-1-1/m}\).
+Let \(\sigma=1+1/\log x\). The positive Euler product and the
+integral estimate for the zeta series give
+\[
+ \sum_{p\leq x}\frac1p
+ \leq e\sum_p p^{-\sigma}
+ \leq e\log\zeta(\sigma)
+ \leq e\log(1+\log x)
+ \leq C_1\log\log x.
+\]
+Expanding the \(m\)-th power of this sum counts every squarefree
+product of \(m\) primes \(m!\) times. Since
+\(m!\geq(m/e)^m\), the assertion follows.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Original event type targeted-full-proof-check; lem:many-factors; exact-ID record of complete counting-paper proof review completed 2026-11-29 by23:52:58UTC)</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

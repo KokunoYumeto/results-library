@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hodge conjecture, Weil classes, Mumford&#x27;s classes, the 1964 programme, Jacobians | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebraic-geometry/index.html">Algebraic geometry</a> › <a href="../../p/q-area-hodge-cycles/index.html">Hodge theory and algebraic cycles</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 226. Hodge conjecture, Weil classes, Mumford&#x27;s classes, the 1964 programme, Jacobians</h2>
+<p class="meta">Area: <a href="../../p/q-area-hodge-cycles/index.html">Hodge theory and algebraic cycles</a>. 3 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
+<section class="unit" id="e-hodge-division-a-d-a7-01"><h3>226.1 Lemma (D-A7-01: every compatible normalizer)</h3><div class="stmt"><p>Let <span class="math inline">\(W\)</span> be a nontrivial ordinary irreducible representation of a
+quasisimple group with simple quotient <span class="math inline">\(A_7\)</span>, and put <span class="math inline">\(a=\dim W\)</span>.
+If <span class="math inline">\(W\)</span> is not the deleted permutation representation of <span class="math inline">\(A_7\)</span>,
+every nonscalar finite-order operator normalizing its image satisfies
+<span class="math display">\[\nu(T):=a-\max_\lambda\dim W_\lambda(T)
+                            \ge a/4.                 \tag{A7.1}\]</span>
+Every such representation has <span class="math inline">\(a\ge4\)</span>. The only degrees at most six
+are four and six, and in either of these nonstandard cases one has
+the stronger integral bound <span class="math inline">\(\nu(T)\ge2\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The universal perfect cover is <span class="math inline">\(\widetilde A_7=6.A_7\)</span>, with cyclic
+center of order six. All central quotients are included by using all
+ordinary characters of this cover. The complete ordinary-cover list
+is stated in <span class="citation" data-cites="BI:HHM"></span>;
+the ATLAS-derived metadata
+<code>ExtensionInfoCharacterTable(CharacterTable("A7"))</code>
+are exactly <code>["6","2"]</code>. Also
+<span class="math inline">\(\operatorname{Aut}(A_7)=S_7\)</span>. The exact official ATLAS table record
+<code>A7.2</code> identifies both <span class="math inline">\(S_7\)</span> and
+<code>AutomorphismGroup(AlternatingGroup(7))</code>; see
+<span class="citation" data-cites="HD:A7Tables"></span>. These are cited classification inputs.</p>
+<p>Use the complete tables <code>6.A7</code> and <code>6.A7.2</code>, with
+their original values, class sizes, element orders, power maps and
+core fusion. Their input SHA-256 is
+<code>185c2a90af296395c33ad8c7c5e839fadba5fffaeda3aacac2d99c8d20c906ab</code>.
+Every nonlinear core row and every extension row with irreducible
+core restriction is selected. The selection and exact spectra give
+<span class="math display">\[\begin{array}{c|r|r|r}
+\text{table}&amp;\text{selected rows}&amp;\text{nonscalar spectra}&amp;\min a\\\hline
+\texttt{6.A7}&amp;39&amp;1326&amp;4\\
+\texttt{6.A7.2}&amp;18&amp;558&amp;6.
+\end{array}                                                   \tag{A7.2}\]</span>
+The GAP program checks full row orthogonality and reconstructs every
+spectrum. The separate Python checker selects extension rows by the
+exact norm of their restricted character, verifies the full fusion,
+class-union and power-map compatibility, and recomputes all <span class="math inline">\(1884\)</span>
+spectra using rational cyclotomic Fourier arithmetic. In more detail,
+if <span class="math inline">\(x\)</span> has order <span class="math inline">\(d\)</span>, every multiplicity is the integer
+<span class="math display">\[m_j=\frac1d\sum_{r=0}^{d-1}
+                    \chi(x^r)\exp(-2\pi i jr/d).          \tag{A7.3}\]</span>
+The Python routine computes its rational field trace with exact
+Ramanujan sums; integrality and the sum of all multiplicities are
+checked. Every original nonscalar entry is retained, rather than
+only entries failing a preliminary character-ratio test.</p>
+<p>All these spectra satisfy <span class="math inline">\(4(a-\max m_j)\ge a\)</span>, except precisely
+extension rows three and four on class 26. Both exceptional rows
+have degree six and restrict to core row two; their spectra are
+<span class="math inline">\((5,1)\)</span> and <span class="math inline">\((1,5)\)</span> up to the choice of initial eigenvalue. Core
+row two is the unique degree-six row trivial on all six central
+classes. It is the deleted permutation representation: the natural
+<span class="math inline">\(A_7\)</span> action is doubly transitive, so its deleted module is
+irreducible of degree six. The complete core table gives no other
+center-trivial row of that degree. The two degree-four rows have
+minimum projective support two, and every nonstandard degree-six
+row has minimum support at least two. None of them is the
+irreducible restriction of an extension row. The only nonlinear
+core degrees at most six are four and six. These assertions are
+explicitly tested in <code>research/a7_cores/check.py</code> and
+recorded for every row in <code>checked.json</code>.</p>
+<p>It remains to justify that these two tables cover every compatible
+linear normalizer, including scalar twists and other abstract
+extensions. An automorphism of a represented central quotient
+lifts uniquely to its universal perfect cover. An automorphism
+of that cover which is trivial on <span class="math inline">\(A_7\)</span> differs from the identity
+by a homomorphism from a perfect group to its center; it is therefore
+the identity. If the induced automorphism is inner, Schur’s lemma
+makes <span class="math inline">\(T\)</span> a scalar multiple of a represented core element.</p>
+<p>Otherwise adjust by an inner operator to the automorphism induced
+by a fixed lift <span class="math inline">\(t\)</span> in the chosen group <span class="math inline">\(6.A_7.2\)</span>. A compatible
+intertwiner <span class="math inline">\(A\)</span> has <span class="math inline">\(A^2\)</span> equal to <span class="math inline">\(\rho(t^2)\)</span> times a scalar.
+Rescale <span class="math inline">\(A\)</span> to remove that scalar. This gives an actual extension
+of <span class="math inline">\(W\)</span> to the chosen group, with irreducible core restriction.
+The original <span class="math inline">\(T\)</span> is a scalar times an element of that extension.
+This argument does not require the chosen extension to split and
+also handles an isoclinic extension with a different scalar square.
+Projective support is unchanged by the scalar. Thus the complete
+table inequalities give exactly (A7.1) and its stated endpoints.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+<section class="unit" id="e-hodge-division-a-d-a7-02"><h3>226.2 Lemma (D-A7-02: the standard tensor endpoint)</h3><div class="stmt"><p>In the actual sixfold-source setting, an inducing block with
+irreducibly acting normal core <span class="math inline">\(A_7^t\)</span> on
+<span class="math inline">\(\operatorname{Std}_7^{\otimes t}\)</span>, <span class="math inline">\(t\ge2\)</span>, cannot have a
+nine-dimensional period image. This permits all compatible outer
+operators, scalars and permutations of the factors, and a larger
+inducing character field.</p></div><details class="proof"><summary>Proof</summary><p>Put <span class="math inline">\(e=6^t\)</span>. The full normalizer, by <span class="math inline">\(\operatorname{Aut}(A_7)=S_7\)</span>
+and Schur’s lemma on each factor, consists of scalar multiples
+<span class="math inline">\(g=\lambda T\)</span> of the rational orthogonal tensor-wreath operators
+<span class="math inline">\(T\in\mathcal R_{7,t}\)</span> defined in D-AST-01. That lemma was proved
+for all <span class="math inline">\(n\ge3\)</span>, and gives, for every integer <span class="math inline">\(j\)</span>,
+<span class="math display">\[\operatorname{tr}(T^j)\ge-e/6.
+                                                               \tag{A7.4}\]</span>
+Its elementary proof contracts the tensor indices around each
+factor cycle; every resulting standard trace lies in
+<span class="math inline">\(\{-1,0,1,\ldots,6\}\)</span>. A negative product therefore has absolute
+value at most <span class="math inline">\(6^{t-1}\)</span>. This also applies to every power.</p>
+<p>For any nonreal eigenvalue <span class="math inline">\(\zeta\)</span> of <span class="math inline">\(T\)</span> with multiplicity <span class="math inline">\(m\)</span>,
+its conjugate has the same multiplicity. Some power has
+<span class="math inline">\(\operatorname{Re}(\zeta^j)\le-1/2\)</span>. The trace of that power is
+at most <span class="math inline">\(e-3m\)</span>, so (A7.4) gives <span class="math inline">\(m\le7e/18\)</span>.
+The tensor standard form has multiplier <span class="math inline">\(\mu(g)=\lambda^2\)</span>.
+Consequently an element of nontrivial multiplier has moving rank
+at least <span class="math inline">\(11e/18\)</span>, because its fixed space is a nonreal eigenspace
+of this particular rational <span class="math inline">\(T\)</span>.</p>
+<p>Every other genuine inertia has moving rank at least <span class="math inline">\(e/6\)</span>.
+A nonscalar factor matrix has projective support at least one
+in degree six; convolution of normalized spectra preserves this
+lower fraction on a factor-preserving tensor. A nontrivial factor
+cycle has the stronger quarter bound, by the weighted basis-word
+argument in D-SPOR-03. A nonidentity scalar moves all of <span class="math inline">\(V\)</span>.</p>
+<p>The multiplier character is nontrivial: otherwise the finite
+inducing image would preserve a nondegenerate bilinear form,
+have real character, and could not have a character field
+containing the original imaginary quadratic field. This is the
+field inclusion from D-BI-01, without assuming field equality.
+The generating product-one branch tuple has at least two entries
+with nontrivial multiplier.</p>
+<p>The actual intermediate-cover Euler identity and period
+factorization give a genus-zero base, at least twelve genuine
+inertias and total moving rank <span class="math inline">\(2e+6\)</span>. Genus at least two is
+impossible for <span class="math inline">\(e\ge36\)</span>; genus one has actual variation rank at
+most six. Hence
+<span class="math display">\[2e+6\ge2\frac{11e}{18}+10\frac e6
+                  =\frac{26e}{9},
+                \qquad e\le\frac{27}{4}&lt;36,             \tag{A7.5}\]</span>
+contradicting <span class="math inline">\(e=6^t\ge36\)</span>. This extends the already written
+standard-tensor argument to its missing <span class="math inline">\(n=7\)</span> endpoint; it does
+not assert that a nonreal-eigenspace bound survives scalar
+convolution without first extracting the actual scalar phase.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Moduli Stacks).</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+<section class="unit" id="e-hodge-division-a-d-a7-03"><h3>226.3 Theorem (D-A7-03: no transitive $A_7$-cover core in the nonsplit gate)</h3><div class="stmt"><p>An inducing block in the nonsplit Weil-sixfold problem cannot
+have a nine-dimensional actual period image if its normal
+quasisimple central-product core acts irreducibly, all simple
+quotients are <span class="math inline">\(A_7\)</span>, and the inducing group is transitive on those
+factors. All central covers, compatible outer and scalar actions,
+factor permutations and larger inducing character fields are
+allowed.</p></div><details class="proof"><summary>Proof</summary><p>Write the representation of the lifted core as
+<span class="math inline">\(V=\bigotimes_{i=1}^tW_i\)</span>, with <span class="math inline">\(e=\prod_i\dim W_i\)</span>.
+Transitivity implies that all factor characters agree up to
+automorphisms of the universal cover. In particular, if one is
+the ordinary deleted representation, then all are: this character
+is invariant under <span class="math inline">\(\operatorname{Aut}(A_7)\)</span>, and its central
+kernel is intrinsic. For <span class="math inline">\(t\ge2\)</span>, D-A7-02 excludes this case.
+For <span class="math inline">\(t=1\)</span>, the full normalizer is
+<span class="math inline">\(\mathbf C^*S_7\)</span> in its deleted representation. D-BI-08 proves
+that rank nine then forces the actual polarization to be split,
+contrary to the present hypothesis. Its proof explicitly allows
+the inducing character field to be larger initially.</p>
+<p>Otherwise every factor is nonstandard. By D-A7-01, every
+nonscalar factor-preserving normalizer on <span class="math inline">\(V\)</span> has projective
+support at least <span class="math inline">\(e/4\)</span>; normalized eigenvalue multiplicities
+convolve. A nontrivial factor permutation has the same quarter
+bound, and a nonidentity scalar moves all <span class="math inline">\(e\)</span> dimensions.
+Since <span class="math inline">\(e\ge4\)</span>, the same actual intermediate-cover formula forces
+genus zero for rank nine, at least twelve branches and total
+moving rank <span class="math inline">\(2e+6\)</span>. Thus
+<span class="math display">\[12\lceil e/4\rceil\le2e+6,
+                              \qquad e\le6.             \tag{A7.6}\]</span>
+If <span class="math inline">\(t\ge2\)</span>, then <span class="math inline">\(e\ge4^2&gt;6\)</span>. If <span class="math inline">\(t=1\)</span>, the only degrees
+left are four and six. Each genuine nonscalar inertia in either
+case has moving rank at least two by D-A7-01; a genuine scalar
+has still larger moving rank. Thus <span class="math inline">\(24\le2e+6\le18\)</span>, another
+contradiction. These exhaust the transitive core cases.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Moduli Stacks).</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

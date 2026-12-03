@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebra/index.html">Algebra</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 775. Research</h2>
+<p class="meta">Area: <a href="../../p/q-area-algebra/index.html">Algebra</a>. 16 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-30.</p>
+<section class="unit" id="e-frankl-by-zeros-fibre-error-improvement-example"><h3>775.1 Proposition</h3><div class="stmt"><p>"""Exact finite checks for the fibre-incidence identities in the companion note.</p>
+<p>Run from any directory. Outputs only original counts, no source-paper contents.
+The finite sweep is a check, not a proof for unrestricted ground sets.
+"""
+from fractions import Fraction
+from itertools import combinations
+from math import prod
+from pathlib import Path
+import json</p>
+<p>def closed(family):
+return all(a | b in family for a in family for b in family)</p>
+<p>def degree(family, coordinate):
+return sum(bool(row &amp; (1 &lt;&lt; coordinate)) for row in family)</p>
+<p>def minimal_members(family):
+return sorted(row for row in family if row and not any(
+0 &lt; other &lt; row and other &amp; row == other for other in family))</p>
+<p>def defect(family, roots):
+a = len(family)
+avoiding = [<span>row for row in family if row &amp; root != root</span> for root in roots]
+probabilities = [Fraction(len(rows), a) for rows in avoiding]
+current = avoiding[0]
+error = Fraction(0)
+slack = Fraction(0)
+stages = []
+for i in range(1, len(roots)):
+following = current &amp; avoiding[i]
+missing = <span>left &amp; right for left in current for right in avoiding[i]</span> - family
+sigma = a * (len(following) + len(missing)) - len(current) * len(avoiding[i])
+assert sigma &gt;= 0
+suffix = prod(probabilities[i + 1 :], start=Fraction(1))
+error += len(missing) * suffix
+slack += Fraction(sigma, a) * suffix
+stages.append(<span>"missing": sorted(missing), "sigma": sigma</span>)
+current = following
+assert current == <span>0</span>
+delta = a * prod(probabilities, start=Fraction(1)) - 1
+assert delta == error - slack
+return delta, error, slack, stages</p>
+<p>def disjoint_collections(rows, index=0, used=0, selected=()):
+if selected:
+yield selected
+for j in range(index, len(rows)):
+if rows[j] &amp; used == 0:
+yield from disjoint_collections(rows, j + 1, used | rows[j], selected + (rows[j],))</p>
+<p>def main():
+lower = <span>0, 0b0011, 0b1100, 0b0111, 0b1101, 0b1111</span>
+upper = <span>0b0011, 0b0111, 0b1101, 0b1111</span>
+family = lower | <span>row | 0b10000 for row in upper</span>
+assert closed(lower) and closed(upper) and closed(family)
+assert all(left | right in upper for left in lower for right in upper)
+roots = minimal_members(lower)
+delta, error, slack, stages = defect(lower, roots)
+assert (delta, error, slack) == (Fraction(1, 2), Fraction(3), Fraction(5, 2))
+assert [degree(family, i) for i in range(5)] == [8, 6, 7, 5, 4]
+strict_example = <span>
+"a": len(lower), "b": len(upper), "roots_bitmasks": roots,
+"delta": str(delta), "error": str(error), "slack": str(slack),
+"degrees": [degree(family, i) for i in range(5)], "stages": stages,
+</span></p>
+<p>order_example_family = <span>0, 5, 6, 7, 11, 15</span>
+assert closed(order_example_family)
+first_order = defect(order_example_family, [5, 6, 11])
+second_order = defect(order_example_family, [5, 11, 6])
+assert first_order[0] == second_order[0] == 0
+assert first_order[1] == 5 and second_order[1] == 4</p>
+<p>triangle = <span>0, 0b011, 0b101, 0b110, 0b111</span>
+product_lower = <span>left | right &lt;&lt; 3 for left in triangle for right in triangle</span>
+assert closed(product_lower) and len(product_lower) == 25
+assert [degree(product_lower, i) for i in range(6)] == [15] * 6
+assert min(row.bit_count() for row in product_lower if row) == 2
+packing = [(root &lt;&lt; shift, Fraction(1, 2))
+for shift in [0, 3] for root in [0b011, 0b101, 0b110]]
+assert all(sum(weight for root, weight in packing if root &amp; (1 &lt;&lt; i)) == 1
+for i in range(6))
+assert Fraction(24, 9) ** 3 &lt;= 24</p>
+<p>seven_lower = <span>row | last &lt;&lt; 6 for row in product_lower for last in [0, 1]</span>
+assert closed(seven_lower) and len(seven_lower) == 50
+assert [degree(seven_lower, i) for i in range(7)] == [30] * 6 + [25]
+h = [5, 4, 2, 1]
+orbit_table = []
+for full in range(128):
+r1 = (full &amp; 7).bit_count()
+r2 = ((full &gt;&gt; 3) &amp; 7).bit_count()
+e = (full &gt;&gt; 6) &amp; 1
+orbit = len(<span>row &amp;  full for row in seven_lower</span>)
+assert orbit == h[r1] * h[r2] * (2 ** (1 - e))
+if full.bit_count() &lt; 3:
+cap = min([49] + [49 - degree(seven_lower, i)
+for i in range(7) if full &amp; (1 &lt;&lt; i)])
+assert orbit &gt; cap
+orbit_table.append(<span>"full_pattern": full, "orbit": orbit, "cap_b49": cap</span>)
+assert 6 * (49 - 30) + (49 - 25) &lt; 3 * 49</p>
+<p>family_count = pivot_count = defect_count = product_count = 0
+differing_error_order = None
+# All families on four named coordinates containing both empty and full set.
+for middle_mask in range(1 &lt;&lt; 14):
+f = <span>0, 15</span> | <span>row for row in range(1, 15) if middle_mask &gt;&gt; (row - 1) &amp; 1</span>
+if not closed(f):
+continue
+family_count += 1
+degrees = [degree(f, i) for i in range(4)]
+for z in range(4):
+if degrees[z] != max(degrees):
+continue
+pivot_count += 1
+arows = <span>row for row in f if not row &amp; (1 &lt;&lt; z)</span>
+brows = <span>row ^ (1 &lt;&lt; z) for row in f if row &amp; (1 &lt;&lt; z)</span>
+b = len(brows)
+roots = minimal_members(arows)
+if roots:
+delta, error, slack, _ = defect(arows, roots)
+reversed_result = defect(arows, roots[::-1])
+assert delta == reversed_result[0]
+defect_count += 1
+if error != reversed_result[1] and differing_error_order is None:
+differing_error_order = <span>
+"family_bitmasks": sorted(f), "pivot": z,
+"roots": roots, "delta": str(delta),
+"error": str(error), "reverse_error": str(reversed_result[1]),
+</span>
+for actions in disjoint_collections(sorted(arows - <span>0</span>)):
+m = [max(degree(arows, y) for y in range(4) if root &amp; (1 &lt;&lt; y))
+for root in actions]
+assert all(value &lt; b for value in m)
+assert prod(b - value for value in m) &gt;= b ** (len(actions) - 1)
+product_count += 1</p>
+<p>result = <span>
+"strict_error_improvement": strict_example,
+"ordered_error_example": <span>
+"family_bitmasks": sorted(order_example_family),
+"first_order": [5, 6, 11], "first_error": "5",
+"second_order": [5, 11, 6], "second_error": "4",
+"order_independent_delta": "0",
+</span>,
+"scalar_relaxation": <span>
+"a": 25, "candidate_b": 24, "lower_degrees": [15] * 6,
+"maximum_fractional_packing": 3,
+"exact_comparison": "(8/3)^3 = 512/27 &lt;= 24 = 648/27",
+"containing_family_asserted": False,
+</span>,
+"seven_block_case": <span>
+"a": 50, "lower_degrees": [30] * 6 + [25],
+"projection_patterns_checked": 128,
+"excluded_patterns_with_fewer_than_three_full_blocks": orbit_table,
+"contradiction_at_b49": "3b=147 &gt; 6(b-30)+(b-25)=138",
+"scope": "Exact finite block-pattern check; arbitrary block sizes are covered by the proof’s injective projection map",
+</span>,
+"n4_exact_sweep": <span>
+"scope": "union-closed families containing empty and full set on four coordinates",
+"families": family_count, "maximum_pivots": pivot_count,
+"defect_identity_checks": defect_count,
+"disjoint_action_product_checks": product_count,
+"error_order_example": differing_error_order,
+"failures": 0,
+</span>,
+</span>
+path = Path(__file__).with_name("fibre_gate_checks.json")
+path.write_text(json.dumps(result, indent=2) + "")
+print(json.dumps(result, indent=2))</p>
+<p>if __name__ == "__main__":
+main()</p></div><details class="proof"><summary>Proof</summary><p>"""Exact finite checks for the fibre-incidence identities in the companion note.</p>
+<p>Run from any directory. Outputs only original counts, no source-paper contents.
+The finite sweep is a check, not a proof for unrestricted ground sets.
+"""
+from fractions import Fraction
+from itertools import combinations
+from math import prod
+from pathlib import Path
+import json</p>
+<p>def closed(family):
+return all(a | b in family for a in family for b in family)</p>
+<p>def degree(family, coordinate):
+return sum(bool(row &amp; (1 &lt;&lt; coordinate)) for row in family)</p>
+<p>def minimal_members(family):
+return sorted(row for row in family if row and not any(
+0 &lt; other &lt; row and other &amp; row == other for other in family))</p>
+<p>def defect(family, roots):
+a = len(family)
+avoiding = [<span>row for row in family if row &amp; root != root</span> for root in roots]
+probabilities = [Fraction(len(rows), a) for rows in avoiding]
+current = avoiding[0]
+error = Fraction(0)
+slack = Fraction(0)
+stages = []
+for i in range(1, len(roots)):
+following = current &amp; avoiding[i]
+missing = <span>left &amp; right for left in current for right in avoiding[i]</span> - family
+sigma = a * (len(following) + len(missing)) - len(current) * len(avoiding[i])
+assert sigma &gt;= 0
+suffix = prod(probabilities[i + 1 :], start=Fraction(1))
+error += len(missing) * suffix
+slack += Fraction(sigma, a) * suffix
+stages.append(<span>"missing": sorted(missing), "sigma": sigma</span>)
+current = following
+assert current == <span>0</span>
+delta = a * prod(probabilities, start=Fraction(1)) - 1
+assert delta == error - slack
+return delta, error, slack, stages</p>
+<p>def disjoint_collections(rows, index=0, used=0, selected=()):
+if selected:
+yield selected
+for j in range(index, len(rows)):
+if rows[j] &amp; used == 0:
+yield from disjoint_collections(rows, j + 1, used | rows[j], selected + (rows[j],))</p>
+<p>def main():
+lower = <span>0, 0b0011, 0b1100, 0b0111, 0b1101, 0b1111</span>
+upper = <span>0b0011, 0b0111, 0b1101, 0b1111</span>
+family = lower | <span>row | 0b10000 for row in upper</span>
+assert closed(lower) and closed(upper) and closed(family)
+assert all(left | right in upper for left in lower for right in upper)
+roots = minimal_members(lower)
+delta, error, slack, stages = defect(lower, roots)
+assert (delta, error, slack) == (Fraction(1, 2), Fraction(3), Fraction(5, 2))
+assert [degree(family, i) for i in range(5)] == [8, 6, 7, 5, 4]
+strict_example = <span>
+"a": len(lower), "b": len(upper), "roots_bitmasks": roots,
+"delta": str(delta), "error": str(error), "slack": str(slack),
+"degrees": [degree(family, i) for i in range(5)], "stages": stages,
+</span></p>
+<p>order_example_family = <span>0, 5, 6, 7, 11, 15</span>
+assert closed(order_example_family)
+first_order = defect(order_example_family, [5, 6, 11])
+second_order = defect(order_example_family, [5, 11, 6])
+assert first_order[0] == second_order[0] == 0
+assert first_order[1] == 5 and second_order[1] == 4</p>
+<p>triangle = <span>0, 0b011, 0b101, 0b110, 0b111</span>
+product_lower = <span>left | right &lt;&lt; 3 for left in triangle for right in triangle</span>
+assert closed(product_lower) and len(product_lower) == 25
+assert [degree(product_lower, i) for i in range(6)] == [15] * 6
+assert min(row.bit_count() for row in product_lower if row) == 2
+packing = [(root &lt;&lt; shift, Fraction(1, 2))
+for shift in [0, 3] for root in [0b011, 0b101, 0b110]]
+assert all(sum(weight for root, weight in packing if root &amp; (1 &lt;&lt; i)) == 1
+for i in range(6))
+assert Fraction(24, 9) ** 3 &lt;= 24</p>
+<p>seven_lower = <span>row | last &lt;&lt; 6 for row in product_lower for last in [0, 1]</span>
+assert closed(seven_lower) and len(seven_lower) == 50
+assert [degree(seven_lower, i) for i in range(7)] == [30] * 6 + [25]
+h = [5, 4, 2, 1]
+orbit_table = []
+for full in range(128):
+r1 = (full &amp; 7).bit_count()
+r2 = ((full &gt;&gt; 3) &amp; 7).bit_count()
+e = (full &gt;&gt; 6) &amp; 1
+orbit = len(<span>row &amp;  full for row in seven_lower</span>)
+assert orbit == h[r1] * h[r2] * (2 ** (1 - e))
+if full.bit_count() &lt; 3:
+cap = min([49] + [49 - degree(seven_lower, i)
+for i in range(7) if full &amp; (1 &lt;&lt; i)])
+assert orbit &gt; cap
+orbit_table.append(<span>"full_pattern": full, "orbit": orbit, "cap_b49": cap</span>)
+assert 6 * (49 - 30) + (49 - 25) &lt; 3 * 49</p>
+<p>family_count = pivot_count = defect_count = product_count = 0
+differing_error_order = None
+# All families on four named coordinates containing both empty and full set.
+for middle_mask in range(1 &lt;&lt; 14):
+f = <span>0, 15</span> | <span>row for row in range(1, 15) if middle_mask &gt;&gt; (row - 1) &amp; 1</span>
+if not closed(f):
+continue
+family_count += 1
+degrees = [degree(f, i) for i in range(4)]
+for z in range(4):
+if degrees[z] != max(degrees):
+continue
+pivot_count += 1
+arows = <span>row for row in f if not row &amp; (1 &lt;&lt; z)</span>
+brows = <span>row ^ (1 &lt;&lt; z) for row in f if row &amp; (1 &lt;&lt; z)</span>
+b = len(brows)
+roots = minimal_members(arows)
+if roots:
+delta, error, slack, _ = defect(arows, roots)
+reversed_result = defect(arows, roots[::-1])
+assert delta == reversed_result[0]
+defect_count += 1
+if error != reversed_result[1] and differing_error_order is None:
+differing_error_order = <span>
+"family_bitmasks": sorted(f), "pivot": z,
+"roots": roots, "delta": str(delta),
+"error": str(error), "reverse_error": str(reversed_result[1]),
+</span>
+for actions in disjoint_collections(sorted(arows - <span>0</span>)):
+m = [max(degree(arows, y) for y in range(4) if root &amp; (1 &lt;&lt; y))
+for root in actions]
+assert all(value &lt; b for value in m)
+assert prod(b - value for value in m) &gt;= b ** (len(actions) - 1)
+product_count += 1</p>
+<p>result = <span>
+"strict_error_improvement": strict_example,
+"ordered_error_example": <span>
+"family_bitmasks": sorted(order_example_family),
+"first_order": [5, 6, 11], "first_error": "5",
+"second_order": [5, 11, 6], "second_error": "4",
+"order_independent_delta": "0",
+</span>,
+"scalar_relaxation": <span>
+"a": 25, "candidate_b": 24, "lower_degrees": [15] * 6,
+"maximum_fractional_packing": 3,
+"exact_comparison": "(8/3)^3 = 512/27 &lt;= 24 = 648/27",
+"containing_family_asserted": False,
+</span>,
+"seven_block_case": <span>
+"a": 50, "lower_degrees": [30] * 6 + [25],
+"projection_patterns_checked": 128,
+"excluded_patterns_with_fewer_than_three_full_blocks": orbit_table,
+"contradiction_at_b49": "3b=147 &gt; 6(b-30)+(b-25)=138",
+"scope": "Exact finite block-pattern check; arbitrary block sizes are covered by the proof’s injective projection map",
+</span>,
+"n4_exact_sweep": <span>
+"scope": "union-closed families containing empty and full set on four coordinates",
+"families": family_count, "maximum_pivots": pivot_count,
+"defect_identity_checks": defect_count,
+"disjoint_action_product_checks": product_count,
+"error_order_example": differing_error_order,
+"failures": 0,
+</span>,
+</span>
+path = Path(__file__).with_name("fibre_gate_checks.json")
+path.write_text(json.dumps(result, indent=2) + "")
+print(json.dumps(result, indent=2))</p>
+<p>if __name__ == "__main__":
+main()</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-fibre-n4-checks"><h3>775.2 Proposition</h3><div class="stmt"><p>"""Exact finite checks for the fibre-incidence identities in the companion note.</p>
+<p>Run from any directory. Outputs only original counts, no source-paper contents.
+The finite sweep is a check, not a proof for unrestricted ground sets.
+"""
+from fractions import Fraction
+from itertools import combinations
+from math import prod
+from pathlib import Path
+import json</p>
+<p>def closed(family):
+return all(a | b in family for a in family for b in family)</p>
+<p>def degree(family, coordinate):
+return sum(bool(row &amp; (1 &lt;&lt; coordinate)) for row in family)</p>
+<p>def minimal_members(family):
+return sorted(row for row in family if row and not any(
+0 &lt; other &lt; row and other &amp; row == other for other in family))</p>
+<p>def defect(family, roots):
+a = len(family)
+avoiding = [<span>row for row in family if row &amp; root != root</span> for root in roots]
+probabilities = [Fraction(len(rows), a) for rows in avoiding]
+current = avoiding[0]
+error = Fraction(0)
+slack = Fraction(0)
+stages = []
+for i in range(1, len(roots)):
+following = current &amp; avoiding[i]
+missing = <span>left &amp; right for left in current for right in avoiding[i]</span> - family
+sigma = a * (len(following) + len(missing)) - len(current) * len(avoiding[i])
+assert sigma &gt;= 0
+suffix = prod(probabilities[i + 1 :], start=Fraction(1))
+error += len(missing) * suffix
+slack += Fraction(sigma, a) * suffix
+stages.append(<span>"missing": sorted(missing), "sigma": sigma</span>)
+current = following
+assert current == <span>0</span>
+delta = a * prod(probabilities, start=Fraction(1)) - 1
+assert delta == error - slack
+return delta, error, slack, stages</p>
+<p>def disjoint_collections(rows, index=0, used=0, selected=()):
+if selected:
+yield selected
+for j in range(index, len(rows)):
+if rows[j] &amp; used == 0:
+yield from disjoint_collections(rows, j + 1, used | rows[j], selected + (rows[j],))</p>
+<p>def main():
+lower = <span>0, 0b0011, 0b1100, 0b0111, 0b1101, 0b1111</span>
+upper = <span>0b0011, 0b0111, 0b1101, 0b1111</span>
+family = lower | <span>row | 0b10000 for row in upper</span>
+assert closed(lower) and closed(upper) and closed(family)
+assert all(left | right in upper for left in lower for right in upper)
+roots = minimal_members(lower)
+delta, error, slack, stages = defect(lower, roots)
+assert (delta, error, slack) == (Fraction(1, 2), Fraction(3), Fraction(5, 2))
+assert [degree(family, i) for i in range(5)] == [8, 6, 7, 5, 4]
+strict_example = <span>
+"a": len(lower), "b": len(upper), "roots_bitmasks": roots,
+"delta": str(delta), "error": str(error), "slack": str(slack),
+"degrees": [degree(family, i) for i in range(5)], "stages": stages,
+</span></p>
+<p>order_example_family = <span>0, 5, 6, 7, 11, 15</span>
+assert closed(order_example_family)
+first_order = defect(order_example_family, [5, 6, 11])
+second_order = defect(order_example_family, [5, 11, 6])
+assert first_order[0] == second_order[0] == 0
+assert first_order[1] == 5 and second_order[1] == 4</p>
+<p>triangle = <span>0, 0b011, 0b101, 0b110, 0b111</span>
+product_lower = <span>left | right &lt;&lt; 3 for left in triangle for right in triangle</span>
+assert closed(product_lower) and len(product_lower) == 25
+assert [degree(product_lower, i) for i in range(6)] == [15] * 6
+assert min(row.bit_count() for row in product_lower if row) == 2
+packing = [(root &lt;&lt; shift, Fraction(1, 2))
+for shift in [0, 3] for root in [0b011, 0b101, 0b110]]
+assert all(sum(weight for root, weight in packing if root &amp; (1 &lt;&lt; i)) == 1
+for i in range(6))
+assert Fraction(24, 9) ** 3 &lt;= 24</p>
+<p>seven_lower = <span>row | last &lt;&lt; 6 for row in product_lower for last in [0, 1]</span>
+assert closed(seven_lower) and len(seven_lower) == 50
+assert [degree(seven_lower, i) for i in range(7)] == [30] * 6 + [25]
+h = [5, 4, 2, 1]
+orbit_table = []
+for full in range(128):
+r1 = (full &amp; 7).bit_count()
+r2 = ((full &gt;&gt; 3) &amp; 7).bit_count()
+e = (full &gt;&gt; 6) &amp; 1
+orbit = len(<span>row &amp;  full for row in seven_lower</span>)
+assert orbit == h[r1] * h[r2] * (2 ** (1 - e))
+if full.bit_count() &lt; 3:
+cap = min([49] + [49 - degree(seven_lower, i)
+for i in range(7) if full &amp; (1 &lt;&lt; i)])
+assert orbit &gt; cap
+orbit_table.append(<span>"full_pattern": full, "orbit": orbit, "cap_b49": cap</span>)
+assert 6 * (49 - 30) + (49 - 25) &lt; 3 * 49</p>
+<p>family_count = pivot_count = defect_count = product_count = 0
+differing_error_order = None
+# All families on four named coordinates containing both empty and full set.
+for middle_mask in range(1 &lt;&lt; 14):
+f = <span>0, 15</span> | <span>row for row in range(1, 15) if middle_mask &gt;&gt; (row - 1) &amp; 1</span>
+if not closed(f):
+continue
+family_count += 1
+degrees = [degree(f, i) for i in range(4)]
+for z in range(4):
+if degrees[z] != max(degrees):
+continue
+pivot_count += 1
+arows = <span>row for row in f if not row &amp; (1 &lt;&lt; z)</span>
+brows = <span>row ^ (1 &lt;&lt; z) for row in f if row &amp; (1 &lt;&lt; z)</span>
+b = len(brows)
+roots = minimal_members(arows)
+if roots:
+delta, error, slack, _ = defect(arows, roots)
+reversed_result = defect(arows, roots[::-1])
+assert delta == reversed_result[0]
+defect_count += 1
+if error != reversed_result[1] and differing_error_order is None:
+differing_error_order = <span>
+"family_bitmasks": sorted(f), "pivot": z,
+"roots": roots, "delta": str(delta),
+"error": str(error), "reverse_error": str(reversed_result[1]),
+</span>
+for actions in disjoint_collections(sorted(arows - <span>0</span>)):
+m = [max(degree(arows, y) for y in range(4) if root &amp; (1 &lt;&lt; y))
+for root in actions]
+assert all(value &lt; b for value in m)
+assert prod(b - value for value in m) &gt;= b ** (len(actions) - 1)
+product_count += 1</p>
+<p>result = <span>
+"strict_error_improvement": strict_example,
+"ordered_error_example": <span>
+"family_bitmasks": sorted(order_example_family),
+"first_order": [5, 6, 11], "first_error": "5",
+"second_order": [5, 11, 6], "second_error": "4",
+"order_independent_delta": "0",
+</span>,
+"scalar_relaxation": <span>
+"a": 25, "candidate_b": 24, "lower_degrees": [15] * 6,
+"maximum_fractional_packing": 3,
+"exact_comparison": "(8/3)^3 = 512/27 &lt;= 24 = 648/27",
+"containing_family_asserted": False,
+</span>,
+"seven_block_case": <span>
+"a": 50, "lower_degrees": [30] * 6 + [25],
+"projection_patterns_checked": 128,
+"excluded_patterns_with_fewer_than_three_full_blocks": orbit_table,
+"contradiction_at_b49": "3b=147 &gt; 6(b-30)+(b-25)=138",
+"scope": "Exact finite block-pattern check; arbitrary block sizes are covered by the proof’s injective projection map",
+</span>,
+"n4_exact_sweep": <span>
+"scope": "union-closed families containing empty and full set on four coordinates",
+"families": family_count, "maximum_pivots": pivot_count,
+"defect_identity_checks": defect_count,
+"disjoint_action_product_checks": product_count,
+"error_order_example": differing_error_order,
+"failures": 0,
+</span>,
+</span>
+path = Path(__file__).with_name("fibre_gate_checks.json")
+path.write_text(json.dumps(result, indent=2) + "")
+print(json.dumps(result, indent=2))</p>
+<p>if __name__ == "__main__":
+main()</p></div><details class="proof"><summary>Proof</summary><p>"""Exact finite checks for the fibre-incidence identities in the companion note.</p>
+<p>Run from any directory. Outputs only original counts, no source-paper contents.
+The finite sweep is a check, not a proof for unrestricted ground sets.
+"""
+from fractions import Fraction
+from itertools import combinations
+from math import prod
+from pathlib import Path
+import json</p>
+<p>def closed(family):
+return all(a | b in family for a in family for b in family)</p>
+<p>def degree(family, coordinate):
+return sum(bool(row &amp; (1 &lt;&lt; coordinate)) for row in family)</p>
+<p>def minimal_members(family):
+return sorted(row for row in family if row and not any(
+0 &lt; other &lt; row and other &amp; row == other for other in family))</p>
+<p>def defect(family, roots):
+a = len(family)
+avoiding = [<span>row for row in family if row &amp; root != root</span> for root in roots]
+probabilities = [Fraction(len(rows), a) for rows in avoiding]
+current = avoiding[0]
+error = Fraction(0)
+slack = Fraction(0)
+stages = []
+for i in range(1, len(roots)):
+following = current &amp; avoiding[i]
+missing = <span>left &amp; right for left in current for right in avoiding[i]</span> - family
+sigma = a * (len(following) + len(missing)) - len(current) * len(avoiding[i])
+assert sigma &gt;= 0
+suffix = prod(probabilities[i + 1 :], start=Fraction(1))
+error += len(missing) * suffix
+slack += Fraction(sigma, a) * suffix
+stages.append(<span>"missing": sorted(missing), "sigma": sigma</span>)
+current = following
+assert current == <span>0</span>
+delta = a * prod(probabilities, start=Fraction(1)) - 1
+assert delta == error - slack
+return delta, error, slack, stages</p>
+<p>def disjoint_collections(rows, index=0, used=0, selected=()):
+if selected:
+yield selected
+for j in range(index, len(rows)):
+if rows[j] &amp; used == 0:
+yield from disjoint_collections(rows, j + 1, used | rows[j], selected + (rows[j],))</p>
+<p>def main():
+lower = <span>0, 0b0011, 0b1100, 0b0111, 0b1101, 0b1111</span>
+upper = <span>0b0011, 0b0111, 0b1101, 0b1111</span>
+family = lower | <span>row | 0b10000 for row in upper</span>
+assert closed(lower) and closed(upper) and closed(family)
+assert all(left | right in upper for left in lower for right in upper)
+roots = minimal_members(lower)
+delta, error, slack, stages = defect(lower, roots)
+assert (delta, error, slack) == (Fraction(1, 2), Fraction(3), Fraction(5, 2))
+assert [degree(family, i) for i in range(5)] == [8, 6, 7, 5, 4]
+strict_example = <span>
+"a": len(lower), "b": len(upper), "roots_bitmasks": roots,
+"delta": str(delta), "error": str(error), "slack": str(slack),
+"degrees": [degree(family, i) for i in range(5)], "stages": stages,
+</span></p>
+<p>order_example_family = <span>0, 5, 6, 7, 11, 15</span>
+assert closed(order_example_family)
+first_order = defect(order_example_family, [5, 6, 11])
+second_order = defect(order_example_family, [5, 11, 6])
+assert first_order[0] == second_order[0] == 0
+assert first_order[1] == 5 and second_order[1] == 4</p>
+<p>triangle = <span>0, 0b011, 0b101, 0b110, 0b111</span>
+product_lower = <span>left | right &lt;&lt; 3 for left in triangle for right in triangle</span>
+assert closed(product_lower) and len(product_lower) == 25
+assert [degree(product_lower, i) for i in range(6)] == [15] * 6
+assert min(row.bit_count() for row in product_lower if row) == 2
+packing = [(root &lt;&lt; shift, Fraction(1, 2))
+for shift in [0, 3] for root in [0b011, 0b101, 0b110]]
+assert all(sum(weight for root, weight in packing if root &amp; (1 &lt;&lt; i)) == 1
+for i in range(6))
+assert Fraction(24, 9) ** 3 &lt;= 24</p>
+<p>seven_lower = <span>row | last &lt;&lt; 6 for row in product_lower for last in [0, 1]</span>
+assert closed(seven_lower) and len(seven_lower) == 50
+assert [degree(seven_lower, i) for i in range(7)] == [30] * 6 + [25]
+h = [5, 4, 2, 1]
+orbit_table = []
+for full in range(128):
+r1 = (full &amp; 7).bit_count()
+r2 = ((full &gt;&gt; 3) &amp; 7).bit_count()
+e = (full &gt;&gt; 6) &amp; 1
+orbit = len(<span>row &amp;  full for row in seven_lower</span>)
+assert orbit == h[r1] * h[r2] * (2 ** (1 - e))
+if full.bit_count() &lt; 3:
+cap = min([49] + [49 - degree(seven_lower, i)
+for i in range(7) if full &amp; (1 &lt;&lt; i)])
+assert orbit &gt; cap
+orbit_table.append(<span>"full_pattern": full, "orbit": orbit, "cap_b49": cap</span>)
+assert 6 * (49 - 30) + (49 - 25) &lt; 3 * 49</p>
+<p>family_count = pivot_count = defect_count = product_count = 0
+differing_error_order = None
+# All families on four named coordinates containing both empty and full set.
+for middle_mask in range(1 &lt;&lt; 14):
+f = <span>0, 15</span> | <span>row for row in range(1, 15) if middle_mask &gt;&gt; (row - 1) &amp; 1</span>
+if not closed(f):
+continue
+family_count += 1
+degrees = [degree(f, i) for i in range(4)]
+for z in range(4):
+if degrees[z] != max(degrees):
+continue
+pivot_count += 1
+arows = <span>row for row in f if not row &amp; (1 &lt;&lt; z)</span>
+brows = <span>row ^ (1 &lt;&lt; z) for row in f if row &amp; (1 &lt;&lt; z)</span>
+b = len(brows)
+roots = minimal_members(arows)
+if roots:
+delta, error, slack, _ = defect(arows, roots)
+reversed_result = defect(arows, roots[::-1])
+assert delta == reversed_result[0]
+defect_count += 1
+if error != reversed_result[1] and differing_error_order is None:
+differing_error_order = <span>
+"family_bitmasks": sorted(f), "pivot": z,
+"roots": roots, "delta": str(delta),
+"error": str(error), "reverse_error": str(reversed_result[1]),
+</span>
+for actions in disjoint_collections(sorted(arows - <span>0</span>)):
+m = [max(degree(arows, y) for y in range(4) if root &amp; (1 &lt;&lt; y))
+for root in actions]
+assert all(value &lt; b for value in m)
+assert prod(b - value for value in m) &gt;= b ** (len(actions) - 1)
+product_count += 1</p>
+<p>result = <span>
+"strict_error_improvement": strict_example,
+"ordered_error_example": <span>
+"family_bitmasks": sorted(order_example_family),
+"first_order": [5, 6, 11], "first_error": "5",
+"second_order": [5, 11, 6], "second_error": "4",
+"order_independent_delta": "0",
+</span>,
+"scalar_relaxation": <span>
+"a": 25, "candidate_b": 24, "lower_degrees": [15] * 6,
+"maximum_fractional_packing": 3,
+"exact_comparison": "(8/3)^3 = 512/27 &lt;= 24 = 648/27",
+"containing_family_asserted": False,
+</span>,
+"seven_block_case": <span>
+"a": 50, "lower_degrees": [30] * 6 + [25],
+"projection_patterns_checked": 128,
+"excluded_patterns_with_fewer_than_three_full_blocks": orbit_table,
+"contradiction_at_b49": "3b=147 &gt; 6(b-30)+(b-25)=138",
+"scope": "Exact finite block-pattern check; arbitrary block sizes are covered by the proof’s injective projection map",
+</span>,
+"n4_exact_sweep": <span>
+"scope": "union-closed families containing empty and full set on four coordinates",
+"families": family_count, "maximum_pivots": pivot_count,
+"defect_identity_checks": defect_count,
+"disjoint_action_product_checks": product_count,
+"error_order_example": differing_error_order,
+"failures": 0,
+</span>,
+</span>
+path = Path(__file__).with_name("fibre_gate_checks.json")
+path.write_text(json.dumps(result, indent=2) + "")
+print(json.dumps(result, indent=2))</p>
+<p>if __name__ == "__main__":
+main()</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-finite-balance"><h3>775.3 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-finite-balance.** Let F be a finite nonempty family of subsets, U its union, and w_i nonnegative integers indexed by U. Suppose U belongs to F, which holds for nonempty finite union-closed F. Put W=sum_<span>i in U</span>w_i and P(x)=sum_<span>A in F</span>x^<span>sum_<span>i in A</span>w_i</span>. Then deg P=W. Let rho_1,...,rho_W list all complex roots with multiplicities, including zero roots. Write f_i=|<span>A in F:i in A</span>|/|F|. Then</p>
+<p>sum_j (1-|rho_j|^2)/|1-rho_j|^2 = 2 sum_i w_i f_i - W.</p>
+<p>**Proof.** The member U realizes exponent W and nonnegative weights make every exponent at most W, proving the degree assertion even when some weights vanish. P(1)=|F|&gt;0. Factoring P over C and differentiating gives P’(1)/P(1)=sum_j1/(1-rho_j). The left side equals sum_i w_i f_i by differentiating each monomial. For an individual complex number rho unequal to1,</p>
+<p>2 Re(1/(1-rho))-1 = (1-|rho|^2)/|1-rho|^2.</p>
+<p>Take real parts and sum over W roots. This proves the identity. Nothing in this proof discards zero roots. When W=0 the polynomial is constant and both sides equal0.</p>
+<p>The original formulation using all ambient elements must account for unused elements: the exact degree is sum over U. A positive weight only on unused elements leaves P constant. The nontrivial existential weight assertion therefore uses a weight nonzero on U.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-finite-balance.** Let F be a finite nonempty family of subsets, U its union, and w_i nonnegative integers indexed by U. Suppose U belongs to F, which holds for nonempty finite union-closed F. Put W=sum_<span>i in U</span>w_i and P(x)=sum_<span>A in F</span>x^<span>sum_<span>i in A</span>w_i</span>. Then deg P=W. Let rho_1,...,rho_W list all complex roots with multiplicities, including zero roots. Write f_i=|<span>A in F:i in A</span>|/|F|. Then</p>
+<p>sum_j (1-|rho_j|^2)/|1-rho_j|^2 = 2 sum_i w_i f_i - W.</p>
+<p>**Proof.** The member U realizes exponent W and nonnegative weights make every exponent at most W, proving the degree assertion even when some weights vanish. P(1)=|F|&gt;0. Factoring P over C and differentiating gives P’(1)/P(1)=sum_j1/(1-rho_j). The left side equals sum_i w_i f_i by differentiating each monomial. For an individual complex number rho unequal to1,</p>
+<p>2 Re(1/(1-rho))-1 = (1-|rho|^2)/|1-rho|^2.</p>
+<p>Take real parts and sum over W roots. This proves the identity. Nothing in this proof discards zero roots. When W=0 the polynomial is constant and both sides equal0.</p>
+<p>The original formulation using all ambient elements must account for unused elements: the exact degree is sum over U. A positive weight only on unused elements leaves P constant. The nontrivial existential weight assertion therefore uses a weight nonzero on U.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-projection-correlation"><h3>775.4 Proposition</h3><div class="stmt"><pre class="tex">**E:FRANKL_BY_ZEROS:ZE-projection-correlation.** Coefficient projection for a union-closed family can turn independent coordinate indicators into negatively correlated indicators, even with empty included. Take F=2^{[3]}\{{3}}. The only way a union could equal the removed singleton is for both input sets to be subsets of that singleton; the remaining such set is empty, whose self-union is empty. Thus F is union-closed. It has7 members. Coordinates1 and2 each occur4 times and co-occur2 times, giving
+
+    Cov(1_1,1_2)=2/7-(4/7)^2=-2/49.
+
+Equivalently, at z=(1,1,1),
+
+    P_F partial_1 partial_2 P_F - (partial_1 P_F)(partial_2 P_F)=7*2-4*4=-2.
+
+The full Boolean polynomial has value0 for this determinant. Therefore the proposed proof step deriving all positive correlations from coefficient projection is refuted by an exact computation. The same family remains a valid positive-frequency example; the refutation concerns that proposed intermediary inequality only.
+
+A stronger preservation property was then considered: every monomial pullback of T_F(product_i(1+z_i)) has all roots in the closed disc. The ternary-weight theorem proves exactly that this property describes fixed cores with arbitrary unions of disjoint blocks. Thus this all-weights approach is fully characterized, with the explicit coefficient/base-three maps recorded in the paper. It does not establish the required existential weight for every family. The existential gate remains the existence of i with2d_F(i)&gt;=|F|, equivalently min_i d(C_i)&lt;=|F|/2.</pre></div><details class="proof"><summary>Proof</summary><pre class="tex">**E:FRANKL_BY_ZEROS:ZE-projection-correlation.** Coefficient projection for a union-closed family can turn independent coordinate indicators into negatively correlated indicators, even with empty included. Take F=2^{[3]}\{{3}}. The only way a union could equal the removed singleton is for both input sets to be subsets of that singleton; the remaining such set is empty, whose self-union is empty. Thus F is union-closed. It has7 members. Coordinates1 and2 each occur4 times and co-occur2 times, giving
+
+    Cov(1_1,1_2)=2/7-(4/7)^2=-2/49.
+
+Equivalently, at z=(1,1,1),
+
+    P_F partial_1 partial_2 P_F - (partial_1 P_F)(partial_2 P_F)=7*2-4*4=-2.
+
+The full Boolean polynomial has value0 for this determinant. Therefore the proposed proof step deriving all positive correlations from coefficient projection is refuted by an exact computation. The same family remains a valid positive-frequency example; the refutation concerns that proposed intermediary inequality only.
+
+A stronger preservation property was then considered: every monomial pullback of T_F(product_i(1+z_i)) has all roots in the closed disc. The ternary-weight theorem proves exactly that this property describes fixed cores with arbitrary unions of disjoint blocks. Thus this all-weights approach is fully characterized, with the explicit coefficient/base-three maps recorded in the paper. It does not establish the required existential weight for every family. The existential gate remains the existence of i with2d_F(i)&gt;=|F|, equivalently min_i d(C_i)&lt;=|F|/2.</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-arithmetic-lem-zero-independence"><h3>775.5 Lemma</h3><div class="stmt"><p>earlier identifier preserved as its own entry.</p>
+<p>## Earlier zero-divisor existence statement</p>
+<p>The earlier tag ‘E:FRANKL_BY_ZEROS:arithmetic-lem-zero-independence‘
+asserted the following result. For any modulus q and any nonzero complex
+vector (v_chi) indexed by its characters, some nonreal point rho on the
+line Re(s)=1/2 satisfies</p>
+<p>sum_chi v_chi ord_rho L(s,chi) != 0.</p>
+<p>Its proof is now a direct consequence of the stronger current lemma
+‘E:FRANKL_BY_ZEROS:AR-zero-divisor-independence‘, which gives infinitely
+many such nonreal points in the open critical strip without using
+input A. At least one character has a zero at each nonzero aggregate
+divisor. Input A places that point on the line Re(s)=1/2. This proves
+the earlier statement with its original analytic input and preserves</p></div><details class="proof"><summary>Proof</summary><p>## Earlier endpoint theorem</p>
+<p>The earlier tag ‘E:FRANKL_BY_ZEROS:arithmetic-thm-zero-endpoint‘ and the
+current tag ‘E:FRANKL_BY_ZEROS:AR-residue-zero-endpoint‘ have the same
+statement: every proper nonempty residue selection has a geometric
+sequence of noninteger local exponents tending to zero, whereas the
+empty and full selections extend meromorphically across zero. The full
+statement and proof are at ‘thm:zero-endpoint‘ in the current arithmetic
+paper. The identification keeps the same modulus, residue selection,
+prime, nonreal zero and exponent. This is a same-result link, with the
+earlier identifier preserved as its own entry.</p>
+<p>## Earlier zero-divisor existence statement</p>
+<p>The earlier tag ‘E:FRANKL_BY_ZEROS:arithmetic-lem-zero-independence‘
+asserted the following result. For any modulus q and any nonzero complex
+vector (v_chi) indexed by its characters, some nonreal point rho on the
+line Re(s)=1/2 satisfies</p>
+<p>sum_chi v_chi ord_rho L(s,chi) != 0.</p>
+<p>Its proof is now a direct consequence of the stronger current lemma
+‘E:FRANKL_BY_ZEROS:AR-zero-divisor-independence‘, which gives infinitely
+many such nonreal points in the open critical strip without using
+input A. At least one character has a zero at each nonzero aggregate
+divisor. Input A places that point on the line Re(s)=1/2. This proves
+the earlier statement with its original analytic input and preserves</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0796/index.html#e-frankl-by-zeros-ar-zero-divisor-independence">796.29</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-optimization"><h3>775.6 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-optimization.** For nonzero nonnegative weights supported on U,</p>
+<p>B(P)/W = 2 sum_i (w_i/W) f_i -1,
+max_<span>integer w&gt;=0,w!=0</span> B(P)/W = 2 max_i f_i -1.</p>
+<p>**Proof.** The first equality is the previous identity divided by W. A convex combination of the f_i is at most their maximum; the unit coordinate weight at a maximizing index realizes that maximum. Thus a nonnegative-balance weight exists exactly when a frequency at least1/2 exists. This is an explicit pair of maps: weight w maps to the probability vector w/W; an abundant coordinate i maps to w=e_i. No proof of the universal existence statement is contained in the identity alone.</p>
+<p>For e_i the partition polynomial is (N-d_i)+d_i x, and its unique root is -(N-d_i)/d_i. Its Poisson balance is (2d_i-N)/N. This gives an exact linear-polynomial certificate for any already-identified abundant coordinate.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-optimization.** For nonzero nonnegative weights supported on U,</p>
+<p>B(P)/W = 2 sum_i (w_i/W) f_i -1,
+max_<span>integer w&gt;=0,w!=0</span> B(P)/W = 2 max_i f_i -1.</p>
+<p>**Proof.** The first equality is the previous identity divided by W. A convex combination of the f_i is at most their maximum; the unit coordinate weight at a maximizing index realizes that maximum. Thus a nonnegative-balance weight exists exactly when a frequency at least1/2 exists. This is an explicit pair of maps: weight w maps to the probability vector w/W; an abundant coordinate i maps to w=e_i. No proof of the universal existence statement is contained in the identity alone.</p>
+<p>For e_i the partition polynomial is (N-d_i)+d_i x, and its unique root is -(N-d_i)/d_i. Its Poisson balance is (2d_i-N)/N. This gives an exact linear-polynomial certificate for any already-identified abundant coordinate.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-rank-classification"><h3>775.7 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-rank-classification.** Let F be a finite nonempty union-closed family, with union U of size n and smallest member size r. Let a_k count members of size k and P(x)=sum_<span>k=0</span>^n a_kx^k. The following conditions are equivalent:</p>
+<p>1. Every zero of P has modulus at most1.
+2. P(x)=x^r product_<span>d&gt;=2</span> Phi_d(x)^<span>e_d</span>, where e_d are nonnegative integers and only finitely many are nonzero.
+3. The coefficient vector (a_0,...,a_n) is exactly that of the polynomial in2, with d restricted to 2&lt;=d&lt;=2(n-r)^2 and sum_d e_d phi(d)=n-r.</p>
+<p>For n=r the product is empty and P=x^n. Every root lies on the unit circle precisely when r=0 and2 holds.</p>
+<p>**Proof.** Union closure puts U in F. It is the unique n-element member, so P is monic with integer coefficients. Divide by x^r to obtain monic Q with positive integer constant coefficient a_r. Under1, the product of the moduli of Q’s roots equals a_r and is at most1, so a_r=1 and every root of Q has modulus1.</p>
+<p>Here is a self-contained Kronecker argument. Write the roots of Q as alpha_1,...,alpha_D, counting multiplicities. For each positive integer m, Q_m(T)=product_j(T-alpha_j^m) has integer coefficients: each coefficient is a symmetric polynomial with integer coefficients in the alpha_j, and hence an integer polynomial in the integer elementary symmetric functions of these roots. The coefficient of T^<span>D-k</span> has modulus at most binomial(D,k), since every alpha_j has modulus1. There are consequently finitely many possible Q_m. Every power alpha_j^m lies in the finite union of their root sets. Thus two positive powers of each alpha_j coincide; alpha_j is nonzero, so it is a root of unity. The factorization over Q into the cyclotomic polynomials of its roots gives2; Phi_1=x-1 is absent since P(1)=|F|&gt;0. Conversely, all nonzero roots of2 are roots of unity and all remaining roots are0, proving1.</p>
+<p>For the explicit finite bound, phi(d)^2/d factors over prime powers as product_<span>p^a||d</span> p^<span>a-2</span>(p-1)^2. Each odd-prime factor is at least1. The factor at2 is at least1/2, and is at least1 when its exponent is at least2. Therefore phi(d)^2&gt;=d/2. A factor of degree phi(d)&lt;=D has d&lt;=2D^2. This proves3. Finally, zero is a root exactly when r&gt;0, establishing the all-on-circle statement.</p>
+<p>The cyclotomic part is a direct application of Kronecker’s theorem; see Damianou, *American Mathematical Monthly*108(2001),253–257, Theorems1–2; arXiv:1507.02419v1. No novelty or priority is claimed for it.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-rank-classification.** Let F be a finite nonempty union-closed family, with union U of size n and smallest member size r. Let a_k count members of size k and P(x)=sum_<span>k=0</span>^n a_kx^k. The following conditions are equivalent:</p>
+<p>1. Every zero of P has modulus at most1.
+2. P(x)=x^r product_<span>d&gt;=2</span> Phi_d(x)^<span>e_d</span>, where e_d are nonnegative integers and only finitely many are nonzero.
+3. The coefficient vector (a_0,...,a_n) is exactly that of the polynomial in2, with d restricted to 2&lt;=d&lt;=2(n-r)^2 and sum_d e_d phi(d)=n-r.</p>
+<p>For n=r the product is empty and P=x^n. Every root lies on the unit circle precisely when r=0 and2 holds.</p>
+<p>**Proof.** Union closure puts U in F. It is the unique n-element member, so P is monic with integer coefficients. Divide by x^r to obtain monic Q with positive integer constant coefficient a_r. Under1, the product of the moduli of Q’s roots equals a_r and is at most1, so a_r=1 and every root of Q has modulus1.</p>
+<p>Here is a self-contained Kronecker argument. Write the roots of Q as alpha_1,...,alpha_D, counting multiplicities. For each positive integer m, Q_m(T)=product_j(T-alpha_j^m) has integer coefficients: each coefficient is a symmetric polynomial with integer coefficients in the alpha_j, and hence an integer polynomial in the integer elementary symmetric functions of these roots. The coefficient of T^<span>D-k</span> has modulus at most binomial(D,k), since every alpha_j has modulus1. There are consequently finitely many possible Q_m. Every power alpha_j^m lies in the finite union of their root sets. Thus two positive powers of each alpha_j coincide; alpha_j is nonzero, so it is a root of unity. The factorization over Q into the cyclotomic polynomials of its roots gives2; Phi_1=x-1 is absent since P(1)=|F|&gt;0. Conversely, all nonzero roots of2 are roots of unity and all remaining roots are0, proving1.</p>
+<p>For the explicit finite bound, phi(d)^2/d factors over prime powers as product_<span>p^a||d</span> p^<span>a-2</span>(p-1)^2. Each odd-prime factor is at least1. The factor at2 is at least1/2, and is at least1 when its exponent is at least2. Therefore phi(d)^2&gt;=d/2. A factor of degree phi(d)&lt;=D has d&lt;=2D^2. This proves3. Finally, zero is a root exactly when r&gt;0, establishing the all-on-circle statement.</p>
+<p>The cyclotomic part is a direct application of Kronecker’s theorem; see Damianou, *American Mathematical Monthly*108(2001),253–257, Theorems1–2; arXiv:1507.02419v1. No novelty or priority is claimed for it.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-all-weights-boolean"><h3>775.8 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-all-weights-Boolean.** Let F be a finite union-closed family containing the empty set, with union U=[n], n&gt;=1. The following are equivalent:</p>
+<p>1. For every nonzero nonnegative integer weight vector w, all roots of P_w lie in the closed unit disc.
+2. This holds for the single weight vector w_i=2^<span>i-1</span>.
+3. There is a partition U=B_1 disjoint-union ... disjoint-union B_k into nonempty blocks such that F is exactly the family of all unions of those blocks.</p>
+<p>**Proof.** The first condition includes the binary weight, proving1=&gt;2. For that weight W=2^n-1, and P_w is monic with constant1. Under2 its roots all have modulus1, since their moduli have product1. Real coefficients make the root multiset invariant under conjugation. On the unit circle conjugation equals inversion, so P_w(x)=x^W P_w(1/x). The map b(A)=sum_<span>i in A</span>2^<span>i-1</span> is injective on subsets. The exponent W-b(A) equals b(U). Equality of the reciprocal polynomials therefore gives</p>
+<p>A belongs to F &lt;=&gt; Ubelongs to F.</p>
+<p>Union closure and De Morgan’s identity now give intersection closure.</p>
+<p>For each i in U let B_i be the intersection of all members of F containing i. This is a member of F, contains i, and is contained in every member containing i. If j belongs to B_i, then every member containing i contains j. If a member contained j but omitted i, its complement would contain i and omit j, a contradiction. Thus exactly the same members contain i and j, and B_i=B_j. Consequently the different B_i are disjoint nonempty sets covering U. Each A in F equals the union of B_i over i in A; and every union of the blocks belongs to F by union closure. This proves3.</p>
+<p>For3=&gt;1, choose any nonnegative integer weights. Set b_j=sum_<span>i in B_j</span>w_i. Then</p>
+<p>P_w(x)=product_<span>j=1</span>^k(1+x^<span>b_j</span>).</p>
+<p>Factors with b_j=0 equal2. Every zero of any other factor is a b_j-th root of -1 and lies on the unit circle. Therefore1 holds.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-all-weights-Boolean.** Let F be a finite union-closed family containing the empty set, with union U=[n], n&gt;=1. The following are equivalent:</p>
+<p>1. For every nonzero nonnegative integer weight vector w, all roots of P_w lie in the closed unit disc.
+2. This holds for the single weight vector w_i=2^<span>i-1</span>.
+3. There is a partition U=B_1 disjoint-union ... disjoint-union B_k into nonempty blocks such that F is exactly the family of all unions of those blocks.</p>
+<p>**Proof.** The first condition includes the binary weight, proving1=&gt;2. For that weight W=2^n-1, and P_w is monic with constant1. Under2 its roots all have modulus1, since their moduli have product1. Real coefficients make the root multiset invariant under conjugation. On the unit circle conjugation equals inversion, so P_w(x)=x^W P_w(1/x). The map b(A)=sum_<span>i in A</span>2^<span>i-1</span> is injective on subsets. The exponent W-b(A) equals b(U). Equality of the reciprocal polynomials therefore gives</p>
+<p>A belongs to F &lt;=&gt; Ubelongs to F.</p>
+<p>Union closure and De Morgan’s identity now give intersection closure.</p>
+<p>For each i in U let B_i be the intersection of all members of F containing i. This is a member of F, contains i, and is contained in every member containing i. If j belongs to B_i, then every member containing i contains j. If a member contained j but omitted i, its complement would contain i and omit j, a contradiction. Thus exactly the same members contain i and j, and B_i=B_j. Consequently the different B_i are disjoint nonempty sets covering U. Each A in F equals the union of B_i over i in A; and every union of the blocks belongs to F by union closure. This proves3.</p>
+<p>For3=&gt;1, choose any nonnegative integer weights. Set b_j=sum_<span>i in B_j</span>w_i. Then</p>
+<p>P_w(x)=product_<span>j=1</span>^k(1+x^<span>b_j</span>).</p>
+<p>Factors with b_j=0 equal2. Every zero of any other factor is a b_j-th root of -1 and lies on the unit circle. Therefore1 holds.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-arithmetic-bridge"><h3>775.9 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-arithmetic-bridge.** The finite Dirichlet polynomial D(s)=1+2^<span>-s</span>+30^<span>-s</span> has a zero with negative real part.</p>
+<p>**Proof from the statement alone.** Its real exponents are0,a=log2,b=log30, with positive coefficients1. Their mean ismu=(a+b)/3. The real-weight formula independently derived in ‘zeros_enumeration.md‘ gives the absolutely convergent real sum</p>
+<p>sum_<span>D(rho)=0</span> Re(rho)/|rho|^2
+=mu-b/2=(2a-b)/6=log(2/15)/6&lt;0.</p>
+<p>At least one summand is negative, so at least one zero has negative real part. The set-to-integer map sends the union-closed chain<span>empty,<span>2</span>,<span>2,3,5</span></span> to<span>1,2,30</span>; its full Boolean family gives(1+2^<span>-s</span>)(1+3^<span>-s</span>)(1+5^<span>-s</span>). The map preserves union as least common multiple and the chosen exponents as sums of prime logarithms. This proof uses no Riemann-hypothesis input and gives an analytic existence check independent of the numerical-disc certificate in the arithmetic paper.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-arithmetic-bridge.** The finite Dirichlet polynomial D(s)=1+2^<span>-s</span>+30^<span>-s</span> has a zero with negative real part.</p>
+<p>**Proof from the statement alone.** Its real exponents are0,a=log2,b=log30, with positive coefficients1. Their mean ismu=(a+b)/3. The real-weight formula independently derived in ‘zeros_enumeration.md‘ gives the absolutely convergent real sum</p>
+<p>sum_<span>D(rho)=0</span> Re(rho)/|rho|^2
+=mu-b/2=(2a-b)/6=log(2/15)/6&lt;0.</p>
+<p>At least one summand is negative, so at least one zero has negative real part. The set-to-integer map sends the union-closed chain<span>empty,<span>2</span>,<span>2,3,5</span></span> to<span>1,2,30</span>; its full Boolean family gives(1+2^<span>-s</span>)(1+3^<span>-s</span>)(1+5^<span>-s</span>). The map preserves union as least common multiple and the chosen exponents as sums of prime logarithms. This proof uses no Riemann-hypothesis input and gives an analytic existence check independent of the numerical-disc certificate in the arithmetic paper.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-fractional-obstruction"><h3>775.10 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-fractional-obstruction.** The five-member family <span>empty,12,13,23,123</span> has top rate log(5/8)&lt;0 and q_<span>1/2</span>(top)=(sqrt5+2-3sqrt2)/sqrt5&lt;0; the strict inequality follows by squaring positive sides and using81&gt;80. An early private message erroneously wrote log(125/128); it was corrected immediately to log(5/8), before any file or theorem used it. All returned formulas use the correct value. Each coordinate nevertheless has frequency3/5, so the failure concerns the fractional-probability intermediary.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-fractional-obstruction.** The five-member family <span>empty,12,13,23,123</span> has top rate log(5/8)&lt;0 and q_<span>1/2</span>(top)=(sqrt5+2-3sqrt2)/sqrt5&lt;0; the strict inequality follows by squaring positive sides and using81&gt;80. An early private message erroneously wrote log(125/128); it was corrected immediately to log(5/8), before any file or theorem used it. All returned formulas use the correct value. Each coordinate nevertheless has frequency3/5, so the failure concerns the fractional-probability intermediary.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-private-edge-family"><h3>775.11 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-private-edge-family.** The paper gives a ten-coordinate construction whose uniform law is four independent fair union jumps and whose every avoiding fibre has a missing intersection. The generators R_i consist of a private p_i and the three edge coordinates e_ij incident to i in K4. Private coordinates make I -&gt; union_<span>i in I</span>R_i injective, so F has16 members. Avoiding any private p_i leaves two other generators with absent singleton intersection; avoiding edge e_ij leaves the two complementary generators with the same property. Hence this example meets the proved positive-rate criterion while failing every avoiding-fibre intersection-closure hypothesis in Lamb’s criterion. The actual maps and intersections prove the comparison.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-private-edge-family.** The paper gives a ten-coordinate construction whose uniform law is four independent fair union jumps and whose every avoiding fibre has a missing intersection. The generators R_i consist of a private p_i and the three edge coordinates e_ij incident to i in K4. Private coordinates make I -&gt; union_<span>i in I</span>R_i injective, so F has16 members. Avoiding any private p_i leaves two other generators with absent singleton intersection; avoiding edge e_ij leaves the two complementary generators with the same property. Hence this example meets the proved positive-rate criterion while failing every avoiding-fibre intersection-closure hypothesis in Lamb’s criterion. The actual maps and intersections prove the comparison.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-erasure-gate"><h3>775.12 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-erasure-gate.** Appended ‘prop:erasuregate‘ in ‘operations.tex‘: for any original UC K containing empty with support V and at least2 members, F=K union <span>V union <span>z</span></span> is UC, z is rare, and erasure produces G=K,H=<span>V</span>. Thus its simultaneous abundant-coordinate witness is exactly a witness for arbitrary K. This explicit embedding establishes the strength of the previously observed finite common-witness regularity.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-erasure-gate.** Appended ‘prop:erasuregate‘ in ‘operations.tex‘: for any original UC K containing empty with support V and at least2 members, F=K union <span>V union <span>z</span></span> is UC, z is rare, and erasure produces G=K,H=<span>V</span>. Thus its simultaneous abundant-coordinate witness is exactly a witness for arbitrary K. This explicit embedding establishes the strength of the previously observed finite common-witness regularity.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-core-counterexample"><h3>775.13 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-core-counterexample.** The family <span><span>1</span>,<span>2,3</span>,<span>1,2,3</span></span> is union-closed and has polynomial x+x^2+x^3=x Phi_3(x). Its smallest-size member is unique, but its total intersection is empty. Thus the initial monomial exponent r in the rank criterion is a smallest-cardinality statistic, and cannot in general be identified with the size of the common intersection. The explicit intersection computation certifies the obstruction.</p>
+<p>The chain <span>empty,<span>1</span>,<span>1,2</span></span> has polynomial Phi_3. Its family has3 members; any family of all block unions has2^k members. Hence no block-union representation is possible for that chain. It satisfies the equal-weight criterion but fails the all-weights criterion of Section3, as the theorem establishes through binary weights.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-core-counterexample.** The family <span><span>1</span>,<span>2,3</span>,<span>1,2,3</span></span> is union-closed and has polynomial x+x^2+x^3=x Phi_3(x). Its smallest-size member is unique, but its total intersection is empty. Thus the initial monomial exponent r in the rank criterion is a smallest-cardinality statistic, and cannot in general be identified with the size of the common intersection. The explicit intersection computation certifies the obstruction.</p>
+<p>The chain <span>empty,<span>1</span>,<span>1,2</span></span> has polynomial Phi_3. Its family has3 members; any family of all block unions has2^k members. Hence no block-union representation is possible for that chain. It satisfies the equal-weight criterion but fails the all-weights criterion of Section3, as the theorem establishes through binary weights.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-allweights-count"><h3>775.14 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-allweights-count.** Root supplied the count statement for independent verification: on n active coordinates and at least2 members, the translated Boolean class has sum_<span>k=1</span>^n p(k) isomorphism types, giving1,3,6,11,18 throughn5. The proof extracts the common core C and the disjoint minimal blocks after deleting C. An isomorphism preserves the core size and multiset of block sizes; a matching signature provides a blockwise isomorphism. For k noncore coordinates, its signatures are the integer partitions of k. The separate exact verifier reconstructs the entire family from those blocks and verifies one class for every signature. It passed39 classes, as recorded in ‘data/uc5_allweights_verification_log.txt‘. This was a structural exact check of the completed census, not a second full enumeration.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-allweights-count.** Root supplied the count statement for independent verification: on n active coordinates and at least2 members, the translated Boolean class has sum_<span>k=1</span>^n p(k) isomorphism types, giving1,3,6,11,18 throughn5. The proof extracts the common core C and the disjoint minimal blocks after deleting C. An isomorphism preserves the core size and multiset of block sizes; a matching signature provides a blockwise isomorphism. For k noncore coordinates, its signatures are the integer partitions of k. The separate exact verifier reconstructs the entire family from those blocks and verifies one class for every signature. It passed39 classes, as recorded in ‘data/uc5_allweights_verification_log.txt‘. This was a structural exact check of the completed census, not a second full enumeration.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof ((scope not given))</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-boolean-count"><h3>775.15 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-Boolean-count.** For n&gt;=1, the number of isomorphism classes of full-support families containing empty that satisfy the every-weight property is the number p(n) of integer partitions of n.</p>
+<p>**Proof.** The preceding theorem identifies each such family with all unions of the blocks of a partition of[n]. Its minimal nonempty members are exactly those blocks, so an isomorphism of families permutes blocks and preserves their sizes. Conversely, equality of the multisets of block sizes permits a blockwise ground-set bijection and hence an isomorphism. Taking the multiset of positive block sizes is therefore a bijection between these isomorphism classes and integer partitions of n.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-Boolean-count.** For n&gt;=1, the number of isomorphism classes of full-support families containing empty that satisfy the every-weight property is the number p(n) of integer partitions of n.</p>
+<p>**Proof.** The preceding theorem identifies each such family with all unions of the blocks of a partition of[n]. Its minimal nonempty members are exactly those blocks, so an isomorphism of families permutes blocks and preserves their sizes. Conversely, equality of the multisets of block sizes permits a blockwise ground-set bijection and hence an isomorphism. Taking the multiset of positive block sizes is therefore a bijection between these isomorphism classes and integer partitions of n.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+<section class="unit" id="e-frankl-by-zeros-ze-all-weights-core"><h3>775.16 Proposition</h3><div class="stmt"><p>**E:FRANKL_BY_ZEROS:ZE-all-weights-core.** Let F be a finite nonempty union-closed family with union U. Every nonzero nonnegative integer-weight partition polynomial has all its roots in the closed unit disc precisely for the families</p>
+<p>F=<span>C union union_<span>j in J</span> B_j : J is a subset of <span>1,...,k</span></span>,</p>
+<p>where C is a fixed subset of U and the nonempty blocks B_1,...,B_k partition U. The case k=0 consists of the single member U.</p>
+<p>**Proof.** Begin with a finite family having at least two different inclusion-minimal members M and N. For any inclusion-minimal M choose weights u_i=1 on M and u_i=n+1 outside M, where n=|U|. Every different member A has an element outside M: otherwise it would be a proper subset of the inclusion-minimal M. Therefore u(A)&gt;=n+1&gt;u(M), so M uniquely minimizes u(A). Construct v similarly for N.</p>
+<p>Along the segment w(t)=(1-t)u+t v, all coordinate weights stay positive. The finitely many set weights w(t)(A) are affine functions with integer coefficients in t. The unique minimizer is M at0 and N at1. At a first transition from M there are at least two minimizing members; the transition parameter is an intersection of two different integer-affine functions and therefore is rational. Clearing its denominator makes all coordinate weights positive integers and preserves the tied minimum. For this weight the polynomial P has lowest nonzero coefficient at least2. Its leading coefficient is1: every proper subset of U has strictly smaller positive weight than U, and U belongs to F by union closure. After removing the power of x at the minimum exponent, the product of the moduli of the nonzero roots is the integer constant term, at least2. Thus at least one root has modulus greater than1.</p>
+<p>It follows that the every-weight property forces a unique inclusion-minimal member C. Every member A contains an inclusion-minimal member, obtained by descending in the finite subfamily of members contained in A. Thus C is contained in every member. Erasing C gives F’=<span>A:A in F</span>, a union-closed family containing empty with union U. Any nonzero nonnegative integer weight on Uextends by0 on C, and the partition polynomial is unchanged under the erasure. Consequently F’ has the every-weight property. Section3 identifies it with all unions of the blocks of a partition of U, proving the displayed form. When Uis empty the same conclusion has no optional block.</p>
+<p>Conversely, for a family in the displayed form and any nonnegative integer weights,</p>
+<p>P_w(x)=x^<span>w(C)</span> product_<span>j=1</span>^k (1+x^<span>w(B_j)</span>).</p>
+<p>Its roots are0 and roots of unity; constant factors at zero block weights introduce no roots. This proves the every-weight property.</p>
+<p>The binary-only test requires the empty-member hypothesis in Section3. The family <span><span>1</span>,<span>2</span>,<span>1,2</span></span> has binary-weight polynomial x+x^2+x^3, whose roots lie in the closed disc, but equal-weight polynomial2x+x^2 has root-2. This counterexample explicitly identifies the lost hypothesis.</p></div><details class="proof"><summary>Proof</summary><p>**E:FRANKL_BY_ZEROS:ZE-all-weights-core.** Let F be a finite nonempty union-closed family with union U. Every nonzero nonnegative integer-weight partition polynomial has all its roots in the closed unit disc precisely for the families</p>
+<p>F=<span>C union union_<span>j in J</span> B_j : J is a subset of <span>1,...,k</span></span>,</p>
+<p>where C is a fixed subset of U and the nonempty blocks B_1,...,B_k partition U. The case k=0 consists of the single member U.</p>
+<p>**Proof.** Begin with a finite family having at least two different inclusion-minimal members M and N. For any inclusion-minimal M choose weights u_i=1 on M and u_i=n+1 outside M, where n=|U|. Every different member A has an element outside M: otherwise it would be a proper subset of the inclusion-minimal M. Therefore u(A)&gt;=n+1&gt;u(M), so M uniquely minimizes u(A). Construct v similarly for N.</p>
+<p>Along the segment w(t)=(1-t)u+t v, all coordinate weights stay positive. The finitely many set weights w(t)(A) are affine functions with integer coefficients in t. The unique minimizer is M at0 and N at1. At a first transition from M there are at least two minimizing members; the transition parameter is an intersection of two different integer-affine functions and therefore is rational. Clearing its denominator makes all coordinate weights positive integers and preserves the tied minimum. For this weight the polynomial P has lowest nonzero coefficient at least2. Its leading coefficient is1: every proper subset of U has strictly smaller positive weight than U, and U belongs to F by union closure. After removing the power of x at the minimum exponent, the product of the moduli of the nonzero roots is the integer constant term, at least2. Thus at least one root has modulus greater than1.</p>
+<p>It follows that the every-weight property forces a unique inclusion-minimal member C. Every member A contains an inclusion-minimal member, obtained by descending in the finite subfamily of members contained in A. Thus C is contained in every member. Erasing C gives F’=<span>A:A in F</span>, a union-closed family containing empty with union U. Any nonzero nonnegative integer weight on Uextends by0 on C, and the partition polynomial is unchanged under the erasure. Consequently F’ has the every-weight property. Section3 identifies it with all unions of the blocks of a partition of U, proving the displayed form. When Uis empty the same conclusion has no optional block.</p>
+<p>Conversely, for a family in the displayed form and any nonnegative integer weights,</p>
+<p>P_w(x)=x^<span>w(C)</span> product_<span>j=1</span>^k (1+x^<span>w(B_j)</span>).</p>
+<p>Its roots are0 and roots of unity; constant factors at zero block weights introduce no roots. This proves the every-weight property.</p>
+<p>The binary-only test requires the empty-member hypothesis in Section3. The family <span><span>1</span>,<span>2</span>,<span>1,2</span></span> has binary-weight polynomial x+x^2+x^3, whose roots lie in the closed disc, but equal-weight polynomial2x+x^2 has root-2. This counterexample explicitly identifies the lost hypothesis.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check ((scope not given))</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

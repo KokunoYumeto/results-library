@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Total asphericity and exact abelian colimits Proof audit, obstruction calculations, and truncation tests | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-homotopy-categories/index.html">Homotopy theory and category theory</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 651. Total asphericity and exact abelian colimits Proof audit, obstruction calculations, and truncation tests</h2>
+<p class="meta">Area: <a href="../../p/q-area-homotopy-categories/index.html">Homotopy theory and category theory</a>. 46 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
+<section class="unit" id="e-totex-a-main-open"><h3>651.1 Conjecture (Open: Part A and R6 in this return)</h3><div class="stmt"><p>For a nonempty connected small <span class="math inline">\(A\)</span> satisfying Audit <a href="#A:R1" data-reference-type="ref" data-reference="A:R1">[A:R1]</a>, we have neither proved nor refuted exactness of <span class="math inline">\(\operatorname*{colim}_A:\mathbf{Ab}^A\to\mathbf{Ab}\)</span>. Equivalently, given common successors, we have not established a simultaneous augmentation-one integral equalizer of every finite family <span class="math inline">\(a_0,\ldots,a_k:p\to q\)</span>. The first unhandled cardinality of this finite family is three. It asks, with <span class="math inline">\(K_i=\ker(P_q\xrightarrow{a_i-a_0}P_p)\)</span>, whether
+<span class="math display">\[\operatorname{aug}(K_1\cap K_2)=\mathbb Z.\]</span>
+This is the precise unresolved implication in TOTASPH D.7; it is not labelled a literature-wide open problem.</p></div><details class="proof"><summary>Proof</summary><p>Pairs are covered by Audit <a href="#A:R4" data-reference-type="ref" data-reference="A:R4">[A:R4]</a>; weakly terminal shapes by Audit <a href="#A:R5" data-reference-type="ref" data-reference="A:R5">[A:R5]</a>; sifted total shapes by Theorem <a href="#D:sifted-total" data-reference-type="ref" data-reference="D:sifted-total">[D:sifted-total]</a>; and <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span> by Audit <a href="#A:R3" data-reference-type="ref" data-reference="A:R3">[A:R3]</a>. Any counterexample must therefore have infinitely many objects, no weakly terminal object, and fail siftedness. This strengthens the prompt’s initial allowance that a counterexample might be sifted. Part B proves the relation-presentation homology and the Tor quotient controlling this intersection; it does not identify their two different kernels. Part C computes second homology at a certified first stage, proves its survival through the entire second stage, and checks selected later attachments. These results do not establish persistence through the infinite construction. The free-resolution and reflection attempts are recorded in Obstructions <a href="#main:stable-open" data-reference-type="ref" data-reference="main:stable-open">[main:stable-open]</a> and <a href="#main:special-presheaves" data-reference-type="ref" data-reference="main:special-presheaves">[main:special-presheaves]</a>. No search on finite shapes is used to argue for the main implication.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-sifted-total">651.18</a>, <a href="../0651/index.html#e-totex-main-stable-open">651.29</a>, <a href="../0651/index.html#e-totex-main-special-presheaves">651.33</a>.</p></section>
+<section class="unit" id="e-totex-b-r7"><h3>651.2 Proposition (Proved: the formulas in R7)</h3><div class="stmt"><p>Assume that every finite set of objects in the component of <span class="math inline">\(q\)</span> has a
+common successor. Put
+<span class="math display">\[\begin{gathered}
+ K_i(x)=\{t\in P_q(x):t(a_i-a_0)=0\}\quad(i=1,2),\\
+ L=K_1\cap K_2,\qquad S=K_1+K_2,\qquad C=P_q/S.
+\end{gathered}\]</span>
+The triple has a simultaneous affine equalizer if and only if
+<span class="math inline">\(\epsilon(L)=\mathbb Z\)</span>. There is a canonical surjection
+<span class="math display">\[T_1(C)\longrightarrow
+ \frac{\epsilon(K_1)\cap\epsilon(K_2)}{\epsilon(L)}.\]</span>
+Consequently, if both pairs <span class="math inline">\((a_0,a_i)\)</span> admit affine equalizers, there is
+a surjection <span class="math inline">\(T_1(C)\twoheadrightarrow\mathbb Z/\epsilon(L)\)</span>.
+The latter hypothesis is necessary for this particular target: without
+it, the displayed intersection of augmentation ideals is the correct
+numerator.</p></div><details class="proof"><summary>Proof</summary><p>An affine equalizer is precisely an element <span class="math inline">\(t\in L(r)\)</span>, for some
+<span class="math inline">\(r\in A\)</span>, with <span class="math inline">\(\epsilon(t)=1\)</span>. Conversely, if <span class="math inline">\(1\)</span> is in the image of
+the indicated colimit map, it is a finite integral sum of augmentations
+of elements of various <span class="math inline">\(L(r_j)\)</span>. Choose a common successor <span class="math inline">\(r\)</span> and
+morphisms <span class="math inline">\(r_j\to r\)</span>. Their induced maps on <span class="math inline">\(L\)</span> preserve augmentation,
+so the same integral combination gives the required element of <span class="math inline">\(L(r)\)</span>.</p>
+<p>Since <span class="math inline">\(P_q\)</span> is projective and <span class="math inline">\(\operatorname{colim}P_q=\mathbb Z\)</span>, the
+sequence <span class="math inline">\(0\to S\to P_q\to C\to0\)</span> identifies <span class="math inline">\(T_1(C)\)</span> with
+<span class="math inline">\(\ker(\operatorname{colim}S\to\mathbb Z)\)</span>. Right exactness applied to
+<span class="math inline">\(0\to L\xrightarrow{t\mapsto(t,-t)}K_1\oplus K_2\to S\to0\)</span> says that
+every element of this kernel can be represented by <span class="math inline">\((u_1,u_2)\)</span> with
+<span class="math inline">\(u_i\in\operatorname{colim}K_i\)</span> and
+<span class="math inline">\(\epsilon(u_1)+\epsilon(u_2)=0\)</span>. Send it to
+<span class="math inline">\(\epsilon(u_1)\bmod\epsilon(L)\)</span>. Changing the lift changes this integer
+by an element of <span class="math inline">\(\epsilon(L)\)</span>, so the map is well-defined. Its image
+lies in <span class="math inline">\(\epsilon(K_1)\cap\epsilon(K_2)\)</span>, and every element of that
+intersection has lifts of opposite augmentations. This proves
+surjectivity.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Homological Algebra).</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row B.1)</li></ul></details></section>
+<section class="unit" id="e-totex-b-h3"><h3>651.3 Proposition (Proved: the three-arrow relation functor)</h3><div class="stmt"><p>Let <span class="math inline">\(H_3:A\to\mathrm{Set}\)</span> be the quotient of <span class="math inline">\(A(p,-)\)</span> by the equivalence
+relation generated by <span class="math inline">\(ca_0\sim ca_1\sim ca_2\)</span>, for all objects <span class="math inline">\(x\)</span> and
+morphisms <span class="math inline">\(c:q\to x\)</span>. Put
+<span class="math display">\[d:P_q\oplus P_q\longrightarrow P_p,
+ \qquad d(t_1,t_2)=t_1(a_1-a_0)+t_2(a_2-a_0),\qquad K=\ker d.\]</span>
+There are natural isomorphisms
+<span class="math display">\[\begin{align*}
+ H_1(B\operatorname{El}_A(H_3);\mathbb Z)
+   &amp;\cong\mathbb Z^2/\operatorname{im}
+       (\operatorname{colim}K\xrightarrow{\epsilon^2}\mathbb Z^2),\\
+ H_2(B\operatorname{El}_A(H_3);\mathbb Z)
+   &amp;\cong\ker(\operatorname{colim}K\xrightarrow{\epsilon^2}\mathbb Z^2),\\
+ H_j(B\operatorname{El}_A(H_3);\mathbb Z)
+   &amp;\cong T_{j-2}(K)\qquad(j\geq3).
+\end{align*}\]</span>
+In particular, the two formulas anticipated in B.1 are correct. The
+<span class="math inline">\(K\)</span> in these formulas is a kernel in <span class="math inline">\(P_q^2\)</span>; it is not the intersection
+<span class="math inline">\(K_1\cap K_2\)</span> in <span class="math inline">\(P_q\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Applying the free-abelian-group functor to the specified set quotient
+gives an exact sequence
+<span class="math inline">\(P_q^2\xrightarrow{d}P_p\to\mathbb Z[H_3]\to0\)</span>:
+its kernel is generated by the elementary differences defining the
+equivalence relation. Put <span class="math inline">\(J=\operatorname{im}d\)</span>. From
+<span class="math inline">\(0\to J\to P_p\to\mathbb Z[H_3]\to0\)</span> we obtain
+<span class="math inline">\(T_1(\mathbb Z[H_3])=\ker(\operatorname{colim}J\to\mathbb Z)\)</span> and
+<span class="math inline">\(T_j(\mathbb Z[H_3])=T_{j-1}(J)\)</span> for <span class="math inline">\(j\geq2\)</span>.
+The map <span class="math inline">\(\operatorname{colim}J\to\mathbb Z\)</span> is zero: the surjection
+<span class="math inline">\(\mathbb Z^2=\operatorname{colim}P_q^2\to\operatorname{colim}J\)</span>
+followed by this map is <span class="math inline">\(\operatorname{colim}d=0\)</span>. The sequence
+<span class="math inline">\(0\to K\to P_q^2\to J\to0\)</span> now gives the first two formulas and
+<span class="math inline">\(T_{j-1}(J)=T_{j-2}(K)\)</span> for <span class="math inline">\(j\geq3\)</span>.
+Finally, the normalized simplicial replacement for <span class="math inline">\(\mathbb Z[H_3]\)</span>
+is the integral nerve chain complex of <span class="math inline">\(\operatorname{El}_A(H_3)\)</span>:
+a generator <span class="math inline">\((a_0\to\cdots\to a_n,h\in H_3(a_0))\)</span> is exactly an
+<span class="math inline">\(n\)</span>-simplex of that nerve. This proves the asserted identification with
+homology, including its naturality.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover P_p,P_q,the augmented representable-module convention and the derived-colimit functors T_i,including all differential signs.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row B.2)</li></ul></details></section>
+<section class="unit" id="e-totex-b-presentation"><h3>651.4 Proposition (Proved: the presentation-graph formula in R7)</h3><div class="stmt"><p>Let <span class="math inline">\(\Omega\)</span> be a directed graph, let <span class="math inline">\(p_v\in A\)</span> for its vertices,
+and for every edge <span class="math inline">\(e:v\to w\)</span> choose an object <span class="math inline">\(q_e\)</span> and morphisms
+<span class="math inline">\(\alpha_e:p_v\to q_e\)</span> and <span class="math inline">\(\beta_e:p_w\to q_e\)</span>.
+Present <span class="math inline">\(H\)</span> as the quotient of <span class="math inline">\(\coprod_v A(p_v,-)\)</span> by the relations
+<span class="math inline">\((v,c\alpha_e)\sim(w,c\beta_e)\)</span>, for <span class="math inline">\(c:q_e\to x\)</span>.
+Let <span class="math inline">\(P_0=\bigoplus_vP_{p_v}\)</span>, <span class="math inline">\(P_1=\bigoplus_eP_{q_e}\)</span>,
+and let <span class="math inline">\(d:P_1\to P_0\)</span> send <span class="math inline">\(c\)</span> in summand <span class="math inline">\(e\)</span> to
+<span class="math inline">\((v,c\alpha_e)-(w,c\beta_e)\)</span>. Put <span class="math inline">\(K=\ker d\)</span> and let
+<span class="math inline">\(\partial_\Omega:\mathbb Z^{(E)}\to\mathbb Z^{(V)}\)</span> send <span class="math inline">\(e\)</span> to <span class="math inline">\(v-w\)</span>.
+Then
+<span class="math display">\[H_1(B\operatorname{El}_A H;\mathbb Z)
+  \cong\ker(\partial_\Omega)/
+       \operatorname{im}(\operatorname{colim}K\to\mathbb Z^{(E)}).\]</span>
+Thus the cycles of the presentation graph are divided by the
+augmentations of the syzygies, exactly as claimed in R7.</p></div><details class="proof"><summary>Proof</summary><p>The free abelian presentation is <span class="math inline">\(P_1\to P_0\to\mathbb Z[H]\to0\)</span>.
+Writing <span class="math inline">\(J=\operatorname{im}d\)</span>, the two short exact sequences with
+<span class="math inline">\(J\)</span> give
+<span class="math inline">\(\operatorname{colim}J=\mathbb Z^{(E)}/\operatorname{im}(\operatorname{colim}K)\)</span>
+and
+<span class="math inline">\(T_1(\mathbb Z[H])=\ker(\operatorname{colim}J\to\mathbb Z^{(V)})\)</span>.
+The induced map before quotienting is precisely <span class="math inline">\(\partial_\Omega\)</span>.
+This proves the formula. Coproducts of the representables are
+projective, so the argument also permits arbitrary small presentations.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover P_p and the kernel-to-augmentation map,including the convention on the possibly infinite presentation graph.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row B.3)</li></ul></details></section>
+<section class="unit" id="e-totex-b-finite-graph"><h3>651.5 Proposition (Proved: a finite relation graph)</h3><div class="stmt"><p>Fix morphisms <span class="math inline">\(a_v:p\to q\)</span>, indexed by the vertices of a finite graph
+<span class="math inline">\(\Gamma\)</span>, choose an orientation of its edge set <span class="math inline">\(E\)</span>, and impose the
+relations <span class="math inline">\(ca_{s(e)}\sim ca_{t(e)}\)</span> for <span class="math inline">\(e\in E\)</span> and <span class="math inline">\(c:q\to x\)</span>.
+Let <span class="math inline">\(H_\Gamma\)</span> be the resulting quotient and set
+<span class="math display">\[d_\Gamma:P_q^{E}\to P_p,\qquad
+ (t_e)\longmapsto\sum_{e\in E}t_e(a_{t(e)}-a_{s(e)}),
+ \qquad K_\Gamma=\ker d_\Gamma.\]</span>
+Then
+<span class="math display">\[\begin{align*}
+ H_1(B\operatorname{El}H_\Gamma)
+ &amp;=\operatorname{coker}(\operatorname{colim}K_\Gamma\to\mathbb Z^E),\\
+ H_2(B\operatorname{El}H_\Gamma)
+ &amp;=\ker(\operatorname{colim}K_\Gamma\to\mathbb Z^E),\\
+ H_3(B\operatorname{El}H_\Gamma)&amp;=T_1(K_\Gamma).
+\end{align*}\]</span>
+All groups are integral. The first vanishing says that the augmentations
+of relation syzygies span the relation lattice <span class="math inline">\(\mathbb Z^E\)</span>; the second
+says that every zero-augmentation syzygy class vanishes in the colimit;
+the third says that the bar <span class="math inline">\(1\)</span>-cycles with coefficients in the syzygy
+functor are boundaries. These are progressively stronger coherence
+conditions, not three restatements of simultaneous affine equalization.</p></div><details class="proof"><summary>Proof</summary><p>The previous proof applies verbatim to <span class="math inline">\(d_\Gamma\)</span>. Graph cycles give
+pointwise syzygies: a signed cycle <span class="math inline">\(z\in\mathbb Z^E\)</span> gives
+<span class="math inline">\(P_q\to K_\Gamma\)</span>, <span class="math inline">\(t\mapsto(tz_e)_e\)</span>. Hence one may replace
+<span class="math inline">\(\Gamma\)</span> by any spanning forest without changing <span class="math inline">\(H_\Gamma\)</span>; with that
+replacement the redundant cycle relations have been removed explicitly.
+For the third interpretation, a <span class="math inline">\(1\)</span>-chain is a finite sum of symbols
+<span class="math inline">\((f:x\to y,k\in K_\Gamma(x))\)</span>, with boundary
+<span class="math inline">\((y,K_\Gamma(f)k)-(x,k)\)</span>. Its vanishing in <span class="math inline">\(T_1(K_\Gamma)\)</span> means it is a
+sum of boundaries of the corresponding symbols for composable pairs.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover those P_p and T_i definitions and the map from the kernel colimit to Z^E; retain the displayed finite relation graph exactly.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row B.4)</li></ul></details></section>
+<section class="unit" id="e-totex-b-h1"><h3>651.6 Proposition (Proved: the $H_1$ assertion in R7)</h3><div class="stmt"><p>Suppose that <span class="math inline">\(A\)</span> has quasi-filtered components, in the equivalent
+form consisting of completion of every span to a commutative square
+and existence of an integral affine equalizer for every parallel pair.
+For every covariant <span class="math inline">\(H:A\to\mathrm{Set}\)</span>, every component of
+<span class="math inline">\(\operatorname{El}_A(H)\)</span> has <span class="math inline">\(H_1(-;\mathbb Z)=0\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Write <span class="math inline">\(E=\operatorname{El}_A(H)\)</span>. Squares in <span class="math inline">\(A\)</span> lift to squares in
+<span class="math inline">\(E\)</span> because their two composites have the same image of the initial
+element. Thus each component of <span class="math inline">\(E\)</span> has common successors, by shortening
+finite zigzags using these squares. Consider a parallel pair
+<span class="math inline">\(a,b:(p,h)\rightrightarrows(q,k)\)</span> in <span class="math inline">\(E\)</span>. Take an affine equalizer
+<span class="math inline">\(t=\sum_c n_c c\in\mathbb Z[A(q,r)]\)</span> in <span class="math inline">\(A\)</span>. Partition its terms by
+<span class="math inline">\(z=H(c)k\in H(r)\)</span>, writing <span class="math inline">\(t=\sum_z t_z\)</span>. The equality <span class="math inline">\(ta=tb\)</span>
+implies <span class="math inline">\(t_za=t_zb\)</span> separately for each <span class="math inline">\(z\)</span>: equality between two basis
+composites <span class="math inline">\(ca=c&#39;b\)</span> implies <span class="math inline">\(H(c)k=H(c&#39;)k\)</span>. The finitely many
+<span class="math inline">\((r,z)\)</span> occurring in this partition have a common successor <span class="math inline">\((s,w)\)</span>
+in <span class="math inline">\(E\)</span>. Choose morphisms <span class="math inline">\(g_z:(r,z)\to(s,w)\)</span>. Then
+<span class="math inline">\(\sum_zg_zt_z\)</span> is an affine equalizer of <span class="math inline">\(a,b\)</span> in the integral
+linearization of <span class="math inline">\(E\)</span> and has augmentation one.</p>
+<p>It remains to show that these two properties kill <span class="math inline">\(H_1\)</span>. Every loop
+in <span class="math inline">\(BE\)</span> can be represented by a finite edge path. We verify the fraction reduction by induction on the length of that path. Maintain a representative <span class="math inline">\(x\to r\leftarrow y\)</span> for the path from its initial vertex <span class="math inline">\(x\)</span> to its current vertex <span class="math inline">\(y\)</span>. Appending a backward edge <span class="math inline">\(z\to y\)</span> composes the right leg. Appending a forward edge <span class="math inline">\(y\to z\)</span> uses a commutative square on the span <span class="math inline">\(y\to r\)</span>, <span class="math inline">\(y\to z\)</span> and postcomposes the left leg. Each replacement is an edge-path homotopy given by nerve triangles. A closed path therefore becomes a parallel pair <span class="math inline">\(a,b:x\to r\)</span>. If
+<span class="math inline">\(\sum_i n_i c_i\)</span> is an affine equalizer, the nerve chain formula gives
+<span class="math display">\[\sum_i n_i\bigl(\partial[a,c_i]-\partial[b,c_i]\bigr)
+ = [a]-[b]-\sum_i n_i[c_i a]+\sum_i n_i[c_i b]=[a]-[b].\]</span>
+Thus every loop class is an integral boundary. This confirms the
+claimed implication from quasi-filteredness without replacing a
+permutation coefficient functor by an arbitrary abelian coefficient
+functor.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Special case of <a href="../0651/index.html#e-totex-b-simply-connected">651.7</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row B.5)</li></ul></details></section>
+<section class="unit" id="e-totex-b-simply-connected"><h3>651.7 Corollary (Proved: the first possible extra obstruction is in degree two)</h3><div class="stmt"><p>Under the quasi-filtered hypothesis of Proposition <a href="#B:H1" data-reference-type="ref" data-reference="B:H1">[B:H1]</a>, every component of every <span class="math inline">\(\operatorname{El}_AH\)</span> is simply connected. Consequently, beyond quasi-filteredness the first homological condition required by totality is vanishing of <span class="math inline">\(H_2\)</span> for all these components.</p></div><details class="proof"><summary>Proof</summary><p>Let <span class="math inline">\(E\)</span> be such a component. If <span class="math inline">\(\pi_1(BE)\)</span> contains a nonidentity element, its generated cyclic subgroup <span class="math inline">\(C\)</span> defines a connected covering of <span class="math inline">\(BE\)</span>. That covering is the nerve of the category of elements of a bijective-transition action on <span class="math inline">\(E\)</span>, using path transport in <span class="math inline">\(\Pi E\)</span>. Flatten this action to an action on <span class="math inline">\(A\)</span> by the explicit dependent-sum construction in Audit <a href="#A:R1" data-reference-type="ref" data-reference="A:R1">[A:R1]</a>. Proposition <a href="#B:H1" data-reference-type="ref" data-reference="B:H1">[B:H1]</a> forces the cover’s first homology to vanish, whereas it is the abelianization of <span class="math inline">\(C\)</span>, namely the nonzero cyclic group <span class="math inline">\(C\)</span>. This is impossible. This conclusion asserts the first necessary further degree; it does not assert that degree-two vanishing alone suffices for totality.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-b-h1">651.6</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on all objects, hypotheses, maps and conclusions in the complete representative statement. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row B.6)</li></ul></details></section>
+<section class="unit" id="e-totex-b-triple-open"><h3>651.8 Conjecture (Open: the precise remaining triple implication)</h3><div class="stmt"><p>Even after <span class="math inline">\(H_j(B\operatorname{El}H)=0\)</span> for every set-valued <span class="math inline">\(H\)</span> and every
+<span class="math inline">\(j&gt;0\)</span>, the computations above do not prove
+<span class="math inline">\(\epsilon(K_1\cap K_2)=\mathbb Z\)</span>. For <span class="math inline">\(H_3\)</span> they only give an
+isomorphism <span class="math inline">\(\operatorname{colim}K\cong\mathbb Z^2\)</span> and
+<span class="math inline">\(T_i(K)=0\)</span> for <span class="math inline">\(i&gt;0\)</span>. The unproved bridge is a surjection from groups
+known to vanish by these permutation tests to
+<span class="math inline">\(\mathbb Z/\epsilon(K_1\cap K_2)\)</span>, or an independent construction of an
+augmentation-one element of the intersection. R7 provides the
+surjection from <span class="math inline">\(T_1(P_q/(K_1+K_2))\)</span>, whose coefficient functor has not
+been shown to be a permutation functor or an acyclic object for
+<span class="math inline">\(\operatorname{colim}_A\)</span>. Applying totality to categories of elements
+supplies additional permutation tests but does not identify this
+coefficient functor. The smallest unresolved instance is therefore
+three ordinary parallel arrows, not a longer finite family.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-totex-c-source-defect"><h3>651.9 Proposition (Refuted and repaired: the restriction assertion in B.6)</h3><div class="stmt"><p>Let <span class="math inline">\(f,g:\{*\}\to\{0,1\}\)</span> send <span class="math inline">\(*\)</span> to <span class="math inline">\(0,1\)</span>, respectively.
+Restrict <span class="math inline">\(\beta_i^3\)</span> to <span class="math inline">\(\{0,1\}\)</span>, using any <span class="math inline">\(k\geq3\)</span>.
+Then <span class="math inline">\(\beta_{4k}^3(0)=\beta_0^3(0)=0\)</span> and
+<span class="math inline">\(\beta_{4k}^3(1)=\beta_0^3(1)=1\)</span>.
+Consequently the two adjacent image sets have intersection of cardinality
+two, whereas the image of either composite with <span class="math inline">\(f\)</span> or <span class="math inline">\(g\)</span> has
+cardinality one. This contradicts property (11).</p>
+<p>A repair is to decompose the graph with edges <span class="math inline">\(f(x)\to g(x)\)</span> into its
+nontrivial directed paths, and use <span class="math inline">\(\beta_i^{n_j}\)</span> on a path with its
+actual number <span class="math inline">\(n_j\)</span> of vertices, with one common <span class="math inline">\(k\geq\max_j n_j\)</span>.
+Fixed points remain common to all copies, and points outside the images
+of <span class="math inline">\(f,g\)</span> have separate copies for each <span class="math inline">\(i\)</span>. With
+<span class="math inline">\(n\geq\max_j n_j\)</span>, the repaired maps satisfy (9), (10), and (11), with
+<span class="math inline">\(n\)</span> as the bound in (10).</p></div><details class="proof"><summary>Proof</summary><p>The counterexample is substitution in the displayed formula.
+For the repair, the path coordinates of an overlap
+<span class="math inline">\(\beta_i^{n_j}(x)=\beta_\ell^{n_j}(y)\)</span> have displacement determined by
+<span class="math inline">\(i,\ell,k\)</span> independently of <span class="math inline">\(n_j\)</span>. For <span class="math inline">\(i&lt;\ell\)</span>, the four possible
+values of <span class="math inline">\(x-y\)</span> are
+<span class="math display">\[\ell-i,\quad i-\ell,\quad 4k-i-\ell,
+ \quad 4k+1-i-\ell.\]</span>
+The first value occurs when <span class="math inline">\(i&lt;\ell\leq2k\)</span>, and the second when
+<span class="math inline">\(2k&lt;i&lt;\ell\)</span>. In the remaining case <span class="math inline">\(i\leq2k&lt;\ell\)</span>, the third can occur
+only for <span class="math inline">\(i\leq n_j-2\)</span> and <span class="math inline">\(\ell\geq4k-n_j+2\)</span>; the fourth can occur only
+for <span class="math inline">\(i\geq2k-n_j+2\)</span> and <span class="math inline">\(\ell\leq2k+n_j-1\)</span>.
+These regions are disjoint even as <span class="math inline">\(n_j\)</span> varies, since
+<span class="math inline">\(k\geq\max_j n_j\)</span>. The displayed cases (c),(d) of the lemma on
+p. 378 print a plus sign before the second index; direct substitution
+requires the minus signs above. The proof of case (c) itself prints
+<span class="math inline">\(4k-(i+\ell)\)</span>, confirming that sign correction.
+This proves (9). Here is an explicit interval verification of (10).
+For a path with <span class="math inline">\(m=n_j\geq2\)</span> vertices, put
+<span class="math inline">\(I_t=\{i:t\in\beta_i^m(\underline m)\}\)</span>, for <span class="math inline">\(0\leq t\leq4k\)</span>.
+Solving the four inequalities in the displayed formula gives
+<span class="math display">\[\begin{array}{c|c}
+\text{range of }t&amp;I_t\\\hline
+0\leq t\leq m-2&amp;[4k-t,4k]\cup[0,t]\\
+m-1\leq t\leq2k&amp;[t-m+1,t]\\
+2k+1\leq t\leq4k-m+1&amp;[6k-m+2-t,6k+1-t]\\
+4k-m+2\leq t\leq4k&amp;[t-2k,6k+1-t].
+\end{array}\]</span>
+Each is a cyclic interval of indices, of cardinality at most <span class="math inline">\(2m-2\)</span>
+(or cardinality <span class="math inline">\(m\)</span> in the two middle ranges, also at most <span class="math inline">\(2m-2\)</span>).
+Suppose <span class="math inline">\(r\)</span> and <span class="math inline">\(r+d\)</span> belong to such an interval, where
+<span class="math inline">\(1\leq d\leq s-2n\)</span>. The counterclockwise arc between them has at least
+<span class="math inline">\(2n\)</span> edges, too many to fit in an interval with at most <span class="math inline">\(2m-2\leq2n-2\)</span>
+vertices. Hence the clockwise arc lies in the interval and contains
+<span class="math inline">\(r+1\)</span>. This proves the forward inclusion of (10); reversing the
+indices proves the backward inclusion. The index set of a fixed point
+is all of <span class="math inline">\(\mathbb Z/s\)</span>, and that of a private point is a singleton, so
+they satisfy the same assertion. No restriction argument is needed.
+For consecutive indices the overlap displacement is <span class="math inline">\(1\)</span> in the first
+half, <span class="math inline">\(-1\)</span> in the second half, and <span class="math inline">\(0\)</span> at either junction. More explicitly,
+the overlap is the image under <span class="math inline">\(\beta_i^m\)</span> of <span class="math inline">\(\{1,\ldots,m-1\}\)</span> for
+<span class="math inline">\(i\leq2k\)</span>, and of <span class="math inline">\(\{0,\ldots,m-2\}\)</span> for <span class="math inline">\(i&gt;2k\)</span> (with cyclic
+successor at <span class="math inline">\(4k\)</span>). Thus it is exactly the image of the <span class="math inline">\(m-1\)</span>
+source vertices of the corresponding one of <span class="math inline">\(f,g\)</span>. All paths have the same
+neighbour pattern: with <span class="math inline">\(f\)</span> the lower coordinate and <span class="math inline">\(g\)</span> the higher,
+<span class="math display">\[\alpha_i g=\alpha_{i+1}f (i&lt;2k),\qquad
+ \alpha_{2k}g=\alpha_{2k+1}g,\qquad
+ \alpha_i f=\alpha_{i+1}g (2k&lt;i&lt;4k),\qquad
+ \alpha_{4k}f=\alpha_0f.\]</span>
+The signed count is <span class="math inline">\(2k-(2k-1)=1\)</span>, so this is a quasi-filter in the
+precise sense of A.2. Fixed points contribute the same set to both
+sides of (11), and private points contribute no intersection. This
+proves (11). The finite program checks all three properties for every
+quasi-filter used below, in addition to checking injectivity, composition
+closure, and all nerve boundary identities.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row C.1)</li></ul></details></section>
+<section class="unit" id="e-totex-c-first-stage"><h3>651.10 Proposition (Proved and machine-checked: the first repaired stage)</h3><div class="stmt"><p>For <span class="math inline">\(H=h_V/(cv_1\sim cv_2)\)</span>, the above <span class="math inline">\(K_1\)</span> has
+<span class="math display">\[H_j(B\operatorname{El}_{K_1}H;\mathbb Z)=
+ \begin{cases}\mathbb Z,&amp;j=0,2,\\0,&amp;j=1\text{ or }j\geq3.\end{cases}\]</span>
+For <span class="math inline">\(H_3=h_V/(cv_1\sim cv_2\sim cv_3)\)</span> it has <span class="math inline">\(H_0=\mathbb Z\)</span>,
+<span class="math inline">\(H_1=0\)</span>, <span class="math inline">\(H_2=\mathbb Z^4\)</span>, and no higher homology.</p></div><details class="proof"><summary>Proof</summary><p>For the first functor, the old category of elements has one circle,
+formed by <span class="math inline">\(v_1,v_2\)</span>, and one additional leaf from <span class="math inline">\(v_3\)</span>.
+For any newly added target <span class="math inline">\(Z\)</span>, describe the attachment links by the
+graph with vertices <span class="math inline">\(K_1(V,Z)\)</span> and one edge for each
+<span class="math inline">\(c\in K_1(W,Z)\)</span> joining <span class="math inline">\(cv_1\)</span> to <span class="math inline">\(cv_2\)</span>.
+Subdividing these edges and adding the <span class="math inline">\(cv_3\)</span> leaves gives precisely
+the old comma categories over the new elements of <span class="math inline">\(H(Z)\)</span>.
+Their components are the components of this graph.
+For the quasi-filters of <span class="math inline">\((v_1,v_2)\)</span> and <span class="math inline">\((v_2,v_1)\)</span> the graph has
+exactly one circular component; its map to the old circle has degree
+<span class="math inline">\(1\)</span> or <span class="math inline">\(-1\)</span>. All other quasi-filter links and all sum links are forests.
+The attachment exact sequence therefore identifies <span class="math inline">\(H_2\)</span> with the
+kernel of a surjection <span class="math inline">\(\mathbb Z^2\to\mathbb Z\)</span> whose two coefficients
+are units. This kernel is <span class="math inline">\(\mathbb Z\)</span>, and <span class="math inline">\(H_1=0\)</span>.
+All links are graphs, so no higher homology occurs.</p>
+<p>For <span class="math inline">\(H_3\)</span>, replace each triple <span class="math inline">\((cv_1,cv_2,cv_3)\)</span> by a three-legged star.
+Each of the six distinct ordered pairs contributes one circular link;
+equal pairs and sums contribute forests. The map from these six
+circles to the two generators of the old <span class="math inline">\(H_1\)</span> is the incidence map
+of the six oriented edges on three vertices, after fixing one vertex
+as origin. It is surjective with kernel free of rank four.</p>
+<p>The integer calculation independently constructs all elements,
+arrows, and nondegenerate nerve simplices. The category has seventeen
+objects and <span class="math inline">\(1263\)</span> arrows including identities. The nerve simplex
+counts for <span class="math inline">\(H\)</span> are <span class="math inline">\((428,1656,1230)\)</span>; for <span class="math inline">\(H_3\)</span> they are
+<span class="math inline">\((21,1246,1230)\)</span>. Elementary chain contractions using unit entries
+reduce both integral complexes to zero-differential free complexes
+of the asserted ranks. A nonunit residual would be reported rather
+than discarded. The program also checks <span class="math inline">\(d^2=0\)</span> before reduction;
+the <span class="math inline">\(H_3\)</span> calculation was independently checked by sparse Gaussian
+elimination over <span class="math inline">\(\mathbb F_{101}\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover K_1 and its action tables; the homology groups alone do not specify the claimed machine-checked finite category.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row C.2)</li></ul></details></section>
+<section class="unit" id="e-totex-c-k2-injective"><h3>651.11 Proposition (Proved: the first class survives the entire second stage)</h3><div class="stmt"><p>With the above choices at stage one, the map
+<span class="math display">\[H_2(B\operatorname{El}_{K_1}H;\mathbb Z)
+ \longrightarrow H_2(B\operatorname{El}_{K_2}H;\mathbb Z)\]</span>
+is injective for every second stage formed from this repaired <span class="math inline">\(K_1\)</span>
+by fresh quasi-filter targets as in Part B.9 and disjoint sums. In
+particular, it is injective for the repaired C.1 continuation.</p></div><details class="proof"><summary>Proof</summary><p>For each old object <span class="math inline">\(T\in K_1\)</span>, let <span class="math inline">\(D_T\subseteq K_1\)</span> be the full
+subcategory on the objects <span class="math inline">\(X\)</span> for which <span class="math inline">\(K_1(X,T)\ne\varnothing\)</span>.
+The first-stage proof shows
+<span class="math inline">\(H_2(B\operatorname{El}_{D_T}(H|_{D_T});\mathbb Z)=0\)</span> for every <span class="math inline">\(T\)</span>:
+there is at most one first-stage maximal object in <span class="math inline">\(D_T\)</span>; if its link
+contains a circle, that one circle maps with unit degree to the old
+circle. Otherwise its links are forests. The cases <span class="math inline">\(T=V,W\)</span> and the
+sum targets have zero <span class="math inline">\(H_2\)</span> by the same graph description.</p>
+<p>Consider a new quasi-filter target for <span class="math inline">\(f,g:S\to T\)</span> in <span class="math inline">\(K_1\)</span>.
+Every arrow from an old object to this target factors through one of
+the maps <span class="math inline">\(\alpha_i:T\to Z\)</span>. Therefore each old comma link projects
+into <span class="math inline">\(\operatorname{El}_{D_T}(H|_{D_T})\)</span>, and its map on <span class="math inline">\(H_2\)</span> into the
+old category of elements is zero. For a new disjoint-union target
+<span class="math inline">\(T_1\amalg T_2\)</span>, the quotient presentation gives
+<span class="math inline">\(H(T_1\amalg T_2)=H(T_1)\amalg H(T_2)\)</span>. An attachment link for one
+new element lies wholly over one summand, so its map likewise factors
+through a <span class="math inline">\(D_{T_i}\)</span>. Distinct new targets have no nonidentity arrows
+between them. Thus the relative attachment exact sequence, with a
+direct sum over all their elements, has zero incoming map to the old
+<span class="math inline">\(H_2\)</span>. The desired injection follows.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover the above stage-one choices,repaired K_1 and all allowed second-stage attachments; the named construction is absent.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row C.3)</li></ul></details></section>
+<section class="unit" id="e-totex-c-substages"><h3>651.12 Proposition (Proved and machine-checked: selected later substages)</h3><div class="stmt"><p>Two selected attachments in the repaired construction preserve the first-stage <span class="math inline">\(H_2\)</span> class, with the integral and relative homology specified below. In the general Part B variant, an explicit second-stage attachment instead gives a surjection <span class="math inline">\(\mathbb Z^3\to\mathbb Z^2\)</span> on <span class="math inline">\(H_2\)</span> with kernel <span class="math inline">\(\mathbb Z\)</span>. No calculation enumerates a full later stage.</p></div><details class="proof"><summary>Proof</summary><p>One selected second-stage attachment was computed in full as an additional check. Choose the lexicographically first two function
+tuples <span class="math inline">\(W\to Q_{(v_1,v_2)}\)</span> in the explicitly tagged model and add their
+repaired quasi-filter with <span class="math inline">\(n=3\)</span>, <span class="math inline">\(s=153\)</span>. This is allowed with
+<span class="math inline">\(a_2=128/85\)</span>, since <span class="math inline">\((1-a_2/a_1)^{-1}=17=153/9\)</span>.
+The resulting substage has eighteen objects, <span class="math inline">\(21461\)</span> arrows, and nerve
+simplex counts <span class="math inline">\((7161,35470,48966,20655)\)</span>.
+Its integral homology ranks are <span class="math inline">\((1,0,1,0)\)</span>, and its relative homology
+against <span class="math inline">\(K_1\)</span> vanishes in every degree. This is a single substage of
+<span class="math inline">\(K_2\)</span>, not the full <span class="math inline">\(K_2\)</span>.</p>
+<p>A further critical substage was computed. At stage two, add only the
+sum <span class="math inline">\(Q_{(v_1,v_2)}\amalg Q_{(v_2,v_1)}\)</span>; at stage three, add a
+quasi-filter of the first <span class="math inline">\(W\)</span>-map into each summand, with <span class="math inline">\(n=3\)</span>, <span class="math inline">\(s=297\)</span>.
+This is compatible with C.1 after choosing
+<span class="math inline">\(a_2=(8/5)(64/65)\)</span> and <span class="math inline">\(a_3=a_2(32/33)\)</span>, both above <span class="math inline">\(3/2\)</span>;
+these parameters describe a different allowed continuation from the
+selected <span class="math inline">\(s=153\)</span> substage. The nineteen-object category has <span class="math inline">\(81430\)</span>
+arrows and nerve simplex counts
+<span class="math inline">\((27250,162191,322323,267570,80190)\)</span>.
+Its integral homology ranks remain <span class="math inline">\((1,0,1,0,0)\)</span>, and the relative
+homology of the last attachment vanishes. This verifies persistence
+for this one critical attachment only; it does not establish persistence
+through the full third stage.</p>
+<p>The common-<span class="math inline">\(n\)</span> calculation also supplies a computation for the more
+general construction of Part B. Its failure of (11) disqualifies its
+use in the intended C.1 argument, but not in B.9.
+Lemma B.7 (pp. 380–381) requires only the old bounded-chain property
+(4), the quasi-filter identities, property (9), and a fresh target;
+B.8 (p. 382) treats the disjoint sums, and B.9 (pp. 383–384)
+invokes precisely these hypotheses. The initial <span class="math inline">\(K_0\)</span> satisfies (4):
+every nonidentity partial bijection arising from a morphism chain
+factors through the singleton <span class="math inline">\(V\)</span>, so its non-diagonal graph has at
+most one edge. The program verifies injectivity, the signed neighbour
+identities with total signed count one, and (9) for every common-<span class="math inline">\(n\)</span>
+attachment. Each new target is fresh, its incoming arrows are exactly
+the composites <span class="math inline">\(\alpha_i p\)</span>, and the old category remains full.
+Thus induction using B.7 and B.8 certifies these finite stages as
+valid Part B substages.</p>
+<p>For this general variant the computed first stage has <span class="math inline">\(17\)</span> objects,
+<span class="math inline">\(1257\)</span> arrows, nerve counts <span class="math inline">\((424,1650,1230)\)</span>, and <span class="math inline">\(H_2=\mathbb Z^3\)</span>.
+The selected second-stage attachment gives <span class="math inline">\(18\)</span> objects, <span class="math inline">\(21301\)</span>
+arrows, nerve counts <span class="math inline">\((7156,35309,48810,20655)\)</span>, <span class="math inline">\(H_2=\mathbb Z^2\)</span>,
+and <span class="math inline">\(H_3=\mathbb Z\)</span>. Its relative homology is <span class="math inline">\(\mathbb Z^2\)</span> in degree three
+and zero otherwise. Proposition <a href="#C:attachments" data-reference-type="ref" data-reference="C:attachments">[C:attachments]</a> therefore makes
+the old-to-new <span class="math inline">\(H_2\)</span> map surjective with an infinite cyclic kernel.
+Persistence of every created degree-two class is thus false for the
+general Part B construction. The twelve first-stage and fourteen
+cumulative failures of (11) are retained in the output, so this
+calculation cannot be confused with a repaired C.1 certificate.
+The triple quotient on this general first stage has <span class="math inline">\(H_2=\mathbb Z^{10}\)</span>.</p>
+<p>By contrast, Proposition <a href="#C:K2-injective" data-reference-type="ref" data-reference="C:K2-injective">[C:K2-injective]</a> applies to arbitrary
+Part B second-stage quasi-filters over our repaired first stage:
+its proof uses only vanishing of <span class="math inline">\(H_2\)</span> on old down-sets,
+factorization through the old range, and separation of sum links.
+Those down-set hypotheses do not hold automatically for an arbitrary
+first stage. No statement about totality of an infinite general
+completion follows from these finite results.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-c-k2-injective">651.11</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row C.4)</li></ul></details></section>
+<section class="unit" id="e-totex-c-open"><h3>651.13 Conjecture (Open: persistence in the infinite construction)</h3><div class="stmt"><p>The smallest undecided persistence question for these fixed choices is
+whether the generator of <span class="math inline">\(H_2(B\operatorname{El}_{K_1}H)\)</span> survives the
+map into <span class="math inline">\(K_3\)</span>, and then into the increasing union. At stage two a
+sum of the two distinct circular-link targets has an old down-set
+already containing both disks, so the zero-<span class="math inline">\(H_2\)</span> factorization used
+above no longer applies automatically. More generally, exact
+non-totality requires a class which survives every finite stage:
+filtered unions commute with integral nerve homology, so
+<span class="math display">\[H_2(B\operatorname{El}_{K^*}H;\mathbb Z)
+   =\operatorname{colim}_m
+        H_2(B\operatorname{El}_{K_m}(H|_{K_m});\mathbb Z).\]</span>
+A nonzero group at one or two finite stages is insufficient.
+The component checker exhausts all <span class="math inline">\(1263\)</span> arrows and <span class="math inline">\(91783\)</span> ordered parallel pairs of <span class="math inline">\(K_1\)</span>: all induced <span class="math inline">\(H\)</span>-maps are injective, and no induced pair graph on its <span class="math inline">\(H\)</span>-components has a nontrivial directed cycle. These are finite observations, not an induction. In our fresh-target convention the full <span class="math inline">\(K_2\)</span> has <span class="math inline">\(17+91783+17^2=92089\)</span> objects, before counting its arrows and simplices. The full rank of <span class="math inline">\(H_2\)</span> at <span class="math inline">\(K_2\)</span> was not enumerated; the calculation and
+the injection theorem establish a nonzero subgroup from stage one.
+No universal acyclicity claim for <span class="math inline">\(K^*\)</span> is made.</p>
+<p>For the general Part B variant, the smallest uncomputed complete stage
+is the full second stage following the explicit common-<span class="math inline">\(n\)</span> first stage.
+To specify this instance, retain the computed <span class="math inline">\(s=153\)</span> attachment;
+for every remaining ordered parallel pair choose the least odd <span class="math inline">\(n\)</span>
+at least three and at least the largest number of vertices in an
+active directed path, use the common-<span class="math inline">\(n\)</span> formula with <span class="math inline">\(s=4n+1\)</span>,
+and add all ordered object sums. At subsequent stages repeat this
+least-<span class="math inline">\(n\)</span> rule and all ordered sums. Neither the full <span class="math inline">\(H_2\)</span> of the
+specified second stage nor the eventual homology of this B.9 completion
+has been computed. The observed death of one class decides neither
+universal acyclicity nor non-totality of that completion.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-totex-c-terminal-repair"><h3>651.14 Proposition (Proved: a minimal repair by number of added objects)</h3><div class="stmt"><p>For any small category <span class="math inline">\(A\)</span>, adjoining one terminal object gives a full
+extension <span class="math inline">\(A\hookrightarrow A^{\triangleright}\)</span> which is filtered,
+totally <span class="math inline">\(W_\infty\)</span>-aspherical, and has exact abelian colimits.
+Every finite parallel family in <span class="math inline">\(A\)</span> then has an ordinary, hence affine,
+simultaneous equalizer. Among proper full extensions obtained by adding
+objects to <span class="math inline">\(A\)</span>, one is the least positive possible number of new objects.
+This gives a complete acyclic modification of <span class="math inline">\(K^*\)</span>, but does not retain
+its missing triple equalizer.</p></div><details class="proof"><summary>Proof</summary><p>Take the objects of <span class="math inline">\(A^{\triangleright}\)</span> to be those of <span class="math inline">\(A\)</span> and a new
+object <span class="math inline">\(\infty\)</span>. Keep every old hom-set, set
+<span class="math inline">\(A^{\triangleright}(a,\infty)=\{u_a\}\)</span> for each old <span class="math inline">\(a\)</span>,
+<span class="math inline">\(A^{\triangleright}(\infty,a)=\varnothing\)</span>, and
+<span class="math inline">\(A^{\triangleright}(\infty,\infty)=\{1_\infty\}\)</span>.
+The old composition is unchanged and <span class="math inline">\(u_b f=u_a\)</span> for every old
+<span class="math inline">\(f:a\to b\)</span>. These rules define an associative composition and make
+<span class="math inline">\(\infty\)</span> terminal. Every finite diagram has the cone to <span class="math inline">\(\infty\)</span>,
+so the category is filtered. For any <span class="math inline">\(H:A^{\triangleright}\to\mathrm{Set}\)</span>,
+the component labelled by <span class="math inline">\(h\in H(\infty)\)</span> has terminal object
+<span class="math inline">\((\infty,h)\)</span>; every element <span class="math inline">\((a,x)\)</span> has the unique arrow to
+<span class="math inline">\((\infty,H(u_a)x)\)</span>. Thus all components of every category of elements
+are contractible. Abelian colimit is evaluation at <span class="math inline">\(\infty\)</span>, which is
+exact. For <span class="math inline">\(a_i:p\to q\)</span>, the singleton arrow <span class="math inline">\(u_q:q\to\infty\)</span>
+satisfies <span class="math inline">\(u_q a_i=u_p\)</span> for every <span class="math inline">\(i\)</span>.
+A proper full extension with no additional object has exactly the old
+hom-sets and is the same category, proving the stated minimality.
+There is no supplied ordering of all other possible “modifications”,
+so no unrestricted minimality or preservation of the old obstruction is
+asserted.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row C.7)</li></ul></details></section>
+<section class="unit" id="e-totex-d-r8-scope"><h3>651.15 Proposition (Refuted and repaired: the unrestricted statement of R8)</h3><div class="stmt"><p>For an arbitrary small category <span class="math inline">\(A\)</span>, the assertion that
+<span class="math inline">\(\int_A D\to\operatorname*{colim}_A^{\mathbf{Cat}}D\)</span> is a weak equivalence for every
+<span class="math inline">\(D:A\to\mathbf{Cat}\)</span> is equivalent to componentwise filteredness, with the
+empty category allowed. For nonempty connected <span class="math inline">\(A\)</span>, R8’s four
+conditions are equivalent as stated.</p></div><details class="proof"><summary>Proof</summary><p>For a discrete two-object category, both sides of the comparison are
+<span class="math inline">\(D_0\amalg D_1\)</span> and the comparison is the identity; this category is
+not filtered. The empty category gives the same counterexample to
+nonemptiness. The first wrong step in the supplied note is the
+inference from <span class="math inline">\(S=*\)</span> that <span class="math inline">\(A\)</span> is nonempty and connected: the test
+only gives <span class="math inline">\(BA\simeq\pi_0A\)</span>. Both constructions split over the
+connected components of <span class="math inline">\(A\)</span>. The connected assertion follows from
+the next proposition. This confirms the correction in
+<code>PRETOT_paper.tex</code>, Proposition F.1.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (6)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover R8 and its four conditions for the last clause; preserve the explicit componentwise-filtered all-diagram comparison separately.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.1)</li></ul></details></section>
+<section class="unit" id="e-totex-d-inherit-common"><h3>651.16 Lemma (Proved: inherited actions and common successors)</h3><div class="stmt"><p>Suppose each component of each <span class="math inline">\(\operatorname{El}_A S\)</span>, <span class="math inline">\(S:A\to\mathbf{Set}\)</span>, is simply
+connected. The same property holds on every component <span class="math inline">\(C\)</span> of every
+<span class="math inline">\(\operatorname{El}_A S\)</span>. Every nonempty connected such <span class="math inline">\(C\)</span> has common successors
+for pairs of objects.</p></div><details class="proof"><summary>Proof</summary><p>For <span class="math inline">\(T:C\to\mathbf{Set}\)</span>, set
+<span class="math inline">\(R(a)=\coprod_{s\in S(a),\ (a,s)\in C}T(a,s)\)</span>.
+For <span class="math inline">\(f:a\to b\)</span>, the summand indexed by <span class="math inline">\(s\)</span> maps by <span class="math inline">\(T(f)\)</span> to the
+summand indexed by <span class="math inline">\(S(f)s\)</span>. This is a functor and gives an actual
+isomorphism <span class="math inline">\(\operatorname{El}_A R\cong\operatorname{El}_C T\)</span>.
+For common successors, let <span class="math inline">\(p,q\in C\)</span> have none. Their upward
+closures <span class="math inline">\(U_p,U_q\)</span> are disjoint nonempty connected full cosieves.
+Let <span class="math inline">\(S:C\to\mathbf{Set}\)</span> be the constant two-element action, with the two
+elements identified precisely on <span class="math inline">\(U=U_p\amalg U_q\)</span>.
+The nerve of <span class="math inline">\(\operatorname{El}_C S\)</span> is the union of two copies of <span class="math inline">\(NC\)</span> along
+<span class="math inline">\(NU\)</span>. Indeed a chain with its first object in a cosieve lies wholly
+in that cosieve; otherwise its chosen initial copy determines the
+whole lifted chain. The Mayer–Vietoris sequence, and <span class="math inline">\(H_1(BC)=0\)</span>,
+give
+<span class="math display">\[H_1(B\operatorname{El}_C S;\mathbb Z)\cong
+\ker\bigl(H_0(BU;\mathbb Z)\longrightarrow H_0(BC;\mathbb Z)^{\oplus2}\bigr)
+\cong\mathbb Z.\]</span>
+The union is connected because <span class="math inline">\(U\)</span> is nonempty. This contradicts
+the assumed simple connectedness of its component.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.2)</li></ul></details></section>
+<section class="unit" id="e-totex-d-raag"><h3>651.17 Proposition (Proved: every substantive step of the RAAG argument)</h3><div class="stmt"><p>Let <span class="math inline">\(A\)</span> be nonempty and connected. Then <span class="math inline">\(A\)</span> is filtered if and only
+if it is total and <span class="math inline">\(\operatorname*{hocolim}_A BM\)</span> is a <span class="math inline">\(1\)</span>-type for every
+<span class="math inline">\(M:A\to\mathbf{Grp}\)</span>. It suffices to test the diagrams associated below
+to individual parallel pairs. These conditions are also equivalent
+to the comparison condition of Proposition <a href="#D:R8-scope" data-reference-type="ref" data-reference="D:R8-scope">[D:R8-scope]</a>.</p></div><details class="proof"><summary>Proof</summary><p>Filtered colimits of sets commute with finite limits, so the nerve
+commutes with filtered colimits of categories. A finite collection
+of objects and arrows in an action category over a filtered category
+has a cocone in its component: choose a common stage, realize the
+finitely many equalities there, and post-equalize the finitely many
+parallel arrows. Thus those components are filtered and their
+nerves are contractible. Applying the simplicial replacement degree
+by degree shows that <span class="math inline">\(\operatorname*{hocolim}_A ND\to\operatorname*{colim}_A ND\)</span> is a weak
+equivalence. The Grothendieck-construction comparison gives the
+stated categorical comparison. Cegarra’s opened Theorem 1 <span class="citation" data-cites="Cegarra2020"></span> proves
+the cohomological strengthening of Thomason’s comparison; its
+variance is changed by taking the opposite indexing convention.</p>
+<p>Conversely, testing discrete categories gives the action criterion.
+A connected colimit of one-object groups in <span class="math inline">\(\mathbf{Cat}\)</span> is the one-object
+group <span class="math inline">\(\operatorname*{colim}^{\mathbf{Grp}}_A M\)</span>: the presentation identifies their objects
+and retains inverses. Hence the comparison implies the <span class="math inline">\(1\)</span>-type
+condition. For its converse, take <span class="math inline">\(u,v:p\to q\)</span> and put
+<span class="math display">\[Q=A(q,-),\qquad P=A(p,-),\qquad
+E(x)=\{f:q\to x\mid fu=fv\}.\]</span>
+At <span class="math inline">\(x\)</span>, form the bipartite graph with color classes <span class="math inline">\(Q(x),P(x)\)</span> and
+edges <span class="math inline">\((f,fu),(f,fv)\)</span>, deleting duplicate edges. Its Artin group is
+<span class="math display">\[M(x)=\langle Q(x)\amalg P(x)\mid[f,fu]=[f,fv]=1\rangle.\]</span>
+Postcomposition maps vertices within their colors and edges to
+edges, and so defines <span class="math inline">\(M:A\to\mathbf{Grp}\)</span>. Its edge functor is
+<span class="math inline">\(Q\amalg_E Q\)</span>. The Salvetti complex has a circle per vertex and a
+torus per edge, and no higher clique cells. It is aspherical by the opened primary <span class="citation" data-cites="CharneyDavis1995Finite"></span>: the vertex link is flag, so the cubical complex is nonpositively curved and its universal cover is contractible. Infinite graphs are directed unions of finite full
+subgraphs, and every sphere and its image involve a finite
+subcomplex, so the same conclusion holds for them. The cellular boundary maps vanish, as proved for this coordinate-subtorus complex in their Proposition 3.2.1. Orient a torus by its <span class="math inline">\(Q\)</span> circle followed by
+its <span class="math inline">\(P\)</span> circle. A transition maps it to its image torus with degree
+<span class="math inline">\(+1\)</span>, even when two source edges have the same image. Therefore the
+following identifications are natural:
+<span class="math display">\[H_0(BM)=\mathbb Z,\quad H_1(BM)=\mathbb Z[Q\amalg P],\quad
+H_2(BM)=\mathbb Z[Q\amalg_E Q],\quad H_j(BM)=0\ (j&gt;2).\]</span>
+The homology spectral sequence of the simplicial replacement is
+<span class="math display">\[E^2_{r,s}=L_r\operatorname*{colim}_A H_s(BM)\Longrightarrow
+H_{r+s}(X;\mathbb Z),\qquad X=\operatorname*{hocolim}_A BM.\]</span>
+The bar complex identifies <span class="math inline">\(L_r\operatorname*{colim}_A\mathbb Z[S]\)</span> with
+<span class="math inline">\(H_r(B\operatorname{El}_A S;\mathbb Z)\)</span>. Totality kills all columns <span class="math inline">\(r&gt;0\)</span> here.
+Consequently <span class="math inline">\(H_2(X)=\mathbb Z[\operatorname*{colim}_A(Q\amalg_E Q)]\)</span>, which is
+<span class="math inline">\(\mathbb Z\)</span> if <span class="math inline">\(E\)</span> is nonempty and <span class="math inline">\(\mathbb Z^2\)</span> otherwise.
+For completeness, the fundamental groupoid of <span class="math inline">\(X\)</span> has the stage
+groups as generators and transport generators <span class="math inline">\(t_f\)</span>, with relations
+<span class="math inline">\(t_gt_f=t_{gf}\)</span> and <span class="math inline">\(t_fm=M(f)(m)t_f\)</span>. A maximal tree collapses the
+transport paths, and <span class="math inline">\(\pi_1(BA)=0\)</span> kills the remaining transport
+loops. Its presentation is therefore <span class="math inline">\(\operatorname*{colim}^{\mathbf{Grp}}_A M\)</span>. The
+representable generators reduce to two generators, and the image
+of <span class="math inline">\([\mathrm{id}_q,u]\)</span> imposes their single commutator. Hence
+<span class="math inline">\(\pi_1(X)=\mathbb Z^2\)</span>. If <span class="math inline">\(X\)</span> is a <span class="math inline">\(1\)</span>-type, <span class="math inline">\(H_2(X)=H_2(B\mathbb Z^2)=\mathbb Z\)</span>,
+so <span class="math inline">\(E\)</span> is nonempty. Every pair is equalized, and common successors
+follow from Lemma <a href="#D:inherit-common" data-reference-type="ref" data-reference="D:inherit-common">[D:inherit-common]</a>. Thus <span class="math inline">\(A\)</span> is filtered.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Special case of <a href="../0652/index.html#e-pretot-f-raag-audit">652.39</a>; Rests on <a href="../0651/index.html#e-totex-d-inherit-common">651.16</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover the parallel-pair RAAG diagrams associated below and the full R8 comparison convention.)</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.3)</li></ul></details></section>
+<section class="unit pointer" id="e-totex-d-sifted-total"><h3>651.18 Theorem (Proved: sifted and total implies filtered)</h3><p>The same statement as <a href="../0652/index.html#e-pretot-f-sifted-total">652.38</a>.</p></section>
+<section class="unit" id="e-totex-d-abelian-one"><h3>651.19 Theorem (Proved: abelian one-types suffice)</h3><div class="stmt"><p>For a nonempty connected total <span class="math inline">\(A\)</span>, if <span class="math inline">\(\operatorname*{hocolim}_A BM\)</span> is a
+<span class="math inline">\(1\)</span>-type for every <span class="math inline">\(M:A\to\mathbf{Ab}\)</span>, then <span class="math inline">\(A\)</span> is filtered.
+More generally, the canonical comparisons
+<span class="math inline">\(\operatorname*{hocolim}_A BM\to B\operatorname*{colim}_A^{\mathbf{Ab}}M\)</span> are weak equivalences for
+all <span class="math inline">\(M\)</span> if and only if <span class="math inline">\(A\)</span> is filtered, with no initial hypothesis
+on <span class="math inline">\(A\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>In the more general assertion, the zero diagram gives <span class="math inline">\(BA\simeq *\)</span>.
+If <span class="math inline">\(p,q\)</span> have no common successor, put
+<span class="math inline">\(M(x)=\mathbb Z[A(p,x)]\oplus\mathbb Z[A(q,x)]\)</span>. At most one summand is
+nonzero at any stage. The fundamental-group presentation just given
+reduces to two generators with no mixed commutator, namely the
+free group on two generators. The target is <span class="math inline">\(\mathbb Z^2\)</span>, a
+contradiction. Thus <span class="math inline">\(A\)</span> has common successors. Under the initial
+totality hypothesis, common successors instead follow from
+Lemma <a href="#D:inherit-common" data-reference-type="ref" data-reference="D:inherit-common">[D:inherit-common]</a>. In either case, any two elements of
+the group colimit of an abelian diagram commute after mapping to
+a common successor. Thus the group colimit is the abelian colimit
+<span class="math inline">\(G\)</span>, and the <span class="math inline">\(1\)</span>-type hypothesis makes the canonical map to <span class="math inline">\(BG\)</span>
+a weak equivalence.</p>
+<p>In the spectral sequence for <span class="math inline">\(X=\operatorname*{hocolim}_A BM\)</span>, the row <span class="math inline">\(s=0\)</span>
+is <span class="math inline">\(H_*(BA)\)</span> and has no positive terms. Hence
+<span class="math inline">\(E^\infty_{1,1}=L_1\operatorname*{colim}_A M\)</span>. The edge map on second homology
+is the canonical map
+<span class="math inline">\(\operatorname*{colim}_A\Lambda^2 M\to\Lambda^2G\)</span>. It is surjective: any two
+representatives of an exterior product can be moved to a common
+successor. The assumed homology equivalence therefore makes the
+edge filtration equal all of <span class="math inline">\(H_2(X)\)</span>, and its quotient
+<span class="math inline">\(L_1\operatorname*{colim}_A M\)</span> vanishes. This holds for every <span class="math inline">\(M\)</span>, proving
+exactness of abelian colimits. Exactness implies totality: direct
+sum over action fibres is an exact functor
+<span class="math inline">\(\Sigma_S:\mathbf{Ab}^{\operatorname{El}_A S}\to\mathbf{Ab}^A\)</span> and
+<span class="math inline">\(\operatorname*{colim}_{\operatorname{El}_A S}=\operatorname*{colim}_A\Sigma_S\)</span>; deriving the constant
+coefficient gives acyclicity, and the cyclic-cover argument
+converts it to weak contractibility.</p>
+<p>Exactness now kills every positive column of the homology spectral
+sequence. Thus the canonical map
+<span class="math inline">\(\operatorname*{colim}_A\Lambda^2M\to\Lambda^2\operatorname*{colim}_A M\)</span> is an isomorphism.
+Apply this to <span class="math inline">\(M\oplus M&#39;\)</span> and take its natural cross summand to
+obtain
+<span class="math display">\[\operatorname*{colim}_A(M\otimes M&#39;)\xrightarrow{\cong}
+(\operatorname*{colim}_A M)\otimes(\operatorname*{colim}_A M&#39;).\]</span>
+For free abelian diagrams on representables, this is the free
+abelian map on the set of components of the cospan category to a
+singleton. It can be an isomorphism only if that set is a singleton.
+Thus <span class="math inline">\(A\)</span> is sifted, and Theorem <a href="#D:sifted-total" data-reference-type="ref" data-reference="D:sifted-total">[D:sifted-total]</a> applies.
+Filteredness suffices by the nerve argument in
+Proposition <a href="#D:RAAG" data-reference-type="ref" data-reference="D:RAAG">[D:RAAG]</a>. This confirms the abelian remark’s
+spectral-sequence step, supplies its omitted common-successor
+argument, and settles its remaining implication.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-inherit-common">651.16</a>, <a href="../0651/index.html#e-totex-d-sifted-total">651.18</a>, <a href="../0651/index.html#e-totex-d-raag">651.17</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.5)</li></ul></details></section>
+<section class="unit" id="e-totex-d-em-low"><h3>651.20 Lemma (Proved: low homology of Eilenberg--MacLane spaces)</h3><div class="stmt"><p>For an abelian group <span class="math inline">\(M\)</span> and <span class="math inline">\(n\geq2\)</span>, the space <span class="math inline">\(K(M,n)\)</span> is
+<span class="math inline">\((n-1)\)</span>-connected, <span class="math inline">\(H_n(K(M,n);\mathbb Z)=M\)</span>, and
+<span class="math inline">\(H_{n+1}(K(M,n);\mathbb Z)=0\)</span>. The pointed self-equivalence space of
+<span class="math inline">\(K(M,n)\)</span> is discrete up to homotopy, with components
+<span class="math inline">\(\operatorname{Aut}(M)\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Choose a free presentation <span class="math inline">\(0\to R\to P\to M\to0\)</span>, where the
+subgroup <span class="math inline">\(R\)</span> of the free abelian group <span class="math inline">\(P\)</span> is free. Attach
+<span class="math inline">\((n+1)\)</span>-cells to a wedge of <span class="math inline">\(n\)</span>-spheres using the chosen basis of
+<span class="math inline">\(R\)</span>. The resulting Moore space has <span class="math inline">\(H_n=M\)</span> and <span class="math inline">\(H_{n+1}=0\)</span>,
+because its cellular differential <span class="math inline">\(R\to P\)</span> is injective. Kill its
+higher homotopy groups by cells of dimensions <span class="math inline">\(n+2\)</span> and higher;
+these do not create <span class="math inline">\((n+1)\)</span>st homology. This constructs <span class="math inline">\(K(M,n)\)</span>
+with the stated homology. A component of its based mapping space
+has, for <span class="math inline">\(i&gt;0\)</span>, homotopy group
+<span class="math inline">\(\widetilde H^{n-i}(K(M,n);M)\)</span>, interpreted as zero in negative
+degrees. These groups vanish by connectivity, including reduced
+cohomology in degree zero. Components of the full mapping space
+are <span class="math inline">\(\operatorname{Hom}(M,M)\)</span>, and the self-equivalence components
+are exactly <span class="math inline">\(\operatorname{Aut}(M)\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Topology).</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.6)</li></ul></details></section>
+<section class="unit" id="e-totex-d-fixed-n"><h3>651.21 Theorem (Proved: a fixed positive Eilenberg--MacLane test)</h3><div class="stmt"><p>Let <span class="math inline">\(A\)</span> be total and let <span class="math inline">\(n\geq1\)</span> be a fixed integer. If
+<span class="math inline">\(\operatorname*{hocolim}_A K(M(a),n)\)</span> is <span class="math inline">\(n\)</span>-truncated for every <span class="math inline">\(M:A\to\mathbf{Ab}\)</span>,
+then <span class="math inline">\(A\)</span> is filtered. Conversely every filtered <span class="math inline">\(A\)</span> satisfies this
+condition for every <span class="math inline">\(n\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The case <span class="math inline">\(n=1\)</span> is Theorem <a href="#D:abelian-one" data-reference-type="ref" data-reference="D:abelian-one">[D:abelian-one]</a>. Let <span class="math inline">\(n\geq2\)</span>.
+Put <span class="math inline">\(X_M=\operatorname*{hocolim}_A K(M,n)\)</span>. Since <span class="math inline">\(BA\)</span> is contractible,
+<span class="math inline">\(X_M\)</span> is <span class="math inline">\((n-1)\)</span>-connected; this also follows from the connectivity
+argument in the next lemma. The degree-<span class="math inline">\(n\)</span> homology edge map
+identifies <span class="math inline">\(H_n(X_M)\)</span> with <span class="math inline">\(\operatorname*{colim}_A M\)</span>. Thus the canonical map
+<span class="math inline">\(X_M\to K(\operatorname*{colim}_A M,n)\)</span> is a weak equivalence under the assumed
+truncation. The reduced bar spectral sequence, using
+Lemma <a href="#D:EM-low" data-reference-type="ref" data-reference="D:EM-low">[D:EM-low]</a>, gives
+<span class="math inline">\(H_{n+1}(X_M)=L_1\operatorname*{colim}_A M\)</span>. This is zero, proving exactness.</p>
+<p>Consequently, for every <span class="math inline">\(j\)</span>, the canonical homology comparison is
+<span class="math display">\[\operatorname*{colim}_A H_j(K(M,n))\cong H_j(K(\operatorname*{colim}_A M,n)).\]</span> For two diagrams, use
+<span class="math inline">\(K(M\oplus M&#39;,n)\simeq K(M,n)\times K(M&#39;,n)\)</span>. The integral
+Künneth theorem and <span class="math inline">\((n-1)\)</span>-connectivity give a natural direct
+sum decomposition in degree <span class="math inline">\(2n\)</span>, with cross summand <span class="math inline">\(M\otimes M&#39;\)</span>.
+There is no Tor term in that degree, because its two positive
+indices would be at least <span class="math inline">\(n\)</span> and would have to sum to <span class="math inline">\(2n-1\)</span>.
+Taking the cross summand of the canonical comparison proves the
+tensor comparison in Theorem <a href="#D:abelian-one" data-reference-type="ref" data-reference="D:abelian-one">[D:abelian-one]</a>. Hence <span class="math inline">\(A\)</span> is
+sifted, and Theorem <a href="#D:sifted-total" data-reference-type="ref" data-reference="D:sifted-total">[D:sifted-total]</a> gives filteredness.
+For the converse, filtered homotopy colimits are computed by
+filtered simplicial colimits, and homotopy groups commute with
+them: every sphere, homotopy, and horn uses only finitely many
+simplices. They therefore preserve <span class="math inline">\(n\)</span>-types.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Special case of <a href="../0612/index.html#e-totex2-d-manuscript">612.47</a>; Rests on <a href="../0651/index.html#e-totex-d-abelian-one">651.19</a>, <a href="../0651/index.html#e-totex-d-em-low">651.20</a>, <a href="../0651/index.html#e-totex-d-sifted-total">651.18</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.7)</li></ul></details></section>
+<section class="unit" id="e-totex-d-connectivity"><h3>651.22 Lemma (Proved: connectivity survives the colimit comparison)</h3><div class="stmt"><p>Let <span class="math inline">\(f:X\to Y\)</span> be a diagram of maps of spaces indexed by a small
+category. If every <span class="math inline">\(f_a\)</span> has <span class="math inline">\((n-1)\)</span>-connected homotopy fibres,
+then <span class="math inline">\(\operatorname*{hocolim}f\)</span> has <span class="math inline">\((n-1)\)</span>-connected homotopy fibres.</p></div><details class="proof"><summary>Proof</summary><p>In the terminology of the opened HTT Definition 6.5.1.10, these
+are <span class="math inline">\(n\)</span>-connective maps. We derive the assertion from HTT
+Corollary 6.5.1.14 <span class="citation" data-cites="Lurie2009HTT"></span> rather than treating colimit preservation as
+implicit. Put <span class="math inline">\(Y_\infty=\operatorname*{hocolim}Y\)</span>. For an arbitrary
+<span class="math inline">\((n-1)\)</span>-truncated map <span class="math inline">\(Z\to Y_\infty\)</span>, pull back to
+<span class="math inline">\(Z_a\to Y_a\)</span>. Each is <span class="math inline">\((n-1)\)</span>-truncated. The corollary says
+that the mapping space of sections of <span class="math inline">\(Z_a\to Y_a\)</span> maps by an
+equivalence to the mapping space of lifts <span class="math inline">\(X_a\to Z_a\)</span> over
+<span class="math inline">\(Y_a\)</span>. Take the homotopy limit of these equivalences. By the
+mapping-space universal property of the colimit, the result is
+exactly the corresponding equivalence between sections over
+<span class="math inline">\(Y_\infty\)</span> and lifts from <span class="math inline">\(\operatorname*{hocolim}X\)</span>. A second application of
+the same corollary proves the claim. This argument treats the maps
+and their bases simultaneously.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Full-statement source comparison: The homotopy colimit of the original diagram of maps retains the same stated connectivity bound on homotopy fibres. Proofs and historical finite certificates are not certified.)</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.8)</li></ul></details></section>
+<section class="unit" id="e-totex-d-simply-connected-shape"><h3>651.23 Lemma (Proved: simply connected shapes at a positive level)</h3><div class="stmt"><p>Let <span class="math inline">\(C\)</span> be nonempty with simply connected <span class="math inline">\(BC\)</span>. If homotopy
+colimits over <span class="math inline">\(C\)</span> preserve <span class="math inline">\(n\)</span>-truncated spaces for one fixed finite
+<span class="math inline">\(n\geq1\)</span>, then <span class="math inline">\(C\)</span> is filtered.</p></div><details class="proof"><summary>Proof</summary><p>For <span class="math inline">\(n=1\)</span>, the constant point shows that <span class="math inline">\(BC\)</span> is a simply connected
+<span class="math inline">\(1\)</span>-type, hence contractible. Suppose <span class="math inline">\(p,q\)</span> have no common
+successor and form the doubled action <span class="math inline">\(S\)</span> of
+Lemma <a href="#D:inherit-common" data-reference-type="ref" data-reference="D:inherit-common">[D:inherit-common]</a>. Its element category is connected
+and has <span class="math inline">\(H_1=\mathbb Z\)</span>. Put <span class="math inline">\(M=\mathbb Z[S]\)</span> and <span class="math inline">\(X=\operatorname*{hocolim}_C BM\)</span>.
+The fundamental group of <span class="math inline">\(X\)</span> is <span class="math inline">\(\operatorname*{colim}_C^{\mathbf{Grp}}\mathbb Z[S]\)</span> because
+<span class="math inline">\(BC\)</span> is simply connected. The presentation has two global
+generators, one for each original copy, and their identification on
+the nonempty union of cosieves makes it the infinite cyclic group.
+Thus the assumed <span class="math inline">\(1\)</span>-truncation would give <span class="math inline">\(H_2(X)=0\)</span>. In its
+homology spectral sequence, however,
+<span class="math display">\[E^2_{1,1}=L_1\operatorname*{colim}_C\mathbb Z[S]=H_1(B\operatorname{El}_C S;\mathbb Z)=\mathbb Z.\]</span>
+No outgoing differential has a nonnegative first index, and the
+only possible incoming differential starts in
+<span class="math inline">\(E^2_{3,0}=H_3(BC)=0\)</span>. This nonzero term survives to <span class="math inline">\(H_2(X)\)</span>,
+a contradiction. Hence <span class="math inline">\(C\)</span> has common successors. For any abelian
+diagram its group colimit is now abelian, so the <span class="math inline">\(1\)</span>-truncation
+condition and the fundamental-group presentation make the
+canonical comparison to the abelian colimit a weak equivalence.
+Theorem <a href="#D:abelian-one" data-reference-type="ref" data-reference="D:abelian-one">[D:abelian-one]</a> proves filteredness.</p>
+<p>Now let <span class="math inline">\(n\geq2\)</span>. For any <span class="math inline">\(M:C\to\mathbf{Ab}\)</span>, let
+<span class="math display">\[p:X_M=\operatorname*{hocolim}_C K(M,n)\longrightarrow BC\]</span>
+be induced by the projections to a point, with section <span class="math inline">\(s\)</span> induced
+by the zero elements. Both <span class="math inline">\(X_M\)</span> and <span class="math inline">\(BC\)</span> are <span class="math inline">\(n\)</span>-types by
+hypothesis. Lemma <a href="#D:connectivity" data-reference-type="ref" data-reference="D:connectivity">[D:connectivity]</a> says that the homotopy
+fibres of <span class="math inline">\(p\)</span> are <span class="math inline">\((n-1)\)</span>-connected; being fibres of a map of
+<span class="math inline">\(n\)</span>-types, they are also <span class="math inline">\(n\)</span>-types. Thus they are <span class="math inline">\(K(L,n)\)</span> for
+some abelian group <span class="math inline">\(L\)</span>. The section makes this a family of pointed
+Eilenberg–MacLane spaces. Lemma <a href="#D:EM-low" data-reference-type="ref" data-reference="D:EM-low">[D:EM-low]</a> identifies its
+structure space as the discrete group <span class="math inline">\(\operatorname{Aut}(L)\)</span>.
+Its classifying map consequently takes values in
+<span class="math inline">\(B\operatorname{Aut}(L)\)</span>, a <span class="math inline">\(1\)</span>-type, and is nullhomotopic on
+the simply connected base <span class="math inline">\(BC\)</span>. Therefore there is a fibrewise
+weak equivalence of pairs
+<span class="math display">\[(X_M,s(BC))\simeq(BC\times K(L,n),BC\times\{0\}).\]</span>
+Here the image of the section can equivalently be interpreted by
+its mapping cylinder; no point-set cofibration assumption is used.
+The relative Künneth theorem gives
+<span class="math inline">\(H_{n+1}(X_M,BC;\mathbb Z)=0\)</span>: the only possible cross term is
+<span class="math inline">\(H_1(BC)\otimes L=0\)</span>, while
+<span class="math inline">\(H_{n+1}(K(L,n))=0\)</span> and <span class="math inline">\(\operatorname{Tor}(H_0(BC),L)=0\)</span>.</p>
+<p>The reduced-chain simplicial replacement for this pair has
+spectral sequence
+<span class="math display">\[E^2_{r,s}=L_r\operatorname*{colim}_C\widetilde H_s(K(M,n);\mathbb Z)
+\Longrightarrow H_{r+s}(X_M,BC;\mathbb Z).\]</span>
+The rows below <span class="math inline">\(n\)</span> vanish, row <span class="math inline">\(n\)</span> is <span class="math inline">\(M\)</span>, and row <span class="math inline">\(n+1\)</span> is zero.
+In total degree <span class="math inline">\(n+1\)</span> the sole surviving term is therefore
+<span class="math inline">\(L_1\operatorname*{colim}_C M\)</span>. It vanishes for every <span class="math inline">\(M\)</span>, proving exactness.
+As checked in Theorem <a href="#D:abelian-one" data-reference-type="ref" data-reference="D:abelian-one">[D:abelian-one]</a>, exactness makes <span class="math inline">\(C\)</span>
+total. Theorem <a href="#D:fixed-n" data-reference-type="ref" data-reference="D:fixed-n">[D:fixed-n]</a> now proves that <span class="math inline">\(C\)</span> is filtered.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-inherit-common">651.16</a>, <a href="../0651/index.html#e-totex-d-abelian-one">651.19</a>, <a href="../0651/index.html#e-totex-d-connectivity">651.22</a>, <a href="../0651/index.html#e-totex-d-em-low">651.20</a>, <a href="../0651/index.html#e-totex-d-fixed-n">651.21</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.9)</li></ul></details></section>
+<section class="unit" id="e-totex-d-tn-classification"><h3>651.24 Theorem (Proved: classification of every $\mathcal T_n$)</h3><div class="stmt"><p>Let <span class="math inline">\(\mathcal T_n\)</span> consist of small categories over which homotopy
+colimits preserve <span class="math inline">\(n\)</span>-truncated spaces, including empty and
+nonconnected diagrams and indexing categories. Let
+<span class="math inline">\(\ell:A\to\Pi A\)</span> be groupoid completion. For <span class="math inline">\(a\in A\)</span>, define
+<span class="math display">\[C_a=\operatorname{El}_A\bigl(\operatorname{Hom}_{\Pi A}(a,\ell(-))\bigr).\]</span>
+Then, for every finite <span class="math inline">\(n\geq1\)</span>,
+<span class="math display">\[A\in\mathcal T_n\quad\Longleftrightarrow\quad
+C_a\text{ is filtered for every }a\in A.\]</span>
+Consequently <span class="math inline">\(\mathcal T_1=\mathcal T_2=\cdots\)</span>. Also
+<span class="math inline">\(\mathcal T_0\)</span> is the class of categories whose nonempty components
+are total, and
+<span class="math display">\[\mathcal T_0\cap\mathcal T_n
+=\{\text{componentwise filtered categories}\}\qquad(n\geq1).\]</span>
+On nonempty connected categories this intersection is exactly the
+filtered class. Every nontrivial group, viewed as a one-object
+category, belongs to all positive classes and not to
+<span class="math inline">\(\mathcal T_0\)</span>; the trivial group belongs to every class.</p></div><details class="proof"><summary>Proof</summary><p>The functor defining <span class="math inline">\(C_a\)</span> has bijective transition maps.
+Its nerve is the connected universal cover of the component of
+<span class="math inline">\(BA\)</span> containing <span class="math inline">\(a\)</span>: lifting edge paths identifies the stabilizer
+of the lift <span class="math inline">\(\mathrm{id}_a\)</span> with the trivial subgroup of
+<span class="math inline">\(\pi_1(BA,a)\)</span>. Thus <span class="math inline">\(BC_a\)</span> is simply connected.</p>
+<p>For any <span class="math inline">\(S:A\to\mathbf{Set}\)</span> and <span class="math inline">\(Y:\operatorname{El}_A S\to\mathcal S\)</span>, define
+<span class="math inline">\((\Sigma_S Y)(b)=\coprod_{t\in S(b)}Y(b,t)\)</span>, with the transition
+maps supplied by <span class="math inline">\(Y\)</span>. The simplicial replacements are canonically
+isomorphic after identifying their summands, giving
+<span class="math display">\[\operatorname*{hocolim}_A\Sigma_S Y\simeq\operatorname*{hocolim}_{\operatorname{El}_A S}Y.\]</span>
+Coproducts of <span class="math inline">\(n\)</span>-types are <span class="math inline">\(n\)</span>-types. Hence membership in
+<span class="math inline">\(\mathcal T_n\)</span> descends to categories of elements and their
+components. If <span class="math inline">\(A\in\mathcal T_n\)</span>, then every <span class="math inline">\(C_a\)</span> lies in
+<span class="math inline">\(\mathcal T_n\)</span> and Lemma <a href="#D:simply-connected-shape" data-reference-type="ref" data-reference="D:simply-connected-shape">[D:simply-connected-shape]</a> makes
+it filtered.</p>
+<p>Conversely suppose every <span class="math inline">\(C_a\)</span> is filtered. Their contractible
+nerves show that every component of <span class="math inline">\(BA\)</span> is a <span class="math inline">\(1\)</span>-type.
+For <span class="math inline">\(X:A\to\mathcal S\)</span>, the pullback of the universal covering
+<span class="math inline">\(BC_a\to BA\)</span> along the projection <span class="math inline">\(\operatorname*{hocolim}_A X\to BA\)</span> is
+modeled by <span class="math inline">\(\operatorname*{hocolim}_{C_a}X\pi\)</span>, where <span class="math inline">\(\pi:C_a\to A\)</span> is the
+projection. One verifies this on the bar construction: over a
+chain <span class="math inline">\(b_0\to\cdots\to b_r\)</span>, a lift is a choice of path class
+<span class="math inline">\(a\to b_0\)</span>, uniquely determining the rest of the lifted chain.
+The realization is a covering, so it is also a homotopy pullback.
+When <span class="math inline">\(X\)</span> takes values in <span class="math inline">\(n\)</span>-types, filteredness of <span class="math inline">\(C_a\)</span> makes
+every component of this cover an <span class="math inline">\(n\)</span>-type. Coverings induce
+isomorphisms on homotopy groups in degrees at least two; thus
+<span class="math inline">\(\operatorname*{hocolim}_A X\)</span> is an <span class="math inline">\(n\)</span>-type for every <span class="math inline">\(n\geq1\)</span>.</p>
+<p>For <span class="math inline">\(n=0\)</span>, the homotopy colimit of a set-valued action is its
+category-of-elements space, so the asserted componentwise
+description is the action criterion. Under this property,
+<span class="math inline">\(\Pi A\)</span> is the codiscrete groupoid on each component, and <span class="math inline">\(C_a\)</span>
+is isomorphic to that component. The intersection assertion
+follows. For a group <span class="math inline">\(G\)</span>, <span class="math inline">\(C_*\)</span> has objects its elements and a
+unique arrow between each pair. It is filtered, while <span class="math inline">\(BG\)</span> is a
+<span class="math inline">\(0\)</span>-type exactly when <span class="math inline">\(G\)</span> is trivial.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-simply-connected-shape">651.23</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.10)</li></ul></details></section>
+<section class="unit" id="e-totex-main-stable"><h3>651.25 Proposition (Proved: the precise stable reformulation)</h3><div class="stmt"><p>Let <span class="math inline">\(A\)</span> be a small category, let <span class="math inline">\(R\)</span> be a commutative ring with identity, and
+let <span class="math inline">\(M:A\to R\text{-}\mathrm{Mod}\)</span> be covariant. There are canonical
+isomorphisms
+<span class="math display">\[\pi_i\!\left(\operatorname{hocolim}_{a\in A} HM(a)\right)
+ \cong L_i\operatorname{colim}_A M\qquad(i\geq0),\]</span>
+and the negative homotopy groups vanish. Here the homotopy colimit may be
+formed in <span class="math inline">\(HR\)</span>-module spectra or in spectra; its underlying spectrum is the
+same in either case. Consequently it is an Eilenberg–MacLane spectrum for
+every <span class="math inline">\(M\)</span> if and only if <span class="math inline">\(\operatorname{colim}_A\)</span> is exact on
+<span class="math inline">\((R\text{-}\mathrm{Mod})^A\)</span>. If integral abelian colimits over <span class="math inline">\(A\)</span> are exact,
+then this condition holds for every such <span class="math inline">\(R\)</span>, in particular for
+<span class="math inline">\(R=\mathbb Q\)</span> and <span class="math inline">\(R=\mathbb F_p\)</span> for every prime <span class="math inline">\(p\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The simplicial replacement of <span class="math inline">\(M\)</span> has group in degree <span class="math inline">\(n\)</span>
+<span class="math display">\[B_n(A,M)=\bigoplus_{a_0\xrightarrow{f_1}a_1\to\cdots\xrightarrow{f_n}a_n}
+ M(a_0).\]</span>
+For <span class="math inline">\(n&gt;0\)</span>, its first face uses <span class="math inline">\(M(f_1):M(a_0)\to M(a_1)\)</span>,
+its interior faces compose adjacent arrows, and its last face drops the
+last arrow. Degeneracies insert identities. The alternating face map gives
+a chain differential. This augmented bar complex computes derived colimits:
+it is the usual two-sided bar complex for the constant right <span class="math inline">\(RA\)</span>-module
+<span class="math inline">\(\underline R\)</span> and the left <span class="math inline">\(RA\)</span>-module <span class="math inline">\(M\)</span>. To check the assertion without
+a projectivity assumption on the <span class="math inline">\(R\)</span>-modules <span class="math inline">\(M(a)\)</span>, take a projective
+resolution in <span class="math inline">\((R\text{-}\mathrm{Mod})^A\)</span> and use the associated double
+complex. In one order the objectwise resolution gives <span class="math inline">\(B_\bullet(A,M)\)</span>.
+In the other order, each projective diagram is a retract of a sum of
+covariant representables, whose augmented bar complexes contract. Both
+filtrations are bounded in each total degree.</p>
+<p>Applying Eilenberg–MacLane spectra to the displayed simplicial
+replacement and realizing computes the homotopy colimit. The realization
+spectral sequence has <span class="math inline">\(E^1_{n,q}=0\)</span> unless <span class="math inline">\(q=0\)</span>, and its remaining row is
+the displayed bar complex. Hence its homotopy groups are the stated derived
+colimits. The forgetful functor from <span class="math inline">\(HR\)</span>-module spectra to spectra
+preserves colimits, so the two homotopy colimits agree after forgetting.
+A right-exact additive functor between these abelian categories is exact
+if and only if its first left derived functor vanishes on every object;
+exactness then kills all higher derived functors. Finally the underlying
+abelian group of an <span class="math inline">\(R\)</span>-module colimit is its colimit in abelian groups,
+as is immediate from the common direct-sum and relation presentation.
+Thus exactness of integral colimits implies exactness for <span class="math inline">\(R\)</span>-module
+diagrams.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault (Complete statement and governing definitions compared with complete source units. No whole-statement target; no independent proof or computation verification newly claimed.)</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.12)</li></ul></details></section>
+<section class="unit" id="e-totex-main-tested"><h3>651.26 Proposition (Proved: coefficient classes actually tested by totality)</h3><div class="stmt"><p>Suppose that <span class="math inline">\(A\)</span> is totally <span class="math inline">\(W_\infty\)</span>-aspherical. For every commutative ring
+<span class="math inline">\(R\)</span>, every covariant <span class="math inline">\(H:A\to\mathrm{Set}\)</span>, and every <span class="math inline">\(i&gt;0\)</span>,
+<span class="math display">\[L_i\operatorname{colim}_A R[H]=0.\]</span>
+The same vanishing holds for direct sums, direct summands, and filtered
+colimits of such coefficient diagrams.</p></div><details class="proof"><summary>Proof</summary><p>The bar complex <span class="math inline">\(B_\bullet(A,R[H])\)</span> is canonically the chain complex of
+<span class="math inline">\(N\operatorname{El}_A(H)\)</span> with coefficients in <span class="math inline">\(R\)</span>: a basis element is a
+string in <span class="math inline">\(A\)</span> together with its starting element of <span class="math inline">\(H\)</span>. Each component
+is weakly contractible by the checked action criterion R1. This proves
+the first assertion. The bar construction is additive and commutes with
+all direct sums and filtered colimits of coefficient diagrams. Homology
+commutes with direct sums and filtered colimits in <span class="math inline">\(R\)</span>-modules, and it
+preserves retract decompositions, proving the remaining assertions.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Homological Algebra).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0589/index.html#e-hexagon-2611-01026-prop-total">589.5</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.13)</li></ul></details></section>
+<section class="unit" id="e-totex-main-ring-affine"><h3>651.27 Proposition (Proved: the affine criterion with specified coefficients)</h3><div class="stmt"><p>Let <span class="math inline">\(R\)</span> be a nonzero commutative ring and let <span class="math inline">\(A\)</span> be a small category in
+which every finite set of objects has a common successor. The following
+are equivalent: colimits are exact on <span class="math inline">\((R\text{-}\mathrm{Mod})^A\)</span>;
+every finite family <span class="math inline">\(a_0,\ldots,a_k:p\to q\)</span> has an element
+<span class="math inline">\(t\in R[A(q,r)]\)</span> for some <span class="math inline">\(r\)</span>, of coefficient sum <span class="math inline">\(1\)</span>, with
+<span class="math inline">\(ta_i=ta_0\)</span> for every <span class="math inline">\(i\)</span>; the category <span class="math inline">\(\operatorname{Aff}_R(A)\)</span> is
+filtered. Here its objects are those of <span class="math inline">\(A\)</span>, its arrows are the finite
+<span class="math inline">\(R\)</span>-linear arrow combinations of coefficient sum <span class="math inline">\(1\)</span>, and composition
+is extended bilinearly.</p></div><details class="proof"><summary>Proof</summary><p>For necessity put <span class="math inline">\(P_x=R[A(x,-)]\)</span> and form the natural map
+<span class="math inline">\(d:P_q\to P_p^{\oplus k}\)</span>, <span class="math inline">\(d(t)=(t(a_i-a_0))_{i=1}^k\)</span>.
+The colimit of each representable module is canonically <span class="math inline">\(R\)</span> and every
+precomposition map between representables induces the identity of <span class="math inline">\(R\)</span>.
+Thus <span class="math inline">\(\operatorname{colim}_A d=0\)</span>. Exactness implies that
+<span class="math inline">\(\operatorname{colim}_A\ker d\to R\)</span> is surjective. A preimage of <span class="math inline">\(1\)</span>
+is a finite sum of classes of elements of <span class="math inline">\(\ker d\)</span> at finitely many
+objects. Move all of them to a common successor and add them there;
+the result is the required <span class="math inline">\(t\)</span>.</p>
+<p>The affine criterion implies filteredness of <span class="math inline">\(\operatorname{Aff}_R(A)\)</span>:
+given parallel affine arrows <span class="math inline">\(\alpha,\beta:p\to q\)</span>, collect the finite
+set of ordinary arrows in their supports and equalize that entire
+family by <span class="math inline">\(t\)</span>. Since the coefficient sums of <span class="math inline">\(\alpha,\beta\)</span> are both
+<span class="math inline">\(1\)</span>, <span class="math inline">\(t\alpha=t\beta\)</span>. Common successors and nonemptiness are already
+part of the hypotheses. Conversely filteredness equalizes a finite
+family of ordinary arrows viewed as affine arrows.</p>
+<p>An <span class="math inline">\(R\)</span>-module diagram <span class="math inline">\(F\)</span> extends to <span class="math inline">\(\operatorname{Aff}_R(A)\)</span> by
+<span class="math inline">\(F(\sum_i r_i f_i)=\sum_i r_iF(f_i)\)</span>. This is a functor by
+bilinearity of composition. An <span class="math inline">\(A\)</span>-cocone <span class="math inline">\(\lambda_a:F(a)\to V\)</span>
+is automatically a cocone for this extension, since
+<span class="math inline">\(\lambda_b\sum_i r_iF(f_i)=(\sum_i r_i)\lambda_a=\lambda_a\)</span>.
+Hence the two colimits agree by their actual universal cocones.
+The extension preserves short exact sequences objectwise, and
+filtered colimits of <span class="math inline">\(R\)</span>-modules are exact. This proves sufficiency.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: it generalizes <a href="https://stacks.math.columbia.edu/tag/04B0">Tag 04B0</a>.</p><p class="links" data-pagefind-ignore>Special case of <a href="../0653/index.html#e-total-asphericity-d-affine-exactness">653.22</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: other (known: IM 1976, Remark p. 296: the review&#x27;s row D.14)</li></ul></details></section>
+<section class="unit" id="e-totex-main-field-tests"><h3>651.28 Proposition (Proved: separate finite tests over $\mathbb Q$ and $\mathbb F_p$)</h3><div class="stmt"><p>Fix a finite parallel family <span class="math inline">\(a_0,\ldots,a_k:p\to q\)</span> in a small category <span class="math inline">\(A\)</span>. A simultaneous rational affine equalizer exists if and only if, at some object <span class="math inline">\(r\)</span>, an integral combination <span class="math inline">\(t\in\mathbb Z[A(q,r)]\)</span> satisfies all <span class="math inline">\(t(a_i-a_0)=0\)</span> and has nonzero augmentation. A simultaneous <span class="math inline">\(\mathbb F_p\)</span>-affine equalizer exists if and only if such an integral combination at some <span class="math inline">\(r\)</span> satisfies
+<span class="math display">\[t(a_i-a_0)\in p\mathbb Z[A(p,r)]\quad(1\leq i\leq k),
+ \qquad \operatorname{aug}(t)\not\equiv0\pmod p.\]</span>
+Thus these are different exact finite-support tests; the modular test concerns the kernel after reduction, not an unjustified reduction of the integral kernel.</p></div><details class="proof"><summary>Proof</summary><p>Clear the finitely many denominators of a rational affine equalizer; its resulting nonzero augmentation is that denominator. Conversely divide an integral simultaneous annihilator by its nonzero augmentation in <span class="math inline">\(\mathbb Q\)</span>. For <span class="math inline">\(\mathbb F_p\)</span>, lift its finitely many coefficients to integers; the equations then hold modulo <span class="math inline">\(p\)</span> and the augmentation is one modulo <span class="math inline">\(p\)</span>. Conversely reduce the stated integral combination and multiply by the inverse of its nonzero augmentation in the field. Every map is between the displayed free modules at the single object <span class="math inline">\(r\)</span>, so neither argument interchanges a colimit with a kernel.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.15)</li></ul></details></section>
+<section class="unit" id="e-totex-main-stable-open"><h3>651.29 Conjecture (Open: integral and field coefficient implications)</h3><div class="stmt"><p>We do not prove or refute, for arbitrary totally aspherical <span class="math inline">\(A\)</span>, exactness
+of colimits on all abelian-group diagrams, all <span class="math inline">\(\mathbb Q\)</span>-vector-space
+diagrams, or all <span class="math inline">\(\mathbb F_p\)</span>-vector-space diagrams. These are three
+separate unresolved implications in this return; Proposition <a href="#main:stable" data-reference-type="ref" data-reference="main:stable">[main:stable]</a>
+settles them affirmatively for every <span class="math inline">\(A\)</span> already known to have exact
+integral colimits, including <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span>.</p>
+<p>For the integral implication the smallest unhandled affine test is a
+triple <span class="math inline">\(a_0,a_1,a_2:p\to q\)</span>: writing
+<span class="math inline">\(K_i=\ker(P_q\xrightarrow{a_i-a_0}P_p)\)</span>, it asks whether
+<span class="math inline">\(\operatorname{aug}(K_1\cap K_2)=\mathbb Z\)</span>. Totality supplies each
+pairwise affine equalizer, but does not by the arguments here supply their
+simultaneous intersection. For each field variant, pairs are already supplied by reduction or extension of the integral pair equalizers. Its first unhandled case is likewise a triple, with the exact rational or modular equations in Proposition <a href="#main:field-tests" data-reference-type="ref" data-reference="main:field-tests">[main:field-tests]</a>. For <span class="math inline">\(\mathbb F_p\)</span>, the kernels must be formed over that field; they need not be tensor products of the integral kernels.</p>
+<p>The attempted free-resolution reduction has a precise missing step.
+A simplicial free-abelian resolution with terms <span class="math inline">\(\mathbb Z[S_n]\)</span> is
+acyclic objectwise, and totality controls its underlying simplicial-set
+colimit. The abelian colimit of a free term, however, is
+<span class="math inline">\(\mathbb Z[\operatorname{colim}^{\mathrm{Set}}_A S_n]\)</span>, whereas the set
+colimit of its underlying group is
+<span class="math inline">\(\operatorname{colim}^{\mathrm{Set}}_A U\mathbb Z[S_n]\)</span>.
+The canonical map from the latter set to the underlying set of the former
+need not be bijective. Its substitution into the argument is therefore
+not a proof. No finite-category or monoid search is claimed: R5 excludes
+those shapes as separators.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+<section class="unit" id="e-totex-main-reflection"><h3>651.30 Theorem (Proved: the reflection formula requested in D.5)</h3><div class="stmt"><p>Let <span class="math inline">\(A\)</span> be totally <span class="math inline">\(W_\infty\)</span>-aspherical and <span class="math inline">\(F:A\to\mathrm{Ab}\)</span> be
+covariant. Define the set-valued presheaf
+<span class="math display">\[G_F(P)=\operatorname{colim}^{\mathrm{Set}}_{a\in A}
+       \operatorname{Hom}_{\mathrm{Ab}}(P,F(a)),\qquad P\in\mathcal C.\]</span>
+Then, naturally in <span class="math inline">\(F\)</span>,
+<span class="math display">\[LG_F\simeq \operatorname{colim}^{D(\mathbb Z)_{\geq0}}_{a\in A}F(a),
+ \qquad
+ \pi_i(LG_F)\cong L_i\operatorname{colim}_A F\quad(i\geq0).\]</span>
+In particular <span class="math inline">\(G_F(\mathbb Z^n)=\operatorname{colim}^{\mathrm{Set}}_A(UF)^n\)</span>
+with the variance specified in the question.</p></div><details class="proof"><summary>Proof</summary><p>For an abelian group <span class="math inline">\(V\)</span>, put <span class="math inline">\(jV(P)=\operatorname{Hom}(P,V)\)</span>, considered
+as a discrete-space-valued presheaf. This presheaf is product-preserving
+and represents <span class="math inline">\(V[0]\)</span> under the above equivalence. Colimits in
+<span class="math inline">\(\mathcal P(\mathcal C)\)</span> are pointwise, so the value at <span class="math inline">\(P\)</span> of
+<span class="math inline">\(\operatorname{colim}^{\mathcal P(\mathcal C)}_A jF\)</span> is
+<span class="math display">\[\operatorname{hocolim}_{a\in A}\operatorname{Hom}(P,F(a)).\]</span>
+This is weakly equivalent, by the specified comparison map of R1 applied
+to the set functor <span class="math inline">\(a\mapsto\operatorname{Hom}(P,F(a))\)</span>, to <span class="math inline">\(G_F(P)\)</span>.
+The comparisons are natural in <span class="math inline">\(P\)</span> and <span class="math inline">\(F\)</span>, giving an equivalence
+<span class="math inline">\(\operatorname{colim}^{\mathcal P(\mathcal C)}_A jF\simeq G_F\)</span>.
+As a left adjoint, <span class="math inline">\(L\)</span> preserves colimits. Moreover <span class="math inline">\(LjF(a)=jF(a)\)</span>.
+Applying <span class="math inline">\(L\)</span> therefore proves the first equivalence. The bar computation
+of Proposition <a href="#main:stable" data-reference-type="ref" data-reference="main:stable">[main:stable]</a> proves the homotopy-group formula.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Derived Categories).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-main-stable">651.25</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.17)</li></ul></details></section>
+<section class="unit" id="e-totex-main-reflection-criterion"><h3>651.31 Proposition (Proved: an intrinsic finite-chain criterion)</h3><div class="stmt"><p>For any set-valued presheaf <span class="math inline">\(G:\mathcal C^{\mathrm{op}}\to\mathrm{Set}\)</span>,
+let <span class="math inline">\(E_G\)</span> have objects <span class="math inline">\((P,x)\)</span> with <span class="math inline">\(x\in G(P)\)</span> and arrows
+<span class="math inline">\(f:(P,x)\to(Q,y)\)</span> the homomorphisms <span class="math inline">\(f:P\to Q\)</span> satisfying
+<span class="math inline">\(G(f)(y)=x\)</span>. Put <span class="math inline">\(V_G(P,x)=P\)</span>. Define the explicit chain complex
+<span class="math display">\[C_n(G)=\bigoplus_{(P_0,x_0)\xrightarrow{f_1}\cdots
+                         \xrightarrow{f_n}(P_n,x_n)} P_0,\]</span>
+with the usual alternating bar faces: the first face applies <span class="math inline">\(f_1\)</span> to
+the coefficient and all other faces compose or delete arrows. Then
+<span class="math display">\[\pi_i(LG)=H_i(C_\bullet(G)).\]</span>
+Consequently <span class="math inline">\(LG\)</span> is discrete if and only if every finite-support
+positive-degree cycle in this displayed complex is the boundary of a
+finite-support chain. This criterion involves only the values of <span class="math inline">\(G\)</span>,
+its restriction maps, and homomorphisms between finite free abelian
+groups; it contains no reference to the reflection <span class="math inline">\(L\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Write <span class="math inline">\(yP=\operatorname{Hom}_{\mathcal C}(-,P)\)</span> for the representable.
+The canonical homotopy-colimit density map
+<span class="math display">\[\operatorname{hocolim}_{(P,x)\in E_G}yP\longrightarrow G\]</span>
+is an equivalence in <span class="math inline">\(\mathcal P(\mathcal C)\)</span>. Indeed, evaluating at
+<span class="math inline">\(Q\in\mathcal C\)</span> decomposes the source over <span class="math inline">\(z\in G(Q)\)</span>. The category
+indexing the component of <span class="math inline">\(z\)</span> consists of factorizations
+<span class="math inline">\(z=G(f)(x)\)</span> with <span class="math inline">\(f:Q\to P\)</span> and has the initial object
+<span class="math inline">\((P,x,f)=(Q,z,\operatorname{id}_Q)\)</span>. Each such component is contractible.
+Every representable <span class="math inline">\(yP\)</span> is product-preserving and corresponds to <span class="math inline">\(P[0]\)</span>.
+Applying <span class="math inline">\(L\)</span> to density gives
+<span class="math inline">\(LG\simeq\operatorname{hocolim}_{E_G}V_G\)</span> in <span class="math inline">\(D(\mathbb Z)_{\geq0}\)</span>.
+The bar complex is precisely <span class="math inline">\(C_\bullet(G)\)</span>. Elements of a direct sum
+have finite support, so the stated cycle-filling criterion is exactly
+vanishing of its positive homology groups.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Homological Algebra).</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.18)</li></ul></details></section>
+<section class="unit" id="e-totex-main-sign"><h3>651.32 Counterexample (Refuted: a set-valued presheaf need not reflect discretely)</h3><div class="stmt"><p>Let
+<span class="math display">\[G(P)=\operatorname{Hom}(P,\mathbb Z)/\{\pm1\},\]</span>
+where <span class="math inline">\(-1\)</span> acts by postcomposition with <span class="math inline">\(-\operatorname{id}_{\mathbb Z}\)</span>.
+This formula specifies the presheaf on every object and arrow. Then
+<span class="math display">\[\pi_{2j}(LG)\cong\mathbb Z/2\quad(j\geq0),\qquad
+ \pi_{2j+1}(LG)=0\quad(j\geq0).\]</span>
+Thus even the quotient of one representable by this two-element
+automorphism action can have a nondiscrete reflection.</p></div><details class="proof"><summary>Proof</summary><p>Set <span class="math inline">\(C_2=\{1,\sigma\}\)</span>. It acts on <span class="math inline">\(y\mathbb Z\)</span> by sign and trivially
+on the zero subpresheaf <span class="math inline">\(y0\)</span>. At every finite free <span class="math inline">\(P\)</span> the action on
+<span class="math inline">\(\operatorname{Hom}(P,\mathbb Z)\setminus\{0\}\)</span> is free, because this
+hom group is torsion-free. Therefore the following square is a homotopy
+pushout, as can be checked pointwise:
+<span class="math display">\[\begin{array}{ccc}
+ (y0)_{hC_2}&amp;\longrightarrow&amp;(y\mathbb Z)_{hC_2}\\
+ \downarrow&amp;&amp;\downarrow\\
+ y0&amp;\longrightarrow&amp;G.
+\end{array}\]</span>
+On evaluation, the upper-right space is the disjoint union of <span class="math inline">\(BC_2\)</span>
+(the zero orbit) and contractible components indexed by the nonzero
+sign orbits. The pushout replaces exactly the <span class="math inline">\(BC_2\)</span> component by one
+point, leaving the discrete sign-orbit set up to weak equivalence.
+This construction is natural in <span class="math inline">\(P\)</span>.</p>
+<p>The reflection preserves the pushout and the homotopy-orbit colimits.
+Since <span class="math inline">\(L(y0)=0\)</span> and <span class="math inline">\(L(y\mathbb Z)=\mathbb Z[0]\)</span>, it follows that
+<span class="math display">\[LG\simeq (\mathbb Z[0]_{\mathrm{sign}})_{hC_2}.\]</span>
+The standard free two-periodic <span class="math inline">\(\mathbb Z[C_2]\)</span>-resolution of the trivial
+right module has maps alternating <span class="math inline">\(\sigma-1\)</span> and <span class="math inline">\(1+\sigma\)</span>.
+Its exactness follows directly in the basis <span class="math inline">\(1,\sigma\)</span>:
+the kernel of multiplication by <span class="math inline">\(\sigma-1\)</span> is generated by <span class="math inline">\(1+\sigma\)</span>,
+and the kernel of multiplication by <span class="math inline">\(1+\sigma\)</span> is generated by
+<span class="math inline">\(\sigma-1\)</span>. Tensoring with the left sign module <span class="math inline">\(\mathbb Z\)</span> produces
+<span class="math display">\[\cdots\xrightarrow{-2}\mathbb Z\xrightarrow{0}\mathbb Z
+ \xrightarrow{-2}\mathbb Z\xrightarrow{0}\mathbb Z
+ \xrightarrow{-2}\mathbb Z,\]</span>
+with the rightmost term in degree zero. Its homology is the displayed
+sequence. The attached program checks the resolution matrices, the sign
+action, and the homology through degree ten; the periodic argument
+proves all degrees.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Derived Categories).</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+<section class="unit" id="e-totex-main-special-presheaves"><h3>651.33 Conjecture (Open: the special presheaves $G_F$)</h3><div class="stmt"><p>Example <a href="#main:sign" data-reference-type="ref" data-reference="main:sign">[main:sign]</a> refutes the unrestricted assertion that <span class="math inline">\(LG\)</span> is
+discrete for every set-valued <span class="math inline">\(G\)</span>. It does not refute discreteness for
+<span class="math inline">\(G=G_F\)</span> with <span class="math inline">\(A\)</span> total. By Theorem <a href="#main:reflection" data-reference-type="ref" data-reference="main:reflection">[main:reflection]</a>, that restricted
+assertion is exactly the integral main question. No presentation of the
+sign-orbit presheaf as such a <span class="math inline">\(G_F\)</span> over a total shape has been obtained.
+Its natural category of elements is not a candidate total shape:
+<span class="math inline">\((\mathbb Z,[\operatorname{id}])\)</span> is weakly terminal and has parallel
+endomorphisms <span class="math inline">\(\operatorname{id}\)</span> and <span class="math inline">\(-\operatorname{id}\)</span> which cannot
+be equalized. An equalizing arrow would be a homomorphism
+<span class="math inline">\(f:\mathbb Z\to Q\)</span> with <span class="math inline">\(f=-f\)</span>, hence <span class="math inline">\(f=0\)</span>, whereas belonging to this
+category of elements requires a homomorphism <span class="math inline">\(Q\to\mathbb Z\)</span> whose
+composite with <span class="math inline">\(f\)</span> is <span class="math inline">\(\pm\operatorname{id}\)</span>. This is impossible.
+Thus R5 explicitly rules out that natural presentation, and the smallest
+unhandled integral affine test remains the triple in
+Obstruction <a href="#main:stable-open" data-reference-type="ref" data-reference="main:stable-open">[main:stable-open]</a>.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-totex-d-r9"><h3>651.34 Proposition (Proved: products, opfibrations, and element components)</h3><div class="stmt"><p>Total categories are closed under finite products, Grothendieck opfibrations with total fibres and total base, and passage to nonempty connected components of categories of elements. The same statements hold for exactness of abelian colimits. Final images preserve both properties as in Proposition <a href="#D:final-images" data-reference-type="ref" data-reference="D:final-images">[D:final-images]</a>.</p></div><details class="proof"><summary>Proof</summary><p>For element components the totality assertion is the explicit inherited-action construction of Audit <a href="#A:R1" data-reference-type="ref" data-reference="A:R1">[A:R1]</a>; for exactness it is the exact direct-sum functor <span class="math inline">\(\Sigma_H\)</span> of Audit <a href="#A:R2" data-reference-type="ref" data-reference="A:R2">[A:R2]</a>, followed by extension by zero on other components. For products, iterated ordinary and homotopy colimits give
+<span class="math display">\[\operatorname*{hocolim}_{A\times B}H\simeq
+ \operatorname*{hocolim}_A\operatorname*{hocolim}_BH(a,-)\simeq
+ \operatorname*{colim}_A\operatorname*{colim}_BH\]</span>
+for every covariant set action <span class="math inline">\(H:A\times B\to\mathbf{Set}\)</span>. These comparisons are induced by the bar augmentations, so they are natural in <span class="math inline">\(a\)</span> and compatible with the discrete target. This proves the action criterion; nonempty connectedness follows from that of the two factors. The empty product is the terminal category. On abelian diagrams the iterated colimit is a composition of exact functors.</p>
+<p>More generally let <span class="math inline">\(p:E\to B\)</span> be a Grothendieck opfibration. A choice of opcartesian lifts identifies it over <span class="math inline">\(B\)</span>, up to equivalence, with a Grothendieck construction of a pseudofunctor <span class="math inline">\(b\mapsto E_b\)</span>. For <span class="math inline">\(H:E\to\mathbf{Set}\)</span>, the fibre inclusion <span class="math inline">\(E_b\to E/b\)</span> is final and homotopy final: an object <span class="math inline">\((e,p(e)\to b)\)</span> has the specified opcartesian lift to a fibre object, initial among its maps into <span class="math inline">\(E_b\)</span>. The comparison is natural up to the coherent isomorphisms of the chosen lifts. Thus homotopy left Kan extension along <span class="math inline">\(p\)</span> is computed by <span class="math inline">\(b\mapsto\operatorname*{hocolim}_{E_b}H|_{E_b}\)</span>, and ordinary left Kan extension by <span class="math inline">\(b\mapsto\operatorname*{colim}_{E_b}H|_{E_b}\)</span>. Totality of each fibre makes their comparison an equivalence to a set-valued functor. The base’s action criterion and composition of left Kan extensions now give the action criterion for <span class="math inline">\(E\)</span>. Its nonempty connectedness follows by lifting a zigzag in <span class="math inline">\(B\)</span> and joining choices within the connected fibres. For abelian diagrams the same ordinary fibre formula makes <span class="math inline">\(p_!:\mathbf{Ab}^E\to\mathbf{Ab}^B\)</span> exact objectwise, and <span class="math inline">\(\operatorname*{colim}_E=\operatorname*{colim}_Bp_!\)</span> proves exactness. This checks R9’s preservation assertions with the specified comparison functors, without assuming any converse to R2.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.21)</li></ul></details></section>
+<section class="unit" id="e-totex-d-final-images"><h3>651.35 Proposition (Proved: final images preserve both properties)</h3><div class="stmt"><p>Let <span class="math inline">\(u:A\to B\)</span> be an ordinary final functor. If <span class="math inline">\(A\)</span> is total, then <span class="math inline">\(B\)</span> is total. If <span class="math inline">\(\operatorname*{colim}_A:\mathbf{Ab}^A\to\mathbf{Ab}\)</span> is exact, then <span class="math inline">\(\operatorname*{colim}_B:\mathbf{Ab}^B\to\mathbf{Ab}\)</span> is exact.</p></div><details class="proof"><summary>Proof</summary><p>For a final <span class="math inline">\(v:B\to C\)</span>, the composite <span class="math inline">\(vu\)</span> is final. To check composition, for <span class="math inline">\(c\in C\)</span> form the Grothendieck construction of the connected nonempty categories <span class="math inline">\(b\backslash A\)</span> over <span class="math inline">\(c\backslash B\)</span>; its projection and its functor to <span class="math inline">\(c\backslash A\)</span> induce bijections on components, so the latter is nonempty and connected. Thus totality of <span class="math inline">\(A\)</span> gives contractibility of <span class="math inline">\(BC\)</span>, for every such <span class="math inline">\(v\)</span>, including <span class="math inline">\(v=\mathrm{id}_B\)</span>. This proves totality of <span class="math inline">\(B\)</span>. For an abelian diagram <span class="math inline">\(F:B\to\mathbf{Ab}\)</span>, the canonical comparison <span class="math inline">\(\operatorname*{colim}_Au^*F\to\operatorname*{colim}_BF\)</span> is an isomorphism by ordinary finality. Restriction <span class="math inline">\(u^*:\mathbf{Ab}^B\to\mathbf{Ab}^A\)</span> is exact, because exactness is evaluated objectwise. The isomorphism therefore proves the exactness assertion without requiring <span class="math inline">\(u\)</span> to be homotopy final for arbitrary coefficients.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.22)</li></ul></details></section>
+<section class="unit" id="e-totex-d-cosieves"><h3>651.36 Proposition (Proved: nonempty full cosieves)</h3><div class="stmt"><p>Let <span class="math inline">\(V\subset A\)</span> be a nonempty full cosieve. If <span class="math inline">\(A\)</span> is total, so is <span class="math inline">\(V\)</span>. If abelian colimits over <span class="math inline">\(A\)</span> are exact, so are abelian colimits over <span class="math inline">\(V\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>For totality, common successors in <span class="math inline">\(A\)</span> make <span class="math inline">\(V\)</span> connected: a common successor of two objects of <span class="math inline">\(V\)</span> belongs to <span class="math inline">\(V\)</span>. A functor <span class="math inline">\(H:V\to\mathbf{Set}\)</span> extends to <span class="math inline">\(\widetilde H:A\to\mathbf{Set}\)</span> by the empty set outside <span class="math inline">\(V\)</span>. Arrows entering <span class="math inline">\(V\)</span> act by the unique map from the empty set, and no arrow leaves <span class="math inline">\(V\)</span>. Consequently <span class="math inline">\(\operatorname{El}_A(\widetilde H)=\operatorname{El}_V(H)\)</span>, as categories with specified arrows. The action criterion applies. This verifies the cosieve step in PRETOT, Proposition B.4, in the unrestricted category case.</p>
+<p>For exactness, the analogous extension <span class="math inline">\(j_!: \mathbf{Ab}^V\to\mathbf{Ab}^A\)</span> by zero is exact, and the cocone universal property gives <span class="math inline">\(\operatorname*{colim}_Aj_!F\cong\operatorname*{colim}_VF\)</span>. Exactness follows by composition. An empty cosieve has exact abelian colimits, but it is neither total nor <span class="math inline">\(\operatorname{Aff}_\mathbb Z\)</span>-filtered under the nonempty convention used for the two classes in Part D.6. Thus it supplies no separation of those classes; the equivalence between exactness and filtered affinization must remain componentwise when emptiness is allowed.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><p class="links" data-pagefind-ignore>Special case of <a href="../0651/index.html#e-totex-d-operations-answer">651.39</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.23)</li></ul></details></section>
+<section class="unit" id="e-totex-d-localization-karoubi"><h3>651.37 Proposition (Proved: localization and idempotent completion)</h3><div class="stmt"><p>For any set of arrows <span class="math inline">\(S\)</span> of <span class="math inline">\(A\)</span>, ordinary localization <span class="math inline">\(A\to A[S^{-1}]\)</span> preserves totality and exactness of abelian colimits. Both properties are invariant under idempotent completion <span class="math inline">\(A\to\operatorname{Kar}(A)\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The localization functor <span class="math inline">\(\ell:A\to B=A[S^{-1}]\)</span> is final. Indeed the object set may be taken unchanged, and <span class="math inline">\((b,\mathrm{id}_b)\)</span> belongs to <span class="math inline">\(b\backslash A\)</span>. Any object <span class="math inline">\((a,w:b\to a)\)</span> is represented by a finite word in arrows of <span class="math inline">\(A\)</span> and formal inverses of arrows in <span class="math inline">\(S\)</span>. Its partial words give a zigzag in <span class="math inline">\(b\backslash A\)</span>: an ordinary letter gives a forward comma arrow and an inverse letter a backward comma arrow. This joins <span class="math inline">\((a,w)\)</span> to <span class="math inline">\((b,\mathrm{id}_b)\)</span>. Relations between word representatives do not affect this existence argument. Proposition <a href="#D:final-images" data-reference-type="ref" data-reference="D:final-images">[D:final-images]</a> proves both preservation claims.</p>
+<p>Recall that <span class="math inline">\(\operatorname{Kar}(A)\)</span> has objects <span class="math inline">\((a,e)\)</span> with <span class="math inline">\(e:a\to a\)</span> idempotent, and arrows <span class="math inline">\(f:(a,e)\to(b,d)\)</span> the arrows <span class="math inline">\(f:a\to b\)</span> satisfying <span class="math inline">\(f=df=fe\)</span>; its identity at <span class="math inline">\((a,e)\)</span> is <span class="math inline">\(e\)</span>. For <span class="math inline">\(i:A\to\operatorname{Kar}(A)\)</span>, <span class="math inline">\(i(a)=(a,\mathrm{id}_a)\)</span>, the comma category <span class="math inline">\((a,e)\backslash A\)</span> contains <span class="math inline">\((a,e:(a,e)\to i(a))\)</span>. Every object <span class="math inline">\((b,f)\)</span> receives the arrow <span class="math inline">\(f:a\to b\)</span> from this chosen object, naturally in <span class="math inline">\((b,f)\)</span>. These arrows define a natural transformation from the constant functor at the chosen object to the identity. Hence <span class="math inline">\(i\)</span> is homotopy final, in particular final, so both properties pass from <span class="math inline">\(A\)</span> to <span class="math inline">\(\operatorname{Kar}(A)\)</span>.</p>
+<p>Conversely, every <span class="math inline">\(H:A\to\mathbf{Set}\)</span> extends to <span class="math inline">\(\overline H:\operatorname{Kar}(A)\to\mathbf{Set}\)</span> by
+<span class="math display">\[\overline H(a,e)=\{h\in H(a):H(e)h=h\},\qquad
+ \overline H(f)=H(f)|_{\overline H(a,e)}.\]</span>
+There is a canonical isomorphism <span class="math inline">\(\operatorname{El}_{\operatorname{Kar}(A)}\overline H\cong\operatorname{Kar}(\operatorname{El}_AH)\)</span>: an idempotent at <span class="math inline">\((a,h)\)</span> is precisely an <span class="math inline">\(e\)</span> with <span class="math inline">\(H(e)h=h\)</span>. The inclusion of any category in its idempotent completion is a homotopy equivalence on classifying spaces by the comma contraction just established and Theorem A. Thus totality of <span class="math inline">\(\operatorname{Kar}(A)\)</span> gives the action criterion for <span class="math inline">\(A\)</span>, component by component. Their components agree, so nonempty connectedness also transfers.</p>
+<p>For abelian groups use <span class="math inline">\(\overline F(a,e)=\operatorname{im}F(e)\)</span>. This defines the inverse of the restriction equivalence <span class="math inline">\(\mathbf{Ab}^{\operatorname{Kar}(A)}\simeq\mathbf{Ab}^A\)</span>. It is exact: each idempotent splits its group into image and kernel, and a commuting short exact sequence splits into the corresponding two short exact sequences. Finality gives <span class="math inline">\(\operatorname*{colim}_AF\cong\operatorname*{colim}_{\operatorname{Kar}(A)}\overline F\)</span>, proving reflection of exactness.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-final-images">651.35</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.24)</li></ul></details></section>
+<section class="unit" id="e-totex-d-filtered-unions"><h3>651.38 Proposition (Proved: filtered colimits along final transition functors)</h3><div class="stmt"><p>Let <span class="math inline">\(I\)</span> be a nonempty filtered small category, let <span class="math inline">\(A:I\to\mathbf{Cat}\)</span> be a diagram all of whose transition functors are final, and put <span class="math inline">\(C=\operatorname*{colim}_I A_i\)</span> in <span class="math inline">\(\mathbf{Cat}\)</span>. Every structural functor <span class="math inline">\(A_i\to C\)</span> is final. Consequently, if one <span class="math inline">\(A_i\)</span> is total, then <span class="math inline">\(C\)</span> is total; if one <span class="math inline">\(A_i\)</span> has exact abelian colimits, so does <span class="math inline">\(C\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>A finite list of objects, arrows, and equations in a filtered colimit of categories is represented at some common stage, after choosing transitions from the finitely many stages involved. This follows directly by taking filtered colimits of object and arrow sets: source, target, identity and composition are finitary, and each equality in a filtered colimit of sets becomes an equality at a later stage.</p>
+<p>Fix <span class="math inline">\(i\)</span> and <span class="math inline">\(c\in C\)</span>. Represent <span class="math inline">\(c\)</span> at <span class="math inline">\(A_j\)</span>, choose a stage <span class="math inline">\(A_k\)</span> receiving <span class="math inline">\(A_i,A_j\)</span>, and apply finality of <span class="math inline">\(A_i\to A_k\)</span> to the chosen representative of <span class="math inline">\(c\)</span>. This gives an object of <span class="math inline">\(c\backslash A_i\)</span> in <span class="math inline">\(C\)</span>. For two objects of that comma category, represent their two arrows at one later stage with a fixed transition from <span class="math inline">\(A_i\)</span>; filteredness equalizes any competing transitions. At that stage the comma category for the final transition from <span class="math inline">\(A_i\)</span> is connected, so it supplies a finite connecting zigzag. Its image in <span class="math inline">\(C\)</span> connects the original two objects. Thus <span class="math inline">\(A_i\to C\)</span> is final. The last claims follow from Proposition <a href="#D:final-images" data-reference-type="ref" data-reference="D:final-images">[D:final-images]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-final-images">651.35</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.25)</li></ul></details></section>
+<section class="unit" id="e-totex-d-operations-answer"><h3>651.39 Corollary (Proved: no separation by the four named operations)</h3><div class="stmt"><p>Both classes in Part D.6 are preserved by nonempty full cosieves, ordinary localizations, idempotent completion, and filtered colimits of categories along final transitions. These operations therefore supply no difference in preservation behavior. This does not assert that the two classes are equal, nor that their reflection behavior agrees for arbitrary localizations or cosieves.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-filtered-unions">651.38</a>, <a href="../0651/index.html#e-totex-d-localization-karoubi">651.37</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row D.26)</li></ul></details></section>
+<section class="unit" id="e-totex-e-word-exact"><h3>651.40 Theorem (Proved: exactness and totality of the colored-word families)</h3><div class="stmt"><p>For every finite <span class="math inline">\(m\geq1\)</span>, <span class="math inline">\(\operatorname{Aff}_{\mathbb Z}(W_m)\)</span> is filtered.
+Consequently <span class="math inline">\(W_m\)</span> is total. It is not filtered and is not sifted.
+In particular <span class="math inline">\(W_2,W_3,W_4\)</span> provide three pairwise nonequivalent
+nonfiltered total categories with exact abelian colimits.</p></div><details class="proof"><summary>Proof</summary><p>Concatenation supplies a common successor of two words. Let <span class="math inline">\(w\)</span>
+have length <span class="math inline">\(l&gt;0\)</span>. Use the normalized uncolored affine cone for
+<span class="math inline">\([l-1]\)</span> supplied by the checked R3 argument, writing
+<span class="math display">\[t=\sum_f n_f f\in\mathbb Z[\Delta_{\mathrm{inj}}([l-1],[N-1])],\qquad
+\sum_fn_f=1.\]</span>
+It satisfies <span class="math inline">\(ta=tb\)</span> for every pair of increasing injections with
+the same domain and codomain <span class="math inline">\([l-1]\)</span>. Take as target the word
+<span class="math inline">\(R=(1,\ldots,m)^N\)</span>. For each <span class="math inline">\(f\)</span>, define
+<span class="math display">\[\widetilde f_w:w\longrightarrow R,\qquad
+\widetilde f_w(i)=m f(i-1)+w_i,\]</span>
+using zero-based block indices and one-based positions in <span class="math inline">\(R\)</span>.
+This is a strictly increasing color-preserving injection. Set
+<span class="math inline">\(t_w=\sum_fn_f\widetilde f_w\)</span>. For a colored embedding
+<span class="math inline">\(a:p\to w\)</span>, its composite has positions
+<span class="math inline">\(m f(a(j)-1)+p_j\)</span>. Thus the signed combination <span class="math inline">\(t_wa\)</span> is obtained
+from the uncolored combination <span class="math inline">\(ta\)</span> by the same function replacing
+a block index <span class="math inline">\(r\)</span> in position <span class="math inline">\(j\)</span> by <span class="math inline">\(mr+p_j\)</span>. If <span class="math inline">\(a,b:p\to w\)</span>,
+the uncolored identity <span class="math inline">\(ta=tb\)</span> gives <span class="math inline">\(t_wa=t_wb\)</span>. Moreover
+<span class="math inline">\(\operatorname{aug}(t_w)=1\)</span>. For the empty word there is only one arrow to any
+target, so no equalizing condition is needed. This equalizes every
+finite family into <span class="math inline">\(w\)</span> simultaneously. The opened <span class="citation" data-cites="IsbellMitchell1973"></span> identify this with filtered affinization and
+exact abelian colimits. The exactness-to-totality argument audited
+in Part A then applies.</p>
+<p>For any color <span class="math inline">\(c\)</span>, the two arrows <span class="math inline">\(c\to cc\)</span> are distinct and
+cannot be post-equalized because every arrow is monic. Hence
+<span class="math inline">\(W_m\)</span> is not filtered. More directly, its cospan category on the
+pair <span class="math inline">\((c,c)\)</span> has exactly three components, according as the two
+selected positions compare by <span class="math inline">\(&lt;\)</span>, <span class="math inline">\(=\)</span>, or <span class="math inline">\(&gt;\)</span>. Every transition
+preserves the comparison, and each of the three components has an
+initial cospan, on <span class="math inline">\(cc\)</span>, <span class="math inline">\(c\)</span>, or <span class="math inline">\(cc\)</span> respectively. Thus the
+diagonal is not final, so <span class="math inline">\(W_m\)</span> is not sifted.</p>
+<p>The empty word is initial. Its noninitial atoms, meaning the
+noninitial objects which receive no arrow from a different
+noninitial object, are precisely the <span class="math inline">\(m\)</span> one-letter words. Every
+endomorphism is an identity and isomorphic words are equal.
+Equivalences preserve the initial object and these atoms, so the
+categories for distinct <span class="math inline">\(m\)</span> are not equivalent. The accompanying
+program lifts the exact integral cone coefficients to every word
+of length at most four for <span class="math inline">\(m=2,3,4\)</span> and verifies all parallel
+same-subword composites; the unbounded proof is the displayed
+formula.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Homological Algebra).</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row E.2)</li></ul></details></section>
+<section class="unit" id="e-totex-e-word-tests"><h3>651.41 Proposition (Proved: explicit one-type failures and maps toward $\Dinj$)</h3><div class="stmt"><p>For each <span class="math inline">\(m\geq1\)</span>, the bipartite Artin-group diagram of
+Proposition <a href="#D:RAAG" data-reference-type="ref" data-reference="D:RAAG">[D:RAAG]</a>, associated with the two arrows
+<span class="math inline">\(c\to cc\)</span>, has
+<span class="math display">\[\pi_1(\operatorname*{hocolim}_{W_m}BM)=\mathbb Z^2,\qquad
+H_2(\operatorname*{hocolim}_{W_m}BM;\mathbb Z)=\mathbb Z^2.\]</span>
+Its homotopy colimit is therefore not <span class="math inline">\(1\)</span>-truncated.
+There is no ordinary final functor <span class="math inline">\(W_m\to\Delta_{\mathrm{inj}}\)</span>. Also <span class="math inline">\(W_m\)</span>
+is not equivalent to <span class="math inline">\(\Delta_{\mathrm{inj}}\times I\)</span> for any filtered <span class="math inline">\(I\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The diagram is given completely by the formulas of
+Proposition <a href="#D:RAAG" data-reference-type="ref" data-reference="D:RAAG">[D:RAAG]</a>, with <span class="math inline">\(p=c\)</span>, <span class="math inline">\(q=cc\)</span>. Since no arrow
+equalizes the parallel pair, its equalizer action <span class="math inline">\(E\)</span> is empty.
+That proposition’s natural homology and fundamental-group
+calculations give the displayed groups. A <span class="math inline">\(K(\mathbb Z^2,1)\)</span> has second
+homology <span class="math inline">\(\mathbb Z\)</span>, proving the failure.</p>
+<p>Suppose <span class="math inline">\(F:W_m\to\Delta_{\mathrm{inj}}\)</span> is final. Choose an element of the
+nonempty ordinal <span class="math inline">\(F(\varnothing)\)</span>. The unique maps from the
+initial word give a natural distinguished element in each
+<span class="math inline">\(F(w)\)</span>. Since every <span class="math inline">\(F(a)\)</span> is injective, both the distinguished
+singletons and their complements are subfunctors of the underlying
+set functor. The comma category <span class="math inline">\([0]\backslash F\)</span> is precisely
+its category of elements. Finality requires it connected, and
+its distinguished subcategory is nonempty. Hence the complement
+is empty at every object: each <span class="math inline">\(F(w)\)</span> is a singleton. Then
+<span class="math inline">\([1]\backslash F\)</span> is empty, contradicting finality.
+Finally, <span class="math inline">\(W_m\)</span> has an initial object, whereas <span class="math inline">\(\Delta_{\mathrm{inj}}\times I\)</span>
+has none. Indeed an initial pair would give a unique morphism
+from its ordinal coordinate to every ordinal, which is impossible
+in <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span>. A filtered <span class="math inline">\(I\)</span> is nonempty, so the product is not
+empty either.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0652/index.html#e-pretot-f-raag-audit">652.39</a>, <a href="../0651/index.html#e-totex-d-raag">651.17</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover W_m,the designated parallel arrows and the RAAG diagram; do not identify categories merely from their letter-count notation.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row E.3)</li></ul></details></section>
+<section class="unit" id="e-totex-e-not-final-image"><h3>651.42 Theorem (Proved: the examples are not final images of semisimplicial products)</h3><div class="stmt"><p>For every <span class="math inline">\(m\geq2\)</span>, every finite integer <span class="math inline">\(r\geq1\)</span>, and every
+small filtered category <span class="math inline">\(I\)</span>, there is no ordinary final functor
+<span class="math display">\[F:\Delta_{\mathrm{inj}}^{\,r}\times I\longrightarrow W_m.\]</span>
+In particular there is no final functor <span class="math inline">\(\Delta_{\mathrm{inj}}\to W_m\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Suppose such <span class="math inline">\(F\)</span> is given. Let <span class="math inline">\(J\)</span> be the filtered poset of
+nonempty finite subsets of <span class="math inline">\(\mathbb Q\)</span>. An inclusion <span class="math inline">\(S\subset T\)</span>
+induces the order embedding between their ordinal skeleta.
+Restrict <span class="math inline">\(F\)</span> along <span class="math inline">\(J^r\times I\to\Delta_{\mathrm{inj}}^r\times I\)</span> and take
+its filtered colimit in colored linearly ordered sets; denote it
+by <span class="math inline">\(L\)</span>. Every structure map is an order-preserving injection,
+so every stage embeds in <span class="math inline">\(L\)</span>, and every finite subset of <span class="math inline">\(L\)</span>
+lies in one stage. These assertions follow directly from the
+filtered set-colimit relation: any finite family has a common
+stage, and equality is witnessed after postcomposition. The
+category axioms for <span class="math inline">\(I\)</span> ensure that this applies even when it is
+not a poset.</p>
+<p>The group <span class="math inline">\(G^r\)</span>, with <span class="math inline">\(G=\operatorname{Aut}(\mathbb Q,&lt;)\)</span>,
+acts on <span class="math inline">\(L\)</span> by replacing <span class="math inline">\((S_1,\ldots,S_r)\)</span> with
+<span class="math inline">\((g_1S_1,\ldots,g_rS_r)\)</span> and retaining the point in the same
+ordinal-skeleton value of <span class="math inline">\(F\)</span>. This action is well defined,
+preserves order and colors, and every point has a finite support
+in each coordinate. Indeed its representing sets <span class="math inline">\(S_1,\ldots,S_r\)</span>
+are such supports.
+For every finite colored word <span class="math inline">\(w\)</span>, there is a canonical bijection
+<span class="math display">\[\operatorname*{colim}_{\Delta_{\mathrm{inj}}^r\times I}\operatorname{Hom}_{W_m}(w,F(-))
+\ \cong\ G^r\backslash\operatorname{Emb}_{\rm col}(w,L).\]</span>
+To check it, choose finite rational sets of the required
+cardinalities to embed any representing stage into <span class="math inline">\(L\)</span>. A
+different choice differs by order automorphisms of <span class="math inline">\(\mathbb Q\)</span>,
+so it gives the same orbit. A morphism in the indexing category
+can be realized as inclusion of suitably chosen finite rational
+sets, so equivalent representatives give the same orbit. Every
+embedding of the finite word <span class="math inline">\(w\)</span> into <span class="math inline">\(L\)</span> lifts to one stage,
+proving surjectivity. If two embeddings are related by an element
+of <span class="math inline">\(G^r\)</span>, first apply that element to the representing finite
+sets. Their equal finite tuples in <span class="math inline">\(L\)</span> become equal at a common
+stage of the filtered category <span class="math inline">\(J^r\times I\)</span>. This witnesses
+equality in the colimit on the left, proving injectivity.</p>
+<p>Finality says that the set on the left is a singleton for every
+<span class="math inline">\(w\)</span>. Thus <span class="math inline">\(G^r\)</span> is transitive on the points of each color and on
+the increasing embeddings of each colored word. In particular,
+each color occurs at least twice, by using the word <span class="math inline">\(cc\)</span>.
+Lemma <a href="#E:ordered-supports" data-reference-type="ref" data-reference="E:ordered-supports">[E:ordered-supports]</a> supplies equivariant least-support
+tuples. On a fixed color orbit <span class="math inline">\(L_c\)</span>, the cardinality vector of
+the support is constant, and it is nonzero: an empty tuple would
+make the point <span class="math inline">\(G^r\)</span>-fixed, so transitivity would make that color
+orbit a singleton.</p>
+<p>Take two distinct colors <span class="math inline">\(c,d\)</span>. If their support vectors overlap
+in a coordinate where both are positive, pairs in <span class="math inline">\(L_c\times L_d\)</span>
+have at least three distinct <span class="math inline">\(G^r\)</span>-orbits. To see this, choose
+supports in that coordinate which lie entirely before one another,
+entirely after one another, or intersect. Each choice is realizable
+by moving a point in its transitive color orbit, because every
+increasing bijection of finite rational sets extends to an
+order automorphism. Equivariance of least supports distinguishes
+the three orbits.
+If their nonzero support coordinates are disjoint, the product
+<span class="math inline">\(L_c\times L_d\)</span> instead has exactly one orbit. Automorphisms in
+the coordinates supporting <span class="math inline">\(c\)</span> can move any <span class="math inline">\(c\)</span>-point to any other
+while fixing every <span class="math inline">\(d\)</span>-point, and the complementary coordinates
+do the converse. Coordinates outside a point’s support act
+trivially on it by definition. These observations prove
+transitivity of the product.</p>
+<p>Both cases contradict the order on <span class="math inline">\(L\)</span>. Since colors differ,
+<span class="math inline">\(L_c\times L_d\)</span> splits into the disjoint sets <span class="math inline">\(x&lt;y\)</span> and <span class="math inline">\(y&lt;x\)</span>.
+They are both nonempty and each is a single orbit, by the
+finality tests on the words <span class="math inline">\(cd\)</span> and <span class="math inline">\(dc\)</span>. The product therefore
+has exactly two orbits. This contradiction proves the theorem.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Categories).</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row E.5)</li></ul></details></section>
+<section class="unit" id="e-totex-e-three-examples"><h3>651.43 Corollary (Proved: three examples meeting all requirements of Part E)</h3><div class="stmt"><p>The categories <span class="math inline">\(W_2,W_3,W_4\)</span> are three pairwise nonequivalent
+nonfiltered totally <span class="math inline">\(W_\infty\)</span>-aspherical categories. Each has
+filtered integral affinization, is not sifted, admits no ordinary
+final functor from or to <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span>, and is not a final image of any
+finite product of <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span> with filtered factors. Their explicit
+Artin-group diagrams in Proposition <a href="#E:word-tests" data-reference-type="ref" data-reference="E:word-tests">[E:word-tests]</a> have
+homotopy colimits which are not <span class="math inline">\(1\)</span>-types.</p></div><details class="proof"><summary>Proof</summary><p>Combine Theorems <a href="#E:word-exact" data-reference-type="ref" data-reference="E:word-exact">[E:word-exact]</a> and
+<a href="#E:not-final-image" data-reference-type="ref" data-reference="E:not-final-image">[E:not-final-image]</a> with Proposition <a href="#E:word-tests" data-reference-type="ref" data-reference="E:word-tests">[E:word-tests]</a>.
+Finite products of filtered categories are filtered, so the
+exclusion with a single filtered factor covers finitely many such
+factors. A chain of final-image operations yields a final
+composite; products of final functors are final because their
+comma categories are products of nonempty connected categories.
+Consequently the same exclusion covers those finite iterations
+of products and final images. The category <span class="math inline">\(W_1\)</span> is deliberately
+not counted: the inclusion of nonempty words
+<span class="math inline">\(\Delta_{\mathrm{inj}}\to W_1\)</span> is final.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-e-word-exact">651.40</a>, <a href="../0651/index.html#e-totex-e-not-final-image">651.42</a>, <a href="../0651/index.html#e-totex-e-word-tests">651.41</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Statement-context comparison gate: Recover W_m and the explicit Artin-group diagrams and final-functor maps involved in the three-example assertion.)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row E.6)</li></ul></details></section>
+<section class="unit" id="e-totex-f-manuscript"><h3>651.44 Proposition (Refuted and repaired: II ms.\ 36--36ter)</h3><div class="stmt"><p>The implication from total <span class="math inline">\(W_\infty\)</span>-asphericity to filteredness asked at II ms. 36 and conjectured at II ms. 36ter is false. On nonempty connected categories its following strengthened versions are true: totality together with siftedness implies filteredness; totality together with preservation of <span class="math inline">\(n\)</span>-truncation on all abelian Eilenberg–MacLane diagrams, for any one fixed finite <span class="math inline">\(n\geq1\)</span>, implies filteredness. The all-category comparison <span class="math inline">\(\int_A D\to\operatorname*{colim}_A^{\mathbf{Cat}}D\)</span> for every <span class="math inline">\(D\)</span> characterizes componentwise filteredness, with the empty category included.</p></div><details class="proof"><summary>Proof</summary><p>We read the supplied transcription against its manuscript-page markers <span class="citation" data-cites="GrothendieckDerivateurs"></span>. At II ms. 36ter the operative claim is precisely
+<span class="math display">\[X\text{ totalement }W_\infty\text{-asph\&#39;erique}
+ \Longrightarrow X\text{ filtrante}.\]</span>
+Audit <a href="#A:R3" data-reference-type="ref" data-reference="A:R3">[A:R3]</a> refutes it using the already published exact category <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span>: its affine cones prove exactness and totality, while injectivity prevents the equalization of its two point inclusions. Thus this is not a priority claim for a counterexample. The repaired statements are Theorems <a href="#D:sifted-total" data-reference-type="ref" data-reference="D:sifted-total">[D:sifted-total]</a> and <a href="#D:fixed-n" data-reference-type="ref" data-reference="D:fixed-n">[D:fixed-n]</a>, and Proposition <a href="#D:R8-scope" data-reference-type="ref" data-reference="D:R8-scope">[D:R8-scope]</a>. The examples of Part E provide further counterexamples with the specified exclusions.</p>
+<p>There is a necessary type correction at II ms. 36. For <span class="math inline">\(f:X\to Y\)</span>, the condition displayed as connectedness of <span class="math inline">\(y\backslash Y\)</span> must be connectedness of <span class="math inline">\(y\backslash X\)</span> (formed using <span class="math inline">\(f\)</span>). The former always has the initial object <span class="math inline">\(\mathrm{id}_y\)</span> and cannot express finality of <span class="math inline">\(f\)</span>. We use the latter, exactly as in the conventions on the first page. Proposition 2.19 on the same page is explicitly marked false by the supplied edition. Its proposed passage from a final diagonal to totality cannot be used: Theorem <a href="#D:sifted-total" data-reference-type="ref" data-reference="D:sifted-total">[D:sifted-total]</a> says that adding genuine totality to that diagonal condition forces filteredness.</p>
+<p>At XII ms. 88–89, Definition 1 first quantifies over Kan extensions of a presheaf and then applies it to the terminal presheaf to define category totality. Under the variance reversal this is the totality used here. The displayed category <span class="math inline">\(U&#39;/t&#39;\simeq U/H&#39;\)</span> at XII ms. 88 is ill-typed because <span class="math inline">\(H&#39;\)</span> is a presheaf on <span class="math inline">\(U&#39;\)</span>; its right-hand side must be <span class="math inline">\(U&#39;/H&#39;\)</span>. The lemma at XII ms. 112–113 expresses preservation under Kan extension. For category totality the final-image conclusion is proved directly in Proposition <a href="#D:final-images" data-reference-type="ref" data-reference="D:final-images">[D:final-images]</a>; its proof needs only composition of final functors. In the adjoining-base-change formula at XII ms. 113 the pushout is <span class="math inline">\(X&#39;=U&#39;\amalg_U X\)</span>, as already corrected in the transcription, not the self-referential <span class="math inline">\(U&#39;\amalg_U X&#39;\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-sifted-total">651.18</a>, <a href="../0651/index.html#e-totex-d-fixed-n">651.21</a>, <a href="../0651/index.html#e-totex-d-r8-scope">651.15</a>, <a href="../0651/index.html#e-totex-d-final-images">651.35</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row F.1)</li></ul></details></section>
+<section class="unit" id="e-totex-f-classes"><h3>651.45 Proposition (Proved: the resulting separation diagram)</h3><div class="stmt"><p>For nonempty connected small categories, the results established or audited here give
+<span class="math display">\[\begin{align*}
+\{\text{filtered}\}
+ &amp;=\{\text{total and sifted}\}\\
+ &amp;=\{\text{total and all abelian }K(-,n)\text{ tests pass}\},
+\end{align*}\]</span>
+for any fixed finite <span class="math inline">\(n\geq1\)</span>, and the inclusions
+<span class="math display">\[\{\text{filtered}\}\subsetneq
+ \{\operatorname{Aff}_\mathbb Z\text{ filtered}\}\subseteq
+ \{\text{total}\}\subseteq
+ \{\text{quasi-filtered}\}.\]</span>
+The two latter inclusions are not separately decided in this paper. The outer classes <span class="math inline">\(\{\operatorname{Aff}_\mathbb Z\text{ filtered}\}\)</span> and <span class="math inline">\(\{\text{quasi-filtered}\}\)</span> differ by the opened AKR Theorem C.2. The exact position of its infinite example relative to totality is not determined by the finite-stage calculations.</p></div><details class="proof"><summary>Proof</summary><p>Filteredness implies totality, siftedness, and each truncation condition by the finite-data nerve argument. The converses are Theorems <a href="#D:sifted-total" data-reference-type="ref" data-reference="D:sifted-total">[D:sifted-total]</a> and <a href="#D:fixed-n" data-reference-type="ref" data-reference="D:fixed-n">[D:fixed-n]</a>. Audits <a href="#A:R2" data-reference-type="ref" data-reference="A:R2">[A:R2]</a>–<a href="#A:R4" data-reference-type="ref" data-reference="A:R4">[A:R4]</a> prove the inclusions, and <span class="math inline">\(\Delta_{\mathrm{inj}}\)</span> makes the first strict. In <span class="citation" data-cites="AdamekKoubekReiterman1981"></span>, every pair is supplied with a quasi-filter, whereas the three maps <span class="math inline">\(v_1,v_2,v_3\)</span> have no simultaneous integral affine equalizer. Lemma 1 of <span class="citation" data-cites="IsbellMitchell1973"></span> then converts the latter statement to failure of exactness. Part C checks the concrete formula defects and supplies maps satisfying the construction’s required conditions; its persistence obstruction is kept separate from this published nonexactness theorem. The assertions marked open are Obstructions <a href="#A:main-open" data-reference-type="ref" data-reference="A:main-open">[A:main-open]</a>, <a href="#B:triple-open" data-reference-type="ref" data-reference="B:triple-open">[B:triple-open]</a>, and <a href="#C:open" data-reference-type="ref" data-reference="C:open">[C:open]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Simplicial Methods).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0651/index.html#e-totex-d-sifted-total">651.18</a>, <a href="../0651/index.html#e-totex-d-fixed-n">651.21</a>, <a href="../0651/index.html#e-totex-a-main-open">651.1</a>, <a href="../0651/index.html#e-totex-b-triple-open">651.8</a>, <a href="../0651/index.html#e-totex-c-open">651.13</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked (Complete statement reread for grouping. Identity on the complete supplied statement: all objects, parameter choices, hypotheses, specified maps and conclusions are retained. Statement comparison only; no proof check.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-12, Claude Opus 5.5 at effort max: targeted proof check (the review&#x27;s row F.2)</li></ul></details></section>
+<section class="unit" id="e-totex-f-source-access"><h3>651.46 Conjecture (Open: the exact remaining literature-access comparison)</h3><div class="stmt"><p>We did not obtain the bodies of Oberst (1968), Isbell–Mitchell (1976), or Gabriel–Ulmer (1971). Consequently we do not decide whether an uninspected theorem in those works contains one of the additional full statements proved here. This is the remaining source-comparison part of F and D.1, rather than a mathematical assumption in any proof.</p></div><details class="proof"><summary>Proof</summary><p>For <span class="citation" data-cites="Oberst1968"></span>, the publisher record verifies the title, volume 107, pages 87–115, and DOI, but presents subscription access in place of the body. For <span class="citation" data-cites="IsbellMitchell1976"></span>, the primary AMS PDF request was denied and the opened record exposed only the abstract; no original theorem number from that article is claimed. For <span class="citation" data-cites="GabrielUlmer1971"></span>, the publisher record and contents were available but the book body was not. The precise checks remaining are the original theorem statements and hypotheses concerning the additive flatness criterion in Oberst, the fixed-point implications in Isbell–Mitchell, and any truncation or categorical-comparison shape theorem in Gabriel–Ulmer. The established integral affine criterion and face-category example are already verified in the accessible 1973 paper. The supplied papers, direct proofs, and finite certificates suffice for every mathematical dependency in this return.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

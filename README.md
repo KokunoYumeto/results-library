@@ -1,0 +1,20 @@
+# Results library
+
+The project's own results, by area: 29,161 statements produced by the project's AI research runs, in 830 chapters (one
+per paper), sorted into 24 areas. Each unit shows the statement and its proof as the run wrote them, the model that
+produced it and when (where the run's record names it), its place in the Stacks project where it has one, the results it
+rests on, sharpens, generalizes or refutes inside the library, and the check events it has had. Results that a later
+result or check refutes are marked as refuted.
+
+Site: https://kokunoyumeto.github.io/results-library/
+
+This is the first version, assembled by script from the project's results index. A cleanup by GPT-6 Astra (OpenAI),
+ChatGPT Pro mode, area by area, follows: self-contained statements, consistent notation, merged duplicates, a short
+introduction per chapter. Permanent tags, as in the Stacks project, come with that version; until then the chapter and
+unit numbers can change.
+
+No human has checked these results. Papers of interest on their own are posted on Hexagon (https://hexagonmath.org).
+
+The text is AI-produced; to the extent that any rights exist in it, they are dedicated to the public domain under CC0 1.0
+(LICENSE). MathJax 3.2.2 (assets/mathjax/, Apache License 2.0) and Pagefind 1.6.0 (pagefind/, MIT License) keep their
+own licences (THIRD-PARTY.txt).

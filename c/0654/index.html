@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computing Artin–Mazur heights, after Katz, Stienstra and Kawakami–Takamatsu–Yoshikawa | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-complexity/index.html">Complexity theory</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 654. Computing Artin–Mazur heights, after Katz, Stienstra and Kawakami–Takamatsu–Yoshikawa</h2>
+<p class="meta">Area: <a href="../../p/q-area-complexity/index.html">Complexity theory</a>. 7 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
+<section class="unit" id="e-closing-up-pvsnp-fg-thm-infinite-hardness"><h3>654.1 Theorem (The complexity of infinite height)</h3><div class="stmt"><p>Fix a prime <span class="math inline">\(p\)</span> and the smooth anticanonical circuit model above. Deciding <span class="math inline">\(h(X)=\infty\)</span> is <span class="math inline">\(\mathrm{Mod}_p\mathrm P\)</span>-hard and belongs to polynomial space. Under the additional promise <span class="math inline">\(h(X)\in\{1,\infty\}\)</span> it is <span class="math inline">\(\mathrm{Mod}_p\mathrm P\)</span>-complete. Hardness persists after any fixed lower bound on the dimension. More precisely, a polynomial-time construction takes any homogeneous degree-<span class="math inline">\(u\)</span> circuit <span class="math inline">\(G\)</span> in <span class="math inline">\(u\ge1\)</span> variables to one smooth geometrically integral anticanonical hypersurface whose height is one if <span class="math inline">\([(x_1\cdots x_u)^{p-1}]G^{p-1}\ne0\)</span>, and infinity otherwise.</p></div><details class="proof"><summary>Proof</summary><p>The Boolean normalization of Lemma <a href="#lem:normalization" data-reference-type="ref" data-reference="lem:normalization">[lem:normalization]</a> gives
+a homogeneous circuit <span class="math inline">\(G\)</span> with <span class="math inline">\(H_p(G)=S\bmod p\)</span>, where <span class="math inline">\(S\)</span> is the
+number of satisfying assignments. Theorem <a href="#fg:thm:smooth-infinity" data-reference-type="ref" data-reference="fg:thm:smooth-infinity">[fg:thm:smooth-infinity]</a>
+therefore maps zero residue to infinite height and nonzero residue
+to height one, within the required smooth hypersurface promise.</p>
+<p>Zero-residue counting is <span class="math inline">\(\mathrm{Mod}_p\mathrm P\)</span>-complete at a fixed prime. For
+completeness, if a nondeterministic computation has count <span class="math inline">\(S\)</span>, the
+nonnegative count
+<span class="math display">\[1+(p-1)S^{p-1}\]</span>
+is a <span class="math inline">\(\#\mathrm P\)</span> function and is nonzero modulo <span class="math inline">\(p\)</span> precisely when
+<span class="math inline">\(S\)</span> is zero modulo <span class="math inline">\(p\)</span>. It is obtained by a disjoint accepting
+branch and <span class="math inline">\(p-1\)</span> labelled copies of the product of <span class="math inline">\(p-1\)</span> independent
+computations. The formula construction can implement these finite
+products and sums with unique extensions, as in
+Lemma <a href="#lem:tseitin" data-reference-type="ref" data-reference="lem:tseitin">[lem:tseitin]</a>. This proves complement closure and the
+required reduction orientation. The construction above establishes
+hardness for infinite height.</p>
+<p>On the additional promise <span class="math inline">\(h(X)\in\{1,\infty\}\)</span>, infinite height
+is equivalent to the vanishing of the first coefficient <span class="math inline">\(h_p(F)\)</span>.
+Lemma <a href="#fg:lem:circuit-coeff" data-reference-type="ref" data-reference="fg:lem:circuit-coeff">[fg:lem:circuit-coeff]</a> and the fixed-prime residue test put
+that predicate in <span class="math inline">\(\mathrm{Mod}_p\mathrm P\)</span>. The hardness construction has exactly
+this promise. It is therefore complete on that restricted class,
+even when no presentation as two copies and a stabilizer is given
+to the deciding algorithm. The general polynomial-space upper bound
+is Theorem <a href="#fg:thm:space" data-reference-type="ref" data-reference="fg:thm:space">[fg:thm:space]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0513/index.html#e-counting-varieties-cv-fg-lem-circuit-coeff">513.72</a>, <a href="../0654/index.html#e-closing-up-pvsnp-fg-thm-smooth-infinity">654.5</a>, <a href="../0513/index.html#e-counting-varieties-cv-fg-thm-space">513.36</a>, <a href="../0513/index.html#e-counting-varieties-cv-lem-tseitin">513.2</a>, <a href="../0654/index.html#e-closing-up-pvsnp-fg-thm-smooth-infinity">654.5</a>, <a href="../0513/index.html#e-counting-varieties-cv-fg-thm-space">513.36</a>, <a href="../0513/index.html#e-counting-varieties-cv-thm-main">513.1</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (7)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Originating full proof compared with the frozen statement-only root re-proof; collected-monomial identities, smoothness, all-orders Frobenius-ideal containment, circuit size and reduction orientation checked.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-closing-up-pvsnp-main-realization-space"><h3>654.2 Theorem (Prime-field realization and a finite stopping rule)</h3><div class="stmt"><p>For every prime <span class="math inline">\(p\)</span> and every finite <span class="math inline">\(h\ge1\)</span>, there is an explicit smooth geometrically integral hypersurface over <span class="math inline">\(\mathbb F_p\)</span>, of degree and variable count <span class="math inline">\(p^h+p+1\)</span>, whose top formal group has exact height <span class="math inline">\(h\)</span>. The equation has a circuit constructible in time polynomial in that degree. For an arbitrary promised circuit input of length <span class="math inline">\(L\)</span>, the full height, in binary or as infinity, is computable with <span class="math inline">\(O_p(L^2\log(L+2))\)</span> working bits; every finite height is at most <span class="math inline">\(\binom{pd-1}{d-1}\)</span>.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Crystalline Cohomology).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0513/index.html#e-counting-varieties-cv-fg-thm-all-heights">513.57</a>, <a href="../0513/index.html#e-counting-varieties-cv-fg-thm-space">513.36</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (7)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Main statement checked against all named constituent results; their complete internal proofs were read in this session.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other (Complete statement reread for grouping. Recorded representative identity or the individually stated specialization map. Full-bucket reconciliation and source placement remain pending; no proof was checked.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-closing-up-pvsnp-fg-prop-fedder-polynomial"><h3>654.3 Proposition (The projective Fedder criterion)</h3><div class="stmt"><p>Let <span class="math inline">\(f\in S\)</span> be homogeneous of degree <span class="math inline">\(N\ge3\)</span> and define a smooth
+anticanonical hypersurface <span class="math inline">\(X\subset\mathbb P^{N-1}_{\mathbb F_p}\)</span>. Set
+<span class="math display">\[\mathfrak b_1=f^{p-1},\qquad
+ \mathfrak b_n=f^{p-1}\Delta(f^{p-1})^{1+p+\cdots+p^{n-2}}\quad(n\ge2).\]</span>
+Then
+<span class="math display">\[h(X)=\inf\{n\ge1:\mathfrak b_n\notin\mathfrak m^{[p^n]}\},
+ \qquad\inf\varnothing=\infty.\]</span></p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Crystalline Cohomology).</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other (Complete statement reread for grouping. Recorded representative identity or the individually stated specialization map. Full-bucket reconciliation and source placement remain pending; no proof was checked.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li></ul></details></section>
+<section class="unit" id="e-closing-up-pvsnp-fg-lem-delta-monomial"><h3>654.4 Lemma (Divided Frobenius and monomial ideals)</h3><div class="stmt"><p>Let <span class="math inline">\(J\subset S\)</span> be a monomial ideal.
+If <span class="math inline">\(a\equiv a&#39;\pmod J\)</span>, then
+<span class="math inline">\(\Delta(a)\equiv\Delta(a&#39;)\pmod J\)</span>.
+For a coefficient-one monomial <span class="math inline">\(M\)</span>,
+<span class="math inline">\(\Delta(Ma)=M^p\Delta(a)\)</span>.
+If <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> use disjoint sets of variables, then
+<span class="math display">\[\begin{equation}
+ \Delta(ab)=a^p\Delta(b)+b^p\Delta(a).
+\end{equation}\]</span></p></div><details class="proof"><summary>Proof</summary><p>Membership in a monomial ideal is determined term by term. The
+coefficients of <span class="math inline">\(a\)</span> and <span class="math inline">\(a&#39;\)</span> on monomials outside <span class="math inline">\(J\)</span> are equal.
+In <a href="#fg:eq:delta-general" data-reference-type="eqref" data-reference="fg:eq:delta-general">[fg:eq:delta-general]</a>, a product involving any monomial in
+<span class="math inline">\(J\)</span> again lies in <span class="math inline">\(J\)</span>. The remaining products are identical for <span class="math inline">\(a\)</span>
+and <span class="math inline">\(a&#39;\)</span>. This proves the first assertion, without assuming that
+<span class="math inline">\(\Delta\)</span> is additive. Multiplication of every monomial by <span class="math inline">\(M\)</span>
+multiplies each product of <span class="math inline">\(p\)</span> monomials by <span class="math inline">\(M^p\)</span>, proving the second.</p>
+<p>For the last assertion choose integer coefficient lifts <span class="math inline">\(A,B\)</span> and
+let <span class="math inline">\(A^{\langle p\rangle}\)</span> denote the sum of the <span class="math inline">\(p\)</span>-th powers of
+the individual monomial terms of <span class="math inline">\(A\)</span>. Disjoint variable sets imply
+that each product monomial has a unique pair of factors. Thus
+<span class="math display">\[(AB)^{\langle p\rangle}
+       =A^{\langle p\rangle}B^{\langle p\rangle}.\]</span>
+The integer polynomial identity
+<span class="math display">\[\frac{A^pB^p-A^{\langle p\rangle}B^{\langle p\rangle}}p
+ =A^p\frac{B^p-B^{\langle p\rangle}}p
+  +B^{\langle p\rangle}\frac{A^p-A^{\langle p\rangle}}p\]</span>
+can therefore be reduced modulo <span class="math inline">\(p\)</span>. Its three quotients become the
+three divided Frobenius polynomials, and
+<span class="math inline">\(B^{\langle p\rangle}\bmod p=b^p\)</span>. The coefficients of the lifts
+may be chosen arbitrarily because <a href="#fg:eq:delta-general" data-reference-type="eqref" data-reference="fg:eq:delta-general">[fg:eq:delta-general]</a> is a
+polynomial expression in their residues. This proves
+<a href="#fg:eq:delta-product" data-reference-type="eqref" data-reference="fg:eq:delta-product">[fg:eq:delta-product]</a>, the identity used in the cited product
+obstruction.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: unresolved .</p><details class="checks" data-pagefind-ignore><summary>Check events (7)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Originating full proof compared with the frozen statement-only root re-proof; collected-monomial identities, smoothness, all-orders Frobenius-ideal containment, circuit size and reduction orientation checked.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-closing-up-pvsnp-fg-thm-smooth-infinity"><h3>654.5 Theorem (Smooth hypersurfaces of height one or infinity)</h3><div class="stmt"><p>Let <span class="math inline">\(p\)</span> be a prime and let <span class="math inline">\(G\in\mathbb F_p[x_1,\ldots,x_u]\)</span> be homogeneous
+of degree <span class="math inline">\(u\ge1\)</span>. The polynomial may be zero or singular. Define
+<span class="math display">\[H_p(G)=[(x_1\cdots x_u)^{p-1}]G^{p-1}\]</span>
+and let <span class="math inline">\(G_1,G_2\)</span> be two copies of <span class="math inline">\(G\)</span> in disjoint blocks of <span class="math inline">\(u\)</span>
+variables. Choose a positive multiple <span class="math inline">\(Q\)</span> of <span class="math inline">\(p\)</span> such that
+<span class="math display">\[Q\ge2u+2,\qquad Q-1\ge p^2,\]</span>
+and put <span class="math inline">\(m=Q-1\)</span> and <span class="math inline">\(d=Q+1\)</span>. In the <span class="math inline">\(d\)</span> variables
+<span class="math inline">\(x_1,\ldots,x_m,y,z\)</span>, set
+<span class="math display">\[\begin{align}
+ P_0&amp;=\prod_{i=2u+1}^{m}x_i,\nonumber\\
+ F&amp;=yz\bigl(G_1G_2P_0+x_1^m\bigr)
+       +y^{Q+1}+\sum_{i=1}^{m}x_i^{Q+1}-x_1z^Q.
+\end{align}\]</span>
+The hypersurface <span class="math inline">\(X=V(F)\subset\mathbb P^{d-1}_{\mathbb F_p}\)</span> is smooth,
+geometrically integral and anticanonical. Its top Artin–Mazur height is
+<span class="math display">\[h(X)=
+ \begin{cases}
+ 1,&amp;H_p(G)\ne0,\\
+ \infty,&amp;H_p(G)=0.
+ \end{cases}\]</span>
+At fixed <span class="math inline">\(p\)</span>, the least permitted <span class="math inline">\(Q\)</span> gives <span class="math inline">\(d=O_p(u+1)\)</span> and a
+polynomial-time circuit construction. Any additional fixed lower
+bound on the dimension may be imposed by increasing <span class="math inline">\(Q\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The product <span class="math inline">\(G_1G_2\)</span> has degree <span class="math inline">\(2u\)</span> in <span class="math inline">\(2u\)</span> variables. Apply
+Theorem <a href="#thm:stabilizer" data-reference-type="ref" data-reference="thm:stabilizer">[thm:stabilizer]</a> to it. The hypothesis <span class="math inline">\(Q\ge2u+2\)</span>
+gives a padding variable and proves the smoothness and geometric
+integrality assertions. Degree equals variable count, so adjunction
+gives the anticanonical property. The same theorem gives
+<span class="math display">\[h_p(F)=h_p(G_1G_2)=H_p(G)^2.\]</span>
+The first height alternative follows from
+Proposition <a href="#fg:prop:height-one" data-reference-type="ref" data-reference="fg:prop:height-one">[fg:prop:height-one]</a>.</p>
+<p>Assume now that <span class="math inline">\(H_p(G)=0\)</span>. Put
+<span class="math display">\[a_i=G_i^{p-1}\quad(i=1,2),\qquad
+ M=yzP_0,\qquad a=F^{p-1}.\]</span>
+The polynomial <span class="math inline">\(a_i\)</span> has degree <span class="math inline">\(u(p-1)\)</span> in its own <span class="math inline">\(u\)</span> variables.
+There is only one monomial of that degree with every exponent less
+than <span class="math inline">\(p\)</span>: the product of the variables to the power <span class="math inline">\(p-1\)</span>.
+Its coefficient is zero. Therefore <span class="math inline">\(a_i\)</span> lies in the ideal generated
+by the <span class="math inline">\(p\)</span>-th powers of the variables in its block, and <span class="math inline">\(a_i^p\)</span>
+lies in the corresponding <span class="math inline">\(p^2\)</span>-th-power ideal.</p>
+<p>Every monomial of <span class="math inline">\(F-MG_1G_2\)</span> belongs to
+<span class="math inline">\(\mathfrak m^{[p^2]}\)</span>. The term <span class="math inline">\(yzx_1^m\)</span> has <span class="math inline">\(x_1\)</span>-exponent
+<span class="math inline">\(m\ge p^2\)</span>, each pure power has exponent <span class="math inline">\(Q+1\)</span>, and <span class="math inline">\(x_1z^Q\)</span>
+has <span class="math inline">\(z\)</span>-exponent <span class="math inline">\(Q\ge p^2\)</span>. Consequently
+<span class="math display">\[a\equiv M^{p-1}a_1a_2\pmod{\mathfrak m^{[p^2]}}.\]</span>
+Lemma <a href="#fg:lem:delta-monomial" data-reference-type="ref" data-reference="fg:lem:delta-monomial">[fg:lem:delta-monomial]</a> now gives
+<span class="math display">\[\begin{align*}
+ \Delta(a)
+ &amp;\equiv M^{p(p-1)}\Delta(a_1a_2)\\
+ &amp;=M^{p(p-1)}\bigl(a_1^p\Delta(a_2)+a_2^p\Delta(a_1)\bigr)
+       \equiv0\pmod{\mathfrak m^{[p^2]}}.
+\end{align*}\]</span>
+Also <span class="math inline">\(a\in\mathfrak m^{[p]}\)</span>, either from the same congruence or
+from <span class="math inline">\(h_p(F)=0\)</span> and homogeneity.</p>
+<p>For <span class="math inline">\(n\ge2\)</span>, the polynomial in
+Proposition <a href="#fg:prop:fedder-polynomial" data-reference-type="ref" data-reference="fg:prop:fedder-polynomial">[fg:prop:fedder-polynomial]</a> has the factor
+<span class="math inline">\(\Delta(a)^{p^{n-2}}\)</span>. Frobenius takes
+<span class="math inline">\(\mathfrak m^{[p^2]}\)</span> into <span class="math inline">\(\mathfrak m^{[p^n]}\)</span> under this power,
+so
+<span class="math display">\[a\Delta(a)^{1+p+\cdots+p^{n-2}}
+       \in\mathfrak m^{[p^n]}.\]</span>
+The first test vanishes as well, since <span class="math inline">\(a\in\mathfrak m^{[p]}\)</span>.
+All height tests therefore vanish, and <span class="math inline">\(h(X)=\infty\)</span>.</p>
+<p>Finally, two disjoint copies of a circuit and the padding product
+have polynomial size. Repeated squaring constructs all the fixed
+tail powers with <span class="math inline">\(O(d\log d)\)</span> additional gates. The least permitted
+multiple satisfies <span class="math inline">\(Q=O(u+p^2)\)</span>, proving the complexity assertion.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Crystalline Cohomology).</p><p class="links" data-pagefind-ignore>Rests on <a href="../0654/index.html#e-closing-up-pvsnp-fg-lem-delta-monomial">654.4</a>, <a href="../0654/index.html#e-closing-up-pvsnp-fg-prop-fedder-polynomial">654.3</a>, <a href="../0513/index.html#e-counting-varieties-cv-fg-prop-height-one">513.14</a>, <a href="../0513/index.html#e-counting-varieties-cv-thm-stabilizer">513.26</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (7)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Originating full proof compared with the frozen statement-only root re-proof; collected-monomial identities, smoothness, all-orders Frobenius-ideal containment, circuit size and reduction orientation checked.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other (Complete statement reread for grouping. Recorded representative identity or the individually stated specialization map. Full-bucket reconciliation and source placement remain pending; no proof was checked.)</li><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-closing-up-pvsnp-main-saturation-recovery"><h3>654.6 Theorem (Recovery with a bounded cofactor or bounded excess)</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and nonnegative integers <span class="math inline">\(B,E\)</span>.</p>
+<ol>
+<li><p>Suppose <span class="math inline">\(K^{\rm sat}=(g)\)</span>, where <span class="math inline">\(g\)</span> defines a smooth geometrically integral hypersurface of degree <span class="math inline">\(N+1\)</span> and positive dimension. If some nonzero input row has degree at most <span class="math inline">\(N+1+B\)</span>, its cofactor by <span class="math inline">\(g\)</span>, up to a ground-field unit, and the coherent Frobenius scalar are computable deterministically in polynomial sparse-bit time. Other row degrees may be arbitrary binary integers. A designated cofactor of polynomial numerical degree also suffices when a polynomial support bound is given as part of the input.</p></li>
+<li><p>Fix a codimension <span class="math inline">\(c\ge2\)</span>. Suppose <span class="math inline">\(K^{\rm sat}=I_X\)</span> for a smooth geometrically integral anticanonical global complete intersection <span class="math inline">\(X\subset\mathbb P^N\)</span> with <span class="math inline">\(N-c\ge1\)</span>. If, after a finite field extension, the ideal <span class="math inline">\(K\)</span> contains a homogeneous regular sequence of length <span class="math inline">\(c\)</span> with degree sum at most <span class="math inline">\(N+1+E\)</span>, then the scalar has a Las Vegas algorithm of expected polynomial sparse-bit time. The regular sequence, its degree profile and the extension need not be given. Other row degrees are unrestricted.</p></li>
+<li><p>In the second setting the algorithm is deterministic if <span class="math inline">\(\dim K_1=c-1\)</span>, or if the maximum input degree <span class="math inline">\(\delta\)</span> satisfies <span class="math inline">\(0\le c\delta-(N+1)\le E\)</span>. It is also deterministic for a designated bounded-excess regular tuple whose first <span class="math inline">\(c-1\)</span> forms are given as products of linear forms.</p></li>
+</ol>
+<p>The bounded-excess hypothesis can be imposed after the certified coordinate, Frobenius-digit and prime-field relation reductions proved below. These reductions preserve saturation and have polynomial sparse-bit cost.</p></div><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: unresolved .</p><p class="links" data-pagefind-ignore>Rests on <a href="../0513/index.html#e-counting-varieties-cv-sci-thm-balanced">513.71</a>, <a href="../0513/index.html#e-counting-varieties-cv-sci-thm-certified-preprocessing">513.18</a>, <a href="../0513/index.html#e-counting-varieties-cv-sci-thm-factored-prefix">513.91</a>, <a href="../0513/index.html#e-counting-varieties-cv-sci-thm-linear-prefix">513.89</a>, <a href="../0513/index.html#e-counting-varieties-cv-sci-thm-random-excess">513.99</a>, <a href="../0513/index.html#e-counting-varieties-cv-sp-thm-one-cofactor">513.88</a>, <a href="../0513/index.html#e-counting-varieties-cv-sp-thm-sparse-cofactor">513.92</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Main statement checked against all named constituent results; their complete internal proofs were read in this session.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-closing-up-pvsnp-sp-thm-zero-sum-preprocessing"><h3>654.7 Theorem (A zero-sum relation with controlled support growth)</h3><div class="stmt"><p>Fix <span class="math inline">\(p\)</span> and let a homogeneous sparse binary-exponent list generate
+<span class="math inline">\(K\subset\mathbb F_p[x_0,\ldots,x_N]\)</span>, with <span class="math inline">\(I=K^{\mathrm{sat}}\)</span> and <span class="math inline">\(S/I\)</span>
+geometrically integral. Suppose a nonzero row admits
+<span class="math display">\[F=U^Q+\sum_{i=0}^{s}a_i V^{Q-p^i}U^{p^i},
+ \qquad Q=p^e&gt;p,\quad 0\le s&lt;e,\]</span>
+where <span class="math inline">\(U\)</span> is homogeneous, <span class="math inline">\(V\)</span> is a coefficient-one monomial of the
+same degree <span class="math inline">\(d\ge1\)</span>, and
+<span class="math display">\[(d+1)p^s\le Q,\qquad a_i\in\mathbb F_p,
+ \qquad 1+\sum_i a_i=0.\]</span>
+None of these data is given. A deterministic polynomial sparse-bit
+algorithm recognizes and exactly verifies such a representation whenever
+one exists, normalizes <span class="math inline">\(U\)</span> to exclude the monomial <span class="math inline">\(V\)</span>, and replaces
+<span class="math inline">\(F\)</span> by the nonzero polynomial
+<span class="math display">\[\begin{equation}
+ G=U^p-V^{p-1}U.
+\end{equation}\]</span>
+It satisfies
+<span class="math display">\[K\subseteq K&#39;\subseteq I,
+ \qquad (K&#39;)^{\mathrm{sat}}=I,
+ \qquad \deg G=\frac{p\deg F}{Q}&lt;\deg F.\]</span>
+No coordinate index is added, and the output has at most twice the
+input support. A deterministic convention can minimize the output
+degree among passing representations. Despite this possible increase,
+repeated use has polynomial total sparse-bit cost, also when
+interleaved with the preceding coordinate, digit, linearized and
+affine reductions. If <span class="math inline">\(T_0\)</span> is the original total support and <span class="math inline">\(D_0\)</span>
+the largest original degree, the total support throughout any such
+interleaved computation is at most
+<span class="math display">\[16T_0\max\{1,\log_p D_0\}.\]</span></p></div><details class="proof"><summary>Proof</summary><p>Put <span class="math inline">\(D=\deg F\)</span>. The translation <span class="math inline">\(U\mapsto U-cV\)</span>, <span class="math inline">\(c\in\mathbb F_p\)</span>,
+leaves the relation unchanged because its coefficient sum is zero.
+Remove the <span class="math inline">\(V\)</span>-term of <span class="math inline">\(U\)</span>. The normalized <span class="math inline">\(U\)</span> is nonzero, since
+otherwise <span class="math inline">\(F=0\)</span>. The same gap calculation as before gives
+<span class="math display">\[U=E_Q(F),\]</span>
+where <span class="math inline">\(E_Q\)</span> is the divided coordinatewise <span class="math inline">\(Q\)</span>-section. Indeed,
+<span class="math inline">\(Qv+p^i(u-v)\)</span> is coordinatewise divisible by <span class="math inline">\(Q\)</span> only when <span class="math inline">\(u=v\)</span>.
+Thus the inner polynomial is determined at every candidate scale.</p>
+<p>Enumerate powers <span class="math inline">\(Q&gt;p\)</span> dividing <span class="math inline">\(D\)</span>, and the admissible values of
+<span class="math inline">\(s\)</span>, all in polynomial number in <span class="math inline">\(\log(D+1)\)</span>. Set <span class="math inline">\(d=D/Q\)</span>, reject a
+zero section, and form <span class="math inline">\(R=F-U^Q\)</span>. A genuine normalized representation
+has <span class="math inline">\(R\ne0\)</span>. Otherwise <span class="math inline">\(U/V\)</span> in the rational function field would
+satisfy the nonzero polynomial <span class="math inline">\(\sum_i a_iT^{p^i}\)</span>, because
+<span class="math inline">\(\sum_i a_i=-1\)</span>. The polynomial ring is geometrically integral, so
+its algebraic constants are <span class="math inline">\(\mathbb F_p\)</span>. This would make <span class="math inline">\(U\)</span> a scalar
+multiple of <span class="math inline">\(V\)</span>, contrary to its normalization.</p>
+<p>For completeness of the monomial search, put <span class="math inline">\(q=p^s\)</span> and <span class="math inline">\(M=Q-q\)</span>,
+and choose any exponent <span class="math inline">\(\gamma\)</span> in <span class="math inline">\(R\)</span>. At least one contributing
+lower-block term has
+<span class="math display">\[\gamma=(Q-p^i)v+p^iu
+        =Mv+\beta,
+ \qquad \beta=(q-p^i)v+p^iu\ge0,
+ \qquad |\beta|=qd\le M.\]</span>
+Therefore the coordinatewise floor <span class="math inline">\(\lfloor\gamma/M\rfloor\)</span> equals
+<span class="math inline">\(v\)</span>, or equals <span class="math inline">\(v+e_j\)</span> for a single coordinate <span class="math inline">\(j\)</span>. Enumerate these
+possibilities and keep the nonnegative vectors of degree <span class="math inline">\(d\)</span> whose
+monomial is absent from <span class="math inline">\(U\)</span>. This includes the equality case <span class="math inline">\(qd=M\)</span>.
+For each candidate solve
+<span class="math display">\[\sum_{i=0}^{s}a_iV^{Q-p^i}U^{p^i}=R,
+ \qquad \sum_{i=0}^{s}a_i=-1\]</span>
+by coefficientwise linear algebra, and verify the exact sparse identity.
+There are <span class="math inline">\(O(\log D)\)</span> unknowns and
+<span class="math inline">\(O(|\operatorname{supp}F|\log D)\)</span> equations. Frobenius powers and
+monomial shifts construct every column without dense expansion.
+The true representation passes. All accepted representations meet
+the stated conditions. Decreasing order of <span class="math inline">\(Q\)</span> minimizes
+<span class="math inline">\(pD/Q\)</span>, with fixed further orders resolving ties. Every coordinate
+of <span class="math inline">\(V\)</span> occurs in <span class="math inline">\(R\)</span>, since its lower-block exponents are at least
+<span class="math inline">\(Mv\)</span> coordinatewise; hence no new index is introduced.</p>
+<p>Let <span class="math inline">\(\overline U,\overline V\)</span> be the images in <span class="math inline">\(S/I\)</span>. If
+<span class="math inline">\(\overline V=0\)</span>, the original relation gives <span class="math inline">\(\overline U=0\)</span>.
+Otherwise <span class="math inline">\(\overline U/\overline V\)</span> is algebraic over <span class="math inline">\(\mathbb F_p\)</span>,
+hence belongs to <span class="math inline">\(\mathbb F_p\)</span>. In either case <span class="math inline">\(G\in I\)</span>.
+To prove the other ideal inclusion, write
+<span class="math display">\[L(T)=\sum_{k=0}^e c_kT^{p^k},\qquad
+ c_e=1,\quad \sum_{k=0}^e c_k=0,
+ \qquad b_j=-\sum_{k=0}^j c_k.\]</span>
+Here <span class="math inline">\(c_k=a_k\)</span> for <span class="math inline">\(k\le s\)</span> and is zero at the other lower indices.
+Adjacent coefficients give
+<span class="math display">\[L(T)=\sum_{j=0}^{e-1}b_j(T^p-T)^{p^j}.\]</span>
+Homogenizing to degree <span class="math inline">\(Q\)</span> in <span class="math inline">\(U,V\)</span> yields the exact identity
+<span class="math display">\[\begin{equation}
+ F=\sum_{j=0}^{e-1}b_j
+       V^{Q-p^{j+1}}G^{p^j}.
+ \label{sp:eq:zero-sum-divisibility}
+\end{equation}\]</span>
+All exponents of <span class="math inline">\(V\)</span> are nonnegative. Thus <span class="math inline">\(F\in(G)\)</span>, proving
+<span class="math inline">\(K\subseteq K&#39;\subseteq I\)</span> and equality after saturation.
+The polynomial <span class="math inline">\(G\)</span> is nonzero: if it vanished in the ambient
+polynomial ring, the nonconstant rational function <span class="math inline">\(U/V\)</span> would be a
+root of <span class="math inline">\(T^p-T\)</span>, again impossible. Formula <a href="#sp:eq:zero-sum-output" data-reference-type="eqref" data-reference="sp:eq:zero-sum-output">[sp:eq:zero-sum-output]</a>
+gives its degree and its support bound.</p>
+<p>It remains to control iteration. Let <span class="math inline">\(T_0\)</span> be the original total
+support, <span class="math inline">\(D_0\)</span> the largest original degree, and <span class="math inline">\(v\)</span> the number of
+initially occurring coordinates. Every current nonzero row belongs
+to the proper homogeneous ideal <span class="math inline">\(I\)</span>, so its degree is positive.
+The gap and <span class="math inline">\(Q&gt;p\)</span> give
+<span class="math display">\[D=dQ&gt;d^2,\qquad D_{\mathrm{new}}=pd&lt;p\sqrt D,
+ \qquad D_{\mathrm{new}}\le D/p.\]</span>
+Along a lineage put <span class="math inline">\(z=\log_p D\)</span>. At a zero-sum step,
+<span class="math display">\[z_{\mathrm{new}}&lt;1+\tfrac12z_{\mathrm{old}},
+ \qquad z_{\mathrm{new}}\le z_{\mathrm{old}}-1.\]</span>
+Intervening earlier operations only decrease degree. After <span class="math inline">\(j\ge1\)</span>
+zero-sum steps the first inequality therefore gives
+<span class="math inline">\(z_j&lt;2+(z_0-2)/2^j\)</span>. After
+<span class="math inline">\(\lceil\log_2\max\{1,z_0\}\rceil\)</span> such steps, if that many occur,
+the degree is below <span class="math inline">\(p^3\)</span>; at most three further steps are possible
+by the second inequality. Thus every lineage has at most
+<span class="math display">\[k_0=\left\lceil\log_2\max\{1,\log_p D_0\}\right\rceil+3
+ \quad\text{zero-sum steps},\qquad
+ 2^{k_0}\le16\max\{1,\log_p D_0\}.\]</span></p>
+<p>Give each original term a formal token. Across a
+support-nonincreasing operation, assign all new terms injectively
+to old tokens, including terms in different affine output rows.
+Across a zero-sum step assign at most two new tokens to each old
+token. Unassigned tokens terminate. These assignments only count
+terms and assert no matching of polynomial coefficients. A token
+follows the degree of its current row. Branching occurs only at a
+zero-sum step, so each initial token has at most <span class="math inline">\(2^{k_0}\)</span> descendant
+leaves, including terminated tokens. The current tokens form an
+antichain in this forest. Consequently the total support, across
+all rows and all splits, satisfies
+<span class="math display">\[\begin{equation}
+ T_{\max}\le T_0 2^{k_0}
+ \le16T_0\max\{1,\log_p D_0\}.
+ \label{sp:eq:zero-sum-support-budget}
+\end{equation}\]</span></p>
+<p>To count all non-coordinate operations, suppress only
+coordinate-content transitions in this forest and retain every
+other transition, including unary transitions of earlier rules.
+Every nontrivial remaining step makes each output degree at most
+<span class="math inline">\(\rho=1-1/(v+2)\)</span> times its input degree: this is the digit guarantee,
+while the other steps divide degree by at least <span class="math inline">\(p\)</span>. No operation
+introduces a coordinate, so the active count never exceeds <span class="math inline">\(v\)</span>.
+Since <span class="math inline">\(-\log\rho\ge1/(v+2)\)</span>, every root-to-leaf path has at most
+<span class="math display">\[h_0=\left\lfloor(v+2)\log D_0\right\rfloor\]</span>
+edges. A tree with at most <span class="math inline">\(2^{k_0}\)</span> leaves and height <span class="math inline">\(h_0\)</span> has at
+most <span class="math inline">\(2^{k_0}(h_0+1)\)</span> vertices, because its root-to-leaf paths cover
+every vertex. Each successful non-coordinate row operation has a
+nonzero output and can be charged to one of its new token edges;
+distinct operations create distinct edges. The total number of
+these operations is therefore
+<span class="math display">\[O\!\left(T_0(v+2)(1+\log D_0)^2\right).\]</span>
+This height-times-leaves count includes all unary earlier-rule
+transitions, so no vertex bound is inferred from branching depth
+alone.</p>
+<p>Perform maximal eligible coordinate-content cleanup initially and
+between successive non-coordinate operations. Removing one
+coordinate’s complete content does not create content in another
+coordinate, so a batch has at most <span class="math inline">\(v\)</span> removals per current row.
+The number of rows is at most <span class="math inline">\(T_{\max}\)</span>, and the number of batches
+is bounded by one plus the operation count just proved. Thus
+coordinate cleanup also has polynomial cost. Coefficients remain
+in <span class="math inline">\(\mathbb F_p\)</span>, coordinate indices never grow, and exponent lengths are
+bounded by the original degree bit length. Every intermediate list
+has polynomial sparse-bit size. Complete recognition scans have
+polynomial cost in that size; a successful scan is charged to a
+successful operation or cleanup batch, and a complete unsuccessful
+scan terminates. This proves the full interleaved bit bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there. Also stated at <a href="../0513/index.html#e-counting-varieties-sp-thm-zero-sum-preprocessing">513.6</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (5)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

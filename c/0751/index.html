@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Index audit | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebra/index.html">Algebra</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 751. Index audit</h2>
+<p class="meta">Area: <a href="../../p/q-area-algebra/index.html">Algebra</a>. 1 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-27.</p>
+<section class="unit" id="e-sa20-120122-exact-diagnostics"><h3>751.1 Computation</h3><div class="stmt"><p><span>
+"id": "E:SA20:120122-exact-diagnostics",
+"kind": "computation",
+"claim_ids": [
+"C-SA20-2004",
+"C-SA20-2008",
+"C-SA20-2029",
+"C-SA20-2039",
+"C-SA20-2040",
+"C-SA20-2106",
+"C-SA20-2113",
+"C-SA20-2119",
+"C-SA20-2122",
+"C-SA20-2123",
+"C-SA20-2126",
+"C-SA20-2127"
+],
+"program": "parts/cotes120122/code/recompute.py",
+"output": "parts/cotes120122/outputs/recompute.json",
+"scope": "Bounded exact diagnostic computations at the explicitly recorded finite sizes; not a general theorem or a Lean kernel rerun.",
+"checks": [
+<span>
+"outcome": "Ran code/recompute.py successfully;outputs/recompute.json retains25 exact diagnostics. Finite enumeration checks11464 matchings through6edges; matrix/degree/counterexample calculations are explicitly bounded and are not general proofs or a Lean kernel rerun.",
+"record_at": "CHECK_EVENTS.tsv:586"
+</span>
+]
+</span>,</p></div><details class="proof"><summary>Proof</summary><pre class="tex">&quot;&quot;&quot;Exact, reproducible diagnostics for the SA20 120/122/152 review.
+
+Finite enumeration is explicitly a diagnostic, not an all-size proof.  Symbols
+are fresh reconstruction notation and never a proposed reading of the ink.
+&quot;&quot;&quot;
+from itertools import permutations
+from math import comb, factorial
+from fractions import Fraction
+from pathlib import Path
+import json
+import sympy as s
+
+def cycles(p):
+    unseen=set(range(len(p))); out=[]
+    while unseen:
+        x=min(unseen); c=[]
+        while x in unseen:
+            unseen.remove(x); c.append(x);x=p[x]
+        out.append(c)
+    return out
+
+def matchings(xs):
+    if not xs:
+        yield ();return
+    a=xs[0]
+    for j in range(1,len(xs)):
+        b=xs[j]
+        for r in matchings(xs[1:j]+xs[j+1:]):yield ((a,b),)+r
+
+def crossing(m):
+    return any(a&lt;c&lt;b&lt;d or c&lt;a&lt;d&lt;b for a,b in m for c,d in m)
+
+out={}
+table=[]
+for n in range(1,7):
+    total=nc=tr=0
+    for m in matchings(tuple(range(2*n))):
+        a=[0]*(2*n)
+        for x,y in m:a[x]=y;a[y]=x
+        b=[(i+1)%(2*n) for i in range(2*n)]
+        v=[b[a[i]] for i in range(2*n)]
+        assert [v[a[i]] for i in range(2*n)]==b
+        noncross=not crossing(m);tree=len(cycles(v))==n+1
+        assert noncross==tree
+        total+=1;nc+=noncross;tr+=tree
+    assert nc==comb(2*n,n)//(n+1)
+    table.append(dict(edges=n,matchings=total,noncrossing=nc,tree_euler=tr,catalan=comb(2*n,n)//(n+1)))
+out[&#x27;152_fixed_contour_matching_diagnostic&#x27;]=dict(scope=&#x27;All fixed-point-free matchings for1≤n≤6; not an all-size proof&#x27;,rows=table)
+a=[3,4,5,0,1,2];v=[1,2,0,3,4,5];b=[v[a[i]] for i in range(6)]
+out[&#x27;152_star_dictionary&#x27;]=dict(alpha=a,vertex_successor=v,boundary_cycles=cycles(b),inverse_holds=[b[a[i]] for i in range(6)]==v)
+sigma=[2,1,0]
+out[&#x27;152_recursion_gate&#x27;]=dict(involution=sigma,adjacent_transposed_pairs=[[i,i+1] for i in range(2) if sigma[i]==i+1 and sigma[i+1]==i],scope=&#x27;Literal first-step test only; induced sigma-prime is undefined in the source&#x27;)
+out[&#x27;152_cyclic_orders&#x27;]={str(n):(1 if n==0 else factorial(n-1)) for n in range(5)}
+out[&#x27;152_printed_date&#x27;]=dict(date=&#x27;1982-05-19&#x27;,ordinal=__import__(&#x27;datetime&#x27;).date(1982,5,19).timetuple().tm_yday,yyddd=&#x27;82139&#x27;)
+
+x,c,t,g=s.symbols(&#x27;x c t g&#x27;,real=True)
+f=x*(1-x)
+out[&#x27;120_zero_fibre&#x27;]=dict(function=str(f),augmented=[str(f),str(s.expand(f*x))],endpoint_images=[[str(z.subs(x,j)) for z in [f,f*x]] for j in [0,1]])
+Rc=s.Matrix([[c,-s.sqrt(1-c*c)],[s.sqrt(1-c*c),c]])
+assert s.simplify(Rc.T*Rc)==s.eye(2)
+assert s.simplify(Rc.det())==1
+R0=Rc.subs(c,0);Rhalf=Rc.subs(c,s.Rational(1,2))
+assert R0**4==s.eye(2) and s.simplify(Rhalf**6)==s.eye(2)
+out[&#x27;120_rotation_diagram&#x27;]=dict(orthogonal=True,determinant=1,orders=[dict(c=&#x27;0&#x27;,order=4),dict(c=&#x27;1/2&#x27;,order=6)],proof_boundary=&#x27;Finite samples do not prove dense variation. Every open angle interval contains rational and irrational multiples of2π; finite order is conjugacy invariant.&#x27;)
+u=s.symbols(&#x27;u&#x27;,positive=True)
+tau= s.Rational(3,2)+x/(2*s.sqrt(1+x*x))
+inverse=(2*t-3)/s.sqrt(1-(2*t-3)**2)
+out[&#x27;120_tietze_transform&#x27;]=dict(tau=str(tau),inverse=str(inverse),derivative=str(s.simplify(s.diff(tau,x))),domain_inverse=&#x27;1&lt;t&lt;2&#x27;,scope=&#x27;Symbolic transform only; continuity of the infimum extension uses Aschenbrenner–Fischer Lemma6.6.&#x27;)
+out[&#x27;120_compactness_counterexample&#x27;]=dict(subset=&#x27;(0,1) contained in moderate[0,1]&#x27;,open_cover=&#x27;U_n=(1/n,1), n≥2, open in(0,1)&#x27;,finite_union=&#x27;Any finite subfamily misses(0,1/max(n)]&#x27;,conclusion=&#x27;Containment in a moderate compact does not imply compactness&#x27;)
+out[&#x27;120_two_point_union&#x27;]=dict(singletons=[[0],[1]],union=[0,1],union_not_size_at_most_one=True)
+out[&#x27;cross_cone_endpoint&#x27;]=dict(old=&#x27;attach at t=1&#x27;,new=&#x27;attach at s=0&#x27;,change=&#x27;s=1−t&#x27;,transported_action=&#x27;t↦1−λ(1−t)&#x27;)
+out[&#x27;151_pinned_automorphism&#x27;]=dict(phi=&#x27;phi_a(n,b)=(n,b+n*a)&#x27;,composition=&#x27;phi_a∘phi_c=phi_(a+c)&#x27;,inverse=&#x27;phi_(-a)&#x27;,test_moduli={str(m):all(((b+n*a)+n*c)%m==(b+n*(a+c))%m for a in range(m) for c in range(m) for n in range(m) for b in range(m)) for m in [2,3,5]})
+
+out[&#x27;122_inventory&#x27;]=dict(binomial_5_2=comb(5,2),written_fraction=str(Fraction(5*4*3,12)),partial_sum=20+14+2+4,doubled=2*(20+14+2+4),scope=&#x27;Arithmetic, not completion of the unfinished invariant count&#x27;)
+out[&#x27;122_limit_counterexample&#x27;]=dict(field=&#x27;Q&#x27;,vector_space_dimension=1,T=2,rows=[dict(m=m,Tm_minus_1=2**m-1,kernel_dimension=0,cokernel_dimension=0) for m in range(1,11)],finite_field_orders={str(p):next(m for m in range(1,p) if pow(2,m,p)==1) for p in [3,5,7,11]},scope=&#x27;For Q each nonzero scalar2^m−1 is invertible. A finite coefficient example has finite order and is not the same diagnostic.&#x27;)
+out[&#x27;122_A1_middle&#x27;]=dict(n=2,boundary=&#x27;RP3&#x27;,coefficients=&#x27;Q&#x27;,H1_boundary_dimension=0,H2_page_dual_dimension=1,intersection_matrix=[[2]],rank=1,conclusion=&#x27;The live claimed0→Q surjection is impossible; choice of orientation may replace2 by−2.&#x27;)
+out[&#x27;122_n1_annulus&#x27;]=dict(unreduced_H0=1,reduced_H0=0,H1=1,scope=&#x27;Refutes the earlier-run unreduced lead, not the source’s separately treated n=1 paragraph.&#x27;)
+out[&#x27;122_equivariant_class&#x27;]=dict(n=2,K_degrees={0:1,3:1},tensor_degrees={0:1,3:2,6:1},ordinary_H4=0,equivariant_H4_Z=2,reason=&#x27;The H¹(Z,H³(K⊗K)) summand has dimension2.&#x27;)
+out[&#x27;122_dual_ranges&#x27;]=[dict(n=n,j_max=n-3,i_min=2*n-1-(n-3),claimed_alternative=n+2,top_link=2*n-1,displayed_exceptions=[0,n-1,n]) for n in range(2,7)]
+A=s.Matrix([[1,1],[0,1]])
+assert A.inv().T-s.eye(2)==-A.inv().T*(A.T-s.eye(2))
+out[&#x27;122_inverse_transpose&#x27;]=dict(matrix=[list(A.row(i)) for i in range(2)],identity=&#x27;T^{-t}−I=−T^{-t}(T^t−I)&#x27;,verified=True,scope=&#x27;The universal identity follows by multiplication; this exact matrix checks the nontrivial transpose convention.&#x27;)
+seifert=[]
+L=s.Matrix([[1,1],[0,1]])
+for n in [1,2]:
+    eps=(-1)**n;I=L+eps*L.T;T=-eps*L.inv()*L.T;V=-eps*L.inv()
+    j=I.T
+    assert s.simplify(V*j-(T-s.eye(2)))==s.zeros(2)
+    seifert.append(dict(n=n,epsilon=eps,I=[list(I.row(i)) for i in range(2)],j=[list(j.row(i)) for i in range(2)],T=[list(T.row(i)) for i in range(2)],V=[list(V.row(i)) for i in range(2)],identity=&#x27;V j=T−I, where j=I^t=epsilon I&#x27;,audit_note=&#x27;Using I instead of the map matrix j fails in odd n; C.007 explicitly includes the transpose.&#x27;))
+out[&#x27;122_seifert_convention&#x27;]=seifert
+out[&#x27;122_wild_map&#x27;]=dict(formula=&#x27;t=x^p/(1+x)&#x27;,formal_derivative=&#x27;[p*x^(p−1)*(1+x)−x^p]/(1+x)^2&#x27;,mod_p_derivative=&#x27;−x^p/(1+x)^2&#x27;,ramification_index_at_zero=&#x27;p&#x27;,generic_degree=&#x27;p&#x27;,scope=&#x27;The exact characteristic-p derivative is nonzero away from0,−1; the relative dimension is0.&#x27;)
+out[&#x27;122_hensel_hint&#x27;]=dict(ring=&#x27;F_p((t))&#x27;,unit=&#x27;1+t&#x27;,pth_power_exponents=&#x27;All Laurent exponents divisible by p&#x27;,coefficient_at_t=0,target_coefficient_at_t=1,conclusion=&#x27;No pth root; prime-to-p Hensel extraction is a different statement.&#x27;)
+out[&#x27;136_degree&#x27;]=dict(p=1,q=1,product_degree=2,written_pq=1,corrected_p_plus_q=2,binomial_coefficient=comb(2,1))
+out[&#x27;136_euler_parity&#x27;]=[dict(g=k,euler_abs=2*k-2,half=k-1,mod2=(2*k-2)%2) for k in range(0,8)]
+out[&#x27;16_Lefschetz_degree&#x27;]=dict(source_degree=&#x27;k&#x27;,required_power=&#x27;n−k+j&#x27;,target=&#x27;2n−k+2j&#x27;,test=dict(n=2,k=1,ring=&#x27;Q[t]/t^3, deg(t)=2&#x27;,Tk_t=&#x27;t&#x27;,zeta_Tk_t=&#x27;t^2≠0&#x27;,degree_of_input=2))
+
+base=Path(__file__).resolve().parents[1]
+(base/&#x27;outputs&#x27;/&#x27;recompute.json&#x27;).write_text(json.dumps(out,indent=2,ensure_ascii=False,default=str)+&#x27;\n&#x27;)
+print(json.dumps(dict(diagnostics=len(out),matching_rows=table,all_assertions_passed=True),indent=2))</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-27. Stacks project: no home there.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Only the actual operation and limits stated in the recorded outcome are covered.)</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

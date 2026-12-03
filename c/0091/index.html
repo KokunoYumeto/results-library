@@ -1,0 +1,2393 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A prime factor at least 321,289 in every counterexample to the Giuga–Agoh conjecture, after Borwein and Hughes | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-number-theory/index.html">Number theory</a> › <a href="../../p/q-area-algorithms-number-theory/index.html">Algorithms in number theory and finite fields under (G)RH</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 91. A prime factor at least 321,289 in every counterexample to the Giuga–Agoh conjecture, after Borwein and Hughes</h2>
+<p class="meta">Area: <a href="../../p/q-area-algorithms-number-theory/index.html">Algorithms in number theory and finite fields under (G)RH</a>. 24 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-29.</p>
+<section class="unit" id="e-giuga-agoh-bounds-thm-main"><h3>91.1 Theorem</h3><div class="stmt"><p>Every composite integer <span class="math inline">\(n&gt;1\)</span> satisfying <a href="#eq:giuga" data-reference-type="eqref" data-reference="eq:giuga">[eq:giuga]</a> satisfies
+<span class="math display">\[\omega(n)\geq8138,\qquad n&gt;10^{40747},\qquad P(n)\geq321289.\]</span>
+The proof is unconditional and computer assisted. Its finite inputs are
+integer edge prices and an explicit forest of incompatible pairs, checked
+by exact integer and rational arithmetic.</p></div><details class="proof"><summary>Proof</summary><h1 id="arithmetic-conditions-on-the-prime-support">Arithmetic conditions on the prime support</h1>
+<p>This section derives every arithmetic condition used by the certificates.</p>
+<div class="proposition">
+<p><span id="prop:reduction" data-label="prop:reduction"></span>
+A composite <span class="math inline">\(n\)</span> satisfies <a href="#eq:giuga" data-reference-type="eqref" data-reference="eq:giuga">[eq:giuga]</a> if and only if it is a product
+of distinct odd primes and, for every <span class="math inline">\(p\mid n\)</span>,
+<span class="math display">\[\begin{equation}
+\label{eq:local}
+ p\mid n/p-1,\qquad p-1\mid n-1.
+\end{equation}\]</span>
+Equivalently, <span class="math inline">\(p^2(p-1)\mid n-p\)</span> for every <span class="math inline">\(p\mid n\)</span>.
+Its prime support <span class="math inline">\(P\)</span> is normal, meaning that <span class="math inline">\(q\nmid p-1\)</span> for distinct
+<span class="math inline">\(p,q\in P\)</span>. There is an integer <span class="math inline">\(v\geq1\)</span> such that
+<span class="math display">\[\begin{equation}
+\label{eq:value}
+ \sigma(P):=\sum_{p\in P}\frac1p=v+\frac1n.
+\end{equation}\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> For a prime <span class="math inline">\(p\mid n\)</span>, group the integers from <span class="math inline">\(0\)</span> to <span class="math inline">\(n-1\)</span> into
+their residue classes modulo <span class="math inline">\(p\)</span>. Each class occurs <span class="math inline">\(n/p\)</span> times.
+The sum of the <span class="math inline">\((n-1)\)</span>st powers of the nonzero classes is <span class="math inline">\(-1\)</span> if
+<span class="math inline">\(p-1\mid n-1\)</span>, and zero otherwise: choose a generator of the cyclic
+group <span class="math inline">\(\mathbb F_p^\times\)</span> and sum a geometric series. Thus
+<a href="#eq:giuga" data-reference-type="eqref" data-reference="eq:giuga">[eq:giuga]</a> forces <span class="math inline">\(p-1\mid n-1\)</span> and <span class="math inline">\(n/p\equiv1\pmod p\)</span>.
+The latter condition excludes <span class="math inline">\(p^2\mid n\)</span>. If <span class="math inline">\(n\)</span> were even and
+composite, an odd prime divisor <span class="math inline">\(p\)</span> would make the even integer <span class="math inline">\(p-1\)</span>
+divide the odd integer <span class="math inline">\(n-1\)</span>. Hence <span class="math inline">\(n\)</span> is odd.</p>
+<p>Conversely, the same calculation gives the desired residue modulo each
+<span class="math inline">\(p\mid n\)</span>, and squarefreeness gives <a href="#eq:giuga" data-reference-type="eqref" data-reference="eq:giuga">[eq:giuga]</a> by the Chinese
+remainder theorem. As <span class="math inline">\(n-1=p(n/p-1)+(p-1)\)</span>, the second condition of
+<a href="#eq:local" data-reference-type="eqref" data-reference="eq:local">[eq:local]</a> is equivalent to <span class="math inline">\(p-1\mid n/p-1\)</span>. Multiplying by <span class="math inline">\(p\)</span>
+and using <span class="math inline">\(\gcd(p,p-1)=1\)</span> proves the equivalent combined divisibility.
+If <span class="math inline">\(q\mid p-1\)</span> for <span class="math inline">\(p,q\mid n\)</span>, then <span class="math inline">\(q\mid n-1\)</span> as well as <span class="math inline">\(q\mid n\)</span>,
+which is impossible. Finally, modulo each <span class="math inline">\(p\mid n\)</span>, exactly one term
+of <span class="math inline">\(\sum_{q\mid n}n/q\)</span> survives, and it is 1. Thus
+<span class="math inline">\(n\mid\sum n/p-1\)</span>. The quotient is a positive integer, since the sum
+has at least two positive integer terms, and division by <span class="math inline">\(n\)</span> gives
+<a href="#eq:value" data-reference-type="eqref" data-reference="eq:value">[eq:value]</a>. ◻</p>
+</div>
+<div class="lemma">
+<p><span id="lem:mod8" data-label="lem:mod8"></span>
+For an odd squarefree Giuga number with <span class="math inline">\(m\)</span> prime factors and value <span class="math inline">\(v\)</span>
+as in <a href="#eq:value" data-reference-type="eqref" data-reference="eq:value">[eq:value]</a>, one has <span class="math inline">\(m-v\equiv1\pmod8\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Let <span class="math inline">\(r\)</span> count the prime factors that are 3 modulo 4. Since <span class="math inline">\(n/p\equiv1
+\pmod p\)</span>, its Legendre symbol at <span class="math inline">\(p\)</span> is 1. Multiply these symbols over
+all prime factors. Quadratic reciprocity pairs the symbols for every
+unordered pair of distinct primes, giving
+<span class="math inline">\(1=(-1)^{\binom r2}\)</span>. Thus <span class="math inline">\(\binom r2\)</span> is even.
+Reduce <a href="#eq:value" data-reference-type="eqref" data-reference="eq:value">[eq:value]</a> in <span class="math inline">\(\mathbb Z/8\mathbb Z\)</span>; denominators are odd and hence
+invertible. Every odd element is its own inverse, so
+<span class="math inline">\(v\equiv\sum p-n\pmod8\)</span>. Write <span class="math inline">\(p=1+2a_p\)</span>. Expansion of the product
+gives
+<span class="math display">\[n\equiv1+2\sum_pa_p+4\sum_{p&lt;q}a_pa_q\pmod8.\]</span>
+The last sum has parity <span class="math inline">\(\binom r2\)</span>, hence is even. Subtracting the
+sum <span class="math inline">\(\sum p=m+2\sum a_p\)</span> proves <span class="math inline">\(v\equiv m-1\pmod8\)</span>. ◻</p>
+</div>
+<p>The modulo-four form appears in <span class="citation" data-cites="BBBG1996"></span>;
+the preceding modulo-eight refinement is the specialization <span class="math inline">\(\mu=-1\)</span> of
+<span class="citation" data-cites="Mavrotheris2026"></span>, proved there using a
+characteristic-vector congruence. It also appears in
+<span class="citation" data-cites="Hughes2026"></span> and
+<span class="citation" data-cites="Barmase2026"></span>.</p>
+<p>The next form of the crossing argument is
+<span class="citation" data-cites="Hughes2026"></span>.</p>
+<div class="lemma">
+<p><span id="lem:crossing" data-label="lem:crossing"></span>
+Suppose every normal set of odd primes with reciprocal sum greater
+than one has at least <span class="math inline">\(M\)</span> members. Let <span class="math inline">\(q_M\)</span> be the <span class="math inline">\(M\)</span>th odd prime.
+Every normal set with reciprocal sum greater than two has at least
+<span class="math inline">\(M+q_M\)</span> members.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> List the primes increasingly, and stop at the first prefix with
+reciprocal sum greater than one. If this prefix has <span class="math inline">\(j\)</span> members and
+last member <span class="math inline">\(q\)</span>, then <span class="math inline">\(j\geq M\)</span>, <span class="math inline">\(q\geq q_M\)</span>, and its sum is at
+most <span class="math inline">\(1+1/q\)</span>. The remaining sum is strictly greater than <span class="math inline">\(1-1/q\)</span>.
+Every remaining reciprocal is strictly smaller than <span class="math inline">\(1/q\)</span>.
+If there are <span class="math inline">\(t\)</span> remaining terms, then <span class="math inline">\(t/q&gt;1-1/q\)</span>, so the integer
+<span class="math inline">\(t\)</span> is at least <span class="math inline">\(q\)</span>. Hence the full set has at least <span class="math inline">\(M+q_M\)</span> members. ◻</p>
+</div>
+<div class="lemma">
+<p><span id="lem:three" data-label="lem:three"></span>
+If <span class="math inline">\(3\mid n\)</span> for a counterexample, its value <span class="math inline">\(v\)</span> is even and at least
+two. In particular a counterexample of value one has no prime factor 3.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Normality forces every other prime factor to be 2 modulo 3.
+The condition <span class="math inline">\(n/3\equiv1\pmod3\)</span> says that the number <span class="math inline">\(m-1\)</span> of such
+factors is even. Thus <span class="math inline">\(m\)</span> is odd. The integer identity
+<span class="math inline">\(\sum_{p\mid n}n/p=vn+1\)</span> reduced modulo 2 gives <span class="math inline">\(m\equiv v+1\pmod2\)</span>.
+Therefore <span class="math inline">\(v\)</span> is even; its positivity gives <span class="math inline">\(v\geq2\)</span>. ◻</p>
+</div>
+<h1 id="weighted-inequalities-and-exact-certificates">Weighted inequalities and exact certificates</h1>
+<p>This section explains the finite certificates and why their numerical
+inequalities imply bounds for arbitrarily large prime sets.</p>
+<div class="lemma">
+<p><span id="lem:prices" data-label="lem:prices"></span>
+Let <span class="math inline">\(E\)</span> be the edge set of a finite graph on <span class="math inline">\(U\)</span>, let <span class="math inline">\(I\subseteq U\)</span>
+be independent, let <span class="math inline">\(w_p\in\mathbb R\)</span>, and let <span class="math inline">\(y_e\geq0\)</span>. Put
+<span class="math display">\[D(w,y)=\sum_{e\in E}y_e+
+ \sum_{p\in U}\max\left(0,w_p-\sum_{e\ni p}y_e\right).\]</span>
+Then <span class="math inline">\(\sum_{p\in I}w_p\leq D(w,y)\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> At each selected vertex the incident prices plus its nonnegative
+unpaid part are at least its weight. In their sum, each edge price is
+counted at most once, because the two endpoints cannot both be
+selected. Adding the unpaid parts at the other vertices only increases
+the sum. This is the claimed inequality. ◻</p>
+</div>
+<p>Fix the prime support below a cut <span class="math inline">\(b\)</span>, and call it <span class="math inline">\(S\)</span>. Its remaining
+part is <span class="math inline">\(T\)</span>. Put <span class="math inline">\(h=1-\sigma(S)\)</span>, so <span class="math inline">\(\sigma(T)&gt;h\)</span>. For <span class="math inline">\(C\geq b\)</span>, let
+<span class="math inline">\(U\)</span> consist of all primes <span class="math inline">\(b\leq p&lt;C\)</span> compatible with <span class="math inline">\(S\)</span>. Join
+<span class="math inline">\(p&lt;q\)</span> when <span class="math inline">\(p\mid q-1\)</span>.</p>
+<div class="corollary">
+<p><span id="cor:prices" data-label="cor:prices"></span>
+With the preceding notation, arbitrary nonnegative edge prices give:
+<span class="math display">\[\begin{align}
+ |T|&amp;&gt;Ch-D(C/p-1,y),\label{eq:count}\\
+ \sum_{p\in T}\log p&amp;\geq\mu h+\nu K-
+ D(\mu/p+\nu-\log p,y),\label{eq:product}
+\end{align}\]</span>
+where the second inequality assumes <span class="math inline">\(|T|\geq K\)</span>, <span class="math inline">\(\mu,\nu\geq0\)</span>,
+and <span class="math inline">\(\mu/C+\nu\leq\log C\)</span>.
+If every member of <span class="math inline">\(T\)</span> is below <span class="math inline">\(C\)</span>, and <span class="math inline">\(|T|\geq K\)</span>, then for
+every <span class="math inline">\(\lambda\geq0\)</span>,
+<span class="math display">\[\begin{equation}
+\label{eq:maxcount}
+ h+\lambda K &lt; \sum_{p\in T}(1/p+\lambda)
+ \leq D(1/p+\lambda,y).
+\end{equation}\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The weight <span class="math inline">\(C/p-1\)</span> is nonpositive for <span class="math inline">\(p\geq C\)</span>, so the price lemma
+applied inside <span class="math inline">\(U\)</span> bounds <span class="math inline">\(C\sigma(T)-|T|\)</span>. The strict inequality
+<span class="math inline">\(\sigma(T)&gt;h\)</span> proves <a href="#eq:count" data-reference-type="eqref" data-reference="eq:count">[eq:count]</a>. The function
+<span class="math inline">\(\mu/x+\nu-\log x\)</span> decreases for positive <span class="math inline">\(x\)</span> and is nonpositive
+at <span class="math inline">\(C\)</span>, hence also beyond <span class="math inline">\(C\)</span>. Its sum over <span class="math inline">\(T\)</span> is therefore at
+most the price bound inside <span class="math inline">\(U\)</span>. Use <span class="math inline">\(\sigma(T)&gt;h\)</span>, <span class="math inline">\(|T|\geq K\)</span>,
+and the nonnegativity of <span class="math inline">\(\mu,\nu\)</span> to obtain <a href="#eq:product" data-reference-type="eqref" data-reference="eq:product">[eq:product]</a>.
+For <a href="#eq:maxcount" data-reference-type="eqref" data-reference="eq:maxcount">[eq:maxcount]</a>, all vertices of <span class="math inline">\(T\)</span> lie in <span class="math inline">\(U\)</span>, so apply
+the price lemma directly and use the same two inequalities. ◻</p>
+</div>
+<p>These are weak-duality inequalities, in the form used by
+<span class="citation" data-cites="Hughes2026"></span>.
+An optimizer is only a device for finding edge prices. To verify
+a proposed choice, choose an integer scale <span class="math inline">\(Q\)</span>, replace each <span class="math inline">\(w_p\)</span>
+by an integer <span class="math inline">\(W_p\geq Qw_p\)</span>, use integer prices <span class="math inline">\(Y_e\)</span>, and compute
+<span class="math display">\[\begin{equation}
+\label{eq:integerdual}
+ D_Q=\sum_eY_e+\sum_p\max(0,W_p-\sum_{e\ni p}Y_e).
+\end{equation}\]</span>
+Then <span class="math inline">\(D(w,Y/Q)\leq D_Q/Q\)</span>. The certificates use <span class="math inline">\(Q=10^{12}\)</span>,
+or <span class="math inline">\(10^{15}\)</span> for the slack and forest calculations.
+Every graph vertex is reconstructed by an Eratosthenes sieve, and
+every priced edge is checked by integer division.</p>
+<h2 id="logarithms-with-rational-bounds">Logarithms with rational bounds</h2>
+<p>We use the rational-series approach of <span class="citation" data-cites="Hughes2026"></span>.
+No floating-point logarithm enters the verification. For <span class="math inline">\(0\leq z\leq1/3\)</span>
+and <span class="math inline">\(J\geq1\)</span>,
+<span class="math display">\[\begin{equation}
+\label{eq:logseries}
+ 0\leq 2\operatorname{arctanh}z-
+ 2\sum_{j=0}^{J-1}\frac{z^{2j+1}}{2j+1}
+ \leq \frac{9}{4(2J+1)3^{2J+1}}.
+\end{equation}\]</span>
+Indeed, replace every remaining denominator by <span class="math inline">\(2J+1\)</span> and sum
+the geometric series, then use <span class="math inline">\(z\leq1/3\)</span>. For an integer <span class="math inline">\(p\)</span>,
+choose <span class="math inline">\(2^e\leq p&lt;2^{e+1}\)</span> and set
+<span class="math inline">\(z=(p-2^e)/(p+2^e)\)</span>. Then
+<span class="math inline">\(\log p=e\log2+2\operatorname{arctanh}z\)</span>; the same series with
+<span class="math inline">\(z=1/3\)</span> bounds <span class="math inline">\(\log2\)</span>. The checker uses <span class="math inline">\(J=36\)</span> and scale <span class="math inline">\(10^{30}\)</span>,
+rounding each positive multiplication and division down for lower
+bounds and up for upper bounds, and adding the explicit remainder
+in <a href="#eq:logseries" data-reference-type="eqref" data-reference="eq:logseries">[eq:logseries]</a>. This proves both enclosures before they
+are used in <a href="#eq:integerdual" data-reference-type="eqref" data-reference="eq:integerdual">[eq:integerdual]</a>.</p>
+<h1 id="factor-count-and-product-size">Factor count and product size</h1>
+<p>This section reproduces the stronger count and digit bounds before
+using them in the cofactor argument.
+Every normal odd-prime set belongs to exactly one of the following
+five cases. If 5 is selected, 11 is forbidden; these observations
+make the partition exhaustive.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Prefix <span class="math inline">\(S\)</span></th>
+<th style="text-align: center;">Cut <span class="math inline">\(b\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(C\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lfloor ChQ\rfloor-D_Q\)</span></th>
+<th style="text-align: right;">Lower bound for <span class="math inline">\(|P|\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{3\}\)</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">92000</td>
+<td style="text-align: right;">9085422378493574</td>
+<td style="text-align: right;">9087</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\varnothing\)</span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">87000</td>
+<td style="text-align: right;">9097105362870816</td>
+<td style="text-align: right;">9098</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{5\}\)</span></td>
+<td style="text-align: center;">13</td>
+<td style="text-align: right;">68000</td>
+<td style="text-align: right;">9123396315814375</td>
+<td style="text-align: right;">9125</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{5,7\}\)</span></td>
+<td style="text-align: center;">17</td>
+<td style="text-align: right;">97000</td>
+<td style="text-align: right;">9118872897203503</td>
+<td style="text-align: right;">9121</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{5,7,13\}\)</span></td>
+<td style="text-align: center;">17</td>
+<td style="text-align: right;">325078</td>
+<td style="text-align: right;">8131123524808659</td>
+<td style="text-align: right;">8135</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fourth column means <span class="math inline">\(\lfloor ChQ\rfloor-D_Q\)</span>, with
+<span class="math inline">\(Q=10^{12}\)</span>, so dividing by <span class="math inline">\(Q\)</span> gives a rigorous lower bound in
+<a href="#eq:count" data-reference-type="eqref" data-reference="eq:count">[eq:count]</a>. In particular every normal odd-prime set with
+reciprocal sum above one has at least 8,135 members.</p>
+<p>The 8,135th odd prime is 83,341, as verified by the same sieve.
+Lemma <a href="#lem:crossing" data-reference-type="ref" data-reference="lem:crossing">[lem:crossing]</a> gives 91,476 factors when <span class="math inline">\(v\geq2\)</span>.
+When <span class="math inline">\(v=1\)</span>, Lemma <a href="#lem:mod8" data-reference-type="ref" data-reference="lem:mod8">[lem:mod8]</a> gives <span class="math inline">\(m\equiv2\pmod8\)</span>; the
+least such integer at least 8,135 is 8,138. This proves the
+factor-count assertion of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p>
+<p>For the first four cases, a product of at least 9,086 distinct odd
+primes is at least the product of the first 9,086 odd primes.
+Exact integer multiplication puts that product between
+<span class="math inline">\(10^{40774}\)</span> and <span class="math inline">\(10^{40775}\)</span>. It therefore exceeds the required
+<span class="math inline">\(10^{40747}\)</span>. The same comparison applies when <span class="math inline">\(v\geq2\)</span>.
+It remains to treat the fifth case at value one.</p>
+<p>Here <span class="math inline">\(h=1-1/5-1/7-1/13\)</span>, <span class="math inline">\(|T|\geq8135\)</span>, and use
+<span class="math display">\[C=325078,\qquad
+ \mu=\frac{25786447516009}{10^8},\qquad
+ \nu=\frac{1189858053}{10^8}.\]</span>
+The rational logarithm bounds verify <span class="math inline">\(\mu/C+\nu\leq\log C\)</span>.
+After including the three prefix logarithms, the integer lower
+bound for <span class="math inline">\(Q\log n\)</span> is
+<span class="math display">\[246419142012845346-152594402798676716
+ =93824739214168630.\]</span>
+Division by the rigorously enclosed <span class="math inline">\(\log10\)</span> gives
+<span class="math display">\[\log_{10}n\geq
+ \frac{1466011550221384843750000000000000}
+ {35977892078031963812781116481}\ &gt;40747.\]</span>
+This proves the digit assertion.</p>
+<h1 id="a-forbidden-cofactor-below-321143">A forbidden cofactor below 321,143</h1>
+<p>This section uses the local divisibility <span class="math inline">\(5\mid n/5-1\)</span> to go beyond
+the normal-set bound.
+First suppose <span class="math inline">\(v\geq2\)</span>. Then <span class="math inline">\(n\)</span> has at least 91,476 distinct
+odd prime factors; the sieve gives only 27,707 odd primes below
+321,289. Thus <span class="math inline">\(P(n)\geq321289\)</span>. We may therefore
+assume <span class="math inline">\(v=1\)</span>. Lemma <a href="#lem:three" data-reference-type="ref" data-reference="lem:three">[lem:three]</a> gives <span class="math inline">\(3\nmid n\)</span>.</p>
+<p>For each of the prefixes <span class="math inline">\(\varnothing,\{5\},\{5,7\}\)</span> with cuts
+<span class="math inline">\(7,13,17\)</span>, respectively, take all compatible tail primes below
+321,289 and weight <span class="math inline">\(1/p\)</span>. The exact price sums are strictly below
+<span class="math inline">\(h\)</span>; with <span class="math inline">\(Q=10^{12}\)</span> the positive margins are
+<span class="math display">\[\begin{array}{c|r}
+S&amp;\lfloor Qh\rfloor-D_Q\\\hline
+\varnothing&amp;37374223257\\
+\{5\}&amp;59798997774\\
+\{5,7\}&amp;33826987684
+\end{array}\]</span>
+Consequently none of these three cases can contain a
+counterexample all of whose prime factors are below 321,289.
+The only remaining prefix is <span class="math inline">\(S=\{5,7,13\}\)</span>.</p>
+<div class="lemma">
+<p><span id="lem:forcing" data-label="lem:forcing"></span>
+For integer vertex weights <span class="math inline">\(W_p\)</span> and nonnegative integer edge prices
+<span class="math inline">\(Y_e\)</span>, put
+<span class="math display">\[d_p=\sum_{e\ni p}Y_e,\quad Z_p=\max(0,W_p-d_p),\quad
+ R_p=d_p+Z_p-W_p,\quad D=\sum_eY_e+\sum_pZ_p.\]</span>
+Let an independent-set indicator <span class="math inline">\(x_p\in\{0,1\}\)</span> satisfy
+<span class="math inline">\(\sum_pW_px_p&gt;A\)</span>, for an integer <span class="math inline">\(A\)</span>, and put <span class="math inline">\(\Delta=D-A-1\)</span>.
+Then <span class="math inline">\(Z_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=1\)</span>, <span class="math inline">\(R_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=0\)</span>,
+and <span class="math inline">\(Y_{pq}&gt;\Delta\)</span> forces <span class="math inline">\(x_p+x_q=1\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every <span class="math inline">\(R_p\)</span> is nonnegative. Direct expansion gives
+<span class="math display">\[\begin{align*}
+ D-\sum_pW_px_p={}&amp;\sum_{\{p,q\}\in E}Y_{pq}(1-x_p-x_q)\\
+ &amp;+\sum_pZ_p(1-x_p)+\sum_pR_px_p.
+\end{align*}\]</span>
+Every term is nonnegative by independence. The left side is at most
+<span class="math inline">\(D-A-1\)</span>, because it is an integer. A term with coefficient greater
+than this bound must have its binary factor equal to zero. These
+three conclusions are exactly the stated forced conditions. ◻</p>
+</div>
+<p>Use <span class="math inline">\(Q=10^{15}\)</span>, <span class="math inline">\(C=321143\)</span>, <span class="math inline">\(K=8135\)</span> and
+<span class="math inline">\(\lambda=1/156250\)</span>. Let <span class="math inline">\(U\)</span> be all compatible primes
+<span class="math inline">\(17\leq p&lt;C\)</span>, and put
+<span class="math display">\[W_p=\left\lceil Q(1/p+\lambda)\right\rceil,
+ \qquad A=\left\lfloor Q(h+\lambda K)\right\rfloor.\]</span>
+A counterexample with all prime factors below <span class="math inline">\(C\)</span> satisfies
+<span class="math inline">\(\sum W_px_p&gt;A\)</span> by <a href="#eq:maxcount" data-reference-type="eqref" data-reference="eq:maxcount">[eq:maxcount]</a> and the already-proved
+<span class="math inline">\(|T|\geq8135\)</span>.
+The exact certificate gives
+<span class="math display">\[\begin{equation}
+\label{eq:slacknumbers}
+ \begin{split}
+ |U|&amp;=15859,\qquad A=632283780219780,\\
+ D&amp;=632284537163612,\qquad \Delta=756943831.
+ \end{split}
+\end{equation}\]</span>
+Apply Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>, then propagate every forced equation
+<span class="math inline">\(x_p+x_q=1\)</span>. This fixes 15,838 vertices. Among them, 8,124 are
+selected. Including the prefix primes other than 5, their product
+is 1 modulo 5.</p>
+<p>The 21 unforced vertices split into the following seven components.
+The edge equations force either the entry in the first column or
+both entries in the second column to be selected.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2a+1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6a+1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">46703</td>
+<td style="text-align: right;">93407</td>
+<td style="text-align: right;">280219</td>
+</tr>
+<tr>
+<td style="text-align: right;">47513</td>
+<td style="text-align: right;">95027</td>
+<td style="text-align: right;">285079</td>
+</tr>
+<tr>
+<td style="text-align: right;">48593</td>
+<td style="text-align: right;">97187</td>
+<td style="text-align: right;">291559</td>
+</tr>
+<tr>
+<td style="text-align: right;">51503</td>
+<td style="text-align: right;">103007</td>
+<td style="text-align: right;">309019</td>
+</tr>
+<tr>
+<td style="text-align: right;">51893</td>
+<td style="text-align: right;">103787</td>
+<td style="text-align: right;">311359</td>
+</tr>
+<tr>
+<td style="text-align: right;">52103</td>
+<td style="text-align: right;">104207</td>
+<td style="text-align: right;">312619</td>
+</tr>
+<tr>
+<td style="text-align: right;">52163</td>
+<td style="text-align: right;">104327</td>
+<td style="text-align: right;">312979</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All seven <span class="math inline">\(a\)</span> are 3 modulo 5. In either choice the selected product
+is 3 modulo 5, because <span class="math inline">\((2a+1)(6a+1)\equiv2\cdot4\equiv3\pmod5\)</span>.
+Consequently
+<span class="math display">\[\frac n5\equiv1\cdot3^7\equiv2\pmod5.\]</span>
+This contradicts <a href="#eq:local" data-reference-type="eqref" data-reference="eq:local">[eq:local]</a> at 5. Ignoring any additional
+edges between these components can only enlarge the set of choices,
+so no further independence assumption is needed in this last step.
+This proves the intermediate lower bound <span class="math inline">\(P(n)\geq321143\)</span>.
+The next section excludes the two additional possible largest primes
+321,143 and 321,163.</p>
+<h1 id="a-forbidden-residue-below-321169">A forbidden residue below 321,169</h1>
+<p>Keep the critical prefix <span class="math inline">\(S=\{5,7,13\}\)</span>, but now set <span class="math inline">\(C=321169\)</span>.
+The preceding section has excluded every other prefix below this larger
+cutoff and has excluded <span class="math inline">\(v\geq2\)</span>. Let <span class="math inline">\(T\)</span> be the remaining tail.
+Its cardinality is at least 8,135 and is 7 modulo 8. Write
+<span class="math inline">\(u=\prod_{p\in T}p\)</span>. The Giuga conditions at 5 and 13 give
+<span class="math display">\[7\cdot13\cdot u\equiv1\pmod5,\qquad
+ 5\cdot7\cdot u\equiv1\pmod{13},\]</span>
+so that <span class="math inline">\(u\equiv1\pmod5\)</span> and <span class="math inline">\(u\equiv3\pmod{13}\)</span>.
+The Korselt condition at 13 gives <span class="math inline">\(455u\equiv1\pmod{12}\)</span>,
+hence <span class="math inline">\(u\equiv11\pmod{12}\)</span>. By the Chinese remainder theorem these
+three requirements are exactly
+<span class="math display">\[\begin{equation}
+\label{eq:foresttarget}
+ (|T|\bmod8,\ u\bmod780)=(7,731).
+\end{equation}\]</span>
+Every prime in the tail is a unit modulo 780.</p>
+<p>Let <span class="math inline">\(U\)</span> contain every prime <span class="math inline">\(17\leq p&lt;C\)</span> compatible with the prefix.
+Keep the weights and threshold
+<span class="math display">\[\begin{equation}
+\label{eq:forestweight}
+ \begin{split}
+ Q&amp;=10^{15},\qquad L=6400000000,\qquad W_p=\lceil Q/p\rceil+L,\\
+ A&amp;=\lfloor264Q/455\rfloor+8135L=632283780219780.
+ \end{split}
+\end{equation}\]</span>
+Since <span class="math inline">\(\sigma(T)&gt;264/455\)</span>, every possible counterexample satisfies
+<span class="math inline">\(\sum_{p\in T}W_p&gt;A\)</span>. It therefore suffices to prove an upper bound
+of <span class="math inline">\(A\)</span> for the sets satisfying <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a>.</p>
+<div class="lemma">
+<p><span id="lem:forestdp" data-label="lem:forestdp"></span>
+Let <span class="math inline">\(F\)</span> be any forest on <span class="math inline">\(U\)</span> whose edges are incompatible prime pairs.
+Assign each vertex <span class="math inline">\(p\)</span> the label <span class="math inline">\((1,p\bmod780)\)</span> in
+<span class="math inline">\(H=(\mathbb Z/8\mathbb Z)\times(\mathbb Z/780\mathbb Z)^\times\)</span>, written additively for purposes
+of the recurrence. For a rooted tree and vertex <span class="math inline">\(p\)</span>, let
+<span class="math inline">\(F_p(b,g)\)</span> be the maximum total weight of an independent set in its
+subtree with label <span class="math inline">\(g\)</span> and with <span class="math inline">\(p\)</span> selected exactly when <span class="math inline">\(b=1\)</span>.
+An impossible value is <span class="math inline">\(-\infty\)</span>. Initialize
+<span class="math display">\[F_p(0,0)=0,\qquad F_p(1,(1,p))=W_p.\]</span>
+For each child <span class="math inline">\(q\)</span>, replace the two tables by
+<span class="math display">\[\begin{align*}
+ F_p^{\rm new}(0,g)&amp;=\max_{a+h=g}
+    \{F_p(0,a)+\max(F_q(0,h),F_q(1,h))\},\\
+ F_p^{\rm new}(1,g)&amp;=\max_{a+h=g}
+    \{F_p(1,a)+F_q(0,h)\}.
+\end{align*}\]</span>
+Finally convolve <span class="math inline">\(\max_b F_r(b,\cdot)\)</span> over all roots <span class="math inline">\(r\)</span>.
+The resulting table is the exact maximum weight for each label among
+independent sets of the forest. It is an upper bound for the corresponding
+maximum among normal subsets of <span class="math inline">\(U\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The initial tables enumerate the empty set and the singleton root.
+After some children have been processed, a subtree independent set
+splits uniquely into its restrictions to that processed part and the
+next child’s subtree. Their labels add and their weights add. When the
+parent is omitted either child state is allowed; when it is included the
+child must be omitted. These are precisely the two recurrences. Induction
+over the children and then over the height of the tree proves the claim
+for every subtree. Different components have no common vertices or edges,
+so the same convolution gives the whole forest. Every normal set is
+independent in the forest, because its edges are actual incompatibilities.
+Omitting other graph edges only enlarges the set of choices. ◻</p>
+</div>
+<p>The supplied forest has 15,861 vertices, 10,952 edges and 4,909 components.
+The verifier reconstructs the complete vertex set by an integer sieve,
+checks <span class="math inline">\(p\mid q-1\)</span> on every edge <span class="math inline">\(p&lt;q\)</span>, rejects duplicate edges and
+checks acyclicity by joining components. No output of a graph optimizer
+is assumed. The group <span class="math inline">\(H\)</span> has <span class="math inline">\(8\varphi(780)=1536\)</span> elements.
+The exact recurrence of Lemma <a href="#lem:forestdp" data-reference-type="ref" data-reference="lem:forestdp">[lem:forestdp]</a> gives, at the target
+<a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a>,
+<span class="math display">\[\begin{equation}
+\label{eq:forestresult}
+ \max\sum_{p\in T}W_p=632282868511269
+ = A-911708511 &lt; A.
+\end{equation}\]</span>
+This contradicts <a href="#eq:forestweight" data-reference-type="eqref" data-reference="eq:forestweight">[eq:forestweight]</a> and proves the intermediate
+bound <span class="math inline">\(P(n)\geq321169\)</span>. The next section imposes additional full local
+conditions to reach the bound in Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p>
+<h2 id="a-second-exact-recurrence-and-a-cardinality-check">A second exact recurrence and a cardinality check</h2>
+<p>The same exclusion has a sparse verification using the nonnegative
+slack of Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>. Put integer prices on the forest edges
+and recompute <span class="math inline">\(d,Z,R,D\)</span> from those edges. For an independent-set
+indicator <span class="math inline">\(x\)</span>, its exact cost is
+<span class="math display">\[D-\sum_pW_px_p=
+ \sum_{pq\in F}Y_{pq}(1-x_p-x_q)+
+ \sum_p Z_p(1-x_p)+\sum_pR_px_p.\]</span>
+Use a minimum-cost table with the same root and group labels. Initialize
+an omitted vertex with cost <span class="math inline">\(Z_p\)</span> and an included vertex with cost <span class="math inline">\(R_p\)</span>.
+An edge joining two omitted vertices contributes <span class="math inline">\(Y_{pq}\)</span>; an edge
+joining an omitted and an included vertex contributes zero; both included
+is forbidden. Minimize sums at each convolution. The preceding induction,
+with maxima replaced by minima and these extra edge costs, proves the
+recurrence. All costs are nonnegative, so any partial state of cost
+exceeding <span class="math inline">\(\Delta=D-A-1\)</span> can be discarded permanently. For the supplied
+prices,
+<span class="math display">\[D=632294051041231,\qquad \Delta=10270821450.\]</span>
+No state with target <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a> survives. This is a second
+integer computation of the exclusion. Recomputing <span class="math inline">\(D,Z,R\)</span> from the retained
+forest is essential for the displayed identity.</p>
+<p>The same weights can also justify a more restrictive count modulus in
+further searches. For a genuine tail of size <span class="math inline">\(t\)</span>,
+<span class="math inline">\(D\geq\sum W_px_p&gt;264Q/455+Lt\)</span>. Thus the exact inequality
+<span class="math display">\[\begin{equation}
+\label{eq:exactcount}
+ 455D\leq264Q+8143\cdot455L
+\end{equation}\]</span>
+forces <span class="math inline">\(t&lt;8143\)</span>. Together with <span class="math inline">\(t\geq8135\)</span> and <span class="math inline">\(t\equiv7\pmod8\)</span> it
+forces <span class="math inline">\(t=8135\)</span>. One may then retain only the residue 7 modulo 32,
+for example. This refinement uses the true reciprocal inequality
+<span class="math inline">\(\sigma(T)&gt;264/455\)</span>; it cannot be applied to arbitrary relaxed states whose
+reciprocal sums do not meet that inequality.</p>
+<h1 id="full-local-conditions-below-321289">Full local conditions below 321,289</h1>
+<p>We now take <span class="math inline">\(C=321289\)</span>. The noncritical prefixes are still excluded,
+and the high-value case still needs more primes than lie below <span class="math inline">\(C\)</span>.
+For the critical prefix, the edge prices on the enlarged forest below give the cardinality dual bound
+<span class="math display">\[D=632332103546712.\]</span>
+It satisfies <a href="#eq:exactcount" data-reference-type="eqref" data-reference="eq:exactcount">[eq:exactcount]</a>. Hence any counterexample below this
+cutoff has exactly 8,135 tail primes and 8,138 prime factors in total.</p>
+<p>For this section remove the cardinality bonus from the vertex weights:
+<span class="math display">\[w_p=\lceil10^{15}/p\rceil,\qquad
+ A=\lfloor264\cdot10^{15}/455\rfloor=580219780219780.\]</span>
+A genuine tail still has integer weight greater than <span class="math inline">\(A\)</span>.</p>
+<div class="lemma">
+<p><span id="lem:conditional" data-label="lem:conditional"></span>
+Let a weighted forest be a subgraph of the full incompatibility graph.
+Let <span class="math inline">\(M_p(b)\)</span> be its maximum independent-set weight with vertex <span class="math inline">\(p\)</span>
+selected exactly when <span class="math inline">\(b=1\)</span>. If every genuine support has weight greater
+than <span class="math inline">\(A\)</span>, then <span class="math inline">\(M_p(b)\leq A\)</span> forbids that state. After applying such
+forced states and deleting every neighbor of a forced selected vertex,
+let <span class="math inline">\(C_i\)</span> be the connected components of the remaining full graph.
+Choose a maximum-weight independent set <span class="math inline">\(I_i\)</span> in each <span class="math inline">\(C_i\)</span>.
+For any other component choice <span class="math inline">\(J_i\)</span>, put
+<span class="math display">\[\ell_i=w(I_i)-w(J_i),\qquad d_i=|J_i|-|I_i|.\]</span>
+Every possible support is obtained by independent choices of these
+<span class="math inline">\(J_i\)</span>. Its weight is the baseline weight minus <span class="math inline">\(\sum_i\ell_i\)</span>, its
+cardinality changes by <span class="math inline">\(\sum_i d_i\)</span>, and its product changes by
+<span class="math inline">\(\prod_i(\prod J_i)/(\prod I_i)\)</span> in any modulus in which all changed
+vertices are units. All losses <span class="math inline">\(\ell_i\)</span> are nonnegative.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every independent set of the full graph is independent in the forest.
+The conditional forest maximum is therefore an upper bound for every
+support in the indicated state; a state with maximum at most <span class="math inline">\(A\)</span> is
+impossible. Independence forces all neighbors of a selected vertex to
+be omitted. These operations preserve every possible support. There
+are no edges between the remaining connected components, so their
+independent choices describe the residual problem exactly. Weight and
+cardinality add over disjoint components, and products multiply.
+Maximality of <span class="math inline">\(I_i\)</span> gives nonnegative losses. ◻</p>
+</div>
+<p>Here is the complete recurrence used to compute the conditional maxima.
+Write <span class="math inline">\(d_p(b)\)</span> for the maximum weight in the subtree at <span class="math inline">\(p\)</span> when its
+state is <span class="math inline">\(b\)</span>, and <span class="math inline">\(u_p(b)\)</span> for the maximum weight outside that subtree
+with the same state prescribed. The downward recurrence is
+<span class="math display">\[d_p(0)=\sum_{q\text{ child of }p}\max(d_q(0),d_q(1)),\qquad
+ d_p(1)=w_p+\sum_{q\text{ child of }p}d_q(0).\]</span>
+If <span class="math inline">\(M\)</span> is the maximum weight of the whole forest, initialize each root
+<span class="math inline">\(r\)</span> by <span class="math inline">\(u_r(0)=u_r(1)=M-\max(d_r(0),d_r(1))\)</span>. For a child <span class="math inline">\(q\)</span> of <span class="math inline">\(p\)</span>,
+<span class="math display">\[\begin{align*}
+ u_q(0)=\max\{&amp;u_p(0)+d_p(0)-\max(d_q(0),d_q(1)),\\
+             &amp;u_p(1)+d_p(1)-d_q(0)\},\\
+ u_q(1)={}&amp;u_p(0)+d_p(0)-\max(d_q(0),d_q(1)).
+\end{align*}\]</span>
+When the child is omitted either parent state is permitted; when it is
+selected the parent is omitted. Splitting at that edge proves the two
+formulas. Thus <span class="math inline">\(M_p(b)=d_p(b)+u_p(b)\)</span>.</p>
+<p>The enlarged forest has 15,868 vertices, 10,956 edges and 4,912 components.
+Relative to the forest in Section 7, it adds the isolated vertices
+321,169, 321,227 and 321,247 and the four edges
+<span class="math display">\[(199,321187),\quad(1487,321193),\quad(17,321199),\quad(160619,321239).\]</span>
+Each new leaf <span class="math inline">\(q\)</span> has integer edge price <span class="math inline">\(\lceil Q/q\rceil+L\)</span>.
+The exact calculation gives
+<span class="math display">\[\begin{equation}
+\label{eq:residualbudget}
+ M=580239380926697,\qquad
+ B=M-A-1=19600706916.
+\end{equation}\]</span>
+Conditional maxima force 1,455 tail vertices to be selected and 7,108
+to be omitted. The full residual graph has the following components:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Number of vertices</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Number of components</td>
+<td style="text-align: right;">6102</td>
+<td style="text-align: right;">488</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every edge of this full graph is generated by scanning the prime values
+<span class="math inline">\(q=2kp+1\)</span>. Thus the residual components retain every incompatibility.
+Each has at most five vertices, so checking all of its independent
+subsets requires at most <span class="math inline">\(2^5\)</span> choices.</p>
+<p>Starting from <span class="math inline">\(\{5,7\}\)</span>, scan primes from 13 upward, adjoining a prime
+when normality is preserved, and stop after 8,135 primes have been
+selected. Denote this set by <span class="math inline">\(G\)</span>. The checker reconstructs it, with
+largest member 321,053. Define the baseline
+<span class="math display">\[B_0=G\cup\{321073,321109,321143,321169,321227,321247\}.\]</span>
+It is normal, has 8,141 members, contains every forced selected vertex,
+and contains no forced omitted vertex. Its tail weight is exactly <span class="math inline">\(M\)</span>.
+Its intersection with every residual component is a maximum-weight
+choice. Enumerating all independent subsets of each component gives
+all the following nonbaseline alternatives with loss at most <span class="math inline">\(B\)</span>.
+There are no zero-loss alternatives.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Cardinality change</th>
+<th style="text-align: right;">Number of alternatives</th>
+<th style="text-align: right;">Minimum loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16514916604</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">6521</td>
+<td style="text-align: right;">3112869537</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">549</td>
+<td style="text-align: right;">3112966439</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">6390327598</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(+2\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17480242315</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All other choices exceed the loss budget. The minimum positive loss is
+<span class="math inline">\(a=3112869537\)</span>. Every change of size two has loss at least <span class="math inline">\(16514916604\)</span>,
+and
+<span class="math display">\[16514916604+a=19627786141&gt;B.\]</span>
+It cannot coexist with another change, and by itself it cannot give
+the required cardinality change <span class="math inline">\(8138-8141=-3\)</span>. Thus all five changes
+of size two can be discarded.</p>
+<p>Since <span class="math inline">\(\lfloor B/a\rfloor=6\)</span>, at most six components can change.
+The remaining changes have sizes <span class="math inline">\(-1,0,+1\)</span>. If <span class="math inline">\(r_-\)</span> and <span class="math inline">\(r_+\)</span> count
+the negative and positive changes, respectively, then
+<span class="math inline">\(r_-=r_++3\)</span>. Hence every candidate has one of two forms:</p>
+<ol>
+<li><p>three negative changes, together with zero, one, two or three
+zero changes;</p></li>
+<li><p>one positive change and four negative changes.</p></li>
+</ol>
+<p>Indeed, two positive changes would require at least seven components.
+One positive and four negative changes could have at most one additional
+zero change, but its minimum loss would be
+<span class="math display">\[6390327598+4\cdot3112869537+3112966439
+=21954772185&gt;B.\]</span>
+Alternatives belonging to the same component are never combined.</p>
+<p>The forced vertices, together with the prefix, include
+<span class="math inline">\(5,7,13,17,19,23,37,59\)</span>. Put
+<span class="math display">\[P_0=5\cdot7\cdot13\cdot17\cdot19\cdot23\cdot37\cdot59,
+ \qquad H=\mathop{\rm lcm}_{p\mid P_0}(p-1)=45936.\]</span>
+The full conditions at these eight primes require, for <span class="math inline">\(u=n/P_0\)</span>,
+<span class="math display">\[u\equiv(P_0/p)^{-1}\pmod p\quad(p\mid P_0),\qquad
+ u\equiv P_0^{-1}\pmod H.\]</span>
+All inverses exist. The moduli <span class="math inline">\(H\)</span> and the eight primes dividing <span class="math inline">\(P_0\)</span>
+are pairwise coprime. Their combined modulus and target are
+<span class="math display">\[m=338960167706160,\qquad u\equiv316500930514333\pmod m.\]</span>
+Every changed vertex is a unit modulo <span class="math inline">\(m\)</span>. Relative to the baseline
+<span class="math inline">\(B_0\)</span>, the required product ratio is
+<span class="math display">\[\begin{equation}
+\label{eq:residualratio}
+ R=293241362296591\pmod m.
+\end{equation}\]</span>
+Both parts of each local condition are retained: the period <span class="math inline">\(H\)</span> includes
+11 from the Korselt condition at 23 and 29 from the condition at 59.</p>
+<p>For completeness, the finite enumeration is as follows. Order the
+negative alternatives by nondecreasing loss, resolving ties by any fixed
+order. Build a table of every pair of distinct negative alternatives
+belonging to different components and having total loss at most <span class="math inline">\(B\)</span>.
+Store its total loss, product ratio and ordered indices. Retain every
+pair sharing the same ratio.</p>
+<p>For the first form, enumerate every choice of at most three zero
+alternatives from different components whose total loss plus <span class="math inline">\(3a\)</span>
+is at most <span class="math inline">\(B\)</span>. For each such choice, enumerate the first negative
+alternative in the fixed order. If its loss is <span class="math inline">\(c\)</span> and the zero
+choices cost <span class="math inline">\(b\)</span>, then <span class="math inline">\(b+3c\leq B\)</span> is necessary, because the two
+remaining negative alternatives have no smaller loss. Look up the
+ratio needed for their pair. Check that both pair indices are larger
+than the first negative index, that all components are distinct, and
+that the total loss is at most <span class="math inline">\(B\)</span>.</p>
+<p>For the second form, enumerate a positive alternative and a pair of
+negative alternatives from distinct components. Regard this pair as
+the first two negative indices. If its second negative loss is <span class="math inline">\(c\)</span>,
+the partial loss plus <span class="math inline">\(2c\)</span> must be at most <span class="math inline">\(B\)</span>. Look up the required
+ratio of the remaining pair, and require both of its indices to exceed
+the second index of the first pair. Again check every component and
+the total loss. Every candidate has a unique ordered first negative,
+or a unique ordered first pair, so these restrictions remove duplicates
+without discarding a candidate. Integer comparisons at lookups retain
+all pairs with the required ratio; the indexing data structure does
+not replace equality checks.</p>
+<p>Exact integer execution gives</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Enumeration</th>
+<th style="text-align: right;">Number examined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pairs of negative alternatives in the table</td>
+<td style="text-align: right;">17607957</td>
+</tr>
+<tr>
+<td style="text-align: left;">Choices of zero alternatives in the first form</td>
+<td style="text-align: right;">32007</td>
+</tr>
+<tr>
+<td style="text-align: left;">First-negative queries in the first form</td>
+<td style="text-align: right;">22022565</td>
+</tr>
+<tr>
+<td style="text-align: left;">Positive/first-pair queries in the second form</td>
+<td style="text-align: right;">314034</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matching pairs within the loss budget</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Thus no support meets the required product ratio. The two forms exhaust
+all possible supports of the necessary cardinality and weight, so none
+can satisfy the eight full local conditions. This excludes every prime
+support below 321,289 and completes the proof of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (11)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Independent residual-component exclusion through primes below321227)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Earlier321187 complete residual exclusion independently replayed)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Independent residual-vector certificate for cutoff321289)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Giuga–Agoh counterexample bounds; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Ten regenerated edge-price certificates plus exact cofactor certificate)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Frozen-checker replay after statement-first reconstruction)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Full C++ source inspection and replay of both frozen recurrence checkers)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Independent residue-target derivation and prefix coverage)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other (Fresh-copy PDF build and all11 rendered pages)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Frozen whole residual verifier at321227)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Complete frozen certificate at321289)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-prop-reduction"><h3>91.2 Proposition (Giuga&#x27;s reduction)</h3><div class="stmt"><p>A composite <span class="math inline">\(n\)</span> satisfies <a href="#eq:giuga" data-reference-type="eqref" data-reference="eq:giuga">[eq:giuga]</a> if and only if it is a product
+of distinct odd primes and, for every <span class="math inline">\(p\mid n\)</span>,
+<span class="math display">\[\begin{equation}
+ p\mid n/p-1,\qquad p-1\mid n-1.
+\end{equation}\]</span>
+Equivalently, <span class="math inline">\(p^2(p-1)\mid n-p\)</span> for every <span class="math inline">\(p\mid n\)</span>.
+Its prime support <span class="math inline">\(P\)</span> is normal, meaning that <span class="math inline">\(q\nmid p-1\)</span> for distinct
+<span class="math inline">\(p,q\in P\)</span>. There is an integer <span class="math inline">\(v\geq1\)</span> such that
+<span class="math display">\[\begin{equation}
+ \sigma(P):=\sum_{p\in P}\frac1p=v+\frac1n.
+\end{equation}\]</span></p></div><details class="proof"><summary>Proof</summary><p>For a prime <span class="math inline">\(p\mid n\)</span>, group the integers from <span class="math inline">\(0\)</span> to <span class="math inline">\(n-1\)</span> into
+their residue classes modulo <span class="math inline">\(p\)</span>. Each class occurs <span class="math inline">\(n/p\)</span> times.
+The sum of the <span class="math inline">\((n-1)\)</span>st powers of the nonzero classes is <span class="math inline">\(-1\)</span> if
+<span class="math inline">\(p-1\mid n-1\)</span>, and zero otherwise: choose a generator of the cyclic
+group <span class="math inline">\(\mathbb F_p^\times\)</span> and sum a geometric series. Thus
+<a href="#eq:giuga" data-reference-type="eqref" data-reference="eq:giuga">[eq:giuga]</a> forces <span class="math inline">\(p-1\mid n-1\)</span> and <span class="math inline">\(n/p\equiv1\pmod p\)</span>.
+The latter condition excludes <span class="math inline">\(p^2\mid n\)</span>. If <span class="math inline">\(n\)</span> were even and
+composite, an odd prime divisor <span class="math inline">\(p\)</span> would make the even integer <span class="math inline">\(p-1\)</span>
+divide the odd integer <span class="math inline">\(n-1\)</span>. Hence <span class="math inline">\(n\)</span> is odd.</p>
+<p>Conversely, the same calculation gives the desired residue modulo each
+<span class="math inline">\(p\mid n\)</span>, and squarefreeness gives <a href="#eq:giuga" data-reference-type="eqref" data-reference="eq:giuga">[eq:giuga]</a> by the Chinese
+remainder theorem. As <span class="math inline">\(n-1=p(n/p-1)+(p-1)\)</span>, the second condition of
+<a href="#eq:local" data-reference-type="eqref" data-reference="eq:local">[eq:local]</a> is equivalent to <span class="math inline">\(p-1\mid n/p-1\)</span>. Multiplying by <span class="math inline">\(p\)</span>
+and using <span class="math inline">\(\gcd(p,p-1)=1\)</span> proves the equivalent combined divisibility.
+If <span class="math inline">\(q\mid p-1\)</span> for <span class="math inline">\(p,q\mid n\)</span>, then <span class="math inline">\(q\mid n-1\)</span> as well as <span class="math inline">\(q\mid n\)</span>,
+which is impossible. Finally, modulo each <span class="math inline">\(p\mid n\)</span>, exactly one term
+of <span class="math inline">\(\sum_{q\mid n}n/q\)</span> survives, and it is 1. Thus
+<span class="math inline">\(n\mid\sum n/p-1\)</span>. The quotient is a positive integer, since the sum
+has at least two positive integer terms, and division by <span class="math inline">\(n\)</span> gives
+<a href="#eq:value" data-reference-type="eqref" data-reference="eq:value">[eq:value]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Giuga primewise reduction; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Isolated statement-first same-model reconstruction)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-lem-mod8"><h3>91.3 Lemma (The congruence modulo eight)</h3><div class="stmt"><p>For an odd squarefree Giuga number with <span class="math inline">\(m\)</span> prime factors and value <span class="math inline">\(v\)</span>
+as in <a href="#eq:value" data-reference-type="eqref" data-reference="eq:value">[eq:value]</a>, one has <span class="math inline">\(m-v\equiv1\pmod8\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Let <span class="math inline">\(r\)</span> count the prime factors that are 3 modulo 4. Since <span class="math inline">\(n/p\equiv1
+\pmod p\)</span>, its Legendre symbol at <span class="math inline">\(p\)</span> is 1. Multiply these symbols over
+all prime factors. Quadratic reciprocity pairs the symbols for every
+unordered pair of distinct primes, giving
+<span class="math inline">\(1=(-1)^{\binom r2}\)</span>. Thus <span class="math inline">\(\binom r2\)</span> is even.
+Reduce <a href="#eq:value" data-reference-type="eqref" data-reference="eq:value">[eq:value]</a> in <span class="math inline">\(\mathbb Z/8\mathbb Z\)</span>; denominators are odd and hence
+invertible. Every odd element is its own inverse, so
+<span class="math inline">\(v\equiv\sum p-n\pmod8\)</span>. Write <span class="math inline">\(p=1+2a_p\)</span>. Expansion of the product
+gives
+<span class="math display">\[n\equiv1+2\sum_pa_p+4\sum_{p&lt;q}a_pa_q\pmod8.\]</span>
+The last sum has parity <span class="math inline">\(\binom r2\)</span>, hence is even. Subtracting the
+sum <span class="math inline">\(\sum p=m+2\sum a_p\)</span> proves <span class="math inline">\(v\equiv m-1\pmod8\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Modulo-eight factor-count law; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first same-model reconstruction of quadratic reciprocity and product expansion)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Isolated statement-first same-model reconstruction)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Earlier Mavrotheris theorem and Hughes witness provenance)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-lem-crossing"><h3>91.4 Lemma (The second crossing)</h3><div class="stmt"><p>Suppose every normal set of odd primes with reciprocal sum greater
+than one has at least <span class="math inline">\(M\)</span> members. Let <span class="math inline">\(q_M\)</span> be the <span class="math inline">\(M\)</span>th odd prime.
+Every normal set with reciprocal sum greater than two has at least
+<span class="math inline">\(M+q_M\)</span> members.</p></div><details class="proof"><summary>Proof</summary><p>List the primes increasingly, and stop at the first prefix with
+reciprocal sum greater than one. If this prefix has <span class="math inline">\(j\)</span> members and
+last member <span class="math inline">\(q\)</span>, then <span class="math inline">\(j\geq M\)</span>, <span class="math inline">\(q\geq q_M\)</span>, and its sum is at
+most <span class="math inline">\(1+1/q\)</span>. The remaining sum is strictly greater than <span class="math inline">\(1-1/q\)</span>.
+Every remaining reciprocal is strictly smaller than <span class="math inline">\(1/q\)</span>.
+If there are <span class="math inline">\(t\)</span> remaining terms, then <span class="math inline">\(t/q&gt;1-1/q\)</span>, so the integer
+<span class="math inline">\(t\)</span> is at least <span class="math inline">\(q\)</span>. Hence the full set has at least <span class="math inline">\(M+q_M\)</span> members.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Higher-value crossing; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first same-model reconstruction of first prefix crossing and tail size)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-lem-three"><h3>91.5 Lemma</h3><div class="stmt"><p>If <span class="math inline">\(3\mid n\)</span> for a counterexample, its value <span class="math inline">\(v\)</span> is even and at least
+two. In particular a counterexample of value one has no prime factor 3.</p></div><details class="proof"><summary>Proof</summary><p>Normality forces every other prime factor to be 2 modulo 3.
+The condition <span class="math inline">\(n/3\equiv1\pmod3\)</span> says that the number <span class="math inline">\(m-1\)</span> of such
+factors is even. Thus <span class="math inline">\(m\)</span> is odd. The integer identity
+<span class="math inline">\(\sum_{p\mid n}n/p=vn+1\)</span> reduced modulo 2 gives <span class="math inline">\(m\equiv v+1\pmod2\)</span>.
+Therefore <span class="math inline">\(v\)</span> is even; its positivity gives <span class="math inline">\(v\geq2\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (3 forces value at least two; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first same-model reconstruction of normality modulo 3 and parity)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-lem-prices"><h3>91.6 Lemma (Edge prices)</h3><div class="stmt"><p>Let <span class="math inline">\(E\)</span> be the edge set of a finite graph on <span class="math inline">\(U\)</span>, let <span class="math inline">\(I\subseteq U\)</span>
+be independent, let <span class="math inline">\(w_p\in\mathbb R\)</span>, and let <span class="math inline">\(y_e\geq0\)</span>. Put
+<span class="math display">\[D(w,y)=\sum_{e\in E}y_e+
+ \sum_{p\in U}\max\left(0,w_p-\sum_{e\ni p}y_e\right).\]</span>
+Then <span class="math inline">\(\sum_{p\in I}w_p\leq D(w,y)\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>At each selected vertex the incident prices plus its nonnegative
+unpaid part are at least its weight. In their sum, each edge price is
+counted at most once, because the two endpoints cannot both be
+selected. Adding the unpaid parts at the other vertices only increases
+the sum. This is the claimed inequality.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Edge-price weak duality; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first same-model reconstruction of edge charging)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-cor-prices"><h3>91.7 Corollary</h3><div class="stmt"><p>With the preceding notation, arbitrary nonnegative edge prices give:
+<span class="math display">\[\begin{align}
+ |T|&amp;&gt;Ch-D(C/p-1,y),\\
+ \sum_{p\in T}\log p&amp;\geq\mu h+\nu K-
+ D(\mu/p+\nu-\log p,y),
+\end{align}\]</span>
+where the second inequality assumes <span class="math inline">\(|T|\geq K\)</span>, <span class="math inline">\(\mu,\nu\geq0\)</span>,
+and <span class="math inline">\(\mu/C+\nu\leq\log C\)</span>.
+If every member of <span class="math inline">\(T\)</span> is below <span class="math inline">\(C\)</span>, and <span class="math inline">\(|T|\geq K\)</span>, then for
+every <span class="math inline">\(\lambda\geq0\)</span>,
+<span class="math display">\[\begin{equation}
+ h+\lambda K &lt; \sum_{p\in T}(1/p+\lambda)
+ \leq D(1/p+\lambda,y).
+\end{equation}\]</span></p></div><details class="proof"><summary>Proof</summary><p>The weight <span class="math inline">\(C/p-1\)</span> is nonpositive for <span class="math inline">\(p\geq C\)</span>, so the price lemma
+applied inside <span class="math inline">\(U\)</span> bounds <span class="math inline">\(C\sigma(T)-|T|\)</span>. The strict inequality
+<span class="math inline">\(\sigma(T)&gt;h\)</span> proves <a href="#eq:count" data-reference-type="eqref" data-reference="eq:count">[eq:count]</a>. The function
+<span class="math inline">\(\mu/x+\nu-\log x\)</span> decreases for positive <span class="math inline">\(x\)</span> and is nonpositive
+at <span class="math inline">\(C\)</span>, hence also beyond <span class="math inline">\(C\)</span>. Its sum over <span class="math inline">\(T\)</span> is therefore at
+most the price bound inside <span class="math inline">\(U\)</span>. Use <span class="math inline">\(\sigma(T)&gt;h\)</span>, <span class="math inline">\(|T|\geq K\)</span>,
+and the nonnegativity of <span class="math inline">\(\mu,\nu\)</span> to obtain <a href="#eq:product" data-reference-type="eqref" data-reference="eq:product">[eq:product]</a>.
+For <a href="#eq:maxcount" data-reference-type="eqref" data-reference="eq:maxcount">[eq:maxcount]</a>, all vertices of <span class="math inline">\(T\)</span> lie in <span class="math inline">\(U\)</span>, so apply
+the price lemma directly and use the same two inequalities.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first same-model reconstruction of tail nonpositivity and rearrangement)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-log-intervals"><h3>91.8 Computation</h3><div class="stmt"><h2 id="logarithms-with-rational-bounds-1">Logarithms with rational bounds</h2>
+<p>We use the rational-series approach of <span class="citation" data-cites="Hughes2026"></span>.
+No floating-point logarithm enters the verification. For <span class="math inline">\(0\leq z\leq1/3\)</span>
+and <span class="math inline">\(J\geq1\)</span>,
+<span class="math display">\[\begin{equation}
+ 0\leq 2\operatorname{arctanh}z-
+ 2\sum_{j=0}^{J-1}\frac{z^{2j+1}}{2j+1}
+ \leq \frac{9}{4(2J+1)3^{2J+1}}.
+\end{equation}\]</span>
+Indeed, replace every remaining denominator by <span class="math inline">\(2J+1\)</span> and sum
+the geometric series, then use <span class="math inline">\(z\leq1/3\)</span>. For an integer <span class="math inline">\(p\)</span>,
+choose <span class="math inline">\(2^e\leq p&lt;2^{e+1}\)</span> and set
+<span class="math inline">\(z=(p-2^e)/(p+2^e)\)</span>. Then
+<span class="math inline">\(\log p=e\log2+2\operatorname{arctanh}z\)</span>; the same series with
+<span class="math inline">\(z=1/3\)</span> bounds <span class="math inline">\(\log2\)</span>. The checker uses <span class="math inline">\(J=36\)</span> and scale <span class="math inline">\(10^{30}\)</span>,
+rounding each positive multiplication and division down for lower
+bounds and up for upper bounds, and adding the explicit remainder
+in <a href="#eq:logseries" data-reference-type="eqref" data-reference="eq:logseries">[eq:logseries]</a>. This proves both enclosures before they
+are used in <a href="#eq:integerdual" data-reference-type="eqref" data-reference="eq:integerdual">[eq:integerdual]</a>.</p></div><details class="proof"><summary>Proof</summary><h2 id="logarithms-with-rational-bounds-2">Logarithms with rational bounds</h2>
+<p>We use the rational-series approach of <span class="citation" data-cites="Hughes2026"></span>.
+No floating-point logarithm enters the verification. For <span class="math inline">\(0\leq z\leq1/3\)</span>
+and <span class="math inline">\(J\geq1\)</span>,
+<span class="math display">\[\begin{equation}
+\label{eq:logseries}
+ 0\leq 2\operatorname{arctanh}z-
+ 2\sum_{j=0}^{J-1}\frac{z^{2j+1}}{2j+1}
+ \leq \frac{9}{4(2J+1)3^{2J+1}}.
+\end{equation}\]</span>
+Indeed, replace every remaining denominator by <span class="math inline">\(2J+1\)</span> and sum
+the geometric series, then use <span class="math inline">\(z\leq1/3\)</span>. For an integer <span class="math inline">\(p\)</span>,
+choose <span class="math inline">\(2^e\leq p&lt;2^{e+1}\)</span> and set
+<span class="math inline">\(z=(p-2^e)/(p+2^e)\)</span>. Then
+<span class="math inline">\(\log p=e\log2+2\operatorname{arctanh}z\)</span>; the same series with
+<span class="math inline">\(z=1/3\)</span> bounds <span class="math inline">\(\log2\)</span>. The checker uses <span class="math inline">\(J=36\)</span> and scale <span class="math inline">\(10^{30}\)</span>,
+rounding each positive multiplication and division down for lower
+bounds and up for upper bounds, and adding the explicit remainder
+in <a href="#eq:logseries" data-reference-type="eqref" data-reference="eq:logseries">[eq:logseries]</a>. This proves both enclosures before they
+are used in <a href="#eq:integerdual" data-reference-type="eqref" data-reference="eq:integerdual">[eq:integerdual]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Exact rational log intervals; complete written proof and dependencies)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-normal-8135"><h3>91.9 Computation</h3><div class="stmt"><h1 id="factor-count-and-product-size-1">Factor count and product size</h1>
+<p>This section reproduces the stronger count and digit bounds before
+using them in the cofactor argument.
+Every normal odd-prime set belongs to exactly one of the following
+five cases. If 5 is selected, 11 is forbidden; these observations
+make the partition exhaustive.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Prefix <span class="math inline">\(S\)</span></th>
+<th style="text-align: center;">Cut <span class="math inline">\(b\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(C\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lfloor ChQ\rfloor-D_Q\)</span></th>
+<th style="text-align: right;">Lower bound for <span class="math inline">\(|P|\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{3\}\)</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">92000</td>
+<td style="text-align: right;">9085422378493574</td>
+<td style="text-align: right;">9087</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\varnothing\)</span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">87000</td>
+<td style="text-align: right;">9097105362870816</td>
+<td style="text-align: right;">9098</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{5\}\)</span></td>
+<td style="text-align: center;">13</td>
+<td style="text-align: right;">68000</td>
+<td style="text-align: right;">9123396315814375</td>
+<td style="text-align: right;">9125</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{5,7\}\)</span></td>
+<td style="text-align: center;">17</td>
+<td style="text-align: right;">97000</td>
+<td style="text-align: right;">9118872897203503</td>
+<td style="text-align: right;">9121</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\{5,7,13\}\)</span></td>
+<td style="text-align: center;">17</td>
+<td style="text-align: right;">325078</td>
+<td style="text-align: right;">8131123524808659</td>
+<td style="text-align: right;">8135</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The fourth column means <span class="math inline">\(\lfloor ChQ\rfloor-D_Q\)</span>, with
+<span class="math inline">\(Q=10^{12}\)</span>, so dividing by <span class="math inline">\(Q\)</span> gives a rigorous lower bound in
+<a href="#eq:count" data-reference-type="eqref" data-reference="eq:count">[eq:count]</a>. In particular every normal odd-prime set with
+reciprocal sum above one has at least 8,135 members.</p>
+<p>The 8,135th odd prime is 83,341, as verified by the same sieve.
+Lemma <a href="#lem:crossing" data-reference-type="ref" data-reference="lem:crossing">[lem:crossing]</a> gives 91,476 factors when <span class="math inline">\(v\geq2\)</span>.
+When <span class="math inline">\(v=1\)</span>, Lemma <a href="#lem:mod8" data-reference-type="ref" data-reference="lem:mod8">[lem:mod8]</a> gives <span class="math inline">\(m\equiv2\pmod8\)</span>; the
+least such integer at least 8,135 is 8,138. This proves the
+factor-count assertion of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p>
+<p>For the first four cases, a product of at least 9,086 distinct odd
+primes is at least the product of the first 9,086 odd primes.
+Exact integer multiplication puts that product between
+<span class="math inline">\(10^{40774}\)</span> and <span class="math inline">\(10^{40775}\)</span>. It therefore exceeds the required
+<span class="math inline">\(10^{40747}\)</span>. The same comparison applies when <span class="math inline">\(v\geq2\)</span>.
+It remains to treat the fifth case at value one.</p>
+<p>Here <span class="math inline">\(h=1-1/5-1/7-1/13\)</span>, <span class="math inline">\(|T|\geq8135\)</span>, and use
+<span class="math display">\[C=325078,\qquad
+ \mu=\frac{25786447516009}{10^8},\qquad
+ \nu=\frac{1189858053}{10^8}.\]</span>
+The rational logarithm bounds verify <span class="math inline">\(\mu/C+\nu\leq\log C\)</span>.
+After including the three prefix logarithms, the integer lower
+bound for <span class="math inline">\(Q\log n\)</span> is
+<span class="math display">\[246419142012845346-152594402798676716
+ =93824739214168630.\]</span>
+Division by the rigorously enclosed <span class="math inline">\(\log10\)</span> gives
+<span class="math display">\[\log_{10}n\geq
+ \frac{1466011550221384843750000000000000}
+ {35977892078031963812781116481}\ &gt;40747.\]</span>
+This proves the digit assertion.</p></div><details class="proof"><summary>Proof</summary><h1 id="explicit-limits-of-the-preceding-relaxations">Explicit limits of the preceding relaxations</h1>
+<p>This section exhibits a set satisfying the earlier local tests and
+explains exactly why the cofactor test is stronger.
+For the greedy set <span class="math inline">\(G\)</span> defined in the preceding section, exact
+arithmetic gives
+<span class="math display">\[|G|=8135,\qquad\max G=321053,\qquad
+ 10^{40732}&lt;\prod_{p\in G}p&lt;10^{40733}.\]</span>
+The sum before the last prime is below one. The count bound above
+and this witness together show that 8,135 is the exact minimum
+cardinality for normal odd-prime sets with reciprocal sum above one.
+This verifies the greedy ceiling discussed by
+<span class="citation" data-cites="BMS2013"></span> and <span class="citation" data-cites="Hughes2026"></span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p></section>
+<section class="unit" id="e-giuga-agoh-bounds-max321143"><h3>91.10 Computation</h3><div class="stmt"><h1 id="a-forbidden-cofactor-below-321143-1">A forbidden cofactor below 321,143</h1>
+<p>This section uses the local divisibility <span class="math inline">\(5\mid n/5-1\)</span> to go beyond
+the normal-set bound.
+First suppose <span class="math inline">\(v\geq2\)</span>. Then <span class="math inline">\(n\)</span> has at least 91,476 distinct
+odd prime factors; the sieve gives only 27,707 odd primes below
+321,289. Thus <span class="math inline">\(P(n)\geq321289\)</span>. We may therefore
+assume <span class="math inline">\(v=1\)</span>. Lemma <a href="#lem:three" data-reference-type="ref" data-reference="lem:three">[lem:three]</a> gives <span class="math inline">\(3\nmid n\)</span>.</p>
+<p>For each of the prefixes <span class="math inline">\(\varnothing,\{5\},\{5,7\}\)</span> with cuts
+<span class="math inline">\(7,13,17\)</span>, respectively, take all compatible tail primes below
+321,289 and weight <span class="math inline">\(1/p\)</span>. The exact price sums are strictly below
+<span class="math inline">\(h\)</span>; with <span class="math inline">\(Q=10^{12}\)</span> the positive margins are
+<span class="math display">\[\begin{array}{c|r}
+S&amp;\lfloor Qh\rfloor-D_Q\\\hline
+\varnothing&amp;37374223257\\
+\{5\}&amp;59798997774\\
+\{5,7\}&amp;33826987684
+\end{array}\]</span>
+Consequently none of these three cases can contain a
+counterexample all of whose prime factors are below 321,289.
+The only remaining prefix is <span class="math inline">\(S=\{5,7,13\}\)</span>.</p>
+<div class="lemma">
+<p>For integer vertex weights <span class="math inline">\(W_p\)</span> and nonnegative integer edge prices
+<span class="math inline">\(Y_e\)</span>, put
+<span class="math display">\[d_p=\sum_{e\ni p}Y_e,\quad Z_p=\max(0,W_p-d_p),\quad
+ R_p=d_p+Z_p-W_p,\quad D=\sum_eY_e+\sum_pZ_p.\]</span>
+Let an independent-set indicator <span class="math inline">\(x_p\in\{0,1\}\)</span> satisfy
+<span class="math inline">\(\sum_pW_px_p&gt;A\)</span>, for an integer <span class="math inline">\(A\)</span>, and put <span class="math inline">\(\Delta=D-A-1\)</span>.
+Then <span class="math inline">\(Z_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=1\)</span>, <span class="math inline">\(R_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=0\)</span>,
+and <span class="math inline">\(Y_{pq}&gt;\Delta\)</span> forces <span class="math inline">\(x_p+x_q=1\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every <span class="math inline">\(R_p\)</span> is nonnegative. Direct expansion gives
+<span class="math display">\[\begin{align*}
+ D-\sum_pW_px_p={}&amp;\sum_{\{p,q\}\in E}Y_{pq}(1-x_p-x_q)\\
+ &amp;+\sum_pZ_p(1-x_p)+\sum_pR_px_p.
+\end{align*}\]</span>
+Every term is nonnegative by independence. The left side is at most
+<span class="math inline">\(D-A-1\)</span>, because it is an integer. A term with coefficient greater
+than this bound must have its binary factor equal to zero. These
+three conclusions are exactly the stated forced conditions. ◻</p>
+</div>
+<p>Use <span class="math inline">\(Q=10^{15}\)</span>, <span class="math inline">\(C=321143\)</span>, <span class="math inline">\(K=8135\)</span> and
+<span class="math inline">\(\lambda=1/156250\)</span>. Let <span class="math inline">\(U\)</span> be all compatible primes
+<span class="math inline">\(17\leq p&lt;C\)</span>, and put
+<span class="math display">\[W_p=\left\lceil Q(1/p+\lambda)\right\rceil,
+ \qquad A=\left\lfloor Q(h+\lambda K)\right\rfloor.\]</span>
+A counterexample with all prime factors below <span class="math inline">\(C\)</span> satisfies
+<span class="math inline">\(\sum W_px_p&gt;A\)</span> by <a href="#eq:maxcount" data-reference-type="eqref" data-reference="eq:maxcount">[eq:maxcount]</a> and the already-proved
+<span class="math inline">\(|T|\geq8135\)</span>.
+The exact certificate gives
+<span class="math display">\[\begin{equation}
+ \begin{split}
+ |U|&amp;=15859,\qquad A=632283780219780,\\
+ D&amp;=632284537163612,\qquad \Delta=756943831.
+ \end{split}
+\end{equation}\]</span>
+Apply Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>, then propagate every forced equation
+<span class="math inline">\(x_p+x_q=1\)</span>. This fixes 15,838 vertices. Among them, 8,124 are
+selected. Including the prefix primes other than 5, their product
+is 1 modulo 5.</p>
+<p>The 21 unforced vertices split into the following seven components.
+The edge equations force either the entry in the first column or
+both entries in the second column to be selected.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2a+1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6a+1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">46703</td>
+<td style="text-align: right;">93407</td>
+<td style="text-align: right;">280219</td>
+</tr>
+<tr>
+<td style="text-align: right;">47513</td>
+<td style="text-align: right;">95027</td>
+<td style="text-align: right;">285079</td>
+</tr>
+<tr>
+<td style="text-align: right;">48593</td>
+<td style="text-align: right;">97187</td>
+<td style="text-align: right;">291559</td>
+</tr>
+<tr>
+<td style="text-align: right;">51503</td>
+<td style="text-align: right;">103007</td>
+<td style="text-align: right;">309019</td>
+</tr>
+<tr>
+<td style="text-align: right;">51893</td>
+<td style="text-align: right;">103787</td>
+<td style="text-align: right;">311359</td>
+</tr>
+<tr>
+<td style="text-align: right;">52103</td>
+<td style="text-align: right;">104207</td>
+<td style="text-align: right;">312619</td>
+</tr>
+<tr>
+<td style="text-align: right;">52163</td>
+<td style="text-align: right;">104327</td>
+<td style="text-align: right;">312979</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All seven <span class="math inline">\(a\)</span> are 3 modulo 5. In either choice the selected product
+is 3 modulo 5, because <span class="math inline">\((2a+1)(6a+1)\equiv2\cdot4\equiv3\pmod5\)</span>.
+Consequently
+<span class="math display">\[\frac n5\equiv1\cdot3^7\equiv2\pmod5.\]</span>
+This contradicts <a href="#eq:local" data-reference-type="eqref" data-reference="eq:local">[eq:local]</a> at 5. Ignoring any additional
+edges between these components can only enlarge the set of choices,
+so no further independence assumption is needed in this last step.
+This proves the intermediate lower bound <span class="math inline">\(P(n)\geq321143\)</span>.
+The next section excludes the two additional possible largest primes
+321,143 and 321,163.</p></div><details class="proof"><summary>Proof</summary><h1 id="a-forbidden-cofactor-below-321143-2">A forbidden cofactor below 321,143</h1>
+<p>This section uses the local divisibility <span class="math inline">\(5\mid n/5-1\)</span> to go beyond
+the normal-set bound.
+First suppose <span class="math inline">\(v\geq2\)</span>. Then <span class="math inline">\(n\)</span> has at least 91,476 distinct
+odd prime factors; the sieve gives only 27,707 odd primes below
+321,289. Thus <span class="math inline">\(P(n)\geq321289\)</span>. We may therefore
+assume <span class="math inline">\(v=1\)</span>. Lemma <a href="#lem:three" data-reference-type="ref" data-reference="lem:three">[lem:three]</a> gives <span class="math inline">\(3\nmid n\)</span>.</p>
+<p>For each of the prefixes <span class="math inline">\(\varnothing,\{5\},\{5,7\}\)</span> with cuts
+<span class="math inline">\(7,13,17\)</span>, respectively, take all compatible tail primes below
+321,289 and weight <span class="math inline">\(1/p\)</span>. The exact price sums are strictly below
+<span class="math inline">\(h\)</span>; with <span class="math inline">\(Q=10^{12}\)</span> the positive margins are
+<span class="math display">\[\begin{array}{c|r}
+S&amp;\lfloor Qh\rfloor-D_Q\\\hline
+\varnothing&amp;37374223257\\
+\{5\}&amp;59798997774\\
+\{5,7\}&amp;33826987684
+\end{array}\]</span>
+Consequently none of these three cases can contain a
+counterexample all of whose prime factors are below 321,289.
+The only remaining prefix is <span class="math inline">\(S=\{5,7,13\}\)</span>.</p>
+<div class="lemma">
+<p><span id="lem:forcing" data-label="lem:forcing"></span>
+For integer vertex weights <span class="math inline">\(W_p\)</span> and nonnegative integer edge prices
+<span class="math inline">\(Y_e\)</span>, put
+<span class="math display">\[d_p=\sum_{e\ni p}Y_e,\quad Z_p=\max(0,W_p-d_p),\quad
+ R_p=d_p+Z_p-W_p,\quad D=\sum_eY_e+\sum_pZ_p.\]</span>
+Let an independent-set indicator <span class="math inline">\(x_p\in\{0,1\}\)</span> satisfy
+<span class="math inline">\(\sum_pW_px_p&gt;A\)</span>, for an integer <span class="math inline">\(A\)</span>, and put <span class="math inline">\(\Delta=D-A-1\)</span>.
+Then <span class="math inline">\(Z_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=1\)</span>, <span class="math inline">\(R_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=0\)</span>,
+and <span class="math inline">\(Y_{pq}&gt;\Delta\)</span> forces <span class="math inline">\(x_p+x_q=1\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every <span class="math inline">\(R_p\)</span> is nonnegative. Direct expansion gives
+<span class="math display">\[\begin{align*}
+ D-\sum_pW_px_p={}&amp;\sum_{\{p,q\}\in E}Y_{pq}(1-x_p-x_q)\\
+ &amp;+\sum_pZ_p(1-x_p)+\sum_pR_px_p.
+\end{align*}\]</span>
+Every term is nonnegative by independence. The left side is at most
+<span class="math inline">\(D-A-1\)</span>, because it is an integer. A term with coefficient greater
+than this bound must have its binary factor equal to zero. These
+three conclusions are exactly the stated forced conditions. ◻</p>
+</div>
+<p>Use <span class="math inline">\(Q=10^{15}\)</span>, <span class="math inline">\(C=321143\)</span>, <span class="math inline">\(K=8135\)</span> and
+<span class="math inline">\(\lambda=1/156250\)</span>. Let <span class="math inline">\(U\)</span> be all compatible primes
+<span class="math inline">\(17\leq p&lt;C\)</span>, and put
+<span class="math display">\[W_p=\left\lceil Q(1/p+\lambda)\right\rceil,
+ \qquad A=\left\lfloor Q(h+\lambda K)\right\rfloor.\]</span>
+A counterexample with all prime factors below <span class="math inline">\(C\)</span> satisfies
+<span class="math inline">\(\sum W_px_p&gt;A\)</span> by <a href="#eq:maxcount" data-reference-type="eqref" data-reference="eq:maxcount">[eq:maxcount]</a> and the already-proved
+<span class="math inline">\(|T|\geq8135\)</span>.
+The exact certificate gives
+<span class="math display">\[\begin{equation}
+\label{eq:slacknumbers}
+ \begin{split}
+ |U|&amp;=15859,\qquad A=632283780219780,\\
+ D&amp;=632284537163612,\qquad \Delta=756943831.
+ \end{split}
+\end{equation}\]</span>
+Apply Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>, then propagate every forced equation
+<span class="math inline">\(x_p+x_q=1\)</span>. This fixes 15,838 vertices. Among them, 8,124 are
+selected. Including the prefix primes other than 5, their product
+is 1 modulo 5.</p>
+<p>The 21 unforced vertices split into the following seven components.
+The edge equations force either the entry in the first column or
+both entries in the second column to be selected.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2a+1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(6a+1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">46703</td>
+<td style="text-align: right;">93407</td>
+<td style="text-align: right;">280219</td>
+</tr>
+<tr>
+<td style="text-align: right;">47513</td>
+<td style="text-align: right;">95027</td>
+<td style="text-align: right;">285079</td>
+</tr>
+<tr>
+<td style="text-align: right;">48593</td>
+<td style="text-align: right;">97187</td>
+<td style="text-align: right;">291559</td>
+</tr>
+<tr>
+<td style="text-align: right;">51503</td>
+<td style="text-align: right;">103007</td>
+<td style="text-align: right;">309019</td>
+</tr>
+<tr>
+<td style="text-align: right;">51893</td>
+<td style="text-align: right;">103787</td>
+<td style="text-align: right;">311359</td>
+</tr>
+<tr>
+<td style="text-align: right;">52103</td>
+<td style="text-align: right;">104207</td>
+<td style="text-align: right;">312619</td>
+</tr>
+<tr>
+<td style="text-align: right;">52163</td>
+<td style="text-align: right;">104327</td>
+<td style="text-align: right;">312979</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All seven <span class="math inline">\(a\)</span> are 3 modulo 5. In either choice the selected product
+is 3 modulo 5, because <span class="math inline">\((2a+1)(6a+1)\equiv2\cdot4\equiv3\pmod5\)</span>.
+Consequently
+<span class="math display">\[\frac n5\equiv1\cdot3^7\equiv2\pmod5.\]</span>
+This contradicts <a href="#eq:local" data-reference-type="eqref" data-reference="eq:local">[eq:local]</a> at 5. Ignoring any additional
+edges between these components can only enlarge the set of choices,
+so no further independence assumption is needed in this last step.
+This proves the intermediate lower bound <span class="math inline">\(P(n)\geq321143\)</span>.
+The next section excludes the two additional possible largest primes
+321,143 and 321,163.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Forbidden cofactor modulo five; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Separate trial-division and parity union-find cofactor verification)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-lem-forcing"><h3>91.11 Lemma (Forcing from the slack)</h3><div class="stmt"><p>For integer vertex weights <span class="math inline">\(W_p\)</span> and nonnegative integer edge prices
+<span class="math inline">\(Y_e\)</span>, put
+<span class="math display">\[d_p=\sum_{e\ni p}Y_e,\quad Z_p=\max(0,W_p-d_p),\quad
+ R_p=d_p+Z_p-W_p,\quad D=\sum_eY_e+\sum_pZ_p.\]</span>
+Let an independent-set indicator <span class="math inline">\(x_p\in\{0,1\}\)</span> satisfy
+<span class="math inline">\(\sum_pW_px_p&gt;A\)</span>, for an integer <span class="math inline">\(A\)</span>, and put <span class="math inline">\(\Delta=D-A-1\)</span>.
+Then <span class="math inline">\(Z_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=1\)</span>, <span class="math inline">\(R_p&gt;\Delta\)</span> forces <span class="math inline">\(x_p=0\)</span>,
+and <span class="math inline">\(Y_{pq}&gt;\Delta\)</span> forces <span class="math inline">\(x_p+x_q=1\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Every <span class="math inline">\(R_p\)</span> is nonnegative. Direct expansion gives
+<span class="math display">\[\begin{align*}
+ D-\sum_pW_px_p={}&amp;\sum_{\{p,q\}\in E}Y_{pq}(1-x_p-x_q)\\
+ &amp;+\sum_pZ_p(1-x_p)+\sum_pR_px_p.
+\end{align*}\]</span>
+Every term is nonnegative by independence. The left side is at most
+<span class="math inline">\(D-A-1\)</span>, because it is an integer. A term with coefficient greater
+than this bound must have its binary factor equal to zero. These
+three conclusions are exactly the stated forced conditions.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Integer dual-slack forcing; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first same-model reconstruction of integer slack identity and forcing)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Isolated statement-first same-model reconstruction)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-max321169"><h3>91.12 Computation</h3><div class="stmt"><h1 id="a-forbidden-residue-below-321169-1">A forbidden residue below 321,169</h1>
+<p>Keep the critical prefix <span class="math inline">\(S=\{5,7,13\}\)</span>, but now set <span class="math inline">\(C=321169\)</span>.
+The preceding section has excluded every other prefix below this larger
+cutoff and has excluded <span class="math inline">\(v\geq2\)</span>. Let <span class="math inline">\(T\)</span> be the remaining tail.
+Its cardinality is at least 8,135 and is 7 modulo 8. Write
+<span class="math inline">\(u=\prod_{p\in T}p\)</span>. The Giuga conditions at 5 and 13 give
+<span class="math display">\[7\cdot13\cdot u\equiv1\pmod5,\qquad
+ 5\cdot7\cdot u\equiv1\pmod{13},\]</span>
+so that <span class="math inline">\(u\equiv1\pmod5\)</span> and <span class="math inline">\(u\equiv3\pmod{13}\)</span>.
+The Korselt condition at 13 gives <span class="math inline">\(455u\equiv1\pmod{12}\)</span>,
+hence <span class="math inline">\(u\equiv11\pmod{12}\)</span>. By the Chinese remainder theorem these
+three requirements are exactly
+<span class="math display">\[\begin{equation}
+ (|T|\bmod8,\ u\bmod780)=(7,731).
+\end{equation}\]</span>
+Every prime in the tail is a unit modulo 780.</p>
+<p>Let <span class="math inline">\(U\)</span> contain every prime <span class="math inline">\(17\leq p&lt;C\)</span> compatible with the prefix.
+Keep the weights and threshold
+<span class="math display">\[\begin{equation}
+ \begin{split}
+ Q&amp;=10^{15},\qquad L=6400000000,\qquad W_p=\lceil Q/p\rceil+L,\\
+ A&amp;=\lfloor264Q/455\rfloor+8135L=632283780219780.
+ \end{split}
+\end{equation}\]</span>
+Since <span class="math inline">\(\sigma(T)&gt;264/455\)</span>, every possible counterexample satisfies
+<span class="math inline">\(\sum_{p\in T}W_p&gt;A\)</span>. It therefore suffices to prove an upper bound
+of <span class="math inline">\(A\)</span> for the sets satisfying <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a>.</p>
+<div class="lemma">
+<p>Let <span class="math inline">\(F\)</span> be any forest on <span class="math inline">\(U\)</span> whose edges are incompatible prime pairs.
+Assign each vertex <span class="math inline">\(p\)</span> the label <span class="math inline">\((1,p\bmod780)\)</span> in
+<span class="math inline">\(H=(\mathbb Z/8\mathbb Z)\times(\mathbb Z/780\mathbb Z)^\times\)</span>, written additively for purposes
+of the recurrence. For a rooted tree and vertex <span class="math inline">\(p\)</span>, let
+<span class="math inline">\(F_p(b,g)\)</span> be the maximum total weight of an independent set in its
+subtree with label <span class="math inline">\(g\)</span> and with <span class="math inline">\(p\)</span> selected exactly when <span class="math inline">\(b=1\)</span>.
+An impossible value is <span class="math inline">\(-\infty\)</span>. Initialize
+<span class="math display">\[F_p(0,0)=0,\qquad F_p(1,(1,p))=W_p.\]</span>
+For each child <span class="math inline">\(q\)</span>, replace the two tables by
+<span class="math display">\[\begin{align*}
+ F_p^{\rm new}(0,g)&amp;=\max_{a+h=g}
+    \{F_p(0,a)+\max(F_q(0,h),F_q(1,h))\},\\
+ F_p^{\rm new}(1,g)&amp;=\max_{a+h=g}
+    \{F_p(1,a)+F_q(0,h)\}.
+\end{align*}\]</span>
+Finally convolve <span class="math inline">\(\max_b F_r(b,\cdot)\)</span> over all roots <span class="math inline">\(r\)</span>.
+The resulting table is the exact maximum weight for each label among
+independent sets of the forest. It is an upper bound for the corresponding
+maximum among normal subsets of <span class="math inline">\(U\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The initial tables enumerate the empty set and the singleton root.
+After some children have been processed, a subtree independent set
+splits uniquely into its restrictions to that processed part and the
+next child’s subtree. Their labels add and their weights add. When the
+parent is omitted either child state is allowed; when it is included the
+child must be omitted. These are precisely the two recurrences. Induction
+over the children and then over the height of the tree proves the claim
+for every subtree. Different components have no common vertices or edges,
+so the same convolution gives the whole forest. Every normal set is
+independent in the forest, because its edges are actual incompatibilities.
+Omitting other graph edges only enlarges the set of choices. ◻</p>
+</div>
+<p>The supplied forest has 15,861 vertices, 10,952 edges and 4,909 components.
+The verifier reconstructs the complete vertex set by an integer sieve,
+checks <span class="math inline">\(p\mid q-1\)</span> on every edge <span class="math inline">\(p&lt;q\)</span>, rejects duplicate edges and
+checks acyclicity by joining components. No output of a graph optimizer
+is assumed. The group <span class="math inline">\(H\)</span> has <span class="math inline">\(8\varphi(780)=1536\)</span> elements.
+The exact recurrence of Lemma <a href="#lem:forestdp" data-reference-type="ref" data-reference="lem:forestdp">[lem:forestdp]</a> gives, at the target
+<a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a>,
+<span class="math display">\[\begin{equation}
+ \max\sum_{p\in T}W_p=632282868511269
+ = A-911708511 &lt; A.
+\end{equation}\]</span>
+This contradicts <a href="#eq:forestweight" data-reference-type="eqref" data-reference="eq:forestweight">[eq:forestweight]</a> and proves the intermediate
+bound <span class="math inline">\(P(n)\geq321169\)</span>. The next section imposes additional full local
+conditions to reach the bound in Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p>
+<h2 id="a-second-exact-recurrence-and-a-cardinality-check-1">A second exact recurrence and a cardinality check</h2>
+<p>The same exclusion has a sparse verification using the nonnegative
+slack of Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>. Put integer prices on the forest edges
+and recompute <span class="math inline">\(d,Z,R,D\)</span> from those edges. For an independent-set
+indicator <span class="math inline">\(x\)</span>, its exact cost is
+<span class="math display">\[D-\sum_pW_px_p=
+ \sum_{pq\in F}Y_{pq}(1-x_p-x_q)+
+ \sum_p Z_p(1-x_p)+\sum_pR_px_p.\]</span>
+Use a minimum-cost table with the same root and group labels. Initialize
+an omitted vertex with cost <span class="math inline">\(Z_p\)</span> and an included vertex with cost <span class="math inline">\(R_p\)</span>.
+An edge joining two omitted vertices contributes <span class="math inline">\(Y_{pq}\)</span>; an edge
+joining an omitted and an included vertex contributes zero; both included
+is forbidden. Minimize sums at each convolution. The preceding induction,
+with maxima replaced by minima and these extra edge costs, proves the
+recurrence. All costs are nonnegative, so any partial state of cost
+exceeding <span class="math inline">\(\Delta=D-A-1\)</span> can be discarded permanently. For the supplied
+prices,
+<span class="math display">\[D=632294051041231,\qquad \Delta=10270821450.\]</span>
+No state with target <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a> survives. This is a second
+integer computation of the exclusion. Recomputing <span class="math inline">\(D,Z,R\)</span> from the retained
+forest is essential for the displayed identity.</p>
+<p>The same weights can also justify a more restrictive count modulus in
+further searches. For a genuine tail of size <span class="math inline">\(t\)</span>,
+<span class="math inline">\(D\geq\sum W_px_p&gt;264Q/455+Lt\)</span>. Thus the exact inequality
+<span class="math display">\[\begin{equation}
+ 455D\leq264Q+8143\cdot455L
+\end{equation}\]</span>
+forces <span class="math inline">\(t&lt;8143\)</span>. Together with <span class="math inline">\(t\geq8135\)</span> and <span class="math inline">\(t\equiv7\pmod8\)</span> it
+forces <span class="math inline">\(t=8135\)</span>. One may then retain only the residue 7 modulo 32,
+for example. This refinement uses the true reciprocal inequality
+<span class="math inline">\(\sigma(T)&gt;264/455\)</span>; it cannot be applied to arbitrary relaxed states whose
+reciprocal sums do not meet that inequality.</p></div><details class="proof"><summary>Proof</summary><h1 id="a-forbidden-residue-below-321169-2">A forbidden residue below 321,169</h1>
+<p>Keep the critical prefix <span class="math inline">\(S=\{5,7,13\}\)</span>, but now set <span class="math inline">\(C=321169\)</span>.
+The preceding section has excluded every other prefix below this larger
+cutoff and has excluded <span class="math inline">\(v\geq2\)</span>. Let <span class="math inline">\(T\)</span> be the remaining tail.
+Its cardinality is at least 8,135 and is 7 modulo 8. Write
+<span class="math inline">\(u=\prod_{p\in T}p\)</span>. The Giuga conditions at 5 and 13 give
+<span class="math display">\[7\cdot13\cdot u\equiv1\pmod5,\qquad
+ 5\cdot7\cdot u\equiv1\pmod{13},\]</span>
+so that <span class="math inline">\(u\equiv1\pmod5\)</span> and <span class="math inline">\(u\equiv3\pmod{13}\)</span>.
+The Korselt condition at 13 gives <span class="math inline">\(455u\equiv1\pmod{12}\)</span>,
+hence <span class="math inline">\(u\equiv11\pmod{12}\)</span>. By the Chinese remainder theorem these
+three requirements are exactly
+<span class="math display">\[\begin{equation}
+\label{eq:foresttarget}
+ (|T|\bmod8,\ u\bmod780)=(7,731).
+\end{equation}\]</span>
+Every prime in the tail is a unit modulo 780.</p>
+<p>Let <span class="math inline">\(U\)</span> contain every prime <span class="math inline">\(17\leq p&lt;C\)</span> compatible with the prefix.
+Keep the weights and threshold
+<span class="math display">\[\begin{equation}
+\label{eq:forestweight}
+ \begin{split}
+ Q&amp;=10^{15},\qquad L=6400000000,\qquad W_p=\lceil Q/p\rceil+L,\\
+ A&amp;=\lfloor264Q/455\rfloor+8135L=632283780219780.
+ \end{split}
+\end{equation}\]</span>
+Since <span class="math inline">\(\sigma(T)&gt;264/455\)</span>, every possible counterexample satisfies
+<span class="math inline">\(\sum_{p\in T}W_p&gt;A\)</span>. It therefore suffices to prove an upper bound
+of <span class="math inline">\(A\)</span> for the sets satisfying <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a>.</p>
+<div class="lemma">
+<p><span id="lem:forestdp" data-label="lem:forestdp"></span>
+Let <span class="math inline">\(F\)</span> be any forest on <span class="math inline">\(U\)</span> whose edges are incompatible prime pairs.
+Assign each vertex <span class="math inline">\(p\)</span> the label <span class="math inline">\((1,p\bmod780)\)</span> in
+<span class="math inline">\(H=(\mathbb Z/8\mathbb Z)\times(\mathbb Z/780\mathbb Z)^\times\)</span>, written additively for purposes
+of the recurrence. For a rooted tree and vertex <span class="math inline">\(p\)</span>, let
+<span class="math inline">\(F_p(b,g)\)</span> be the maximum total weight of an independent set in its
+subtree with label <span class="math inline">\(g\)</span> and with <span class="math inline">\(p\)</span> selected exactly when <span class="math inline">\(b=1\)</span>.
+An impossible value is <span class="math inline">\(-\infty\)</span>. Initialize
+<span class="math display">\[F_p(0,0)=0,\qquad F_p(1,(1,p))=W_p.\]</span>
+For each child <span class="math inline">\(q\)</span>, replace the two tables by
+<span class="math display">\[\begin{align*}
+ F_p^{\rm new}(0,g)&amp;=\max_{a+h=g}
+    \{F_p(0,a)+\max(F_q(0,h),F_q(1,h))\},\\
+ F_p^{\rm new}(1,g)&amp;=\max_{a+h=g}
+    \{F_p(1,a)+F_q(0,h)\}.
+\end{align*}\]</span>
+Finally convolve <span class="math inline">\(\max_b F_r(b,\cdot)\)</span> over all roots <span class="math inline">\(r\)</span>.
+The resulting table is the exact maximum weight for each label among
+independent sets of the forest. It is an upper bound for the corresponding
+maximum among normal subsets of <span class="math inline">\(U\)</span>.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The initial tables enumerate the empty set and the singleton root.
+After some children have been processed, a subtree independent set
+splits uniquely into its restrictions to that processed part and the
+next child’s subtree. Their labels add and their weights add. When the
+parent is omitted either child state is allowed; when it is included the
+child must be omitted. These are precisely the two recurrences. Induction
+over the children and then over the height of the tree proves the claim
+for every subtree. Different components have no common vertices or edges,
+so the same convolution gives the whole forest. Every normal set is
+independent in the forest, because its edges are actual incompatibilities.
+Omitting other graph edges only enlarges the set of choices. ◻</p>
+</div>
+<p>The supplied forest has 15,861 vertices, 10,952 edges and 4,909 components.
+The verifier reconstructs the complete vertex set by an integer sieve,
+checks <span class="math inline">\(p\mid q-1\)</span> on every edge <span class="math inline">\(p&lt;q\)</span>, rejects duplicate edges and
+checks acyclicity by joining components. No output of a graph optimizer
+is assumed. The group <span class="math inline">\(H\)</span> has <span class="math inline">\(8\varphi(780)=1536\)</span> elements.
+The exact recurrence of Lemma <a href="#lem:forestdp" data-reference-type="ref" data-reference="lem:forestdp">[lem:forestdp]</a> gives, at the target
+<a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a>,
+<span class="math display">\[\begin{equation}
+\label{eq:forestresult}
+ \max\sum_{p\in T}W_p=632282868511269
+ = A-911708511 &lt; A.
+\end{equation}\]</span>
+This contradicts <a href="#eq:forestweight" data-reference-type="eqref" data-reference="eq:forestweight">[eq:forestweight]</a> and proves the intermediate
+bound <span class="math inline">\(P(n)\geq321169\)</span>. The next section imposes additional full local
+conditions to reach the bound in Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p>
+<h2 id="a-second-exact-recurrence-and-a-cardinality-check-2">A second exact recurrence and a cardinality check</h2>
+<p>The same exclusion has a sparse verification using the nonnegative
+slack of Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>. Put integer prices on the forest edges
+and recompute <span class="math inline">\(d,Z,R,D\)</span> from those edges. For an independent-set
+indicator <span class="math inline">\(x\)</span>, its exact cost is
+<span class="math display">\[D-\sum_pW_px_p=
+ \sum_{pq\in F}Y_{pq}(1-x_p-x_q)+
+ \sum_p Z_p(1-x_p)+\sum_pR_px_p.\]</span>
+Use a minimum-cost table with the same root and group labels. Initialize
+an omitted vertex with cost <span class="math inline">\(Z_p\)</span> and an included vertex with cost <span class="math inline">\(R_p\)</span>.
+An edge joining two omitted vertices contributes <span class="math inline">\(Y_{pq}\)</span>; an edge
+joining an omitted and an included vertex contributes zero; both included
+is forbidden. Minimize sums at each convolution. The preceding induction,
+with maxima replaced by minima and these extra edge costs, proves the
+recurrence. All costs are nonnegative, so any partial state of cost
+exceeding <span class="math inline">\(\Delta=D-A-1\)</span> can be discarded permanently. For the supplied
+prices,
+<span class="math display">\[D=632294051041231,\qquad \Delta=10270821450.\]</span>
+No state with target <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a> survives. This is a second
+integer computation of the exclusion. Recomputing <span class="math inline">\(D,Z,R\)</span> from the retained
+forest is essential for the displayed identity.</p>
+<p>The same weights can also justify a more restrictive count modulus in
+further searches. For a genuine tail of size <span class="math inline">\(t\)</span>,
+<span class="math inline">\(D\geq\sum W_px_p&gt;264Q/455+Lt\)</span>. Thus the exact inequality
+<span class="math display">\[\begin{equation}
+\label{eq:exactcount}
+ 455D\leq264Q+8143\cdot455L
+\end{equation}\]</span>
+forces <span class="math inline">\(t&lt;8143\)</span>. Together with <span class="math inline">\(t\geq8135\)</span> and <span class="math inline">\(t\equiv7\pmod8\)</span> it
+forces <span class="math inline">\(t=8135\)</span>. One may then retain only the residue 7 modulo 32,
+for example. This refinement uses the true reciprocal inequality
+<span class="math inline">\(\sigma(T)&gt;264/455\)</span>; it cannot be applied to arbitrary relaxed states whose
+reciprocal sums do not meet that inequality.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Root inspected and replayed both C++ algorithms and wrote separate Python trial-division tuple-state verifier)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Full C++ source inspection and replay of both frozen recurrence checkers)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Independent residue-target derivation and prefix coverage)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Distinct standard-library Python implementation with trial-division primes and tuple-state min-plus)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-lem-forestdp"><h3>91.13 Lemma (Exact residue calculation on a forest)</h3><div class="stmt"><p>Let <span class="math inline">\(F\)</span> be any forest on <span class="math inline">\(U\)</span> whose edges are incompatible prime pairs.
+Assign each vertex <span class="math inline">\(p\)</span> the label <span class="math inline">\((1,p\bmod780)\)</span> in
+<span class="math inline">\(H=(\mathbb Z/8\mathbb Z)\times(\mathbb Z/780\mathbb Z)^\times\)</span>, written additively for purposes
+of the recurrence. For a rooted tree and vertex <span class="math inline">\(p\)</span>, let
+<span class="math inline">\(F_p(b,g)\)</span> be the maximum total weight of an independent set in its
+subtree with label <span class="math inline">\(g\)</span> and with <span class="math inline">\(p\)</span> selected exactly when <span class="math inline">\(b=1\)</span>.
+An impossible value is <span class="math inline">\(-\infty\)</span>. Initialize
+<span class="math display">\[F_p(0,0)=0,\qquad F_p(1,(1,p))=W_p.\]</span>
+For each child <span class="math inline">\(q\)</span>, replace the two tables by
+<span class="math display">\[\begin{align*}
+ F_p^{\rm new}(0,g)&amp;=\max_{a+h=g}
+    \{F_p(0,a)+\max(F_q(0,h),F_q(1,h))\},\\
+ F_p^{\rm new}(1,g)&amp;=\max_{a+h=g}
+    \{F_p(1,a)+F_q(0,h)\}.
+\end{align*}\]</span>
+Finally convolve <span class="math inline">\(\max_b F_r(b,\cdot)\)</span> over all roots <span class="math inline">\(r\)</span>.
+The resulting table is the exact maximum weight for each label among
+independent sets of the forest. It is an upper bound for the corresponding
+maximum among normal subsets of <span class="math inline">\(U\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The initial tables enumerate the empty set and the singleton root.
+After some children have been processed, a subtree independent set
+splits uniquely into its restrictions to that processed part and the
+next child’s subtree. Their labels add and their weights add. When the
+parent is omitted either child state is allowed; when it is included the
+child must be omitted. These are precisely the two recurrences. Induction
+over the children and then over the height of the tree proves the claim
+for every subtree. Different components have no common vertices or edges,
+so the same convolution gives the whole forest. Every normal set is
+independent in the forest, because its edges are actual incompatibilities.
+Omitting other graph edges only enlarges the set of choices.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first reconstruction before program inspection)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete proof and exact-integer implementation reviewed)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-minplus-dp"><h3>91.14 Computation</h3><div class="stmt"><h2 id="a-second-exact-recurrence-and-a-cardinality-check-3">A second exact recurrence and a cardinality check</h2>
+<p>The same exclusion has a sparse verification using the nonnegative
+slack of Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>. Put integer prices on the forest edges
+and recompute <span class="math inline">\(d,Z,R,D\)</span> from those edges. For an independent-set
+indicator <span class="math inline">\(x\)</span>, its exact cost is
+<span class="math display">\[D-\sum_pW_px_p=
+ \sum_{pq\in F}Y_{pq}(1-x_p-x_q)+
+ \sum_p Z_p(1-x_p)+\sum_pR_px_p.\]</span>
+Use a minimum-cost table with the same root and group labels. Initialize
+an omitted vertex with cost <span class="math inline">\(Z_p\)</span> and an included vertex with cost <span class="math inline">\(R_p\)</span>.
+An edge joining two omitted vertices contributes <span class="math inline">\(Y_{pq}\)</span>; an edge
+joining an omitted and an included vertex contributes zero; both included
+is forbidden. Minimize sums at each convolution. The preceding induction,
+with maxima replaced by minima and these extra edge costs, proves the
+recurrence. All costs are nonnegative, so any partial state of cost
+exceeding <span class="math inline">\(\Delta=D-A-1\)</span> can be discarded permanently. For the supplied
+prices,
+<span class="math display">\[D=632294051041231,\qquad \Delta=10270821450.\]</span>
+No state with target <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a> survives. This is a second
+integer computation of the exclusion. Recomputing <span class="math inline">\(D,Z,R\)</span> from the retained
+forest is essential for the displayed identity.</p></div><details class="proof"><summary>Proof</summary><h2 id="a-second-exact-recurrence-and-a-cardinality-check-4">A second exact recurrence and a cardinality check</h2>
+<p>The same exclusion has a sparse verification using the nonnegative
+slack of Lemma <a href="#lem:forcing" data-reference-type="ref" data-reference="lem:forcing">[lem:forcing]</a>. Put integer prices on the forest edges
+and recompute <span class="math inline">\(d,Z,R,D\)</span> from those edges. For an independent-set
+indicator <span class="math inline">\(x\)</span>, its exact cost is
+<span class="math display">\[D-\sum_pW_px_p=
+ \sum_{pq\in F}Y_{pq}(1-x_p-x_q)+
+ \sum_p Z_p(1-x_p)+\sum_pR_px_p.\]</span>
+Use a minimum-cost table with the same root and group labels. Initialize
+an omitted vertex with cost <span class="math inline">\(Z_p\)</span> and an included vertex with cost <span class="math inline">\(R_p\)</span>.
+An edge joining two omitted vertices contributes <span class="math inline">\(Y_{pq}\)</span>; an edge
+joining an omitted and an included vertex contributes zero; both included
+is forbidden. Minimize sums at each convolution. The preceding induction,
+with maxima replaced by minima and these extra edge costs, proves the
+recurrence. All costs are nonnegative, so any partial state of cost
+exceeding <span class="math inline">\(\Delta=D-A-1\)</span> can be discarded permanently. For the supplied
+prices,
+<span class="math display">\[D=632294051041231,\qquad \Delta=10270821450.\]</span>
+No state with target <a href="#eq:foresttarget" data-reference-type="eqref" data-reference="eq:foresttarget">[eq:foresttarget]</a> survives. This is a second
+integer computation of the exclusion. Recomputing <span class="math inline">\(D,Z,R\)</span> from the retained
+forest is essential for the displayed identity.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first reconstruction before program inspection)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete proof and exact-integer implementation reviewed)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-exact-count"><h3>91.15 Computation</h3><div class="stmt"><p>The same weights can also justify a more restrictive count modulus in
+further searches. For a genuine tail of size <span class="math inline">\(t\)</span>,
+<span class="math inline">\(D\geq\sum W_px_p&gt;264Q/455+Lt\)</span>. Thus the exact inequality
+<span class="math display">\[\begin{equation}
+ 455D\leq264Q+8143\cdot455L
+\end{equation}\]</span>
+forces <span class="math inline">\(t&lt;8143\)</span>. Together with <span class="math inline">\(t\geq8135\)</span> and <span class="math inline">\(t\equiv7\pmod8\)</span> it
+forces <span class="math inline">\(t=8135\)</span>. One may then retain only the residue 7 modulo 32,
+for example. This refinement uses the true reciprocal inequality
+<span class="math inline">\(\sigma(T)&gt;264/455\)</span>; it cannot be applied to arbitrary relaxed states whose
+reciprocal sums do not meet that inequality.</p></div><details class="proof"><summary>Proof</summary><p>The same weights can also justify a more restrictive count modulus in
+further searches. For a genuine tail of size <span class="math inline">\(t\)</span>,
+<span class="math inline">\(D\geq\sum W_px_p&gt;264Q/455+Lt\)</span>. Thus the exact inequality
+<span class="math display">\[\begin{equation}
+\label{eq:exactcount}
+ 455D\leq264Q+8143\cdot455L
+\end{equation}\]</span>
+forces <span class="math inline">\(t&lt;8143\)</span>. Together with <span class="math inline">\(t\geq8135\)</span> and <span class="math inline">\(t\equiv7\pmod8\)</span> it
+forces <span class="math inline">\(t=8135\)</span>. One may then retain only the residue 7 modulo 32,
+for example. This refinement uses the true reciprocal inequality
+<span class="math inline">\(\sigma(T)&gt;264/455\)</span>; it cannot be applied to arbitrary relaxed states whose
+reciprocal sums do not meet that inequality.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first reconstruction before program inspection)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete proof and exact-integer implementation reviewed)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-max321289"><h3>91.16 Computation</h3><div class="stmt"><h1 id="full-local-conditions-below-321289-1">Full local conditions below 321,289</h1>
+<p>We now take <span class="math inline">\(C=321289\)</span>. The noncritical prefixes are still excluded,
+and the high-value case still needs more primes than lie below <span class="math inline">\(C\)</span>.
+For the critical prefix, the edge prices on the enlarged forest below give the cardinality dual bound
+<span class="math display">\[D=632332103546712.\]</span>
+It satisfies <a href="#eq:exactcount" data-reference-type="eqref" data-reference="eq:exactcount">[eq:exactcount]</a>. Hence any counterexample below this
+cutoff has exactly 8,135 tail primes and 8,138 prime factors in total.</p>
+<p>For this section remove the cardinality bonus from the vertex weights:
+<span class="math display">\[w_p=\lceil10^{15}/p\rceil,\qquad
+ A=\lfloor264\cdot10^{15}/455\rfloor=580219780219780.\]</span>
+A genuine tail still has integer weight greater than <span class="math inline">\(A\)</span>.</p>
+<div class="lemma">
+<p>Let a weighted forest be a subgraph of the full incompatibility graph.
+Let <span class="math inline">\(M_p(b)\)</span> be its maximum independent-set weight with vertex <span class="math inline">\(p\)</span>
+selected exactly when <span class="math inline">\(b=1\)</span>. If every genuine support has weight greater
+than <span class="math inline">\(A\)</span>, then <span class="math inline">\(M_p(b)\leq A\)</span> forbids that state. After applying such
+forced states and deleting every neighbor of a forced selected vertex,
+let <span class="math inline">\(C_i\)</span> be the connected components of the remaining full graph.
+Choose a maximum-weight independent set <span class="math inline">\(I_i\)</span> in each <span class="math inline">\(C_i\)</span>.
+For any other component choice <span class="math inline">\(J_i\)</span>, put
+<span class="math display">\[\ell_i=w(I_i)-w(J_i),\qquad d_i=|J_i|-|I_i|.\]</span>
+Every possible support is obtained by independent choices of these
+<span class="math inline">\(J_i\)</span>. Its weight is the baseline weight minus <span class="math inline">\(\sum_i\ell_i\)</span>, its
+cardinality changes by <span class="math inline">\(\sum_i d_i\)</span>, and its product changes by
+<span class="math inline">\(\prod_i(\prod J_i)/(\prod I_i)\)</span> in any modulus in which all changed
+vertices are units. All losses <span class="math inline">\(\ell_i\)</span> are nonnegative.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every independent set of the full graph is independent in the forest.
+The conditional forest maximum is therefore an upper bound for every
+support in the indicated state; a state with maximum at most <span class="math inline">\(A\)</span> is
+impossible. Independence forces all neighbors of a selected vertex to
+be omitted. These operations preserve every possible support. There
+are no edges between the remaining connected components, so their
+independent choices describe the residual problem exactly. Weight and
+cardinality add over disjoint components, and products multiply.
+Maximality of <span class="math inline">\(I_i\)</span> gives nonnegative losses. ◻</p>
+</div>
+<p>Here is the complete recurrence used to compute the conditional maxima.
+Write <span class="math inline">\(d_p(b)\)</span> for the maximum weight in the subtree at <span class="math inline">\(p\)</span> when its
+state is <span class="math inline">\(b\)</span>, and <span class="math inline">\(u_p(b)\)</span> for the maximum weight outside that subtree
+with the same state prescribed. The downward recurrence is
+<span class="math display">\[d_p(0)=\sum_{q\text{ child of }p}\max(d_q(0),d_q(1)),\qquad
+ d_p(1)=w_p+\sum_{q\text{ child of }p}d_q(0).\]</span>
+If <span class="math inline">\(M\)</span> is the maximum weight of the whole forest, initialize each root
+<span class="math inline">\(r\)</span> by <span class="math inline">\(u_r(0)=u_r(1)=M-\max(d_r(0),d_r(1))\)</span>. For a child <span class="math inline">\(q\)</span> of <span class="math inline">\(p\)</span>,
+<span class="math display">\[\begin{align*}
+ u_q(0)=\max\{&amp;u_p(0)+d_p(0)-\max(d_q(0),d_q(1)),\\
+             &amp;u_p(1)+d_p(1)-d_q(0)\},\\
+ u_q(1)={}&amp;u_p(0)+d_p(0)-\max(d_q(0),d_q(1)).
+\end{align*}\]</span>
+When the child is omitted either parent state is permitted; when it is
+selected the parent is omitted. Splitting at that edge proves the two
+formulas. Thus <span class="math inline">\(M_p(b)=d_p(b)+u_p(b)\)</span>.</p>
+<p>The enlarged forest has 15,868 vertices, 10,956 edges and 4,912 components.
+Relative to the forest in Section 7, it adds the isolated vertices
+321,169, 321,227 and 321,247 and the four edges
+<span class="math display">\[(199,321187),\quad(1487,321193),\quad(17,321199),\quad(160619,321239).\]</span>
+Each new leaf <span class="math inline">\(q\)</span> has integer edge price <span class="math inline">\(\lceil Q/q\rceil+L\)</span>.
+The exact calculation gives
+<span class="math display">\[\begin{equation}
+ M=580239380926697,\qquad
+ B=M-A-1=19600706916.
+\end{equation}\]</span>
+Conditional maxima force 1,455 tail vertices to be selected and 7,108
+to be omitted. The full residual graph has the following components:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Number of vertices</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Number of components</td>
+<td style="text-align: right;">6102</td>
+<td style="text-align: right;">488</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every edge of this full graph is generated by scanning the prime values
+<span class="math inline">\(q=2kp+1\)</span>. Thus the residual components retain every incompatibility.
+Each has at most five vertices, so checking all of its independent
+subsets requires at most <span class="math inline">\(2^5\)</span> choices.</p>
+<p>Starting from <span class="math inline">\(\{5,7\}\)</span>, scan primes from 13 upward, adjoining a prime
+when normality is preserved, and stop after 8,135 primes have been
+selected. Denote this set by <span class="math inline">\(G\)</span>. The checker reconstructs it, with
+largest member 321,053. Define the baseline
+<span class="math display">\[B_0=G\cup\{321073,321109,321143,321169,321227,321247\}.\]</span>
+It is normal, has 8,141 members, contains every forced selected vertex,
+and contains no forced omitted vertex. Its tail weight is exactly <span class="math inline">\(M\)</span>.
+Its intersection with every residual component is a maximum-weight
+choice. Enumerating all independent subsets of each component gives
+all the following nonbaseline alternatives with loss at most <span class="math inline">\(B\)</span>.
+There are no zero-loss alternatives.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Cardinality change</th>
+<th style="text-align: right;">Number of alternatives</th>
+<th style="text-align: right;">Minimum loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16514916604</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">6521</td>
+<td style="text-align: right;">3112869537</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">549</td>
+<td style="text-align: right;">3112966439</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">6390327598</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(+2\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17480242315</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All other choices exceed the loss budget. The minimum positive loss is
+<span class="math inline">\(a=3112869537\)</span>. Every change of size two has loss at least <span class="math inline">\(16514916604\)</span>,
+and
+<span class="math display">\[16514916604+a=19627786141&gt;B.\]</span>
+It cannot coexist with another change, and by itself it cannot give
+the required cardinality change <span class="math inline">\(8138-8141=-3\)</span>. Thus all five changes
+of size two can be discarded.</p>
+<p>Since <span class="math inline">\(\lfloor B/a\rfloor=6\)</span>, at most six components can change.
+The remaining changes have sizes <span class="math inline">\(-1,0,+1\)</span>. If <span class="math inline">\(r_-\)</span> and <span class="math inline">\(r_+\)</span> count
+the negative and positive changes, respectively, then
+<span class="math inline">\(r_-=r_++3\)</span>. Hence every candidate has one of two forms:</p>
+<ol>
+<li><p>three negative changes, together with zero, one, two or three
+zero changes;</p></li>
+<li><p>one positive change and four negative changes.</p></li>
+</ol>
+<p>Indeed, two positive changes would require at least seven components.
+One positive and four negative changes could have at most one additional
+zero change, but its minimum loss would be
+<span class="math display">\[6390327598+4\cdot3112869537+3112966439
+=21954772185&gt;B.\]</span>
+Alternatives belonging to the same component are never combined.</p>
+<p>The forced vertices, together with the prefix, include
+<span class="math inline">\(5,7,13,17,19,23,37,59\)</span>. Put
+<span class="math display">\[P_0=5\cdot7\cdot13\cdot17\cdot19\cdot23\cdot37\cdot59,
+ \qquad H=\mathop{\rm lcm}_{p\mid P_0}(p-1)=45936.\]</span>
+The full conditions at these eight primes require, for <span class="math inline">\(u=n/P_0\)</span>,
+<span class="math display">\[u\equiv(P_0/p)^{-1}\pmod p\quad(p\mid P_0),\qquad
+ u\equiv P_0^{-1}\pmod H.\]</span>
+All inverses exist. The moduli <span class="math inline">\(H\)</span> and the eight primes dividing <span class="math inline">\(P_0\)</span>
+are pairwise coprime. Their combined modulus and target are
+<span class="math display">\[m=338960167706160,\qquad u\equiv316500930514333\pmod m.\]</span>
+Every changed vertex is a unit modulo <span class="math inline">\(m\)</span>. Relative to the baseline
+<span class="math inline">\(B_0\)</span>, the required product ratio is
+<span class="math display">\[\begin{equation}
+ R=293241362296591\pmod m.
+\end{equation}\]</span>
+Both parts of each local condition are retained: the period <span class="math inline">\(H\)</span> includes
+11 from the Korselt condition at 23 and 29 from the condition at 59.</p>
+<p>For completeness, the finite enumeration is as follows. Order the
+negative alternatives by nondecreasing loss, resolving ties by any fixed
+order. Build a table of every pair of distinct negative alternatives
+belonging to different components and having total loss at most <span class="math inline">\(B\)</span>.
+Store its total loss, product ratio and ordered indices. Retain every
+pair sharing the same ratio.</p>
+<p>For the first form, enumerate every choice of at most three zero
+alternatives from different components whose total loss plus <span class="math inline">\(3a\)</span>
+is at most <span class="math inline">\(B\)</span>. For each such choice, enumerate the first negative
+alternative in the fixed order. If its loss is <span class="math inline">\(c\)</span> and the zero
+choices cost <span class="math inline">\(b\)</span>, then <span class="math inline">\(b+3c\leq B\)</span> is necessary, because the two
+remaining negative alternatives have no smaller loss. Look up the
+ratio needed for their pair. Check that both pair indices are larger
+than the first negative index, that all components are distinct, and
+that the total loss is at most <span class="math inline">\(B\)</span>.</p>
+<p>For the second form, enumerate a positive alternative and a pair of
+negative alternatives from distinct components. Regard this pair as
+the first two negative indices. If its second negative loss is <span class="math inline">\(c\)</span>,
+the partial loss plus <span class="math inline">\(2c\)</span> must be at most <span class="math inline">\(B\)</span>. Look up the required
+ratio of the remaining pair, and require both of its indices to exceed
+the second index of the first pair. Again check every component and
+the total loss. Every candidate has a unique ordered first negative,
+or a unique ordered first pair, so these restrictions remove duplicates
+without discarding a candidate. Integer comparisons at lookups retain
+all pairs with the required ratio; the indexing data structure does
+not replace equality checks.</p>
+<p>Exact integer execution gives</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Enumeration</th>
+<th style="text-align: right;">Number examined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pairs of negative alternatives in the table</td>
+<td style="text-align: right;">17607957</td>
+</tr>
+<tr>
+<td style="text-align: left;">Choices of zero alternatives in the first form</td>
+<td style="text-align: right;">32007</td>
+</tr>
+<tr>
+<td style="text-align: left;">First-negative queries in the first form</td>
+<td style="text-align: right;">22022565</td>
+</tr>
+<tr>
+<td style="text-align: left;">Positive/first-pair queries in the second form</td>
+<td style="text-align: right;">314034</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matching pairs within the loss budget</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Thus no support meets the required product ratio. The two forms exhaust
+all possible supports of the necessary cardinality and weight, so none
+can satisfy the eight full local conditions. This excludes every prime
+support below 321,289 and completes the proof of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p></div><details class="proof"><summary>Proof</summary><h1 id="full-local-conditions-below-321289-2">Full local conditions below 321,289</h1>
+<p>We now take <span class="math inline">\(C=321289\)</span>. The noncritical prefixes are still excluded,
+and the high-value case still needs more primes than lie below <span class="math inline">\(C\)</span>.
+For the critical prefix, the edge prices on the enlarged forest below give the cardinality dual bound
+<span class="math display">\[D=632332103546712.\]</span>
+It satisfies <a href="#eq:exactcount" data-reference-type="eqref" data-reference="eq:exactcount">[eq:exactcount]</a>. Hence any counterexample below this
+cutoff has exactly 8,135 tail primes and 8,138 prime factors in total.</p>
+<p>For this section remove the cardinality bonus from the vertex weights:
+<span class="math display">\[w_p=\lceil10^{15}/p\rceil,\qquad
+ A=\lfloor264\cdot10^{15}/455\rfloor=580219780219780.\]</span>
+A genuine tail still has integer weight greater than <span class="math inline">\(A\)</span>.</p>
+<div class="lemma">
+<p><span id="lem:conditional" data-label="lem:conditional"></span>
+Let a weighted forest be a subgraph of the full incompatibility graph.
+Let <span class="math inline">\(M_p(b)\)</span> be its maximum independent-set weight with vertex <span class="math inline">\(p\)</span>
+selected exactly when <span class="math inline">\(b=1\)</span>. If every genuine support has weight greater
+than <span class="math inline">\(A\)</span>, then <span class="math inline">\(M_p(b)\leq A\)</span> forbids that state. After applying such
+forced states and deleting every neighbor of a forced selected vertex,
+let <span class="math inline">\(C_i\)</span> be the connected components of the remaining full graph.
+Choose a maximum-weight independent set <span class="math inline">\(I_i\)</span> in each <span class="math inline">\(C_i\)</span>.
+For any other component choice <span class="math inline">\(J_i\)</span>, put
+<span class="math display">\[\ell_i=w(I_i)-w(J_i),\qquad d_i=|J_i|-|I_i|.\]</span>
+Every possible support is obtained by independent choices of these
+<span class="math inline">\(J_i\)</span>. Its weight is the baseline weight minus <span class="math inline">\(\sum_i\ell_i\)</span>, its
+cardinality changes by <span class="math inline">\(\sum_i d_i\)</span>, and its product changes by
+<span class="math inline">\(\prod_i(\prod J_i)/(\prod I_i)\)</span> in any modulus in which all changed
+vertices are units. All losses <span class="math inline">\(\ell_i\)</span> are nonnegative.</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Every independent set of the full graph is independent in the forest.
+The conditional forest maximum is therefore an upper bound for every
+support in the indicated state; a state with maximum at most <span class="math inline">\(A\)</span> is
+impossible. Independence forces all neighbors of a selected vertex to
+be omitted. These operations preserve every possible support. There
+are no edges between the remaining connected components, so their
+independent choices describe the residual problem exactly. Weight and
+cardinality add over disjoint components, and products multiply.
+Maximality of <span class="math inline">\(I_i\)</span> gives nonnegative losses. ◻</p>
+</div>
+<p>Here is the complete recurrence used to compute the conditional maxima.
+Write <span class="math inline">\(d_p(b)\)</span> for the maximum weight in the subtree at <span class="math inline">\(p\)</span> when its
+state is <span class="math inline">\(b\)</span>, and <span class="math inline">\(u_p(b)\)</span> for the maximum weight outside that subtree
+with the same state prescribed. The downward recurrence is
+<span class="math display">\[d_p(0)=\sum_{q\text{ child of }p}\max(d_q(0),d_q(1)),\qquad
+ d_p(1)=w_p+\sum_{q\text{ child of }p}d_q(0).\]</span>
+If <span class="math inline">\(M\)</span> is the maximum weight of the whole forest, initialize each root
+<span class="math inline">\(r\)</span> by <span class="math inline">\(u_r(0)=u_r(1)=M-\max(d_r(0),d_r(1))\)</span>. For a child <span class="math inline">\(q\)</span> of <span class="math inline">\(p\)</span>,
+<span class="math display">\[\begin{align*}
+ u_q(0)=\max\{&amp;u_p(0)+d_p(0)-\max(d_q(0),d_q(1)),\\
+             &amp;u_p(1)+d_p(1)-d_q(0)\},\\
+ u_q(1)={}&amp;u_p(0)+d_p(0)-\max(d_q(0),d_q(1)).
+\end{align*}\]</span>
+When the child is omitted either parent state is permitted; when it is
+selected the parent is omitted. Splitting at that edge proves the two
+formulas. Thus <span class="math inline">\(M_p(b)=d_p(b)+u_p(b)\)</span>.</p>
+<p>The enlarged forest has 15,868 vertices, 10,956 edges and 4,912 components.
+Relative to the forest in Section 7, it adds the isolated vertices
+321,169, 321,227 and 321,247 and the four edges
+<span class="math display">\[(199,321187),\quad(1487,321193),\quad(17,321199),\quad(160619,321239).\]</span>
+Each new leaf <span class="math inline">\(q\)</span> has integer edge price <span class="math inline">\(\lceil Q/q\rceil+L\)</span>.
+The exact calculation gives
+<span class="math display">\[\begin{equation}
+\label{eq:residualbudget}
+ M=580239380926697,\qquad
+ B=M-A-1=19600706916.
+\end{equation}\]</span>
+Conditional maxima force 1,455 tail vertices to be selected and 7,108
+to be omitted. The full residual graph has the following components:</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Number of vertices</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Number of components</td>
+<td style="text-align: right;">6102</td>
+<td style="text-align: right;">488</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every edge of this full graph is generated by scanning the prime values
+<span class="math inline">\(q=2kp+1\)</span>. Thus the residual components retain every incompatibility.
+Each has at most five vertices, so checking all of its independent
+subsets requires at most <span class="math inline">\(2^5\)</span> choices.</p>
+<p>Starting from <span class="math inline">\(\{5,7\}\)</span>, scan primes from 13 upward, adjoining a prime
+when normality is preserved, and stop after 8,135 primes have been
+selected. Denote this set by <span class="math inline">\(G\)</span>. The checker reconstructs it, with
+largest member 321,053. Define the baseline
+<span class="math display">\[B_0=G\cup\{321073,321109,321143,321169,321227,321247\}.\]</span>
+It is normal, has 8,141 members, contains every forced selected vertex,
+and contains no forced omitted vertex. Its tail weight is exactly <span class="math inline">\(M\)</span>.
+Its intersection with every residual component is a maximum-weight
+choice. Enumerating all independent subsets of each component gives
+all the following nonbaseline alternatives with loss at most <span class="math inline">\(B\)</span>.
+There are no zero-loss alternatives.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Cardinality change</th>
+<th style="text-align: right;">Number of alternatives</th>
+<th style="text-align: right;">Minimum loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16514916604</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: right;">6521</td>
+<td style="text-align: right;">3112869537</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">549</td>
+<td style="text-align: right;">3112966439</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">6390327598</td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="math inline">\(+2\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17480242315</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All other choices exceed the loss budget. The minimum positive loss is
+<span class="math inline">\(a=3112869537\)</span>. Every change of size two has loss at least <span class="math inline">\(16514916604\)</span>,
+and
+<span class="math display">\[16514916604+a=19627786141&gt;B.\]</span>
+It cannot coexist with another change, and by itself it cannot give
+the required cardinality change <span class="math inline">\(8138-8141=-3\)</span>. Thus all five changes
+of size two can be discarded.</p>
+<p>Since <span class="math inline">\(\lfloor B/a\rfloor=6\)</span>, at most six components can change.
+The remaining changes have sizes <span class="math inline">\(-1,0,+1\)</span>. If <span class="math inline">\(r_-\)</span> and <span class="math inline">\(r_+\)</span> count
+the negative and positive changes, respectively, then
+<span class="math inline">\(r_-=r_++3\)</span>. Hence every candidate has one of two forms:</p>
+<ol>
+<li><p>three negative changes, together with zero, one, two or three
+zero changes;</p></li>
+<li><p>one positive change and four negative changes.</p></li>
+</ol>
+<p>Indeed, two positive changes would require at least seven components.
+One positive and four negative changes could have at most one additional
+zero change, but its minimum loss would be
+<span class="math display">\[6390327598+4\cdot3112869537+3112966439
+=21954772185&gt;B.\]</span>
+Alternatives belonging to the same component are never combined.</p>
+<p>The forced vertices, together with the prefix, include
+<span class="math inline">\(5,7,13,17,19,23,37,59\)</span>. Put
+<span class="math display">\[P_0=5\cdot7\cdot13\cdot17\cdot19\cdot23\cdot37\cdot59,
+ \qquad H=\mathop{\rm lcm}_{p\mid P_0}(p-1)=45936.\]</span>
+The full conditions at these eight primes require, for <span class="math inline">\(u=n/P_0\)</span>,
+<span class="math display">\[u\equiv(P_0/p)^{-1}\pmod p\quad(p\mid P_0),\qquad
+ u\equiv P_0^{-1}\pmod H.\]</span>
+All inverses exist. The moduli <span class="math inline">\(H\)</span> and the eight primes dividing <span class="math inline">\(P_0\)</span>
+are pairwise coprime. Their combined modulus and target are
+<span class="math display">\[m=338960167706160,\qquad u\equiv316500930514333\pmod m.\]</span>
+Every changed vertex is a unit modulo <span class="math inline">\(m\)</span>. Relative to the baseline
+<span class="math inline">\(B_0\)</span>, the required product ratio is
+<span class="math display">\[\begin{equation}
+\label{eq:residualratio}
+ R=293241362296591\pmod m.
+\end{equation}\]</span>
+Both parts of each local condition are retained: the period <span class="math inline">\(H\)</span> includes
+11 from the Korselt condition at 23 and 29 from the condition at 59.</p>
+<p>For completeness, the finite enumeration is as follows. Order the
+negative alternatives by nondecreasing loss, resolving ties by any fixed
+order. Build a table of every pair of distinct negative alternatives
+belonging to different components and having total loss at most <span class="math inline">\(B\)</span>.
+Store its total loss, product ratio and ordered indices. Retain every
+pair sharing the same ratio.</p>
+<p>For the first form, enumerate every choice of at most three zero
+alternatives from different components whose total loss plus <span class="math inline">\(3a\)</span>
+is at most <span class="math inline">\(B\)</span>. For each such choice, enumerate the first negative
+alternative in the fixed order. If its loss is <span class="math inline">\(c\)</span> and the zero
+choices cost <span class="math inline">\(b\)</span>, then <span class="math inline">\(b+3c\leq B\)</span> is necessary, because the two
+remaining negative alternatives have no smaller loss. Look up the
+ratio needed for their pair. Check that both pair indices are larger
+than the first negative index, that all components are distinct, and
+that the total loss is at most <span class="math inline">\(B\)</span>.</p>
+<p>For the second form, enumerate a positive alternative and a pair of
+negative alternatives from distinct components. Regard this pair as
+the first two negative indices. If its second negative loss is <span class="math inline">\(c\)</span>,
+the partial loss plus <span class="math inline">\(2c\)</span> must be at most <span class="math inline">\(B\)</span>. Look up the required
+ratio of the remaining pair, and require both of its indices to exceed
+the second index of the first pair. Again check every component and
+the total loss. Every candidate has a unique ordered first negative,
+or a unique ordered first pair, so these restrictions remove duplicates
+without discarding a candidate. Integer comparisons at lookups retain
+all pairs with the required ratio; the indexing data structure does
+not replace equality checks.</p>
+<p>Exact integer execution gives</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Enumeration</th>
+<th style="text-align: right;">Number examined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pairs of negative alternatives in the table</td>
+<td style="text-align: right;">17607957</td>
+</tr>
+<tr>
+<td style="text-align: left;">Choices of zero alternatives in the first form</td>
+<td style="text-align: right;">32007</td>
+</tr>
+<tr>
+<td style="text-align: left;">First-negative queries in the first form</td>
+<td style="text-align: right;">22022565</td>
+</tr>
+<tr>
+<td style="text-align: left;">Positive/first-pair queries in the second form</td>
+<td style="text-align: right;">314034</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matching pairs within the loss budget</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Thus no support meets the required product ratio. The two forms exhaust
+all possible supports of the necessary cardinality and weight, so none
+can satisfy the eight full local conditions. This excludes every prime
+support below 321,289 and completes the proof of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Distinct vector-residue implementation at321289)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Complete frozen certificate at321289)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-lem-conditional"><h3>91.17 Lemma (Forcing by conditional maxima)</h3><div class="stmt"><p>Let a weighted forest be a subgraph of the full incompatibility graph.
+Let <span class="math inline">\(M_p(b)\)</span> be its maximum independent-set weight with vertex <span class="math inline">\(p\)</span>
+selected exactly when <span class="math inline">\(b=1\)</span>. If every genuine support has weight greater
+than <span class="math inline">\(A\)</span>, then <span class="math inline">\(M_p(b)\leq A\)</span> forbids that state. After applying such
+forced states and deleting every neighbor of a forced selected vertex,
+let <span class="math inline">\(C_i\)</span> be the connected components of the remaining full graph.
+Choose a maximum-weight independent set <span class="math inline">\(I_i\)</span> in each <span class="math inline">\(C_i\)</span>.
+For any other component choice <span class="math inline">\(J_i\)</span>, put
+<span class="math display">\[\ell_i=w(I_i)-w(J_i),\qquad d_i=|J_i|-|I_i|.\]</span>
+Every possible support is obtained by independent choices of these
+<span class="math inline">\(J_i\)</span>. Its weight is the baseline weight minus <span class="math inline">\(\sum_i\ell_i\)</span>, its
+cardinality changes by <span class="math inline">\(\sum_i d_i\)</span>, and its product changes by
+<span class="math inline">\(\prod_i(\prod J_i)/(\prod I_i)\)</span> in any modulus in which all changed
+vertices are units. All losses <span class="math inline">\(\ell_i\)</span> are nonnegative.</p></div><details class="proof"><summary>Proof</summary><p>Every independent set of the full graph is independent in the forest.
+The conditional forest maximum is therefore an upper bound for every
+support in the indicated state; a state with maximum at most <span class="math inline">\(A\)</span> is
+impossible. Independence forces all neighbors of a selected vertex to
+be omitted. These operations preserve every possible support. There
+are no edges between the remaining connected components, so their
+independent choices describe the residual problem exactly. Weight and
+cardinality add over disjoint components, and products multiply.
+Maximality of <span class="math inline">\(I_i\)</span> gives nonnegative losses.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: independent re proof (Statement-first proof of conditional forcing and exhaustive residual classification)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-deficit-three"><h3>91.18 Computation</h3><div class="stmt"><p>All other choices exceed the loss budget. The minimum positive loss is
+<span class="math inline">\(a=3112869537\)</span>. Every change of size two has loss at least <span class="math inline">\(16514916604\)</span>,
+and
+<span class="math display">\[16514916604+a=19627786141&gt;B.\]</span>
+It cannot coexist with another change, and by itself it cannot give
+the required cardinality change <span class="math inline">\(8138-8141=-3\)</span>. Thus all five changes
+of size two can be discarded.</p>
+<p>Since <span class="math inline">\(\lfloor B/a\rfloor=6\)</span>, at most six components can change.
+The remaining changes have sizes <span class="math inline">\(-1,0,+1\)</span>. If <span class="math inline">\(r_-\)</span> and <span class="math inline">\(r_+\)</span> count
+the negative and positive changes, respectively, then
+<span class="math inline">\(r_-=r_++3\)</span>. Hence every candidate has one of two forms:</p>
+<ol>
+<li><p>three negative changes, together with zero, one, two or three
+zero changes;</p></li>
+<li><p>one positive change and four negative changes.</p></li>
+</ol>
+<p>Indeed, two positive changes would require at least seven components.
+One positive and four negative changes could have at most one additional
+zero change, but its minimum loss would be
+<span class="math display">\[6390327598+4\cdot3112869537+3112966439
+=21954772185&gt;B.\]</span>
+Alternatives belonging to the same component are never combined.</p></div><details class="proof"><summary>Proof</summary><p>All other choices exceed the loss budget. The minimum positive loss is
+<span class="math inline">\(a=3112869537\)</span>. Every change of size two has loss at least <span class="math inline">\(16514916604\)</span>,
+and
+<span class="math display">\[16514916604+a=19627786141&gt;B.\]</span>
+It cannot coexist with another change, and by itself it cannot give
+the required cardinality change <span class="math inline">\(8138-8141=-3\)</span>. Thus all five changes
+of size two can be discarded.</p>
+<p>Since <span class="math inline">\(\lfloor B/a\rfloor=6\)</span>, at most six components can change.
+The remaining changes have sizes <span class="math inline">\(-1,0,+1\)</span>. If <span class="math inline">\(r_-\)</span> and <span class="math inline">\(r_+\)</span> count
+the negative and positive changes, respectively, then
+<span class="math inline">\(r_-=r_++3\)</span>. Hence every candidate has one of two forms:</p>
+<ol>
+<li><p>three negative changes, together with zero, one, two or three
+zero changes;</p></li>
+<li><p>one positive change and four negative changes.</p></li>
+</ol>
+<p>Indeed, two positive changes would require at least seven components.
+One positive and four negative changes could have at most one additional
+zero change, but its minimum loss would be
+<span class="math display">\[6390327598+4\cdot3112869537+3112966439
+=21954772185&gt;B.\]</span>
+Alternatives belonging to the same component are never combined.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Full author source read after independently constructing vector-residue enumeration)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-pair-enumeration"><h3>91.19 Computation</h3><div class="stmt"><p>For completeness, the finite enumeration is as follows. Order the
+negative alternatives by nondecreasing loss, resolving ties by any fixed
+order. Build a table of every pair of distinct negative alternatives
+belonging to different components and having total loss at most <span class="math inline">\(B\)</span>.
+Store its total loss, product ratio and ordered indices. Retain every
+pair sharing the same ratio.</p>
+<p>For the first form, enumerate every choice of at most three zero
+alternatives from different components whose total loss plus <span class="math inline">\(3a\)</span>
+is at most <span class="math inline">\(B\)</span>. For each such choice, enumerate the first negative
+alternative in the fixed order. If its loss is <span class="math inline">\(c\)</span> and the zero
+choices cost <span class="math inline">\(b\)</span>, then <span class="math inline">\(b+3c\leq B\)</span> is necessary, because the two
+remaining negative alternatives have no smaller loss. Look up the
+ratio needed for their pair. Check that both pair indices are larger
+than the first negative index, that all components are distinct, and
+that the total loss is at most <span class="math inline">\(B\)</span>.</p>
+<p>For the second form, enumerate a positive alternative and a pair of
+negative alternatives from distinct components. Regard this pair as
+the first two negative indices. If its second negative loss is <span class="math inline">\(c\)</span>,
+the partial loss plus <span class="math inline">\(2c\)</span> must be at most <span class="math inline">\(B\)</span>. Look up the required
+ratio of the remaining pair, and require both of its indices to exceed
+the second index of the first pair. Again check every component and
+the total loss. Every candidate has a unique ordered first negative,
+or a unique ordered first pair, so these restrictions remove duplicates
+without discarding a candidate. Integer comparisons at lookups retain
+all pairs with the required ratio; the indexing data structure does
+not replace equality checks.</p>
+<p>Exact integer execution gives</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Enumeration</th>
+<th style="text-align: right;">Number examined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pairs of negative alternatives in the table</td>
+<td style="text-align: right;">17607957</td>
+</tr>
+<tr>
+<td style="text-align: left;">Choices of zero alternatives in the first form</td>
+<td style="text-align: right;">32007</td>
+</tr>
+<tr>
+<td style="text-align: left;">First-negative queries in the first form</td>
+<td style="text-align: right;">22022565</td>
+</tr>
+<tr>
+<td style="text-align: left;">Positive/first-pair queries in the second form</td>
+<td style="text-align: right;">314034</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matching pairs within the loss budget</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Thus no support meets the required product ratio. The two forms exhaust
+all possible supports of the necessary cardinality and weight, so none
+can satisfy the eight full local conditions. This excludes every prime
+support below 321,289 and completes the proof of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p></div><details class="proof"><summary>Proof</summary><p>For completeness, the finite enumeration is as follows. Order the
+negative alternatives by nondecreasing loss, resolving ties by any fixed
+order. Build a table of every pair of distinct negative alternatives
+belonging to different components and having total loss at most <span class="math inline">\(B\)</span>.
+Store its total loss, product ratio and ordered indices. Retain every
+pair sharing the same ratio.</p>
+<p>For the first form, enumerate every choice of at most three zero
+alternatives from different components whose total loss plus <span class="math inline">\(3a\)</span>
+is at most <span class="math inline">\(B\)</span>. For each such choice, enumerate the first negative
+alternative in the fixed order. If its loss is <span class="math inline">\(c\)</span> and the zero
+choices cost <span class="math inline">\(b\)</span>, then <span class="math inline">\(b+3c\leq B\)</span> is necessary, because the two
+remaining negative alternatives have no smaller loss. Look up the
+ratio needed for their pair. Check that both pair indices are larger
+than the first negative index, that all components are distinct, and
+that the total loss is at most <span class="math inline">\(B\)</span>.</p>
+<p>For the second form, enumerate a positive alternative and a pair of
+negative alternatives from distinct components. Regard this pair as
+the first two negative indices. If its second negative loss is <span class="math inline">\(c\)</span>,
+the partial loss plus <span class="math inline">\(2c\)</span> must be at most <span class="math inline">\(B\)</span>. Look up the required
+ratio of the remaining pair, and require both of its indices to exceed
+the second index of the first pair. Again check every component and
+the total loss. Every candidate has a unique ordered first negative,
+or a unique ordered first pair, so these restrictions remove duplicates
+without discarding a candidate. Integer comparisons at lookups retain
+all pairs with the required ratio; the indexing data structure does
+not replace equality checks.</p>
+<p>Exact integer execution gives</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Enumeration</th>
+<th style="text-align: right;">Number examined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pairs of negative alternatives in the table</td>
+<td style="text-align: right;">17607957</td>
+</tr>
+<tr>
+<td style="text-align: left;">Choices of zero alternatives in the first form</td>
+<td style="text-align: right;">32007</td>
+</tr>
+<tr>
+<td style="text-align: left;">First-negative queries in the first form</td>
+<td style="text-align: right;">22022565</td>
+</tr>
+<tr>
+<td style="text-align: left;">Positive/first-pair queries in the second form</td>
+<td style="text-align: right;">314034</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matching pairs within the loss budget</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Thus no support meets the required product ratio. The two forms exhaust
+all possible supports of the necessary cardinality and weight, so none
+can satisfy the eight full local conditions. This excludes every prime
+support below 321,289 and completes the proof of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">[thm:main]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Full author source read after independently constructing vector-residue enumeration)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-witness321109"><h3>91.20 Computation</h3><div class="stmt"><p>Hughes’s seven-rule class also includes the three congruences below
+and single-deletion minimality. His witness with maximum 321,169
+has 8,138 members and a 40,750-digit product, but cofactor 2 at 5
+<span class="citation" data-cites="Hughes2026"></span>. We use a different
+exchange to lower that maximum. Put
+<span class="math display">\[\begin{equation}
+ W=(G\setminus\{52163\})\cup
+ \{104327,312979,321073,321109\}.
+\end{equation}\]</span>
+The checker verifies primality, pairwise normality and the following
+exact assertions:
+<span class="math display">\[\begin{gather*}
+ |W|=8138,\qquad3\notin W,\qquad\max W=321109,\\
+ 1&lt;\sigma(W)&lt;1+1/321109,\qquad
+ |\{p\in W:p\equiv3\pmod4\}|=4033,\\
+ \sum_{p\in W}p\equiv4\equiv1+\prod_{p\in W}p\pmod8,\\
+ 10^{40749}&lt;\prod_{p\in W}p&lt;10^{40750}.
+\end{gather*}\]</span>
+The upper bound for the reciprocal sum implies that deleting any
+single member makes it smaller than one. Thus <span class="math inline">\(W\)</span> satisfies the
+normality, value-one cardinality congruence, quadratic-reciprocity
+congruence, modulo-eight sum/product congruence and deletion tests.
+It fails the Giuga condition: its cofactor at 5 is 2 modulo 5.</p>
+<p>The same weighted certificates, with cutoff 321,109 and
+<span class="math inline">\(\lambda=1/156250\)</span> in the critical case, show that no normal set
+without 3, with at least 8,138 members and reciprocal sum above one,
+has maximum smaller than 321,109. In the critical case the positive
+integer margin <span class="math inline">\(\lfloor Q(h+\lambda K)\rfloor-D_Q\)</span> is 8,752,646
+at scale <span class="math inline">\(Q=10^{12}\)</span>; the other three cases are already excluded
+by their stronger cutoff. The witness <a href="#eq:witness" data-reference-type="eqref" data-reference="eq:witness">[eq:witness]</a>
+attains that minimum and also satisfies the additional tests just
+listed. The passage from 321,109 to 321,143 therefore uses an
+arithmetic condition that this relaxation cannot detect.</p></div><details class="proof"><summary>Proof</summary><p>Hughes’s seven-rule class also includes the three congruences below
+and single-deletion minimality. His witness with maximum 321,169
+has 8,138 members and a 40,750-digit product, but cofactor 2 at 5
+<span class="citation" data-cites="Hughes2026"></span>. We use a different
+exchange to lower that maximum. Put
+<span class="math display">\[\begin{equation}
+\label{eq:witness}
+ W=(G\setminus\{52163\})\cup
+ \{104327,312979,321073,321109\}.
+\end{equation}\]</span>
+The checker verifies primality, pairwise normality and the following
+exact assertions:
+<span class="math display">\[\begin{gather*}
+ |W|=8138,\qquad3\notin W,\qquad\max W=321109,\\
+ 1&lt;\sigma(W)&lt;1+1/321109,\qquad
+ |\{p\in W:p\equiv3\pmod4\}|=4033,\\
+ \sum_{p\in W}p\equiv4\equiv1+\prod_{p\in W}p\pmod8,\\
+ 10^{40749}&lt;\prod_{p\in W}p&lt;10^{40750}.
+\end{gather*}\]</span>
+The upper bound for the reciprocal sum implies that deleting any
+single member makes it smaller than one. Thus <span class="math inline">\(W\)</span> satisfies the
+normality, value-one cardinality congruence, quadratic-reciprocity
+congruence, modulo-eight sum/product congruence and deletion tests.
+It fails the Giuga condition: its cofactor at 5 is 2 modulo 5.</p>
+<p>The same weighted certificates, with cutoff 321,109 and
+<span class="math inline">\(\lambda=1/156250\)</span> in the critical case, show that no normal set
+without 3, with at least 8,138 members and reciprocal sum above one,
+has maximum smaller than 321,109. In the critical case the positive
+integer margin <span class="math inline">\(\lfloor Q(h+\lambda K)\rfloor-D_Q\)</span> is 8,752,646
+at scale <span class="math inline">\(Q=10^{12}\)</span>; the other three cases are already excluded
+by their stronger cutoff. The witness <a href="#eq:witness" data-reference-type="eqref" data-reference="eq:witness">[eq:witness]</a>
+attains that minimum and also satisfies the additional tests just
+listed. The passage from 321,109 to 321,143 therefore uses an
+arithmetic condition that this relaxation cannot detect.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Maximum minimum of the seven-rule class; complete written proof and dependencies)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Greedy construction, exact reciprocal fractions, all pairwise normality, integer products)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-witness321143"><h3>91.21 Computation</h3><div class="stmt"><p>The next exchange makes the need for an additional prime condition
+concrete:
+<span class="math display">\[V=(G\setminus\{76003\})\cup
+ \{304013,321073,321109,321143\}.\]</span>
+It is a normal set of 8,138 primes, has largest member 321,143, and
+satisfies all the same seven-rule conditions. Its reciprocal excess lies
+strictly between zero and <span class="math inline">\(1/321143\)</span>. Its product satisfies the full
+conditions <span class="math inline">\(p^2(p-1)\mid n-p\)</span> at both <span class="math inline">\(p=5\)</span> and <span class="math inline">\(p=7\)</span>, but its cofactor
+at 13 is 6 modulo 13. Thus imposing the conditions at 5 and 7 alone does
+not exclude this support. The forest calculation uses the missing
+condition at 13.</p></div><details class="proof"><summary>Proof</summary><p>The next exchange makes the need for an additional prime condition
+concrete:
+<span class="math display">\[V=(G\setminus\{76003\})\cup
+ \{304013,321073,321109,321143\}.\]</span>
+It is a normal set of 8,138 primes, has largest member 321,143, and
+satisfies all the same seven-rule conditions. Its reciprocal excess lies
+strictly between zero and <span class="math inline">\(1/321143\)</span>. Its product satisfies the full
+conditions <span class="math inline">\(p^2(p-1)\mid n-p\)</span> at both <span class="math inline">\(p=5\)</span> and <span class="math inline">\(p=7\)</span>, but its cofactor
+at 13 is 6 modulo 13. Thus imposing the conditions at 5 and 7 alone does
+not exclude this support. The forest calculation uses the missing
+condition at 13.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Independent replay of exact Python supporting checks)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-witness321169-five-primes"><h3>91.22 Computation</h3><div class="stmt"><p>The full condition at 23 cannot be replaced by its cofactor part alone.
+Indeed, the normal set
+<span class="math display">\[H=(G\setminus\{127139,128399,267959\})\cup
+ \{254279,256799,321073,321109,321143,321169\}\]</span>
+has 8,138 members, maximum 321,169, 40,750 product digits and all seven-rule
+properties. It satisfies the full local conditions at 5, 7, 13, 17 and 19.
+Its cofactor at 23 is also 1 modulo 23, but its product is 15 modulo 22,
+violating Korselt at 23. The modulus 11 in the preceding certificate is
+therefore substantive.</p></div><details class="proof"><summary>Proof</summary><p>The full condition at 23 cannot be replaced by its cofactor part alone.
+Indeed, the normal set
+<span class="math display">\[H=(G\setminus\{127139,128399,267959\})\cup
+ \{254279,256799,321073,321109,321143,321169\}\]</span>
+has 8,138 members, maximum 321,169, 40,750 product digits and all seven-rule
+properties. It satisfies the full local conditions at 5, 7, 13, 17 and 19.
+Its cofactor at 23 is also 1 modulo 23, but its product is 15 modulo 22,
+violating Korselt at 23. The modulus 11 in the preceding certificate is
+therefore substantive.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (General recipe-driven exact witness verifier)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-witness321227-six-primes"><h3>91.23 Computation</h3><div class="stmt"><p>A support passing the first six full local conditions is
+<span class="math display">\[\begin{align*}
+ K={}&amp;(G\setminus\{111263,144323,219799,303547\})\\
+     &amp;\cup\{222527,288647,321073,321109,321143,321169,321227\}.
+\end{align*}\]</span>
+This normal set has 8,138 members, largest member 321,227 and a
+40,750-digit product. It meets all seven-rule conditions, including
+<span class="math inline">\(1&lt;\sigma(K)&lt;1+1/321227\)</span>, and its product satisfies the full conditions
+<span class="math inline">\(p^2(p-1)\mid n-p\)</span> at 5, 7, 13, 17, 19 and 23. Its cofactor at 37 is
+19 modulo 37, so it fails the Giuga condition there. Thus these six full local conditions do admit a support with maximum
+321,227.</p></div><details class="proof"><summary>Proof</summary><p>A support passing the first six full local conditions is
+<span class="math display">\[\begin{align*}
+ K={}&amp;(G\setminus\{111263,144323,219799,303547\})\\
+     &amp;\cup\{222527,288647,321073,321109,321143,321169,321227\}.
+\end{align*}\]</span>
+This normal set has 8,138 members, largest member 321,227 and a
+40,750-digit product. It meets all seven-rule conditions, including
+<span class="math inline">\(1&lt;\sigma(K)&lt;1+1/321227\)</span>, and its product satisfies the full conditions
+<span class="math inline">\(p^2(p-1)\mid n-p\)</span> at 5, 7, 13, 17, 19 and 23. Its cofactor at 37 is
+19 modulo 37, so it fails the Giuga condition there. Thus these six full local conditions do admit a support with maximum
+321,227.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (General recipe-driven exact witness verifier)</li></ul></details></section>
+<section class="unit" id="e-giuga-agoh-bounds-witness321247-seven-primes"><h3>91.24 Computation</h3><div class="stmt"><p>Finally, put
+<span class="math display">\[\begin{align*}
+ J={}&amp;(G\setminus\{65063,202127,273083,315739\})\\
+     &amp;\cup\{130127,321073,321109,321143,321169,321227,321247\}.
+\end{align*}\]</span>
+It has 8,138 members, largest member 321,247 and a 40,750-digit product.
+It satisfies all seven-rule conditions and the full local conditions at
+5, 7, 13, 17, 19, 23 and 37. At 59 its cofactor is 12 modulo 59 and its
+product is 13 modulo 58, so both parts of the next local condition fail.
+The exact reciprocal excess satisfies
+<span class="math display">\[139336746415&lt;10^{18}(\sigma(J)-1)&lt;139336746416.\]</span>
+This set explains why the eight-prime certificate uses a further local
+condition. Every assertion about <span class="math inline">\(V,H,K,J\)</span> is checked with exact products,
+fractions and all incompatibility edges. None is a counterexample.</p></div><details class="proof"><summary>Proof</summary><p>Finally, put
+<span class="math display">\[\begin{align*}
+ J={}&amp;(G\setminus\{65063,202127,273083,315739\})\\
+     &amp;\cup\{130127,321073,321109,321143,321169,321227,321247\}.
+\end{align*}\]</span>
+It has 8,138 members, largest member 321,247 and a 40,750-digit product.
+It satisfies all seven-rule conditions and the full local conditions at
+5, 7, 13, 17, 19, 23 and 37. At 59 its cofactor is 12 modulo 59 and its
+product is 13 modulo 58, so both parts of the next local condition fail.
+The exact reciprocal excess satisfies
+<span class="math display">\[139336746415&lt;10^{18}(\sigma(J)-1)&lt;139336746416.\]</span>
+This set explains why the eight-prime certificate uses a further local
+condition. Every assertion about <span class="math inline">\(V,H,K,J\)</span> is checked with exact products,
+fractions and all incompatibility edges. None is a counterexample.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-29.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Independent replay of full local witness through37)</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Exact recipe-driven J witness verification)</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

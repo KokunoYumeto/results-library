@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theta | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-complexity/index.html">Complexity theory</a> › <a href="../../p/q-area-boolean-complexity/index.html">Boolean and computational complexity</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 697. Theta</h2>
+<p class="meta">Area: <a href="../../p/q-area-boolean-complexity/index.html">Boolean and computational complexity</a>. 1 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-26.</p>
+<section class="unit" id="e-closing-up-pvsnp-theta-formal17"><h3>697.1 Computation</h3><div class="stmt"><p>theorem not_hasCircuitSize_seventeen : ¬ HasCircuitSize 12 thetaF 17 := by
+intro candidate
+obtain ⟨gs,out,least,bound⟩ := exists_least 12 thetaF 17 nonconstant candidate
+have outValid : out &lt; 12 + gs.length := by
+by_contra! after
+obtain ⟨x,y,different⟩ := least.ncv nonconstant
+exact different ((vl_beyond gs x out after).trans (vl_beyond gs y out after).symm)
+let embedding : Fin (12 + gs.length) ↪ Nat := ⟨Fin.val, fun _ _ h =&gt; Fin.ext h⟩
+let branches := (circuitBranchWires (n := 12) gs).map embedding
+have six : 6 ≤ branches.card := by
+simpa only [branches,Finset.card_map] using least_six_branches least
+have used := least_wire_used least nonconstant depends restrictions_nonconstant
+have doubles (w : Nat) (member : w ∈ branches) :
+∃ p q, p ≠ q ∧ Reads gs p w ∧ Reads gs q w := by
+obtain ⟨i,branched,same⟩ := Finset.mem_map.mp member
+have readers := branch_slots_of_read_edges (in_circuit_branches.mp branched)
+exact (show i.val = w from same) ▸ readers
+have budget := branching_budget least.hcl outValid used branches doubles
+have noNot : ∀ g ∈ gs, g.op ≠ GateOp.not := by
+intro g hg hop
+have positive := one_not_gate_positive ⟨g,hg,hop⟩
+omega
+let C : Circuit := ⟨gs,out⟩
+have mono : Monotone2 C := by
+intro g hg
+obtain ⟨hop,hinputs⟩ := (clean_nok 12 gs least.hcl g hg).1
+refine ⟨?_,hinputs⟩
+simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hop ⊢
+rcases hop with h | h | h
+· exact Or.inl h
+· exact Or.inr h
+· exact (noNot g hg h).elim
+have computes (x : Vertex → Bool) : C.eval (List.ofFn x) = thetaF x := least.hev x
+have lower := positive_lower C mono computes
+change 18 ≤ gs.length at lower
+omega</p></div><details class="proof"><summary>Proof</summary><p>import PEqualNP.Outside.L_meta_1549
+import PEqualNP.Outside.L_meta_615</p>
+<p>/-
+Original contribution, 26 November 2026. The two imported proofs are cited
+and fetched at fixed commits by BUILD.md; they are not included here.
+The literal lower bound is kernel-checked; exact commands and scope are in BUILD.md.
+-/</p>
+<p>set_option maxRecDepth 20000
+set_option maxHeartbeats 4000000</p>
+<p>open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
+open PEqualNP.Outside.L_meta_1549_aux</p>
+<p>namespace ClosingTheta</p>
+<p>open BranchGraph BranchGroupsLean</p>
+<p>/– No two distinct vertices have two distinct common neighbors. -/
+def NoSquare <span>V : Type*</span> (G : SimpleGraph V) : Prop :=
+∀ a b c d, a ≠ b → c ≠ d → G.Adj a c → G.Adj a d →
+G.Adj b c → G.Adj b d → False</p>
+<p>lemma twin_group_star <span>V : Type*</span> [Fintype V] [DecidableEq V] [Nonempty V]
+(G : SimpleGraph V) [DecidableRel G.Adj] (sq : NoSquare G)
+(removed group : Finset V) (twins : TwinGroup G removed group) :
+∃ c : V, ∀ u ∈ group, ∀ v, v ∉ removed → G.Adj u v → u = c ∨ v = c := by
+classical
+by_cases active : ∃ u ∈ group, (neighborsAfter G removed u).Nonempty
+· obtain ⟨a, ha, alive⟩ := active
+by_cases second : ∃ b ∈ group, b ≠ a ∧ (neighborsAfter G removed b).Nonempty
+· obtain ⟨b, hb, different, blive⟩ := second
+obtain ⟨c, hc⟩ := alive
+have bc : c ∈ neighborsAfter G removed b := by
+rw [← twins a ha b hb ⟨c, hc⟩ blive]
+exact hc
+refine ⟨c, ?_⟩
+intro u hu v hv huv
+right
+have vu : v ∈ neighborsAfter G removed u := by simp [neighborsAfter, huv, hv]
+have va : v ∈ neighborsAfter G removed a := by
+rw [← twins u hu a ha ⟨v, vu⟩ ⟨c, hc⟩]
+exact vu
+have vb : v ∈ neighborsAfter G removed b := by
+rw [← twins a ha b hb ⟨c, hc⟩ blive]
+exact va
+by_contra differentNeighbor
+exact sq a b v c different.symm differentNeighbor
+(Finset.mem_filter.mp va).2.1
+(Finset.mem_filter.mp hc).2.1
+(Finset.mem_filter.mp vb).2.1
+(Finset.mem_filter.mp bc).2.1
+· refine ⟨a, ?_⟩
+intro u hu v hv huv
+left
+by_contra unequal
+exact second ⟨u, hu, unequal, ⟨v, by simp [neighborsAfter, huv, hv]⟩⟩
+· refine ⟨Classical.choice inferInstance, ?_⟩
+intro u hu v hv huv
+exact (active ⟨u, hu, ⟨v, by simp [neighborsAfter, huv, hv]⟩⟩).elim</p>
+<p>lemma cover_from_groups <span>V : Type*</span> [Fintype V] [DecidableEq V] [Nonempty V]
+<span>m : Nat</span> (G : SimpleGraph V) [DecidableRel G.Adj] (sq : NoSquare G)
+(label : V → Fin m) (out : Fin m) (branches : Finset (Fin m))
+(labels : ∀ v, label v = out ∨ label v ∈ branches)
+(before : ∀ r ∈ branches, r &lt; out)
+(independent : ∀ r, Independent G (bucket label r))
+(twins : ∀ r ∈ branches, TwinGroup G (below label r) (bucket label r)) :
+∃ S : Finset V, S.card ≤ branches.card ∧
+∀ u v, G.Adj u v → u ∈ S ∨ v ∈ S := by
+classical
+have star (r : <span>r // r ∈ branches</span>) :=
+twin_group_star G sq (below label r.val) (bucket label r.val) (twins r.val r.property)
+choose center hcenter using star
+let S := Finset.univ.image center
+refine ⟨S, ?_, ?_⟩
+· exact (Finset.card_image_le).trans (by simp)
+· intro u v huv
+have unequal : label u ≠ label v := by
+intro same
+exact independent (label u) u (by simp [bucket]) v (by simp [bucket, same]) huv
+have forward (a b : V) (hab : G.Adj a b) (order : label a &lt; label b) : a ∈ S ∨ b ∈ S := by
+have early : label a ∈ branches := by
+rcases labels a with last | mem
+· rcases labels b with lastb | memb
+· exact (lt_irrefl out (by simpa [last, lastb] using order)).elim
+· exact (lt_asymm (by simpa [last] using order) (before (label b) memb)).elim
+· exact mem
+let r : <span>r // r ∈ branches</span> := ⟨label a, early⟩
+have h := hcenter r a (by simp [bucket, r]) b (by simpa [below] using not_lt_of_ge order.le) hab
+have cmem : center r ∈ S := Finset.mem_image.mpr ⟨r, Finset.mem_univ _, rfl⟩
+exact h.elim (fun e =&gt; Or.inl (by simpa only [e] using cmem)) (fun e =&gt; Or.inr (by simpa only [e] using cmem))
+rcases lt_or_gt_of_ne unequal with order | order
+· exact forward u v huv order
+· exact (forward v u huv.symm order).symm</p>
+<p>end ClosingTheta</p>
+<p>namespace ClosingTheta</p>
+<p>open PEqualNP.MetaComplexity.Helpers PEqualNP.MetaComplexity.Helpers.Readers
+open PetersenCutTrace PetersenFirstGroup</p>
+<p>abbrev Vertex := Fin 12</p>
+<p>def edges : List (Vertex × Vertex) :=
+[(0,1),(0,2),(2,3),(3,4),(4,5),(5,6),(6,1),
+(0,7),(7,8),(8,9),(9,10),(10,11),(11,1)]</p>
+<p>def thetaF (x : Vertex → Bool) : Bool := edges.any (fun e =&gt; x e.1 &amp;&amp; x e.2)</p>
+<p>lemma noLoops : ∀ e ∈ edges, e.1 ≠ e.2 := by decide</p>
+<p>def graph : SimpleGraph Vertex where
+Adj a b := (a,b) ∈ edges ∨ (b,a) ∈ edges
+symm := ⟨fun _ _ h =&gt; h.symm⟩
+loopless := ⟨fun v h =&gt; h.elim (fun he =&gt; noLoops (v,v) he rfl) (fun he =&gt; noLoops (v,v) he rfl)⟩</p>
+<p>instance graphDecidable : DecidableRel graph.Adj := fun a b =&gt;
+inferInstanceAs (Decidable ((a,b) ∈ edges ∨ (b,a) ∈ edges))</p>
+<p>lemma noSquareGraph : NoSquare graph := by
+unfold NoSquare
+decide +kernel</p>
+<p>lemma alternateNeighbors : ∀ i j : Vertex, graph.Adj i j → ∃ u v,
+graph.Adj i u ∧ graph.Adj j v ∧ u ≠ j ∧ v ≠ i ∧ ¬ graph.Adj u v := by
+decide +kernel</p>
+<p>lemma theta_graph (x : Vertex → Bool) : thetaF x = true ↔︎
+∃ u v : Vertex, graph.Adj u v ∧ x u = true ∧ x v = true := by
+simp only [thetaF, List.any_eq_true, Bool.and_eq_true, Prod.exists]
+constructor
+· rintro ⟨u,v,h,hu,hv⟩
+exact ⟨u,v,Or.inl h,hu,hv⟩
+· rintro ⟨u,v,h,hu,hv⟩
+exact h.elim (fun h =&gt; ⟨u,v,h,hu,hv⟩) (fun h =&gt; ⟨v,u,h,hv,hu⟩)</p>
+<p>lemma depends (v : Vertex) : Dep thetaF v := by
+have witnesses : ∀ v : Vertex, ∃ w : Vertex,
+thetaF (Function.update (fun i =&gt; decide (i = w)) v true) = true ∧
+thetaF (fun i =&gt; decide (i = w)) = false ∧ w ≠ v := by decide +kernel
+obtain ⟨w, hy, hn, different⟩ := witnesses v
+refine ⟨fun i =&gt; decide (i = w), ?_⟩
+have h : decide (v = w) = false := by simp [different.symm]
+simp only [h, Bool.not_false, hy, hn]
+decide</p>
+<p>lemma nonconstant : ∃ x y : Vertex → Bool, thetaF x ≠ thetaF y := dep_nc (depends 0)</p>
+<p>lemma restrictions_nonconstant (v : Vertex) (b : Bool) : ∃ x y : Vertex → Bool,
+thetaF (Function.update x v b) ≠ thetaF (Function.update y v b) := by
+have samples : ∀ (v : Vertex) (b : Bool),
+thetaF (Function.update (fun _ =&gt; false) v b) = false ∧
+thetaF (Function.update (fun _ =&gt; true) v b) = true := by decide +kernel
+obtain ⟨hn,hy⟩ := samples v b
+exact ⟨fun _ =&gt; false, fun _ =&gt; true, by rw [hn,hy]; decide⟩</p>
+<p>lemma cover_at_least_six (S : Finset Vertex)
+(cover : ∀ u v, graph.Adj u v → u ∈ S ∨ v ∈ S) : 6 ≤ S.card := by
+classical
+let left : Fin 6 → Vertex := ![0,3,5,7,9,11]
+let right : Fin 6 → Vertex := ![2,4,6,8,10,1]
+have adjacent : ∀ i, graph.Adj (left i) (right i) := by decide +kernel
+have apart : ∀ i j : Fin 6, i ≠ j →
+left i ≠ left j ∧ left i ≠ right j ∧ right i ≠ left j ∧ right i ≠ right j := by
+decide +kernel
+let pick (i : Fin 6) := if left i ∈ S then left i else right i
+have picked : ∀ i, pick i ∈ S := by
+intro i
+dsimp [pick]
+split
+· assumption
+· exact (cover _ _ (adjacent i)).resolve_left ‹left i ∉ S›
+have inj : Function.Injective pick := by
+intro i j h
+by_contra unequal
+obtain ⟨hll,hlr,hrl,hrr⟩ := apart i j unequal
+dsimp [pick] at h
+split at h &lt;;&gt; split at h &lt;;&gt; contradiction
+have subset : Finset.univ.image pick ⊆ S := by
+intro v hv
+obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hv
+exact picked i
+have bound := Finset.card_le_card subset
+rw [Finset.card_image_of_injective _ inj] at bound
+simpa using bound</p>
+<p>lemma least_six_branches <span>gs : List Gate</span> <span>out : Nat</span> (least : Least 12 thetaF gs out) :
+6 ≤ (circuitBranchWires (n := 12) gs).card := by
+classical
+have outValid : out &lt; 12 + gs.length := by
+by_contra! after
+obtain ⟨x,y,different⟩ := least.ncv nonconstant
+exact different ((vl_beyond gs x out after).trans (vl_beyond gs y out after).symm)
+let outWire : Fin (12 + gs.length) := ⟨out,outValid⟩
+have live := least_read_edge_live least nonconstant depends restrictions_nonconstant outValid
+let label : Vertex → Fin (12 + gs.length) := firstInputBoundary least.hcl outWire live
+let branches := circuitBranchWires (n := 12) gs
+have computes (x : Vertex → Bool) : vl gs x outWire.val = PetersenScratch.edgeValue graph x := by
+change vl gs x out = _
+rw [least.hev, Bool.eq_iff_iff, theta_graph]
+simp only [PetersenScratch.edgeValue, decide_eq_true_eq]
+have marked (S : Finset Vertex) : vl gs (setInput S) outWire.val = true ↔︎
+BranchGraph.containsEdge graph S := by
+change vl gs (setInput S) out = true ↔︎ _
+rw [least.hev,theta_graph]
+simp only [setInput,decide_eq_true_eq,BranchGraph.containsEdge]
+tauto
+have independent (r) : BranchGraph.Independent graph (BranchGroupsLean.bucket label r) :=
+firstInputGroup_independent least.hcl outWire live (predecessors_nodup least nonconstant)
+graph computes alternateNeighbors r
+have labels (v : Vertex) : label v = outWire ∨ label v ∈ branches := by
+have stopped := FirstBranchRoute.first_stops (readEdge gs) outWire (read_order least.hcl) live (inputWire gs v)
+exact stopped.elim Or.inl (fun h =&gt; Or.inr (in_circuit_branches.mpr h))
+have before (r) (member : r ∈ branches) : r &lt; outWire := by
+obtain ⟨a,_,path,_,_⟩ := in_circuit_branches.mp member
+exact lt_of_lt_of_le (read_order least.hcl path) (wire_le_output least.hcl outWire live a)
+have twins (r) (member : r ∈ branches) : BranchGraph.TwinGroup graph
+(BranchGroupsLean.below label r) (BranchGroupsLean.bucket label r) :=
+circuit_branch_class_twins least.hcl outWire live graph marked r
+(le_of_lt (before r member)) (Or.inr (in_circuit_branches.mp member)) (independent r)
+obtain ⟨S,small,cover⟩ := cover_from_groups graph noSquareGraph label outWire branches
+labels before independent twins
+exact (cover_at_least_six S cover).trans small</p>
+<p>end ClosingTheta</p>
+<p>namespace ClosingTheta</p>
+<p>open PEqualNP.MetaComplexity.Helpers PEqualNP.MetaComplexity.Helpers.Readers
+open PetersenCutTrace PetersenFirstGroup</p>
+<p>lemma parameter_edges (u v : Vertex) :
+(u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 ↔︎ (u,v) ∈ edges := by
+revert u v
+decide +kernel</p>
+<p>lemma positive_lower (C : Circuit) (mono : Monotone2 C)
+(computes : ∀ x : Vertex → Bool, C.eval (List.ofFn x) = thetaF x) : 18 ≤ C.size := by
+have coverExists : ∃ S : Finset Vertex,
+(∀ u v : Vertex, (u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 → u ∈ S ∨ v ∈ S) ∧ S.card = 6 := by
+refine ⟨<span>0,1,3,5,8,10</span>, ?_, by decide⟩
+decide +kernel
+have coverMin : ∀ S : Finset Vertex,
+(∀ u v : Vertex, (u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 → u ∈ S ∨ v ∈ S) → 6 ≤ S.card := by
+intro S cov
+apply cover_at_least_six S
+intro u v adjacent
+rcases adjacent with edge | edge
+· exact cov u v ((parameter_edges u v).mpr edge)
+· exact (cov v u ((parameter_edges v u).mpr edge)).symm
+have ev (x : Vertex → Bool) : C.eval (List.ofFn x) = true ↔︎
+∃ u v : Vertex, (u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 ∧
+x u = true ∧ x v = true := by
+rw [computes]
+simp only [thetaF,List.any_eq_true,Bool.and_eq_true,Prod.exists,parameter_edges]
+exact (PEqualNP.Outside.L615Aux.Theta.theta_exact 0 5 5 6 C.size
+(by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+coverExists coverMin).mp ⟨C,mono,le_refl _,ev⟩</p>
+<p>/– The literal project proposition, with no unproved circuit bound as a hypothesis. -/
+theorem not_hasCircuitSize_seventeen : ¬ HasCircuitSize 12 thetaF 17 := by
+intro candidate
+obtain ⟨gs,out,least,bound⟩ := exists_least 12 thetaF 17 nonconstant candidate
+have outValid : out &lt; 12 + gs.length := by
+by_contra! after
+obtain ⟨x,y,different⟩ := least.ncv nonconstant
+exact different ((vl_beyond gs x out after).trans (vl_beyond gs y out after).symm)
+let embedding : Fin (12 + gs.length) ↪ Nat := ⟨Fin.val, fun _ _ h =&gt; Fin.ext h⟩
+let branches := (circuitBranchWires (n := 12) gs).map embedding
+have six : 6 ≤ branches.card := by
+simpa only [branches,Finset.card_map] using least_six_branches least
+have used := least_wire_used least nonconstant depends restrictions_nonconstant
+have doubles (w : Nat) (member : w ∈ branches) :
+∃ p q, p ≠ q ∧ Reads gs p w ∧ Reads gs q w := by
+obtain ⟨i,branched,same⟩ := Finset.mem_map.mp member
+have readers := branch_slots_of_read_edges (in_circuit_branches.mp branched)
+exact (show i.val = w from same) ▸ readers
+have budget := branching_budget least.hcl outValid used branches doubles
+have noNot : ∀ g ∈ gs, g.op ≠ GateOp.not := by
+intro g hg hop
+have positive := one_not_gate_positive ⟨g,hg,hop⟩
+omega
+let C : Circuit := ⟨gs,out⟩
+have mono : Monotone2 C := by
+intro g hg
+obtain ⟨hop,hinputs⟩ := (clean_nok 12 gs least.hcl g hg).1
+refine ⟨?_,hinputs⟩
+simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hop ⊢
+rcases hop with h | h | h
+· exact Or.inl h
+· exact Or.inr h
+· exact (noNot g hg h).elim
+have computes (x : Vertex → Bool) : C.eval (List.ofFn x) = thetaF x := least.hev x
+have lower := positive_lower C mono computes
+change 18 ≤ gs.length at lower
+omega</p>
+<p>#print axioms not_hasCircuitSize_seventeen
+#print axioms cover_from_groups</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-26.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0690/index.html#e-theta-circuit-size-lem-cover">690.13</a>, <a href="../0690/index.html#e-theta-circuit-size-prop-positive">690.17</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Literal HasCircuitSize12thetaF17 exclusion; exact returned source rebuilt; all proof dependencies accounted for.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Separate root invocation of the exact returned literal proof, in the pinned environment.)</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

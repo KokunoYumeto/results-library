@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-homotopy-categories/index.html">Homotopy theory and category theory</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 579. Code</h2>
+<p class="meta">Area: <a href="../../p/q-area-homotopy-categories/index.html">Homotopy theory and category theory</a>. 2 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-30.</p>
+<section class="unit" id="e-hopf-minors-main-nonzero-models"><h3>579.1 Computation</h3><div class="stmt"><p>"""Adversarial transcription check of the printed nonzero-model resolutions.</p>
+<p>Only multiplication tables and their hashes are inputs. Generator images are
+transcribed from the main paper below; no generator/checker module is imported.
+The resulting matrices are also compared with the supplied certificate after
+they have been independently built and checked.
+"""
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+import sys
+import sympy as sp
+from sympy.matrices.normalforms import smith_normal_form</p>
+<p>def vec(n, terms):
+result = sp.zeros(n, 1)
+for coefficient, element in terms:
+result[element] += coefficient
+return result</p>
+<p>def run(name, terms, images, folder):
+source = folder / f’HOPF_MINORS_<span>name</span>.json’
+data = json.loads(source.read_text())
+table = data[’table’]
+n = len(table)
+def left(m, x):
+result = sp.zeros(n, 1)
+for i in range(n):
+result[table[m][i]] += x[i]
+return result
+def act(x, y):
+return sum((x[i] * left(i, y) for i in range(n)), sp.zeros(n, 1))
+def projective(e, f):
+epsilon = vec(n, [(1,e)] + ([] if f is None else [(-1,f)]))
+assert act(epsilon, epsilon) == epsilon
+ie = sorted(<span>row[e] for row in table</span>)
+iff = set() if f is None else <span>row[f] for row in table</span>
+assert iff &lt;= set(ie)
+basis = [m for m in ie if m not in iff]
+matrix = sp.Matrix.hstack(*(left(m, epsilon) for m in basis))
+assert matrix.rank() == len(basis)
+return epsilon, basis, matrix
+projectives = [[projective(*ef) for ef in degree] for degree in terms]
+ranks = [sum(len(p[1]) for p in degree) for degree in projectives]
+matrices = [sp.ones(1,ranks[0])]
+for degree in range(1,len(terms)):
+columns=[]
+for source_index,(epsilon,basis,_) in enumerate(projectives[degree]):
+targets=[vec(n, x) for x in images[degree-1][source_index]]
+assert len(targets)==len(projectives[degree-1])
+for target, (target_epsilon,_,target_basis) in zip(targets,projectives[degree-1]):
+assert act(epsilon,target)==target
+assert target_basis.row_join(target).rank()==target_basis.rank()
+for m in basis:
+coordinates=[]
+for target, (_,indices,target_basis) in zip(targets,projectives[degree-1]):
+y=left(m,target)
+c=sp.Matrix([y[b] for b in indices])
+assert target_basis*c==y
+coordinates.extend(c)
+columns.append(sp.Matrix(coordinates))
+matrix=sp.Matrix.hstack(*columns)
+assert matrix.shape==(ranks[degree-1],ranks[degree])
+assert matrices[-1]*matrix==sp.zeros(matrices[-1].rows,matrix.cols)
+matrices.append(matrix)
+map_ranks=[]
+invariants=[]
+for matrix in matrices:
+snf=smith_normal_form(matrix,domain=sp.ZZ)
+diag=[abs(int(snf[i,i])) for i in range(min(snf.shape)) if snf[i,i]]
+assert all(x==1 for x in diag)
+map_ranks.append(len(diag));invariants.append(diag)
+for j in range(len(ranks)-1):
+assert map_ranks[j]+map_ranks[j+1]==ranks[j]
+if name==’cp23’: assert map_ranks[-1]==ranks[-1]
+if name==’hopf2’:
+assert terms[-1]==terms[-2]
+assert matrices[-1]*matrices[-2]==sp.zeros(12)
+assert matrices[-2]*matrices[-1]==sp.zeros(12)
+assert map_ranks[-1]+map_ranks[-2]==12
+original=data[’resolution’][’maps’]
+for a,b in zip(matrices,original): assert a==sp.Matrix(b[’entries’])
+# Independently rebuild the printed ordinary-bar recurrence.
+def clean(chain): return <span>key:value for key,value in chain.items() if value</span>
+def lc(m,chain):
+result=defaultdict(int)
+for (coefficient,word),value in chain.items():
+result[(table[m][coefficient],word)]+=value
+return clean(result)
+def rc(x,chain):
+result=defaultdict(int)
+for m in range(n):
+if x[m]:
+for key,value in lc(m,chain).items():result[key]+=int(x[m])*value
+return clean(result)
+def combine(chains,coefficients):
+result=defaultdict(int)
+for chain,coefficient in zip(chains,coefficients):
+if coefficient:
+for key,value in chain.items():result[key]+=int(coefficient)*value
+return clean(result)
+bars=[]
+for degree in range(5):
+this=[];offset=0
+for epsilon,basis,B in projectives[degree]:
+if degree==0:
+generator=<span>(m,()):int(epsilon[m]) for m in range(n) if epsilon[m]</span>
+else:
+index=next(j for j in range(B.cols) if B[:,j]==epsilon)
+boundary=combine(bars[-1],matrices[degree][:,offset+index])
+contracted=defaultdict(int)
+for (coefficient,word),value in boundary.items():
+if coefficient!=0:contracted[(0,(coefficient,)+word)]+=value
+generator=rc(epsilon,clean(contracted))
+this.extend(lc(m,generator) for m in basis)
+offset+=len(basis)
+bars.append(this)
+band_columns=data[’verification’][’band’][1]
+form=data[’forms’][0]
+def cocycle(r,s):
+j=(table[1][r]-1)
+i=(table[s][1]-1)//band_columns
+return 0 if not i or not j else form[j-1][i-1]
+cup_records=[]
+for degree in [2,4]:
+chain=defaultdict(int)
+for (_,word),value in bars[degree][0].items():chain[word]+=value
+chain=clean(chain)
+boundary=defaultdict(int)
+for word,value in chain.items():
+boundary[word[1:]]+=value
+for j in range(degree-1):
+word2=word[:j]+(table[word[j]][word[j+1]],)+word[j+2:]
+if 0 not in word2:boundary[word2]+=(-1)**(j+1)*value
+boundary[word[:-1]]+=(-1)**degree*value
+assert not clean(boundary)
+contributions=[]
+for word,coefficient in chain.items():
+value=cocycle(*word) if degree==2 else cocycle(*word[:2])*cocycle(*word[2:])
+if value:contributions.append(<span>’word’:word,’coefficient’:coefficient,’cup_value’:value</span>)
+total=sum(x[’coefficient’]*x[’cup_value’] for x in contributions)
+assert total==(-1 if degree==2 else (1 if name==’cp23’ else -2))
+cup_records.append(<span>’degree’:degree,’cycle_words’:len(chain),’evaluation’:total,’contributions’:contributions</span>)
+assert cup_records[-1][’cycle_words’]==(108 if name==’cp23’ else 188)
+return <span>’model’:name,’input_sha256’:hashlib.sha256(source.read_bytes()).hexdigest(),
+’projective_ranks’:ranks,’differential_ranks’:map_ranks,
+’nonzero_smith_invariants’:invariants,’printed_images_match_certificate’:True,
+’rebuilt_ordinary_bar_cups’:cup_records,
+’all_checks_passed’:True</span></p>
+<p>def main():
+folder=Path(sys.argv[1])
+cp_terms=[[(1,None)],[(18,1)],[(1,None),(0,18)],[(16,1),(16,1)],[(1,None)]]
+cp_images=[
+[[[(1,6),(-1,1)]]],
+[[[(1,4),(-1,1)]],[ [(-1,1),(1,18),(1,19),(-1,22)] ]],
+[[[(1,1),(-1,11)],[(-1,2),(1,17),(1,20),(-1,21)]],
+[[],[(1,16),(-1,1)]]],
+[[[(1,3),(-1,1)],[(1,1),(-1,3)]]]
+]
+P=(1,None);E=(14,1);F=(0,14);G=(15,3)
+even_terms=[[P],[E],[P,F,E],[G,G,E],[P,E],[E],[E],[E]]
+u=[(-1,1),(-1,9),(1,14),(1,21)]
+v=[(-1,1),(1,9),(1,14),(-1,21)]
+even_images=[
+[[[(1,9),(-1,1)]]],
+[[[(1,2),(-1,1)]], [[(1,2),(-1,13),(-1,21),(1,22)]], [u]],
+[[[(1,1),(-1,5)],[(1,17),(-1,19)],[(1,13),(-1,4)]],
+[[],[(-1,4),(1,15),(-1,16),(1,13),(-1,17),(1,19)],
+[(1,1),(1,4),(-1,5),(1,8),(-2,13)]],
+[[],[],v]],
+[[[(1,4),(-1,3)],[(1,4),(-1,3)],[(1,1),(-1,4)]],[[],[],u]],
+[[[],v]], [[u]], [[v]]
+]
+records=[run(’cp23’,cp_terms,cp_images,folder),run(’hopf2’,even_terms,even_images,folder)]
+target=Path(__file__).resolve().parents[1]/’output/HOPF_MINORS_referee_resolutions.json’
+target.write_text(json.dumps(<span>’records’:records,’all_checks_passed’:True</span>,indent=2)+’’)
+print(json.dumps(records,indent=2))</p>
+<p>if __name__==’__main__’: main()</p></div><details class="proof"><summary>Proof</summary><p>"""Adversarial transcription check of the printed nonzero-model resolutions.</p>
+<p>Only multiplication tables and their hashes are inputs. Generator images are
+transcribed from the main paper below; no generator/checker module is imported.
+The resulting matrices are also compared with the supplied certificate after
+they have been independently built and checked.
+"""
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+import sys
+import sympy as sp
+from sympy.matrices.normalforms import smith_normal_form</p>
+<p>def vec(n, terms):
+result = sp.zeros(n, 1)
+for coefficient, element in terms:
+result[element] += coefficient
+return result</p>
+<p>def run(name, terms, images, folder):
+source = folder / f’HOPF_MINORS_<span>name</span>.json’
+data = json.loads(source.read_text())
+table = data[’table’]
+n = len(table)
+def left(m, x):
+result = sp.zeros(n, 1)
+for i in range(n):
+result[table[m][i]] += x[i]
+return result
+def act(x, y):
+return sum((x[i] * left(i, y) for i in range(n)), sp.zeros(n, 1))
+def projective(e, f):
+epsilon = vec(n, [(1,e)] + ([] if f is None else [(-1,f)]))
+assert act(epsilon, epsilon) == epsilon
+ie = sorted(<span>row[e] for row in table</span>)
+iff = set() if f is None else <span>row[f] for row in table</span>
+assert iff &lt;= set(ie)
+basis = [m for m in ie if m not in iff]
+matrix = sp.Matrix.hstack(*(left(m, epsilon) for m in basis))
+assert matrix.rank() == len(basis)
+return epsilon, basis, matrix
+projectives = [[projective(*ef) for ef in degree] for degree in terms]
+ranks = [sum(len(p[1]) for p in degree) for degree in projectives]
+matrices = [sp.ones(1,ranks[0])]
+for degree in range(1,len(terms)):
+columns=[]
+for source_index,(epsilon,basis,_) in enumerate(projectives[degree]):
+targets=[vec(n, x) for x in images[degree-1][source_index]]
+assert len(targets)==len(projectives[degree-1])
+for target, (target_epsilon,_,target_basis) in zip(targets,projectives[degree-1]):
+assert act(epsilon,target)==target
+assert target_basis.row_join(target).rank()==target_basis.rank()
+for m in basis:
+coordinates=[]
+for target, (_,indices,target_basis) in zip(targets,projectives[degree-1]):
+y=left(m,target)
+c=sp.Matrix([y[b] for b in indices])
+assert target_basis*c==y
+coordinates.extend(c)
+columns.append(sp.Matrix(coordinates))
+matrix=sp.Matrix.hstack(*columns)
+assert matrix.shape==(ranks[degree-1],ranks[degree])
+assert matrices[-1]*matrix==sp.zeros(matrices[-1].rows,matrix.cols)
+matrices.append(matrix)
+map_ranks=[]
+invariants=[]
+for matrix in matrices:
+snf=smith_normal_form(matrix,domain=sp.ZZ)
+diag=[abs(int(snf[i,i])) for i in range(min(snf.shape)) if snf[i,i]]
+assert all(x==1 for x in diag)
+map_ranks.append(len(diag));invariants.append(diag)
+for j in range(len(ranks)-1):
+assert map_ranks[j]+map_ranks[j+1]==ranks[j]
+if name==’cp23’: assert map_ranks[-1]==ranks[-1]
+if name==’hopf2’:
+assert terms[-1]==terms[-2]
+assert matrices[-1]*matrices[-2]==sp.zeros(12)
+assert matrices[-2]*matrices[-1]==sp.zeros(12)
+assert map_ranks[-1]+map_ranks[-2]==12
+original=data[’resolution’][’maps’]
+for a,b in zip(matrices,original): assert a==sp.Matrix(b[’entries’])
+# Independently rebuild the printed ordinary-bar recurrence.
+def clean(chain): return <span>key:value for key,value in chain.items() if value</span>
+def lc(m,chain):
+result=defaultdict(int)
+for (coefficient,word),value in chain.items():
+result[(table[m][coefficient],word)]+=value
+return clean(result)
+def rc(x,chain):
+result=defaultdict(int)
+for m in range(n):
+if x[m]:
+for key,value in lc(m,chain).items():result[key]+=int(x[m])*value
+return clean(result)
+def combine(chains,coefficients):
+result=defaultdict(int)
+for chain,coefficient in zip(chains,coefficients):
+if coefficient:
+for key,value in chain.items():result[key]+=int(coefficient)*value
+return clean(result)
+bars=[]
+for degree in range(5):
+this=[];offset=0
+for epsilon,basis,B in projectives[degree]:
+if degree==0:
+generator=<span>(m,()):int(epsilon[m]) for m in range(n) if epsilon[m]</span>
+else:
+index=next(j for j in range(B.cols) if B[:,j]==epsilon)
+boundary=combine(bars[-1],matrices[degree][:,offset+index])
+contracted=defaultdict(int)
+for (coefficient,word),value in boundary.items():
+if coefficient!=0:contracted[(0,(coefficient,)+word)]+=value
+generator=rc(epsilon,clean(contracted))
+this.extend(lc(m,generator) for m in basis)
+offset+=len(basis)
+bars.append(this)
+band_columns=data[’verification’][’band’][1]
+form=data[’forms’][0]
+def cocycle(r,s):
+j=(table[1][r]-1)
+i=(table[s][1]-1)//band_columns
+return 0 if not i or not j else form[j-1][i-1]
+cup_records=[]
+for degree in [2,4]:
+chain=defaultdict(int)
+for (_,word),value in bars[degree][0].items():chain[word]+=value
+chain=clean(chain)
+boundary=defaultdict(int)
+for word,value in chain.items():
+boundary[word[1:]]+=value
+for j in range(degree-1):
+word2=word[:j]+(table[word[j]][word[j+1]],)+word[j+2:]
+if 0 not in word2:boundary[word2]+=(-1)**(j+1)*value
+boundary[word[:-1]]+=(-1)**degree*value
+assert not clean(boundary)
+contributions=[]
+for word,coefficient in chain.items():
+value=cocycle(*word) if degree==2 else cocycle(*word[:2])*cocycle(*word[2:])
+if value:contributions.append(<span>’word’:word,’coefficient’:coefficient,’cup_value’:value</span>)
+total=sum(x[’coefficient’]*x[’cup_value’] for x in contributions)
+assert total==(-1 if degree==2 else (1 if name==’cp23’ else -2))
+cup_records.append(<span>’degree’:degree,’cycle_words’:len(chain),’evaluation’:total,’contributions’:contributions</span>)
+assert cup_records[-1][’cycle_words’]==(108 if name==’cp23’ else 188)
+return <span>’model’:name,’input_sha256’:hashlib.sha256(source.read_bytes()).hexdigest(),
+’projective_ranks’:ranks,’differential_ranks’:map_ranks,
+’nonzero_smith_invariants’:invariants,’printed_images_match_certificate’:True,
+’rebuilt_ordinary_bar_cups’:cup_records,
+’all_checks_passed’:True</span></p>
+<p>def main():
+folder=Path(sys.argv[1])
+cp_terms=[[(1,None)],[(18,1)],[(1,None),(0,18)],[(16,1),(16,1)],[(1,None)]]
+cp_images=[
+[[[(1,6),(-1,1)]]],
+[[[(1,4),(-1,1)]],[ [(-1,1),(1,18),(1,19),(-1,22)] ]],
+[[[(1,1),(-1,11)],[(-1,2),(1,17),(1,20),(-1,21)]],
+[[],[(1,16),(-1,1)]]],
+[[[(1,3),(-1,1)],[(1,1),(-1,3)]]]
+]
+P=(1,None);E=(14,1);F=(0,14);G=(15,3)
+even_terms=[[P],[E],[P,F,E],[G,G,E],[P,E],[E],[E],[E]]
+u=[(-1,1),(-1,9),(1,14),(1,21)]
+v=[(-1,1),(1,9),(1,14),(-1,21)]
+even_images=[
+[[[(1,9),(-1,1)]]],
+[[[(1,2),(-1,1)]], [[(1,2),(-1,13),(-1,21),(1,22)]], [u]],
+[[[(1,1),(-1,5)],[(1,17),(-1,19)],[(1,13),(-1,4)]],
+[[],[(-1,4),(1,15),(-1,16),(1,13),(-1,17),(1,19)],
+[(1,1),(1,4),(-1,5),(1,8),(-2,13)]],
+[[],[],v]],
+[[[(1,4),(-1,3)],[(1,4),(-1,3)],[(1,1),(-1,4)]],[[],[],u]],
+[[[],v]], [[u]], [[v]]
+]
+records=[run(’cp23’,cp_terms,cp_images,folder),run(’hopf2’,even_terms,even_images,folder)]
+target=Path(__file__).resolve().parents[1]/’output/HOPF_MINORS_referee_resolutions.json’
+target.write_text(json.dumps(<span>’records’:records,’all_checks_passed’:True</span>,indent=2)+’’)
+print(json.dumps(records,indent=2))</p>
+<p>if __name__==’__main__’: main()</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+<section class="unit" id="e-hopf-minors-fractional-model-lattices"><h3>579.2 Computation</h3><div class="stmt"><p>"""Exact contracted-algebra inheritance for the three higher-Hopf models.</p>
+<p>No model constructor is imported. Full frozen tables are read; the identity
+and ordered outside actors are matched with the corresponding old model.
+Every contracted product, original inclusion product, row action and
+primitive-cocycle restriction is checked. This does not recompute topology.
+"""
+from pathlib import Path
+import hashlib,itertools,json,math</p>
+<p>HERE=Path(__file__).resolve().parents[1]
+WORK=HERE.parents[1]
+MODELS=WORK/’agents/models/models’</p>
+<p>def read(name):
+p=MODELS/name
+return json.loads(p.read_text()),hashlib.sha256(p.read_bytes()).hexdigest()</p>
+<p>def check(newname,oldname,restriction,lattice):
+new,nh=read(newname);old,oh=read(oldname)
+T,S=new[’table’],old[’table’];na,oa=new[’actors’],old[’actors’]
+nw,ow=len(na[0][1]),len(oa[0][1])
+ni=[0]+list(range(1+3*nw,len(T)))
+oi=[0]+list(range(1+3*ow,len(S)))
+assert len(ni)==len(oi)
+nip=<span>x:i for i,x in enumerate(ni)</span>;oip=<span>x:i for i,x in enumerate(oi)</span>
+contracted=[]
+for i,a in enumerate(oi):
+row=[]
+for j,b in enumerate(oi):
+x=oip.get(S[a][b],-1);y=nip.get(T[ni[i]][ni[j]],-1)
+assert x==y;row.append(x)
+contracted.append(row)
+assert oa[a][0]==na[ni[i]][0]
+embed=<span>0:0,**<span>1+ow*i+j:1+nw*i+j for i,j in itertools.product(range(3),range(ow))</span></span>
+embed.update(dict(zip(oi,ni)))
+assert all(embed[S[a][b]]==T[embed[a]][embed[b]]for a,b in itertools.product(range(len(S)),repeat=2))
+L=new[’forms’][0];L0=old[’forms’][0]
+H=[[0,0,0]]+[[0]+r for r in L];H0=[[0,0,0]]+[[0]+r for r in L0]
+u=lambda a,b:H[na[a][1][0]][na[b][0][0]]
+v=lambda a,b:H0[oa[a][1][0]][oa[b][0][0]]
+assert all(u(embed[a],embed[b])==restriction*v(a,b)for a,b in itertools.product(range(len(S)),repeat=2))
+minor=math.gcd(*(x[0]*y[1]-x[1]*y[0]for x,y in itertools.combinations(L,2)))
+return dict(model=newname,source=oldname,source_sha256=oh,model_sha256=nh,
+order=len(T),band_shape=[3,nw],minor_gcd=minor,
+primitive_restriction_index=restriction,
+contracted_product_checks=len(oi)**2,inclusion_product_checks=len(S)**2,
+cocycle_restriction_checks=len(S)**2,contracted_table=contracted,
+rational_symmetrized_Euler_lattice=lattice,PASS=True)</p>
+<p>def main():
+records=[check(’HOPF_MINORS_hopf4_41_orbit234.json’,’HOPF_MINORS_cp23.json’,2,
+’U orthogonal direct sum &lt;2&gt;; determinant -2, signature (2,1), infinitely many norm-two roots, Coxeter (t+1)(t^2-3t+1)’),
+check(’HOPF_MINORS_hopf8_38_orbit18.json’,’HOPF_MINORS_hopf2.json’,2,
+’A5; determinant 6, signature (5,0), 30 norm-two roots, Coxeter 1+t+t^2+t^3+t^4+t^5’),
+check(’HOPF_MINORS_hopf18_44_orbit49.json’,’HOPF_MINORS_hopf2.json’,3,
+’A5; determinant 6, signature (5,0), 30 norm-two roots, Coxeter 1+t+t^2+t^3+t^4+t^5’)]
+report=dict(PASS=True,records=records,contracted_product_checks=sum(r[’contracted_product_checks’]for r in records),
+scope=’Literal integral contracted algebra equality; rational Euler data inherited from earlier independently checked base algebras. No new topology check.’)
+(HERE/’output/HOPF_MINORS_fractional_lattice_check.json’).write_text(json.dumps(report,indent=2)+’’)
+print(json.dumps(<span>k:v for k,v in report.items()if k!=’records’</span>))
+for r in records:print(r[’model’],r[’band_shape’],’d2’,r[’minor_gcd’],r[’rational_symmetrized_Euler_lattice’])</p>
+<p>if __name__==’__main__’:main()</p></div><details class="proof"><summary>Proof</summary><p>"""Exact contracted-algebra inheritance for the three higher-Hopf models.</p>
+<p>No model constructor is imported. Full frozen tables are read; the identity
+and ordered outside actors are matched with the corresponding old model.
+Every contracted product, original inclusion product, row action and
+primitive-cocycle restriction is checked. This does not recompute topology.
+"""
+from pathlib import Path
+import hashlib,itertools,json,math</p>
+<p>HERE=Path(__file__).resolve().parents[1]
+WORK=HERE.parents[1]
+MODELS=WORK/’agents/models/models’</p>
+<p>def read(name):
+p=MODELS/name
+return json.loads(p.read_text()),hashlib.sha256(p.read_bytes()).hexdigest()</p>
+<p>def check(newname,oldname,restriction,lattice):
+new,nh=read(newname);old,oh=read(oldname)
+T,S=new[’table’],old[’table’];na,oa=new[’actors’],old[’actors’]
+nw,ow=len(na[0][1]),len(oa[0][1])
+ni=[0]+list(range(1+3*nw,len(T)))
+oi=[0]+list(range(1+3*ow,len(S)))
+assert len(ni)==len(oi)
+nip=<span>x:i for i,x in enumerate(ni)</span>;oip=<span>x:i for i,x in enumerate(oi)</span>
+contracted=[]
+for i,a in enumerate(oi):
+row=[]
+for j,b in enumerate(oi):
+x=oip.get(S[a][b],-1);y=nip.get(T[ni[i]][ni[j]],-1)
+assert x==y;row.append(x)
+contracted.append(row)
+assert oa[a][0]==na[ni[i]][0]
+embed=<span>0:0,**<span>1+ow*i+j:1+nw*i+j for i,j in itertools.product(range(3),range(ow))</span></span>
+embed.update(dict(zip(oi,ni)))
+assert all(embed[S[a][b]]==T[embed[a]][embed[b]]for a,b in itertools.product(range(len(S)),repeat=2))
+L=new[’forms’][0];L0=old[’forms’][0]
+H=[[0,0,0]]+[[0]+r for r in L];H0=[[0,0,0]]+[[0]+r for r in L0]
+u=lambda a,b:H[na[a][1][0]][na[b][0][0]]
+v=lambda a,b:H0[oa[a][1][0]][oa[b][0][0]]
+assert all(u(embed[a],embed[b])==restriction*v(a,b)for a,b in itertools.product(range(len(S)),repeat=2))
+minor=math.gcd(*(x[0]*y[1]-x[1]*y[0]for x,y in itertools.combinations(L,2)))
+return dict(model=newname,source=oldname,source_sha256=oh,model_sha256=nh,
+order=len(T),band_shape=[3,nw],minor_gcd=minor,
+primitive_restriction_index=restriction,
+contracted_product_checks=len(oi)**2,inclusion_product_checks=len(S)**2,
+cocycle_restriction_checks=len(S)**2,contracted_table=contracted,
+rational_symmetrized_Euler_lattice=lattice,PASS=True)</p>
+<p>def main():
+records=[check(’HOPF_MINORS_hopf4_41_orbit234.json’,’HOPF_MINORS_cp23.json’,2,
+’U orthogonal direct sum &lt;2&gt;; determinant -2, signature (2,1), infinitely many norm-two roots, Coxeter (t+1)(t^2-3t+1)’),
+check(’HOPF_MINORS_hopf8_38_orbit18.json’,’HOPF_MINORS_hopf2.json’,2,
+’A5; determinant 6, signature (5,0), 30 norm-two roots, Coxeter 1+t+t^2+t^3+t^4+t^5’),
+check(’HOPF_MINORS_hopf18_44_orbit49.json’,’HOPF_MINORS_hopf2.json’,3,
+’A5; determinant 6, signature (5,0), 30 norm-two roots, Coxeter 1+t+t^2+t^3+t^4+t^5’)]
+report=dict(PASS=True,records=records,contracted_product_checks=sum(r[’contracted_product_checks’]for r in records),
+scope=’Literal integral contracted algebra equality; rational Euler data inherited from earlier independently checked base algebras. No new topology check.’)
+(HERE/’output/HOPF_MINORS_fractional_lattice_check.json’).write_text(json.dumps(report,indent=2)+’’)
+print(json.dumps(<span>k:v for k,v in report.items()if k!=’records’</span>))
+for r in records:print(r[’model’],r[’band_shape’],’d2’,r[’minor_gcd’],r[’rational_symmetrized_Euler_lattice’])</p>
+<p>if __name__==’__main__’:main()</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-30.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-11-28, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>

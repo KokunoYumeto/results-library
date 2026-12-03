@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovering the Hasse–Witt invariant from sparse projective equations, after Wiebe and Kudo | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
+<script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
+<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
+<nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebraic-geometry/index.html">Algebraic geometry</a> › <a href="../../p/q-area-motives-periods/index.html">Motives, periods and transcendence</a></nav>
+<main data-pagefind-body>
+<h2>Chapter 493. Recovering the Hasse–Witt invariant from sparse projective equations, after Wiebe and Kudo</h2>
+<p class="meta">Area: <a href="../../p/q-area-motives-periods/index.html">Motives, periods and transcendence</a>. 5 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
+<section class="unit" id="e-vol-iii-a-motives-thm-saturation-certified"><h3>493.1 Theorem (Certified coordinate cancellation)</h3><div class="stmt"><p>Fix <span class="math inline">\(p,c,E\)</span> as in Theorem <a href="#thm-saturation-discovery" data-reference-type="ref" data-reference="thm-saturation-discovery">[thm-saturation-discovery]</a>, with the same geometric and sparse input hypotheses. Suppose that after finite extension <span class="math inline">\(K^\circ\)</span> contains a regular homogeneous <span class="math inline">\(c\)</span>-sequence of degree sum at most <span class="math inline">\(N+1+E\)</span>. For any <span class="math inline">\(a\ge1\)</span> there is a polynomial bit algorithm in <span class="math inline">\(L,a\)</span> returning <span class="math inline">\(\alpha\)</span> or failure, with failure probability at most <span class="math inline">\(2^{-a}\)</span>. Every returned scalar is correct; independent repetition has expected polynomial bit cost. Only projection centres are random. Every coordinate division contributing to the output is certified against the original input on a fixed grid of at most <span class="math inline">\(N+1\)</span> affine fibres per auxiliary tuple and centre. The algorithm is deterministic if <span class="math inline">\(\dim (K^\circ)_1=c-1\)</span>. There is also deterministic polynomial bit recovery when <span class="math inline">\(\dim K_1=c-1\)</span> and the same bounded sequence exists after finite extension in <span class="math inline">\(K\)</span> itself.</p></div><details class="proof"><summary>Proof</summary><p>Write <span class="math inline">\(I=I_X\)</span>, <span class="math inline">\(n=N-c\)</span>, and <span class="math inline">\(R=N+1+E\)</span>. The space <span class="math inline">\(I_1\)</span> has dimension
+at most <span class="math inline">\(c-1\)</span>. Otherwise all <span class="math inline">\(c\)</span> minimal complete-intersection
+generators would be linear, contradicting their degree sum
+<span class="math inline">\(N+1\ge c+2\)</span>. Consequently <span class="math inline">\(|H_X|\le c-1\)</span>, and there are
+<span class="math inline">\(\sum_{j=0}^{c-1}\binom{N+1}{j}\)</span> possible sets to examine.
+Every coordinate occurs in the original list. Indeed, if <span class="math inline">\(x_j\)</span> were
+absent, multiplication by it would be injective on <span class="math inline">\(S/K\)</span>, so saturation
+would give <span class="math inline">\(K=I\)</span>. The coordinate point <span class="math inline">\(e_j\)</span> would then be a cone vertex
+whose tangent space has dimension <span class="math inline">\(N-\dim I_1\ge N-c+1\)</span>, contradicting
+smoothness of the <span class="math inline">\((N-c)\)</span>-dimensional variety. Thus <span class="math inline">\(N+1\)</span> itself is
+bounded by the written sparse input length, even with sparse coordinate
+labels.
+For the true set, every division is valid: if <span class="math inline">\(x_j\notin I\)</span> and
+<span class="math inline">\(x_j^b u\in I\)</span>, primality gives <span class="math inline">\(u\in I\)</span>. Digit reduction is valid by
+radicality, and the recognized prime-field relations are valid by
+geometric integrality. Every old row belongs to the ideal generated by its replacement rows, so the
+ideal sandwich <span class="math inline">\(K\subseteq K^\circ\subseteq I\)</span> proves
+<span class="math inline">\((K^\circ)^{\mathrm{sat}}=I\)</span>.</p>
+<p>We first establish the certificate used even on a wrong branch. Let
+<span class="math inline">\(k/\mathbf F_p\)</span> be a finite extension, let <span class="math inline">\(t_0\)</span> be any linear form over <span class="math inline">\(k\)</span>,
+and let <span class="math inline">\(B\)</span> be a finite-dimensional quotient of
+<span class="math display">\[S_k/(K_k,t_0-1).\]</span>
+If the image of <span class="math inline">\(x_j\)</span> in <span class="math inline">\(B\)</span> is nonzero, then <span class="math inline">\(x_j\notin I\)</span>. Indeed,
+<span class="math inline">\(x_j\in K^{\mathrm{sat}}\)</span> would give
+<span class="math inline">\(\mathfrak m^b x_j\subset K\)</span> for some <span class="math inline">\(b\)</span>, and hence
+<span class="math inline">\(t_0^b x_j\in K_k\)</span>; the image would vanish after setting <span class="math inline">\(t_0=1\)</span>.
+The certificate is a nonzero algebra element. It need not be a unit,
+and nilpotents are not discarded.</p>
+<p>For each possible <span class="math inline">\(H\)</span>, form the speculative list <span class="math inline">\(\mathcal P_H(K)\)</span>.
+Discard a branch containing a nonzero constant. Run the explicit candidate construction of
+Lemma <a href="#lem-saturation-profiles" data-reference-type="ref" data-reference="lem-saturation-profiles">[lem-saturation-profiles]</a> on all profiles of sum between
+<span class="math inline">\(N+1\)</span> and <span class="math inline">\(R\)</span>. For each candidate tuple, sample a centre and apply the
+exact degree-bounded Macaulay certificate described in
+Proposition <a href="#prop-saturation-designated" data-reference-type="ref" data-reference="prop-saturation-designated">[prop-saturation-designated]</a>.
+A successful certificate proves that the tuple is regular and finite
+over its projection base, whether or not the speculative list has the
+correct saturation. Complete its coordinates as <span class="math inline">\(x=Uz+Vt\)</span>, where
+<span class="math inline">\(t=(t_0,\ldots,t_n)\)</span>. For
+<span class="math display">\[\Gamma_1=\{0,e_1,\ldots,e_n\}\subset k^n\]</span>
+with <span class="math inline">\(e_i\)</span> the standard coordinate vectors,
+form the full finite algebra
+<span class="math display">\[A_b=k[z_1,\ldots,z_c]/
+       (f_i(Uz+V(1,b)):1\le i\le c).\]</span>
+Its dimension is <span class="math inline">\(\Delta=\prod_i\deg f_i\le R^c\)</span>.
+Evaluate every original input row in <span class="math inline">\(A_b\)</span> by binary powering and
+quotient by the ideal of those values, obtaining <span class="math inline">\(B_b\)</span>. This is exact
+finite-dimensional linear algebra: if <span class="math inline">\(v_1,\ldots,v_\Delta\)</span> is an
+algebra basis, the vectors <span class="math inline">\(v_j u_i\)</span> span the ideal generated by the
+values of the original rows. Compute the image of every coordinate in
+this quotient. Let <span class="math inline">\(C\)</span> collect the indices having a nonzero image in
+at least one of these algebras, over all branches examined.
+Each <span class="math inline">\(B_b\)</span> is a quotient of <span class="math inline">\(S_k/(K_k,t_0-1)\)</span>, so every index in <span class="math inline">\(C\)</span>
+is certified safe even if its branch was wrong.</p>
+<p>For completeness, take the true branch and one of its regular
+bounded-excess candidates with a successful centre. Its ideal <span class="math inline">\(J\)</span> is
+contained in <span class="math inline">\(I\)</span>. The graded module <span class="math inline">\(M=S_k/I_k\)</span> is finite free over
+<span class="math inline">\(k[t_0,\ldots,t_n]\)</span>, with a homogeneous basis of nonnegative degrees,
+by the finite-free argument of Lemma <a href="#lem-saturation-fibres" data-reference-type="ref" data-reference="lem-saturation-fibres">[lem-saturation-fibres]</a>.
+On <span class="math inline">\(t_0=1\)</span>, the original ideals <span class="math inline">\(K_k\)</span> and <span class="math inline">\(I_k\)</span> agree: a power of the
+irrelevant ideal annihilates their quotient, and <span class="math inline">\(t_0\)</span> is invertible.
+Therefore the certificate algebra is exactly
+<span class="math display">\[B_b=M\otimes_{k[t_0,\ldots,t_n]} k_{(1,b)}.\]</span>
+In a homogeneous free basis, a degree-one coordinate has coefficient
+polynomials of degrees at most one, because every basis degree is
+nonnegative. If <span class="math inline">\(x_j\notin I\)</span>, at least one coefficient is nonzero.
+Dehomogenization at <span class="math inline">\(t_0=1\)</span> is injective on a fixed homogeneous degree,
+and evaluation at <span class="math inline">\(0,e_1,\ldots,e_n\)</span> detects every nonzero affine linear
+polynomial over every field. Thus one of these fibres certifies <span class="math inline">\(j\)</span>.
+On this event <span class="math inline">\(C\)</span> is exactly the complement of <span class="math inline">\(H_X\)</span>.</p>
+<p>Process the original list again, dividing only by coordinates in <span class="math inline">\(C\)</span>
+and applying digit and prime-field relation reductions with the fixed
+convention. All these
+operations now preserve saturation, independently of whether <span class="math inline">\(C\)</span> is
+complete. Run the bounded profile loop and exact centre test from the proof of Theorem <a href="#thm-saturation-discovery" data-reference-type="ref" data-reference="thm-saturation-discovery">[thm-saturation-discovery]</a> on this safe list. If no tuple passes, report failure. A pass itself proves the bounded-excess regular-sequence promise for the safe list, even when <span class="math inline">\(C\)</span> is incomplete. Its saturation equals <span class="math inline">\(I\)</span>, so Proposition <a href="#prop-saturation-grid" data-reference-type="ref" data-reference="prop-saturation-grid">[prop-saturation-grid]</a> and Lemma <a href="#lem-saturation-trace" data-reference-type="ref" data-reference="lem-saturation-trace">[lem-saturation-trace]</a>, with the finite-field descent in the proof of Theorem <a href="#thm-saturation-discovery" data-reference-type="ref" data-reference="thm-saturation-discovery">[thm-saturation-discovery]</a>, now apply.
+Every successful output is correct. Once the true branch has a good
+centre, its list is exactly <span class="math inline">\(K^\circ\)</span>, so the assumed bounded-excess
+promise applies to this final run.</p>
+<p>Assign failure budgets <span class="math inline">\(2^{-a-1}\)</span> to certificate discovery and to the
+final scalar calculation. Only one regular candidate on the true branch
+is needed for discovery; wrong branches cannot produce a false
+certificate. The centre resultant has degree at most <span class="math inline">\(cR^c\)</span>, so the
+same finite-field sampling and repetition bound used in
+Theorem <a href="#thm-saturation-discovery" data-reference-type="ref" data-reference="thm-saturation-discovery">[thm-saturation-discovery]</a> gives its required failure budget.
+A union bound between the two stages proves the stated probability.
+Both stages return a distinguished failure when their bounded trials
+are exhausted; no unbounded search is hidden in this assertion.</p>
+<p>Lemma <a href="#lem-saturation-rule-budget" data-reference-type="ref" data-reference="lem-saturation-rule-budget">[lem-saturation-rule-budget]</a> bounds preprocessing on every guess, even a wrong one. Fixed <span class="math inline">\(c,E\)</span> bound the number of guesses and profiles, the dimensions of the fibre algebras and the interpolation cost by polynomials in <span class="math inline">\(L\)</span>. Unrestricted original degrees enter these algebras only by binary powering. The candidate, field and centre bounds in Lemma <a href="#lem-saturation-profiles" data-reference-type="ref" data-reference="lem-saturation-profiles">[lem-saturation-profiles]</a> and Proposition <a href="#prop-saturation-designated" data-reference-type="ref" data-reference="prop-saturation-designated">[prop-saturation-designated]</a> finish the bit estimate. An independent restart at <span class="math inline">\(a=1\)</span> succeeds in at most two trials on average.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0492/index.html#e-vol-iii-a-motives-lem-saturation-profiles">492.11</a>, <a href="../0492/index.html#e-vol-iii-a-motives-prop-saturation-designated">492.12</a>, <a href="../0492/index.html#e-vol-iii-a-motives-lem-saturation-fibres">492.8</a>, <a href="../0492/index.html#e-vol-iii-a-motives-thm-saturation-discovery">492.2</a>, <a href="../0492/index.html#e-vol-iii-a-motives-prop-saturation-grid">492.10</a>, <a href="../0492/index.html#e-vol-iii-a-motives-lem-saturation-trace">492.4</a>, <a href="../0493/index.html#e-vol-iii-a-motives-lem-saturation-rule-budget">493.3</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-thm-saturation-factored"><h3>493.2 Theorem (A supplied factored prefix)</h3><div class="stmt"><p>Fix the same parameters and geometric input. Suppose that distinct supplied indices designate original rows <span class="math inline">\(f_1,\ldots,f_c\)</span> forming a regular sequence with degree sum <span class="math inline">\(N+1+e\)</span>, <span class="math inline">\(0\le e\le E\)</span>. For <span class="math inline">\(i&lt;c\)</span> an exact factorization <span class="math inline">\(f_i=a_i\prod_t L_{it}^{m_{it}}\)</span> is also given as a promise. The scalars <span class="math inline">\(a_i\in\mathbf F_p^*\)</span> and coefficient vectors of the nonzero homogeneous linear forms <span class="math inline">\(L_{it}\)</span> are supplied over <span class="math inline">\(\mathbf F_p\)</span>; the positive multiplicities are in binary and repetitions are allowed. Then <span class="math inline">\(\alpha\)</span> is computable in deterministic polynomial bit time in the full input size. No centre, colon generator or linear member of <span class="math inline">\(K\)</span> is supplied. No factorization or test of the promised identities is required. Degrees of other displayed equations remain unrestricted.</p></div><details class="proof"><summary>Proof</summary><p>Put <span class="math inline">\(r=c-1\)</span>, <span class="math inline">\(R=N+1+E\)</span>, and <span class="math inline">\(d=\deg f_c\)</span>. Choose one
+listed factor from each of <span class="math inline">\(f_1,\ldots,f_r\)</span>, and put their coefficient
+vectors into the rows of a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(r\times(N+1)\)</span>.
+There are
+<span class="math display">\[T=\prod_{i=1}^r s_i\leq\prod_{i=1}^r\deg f_i\leq R^r\]</span>
+such choices; duplicate matrices or subspaces may be retained.
+Every <span class="math inline">\(A\)</span> has rank <span class="math inline">\(r\)</span>. Indeed its linear ideal contains
+<span class="math inline">\((f_1,\ldots,f_r)\)</span>, which has height <span class="math inline">\(r\)</span>, so
+<span class="math inline">\(r\leq\operatorname{rank}A\leq r\)</span>.
+The spaces <span class="math inline">\(W_A=\ker A\)</span> cover the geometric zero set of this prefix.
+Moreover
+<span class="math display">\[f_c|_{W_A}\ne0\qquad\hbox{for every }A.
+ \tag{\(\ddagger\)}\]</span>
+Otherwise the full tuple would lie in the height-<span class="math inline">\(r\)</span> prime ideal
+generated by the selected linear forms, contradicting its regularity.
+These statements concern the components of the supplied prefix; none
+of its individual factors is asserted to belong to <span class="math inline">\(K\)</span>.</p>
+<p>Choose an explicit extension <span class="math inline">\(k/\mathbf F_p\)</span> whose cardinality is the least
+power of <span class="math inline">\(p\)</span> exceeding
+<span class="math display">\[T(N+d)+d+E+2.\]</span>
+Its cardinality is polynomial in the written input size at fixed
+<span class="math inline">\(p,c,E\)</span>, and its extension degree is logarithmic in that bound.
+Enumerating monic polynomials of this degree and applying deterministic
+irreducibility testing constructs <span class="math inline">\(k\)</span> in polynomial time. This one
+field supplies every search below and the final degree-<span class="math inline">\(e\)</span> grid.
+No coprimality restriction on <span class="math inline">\([k:\mathbf F_p]\)</span> is necessary, because the
+original tuple remains defined over <span class="math inline">\(\mathbf F_p\)</span>.</p>
+<p>First construct an <span class="math inline">\((N+1)\times r\)</span> matrix <span class="math inline">\(B\)</span> for which every
+<span class="math inline">\(AB\)</span> is invertible. Suppose <span class="math inline">\(j&lt;r\)</span> columns have been chosen and
+their image under each <span class="math inline">\(A\)</span> has rank <span class="math inline">\(j\)</span>. For every <span class="math inline">\(A\)</span>,
+compute a nonzero row <span class="math inline">\(\lambda_A\)</span> annihilating those image columns.
+Since <span class="math inline">\(A\)</span> has full row rank, <span class="math inline">\(\lambda_AA\ne0\)</span>. As in the direction-avoidance argument of Andrews and Garg <span class="citation" data-cites="sat-andrews-garg"></span>, on the vector
+<span class="math display">\[b(t)=(1,t,\ldots,t^N)^{\mathsf t},\]</span>
+the polynomial <span class="math inline">\(\lambda_A A b(t)\)</span> is nonzero and has degree at most
+<span class="math inline">\(N\)</span>. The union of its zeros over all <span class="math inline">\(T\)</span> choices has at most
+<span class="math inline">\(TN\)</span> elements. Testing <span class="math inline">\(TN+1\)</span> distinct field values finds a
+column outside every forbidden span. Repeating this <span class="math inline">\(r\)</span> times gives
+<span class="math display">\[AB\in\operatorname{GL}_r(k)\quad\hbox{for every }A.\]</span>
+Only explicit linear algebra and univariate evaluations are used.</p>
+<p>Next find, separately for every <span class="math inline">\(A\)</span>, a point
+<span class="math display">\[a_A\in W_A(k),\qquad f_c(a_A)\ne0.\]</span>
+Row reduction expresses <span class="math inline">\(r\)</span> pivot coordinates as linear forms
+<span class="math inline">\(M_1(y),\ldots,M_r(y)\)</span> in the other <span class="math inline">\(N-c+2\)</span> coordinates.
+Substituting into a sparse monomial of <span class="math inline">\(f_c\)</span> gives
+<span class="math display">\[\gamma y^\alpha\prod_{j=1}^r M_j(y)^{b_j}.\]</span>
+The restriction is therefore a semidiagonal circuit with at most the
+original number of terms, at most <span class="math inline">\(r\)</span> noncoordinate linear powers
+per term, and formal degree at most <span class="math inline">\(d\leq R\)</span>. It is nonzero by
+<span class="math inline">\((\ddagger)\)</span>. Apply the characteristic-independent test of Saha, Saptharishi and Saxena
+<span class="citation" data-cites="sat-sss"></span>. Specialize each free coordinate in
+turn, trying <span class="math inline">\(d+1\)</span> distinct values and retaining one for which the
+remaining polynomial is nonzero. At most <span class="math inline">\(d\)</span> values annihilate
+any one nonzero coefficient polynomial in that coordinate. Partial
+specialization preserves the semidiagonal form, with affine linear
+factors allowed. This gives <span class="math inline">\(a_A\)</span> in at most
+<span class="math inline">\((N-c+2)(d+1)\)</span> tests.</p>
+<p>The small-characteristic bit implementation is the one detailed in
+Proposition <a href="#prop-saturation-linear-prefix" data-reference-type="ref" data-reference="prop-saturation-linear-prefix">[prop-saturation-linear-prefix]</a>: over an explicit degree-<span class="math inline">\(h\)</span>
+finite extension, the SSS lift uses a Galois ring represented by <span class="math inline">\(h\)</span>
+coefficients modulo <span class="math inline">\(p^{B_0+1}\)</span>, with <span class="math inline">\(B_0\)</span> polynomial in the
+numerical degree and variable bounds. Its duality and module-pruning
+steps have polynomial cost for the fixed parameter <span class="math inline">\(r\)</span>.
+Here <span class="math inline">\(h=O(\log(T(N+d)+d+E+2))\)</span> and <span class="math inline">\(d\leq R\)</span>, so this is a
+polynomial bit bound at every fixed prime. None of the other,
+unrestricted-degree rows is used in these identity tests.</p>
+<p>For every <span class="math inline">\(A\)</span>, form the explicit projection
+<span class="math display">\[P_A=I_{N+1}-B(AB)^{-1}A.\]</span>
+It maps onto <span class="math inline">\(W_A\)</span>, fixes <span class="math inline">\(W_A\)</span>, and kills the column span of
+<span class="math inline">\(B\)</span>. We combine the separate points into one vector <span class="math inline">\(v\)</span> such
+that
+<span class="math display">\[f_c(P_Av)\ne0\qquad\hbox{for all }A.
+ \tag{\(\clubsuit\)}\]</span>
+Order the matrices as <span class="math inline">\(A_1,\ldots,A_T\)</span> and start with <span class="math inline">\(v=0\)</span>.
+At stage <span class="math inline">\(j\)</span>, replace <span class="math inline">\(v\)</span> by <span class="math inline">\(v+t a_{A_j}\)</span>.
+For each already satisfied condition <span class="math inline">\(i&lt;j\)</span>, the polynomial
+<span class="math display">\[f_c(P_{A_i}v+tP_{A_i}a_{A_j})\]</span>
+is nonzero because its value at <span class="math inline">\(t=0\)</span> is nonzero. For the new
+condition, the coefficient of <span class="math inline">\(t^d\)</span> in
+<span class="math display">\[f_c(P_{A_j}v+t a_{A_j})\]</span>
+is <span class="math inline">\(f_c(a_{A_j})\ne0\)</span>, by homogeneity. Each polynomial has degree
+at most <span class="math inline">\(d\)</span>, so the <span class="math inline">\(j\)</span> conditions together forbid at most
+<span class="math inline">\(jd\leq Td\)</span> values. Test <span class="math inline">\(Td+1\)</span> values and keep one satisfying
+them all. These tests evaluate the original sparse <span class="math inline">\(f_c\)</span> at explicit
+vectors; they do not expand any projected polynomial. After <span class="math inline">\(T\)</span>
+stages, <span class="math inline">\((\clubsuit)\)</span> holds. All loops have polynomial bounds.</p>
+<p>Set <span class="math inline">\(U=[B\ v]\)</span>. Its columns are independent: otherwise
+<span class="math inline">\(P_Av=0\)</span> for every <span class="math inline">\(A\)</span>, contradicting <span class="math inline">\((\clubsuit)\)</span> and
+<span class="math inline">\(d&gt;0\)</span>. At a common geometric zero <span class="math inline">\(z=(z&#39;,z_c)\)</span> of the restricted
+tuple, each product <span class="math inline">\(f_i(Uz)\)</span>, <span class="math inline">\(i&lt;c\)</span>, supplies a vanishing
+listed linear factor. The resulting matrix <span class="math inline">\(A\)</span> gives
+<span class="math display">\[ABz&#39;+Avz_c=0,
+ \qquad Uz=z_cP_Av.\]</span>
+Consequently
+<span class="math inline">\(f_c(Uz)=z_c^d f_c(P_Av)=0\)</span> forces <span class="math inline">\(z_c=0\)</span>, and then
+<span class="math inline">\(z&#39;=0\)</span>. Thus <span class="math inline">\(U\)</span> is a good centre over the algebraic closure.
+Repeated factors have only been ignored for this set-theoretic centre
+argument; all original equations and multiplicities are retained below.</p>
+<p>Apply Proposition <a href="#prop-saturation-grid" data-reference-type="ref" data-reference="prop-saturation-grid">[prop-saturation-grid]</a> to the original designated
+prime-field tuple and the full original input list. Its colon line
+descends to <span class="math inline">\(\mathbf F_p\)</span> by the prime-field normalization there. Equivalently,
+expand the extension-field kernel equations in a fixed <span class="math inline">\(\mathbf F_p\)</span>-basis
+of <span class="math inline">\(k\)</span>, restrict the unknown coefficients to <span class="math inline">\(\mathbf F_p\)</span>, and select a
+class outside <span class="math inline">\(J_e\)</span>. The ensuing Cartier calculation therefore
+returns the original prime-field scalar without norm ambiguity.
+The finite algebras have dimension at most <span class="math inline">\(R^c\)</span>, the degree-<span class="math inline">\(e\)</span>
+unknown space and fibre grid are polynomial for fixed <span class="math inline">\(E\)</span>, and the
+trace uses the original sparse tuple with fixed <span class="math inline">\(p,c\)</span>. All other
+rows enter only through binary powering in these finite algebras.
+This proves the full polynomial sparse-bit bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0493/index.html#e-vol-iii-a-motives-prop-saturation-linear-prefix">493.4</a>, <a href="../0492/index.html#e-vol-iii-a-motives-prop-saturation-grid">492.10</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-lem-saturation-rule-budget"><h3>493.3 Lemma (Safety, recognition and running time)</h3><div class="stmt"><p>On a list all of whose rows belong to <span class="math inline">\(I\)</span>, every step of <span class="math inline">\(\mathcal P_H\)</span> keeps the output in <span class="math inline">\(I\)</span> provided that the coordinates actually cancelled are outside <span class="math inline">\(I\)</span>. The old ideal is contained in the new ideal. On any speculative branch up to rejection, recognition and the entire iteration have polynomial sparse-bit cost at fixed <span class="math inline">\(p\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Primality handles coordinate cancellation. For a rank-one table its nonzero entries are a Cartesian product of low and high indices. A pivot row and column recover <span class="math inline">\(A,B\)</span> up to rescaling; compare their outer product also at the unlisted (zero) entries. Fixing one index in this product proves that <span class="math inline">\(A,B\)</span> are homogeneous. Since <span class="math inline">\((AB)^P=A^{P-1}(AB^P)\)</span>, radicality puts <span class="math inline">\(AB\)</span> in <span class="math inline">\(I\)</span>; conversely <span class="math inline">\(AB\)</span> divides the original row. Enumerate <span class="math inline">\(P\le D\)</span> for a row of degree <span class="math inline">\(D\)</span>. If it uses at most <span class="math inline">\(v\)</span> variables and <span class="math inline">\(b=\deg B\ge1\)</span>, its degree decreases by <span class="math inline">\((P-1)b\ge D/(v+2)\)</span> since <span class="math inline">\(\deg A\le v(P-1)\)</span>.</p>
+<p>For a relation in Section 1, geometric integrality implies that the algebraic constants of <span class="math inline">\(\operatorname{Frac}(S/I)\)</span> are <span class="math inline">\(\mathbf F_p\)</span>: a larger finite constant field would give a product with at least two factors on extension to the algebraic closure, embedded in a domain. If <span class="math inline">\(V\)</span> vanishes in this quotient, <span class="math inline">\(U\)</span> vanishes by the relation. Otherwise the residue <span class="math inline">\(U/V\)</span> is algebraic, hence is some <span class="math inline">\(t\in\mathbf F_p\)</span>, and <span class="math inline">\(\lambda t+\beta=0\)</span>. This forces <span class="math inline">\(U=0\)</span> in the first case, excludes <span class="math inline">\(V\ne0\)</span> in the second case, and gives <span class="math inline">\(G=U^p-V^{p-1}U=0\)</span> in the third. For <span class="math inline">\(\lambda=0\)</span> a translation of <span class="math inline">\(U\)</span> by a prime-field multiple of <span class="math inline">\(V\)</span> leaves the relation unchanged. The original row belongs to <span class="math inline">\((U)\)</span> in the first case and to <span class="math inline">\((U,V)\)</span> in the second. In the third, write <span class="math inline">\(c_h=1\)</span>, <span class="math inline">\(c_i=a_i\)</span> for <span class="math inline">\(i\le s\)</span>, and the other <span class="math inline">\(c_i=0\)</span>. As <span class="math inline">\(\sum c_i=0\)</span>, putting <span class="math inline">\(b_j=-\sum_{i\le j}c_i\)</span> gives the polynomial identity
+<span class="math display">\[F=\sum_{j=0}^{h-1} b_j V^{Q-p^{j+1}}G^{p^j}.\]</span>
+It follows by telescoping, including at <span class="math inline">\(V=0\)</span>. A zero <span class="math inline">\(G\)</span> in the polynomial ring would give <span class="math inline">\(U/V\in\mathbf F_p\)</span>; with <span class="math inline">\(V\)</span> absent from <span class="math inline">\(U\)</span> this contradicts <span class="math inline">\(F\ne0\)</span>.</p>
+<p>Here are the recognition details. Enumerate <span class="math inline">\(Q=p^h\)</span> dividing <span class="math inline">\(D\)</span>, set <span class="math inline">\(d=D/Q\)</span>, and try <span class="math inline">\(s&lt;h\)</span> satisfying the gap. Let <span class="math inline">\(W\)</span> be the sum of terms of <span class="math inline">\(F\)</span> whose exponent vectors are divisible coordinatewise by <span class="math inline">\(Q\)</span>, with those vectors divided by <span class="math inline">\(Q\)</span>. A lower block contributes exponents <span class="math inline">\(Qv+p^i(u-v)\)</span>, with <span class="math inline">\(V=x^v\)</span> and <span class="math inline">\(x^u\)</span> in <span class="math inline">\(U\)</span>. Since <span class="math inline">\(dp^s&lt;Q\)</span>, only <span class="math inline">\(u=v\)</span> contributes to <span class="math inline">\(W\)</span> from such a block. If <span class="math inline">\(c_v\)</span> is the coefficient at <span class="math inline">\(V\)</span> in <span class="math inline">\(U\)</span>, then
+<span class="math display">\[W=U+\big((\lambda-1)c_v+\beta\big)V.\]</span>
+When <span class="math inline">\(\beta=0\)</span>, <span class="math inline">\(\lambda\ne0\)</span> and <span class="math inline">\(V\)</span> is in <span class="math inline">\(W\)</span>, try its finitely many monomials and every nonzero <span class="math inline">\(\lambda\)</span>, dividing the selected coefficient by <span class="math inline">\(\lambda\)</span>. When <span class="math inline">\(V\)</span> is absent, <span class="math inline">\(U=W\)</span>; reject <span class="math inline">\(U=0\)</span>. If <span class="math inline">\(F=U^Q\)</span>, the first class already has a proposal with <span class="math inline">\(\lambda=1\)</span> and <span class="math inline">\(V\)</span> any term monomial. Otherwise select an exponent <span class="math inline">\(\gamma\)</span> of <span class="math inline">\(F-U^Q\)</span>. Write <span class="math inline">\(q=p^s\)</span>, <span class="math inline">\(M=Q-q\)</span>. A surviving term comes from at least one lower block and
+<span class="math display">\[\gamma=Mv+(q-p^i)v+p^iu,\qquad |(q-p^i)v+p^iu|=qd\le M.\]</span>
+Thus <span class="math inline">\(v=\lfloor\gamma/M\rfloor\)</span> or this vector minus a coordinate unit. Keep the nonnegative candidates of weight <span class="math inline">\(d\)</span>. When <span class="math inline">\(\lambda=0\)</span>, <span class="math inline">\(\beta\ne0\)</span>, the normalized <span class="math inline">\(W=U+\beta V\)</span> has disjoint supports: try each term as the last one. When <span class="math inline">\(\lambda=\beta=0\)</span>, <span class="math inline">\(U=W\)</span> and <span class="math inline">\(V\)</span> is absent. Now <span class="math inline">\(F-U^Q\)</span> cannot vanish: the rational function <span class="math inline">\(U/V\)</span> would satisfy the nonzero polynomial <span class="math inline">\(\sum a_i t^{p^i}\)</span>, with <span class="math inline">\(\sum a_i=-1\)</span>, and hence belong to <span class="math inline">\(\mathbf F_p\)</span>, contradicting normalization. The same carry test recovers the candidates.</p>
+<p>For each proposal the <span class="math inline">\(a_i\)</span> enter only linearly. Equate the coefficients of <span class="math inline">\(F-U^Q-\beta V^Q\)</span> with those of <span class="math inline">\(\sum a_i V^{Q-p^i}U^{p^i}\)</span>, add <span class="math inline">\(\sum a_i=\lambda-1\)</span>, solve and verify the polynomial identity. Each column has at most as many terms as <span class="math inline">\(F\)</span>, and <span class="math inline">\(h\le\log_p D\)</span>. No coefficient vectors of exponential size are enumerated. Sort the passing candidates by output degree and the fixed tie order. The first two relation steps never increase total support across their outputs. The third step at most doubles it. None introduces a new variable.</p>
+<p>For the full iteration give each input term one token. Assign distinct parent tokens to the output terms of a support-nonincreasing step, across both outputs if the row splits. In a doubling step give a token at most two children. If <span class="math inline">\(z=\log_p D\)</span>, that step takes <span class="math inline">\(D=dQ\)</span> to <span class="math inline">\(pd\)</span>, where <span class="math inline">\(Q\ge d+1\)</span> and <span class="math inline">\(Q\ge p^2\)</span>. Hence <span class="math inline">\(z&#39;&lt;1+z/2\)</span> and <span class="math inline">\(z&#39;\le z-1\)</span>. If a lineage has <span class="math inline">\(k\ge2\)</span> doublings and starts at <span class="math inline">\(z_0\)</span>, its last output has log-degree at least one. Just before the last two doublings its log-degree is at least three, but after <span class="math inline">\(k-2\)</span> doublings it is at most <span class="math inline">\(2+(z_0-2)/2^{k-2}\)</span>. Thus the number of descendants in an antichain per initial token is at most <span class="math inline">\(2^k\le4\max(1,z_0)\)</span>. The bound includes terminal leaves. With <span class="math inline">\(T\)</span> original terms and maximum degree <span class="math inline">\(D_0\)</span> this bounds simultaneous support by <span class="math inline">\(4T\max(1,\log_p D_0)\)</span>. Each non-coordinate step decreases degree by at least a fraction <span class="math inline">\(1/(v+2)\)</span> on every row lineage, so its depth is <span class="math inline">\(O((v+2)(1+\log D_0))\)</span>. The number of such steps is bounded by depth times the number of terminal tokens, because each successful step has an output token. A full coordinate division costs one batch per row between non-coordinate steps. All bounds concern exponents and actual term counts; none assumes the row vanishes on <span class="math inline">\(X\)</span>. A constant can therefore be rejected within the same polynomial bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-prop-saturation-linear-prefix"><h3>493.4 Proposition (Constructing a centre from linear equations)</h3><div class="stmt"><p>If <span class="math inline">\(\dim K_1=c-1\)</span> and a bounded-excess regular sequence as in Theorem <a href="#thm-saturation-discovery" data-reference-type="ref" data-reference="thm-saturation-discovery">[thm-saturation-discovery]</a> exists after finite extension in <span class="math inline">\(K\)</span>, one can deterministically construct a prime-field regular tuple of bounded excess and a good centre over an explicit extension, both in polynomial sparse-bit time.</p></div><details class="proof"><summary>Proof</summary><p>The displayed degree-one inputs span <span class="math inline">\(K_1\)</span>. Gaussian elimination
+gives independent forms <span class="math inline">\(L_1,\ldots,L_{c-1}\)</span> over <span class="math inline">\(\mathbf F_p\)</span>.
+Put
+<span class="math display">\[P=(L_1,\ldots,L_{c-1}),\qquad W=V(P)\subset\mathbb A^{N+1},
+ \qquad \delta=N-c+2,\qquad D=\delta+E.\]</span>
+Some displayed input of degree at most <span class="math inline">\(D\)</span> lies outside <span class="math inline">\(P\)</span>.
+Indeed a regular <span class="math inline">\(c\)</span>-sequence cannot be contained in the
+height-<span class="math inline">\((c-1)\)</span> ideal <span class="math inline">\(P\)</span>. Choose one of its members outside
+<span class="math inline">\(P\)</span>. Its degree is at most <span class="math inline">\(N+1+E-(c-1)=D\)</span>, because the
+other <span class="math inline">\(c-1\)</span> degrees are positive. Its homogeneous expression in
+the inputs uses only <span class="math inline">\(u_i\)</span> of degree at most <span class="math inline">\(D\)</span>, and at least
+one of these must lie outside <span class="math inline">\(P\)</span>. The argument remains valid after
+scalar extension, since membership in <span class="math inline">\(P\)</span> commutes with it.</p>
+<p>We find such an input without expanding its restriction to <span class="math inline">\(W\)</span>.
+Row reduction selects <span class="math inline">\(c-1\)</span> pivot coordinates and expresses them
+as linear forms <span class="math inline">\(M_1(y),\ldots,M_{c-1}(y)\)</span> in the remaining
+<span class="math inline">\(\delta\)</span> coordinates <span class="math inline">\(y\)</span>. Each restricted input monomial is
+of the form
+<span class="math display">\[a y^\alpha\prod_{j=1}^{c-1}M_j(y)^{b_j}.\]</span>
+For an input of degree at most <span class="math inline">\(D\)</span>, this is a semidiagonal circuit
+with at most <span class="math inline">\(c-1\)</span> noncoordinate linear powers per product gate
+and formal degree at most <span class="math inline">\(D\)</span>. Its top fan-in is at most the
+original term count. The deterministic identity test of Saha, Saptharishi and Saxena
+<span class="citation" data-cites="sat-sss"></span> applies in every characteristic and
+also permits affine linear factors. Scan these low-degree inputs and
+select one with nonzero restriction, denoted <span class="math inline">\(f\)</span>.</p>
+<p>The source’s small-characteristic algorithm has polynomial bit cost
+in the present setting. For <span class="math inline">\(k=\mathbf F_p[T]/(\mu)\)</span> of degree <span class="math inline">\(h\)</span>,
+its lift uses
+<span class="math inline">\((\mathbb Z/p^{B+1}\mathbb Z)[T]/(\widetilde\mu)\)</span>, with
+<span class="math inline">\(\widetilde\mu\)</span> the monic coefficientwise integer lift and
+<span class="math inline">\(B\)</span> polynomial in the numerical degrees and number of variables.
+Its elements have <span class="math inline">\(h\)</span> coefficients of <span class="math inline">\(O(B\log p)\)</span> bits;
+arithmetic and inversion of elements nonzero modulo <span class="math inline">\(p\)</span> are
+polynomial-time operations. The module-pruning algorithm keeps
+polynomially many coefficient rows. Since <span class="math inline">\(c-1\)</span> is fixed, the
+resulting semidiagonal test is polynomial in the sparse size, <span class="math inline">\(D\)</span>,
+and <span class="math inline">\(h\)</span>. No unrestricted-degree input is submitted to this test.</p>
+<p>The tuple <span class="math inline">\(L_1,\ldots,L_{c-1},f\)</span> is regular, since <span class="math inline">\(S/P\)</span>
+is a polynomial domain and the image of <span class="math inline">\(f\)</span> is nonzero. Its degree
+<span class="math inline">\(d=\deg f\)</span> satisfies <span class="math inline">\(\delta\leq d\leq\delta+E\)</span>.
+For the lower bound, write the tuple in terms of anticanonical regular
+generators of <span class="math inline">\(I_X\)</span>. Wiebe’s identity makes the coefficient
+determinant nonzero; its degree is <span class="math inline">\((c-1)+d-(N+1)=d-\delta\)</span>,
+which cannot be negative. Thus this tuple has excess
+<span class="math inline">\(e=d-\delta\leq E\)</span>.</p>
+<p>Construct <span class="math inline">\(k/\mathbf F_p\)</span> with <span class="math inline">\(|k|&gt;\max(D,E+1)\)</span>, taking the least suitable
+power of <span class="math inline">\(p\)</span>. Its cardinality is at most <span class="math inline">\(p(D+1)\)</span>, so exhaustive
+irreducible construction has polynomial cost at fixed <span class="math inline">\(p\)</span>.
+Find <span class="math inline">\(a\in W(k)\)</span> with <span class="math inline">\(f(a)\ne0\)</span> by specializing the free
+coordinates one at a time. At each stage try <span class="math inline">\(D+1\)</span> distinct field
+values and retain one leaving a nonzero semidiagonal polynomial.
+At most <span class="math inline">\(D\)</span> choices can annihilate the current nonzero polynomial:
+any one nonzero coefficient, viewed as a polynomial in the coordinate
+being specialized, has degree at most <span class="math inline">\(D\)</span>. Partial specialization
+keeps the monomial factor and at most <span class="math inline">\(c-1\)</span> affine linear powers,
+so the same identity test applies. This needs at most
+<span class="math inline">\(\delta(D+1)\)</span> tests. Homogeneity and <span class="math inline">\(f(a)\ne0\)</span> imply <span class="math inline">\(a\ne0\)</span>.</p>
+<p>Choose vectors <span class="math inline">\(v_1,\ldots,v_{c-1}\)</span> over <span class="math inline">\(\mathbf F_p\)</span> with
+<span class="math inline">\(L_i(v_j)=\delta_{ij}\)</span>, using linear algebra, and let
+<span class="math display">\[U=[v_1\ \cdots\ v_{c-1}\ a].\]</span>
+Its columns are independent. The restrictions of the first <span class="math inline">\(c-1\)</span>
+equations are <span class="math inline">\(L_i(Uz)=z_i\)</span>. At their common zero the last is
+<span class="math inline">\(f(a)z_c^d\)</span>, which has no nonzero zero. Hence <span class="math inline">\(U\)</span> is a good
+centre, constructed deterministically.</p>
+<p>Adjoin the <span class="math inline">\(L_i\)</span> to the input list, without changing its ideal,
+and apply Proposition <a href="#prop-saturation-grid" data-reference-type="ref" data-reference="prop-saturation-grid">[prop-saturation-grid]</a> to this tuple and
+centre. The tuple is defined over <span class="math inline">\(\mathbf F_p\)</span>, so normalization descends
+the recovered colon line to <span class="math inline">\(\mathbf F_p\)</span>, even though the centre uses
+<span class="math inline">\(k\)</span>. The original sparse forms suffice for the Cartier calculation.
+All candidate degrees are numerically <span class="math inline">\(O(N+E)\)</span>; all other inputs
+are used only by binary powering in polynomial-dimensional fibre
+algebras. The preceding bounds prove deterministic polynomial bit cost.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0492/index.html#e-vol-iii-a-motives-prop-saturation-grid">492.10</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+<section class="unit" id="e-vol-iii-a-motives-cor-saturation-safe-linear"><h3>493.5 Corollary (A deterministic processed linear prefix)</h3><div class="stmt"><p>Under the hypotheses of Theorem <a href="#thm-saturation-certified" data-reference-type="ref" data-reference="thm-saturation-certified">[thm-saturation-certified]</a>,
+if <span class="math inline">\(c\ge2\)</span> and <span class="math inline">\(\dim(K^\circ)_1=c-1\)</span>, the scalar is computable
+deterministically in polynomial bit time.</p></div><details class="proof"><summary>Proof</summary><p>Enumerate the same possible protected-coordinate sets. On each branch
+whose degree-one part has dimension <span class="math inline">\(c-1\)</span>, run the bounded-loop
+centre construction of Proposition <a href="#prop-saturation-linear-prefix" data-reference-type="ref" data-reference="prop-saturation-linear-prefix">[prop-saturation-linear-prefix]</a>, testing
+its exact centre certificate and returning failure if any required
+step fails. The true branch has a regular bounded-excess tuple and
+succeeds. Its degree-one fibre grid certifies every safe coordinate.
+All certificates from other branches remain sound by the preceding
+proof. Reprocessing with their union therefore gives <span class="math inline">\(K^\circ\)</span>.
+Apply the deterministic linear-prefix algorithm to that list. Each
+stage has a fixed polynomial bound even on a branch failing its
+promises; only verified centres and coordinate certificates are used.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../0493/index.html#e-vol-iii-a-motives-prop-saturation-linear-prefix">493.4</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li></ul></details></section>
+</main>
+<footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
+statements and proofs as the runs wrote them; no human has checked them. Dedicated to the public domain under CC0 1.0.</footer>
+</body></html>
