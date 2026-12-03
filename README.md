@@ -11,10 +11,13 @@ and proof (or, where his statement is false as written, a counterexample). Their
 
 Site: https://kokunoyumeto.github.io/results-library/
 
-This is the first version, assembled by script from the project's results index. A cleanup by GPT-6 Astra (OpenAI),
-ChatGPT Pro mode, area by area, follows: self-contained statements, consistent notation, merged duplicates, a short
-introduction per chapter. Permanent tags, as in the Stacks project, come with that version; until then the chapter and
-unit numbers can change.
+A script assembled the library from the project's results index. A cleanup by GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+goes through it area by area: a title and a short introduction per chapter, statements made to read alone with the
+mathematics unchanged, duplicates merged, non-results removed, faults noted and hypotheses that a later theorem proves
+removed with the theorem named. Each cleaned chapter says so at its head, and every result's check events list what
+was done with it; the first returns (anabelian geometry whole; parts of algebraic geometry, zeros of L-functions,
+homotopy and p-adic cohomology) are in since 3 December 2026. The chapter and result numbers are fixed as of that day:
+a renamed or moved chapter keeps its number, and new chapters and results get the next ones.
 
 No human has checked these results. Papers of interest on their own are posted on Hexagon (https://hexagonmath.org).
 
