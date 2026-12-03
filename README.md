@@ -19,6 +19,11 @@ was done with it; the first returns (anabelian geometry whole; parts of algebrai
 homotopy and p-adic cohomology) are in since 3 December 2026. The chapter and result numbers are fixed as of that day:
 a renamed or moved chapter keeps its number, and new chapters and results get the next ones.
 
+The same results in the format of the Stacks project, as LaTeX chapters that build with the Stacks project's own
+preamble and as PDFs, are in [`stack/`](stack/) (its README lists every chapter) and in the releases named `stack-...`
+of this repository: Part I stands beside the chapters of the Stacks project, Part II holds every other result by area.
+(Until 3 December 2026 that stack had a repository of its own.)
+
 No human has checked these results. Papers of interest on their own are posted on Hexagon (https://hexagonmath.org).
 
 The text is AI-produced; to the extent that any rights exist in it, they are dedicated to the public domain under CC0 1.0
