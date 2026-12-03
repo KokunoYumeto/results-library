@@ -24,6 +24,10 @@ preamble and as PDFs, are in [`stack/`](stack/) (its README lists every chapter)
 of this repository: Part I stands beside the chapters of the Stacks project, Part II holds every other result by area.
 (Until 3 December 2026 that stack had a repository of its own.)
 
+The raw index the library is built from (71,234 entries with their links, 162,615 check records, questions, objects and
+to-dos, as of 30 November 2026, including known and outside results that the library leaves out) is in [`index/`](index/)
+with its tables in the release `pile-20261130T1415Z`. (Until 3 December 2026 it had a repository of its own.)
+
 No human has checked these results. Papers of interest on their own are posted on Hexagon (https://hexagonmath.org).
 
 The text is AI-produced; to the extent that any rights exist in it, they are dedicated to the public domain under CC0 1.0
