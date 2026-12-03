@@ -1,51 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Theta | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<title>A supplied Lean certificate for the eighteen-gate theta lower bound | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
 <script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
 <body><header class="top"><a class="home" href="../../index.html">Results library</a>
 <nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-complexity/index.html">Complexity theory</a> › <a href="../../p/q-area-boolean-complexity/index.html">Boolean and computational complexity</a></nav>
 <main data-pagefind-body>
-<h2>Chapter 697. Theta</h2>
+<h2>Chapter 697. A supplied Lean certificate for the eighteen-gate theta lower bound</h2>
+<p class="intro">Result 697.1 contains the supplied Lean development ruling out a seventeen-gate circuit for a labelled twelve-input theta graph. Its mathematical conclusion is the lower-bound part of 690.5, while its proof object is retained as a distinct certificate record. The development proves the cover-from-terminal-groups step and invokes two imported project modules. The source reports kernel checking on 26 November 2026, but the imported modules, fixed commits, and BUILD.md are not included here; this cleanup reads the code without claiming a fresh kernel run.</p>
 <p class="meta">Area: <a href="../../p/q-area-boolean-complexity/index.html">Boolean and computational complexity</a>. 1 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-26.</p>
+<p class="meta">Edited in the library cleanup by GPT-6 Astra (ChatGPT Pro mode), primary reviewer; effort not exposed; RESLIB_CLEAN_10_COMPLEXITY run 2026-12-03, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
 
-<section class="unit" id="e-closing-up-pvsnp-theta-formal17"><h3>697.1 Computation</h3><div class="stmt"><p>theorem not_hasCircuitSize_seventeen : ¬ HasCircuitSize 12 thetaF 17 := by
-intro candidate
-obtain ⟨gs,out,least,bound⟩ := exists_least 12 thetaF 17 nonconstant candidate
-have outValid : out &lt; 12 + gs.length := by
-by_contra! after
-obtain ⟨x,y,different⟩ := least.ncv nonconstant
-exact different ((vl_beyond gs x out after).trans (vl_beyond gs y out after).symm)
-let embedding : Fin (12 + gs.length) ↪ Nat := ⟨Fin.val, fun _ _ h =&gt; Fin.ext h⟩
-let branches := (circuitBranchWires (n := 12) gs).map embedding
-have six : 6 ≤ branches.card := by
-simpa only [branches,Finset.card_map] using least_six_branches least
-have used := least_wire_used least nonconstant depends restrictions_nonconstant
-have doubles (w : Nat) (member : w ∈ branches) :
-∃ p q, p ≠ q ∧ Reads gs p w ∧ Reads gs q w := by
-obtain ⟨i,branched,same⟩ := Finset.mem_map.mp member
-have readers := branch_slots_of_read_edges (in_circuit_branches.mp branched)
-exact (show i.val = w from same) ▸ readers
-have budget := branching_budget least.hcl outValid used branches doubles
-have noNot : ∀ g ∈ gs, g.op ≠ GateOp.not := by
-intro g hg hop
-have positive := one_not_gate_positive ⟨g,hg,hop⟩
-omega
-let C : Circuit := ⟨gs,out⟩
-have mono : Monotone2 C := by
-intro g hg
-obtain ⟨hop,hinputs⟩ := (clean_nok 12 gs least.hcl g hg).1
-refine ⟨?_,hinputs⟩
-simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hop ⊢
-rcases hop with h | h | h
-· exact Or.inl h
-· exact Or.inr h
-· exact (noNot g hg h).elim
-have computes (x : Vertex → Bool) : C.eval (List.ofFn x) = thetaF x := least.hev x
-have lower := positive_lower C mono computes
-change 18 ≤ gs.length at lower
-omega</p></div><details class="proof"><summary>Proof</summary><p>import PEqualNP.Outside.L_meta_1549
+<section class="unit" id="e-closing-up-pvsnp-theta-formal17"><h3>697.1 Computation (Supplied formal certificate excluding seventeen theta gates)</h3><p class="fault"><strong>Found in the cleanup.</strong> The imported Lean modules, pinned build instructions, toolchain version, and BUILD.md cited by the proof header are absent from this package. The source’s historical kernel-check report is preserved but cannot be independently rerun from these attachments alone.</p><div class="stmt"><p>Let G have vertices <span class="math inline">\(0,\ldots,11\)</span> and hub-to-hub paths <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((0,2,3,4,5,6,1)\)</span> and <span class="math inline">\((0,7,8,9,10,11,1)\)</span>. Let <span class="math inline">\(\theta F(x)\)</span> be the disjunction of <span class="math inline">\(x_ux_v\)</span> over these thirteen edges. No circuit with binary AND/OR and unary NOT gates, arbitrary sharing, and all gates charged once computes this Boolean function using at most seventeen gates. Equivalently, the supplied Lean theorem states <span class="math inline">\(\neg\,\texttt{HasCircuitSize}\;12\;\theta F\;17\)</span>, with no additional unproved circuit-size bound among its hypotheses.</p></div><details class="proof"><summary>Proof</summary><p>import PEqualNP.Outside.L_meta_1549
 import PEqualNP.Outside.L_meta_615</p>
 <p>/-
 Original contribution, 26 November 2026. The two imported proofs are cited
@@ -314,7 +281,7 @@ have lower := positive_lower C mono computes
 change 18 ≤ gs.length at lower
 omega</p>
 <p>#print axioms not_hasCircuitSize_seventeen
-#print axioms cover_from_groups</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-26.</p><p class="links" data-pagefind-ignore>Rests on <a href="../../c/0690/index.html#e-theta-circuit-size-lem-cover">690.13</a>, <a href="../../c/0690/index.html#e-theta-circuit-size-prop-positive">690.17</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Literal HasCircuitSize12thetaF17 exclusion; exact returned source rebuilt; all proof dependencies accounted for.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Separate root invocation of the exact returned literal proof, in the pinned environment.)</li></ul></details></section>
+#print axioms cover_from_groups</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-26.</p><p class="links" data-pagefind-ignore>Rests on <a href="../../c/0690/index.html#e-theta-circuit-size-lem-cover">690.13</a>, <a href="../../c/0690/index.html#e-theta-circuit-size-prop-positive">690.17</a>; Uses <a href="../../c/0690/index.html#e-theta-circuit-size-cor-18">690.5</a>, <a href="../../c/0690/index.html#e-theta-circuit-size-lem-cover">690.13</a>, <a href="../../c/0690/index.html#e-theta-circuit-size-prop-positive">690.17</a>, PEqualNP.Outside.L_meta_1549 (imported source module, not included), PEqualNP.Outside.L_meta_615 (imported source module, not included).</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Literal HasCircuitSize12thetaF17 exclusion; exact returned source rebuilt; all proof dependencies accounted for.)</li><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Separate root invocation of the exact returned literal proof, in the pinned environment.)</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
 
 </main>
 <footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
