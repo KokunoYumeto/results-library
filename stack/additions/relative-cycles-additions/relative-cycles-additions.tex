@@ -1,0 +1,685 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Relative Cycles}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{relative-cycles-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 18 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
+\label{section-an-effective-one-prime-criterion-for-wei-1}
+
+\noindent
+Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+
+\begin{theorem}[Polynomial discriminant forcing]
+\label{theorem-thm-forcing}
+Let \(S\) be a connected unitary Shimura component parametrizing polarized abelian varieties of Weil type for \(K=\mathbf Q(i)\) or \(\mathbf Q(\sqrt{-3})\), of dimension \(m=2n\in\{4,8\}\) and signature \((n,n)\), with the specified labelled integral action and level. A relative-Weyl point is a special point whose Mumford--Tate torus has Galois action containing the full Weyl group \(S_m\) on the roots of the adjoint unitary group. Write \(L_x\) for that torus's splitting field and \(d_{L_x}=|\operatorname{disc}L_x|\).
+
+Here the fibres \(A\) are polarized abelian varieties of dimension \(2n\) with a labelled action of an imaginary quadratic field \(K\) of signature \((n,n)\). Their Weil plane \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational two-dimensional subspace whose complexification is the sum of the two extreme exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). A detector is an effective irreducible codimension-\(n\) cycle whose class has nonzero projection to this plane; \(\delta_W(x)\) is the least polarization degree of such a cycle on the fibre at \(x\), and \(\mathcal D_D\) is the locus where \(\delta_W\leq D\).
+
+The symbol \(H_D\) denotes the stipulated upper bound for the sum of the positive rounded Baily--Borel degrees of the geometric components of the reduced detector locus; the degree is taken in the integral ample Baily--Borel normalization used by the discriminant estimate.
+
+The notation \(\operatorname{QRH}(\delta;L)\) means that the Dedekind zeta function of \(L\) has no zero in \(\operatorname{Re}s>1-\delta\).
+
+For the fixed Hecke and Galois estimates, put \(d=[F:\mathbf Q]\), \(s=\dim S\), \(q=2^{s-1}\), \(b=(k_1d+3f)q\), \(C=(c_Bd)^q/C_*\) and \(a_0=b/\delta\), and define \(u=2\log C+2+2a_0\log(2\sigma a_0/e)\) and
+\[\mathcal B_{S,F,\delta}(H)=CH^q[\sigma(u+2q\log H)]^{a_0}.\]
+Here \(c_B\) is the fixed Bézout/Hecke constant, \(C_*>0\) is the orbit lower-bound constant, \(k_1,f\) are the Hecke exponents, \(\sigma\) is the fixed split-prime threshold constant, and \(\mu>0\) is the discriminant exponent in those estimates.
+
+Assume the normalized adjoint level and the effective Hecke and Galois
+inputs in Section~[sec:polynomial-threshold]. Let \(x\) be a
+relative-Weyl special point and let \(L_x\) be the splitting field of
+its Mumford--Tate torus. Let \(0<\delta\leq1/2\). If
+\begin{equation}
+ \delta_W(x)\leq D,\qquad
+ |\operatorname{disc}L_x|>
+ \mathcal B_{S^{\rm ad},F,\delta}(H_D)^{1/\mu},
+\end{equation}
+then \(\mathcal D_D=S\) and the Weil classes of every complex fibre
+are algebraic. The constants \(\mu\) and \(\mathcal B\) are given in
+[eq:fixed-field-threshold]; for fixed datum, level, field and
+\(\delta\), the latter is a constant times \(H_D^{2^{s-1}}\) times a
+fixed power of a linear polynomial in \(\log H_D\), where \(s=\dim S\).
+Cureton--Thorner supplies \(\delta=1/32\), and Hu supplies \(\delta=1/8\),
+subject to their respective analytic theorems. This implication
+does not use a Galois-orbit bound in an endomorphism discriminant.
+\end{theorem}
+
+
+\begin{proof}
+Corollary~\ref{lemma-cor-polynomial-detector} applies to the adjoint image
+of the fine family. Lemma~[lem:balanced-splitting-field]
+identifies the splitting fields used in the two statements.
+Lemma~[lem:projector] then extracts the entire Weil plane.
+\end{proof}
+
+\begin{theorem}[A flat detector spreads to every fibre]
+\label{theorem-thm-flat}
+Here the fibres \(A\) are polarized abelian varieties of dimension \(2n\) with a labelled action of an imaginary quadratic field \(K\) of signature \((n,n)\). Their Weil plane \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational two-dimensional subspace whose complexification is the sum of the two extreme exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). A detector is an effective irreducible codimension-\(n\) cycle whose class has nonzero projection to this plane; \(\delta_W(x)\) is the least polarization degree of such a cycle on the fibre at \(x\), and \(\mathcal D_D\) is the locus where \(\delta_W\leq D\).
+
+Let \(\mathcal S\) be integral and noetherian, and let a polarized abelian scheme
+with its labelled quadratic action be defined over \(\mathcal S\).
+Fix a prime \(\ell\) invertible there and a projective cycle
+parameter space \(\mathcal{H}_D\to\mathcal S\) with universal
+classes. If \(h\in\mathcal{H}_D\) is a geometric detector point
+and this morphism is flat at \(h\), then every geometric fibre has
+a detector of degree at most \(D\). In particular this holds on
+every complex fibre. The point \(h\) may have positive characteristic.
+\end{theorem}
+
+
+\noindent
+This is a special case of Lemma \ref{morphisms-lemma-fppf-open}.
+
+\begin{proof}
+The nonzero locus of the projected universal cycle section is
+open and closed in \(\mathcal{H}_D\), by the same argument as
+Lemma~\ref{lemma-lem-closed}. Denote it by \(\mathcal{H}_D^W\).
+It is proper over \(\mathcal S\). A morphism of finite presentation
+which is flat at a point is open on a neighbourhood in its flat
+locus. Therefore the image of \(\mathcal{H}_D^W\) contains a
+nonempty open subset of \(\mathcal S\). Its proper image is closed.
+Because \(\mathcal S\) is integral, that image is all of
+\(\mathcal S\). In every fibre a detecting effective cycle has
+an irreducible detecting component of no larger degree.
+\end{proof}
+
+\begin{lemma}[Closed detector loci and fields of components]
+\label{lemma-lem-closed}
+Here the fibres \(A\) are polarized abelian varieties of dimension \(2n\) with a labelled action of an imaginary quadratic field \(K\) of signature \((n,n)\). Their Weil plane \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational two-dimensional subspace whose complexification is the sum of the two extreme exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). A detector is an effective irreducible codimension-\(n\) cycle whose class has nonzero projection to this plane; \(\delta_W(x)\) is the least polarization degree of such a cycle on the fibre at \(x\), and \(\mathcal D_D\) is the locus where \(\delta_W\leq D\).
+
+Work in a family over a number field \(F\), with its polarization and labelled action defined over \(F\).
+
+The symbol \(H_D\) denotes the stipulated upper bound for the sum of the positive rounded Baily--Borel degrees of the geometric components of the reduced detector locus; the degree is taken in the integral ample Baily--Borel normalization used by the discriminant estimate.
+
+The locus \(\mathcal D_D\) is closed and defined over \(F\). With that total-degree bound, every geometric component is
+defined over an extension of \(F\) of degree at most \(H_D\).
+\end{lemma}
+
+
+\begin{proof}
+Use the finite union of products of the full projective Hilbert
+schemes for the finitely many Hilbert polynomials of integral
+subvarieties of bounded degree. Include all their flat limits, and
+allow repetition to represent multiplicities. Boundedness of their Hilbert polynomials is
+[SGA6, Expos\'e~XIII, Corollary~6.11, pp.~658--660];
+projectivity is [FGA, Expos\'e~221, Theorem~3.2, p.~260]. One uses a fixed very ample multiple of the
+polarization and translates its degrees back to \(\theta\).
+The top-dimensional fundamental cycles in the universal flat
+families give sections of the pulled-back lisse cohomology sheaf;
+trace and smooth proper duality give this construction and its
+base-change compatibility, as in [SGA45, Cycle, \S2.3].
+
+Apply \(e_W\) to the universal section. On a connected parameter
+component its value is either everywhere zero or everywhere
+nonzero. Hence the nonzero locus is open and closed, and is
+proper over \(S\). Its image is closed. If an effective cycle detects, at least one of its irreducible
+components detects and has no larger degree. Conversely every
+irreducible detector occurs in the parameter space. Thus this
+image is exactly \(\mathcal D_D\). The action, projector
+and class construction are defined over \(F\), which proves
+descent of the nonzero locus and its image.
+
+The Galois group permutes the geometric components, whose number
+is at most \(H_D\). The stabilizer of a component has index at most
+\(H_D\). Galois descent of its defining ideal over the fixed field
+of that stabilizer gives the asserted field of definition.
+\end{proof}
+
+\begin{proposition}[Maximal-special-subvariety detector forcing]
+\label{proposition-prop-general-forcing}
+Let \(S\) be a connected unitary Shimura component parametrizing polarized abelian varieties of Weil type for \(K=\mathbf Q(i)\) or \(\mathbf Q(\sqrt{-3})\), of dimension \(m=2n\in\{4,8\}\) and signature \((n,n)\), with the specified labelled integral action and level. A relative-Weyl point is a special point whose Mumford--Tate torus has Galois action containing the full Weyl group \(S_m\) on the roots of the adjoint unitary group. Write \(L_x\) for that torus's splitting field and \(d_{L_x}=|\operatorname{disc}L_x|\).
+
+Here the fibres \(A\) are polarized abelian varieties of dimension \(2n\) with a labelled action of an imaginary quadratic field \(K\) of signature \((n,n)\). Their Weil plane \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational two-dimensional subspace whose complexification is the sum of the two extreme exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). A detector is an effective irreducible codimension-\(n\) cycle whose class has nonzero projection to this plane; \(\delta_W(x)\) is the least polarization degree of such a cycle on the fibre at \(x\), and \(\mathcal D_D\) is the locus where \(\delta_W\leq D\).
+
+The symbol \(H_D\) denotes the stipulated upper bound for the sum of the positive rounded Baily--Borel degrees of the geometric components of the reduced detector locus; the degree is taken in the integral ample Baily--Borel normalization used by the discriminant estimate.
+
+Here \(F\) is a field of definition of the connected component and \(c_S(\delta,H,d)\) denotes the explicit discriminant bound in Jaswal's effective maximal-special-subvariety theorem for subvarieties of degree at most \(H\) over a field of degree at most \(d\).
+
+Assume Jaswal's effective maximal-special-subvariety theorem, and
+let \(x\) be a relative-Weyl special point. Write \(L_x^{\rm ad}\) for
+the splitting field of its adjoint Mumford--Tate torus. Let \(0<\delta\leq1/2\), using the chapter's zero-free parameter range.
+If
+\[\delta_W(x)\leq D,\qquad
+ |\operatorname{disc}L_x^{\rm ad}|
+   >c_S(\delta,H_D,[F:\mathbf Q]H_D),\]
+then \(\mathcal D_D=S\), and the Weil classes of every complex fibre
+are algebraic. Cureton--Thorner gives the indicated implication
+with \(\delta=1/32\); Hu gives it with \(\delta=1/8\), subject to their
+respective analytic theorems. No additional endomorphism-discriminant orbit bound is
+needed for this implication.
+\end{proposition}
+
+
+\begin{proof}
+Suppose \(\mathcal D_D\ne S\), and choose a geometric component
+\(Z\) containing \(x\). By Lemma~\ref{lemma-lem-closed}, its degree is at
+most \(H_D\) and it is defined over a number field of degree at
+most \([F:\mathbf Q]H_D\). Lemma~[lem:weyl] shows that \(\{x\}\)
+is a maximal special subvariety contained in \(Z\). Jaswal's
+Theorem~1.1(ii) applies, including when \(\dim Z=0\), to the
+connected center of the image of its Mumford--Tate group in the
+adjoint group. For a special point this is its adjoint torus.
+It gives
+\[|\operatorname{disc}L_x^{\rm ad}|\leq
+ c_S(\delta,H_D,[F:\mathbf Q]H_D),\]
+contrary to the assumed discriminant inequality. Thus \(\mathcal D_D=S\).
+Lemma~[lem:projector] gives algebraicity of each Weil plane.
+\end{proof}
+
+\begin{lemma}[A detector forcing criterion on the fine component]
+\label{lemma-cor-polynomial-detector}
+Let \(S\) be a connected unitary Shimura component parametrizing polarized abelian varieties of Weil type for \(K=\mathbf Q(i)\) or \(\mathbf Q(\sqrt{-3})\), of dimension \(m=2n\in\{4,8\}\) and signature \((n,n)\), with the specified labelled integral action and level. A relative-Weyl point is a special point whose Mumford--Tate torus has Galois action containing the full Weyl group \(S_m\) on the roots of the adjoint unitary group. Write \(L_x\) for that torus's splitting field and \(d_{L_x}=|\operatorname{disc}L_x|\).
+
+Here the fibres \(A\) are polarized abelian varieties of dimension \(2n\) with a labelled action of an imaginary quadratic field \(K\) of signature \((n,n)\). Their Weil plane \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational two-dimensional subspace whose complexification is the sum of the two extreme exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). A detector is an effective irreducible codimension-\(n\) cycle whose class has nonzero projection to this plane; \(\delta_W(x)\) is the least polarization degree of such a cycle on the fibre at \(x\), and \(\mathcal D_D\) is the locus where \(\delta_W\leq D\).
+
+The notation \(\operatorname{QRH}(\delta;L)\) means that the Dedekind zeta function of \(L\) has no zero in \(\operatorname{Re}s>1-\delta\).
+
+For the fixed Hecke and Galois estimates, put \(d=[F:\mathbf Q]\), \(s=\dim S\), \(q=2^{s-1}\), \(b=(k_1d+3f)q\), \(C=(c_Bd)^q/C_*\) and \(a_0=b/\delta\), and define \(u=2\log C+2+2a_0\log(2\sigma a_0/e)\) and
+\[\mathcal B_{S,F,\delta}(H)=CH^q[\sigma(u+2q\log H)]^{a_0}.\]
+Here \(c_B\) is the fixed Bézout/Hecke constant, \(C_*>0\) is the orbit lower-bound constant, \(k_1,f\) are the Hecke exponents, \(\sigma\) is the fixed split-prime threshold constant, and \(\mu>0\) is the discriminant exponent in those estimates.
+
+Here \(S_0\) is the fine component and \(S\) its canonical adjoint component under the fixed finite map; \(H(D)\) bounds the total degree in the Baily--Borel normalization compatible with that map.
+
+Assume the hypotheses of Theorem~[thm:fixed-field-bound] at the
+adjoint level. Let \(\mathcal D_D\subset S_0\) be the closed
+\(F\)-locus of fibres admitting an effective detector of degree at
+most \(D\). Suppose that its total Baily--Borel degree is at most
+\(H(D)\). For \(0<\delta\leq1/2\), if a relative-Weyl point \(x\in\mathcal D_D\) satisfies
+\[d_{L_x}>\mathcal B_{S,F,\delta}(H(D))^{1/\mu},\]
+then \(\mathcal D_D=S_0\).
+\end{lemma}
+
+
+\begin{proof}
+If \(\mathcal D_D\) were proper, its adjoint image would be a proper
+closed \(F\)-locus of total degree at most \(H(D)\). The image of \(x\)
+is relative Weyl with the same adjoint torus. Theorem
+[thm:fixed-field-bound] would give the opposite discriminant
+inequality.
+\end{proof}
+
+\begin{lemma}[Equations for relative Chow forms with degree bounds]
+\label{lemma-lem-explicit-relative-chow}
+\emph{In its source, before it:} In this section \(N_\theta\) denotes the dimension of theta projective space; it is unrelated to the splitting-field degree \(N=2g!\). Fix \(r\geq2\) and \(d\geq1\), and set \[\begin{aligned} c_d&=\binom{N_\theta+d}{d}^{r+1},& \ell_d&=(N_\theta+1)^d,& h_d&=(r+1)d,\\ t_d&=\ell_d(h_d-1)+1,& b_d&=\binom{\ell_d+t_d-1}{t_d}. \end{aligned}\]
+
+Use the theta projective presentation of the polarized abelian family \(X_y\subset\mathbf P^{N_\theta}\) from this construction, and let \(r\) be the cycle dimension and \(d\) its degree in that presentation. Put
+\[c_d=\binom{N_\theta+d}{d}^{r+1},\quad \ell_d=(N_\theta+1)^d,\quad h_d=(r+1)d,\quad
+ t_d=\ell_d(h_d-1)+1,\quad b_d=\binom{\ell_d+t_d-1}{t_d}.\]
+The parameter \(y\) denotes the theta-base coordinates; the source fibre equations \(f_a(x,y)\) have parameter degree at most two and fibre degree at most \(h_d\), as used in the proof.
+
+In the projective space \(\mathbf P^{c_d-1}\) of polynomials
+\(F(u_0,\ldots,u_r)\) of degree \(d\) in each of the \(r+1\) blocks of
+\(N_\theta+1\) variables, the pairs \((F,y)\) for which \(F\) is the Chow form of
+an effective \(r\)-cycle of degree \(d\) supported on \(X_y\) form a closed
+set defined by bihomogeneous equations of bidegrees at most
+\((b_d,2b_d)\).
+\end{lemma}
+
+
+\begin{proof}
+We spell out a characterization of Chow forms used in
+[GuerraPirola2009, \S5.2, pp.~16--17]. For each choice of
+\(u_1,\ldots,u_r\), require the existence of points
+\(x_1,\ldots,x_d\in\mathbf P^{N_\theta}\) with the following properties:
+
+\begin{enumerate}
+\item
+  the polynomials \(F(u_0,u_1,\ldots,u_r)\) and
+  \(\prod_{j=1}^{d}u_0(x_j)\) are proportional as polynomials in \(u_0\);
+\item
+  \(f_a(x_j,y)=0\) for every \(a,j\);
+\item
+  \(u_i(x_j)=0\) for all \(1\leq i\leq r\) and \(1\leq j\leq d\);
+\item
+  \(F(v_0,\ldots,v_r)=0\) whenever all the \(v_i\) pass through
+  one of the points \(x_j\).
+\end{enumerate}
+
+Here proportionality is expressed by the \(2\) by \(2\) minors of the
+two coefficient vectors. This permits the first polynomial to be
+zero. The second is nonzero because each \(x_j\) is a projective
+point. Points may repeat.
+
+For clarity, this characterization includes nonreduced effective
+cycles. For a Chow form, the conditions hold for general
+\(u_1,\ldots,u_r\) by taking the intersection cycle with those
+hyperplanes. They hold for all choices because the incidence
+conditions are closed and the points \(x_j\) range over a projective
+space. Conversely, define \(V_F\) to be the set of points \(x\) such
+that \(F\) vanishes on every \((r+1)\)-tuple of hyperplanes through \(x\).
+This is closed. It has dimension at most \(r\): otherwise every
+\((r+1)\)-tuple of hyperplanes would meet \(V_F\), forcing \(F=0\).
+The asserted factorization for general \(u_1,\ldots,u_r\) shows that
+\(V_F\) has an \(r\)-dimensional component. Each such component has
+its Chow form as an irreducible factor of \(F\). For general
+\(u_1,\ldots,u_r\), every zero of \(F\) in the variable \(u_0\) comes
+from one of their intersection points with these components.
+Consequently every factor of \(F\) that depends on \(u_0\) is one of
+these Chow forms, with a positive multiplicity. Their total degree
+in \(u_0\) is \(d\), so their degrees already exhaust degree \(d\) in
+every block. There is no remaining factor depending only on
+\(u_1,\ldots,u_r\). The conditions \(f_a(x_j,y)=0\) for general
+linear sections imply that every component of the resulting cycle
+is contained in \(X_y\). This proves the characterization.
+
+We now bound its equations. For an alternating matrix \(A\), the
+covector \(x^tA\) passes through \(x\), and every covector through a
+nonzero \(x\) has this form. Expanding
+\[F(x^tA_0,\ldots,x^tA_r)\]
+in the entries of the alternating matrices gives polynomials
+\(q_\alpha(F,x)\) that are linear in the coefficients of \(F\) and
+homogeneous of degree \(h_d\) in \(x\). The fourth condition is
+\(q_\alpha(F,x_j)=0\) for all \(\alpha,j\).
+
+All four sets of incidence equations are homogeneous in each
+\(x_j\), of degree at most \(h_d\). Multiply each by all monomials
+needed to give it multidegree \((h_d,\ldots,h_d)\) in the \(d\)
+point blocks. This does not change their zero set on
+\((\mathbf P^{N_\theta})^d\). Embed that product by Segre in
+\(\mathbf P^{\ell_d-1}\). A polynomial of multidegree
+\((h_d,\ldots,h_d)\) is the restriction of a degree-\(h_d\)
+polynomial in Segre coordinates. Adjoin the quadratic Segre
+relations, multiplied by all monomials of degree \(h_d-2\).
+We have obtained a finite collection of homogeneous polynomials
+\(G_a\) of common degree \(h_d\geq3\) in \(\ell_d\) variables. Their
+coefficients are multihomogeneous in the remaining variables.
+Each \(G_a\) has degree at most one in \(F\) and at most two in \(y\).
+The incidence projection over \((F,y,u_1,\ldots,u_r)\) is nonempty
+exactly when the \(G_a\) have a common projective zero.
+
+Let \(A=\mathbf C[z_1,\ldots,z_{\ell_d}]\) and
+\(J=(G_a)\). The degree-\(t_d\) Macaulay matrix is the matrix of
+\[\bigoplus_a A_{t_d-h_d}\longrightarrow A_{t_d},\qquad
+ (P_a)_a\longmapsto\sum_aP_aG_a.\]
+It has \(b_d\) rows. The common projective zero set is empty if and
+only if this matrix has rank \(b_d\). One direction is immediate.
+For the other, when there is no projective zero, choose
+\(\ell_d\) sufficiently general linear combinations of the \(G_a\).
+Successively avoiding the finitely many projective components
+of the preceding intersection makes their common affine zero
+set the origin. They form a homogeneous system of parameters,
+hence a regular sequence in the polynomial ring \(A\).
+The quotient by these combinations has Hilbert series
+\[(1+z+\cdots+z^{h_d-1})^{\ell_d}.\]
+Consequently \(A/J\) vanishes in all degrees at least
+\(t_d=\ell_d(h_d-1)+1\), as required.
+This reasoning also covers specializations at which
+some of the \(G_a\) become zero.
+
+It follows that nonemptiness is expressed by all maximal minors
+of this matrix. Each has degree at most \(b_d\) in \(F\) and at most
+\(2b_d\) in \(y\). Each column has a fixed multidegree in all the
+parameter blocks, so every minor is multihomogeneous. Requiring
+the minors to vanish for every \(u_1,\ldots,u_r\) amounts to
+equating all their coefficients in these variables to zero.
+This operation preserves the two stated degree bounds. The
+resulting equations are exactly the required relative Chow
+equations.
+\end{proof}
+
+\begin{lemma}[One prime at a relative-Weyl point]
+\label{lemma-cor-combined-oneprime}
+Use the fine unitary family and normalized adjoint level of
+Corollary~\ref{lemma-cor-polynomial-detector}. Let \(x\) be a
+relative-Weyl CM point, and choose a number field \(L\) over which
+its polarized fibre and labelled action have a smooth projective
+model over \(\mathcal O_L[1/b]\). Fix \(D\), compute a flatness
+certificate \(a_{x,D}\) for its degree-\(D\) cycle parameter space,
+and suppose
+\[|\operatorname{disc}L_x|>
+ \mathcal B_{S,F,\delta}(H(D))^{1/\mu}.\]
+Retain the effective Hecke inputs of that corollary and the range \(0<\delta\leq1/2\); the splitting-field zero-free premise is supplied by the CM theorem cited in the check record.
+If one good place \(v\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  ba_{x,D}\) admits a geometric detector
+of degree at most \(D\), then every complex fibre of the family
+has a detector of degree at most \(D\).
+Here \(S_0\) is the fine unitary moduli component carrying the abelian family, \(S\) its adjoint Shimura component, \(\pi_{\mathrm{ad}}:S_0\to S\) the finite adjoint map, and \(F\) the fixed field of definition; \(m\) is the abelian dimension, \(L_x\) is the splitting field of the Mumford--Tate torus at \(x\), and \(d_L=|\operatorname{disc}L|\). A detector is an effective middle-dimensional cycle whose projection to the two-dimensional Weil-class space is nonzero. The closed detector locus \(\mathcal D_D\) parametrizes fibres with such a cycle of degree at most \(D\), \(H(D)\) bounds its total Baily--Borel degree, \(\mu\) is the Galois-orbit discriminant exponent, and \(\mathcal B_{S,F,\delta}\) is the fixed-field degree threshold of the stated effective Hecke construction. The certificate \(a_{x,D}\) kills chart-ring torsion in the cycle parameter space, so localization away from \(ba_{x,D}\) permits the fixed-fibre lifting test.
+\end{lemma}
+
+
+\begin{proof}
+Theorem~[thm:arithmetic] lifts the detector to the fixed
+characteristic-zero fibre at \(x\). The splitting-field identity
+in Lemma~[lem:balanced-splitting-field] identifies \(L_x\) with
+the adjoint field in Corollary~\ref{lemma-cor-polynomial-detector}.
+That corollary makes the closed detector locus the entire base.
+\end{proof}
+
+\begin{lemma}[A stronger detector gate]
+\label{lemma-cor-hybrid-detector}
+\emph{In its source, before it:} Throughout this subsection the abelian dimension is \(m\in\{4,8\}\), the unitary signature is \((m/2,m/2)\), and \[N=2m!,\qquad s=m^2/4,\qquad q=2^{s-1},\qquad \nu=\frac1{mN},\qquad \mu=\frac1{16m(m-1)N(N-1)}.\] Use the fine component \(S_0\), adjoint component \(S\), finite \(F\)-morphism \(\pi_{\rm ad}:S_0\to S\) and fibre bound \(h_f\) of Proposition~[prop:ea-fine-normalization].
+
+Assume the total-degree certificate and detector hypotheses of
+Corollary~\ref{lemma-cor-polynomial-detector}, together with the normalized level and effective Hecke inputs of Theorem~[thm:hybrid-point-orbit], and let \(0<\delta\leq1/2\).
+In that corollary the splitting-discriminant threshold may be
+replaced by
+\begin{equation}
+ \min\left\{
+ \mathcal B_{S,F,\delta}(H(D))^{1/\mu},\,
+ \bigl(e\mathcal X(H(D))\log\mathcal X(H(D))\bigr)^{mN/2}
+ \right\}.
+\end{equation}
+Alternatively a witness with centre-order discriminant greater
+than [eq:hybrid-centre-threshold], evaluated at \(H(D)\),
+forces the same conclusion. The fine-orbit upper bound
+\(h_f\mathcal J(H(D))\) can replace \(U(H(D))\) in
+Corollary~\ref{lemma-cor-centre-forcing} under these hypotheses.
+Here \(S_0\) is the fine unitary moduli component carrying the abelian family, \(S\) its adjoint Shimura component, \(\pi_{\mathrm{ad}}:S_0\to S\) the finite adjoint map, and \(F\) the fixed field of definition; \(m\) is the abelian dimension, \(L_x\) is the splitting field of the Mumford--Tate torus at \(x\), and \(d_L=|\operatorname{disc}L|\). A detector is an effective middle-dimensional cycle whose projection to the two-dimensional Weil-class space is nonzero. The closed locus \(\mathcal D_D\subset S_0\) consists of fibres with a detector of degree at most \(D\), and its total Baily--Borel degree is bounded by the certificate \(H(D)\). The witness is a full relative-Weyl CM point of this locus, \(N=2m!\), \(\mathcal B\) is the fixed-field threshold, and \(\mathcal X(H)\) defined by source equation [eq:hybrid-X] is the combined threshold. The conclusion is \(\mathcal D_D=S_0\), so every complex fibre has a detector of the same degree bound; the center-discriminant alternative uses \((e\mathcal X(H(D))\log\mathcal X(H(D)))^{2m}\).
+\end{lemma}
+
+
+\begin{proof}
+If the detector locus were proper, its total degree would be at
+most \(H(D)\). Theorem~[thm:fixed-field-bound] and Corollary
+[cor:hybrid-log-centre] would then impose both thresholds in
+[eq:hybrid-detector-gate], contradicting the strict witness
+inequality. The centre-discriminant and orbit formulations follow
+from the same two results.
+\end{proof}
+
+\begin{lemma}[Detector forcing from a center discriminant]
+\label{lemma-cor-centre-forcing}
+Assume in addition the Siegel orbit lower bound in
+Proposition~[prop:orbit-transfer], with constant \(c_g\).
+A relative-Weyl detector of degree at most \(D\) at a point \(x\)
+with
+\[D_x>\left(\frac{[F:\mathbf Q]U(H_D)}{c_g}\right)^{4g}\]
+forces \(\mathcal D_D=S_0\).
+Here \(S_0\) is the fine unitary moduli component carrying the abelian family, \(S\) its adjoint Shimura component, \(\pi_{\mathrm{ad}}:S_0\to S\) the finite adjoint map, and \(F\) the fixed field of definition; \(m\) is the abelian dimension, \(L_x\) is the splitting field of the Mumford--Tate torus at \(x\), and \(d_L=|\operatorname{disc}L|\). A detector is an effective middle-dimensional cycle whose projection to the two-dimensional Weil-class space is nonzero. Here \(D_x=|\operatorname{disc}Z(\operatorname{End}_{\overline{\mathbb Q}}A_x)|\), \(g\) is the abelian dimension, \(H_D\) bounds the total Baily--Borel degree of the closed detector locus \(\mathcal D_D\), and \(U(H)\) is the explicit upper-orbit function of 191.41. The conclusion means that every complex fibre has a degree-at-most-\(D\) detector. The estimate in 191.36 supplies a concrete admissible lower-bound constant \(c_g=c_{g,\delta}\).
+\end{lemma}
+
+
+\begin{proof}
+The lower bound would make the orbit strictly larger than
+\(U(H_D)\), contradicting Proposition~[prop:orbit-upper]
+if the detector image were proper.
+\end{proof}
+
+\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
+\label{section-hodge-conjecture-weil-classes-mumford-s--2}
+
+\begin{proposition}[R42: constructing an exhaustive bounded parameter space]
+\label{proposition-prop-r42}
+Let \(X\hookrightarrow\mathbb P^n_S\) be a projective scheme given by
+equations, where \(S\) is the spectrum of an explicitly presented number
+field, finite field, or localization of a number ring. Suppose the
+embedding line bundle is \(H^{\otimes m}\), for an ample integral line
+bundle \(H\) and a known positive integer \(m\). Given \(D\geq0\), one can
+construct the projective schemes \(Q_D\) and \(H_D=Q_D\times_S Q_D\) of
+B01, their universal families, and their degree labels, so that every
+geometric effective integral surface cycle of \(H\)-degree at most \(D\)
+occurs in \(Q_D\). The construction is uniform in the residue
+characteristic and includes the top-dimensional cycles of all boundary
+fibers.
+\end{proposition}
+
+
+\begin{proof}
+For \(D=0\), take \(Q_0=S\) with its zero cycle. Assume \(D\geq1\), and put
+\[E=m^2D,\qquad R=\left(\frac{E(E+1)}2\right)^2.\]
+If \(Y\subset\mathbb P^n_{\bar k}\) is an integral surface of embedding
+degree \(e\leq E\), its homogeneous coordinate ring is reduced and
+equidimensional of Krull dimension three, with arithmetic degree \(e\).
+Hoa's regularity theorem, valid over any field, gives
+\[\operatorname{reg}I_Y
+ \leq\left(\frac{e(e-1)}2+e\right)^{2^{3-2}}
+ =\left(\frac{e(e+1)}2\right)^2\leq R
+ \qquad\text{[HoaRegularity, Theorem 0.2, author PDF p.~2]}.\]
+The dimension in this theorem is the dimension of the homogeneous
+coordinate ring, not the projective dimension of \(Y\).
+
+Let \(P_Y\) be the Hilbert polynomial. Since
+\(\operatorname{reg}(\bar k[x_0,\ldots,x_n]/I_Y)\leq R-1\), the
+Hilbert function agrees with \(P_Y\) in every degree at least \(R\).
+Consequently its quadratic polynomial is determined by three integers
+\[P_Y(R+j)=h_Y(R+j),\qquad
+ 0\leq h_Y(R+j)\leq\binom{n+R+j}{n},\qquad j=0,1,2.\]
+Enumerate every triple in these finite intervals and interpolate the
+corresponding polynomial. Retain the quadratic polynomials whose
+leading coefficient is \(e/2\) for an integer \(1\leq e\leq E\) such
+that \(e/m^2\) is a positive integer at most \(D\). Every desired integral
+support's Hilbert polynomial appears. Extraneous polynomials do no
+harm: a polynomial which is not admissible gives an empty Hilbert
+scheme, and every nonempty Hilbert scheme in the retained list still
+has surface fibers of the recorded leading degree. Admissibility and
+the Gotzmann construction are effective.
+
+For each polynomial \(P\) in this finite list, construct
+\(\operatorname{Hilb}^P(X/S)\) and its universal closed subscheme.
+Over a field, this is precisely the algorithm of
+Poonen--Testa--van Luijk, Lemma~8.23
+[PoonenTestaVanLuijk, author PDF p.~15]. Over the indicated
+arithmetic base, use the same integral Grassmannian equations:
+Haiman--Sturmfels work over an arbitrary commutative ground ring, and
+their Lemma~4.1, Proposition~4.2 and equations~(18)--(20) construct the
+classical Hilbert scheme from the computable Gotzmann number
+[HaimanSturmfels, \S4, author PDF pp.~19--21].
+Their Theorem~4.4 gives an alternative single-Grassmannian equation
+system. Incidence with the explicitly given \(X\) is imposed by requiring
+its homogeneous ideal generators, multiplied to a sufficiently large
+degree, to belong to the universal ideal subspace. These are finite
+linear incidence equations in the Grassmannian charts. The universal
+subscheme is obtained from that universal ideal. Thus both equations
+and a finite affine cover can be computed, including over the number
+ring.
+
+Write \(\delta(P)=e(P)/m^2\). Form the finite disjoint union of products
+\[Q_D=\coprod_{\substack{0\leq q\leq D,\ 1\leq n_i\leq D\\
+                        P_i\text{ in the finite list},\
+                        \sum_i n_i\delta(P_i)\leq D}}
+       \prod_{i=1}^q\operatorname{Hilb}^{P_i}(X/S),\]
+where the empty product supplies the zero cycle. Every effective cycle
+\(\sum_i n_i[Y_i]\) of degree at most \(D\) occurs, because every
+irreducible support has positive integral \(H\)-degree. Conversely,
+every geometric point of this displayed scheme yields the weighted
+sum of the top-dimensional fundamental cycles of its universal
+fibers, with degree \(\sum_i n_i\delta(P_i)\leq D\).
+Its fibers may have embedded or lower-dimensional components; the
+top-dimensional cycle and its degree remain valid, exactly as in B01.
+Taking the product gives \(H_D\). All lists, products, degree labels,
+and universal families have therefore been constructed by finite
+operations.
+\end{proof}
+
+\begin{proposition}[B01: bounded effective pairs]
+\label{proposition-b01}
+For each integer \(D\geq0\) there is a projective finite-type \(U\)-scheme \(H_D\)
+whose geometric points parameterize pairs of effective codimension-\(r\)
+cycles of \(L\)-degrees at most \(D\), and every such pair occurs. For each
+\(N\geq1\), the class condition
+\[\operatorname{cl}_\ell(Z^+-Z^-)=Nt_\ell\]
+defines an open-and-closed subscheme \(H_{N,D}(t_\ell)\) of \(H_D\). In particular,
+this subscheme is projective over \(U\).
+\end{proposition}
+
+
+\begin{proof}
+The Hilbert polynomials of reduced integral \(d\)-dimensional subschemes of
+geometric fibers having \(L\)-degree at most \(D\) form a finite set
+\(\mathcal P_D\). This is the boundedness assertion for reduced equidimensional
+subschemes of bounded degree in Grothendieck's FGA, Bourbaki Exposé~221,
+Lemma~2.4. Each \(\operatorname{Hilb}^{P}(X/U)\) is projective over \(U\) by
+Theorem~3.2 of the same exposé. If \(P\) is computed with \(L^m\), let
+\(\delta(P)\) be \(d!\) times its leading coefficient divided by \(m^d\).
+
+An effective cycle of degree at most \(D\) has the form
+\(\sum_{i=1}^q n_i[Y_i]\), with \(q\leq D\), \(1\leq n_i\leq D\), and
+\(\sum_i n_i\deg_L(Y_i)\leq D\). Let \(Q_D\) be the finite disjoint union of
+products
+\[\prod_{i=1}^q\operatorname{Hilb}^{P_i}(X/U)
+ \quad\text{with}\quad
+ \sum_{i=1}^q n_i\delta(P_i)\leq D,\]
+over all such finite lists of polynomials and multiplicities. Include the
+empty product \(U\) for the zero cycle. Set \(H_D=Q_D\times_U Q_D\). A finite
+disjoint union and a finite product of projective \(U\)-schemes are projective.
+
+The universal subschemes on the Hilbert factors are flat over their parameter
+schemes. At an arbitrary boundary point their fibers need not be reduced or
+pure, but their Hilbert polynomial still has top degree \(d\). Their
+top-dimensional fundamental cycles are effective and have degree
+\(\delta(P_i)\). Lower-dimensional and embedded components do not affect that
+cycle or its leading Hilbert coefficient. Thus every point of \(H_D\) gives a
+valid pair of cycles with the claimed degree bounds, and every desired pair
+occurs by choosing its reduced integral supports.
+
+The relative cycle-class construction supplies sections of the pullback of
+\(\mathcal V_\ell\) for these flat universal cycles. The precise source is
+SGA~\(4\frac12\), \emph{La classe de cohomologie associée à un cycle},
+\S{}\S{}2.3.1--2.3.3, Lemma~2.3.7 and Theorem~2.3.8. The hypothesis is fiber
+dimension at most \(d\), not purity of every fiber. The more general
+construction uses a weight of finite Tor dimension over the base; the
+structure sheaf of a flat universal subscheme qualifies. Smoothness is
+required of the ambient \(X\) over the parameter scheme, which is preserved
+by base change, rather than of the parameter scheme itself. Arbitrary
+base-change compatibility identifies the stalk with the ordinary cycle
+class of the fiber's top-dimensional fundamental cycle. Consequently
+singular and nonflat parameter schemes over \(U\) cause no difficulty.
+
+Subtract the negative universal class and \(N\) times the pullback of
+\(t_\ell\). The resulting global section \(\Delta\) of a lisse \(\mathbb Q_\ell\)-sheaf
+vanishes at one geometric point of a connected component if and only if it
+vanishes on that component. This follows from the fundamental-group
+description of a lisse sheaf; equivalently, use an integral lattice and
+reduce modulo every \(\ell^a\). A noetherian scheme has finitely many connected
+components, each open and closed. The zero condition is therefore an
+open-and-closed union of these components, giving \(H_{N,D}(t_\ell)\).
+\end{proof}
+
+\section{The Hodge conjecture for abelian varieties as a uniform bound over finite fields}
+\label{section-the-hodge-conjecture-for-abelian-varieti-3}
+
+\begin{lemma}[Cycle parameter spaces]
+\label{lemma-lem-parameters}
+Let \(T\) be noetherian and let \(f:X\to T\) be smooth and projective of relative dimension \(g\), with a relatively ample line bundle of class \(\theta\). Fix \(0\leq d\leq g\) and \(D\geq1\). There is a projective \(T\)-scheme \(H_D\) whose geometric points give all pairs of effective integral \(d\)-cycles of \(\theta\)-degree at most \(D\). Each universal pair has cycle classes which, for \(\ell\) invertible on the base, are sections of the pullback of \(R^{2g-2d}f_*\mathbf Q_\ell(g-d)\). These sections commute with base change. The corresponding assertion holds in Betti cohomology over \(\mathbf C\). The assertion also holds for a polarized abelian scheme without a chosen line bundle representing its polarization.
+\end{lemma}
+
+
+\begin{proof}
+A sufficiently high fixed power of the relatively ample line bundle is relatively very ample. In the abelian case the polarization morphism \(\lambda:\mathcal A\to\mathcal A^\vee\) and the normalized Poincaré bundle give, by pullback under \((1,\lambda)\), a relatively ample line bundle of class \(2\theta\); one uses a fixed very ample power of this bundle instead. The choice changes the degree bound by one fixed factor and has no effect on the argument.
+
+By SGA~6, XIII, Definition~6.9 and Corollary~6.11 [SGA6], the Hilbert polynomials of integral \(d\)-dimensional subvarieties of bounded degree belong to a finite set. An effective cycle of \(\theta\)-degree at most \(D\) contains at most \(D\) integral components counted with their multiplicities, since every nonzero integral subvariety has positive integer degree. Enumerate all tuples of these finitely many polynomials for which the sum of the leading degrees is at most \(D\) in the \(\theta\) normalization. Include the empty tuple for the zero cycle.
+
+For each pair of tuples take the corresponding fibre product of relative Hilbert schemes. Their finite disjoint union is projective over \(T\) by FGA, Exposé~221, Theorem~3.2 and its specialization to the Hilbert functor [FGA]. At any point take the top-dimensional fundamental cycles of the universal subschemes and add them. All such cycles have the specified degree, including at nonreduced limits, and every effective cycle occurs by using its integral components with repetition. The construction does not claim to parametrize every nonreduced subscheme of bounded degree.
+
+For a universal subscheme \(Z\) flat over its parameter scheme \(H\), its fibres have dimension \(d\). Write \(f_H:X_H\to H\) and \(h:Z\to H\). Restriction followed by trace gives
+\[R^{2d}(f_H)_*\mathbf Q_\ell(d)\longrightarrow
+ R^{2d}h_*\mathbf Q_\ell(d)\xrightarrow{\operatorname{Tr}_h}\mathbf Q_\ell.\]
+The trace exists and commutes with base change by SGA~4, XVIII, Theorem~2.9 [SGA4]. Poincaré duality for the smooth proper map \(f_H\), in XVIII, Theorem~3.2.5, identifies this functional with a section of \(R^{2g-2d}(f_H)_*\mathbf Q_\ell(g-d)\). On every geometric fibre it is the class of the fundamental cycle, with scheme-theoretic multiplicities. Add these sections over the tuple. Their compatibility with algebraic cycle classes is SGA~\(4\frac12\), Cycle, construction~2.3.1, Definition~2.3.2, Lemma~2.3.7 and Theorem~2.3.8 [SGA45]. Comparison on the smooth complex fibres is SGA~4, XI, Theorem~4.4, together with the cycle-class compatibility. This also proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Closed class loci]
+\label{lemma-lem-closed-2}
+Let \(f:X\to S\) be a smooth projective family with a relatively ample class over a connected smooth complex algebraic variety, and let \(t\) be a nonzero global rational cohomology section. For each integer \(C\geq1\), the locus
+\[S_C=\{s\in S(\mathbf C):c_t(s)\leq C\}\]
+is Zariski closed.
+\end{lemma}
+
+
+\begin{proof}
+On the parameter scheme \(H_C\) of Lemma~\ref{lemma-lem-parameters}, and for a fixed \(1\leq M\leq C\), the difference of the two cycle-class sections minus \(Mt\) is a section of the pullback of one fixed \(\mathbf Q_\ell\) local system from \(S\). Comparison on each smooth fibre identifies its vanishing with the required Betti equality. Its zero locus is a union of connected components. There are finitely many such components, and each is algebraic and both open and closed. Thus the zero locus is proper over \(S\), and its image is closed. The union of these images for the finitely many possible \(M\) is precisely \(S_C\).
+\end{proof}
+
+\begin{lemma}[An unrestricted multiplier is automatically bounded]
+\label{lemma-lem-components-multiplier}
+In the setting of Lemma~\ref{lemma-lem-closed-2}, fix \(D\). Among all equations
+\[Mt_s=\operatorname{cl}(Z^+)-\operatorname{cl}(Z^-),\qquad
+ M\in\mathbf Z_{>0},\quad \deg Z^\pm\leq D,\]
+only finitely many values of \(M\) occur, as \(s\) and the cycles vary. In particular the locus defined by a bound on the two numerator degrees alone is Zariski closed, even without a Hodge-type assumption on \(t\).
+\end{lemma}
+
+
+\begin{proof}
+On \(H_D\), let \(\gamma\) be the difference of the universal cycle classes. Both \(\gamma\) and the pullback of \(t\) are flat sections. If \(\gamma=Mt\) at one point of a connected component, the equality holds throughout that component. Two distinct values \(M,M'\) on the same component would give \((M-M')t=0\), contrary to the nonvanishing of the global flat section \(t\). There are finitely many connected components of \(H_D\), so there are finitely many possible multipliers. The desired locus is the image of the union of the components on which one of these equalities holds; this union is proper over \(S\).
+\end{proof}
+
+\begin{proposition}[Uniformity over a complex base]
+\label{proposition-prop-complex}
+In Lemma~\ref{lemma-lem-closed-2}, assume that \(t\) is a Hodge class on every fibre. Algebraicity on every fibre, boundedness of \(c_t\) on all fibres, and boundedness of \(c_t\) on one Zariski-dense set are equivalent.
+\end{proposition}
+
+
+\begin{proof}
+Algebraicity says that \(S(\mathbf C)=\bigcup_{C\geq1}S_C\). Since \(S\) is smooth and connected, it is irreducible. A proper algebraic closed subset has empty interior in its complex manifold. A nonempty relatively compact analytic coordinate ball is a Baire space after passing to a smaller closed ball; it cannot be a countable union of such subsets. Hence some \(S_C\) equals \(S\). Conversely, a closed subset \(S_C\) containing a Zariski-dense subset equals \(S\), and finite \(c_t(s)\) means algebraicity. Boundedness on all fibres implies boundedness on any subset.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-detector-loci}
+In a connected polarized family with a fixed integral quadratic action of signature \((n,n)\), the locus \(\{s:\delta_W(s)\leq D\}\) is Zariski closed. The following are equivalent:
+
+\begin{enumerate}
+\item
+  every Weil class on every fibre is algebraic;
+\item
+  \(\delta_W\) is bounded on every fibre;
+\item
+  \(\delta_W\) is bounded on one Zariski-dense set.
+\end{enumerate}
+
+For a special Weil family these conditions are also equivalent to one uniform detector-degree bound at infinitely many good reductions of every CM fibre, allowing the auxiliary prime and geometric place to vary.
+\end{proposition}
+
+
+\begin{proof}
+On the projective parameter space of effective cycles of degree at most \(D\), the projected universal class \(e_W\gamma\) is a section of the pulled-back Weil local system. Its nonvanishing locus is a union of connected components, hence is also closed and proper over the base. Its image is exactly the stated locus: if an effective sum detects, some irreducible component detects. This proves closedness.
+
+If every Weil class is algebraic, every fibre has a detector. The closed loci therefore cover the complex base; Baire's theorem gives one bound. Conversely, a bound on a dense set gives a bound everywhere by closedness, and Theorem~[thm:extraction] makes every Weil class algebraic. Alternatively, the integral Weil local system has finite monodromy, because it preserves the positive integral form \(B\); after a finite étale cover it has a basis of global rational sections to which Theorem~[thm:family] applies.
+
+For the arithmetic assertion, extend the quadratic endomorphisms over an arithmetic open of each CM fibre. The projector is a rational polynomial in their pullbacks and commutes with specialization. The proof of Proposition~[prop:lift] therefore lifts a bounded-degree special cycle with nonzero projected class to a bounded-degree characteristic-zero detector, at one place outside the finite exceptional set. Nonvanishing is preserved by the specialization isomorphism. In the reverse direction, descend and spread a characteristic-zero detector as in Proposition~[prop:spread]. This gives detectors at all but finitely many good places.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-galois-witness}
+\emph{In its source, before it:} Suppose that \(G^{\rm ad}\) is \(\mathbf Q\)-simple of type \(A\), as for the full signature-\((n,n)\) unitary datum.
+
+Let \(\mathcal D_D=\{s:\delta_W(s)\leq D\}\) and choose any integer \(H(D)\) at least \(\operatorname{tdeg}(\overline{\mathcal D_D})\). Under the preceding hypotheses, a relative-Weyl special point \(x\) satisfying
+\[\delta_W(x)\leq D,\qquad
+ |\operatorname{Gal}(\overline F/F)\cdot x|>B_S(H(D))\]
+forces \(\mathcal D_D=S\). More generally, if \(\mathcal D_D\) is proper, it contains at most \(B_S(H(D))\) relative-Weyl special points.
+\end{proposition}
+
+
+\begin{proof}
+First, the locus \(\mathcal D_D\) descends over the fixed field \(F\), independently of \(D\). Choose one global order endomorphism \(a\) with \(a/\bar a\) not a root of unity. The integral operator \(P(a^*+\bar a^*)\) in the proof of Theorem~[thm:extraction] is defined over \(F\) and detects exactly the Weil projection. On a projective parameter space for effective cycles of degree at most \(D\), apply this operator to the universal class in one fixed \(\ell\)-adic cohomology theory. Its nonzero locus is a finite union of geometric connected components, stable under \(\operatorname{Gal}(\overline F/F)\) because the operator and the class construction are defined over \(F\). This open and closed subscheme descends over \(F\); its proper image is precisely \(\mathcal D_D\). A detecting effective cycle has a detecting irreducible component of no greater degree; conversely that irreducible component itself occurs in the parameter space. This is an equivalence of existence statements, not an assertion that detecting components can never cancel. Thus the entire \(F\)-orbit of \(x\) is contained in \(\mathcal D_D\).
+
+A relative-Weyl special point lies on no proper positive-dimensional special subvariety of \(S\). Its Mumford--Tate torus maps onto the full adjoint Weyl torus [ChaiOort, Remark~5.8]. The group of a special subvariety through the point contains that torus. Its roots are stable under Galois and hence under the full Weyl group. In type \(A\) the roots of each absolute simple factor form one Weyl orbit; \(\mathbf Q\)-simplicity makes Galois transitive on the factors. The subgroup therefore has either no roots, giving a zero-dimensional domain, or all roots, giving the whole connected domain. This is the calculation in [ChaiOort, Lemma~6.3].
+
+The same property holds for Galois conjugates, because Galois conjugates of special subvarieties are special. If \(\mathcal D_D\) were proper, every point in the indicated orbit would therefore be one of its isolated maximal special points. The bound \(B_S(H(D))\) contradicts the assumed orbit size. The same reasoning counts all relative-Weyl points in a proper \(\mathcal D_D\).
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-flat-detector-witness}
+Suppose a geometric point \(h\in H_D\) parametrizes a cycle with nonzero Weil projection, and the morphism \(H_D\to\mathcal S\) is flat at \(h\). Then every complex fibre of the family has a detector of degree at most \(D\). The point \(h\) may have positive characteristic.
+\end{proposition}
+
+
+\noindent
+This is a special case of Lemma \ref{morphisms-lemma-fppf-open}.
+
+\begin{proof}
+Applying the projector to the universal cycle class gives a lisse section on \(H_D\). Its nonzero locus \(H_D^{W}\) is a union of geometric connected components. It is open and closed, descends over the base by Galois invariance, and is proper over \(\mathcal S\). A flat morphism of finite presentation is open near a point where it is flat: restrict to the open flat locus [EGAIV, Theorems~2.4.6 and 11.1.1]. Thus the image of \(H_D^{W}\) contains a nonempty open subset of \(\mathcal S\). Properness makes the image closed, and integrality of \(\mathcal S\) makes that image all of \(\mathcal S\). In each complex fibre, nonzero projection of an effective cycle implies nonzero projection of at least one of its irreducible components, of degree no larger than \(D\).
+\end{proof}
+
+\bibliography{relative-cycles-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

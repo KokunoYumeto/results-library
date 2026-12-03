@@ -1,0 +1,176 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Duality for Schemes}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{duality-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 4 of them, from 3 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 58}
+\label{section-from-grothendieck-s-manuscripts-montpell-1}
+
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Local duality for a finite projective boundary]
+\label{proposition-h0a2-1-65}
+The localization sequence and its global/local duality transpose have the displayed negative twists and Ext indices r\ensuremath{-}i, r\ensuremath{-}i\ensuremath{-}1.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/056.1–12 (questions a–c and diagram) (sketched; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+These are k-linear duals with the completed-stalk topology; no identification of an infinite-dimensional local-cohomology module with its algebraic double dual is used.
+
+Here \(X=\mathbb P^r_k\), \(Z=X-U\) is a finite set of closed points, \(F\) is coherent, and \(E^j=\mathcal Ext^j_X(F,\omega_X)\). Localization gives
+\[\cdots\to H^i_Z(X,F(-m))\xrightarrow{\alpha_i}H^i(X,F(-m))\to H^i(U,F(-m))\to H^{i+1}_Z(X,F(-m))\to\cdots.\]
+Serre duality, the local-to-global Ext spectral sequence and positive Serre vanishing identify the dual of the middle group, for \(m\gg0\), with \(\Gamma(X,E^{r-i}(m))\). Local duality identifies the continuous dual of the supported group with \(\prod_{z\in Z}\widehat E^{r-i}_z(m)\). The transpose of \(\alpha_i\) is the restriction/completion map between these two modules; these are the maps in the manuscript diagram. Local duality is SGA~2 V.2.1; the graded negative-twist criterion is XII.1.4. The completed stalk on the right is finite-dimensional precisely when \(z\) is isolated in \(\operatorname{Supp}E^{r-i}\cup\{z\}\). In that case positive twisting makes global sections onto those finite jets. Conversely a quotient of the finite-dimensional space of global sections is finite-dimensional. Therefore \(\alpha_i\) is injective for large \(m\) exactly under that isolation condition. It is bijective for large \(m\) exactly when \(\operatorname{Supp}E^{r-i}\subset Z\): once the stalks at \(Z\) are isolated, a nonzero residual coherent summand away from \(Z\) has nonzero globally generated sections after large twisting and gives a kernel to the transpose. This checks both arrow directions, without replacing the overwritten word on 58:56.
+
+SGA 2 V.2.1, XII.1.4 and XII.5 provide the duality and finiteness framework.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\section{explicit equations, bounded excess, heights as counting problems}
+\label{section-explicit-equations-bounded-excess-height-2}
+
+\begin{lemma}[The Frobenius adjoint on an arbitrary complete intersection]
+\label{lemma-sci-lem-trace}
+Let \(f_1,\ldots,f_c\) be a homogeneous regular sequence with
+\(d_j=\deg f_j\), let \(\sum_jd_j=N+1+e\) with \(e\geq0\), and
+suppose \(N-c\geq1\).
+The dual of \(H^{N-c}(Y,\mathcal O_Y)\) is naturally \(S_e/J_e\). Under this
+identification the adjoint of Frobenius is
+\[\mathcal C_Y(\bar h)
+ =\overline{\mathcal T\!\left(h(f_1\cdots f_c)^{p-1}\right)}.\]
+If \(J\subseteq I_X\) as above, the line
+\((J:I_X)_e/J_e\) is invariant under this operator, and its eigenvalue
+is the Frobenius scalar \(\alpha\) of \(X\). In particular,
+\[\mathcal T\!\left(q(f_1\cdots f_c)^{p-1}\right)
+       \equiv\alpha q\pmod{J_e}
+ \quad\text{for }q\in(J:I_X)_e\setminus J_e.\]
+This is the trace on a Gorenstein dualizing sheaf; smoothness of \(Y\)
+and a description by regular differential forms are not required.
+\end{lemma}
+
+
+\begin{proof}
+Put \(d_j=\deg f_j\) and \(D=\sum_jd_j\).
+The Koszul resolution and the cohomology of line bundles on
+\(\mathbb P^N\) identify the top coherent group with
+\[\ker\!\left(
+ H^N(\mathbb P^N,\mathcal O(-D))
+ \longrightarrow
+ \bigoplus_jH^N(\mathbb P^N,\mathcal O(-D+d_j))
+ \right).
+ \qquad(\ast)\]
+Indeed the negative line bundles have cohomology only in row \(N\);
+the term \(\mathcal O\) has its separate row-zero class. Since \(N-c\geq1\),
+no higher differential connects that row-zero term to the displayed
+leftmost kernel. The perfect Laurent coefficient pairing identifies
+\(H^N(\mathcal O(-D))^\vee\) with \(S_e\). The dual of the displayed map
+is \((a_j)\mapsto\sum_j f_ja_j\), with
+\(a_j\in S_{e-d_j}\), so the dual of \((\ast)\) is exactly \(S_e/J_e\).
+
+Apply \(p\)th power to the Koszul resolution and compare the resolution
+of \((f_1^p,\ldots,f_c^p)\) with that of \(f\).
+On its last term the comparison multiplies by
+\((f_1\cdots f_c)^{p-1}\). Thus Frobenius on the ambient top
+cohomology is
+\[v\longmapsto (f_1\cdots f_c)^{p-1}v^p,\]
+and restricts to \((\ast)\). Pair a Laurent basis element
+\(x^{-b-\mathbf1}\), \(|b|=e\), with a polynomial \(h\in S_e\).
+The adjoint coefficient at \(x^b\) is the coefficient at
+\(x^{pb+(p-1)\mathbf1}\) in \(h(f_1\cdots f_c)^{p-1}\).
+This is precisely \(\mathcal T\). The resulting polynomial has degree
+\[\frac{e+(p-1)(N+1+e)-(p-1)(N+1)}p=e.\]
+The formula also descends directly modulo \(J_e\): replacing \(h\)
+by \(h+f_j a\) changes the input by
+\(f_j^p a\prod_{k\ne j}f_k^{p-1}\), whose image under \(\mathcal T\)
+is divisible by \(f_j\). This derivation is the Koszul coefficient
+calculation of Proposition~[sp:prop:ci-coefficient], now retaining
+the possible nonzero groups from proper Koszul terms.
+
+For the last assertion, choose \(g\) and \(H\) as in
+Lemma~[sci:lem:annihilator]. The map of Koszul resolutions
+inducing \(\mathcal O_Y\to\mathcal O_X\) has top term multiplication by
+\(\Delta=\det H\). On top ambient cohomology it sends
+\(v\) to \(\Delta v\). Consequently the dual map from
+\(H^n(X,\mathcal O_X)^\vee=\mathbb F_p\) to \(S_e/J_e\) sends \(1\) to
+\(\bar\Delta\). This is nonzero by Wiebe's identity.
+Restriction \(\mathcal O_Y\to\mathcal O_X\) commutes with Frobenius.
+Its dual therefore identifies \(\mathbb F_p\bar\Delta\) as an invariant line
+with eigenvalue \(\alpha\). The ground field is \(\mathbb F_p\), so adjunction
+and rescaling the nonzero generator do not change that scalar.
+\end{proof}
+
+\begin{proposition}[Frobenius splitting]
+\label{proposition-prop-splitting}
+For a smooth geometrically connected projective variety \(X\) over \(\mathbb F_p\) with \(\omega_X\simeq\mathcal O_X\) and \(H^{\dim X}(X,\mathcal O_X)\) a line, nonvanishing of its coherent Frobenius is equivalent to Frobenius splitting. Thus the nonvanishing hardness applies to Frobenius splitting on the same smooth circuit hypersurfaces.
+\end{proposition}
+
+
+\begin{proof}
+Here \(F_X:X\to X\) denotes the absolute Frobenius morphism. A splitting of \(\mathcal O_X\to (F_X)_*\mathcal O_X\) makes its map on top cohomology injective, hence nonzero. Conversely, Serre duality identifies the dual of this map with the map
+\[\operatorname{Hom}((F_X)_*\mathcal O_X,\mathcal O_X)\longrightarrow
+\operatorname{Hom}(\mathcal O_X,\mathcal O_X)\]
+given by composing with \(\mathcal O_X\to (F_X)_*\mathcal O_X\), after choosing a trivialization of \(\omega_X\). The target is \(\mathbb F_p\), since \(X\) is proper and geometrically connected. If coherent Frobenius is nonzero, this map is onto; a homomorphism mapping to \(1\) is a splitting. This is the rank-one form of the criterion in [core-hlyy, Corollary 2.5 and Remark 2.6].
+\end{proof}
+
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
+\label{section-degrees-theta-norms-and-semiregularity-i-3}
+
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{proposition}[The dual conormal criterion for Bloch semiregularity]
+\label{proposition-prop-semireg-dual-gate}
+For a smooth closed immersion \(i:Y\hookrightarrow A\) of a surface in
+an abelian \(g\)-fold, \(g\geq3\), write \(N=N_{Y/A}\) and
+\(W=H^0(A,\Omega_A^1)\). Bloch semiregularity is equivalent to
+surjectivity of
+\[H^1(A,\mathcal O_A)\otimes\bigwedge^3W
+ \longrightarrow H^1(Y,N^\vee\otimes K_Y).\]
+The map is restriction followed by the natural morphism
+\(\bigwedge^3 i^*\Omega_A^1\to N^\vee\otimes K_Y\). Here \(K_Y=\Omega_Y^2\) and \(N_{Y/A}\) is the normal bundle. Bloch semiregularity means injectivity of \(H^1(Y,N_{Y/A})\to H^{g-1}(A,\Omega_A^{g-3})\).
+\end{proposition}
+
+
+\begin{proof}
+Bloch's map is
+\(H^1(Y,N)\to H^{g-1}(A,\Omega_A^{g-3})\).
+Serre duality identifies its dual source with \(H^1(A,\Omega_A^3)\)
+and its dual target with \(H^1(Y,N^\vee\otimes K_Y)\).
+The conormal exact sequence induces the displayed exterior-power
+map, since the quotient \(\Omega_Y^1\) has rank two.
+This is the defining dual map in Buchweitz--Flenner \S{}8.1;
+Proposition~8.2 identifies it with Bloch's map.
+Finally \(\Omega_A^3=\mathcal O_A\otimes\bigwedge^3W\),
+and finite-dimensional duality gives the equivalence.
+\end{proof}
+
+\bibliography{duality-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

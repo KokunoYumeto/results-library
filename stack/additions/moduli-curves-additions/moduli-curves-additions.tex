@@ -1,0 +1,1211 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Moduli of Curves}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{moduli-curves-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 20 of them, from 5 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
+\label{section-grothendieck-s-conformal-surgery-thesis--1}
+
+\begin{theorem}[The four-point groupoid of 67/089]
+\label{theorem-a-fourpoint-groupoid}
+\emph{In its source, before it:} All statements in this subsection that use an octahedron assume that the characteristic is different from~2.
+
+Let \(k\) be algebraically closed of characteristic different from~2.
+For a four-element set \(I\), let \(V(I)\) be its canonical Klein group of
+double transpositions and let \(J(I)=V(I)\setminus\{1\}\).
+Let \(Z(J)\) be the projective line with its three labelled distinct
+points indexed by \(J\), and write \(Z(J)^*\) for the complement of those
+points. There is an equivalence between the groupoid of four-point
+curves \((X,I\hookrightarrow X)\), with bijections of \(I\) allowed, and
+the groupoid of \((I,\zeta)\) with \(\zeta\in Z(J(I))^*\).
+This remains true in characteristic~5. The construction retains
+\(V(I)\) and does not attempt to recover it from a bare six-point set.
+\end{theorem}
+
+
+\begin{proof}
+The double transpositions of four distinct points extend uniquely to
+projective automorphisms. For example, after putting the points at
+\(\infty,0,1,\lambda\), one is \(z\mapsto\lambda/z\); the other two
+are obtained by relabelling. They form \(V(I)\) because the extension
+of a permutation, if it exists, is unique. None fixes one of the four
+points. The quotient \(q:X\to X/V(I)\) has degree~4 and three branch
+points labelled by the three nontrivial stabilizers. In the standard
+model it is \(q(z)=z^2+z^{-2}\), with branch values \(\infty,2,-2\).
+These are distinct precisely under our characteristic hypothesis.
+There is a unique isomorphism of the three-point quotient with
+\(Z(J(I))\). The image of \(I\) is therefore a well-defined point
+\(\zeta\in Z(J(I))^*\).
+
+Here is an inverse that keeps track of all automorphisms. Choose once
+an octahedral model \(X_0(I)\) with its \(V(I)\)-action and quotient
+\(Z(J(I))\). It can be chosen functorially in \(I\): choose a standard
+four-element set \(I_0\), identify its permutation group with the
+normalizer in Proposition~[A:octahedron] by the action on the four
+opposite face pairs, and transport the projective line along
+\(\operatorname{Isom}(I_0,I)\). The permutations of \(I\) act on \(V(I)\)
+by conjugation, so this transport also transports the quotient labels.
+
+The fibre \(F_\zeta=X_0(I)_\zeta\) is a \(V(I)\)-torsor. So is \(I\).
+Let \(T=\operatorname{Isom}_{V(I)}(F_\zeta,I)\), another \(V(I)\)-torsor.
+The contracted product
+\[X=X_0(I)\mathbin{\wedge}_{V(I)}T\]
+is a projective line, with a canonical identification of its fibre at
+\(\zeta\) with \(I\). To verify the inverse property, any two projective
+lines with the prescribed faithful \(V(I)\)-action are equivariantly
+isomorphic by the first paragraph of the proof of
+Proposition~[A:octahedron]. The set of equivariant isomorphisms
+is a torsor under the centralizer, which that proof computed as
+\(V(I)\). Prescribing its restriction to the free four-point fibre
+therefore prescribes exactly the torsor \(T\) above. This proves
+essential surjectivity and full faithfulness, not only a bijection of
+isomorphism classes. Every step is natural under bijections of \(I\).
+In characteristic~5 the same centralizer and normalizer computations
+hold, so the larger stabilizer of the unlabelled six-point set is
+irrelevant.
+\end{proof}
+
+\begin{proposition}[The stack and coarse space in Lead L7]
+\label{proposition-a-unordered-stack}
+\emph{In its source, before it:} All statements in this subsection that use an octahedron assume that the characteristic is different from~2.
+
+Put \(R=\mathbb Z[1/2,i]\), and
+\(U=\operatorname{Spec}R[\lambda,\lambda^{-1},(1-\lambda)^{-1}]\).
+The stack of genus-zero curves with an unordered finite étale
+degree-four divisor is
+\[\mathcal M_{0,[4],R}\simeq[U/\mathfrak S_4],
+ \qquad
+ \mathfrak S_4\longrightarrow\mathfrak S_3
+       =\operatorname{Aut}\{0,1,\infty\}.\]
+The action factors through the displayed quotient and has kernel
+\(V_4\). Its coarse quotient is
+\[\operatorname{Spec}R[j],\qquad
+ j=256\frac{(\lambda^2-\lambda+1)^3}
+                    {\lambda^2(1-\lambda)^2}.\]
+Consequently Lead L7 is correct as a statement about the unordered
+moduli stack, together with its coarse space, but a groupoid of
+unordered four-point curves is not represented by the scheme
+\(\mathbb A^1_R\). The stack description in fact descends to
+\(\mathbb Z\); adjoining \(i\) and inverting~2 are needed only for the
+specified octahedral presentation.
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{stacks-more-morphisms-lemma-moduli-space-finite-affine}.
+
+\begin{proof}
+Ordering the four points is an étale \(\mathfrak S_4\)-torsor. Once
+ordered, the unique coordinate taking the first three to
+\(\infty,0,1\) identifies the fourth with \(\lambda\in U\); this
+identification works in families, since a genus-zero curve with
+three disjoint sections has that unique trivialization. Changing
+the ordering gives the six cross-ratios
+\[\lambda,\quad1-\lambda,\quad1/\lambda,\quad
+ 1/(1-\lambda),\quad(\lambda-1)/\lambda,\quad
+ \lambda/(\lambda-1).\]
+Its kernel on the four labels is the double-transposition group.
+Descent along the ordering torsor proves the stack equivalence,
+including nontrivial conics over the base. In particular its generic
+geometric object has four automorphisms, whereas an object represented
+by a scheme has trivial automorphism group.
+
+Set \(t=j/256\) and \(A=R[\lambda,\lambda^{-1},(1-\lambda)^{-1}]\).
+The expression \(t\) is fixed by both \(\lambda\mapsto1-\lambda\) and
+\(\lambda\mapsto1/\lambda\), which generate the effective action.
+The six displayed cross-ratios are the roots of the monic polynomial
+\[(X^2-X+1)^3-tX^2(1-X)^2.\]
+This identity can be checked by substituting each of the six roots
+in the fraction field, where they are generically distinct.
+It follows that the three generators \(\lambda,\lambda^{-1}\) and
+\((1-\lambda)^{-1}\) are integral over \(R[t]\), hence \(A\) is finite over
+\(R[t]\). Over the fraction field \(K=\mathbb Q(i)\), the rational map
+\(\lambda\mapsto t\) has degree~6, with coprime numerator and
+denominator. The six automorphisms above therefore have fixed field
+\(K(t)\). Every element of \(A^{\mathfrak S_3}\) lies in \(K(t)\) and is
+integral over \(R[t]\). Since \(R\) is a localization of the Gaussian
+integers, \(R[t]\) is integrally closed, so
+\(A^{\mathfrak S_3}=R[t]=R[j]\). This proves the stated quotient over
+\(R\). To pass from the invariant ring to the coarse moduli assertion
+for algebraic-space targets, we apply Alper (2026), Theorem~5.2.3:
+for any finite abstract group acting on an affine scheme,
+\([\operatorname{Spec}A/G]\to\operatorname{Spec}A^G\) is a coarse
+moduli space, with no assumption that \(|G|\) is invertible.
+The downloaded January~5 version and its proof on pp.~177--181
+were opened. In a geometric fibre of odd characteristic the same degree-six
+map is separable: in characteristic~3 its derivative is not zero,
+and elsewhere this follows directly by differentiation. Thus it has
+the required orbit fibres even at the wild prime~3. The groupoid
+construction of Theorem~\ref{theorem-a-fourpoint-groupoid} is compatible with
+these ordered charts and their descent data, giving its claimed
+interpretation.
+\end{proof}
+
+\begin{proposition}[The genuine local statement]
+\label{proposition-a-plumbing}
+\textbf{Status: Known, with the comparison explicitly limited to germs..}~
+For a stable complex curve \(Y\) and a multicurve \(\Gamma\) representing
+its nodes, choose holomorphic coordinates \(z_e,w_e\) near the two
+branches of each node and local parameters \(u\) for the pointed
+normalization. For sufficiently small \(t_e\), the equations
+\(z_ew_e=t_e\) yield local analytic deformation coordinates after the
+appropriate Dehn-twist quotient. Their normal tangent directions are
+canonically the lines \(T_{p_e^+}Y\otimes T_{p_e^-}Y\).
+This does not identify an entire product of punctured tangent lines
+with the global cut-surface moduli.
+\end{proposition}
+
+
+\begin{proof}
+The local coordinate assertion is [HubbardKoch2014, Theorem 9.11 and Theorem
+10.1]. Their Section 8 specifies the plumbing family;
+the theorem is invoked only on the neighbourhood where it applies.
+For the tangent-line identification, replace the coordinates by
+\(z'_e=a_ez_e+O(z_e^2)\) and \(w'_e=b_ew_e+O(w_e^2)\).
+To first order normal to \(t_e=0\), \(t'_e=a_eb_et_e\), while
+\(\partial_{z'_e}\otimes\partial_{w'_e}
+=(a_eb_e)^{-1}\partial_{z_e}\otimes\partial_{w_e}\).
+Thus \(t_e\partial_{z_e}\otimes\partial_{w_e}\) is intrinsic to first
+order. Higher coordinate jets affect finite plumbing, so this
+calculation supplies a normal-line identification, not a canonical
+global inverse. Hubbard--Koch explicitly deny global injectivity of
+their plumbing map immediately after Theorem 9.11. Independently,
+Theorem~[A:04] rules out the global inverse requested in L2.
+\end{proof}
+
+\section{cote 66: numerical, homological and rational equivalence}
+\label{section-cote-66-numerical-homological-and-ration-2}
+
+\begin{proposition}[With explicit distinction: L7 as a stack and as a coarse space]
+\label{proposition-a5-moduli}
+Set \(R={\ensuremath{\mathbb{Z}}}[1/2,i]\) and \(U=\operatorname{Spec}R[\lambda,\lambda^{-1},(\lambda-1)^{-1}]\). The family version of Theorem~[A5-groupoid] gives
+\[\mathcal M_{0,[4],R}\simeq[U/\mathfrak S_4],\]
+where the action factors through \(\mathfrak S_4/V\simeq\mathfrak S_3\) and the usual six anharmonic transformations of \(\lambda\). Its coarse moduli space is \(\mathbf A^1_R\), with coordinate
+\[J=\frac{(\lambda^2-\lambda+1)^3}{\lambda^2(\lambda-1)^2}.\]
+In particular the groupoid theorem does not identify the unordered moduli stack with its coarse space: generic inertia is \(V\).
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{stacks-more-morphisms-lemma-moduli-space-finite-affine}.
+
+\begin{proof}
+An ordered four-pointed genus-zero curve has a unique coordinate sending its first three sections to \(\infty,0,1\); the fourth is \(\lambda\). This proves that the ordered moduli functor is \(U\). Relabelling gives the stated \(\mathfrak S_4\) action, whose kernel is the double-transposition Klein subgroup. Forgetting the ordering is descent along the finite étale torsor of orderings, hence gives the quotient stack. The explicit normalizer and torsor constructions above are defined over \(R\) and commute with this descent. This supplies the family argument that an equivalence on algebraically closed points alone would not supply.
+
+Let \(A=R[\lambda,\lambda^{-1},(\lambda-1)^{-1}]\). The function \(J\) is invariant under \(\lambda\mapsto1-\lambda\) and \(\lambda\mapsto1/\lambda\), so under the full group. The equation
+\[(\lambda^2-\lambda+1)^3-J\lambda^2(\lambda-1)^2=0\]
+is monic in \(\lambda\). Its transformed versions show that \(\lambda^{-1}\) and \((\lambda-1)^{-1}\) are integral over \(R[J]\), and thus \(A\) is finite over \(R[J]\). Over the fraction field of \(R\), the rational function \(J\) has degree six. The six anharmonic transformations are distinct and fix it, so its field is exactly the invariant field. Therefore \(A^{\mathfrak S_3}\) is integral over \(R[J]\) and lies in its fraction field. Since \(R[J]\) is integrally closed, \(A^{\mathfrak S_3}=R[J]\). The finite-group quotient is consequently \(\mathbf A^1_R\). The same degree-six argument works separately over algebraically closed residue fields of characteristics \(3\) and \(5\): the numerator and denominator remain coprime and the six rational transformations remain distinct. Finally, the kernel \(V\) fixes every point of \(U\), giving the asserted generic inertia.
+\end{proof}
+
+\section{Exit categories, boundary links and compactifications of moduli spaces}
+\label{section-exit-categories-boundary-links-and-compa-3}
+
+\noindent
+Results library, Chapter 109. For a complex normal-crossings pair, 109.19 characterizes when its exit paths form an ordinary category through asphericity and a full meridian-lattice test. Result 109.13 gives the sharp depth cutoff for recovering a link’s homotopy groups, while 109.42 identifies the two modular levels needed for mapping class group presentations. The constructions use Fadell and Neuwirth (1962) on configuration fibrations, Harer (1988) on curve complexes, and Jansen (2024) on exit paths for stacks. The distinction between abstract peripheral data and the full system of incidence maps also appears in the anabelian questions of Chapter 104. Stacks background includes Topology, Simplicial Methods, Sheaves on Spaces, Resolution of Surfaces, Moduli of Curves, More on Morphisms, Fundamental Groups of Schemes, Varieties and Weil Cohomology Theories.
+
+\begin{proposition}[The stable five-pointed rational curve]
+\label{proposition-p1e3}
+The ordinary exit category of
+\((\overline{\mathcal M}_{0,5},\partial\overline{\mathcal M}_{0,5})\)
+has \(26\) objects: one open object, ten divisor objects \(d_I\) indexed by
+two-element subsets \(I\subset\{1,\ldots,5\}\), and fifteen node objects
+\(q_{I,J}\) indexed by unordered disjoint pairs of such subsets. Its
+automorphism groups are, respectively,
+\[G_5=\Gamma_{0,5},\qquad F_2,\qquad 1.\]
+Choose a multicurve \(\sigma_s\) representing each stratum, with
+\(\sigma_u=\emptyset\), and let \(\Delta_\sigma\) be the subgroup generated
+by the positive Dehn twists about its components. A complete formula is
+\begin{equation}
+ \Hom(s,t)=
+ \{g\in\Gamma_{0,5}:g\sigma_s\supseteq\sigma_t\}/\Delta_{\sigma_s},
+ \qquad [h]\circ[g]=[hg].
+\end{equation}
+Here the quotient is by right multiplication. In particular,
+\[\Hom(d_I,u)=G_5/\langle T_I\rangle,\qquad
+ \Hom(q_{I,J},u)=G_5/\langle T_{I,q},T_{J,q}\rangle,\]
+where \(T_{I,q},T_{J,q}\) are the two compatible twists in the chosen
+node multicurve \(\sigma_q\). They need not equal the independently
+chosen divisor representatives \(T_I,T_J\); the transporter formula
+includes the required conjugations.
+The arrows from a node to either incident divisor form
+\(F_2/\langle c\rangle\), where \(c\) is that puncture's peripheral loop.
+There are \(30\) node--divisor incidences. All other off-diagonal arrow
+sets are empty.
+\end{proposition}
+
+
+\begin{proof}
+Fixing three marked points at \(0,1,\infty\) identifies the open moduli
+space with \(\operatorname{Conf}_2(\mathbb C\setminus\{0,1\})\).
+Forgetting the second moving point is a locally trivial fibration with
+base \(\mathbb C\setminus\{0,1\}\) and fibre a three-punctured affine line.
+Both are aspherical, and the homotopy exact sequence proves that the
+total space is aspherical. The divisor strata are copies of
+\(\mathcal M_{0,4}\), and the zero-dimensional strata are points.
+The local plumbing equation \(xy=t\) identifies a positive normal
+meridian with the positive Dehn twist about the vanishing curve.
+Twists about disjoint essential curves generate a free abelian group:
+for each curve choose a test curve crossing it and disjoint from the
+other multicurve components; cutting along an annular neighbourhood
+shows that a nonzero power changes its winding number. A product of
+twists acting trivially would therefore have every exponent zero.
+Thus all full normal lattices inject, and the criterion proves that
+the exit category is ordinary.
+
+The augmented Teichmüller description now gives
+[eq:M05-transporter]: a marking identifies the source multicurve
+with a multicurve containing the target one, and changing the marking
+by twists around collapsed source curves has no effect. This is the
+transport-category construction of [Jansen2023, Construction~3.18,
+Corollary~6.6 and Theorem~6.7]. It can also be read directly
+from the normal torus charts and their marking changes. The formula
+specifies the full category, not only its cardinalities. It is
+well-defined: if \(h\) is replaced by \(h\delta_t\), then
+\(g^{-1}\delta_tg\in\Delta_{\sigma_s}\) because
+\(\sigma_t\subseteq g\sigma_s\). Replacement of \(g\) by a source twist is
+already absorbed by the right quotient. Composition is therefore
+associative and the identity representatives are units.
+
+The diagonal case is
+\(\operatorname{Stab}(\sigma_s)/\Delta_{\sigma_s}\), which is \(G_5\), \(F_2\), or \(1\)
+according to the three stratum types. A divisor is specified by a stable
+partition \(2+3\) of the five labels, giving \(\binom52=10\) choices. A
+maximal two-edge tree is specified by two disjoint two-element subsets,
+giving \(\frac12\binom52\binom32=15\) choices. Each such node lies on
+exactly two divisors. The presentation of \(G_5\) and the complete finite
+verification of these incidence counts are supplied below and in the
+code archive.
+\end{proof}
+
+\begin{theorem}[Fibre of the modular dimension filtration]
+\label{theorem-p5b1}
+Write \(d=3g-3+n\). On a genus-\(g\) surface with \(n\) labelled marks, \(P_k\) is the inclusion poset of multicurves with at least \(d-k\) components, including the empty one when \(k\ge d\). The stack \(W_k\) consists of the deleted tubes of boundary strata of dimension at most \(k\), with the full moduli stack included at \(k\ge d\). For every stable \((g,n)\) and every \(k\geq0\), the homotopy fibre of
+\[BW_k\longrightarrow B\mathcal M_{g,n}\]
+is homotopy equivalent to \(|P_k|\). All stack stabilizers are retained.
+For \(k\geq d\) the poset has the minimum element \(\emptyset\),
+so its realization is contractible.
+\end{theorem}
+
+
+\begin{proof}
+Work in marked Teichmüller space \(\mathcal T_{g,n}\).
+Choose \(\epsilon\) so that intersecting essential geodesics cannot
+both have length less than \(\epsilon\), as supplied by the collar
+inequality. Define
+\[V_\sigma=\{x\in\mathcal T_{g,n}:
+               \ell_\gamma(x)<\epsilon\text{ for all }\gamma\in\sigma\}.\]
+Extend \(\sigma\) to a pants decomposition. Fenchel--Nielsen
+coordinates express \(V_\sigma\) as a product of \((0,\epsilon)\)
+and \((0,\infty)\) length intervals and real twist lines, so it is
+contractible; see [Harer1988, Chapter 1, Theorem 1.1].
+The convention \(V_\emptyset=\mathcal T_{g,n}\) is essential.
+
+Set \(V_k=\bigcup_{\sigma\in P_k}V_\sigma\). A finite intersection
+of these open sets is empty for an incompatible union of curves,
+and otherwise is \(V_{\cup\sigma}\); the union again belongs to
+\(P_k\). This numerable good cover is closed under nonempty finite
+intersections. Its homotopy-colimit construction gives an
+equivariant span of underlying weak equivalences
+\[V_k\ \longleftarrow\
+ \operatorname{hocolim}_{\sigma\in P_k^{\mathrm{op}}}V_\sigma
+ \ \longrightarrow\ |P_k^{\mathrm{op}}|.\]
+For the left arrow, the augmented \v{C}ech indexing nerve at a
+point has a largest object: the full, finite system of its short
+curves. It is therefore contractible. For the right arrow use the
+contractibility of each \(V_\sigma\). Opposite posets have the same
+order complex up to its canonical reversal.
+
+The same length and twist coordinates describe a deleted pinching
+tube: length gives the radial coordinate of the neck, twist its
+angular coordinate, and the remaining marked component coordinates
+its base. Sufficiently small bounds admit contractible refinements.
+The span thus computes the specified tubular model of \(W_k\);
+compare the boundary construction of
+[Harer1988, Chapter 3, Lemma 3.6].
+
+Finally use the Borel constructions
+\[B\mathcal M_{g,n}\simeq
+ E\Gamma_{g,n}\times_{\Gamma_{g,n}}\mathcal T_{g,n}
+ \simeq B\Gamma_{g,n},\qquad
+ BW_k\simeq E\Gamma_{g,n}\times_{\Gamma_{g,n}}V_k .\]
+The second space has homotopy fibre \(V_k\) over \(B\Gamma_{g,n}\).
+Contractibility of Teichmüller space proves the assertion for
+the displayed map to \(B\mathcal M_{g,n}\).
+A coarse quotient would discard stabilizer classifying spaces,
+including ineffective inertia, and is not the construction used.
+For \(k\geq d\), \(V_\emptyset\) already makes \(V_k\) the whole
+Teichmüller space and verifies the endpoint directly.
+\end{proof}
+
+\begin{proposition}[Stable graphs, tropical links, and automorphisms]
+\label{proposition-p4d1}
+Assume \(2g-2+n>0\). The coarse dual complex of the boundary of \(\overline{\mathcal M}_{g,n}\) is the length-one tropical moduli space \(\Delta_{g,n}\). It is obtained from stable graphs with at least one edge by ordinary simplex quotients and zero-length edge contractions. It is not, in general, the classifying space of the graph contraction category retaining graph automorphisms, nor is it the full finite-length tropical cone.
+\end{proposition}
+
+
+\begin{proof}
+A stable graph \(\Gamma\) is connected, has labelled legs \(1,\ldots,n\), a genus \(g(v)\ge0\) at every vertex, and satisfies
+\[g=\sum_vg(v)+b_1(\Gamma),\qquad
+ 2g(v)-2+\operatorname{val}(v)>0.\]
+Its boundary stratum is
+\[\left[\prod_{v\in V(\Gamma)}
+ \mathcal M_{g(v),\operatorname{val}(v)}
+ \big/\operatorname{Aut}(\Gamma)\right],\]
+with the half-edges regarded as marked points before gluing. These factors are connected, and their proper counterparts give the closed normalized incidence spaces. Each edge corresponds to a node, with a local smoothing coordinate. The normal-crossings branches are precisely the vanishing node parameters, and their monodromy is the permutation of edges induced by graph isomorphisms. Curve automorphisms fixing all nodes may still contribute inertia, but they do not produce additional coarse branches.
+
+For a graph with \(e>0\) edges attach
+\[\sigma_\Gamma=
+ \{(\ell_a)_{a\in E(\Gamma)}\in\mathbb R_{\ge0}^{e}:
+                   \sum_a\ell_a=1\}.\]
+Take its ordinary topological quotient by \(\operatorname{Aut}(\Gamma)\). If a collection of lengths becomes zero, contract those edges; a contracted loop increases the genus of its vertex, and more generally a contracted connected subgraph contributes its first Betti number to the merged vertex genus. These are exactly the incidence face maps of node smoothing. Consequently the glued simplex quotient is the ordinary symmetric-delta realization of the boundary. Its full-flag subdivision is the construction of P4a2. This proves the identification with \(\Delta_{g,n}\); compare [CGP2021, Definition~5.2, Lemma~5.4, Corollaries~5.6--5.7 and Theorem~5.8], and the cone-complex and tropical identifications in [ACP2015, Theorem~1.2.1, Corollary~7.2.2 and \S7.3].
+
+The distinction from homotopy quotients is visible in the smallest stable example. For \((g,n)=(1,1)\) the only positive-edge graph has one genus-zero vertex, one labelled leg and one loop. Its automorphism group is \(C_2\), interchanging the loop's half-edges. This group fixes the unique edge and hence acts trivially on its one-point length-one simplex. Thus \(\Delta_{1,1}\) is a point. The positive-edge graph category retaining automorphisms instead has one object with automorphism group \(C_2\), so its classifying space is \(BC_2\). Its first integral homology is \(\mathbb Z/2\), and it is not a point. The normalized bar differential in degree two is multiplication by \(2\), as also checked by \texttt{boundary\_checks.py}. This is an explicit failure of substituting a groupoid Grothendieck construction for the coarse realization.
+
+Allowing all lengths with no normalization gives the finite-length tropical cone: every nonzero point is a positive scalar times its unique length-one representative. The no-edge graph is the cone vertex, reached by shrinking all edges. It belongs to this cone, not to its link. For \((0,3)\) the compactified moduli space has empty boundary and \(\Delta_{0,3}\) is empty. The types \((0,0),(0,1),(0,2),(1,0)\) do not satisfy the stability inequality and are not exceptions to be filled by an artificial cone vertex.
+\end{proof}
+
+\begin{theorem}[Genus-zero connectivity at every level]
+\label{theorem-p5b2}
+Write \(d=3g-3+n\). On a genus-\(g\) surface with \(n\) labelled marks, \(P_k\) is the inclusion poset of multicurves with at least \(d-k\) components, including the empty one when \(k\ge d\). The stack \(W_k\) consists of the deleted tubes of boundary strata of dimension at most \(k\), with the full moduli stack included at \(k\ge d\). For \(n\geq3\) and \(k\geq0\), the realization \(|P_k|\) for the
+\(n\)-punctured sphere is \((k-1)\)-connected.
+Consequently \(BW_k\to\mathcal M_{0,n}\) is \(k\)-connected.
+For \(k\geq n-3\), the fibre is contractible.
+\end{theorem}
+
+
+\begin{proof}
+The endpoint was proved above and includes \(n=3\).
+Suppose \(0\leq k<d=n-3\). Let \(K=\mathcal C_{0,n}\) be the
+unmodified disjointness curve complex. It is pure of dimension
+\(d-1\), and the genus-zero case of
+[Harer1988, Chapter 4, Theorem 4.1] identifies its homotopy
+type as a wedge of \((d-1)\)-spheres.
+
+For a face \(\sigma\) with \(q\) vertices, cutting along its curves
+gives punctured spheres with \(n_v\) special points, and
+\[\operatorname{Lk}_{K}(\sigma)
+                       =\mathop{*}_{v}\mathcal C_{0,n_v}.\]
+The \(n_v=3\) factors are empty complexes, the join units \(S^{-1}\).
+All other factors have the sphere dimensions just stated.
+Since \(\sum_v(n_v-3)=d-q\), this link is
+\((d-q-2)\)-connected, with homotopy dimension \(d-q-1\).
+This establishes the homotopy Cohen--Macaulay property of all links.
+
+Here is a rank-selection proof valid for the infinite complex.
+Use the weak CW realization of the barycentric subdivision of \(K\).
+Successively delete vertices corresponding to faces of sizes
+\(1,2,\ldots,d-k-1\). When a face of size \(q\) is deleted, its
+remaining link consists of proper cofaces and is the barycentric
+subdivision of \(\operatorname{Lk}_{K}(\sigma)\). It is at least
+\((k-1)\)-connected because \(q\leq d-k-1\).
+The pre-deletion complex is obtained from the post-deletion complex
+by coning this link. That inclusion is \(k\)-connected and
+preserves homotopy through degree \(k-1\).
+Vertices of the same rank are incomparable; their open stars are
+disjoint, and the cones may be attached simultaneously.
+This also works for infinitely many vertices: relative CW
+connectivity is preserved under the coproduct of these cone
+attachments, or one can apply the argument to the finite
+subcomplex traversed by a compact homotopy in the weak CW topology.
+The initial complex is \((d-2)\)-connected and the final one is
+\(|P_k|\). For \(k=0\), its required nonemptiness follows directly
+from a pants decomposition.
+
+This is the homotopical rank-selection mechanism of
+[BjornerWachsWelker2009, Corollary 4.4], with the infinite
+case justified explicitly instead of inferred from a finite-poset
+statement.
+\end{proof}
+
+\begin{theorem}[Genus-zero homotopy type and exact finite checks]
+\label{theorem-p4d2}
+For \(n\ge4\),
+\[\Delta_{0,n}\simeq\mathop{\vee}^{(n-2)!}S^{n-4}.\]
+In particular the face vectors for \(n=4,5,6\) are respectively
+\[(3),\qquad(10,15),\qquad(25,105,105),\]
+and their reduced integral homology is respectively \(\mathbb Z^2\) in degree zero, \(\mathbb Z^6\) in degree one, and \(\mathbb Z^{24}\) in degree two, with all other reduced groups zero. These finite coarse-complex computations do not verify the infinite posets \(P_k\) considered in Part~5.
+\end{theorem}
+
+
+\begin{proof}
+In genus zero every stable graph is a tree and every vertex has genus zero. Root the tree at the labelled leaf \(n\). Every internal edge determines the set \(A\subset\{1,\ldots,n-1\}\) of leaves on its side away from the root. Stability gives
+\[2\le|A|\le n-2.\]
+Two such sets are either nested or disjoint. Thus a simplex determines a laminar family of these nontrivial proper subsets.
+
+Conversely, let \(\mathcal F\) be such a laminar family. Adjoin the full set \(\{1,\ldots,n-1\}\) and every singleton. Connect each member other than the full set to its smallest strict superset in this enlarged family; laminarity makes that parent unique. Regard the singletons as labelled leaves and attach leaf \(n\) to the full-set vertex. A nonsingleton vertex has at least two children: one child cannot contain all its labels without being the vertex itself. With its parent edge, or with the added root leaf for the full-set vertex, it therefore has valence at least three. This constructs a stable labelled tree. Its internal edges are exactly the proper nonsingleton members of \(\mathcal F\), and deleting one member contracts the corresponding edge. The two constructions are inverse on simplices and their face maps. Also a genus-zero stable tree has no nontrivial automorphism fixing every labelled leaf: its edge splits determine every internal edge and then every vertex. Hence there is no remaining graph quotient in this case.
+
+The resulting complex is exactly the Whitehouse complex in the unnumbered definition of \S{}2, preprint p.~3, of [Readdy2005], after relabelling the root leaf. Readdy's Theorem~4.7 gives its homotopy equivalence to \((n-2)!\) spheres of dimension \(n-4\); Theorem~5.2 gives the associated enumerative information. This identifies every simplex, face, indexing convention and dimension needed to apply that theorem. The comparison with the rooted tree/nested-set model is also made through stellar subdivisions in [Feichtner2006, Theorem~3.1 and Corollary~3.2]. In particular the assertion is about homotopy type, not merely a numerical Euler-characteristic calculation. For \(n=4\), the convention that a wedge of two \(S^0\)'s is three points gives the correct boundary.
+
+Here are independently executed integral checks of the small cases. The program \texttt{boundary\_checks.py} first lists all subsets of \(\{1,\ldots,n-1\}\) of sizes \(2,\ldots,n-2\) and all pairwise compatible families; laminarity makes pairwise compatibility sufficient. It sorts the vertices to orient each simplex and forms the integer simplicial boundary matrices with alternating signs. For \(n=4\) there are three vertices and no edges. For \(n=5\) the graph has ten vertices and fifteen edges and is connected, so its first Betti number is \(15-10+1=6\).
+
+For \(n=6\) the program obtains twenty-five vertices, 105 edges and 105 triangles, with no higher simplices, and verifies \(\partial_1\partial_2=0\). A spanning tree has twenty-four edges. Projection of integral cycles onto the remaining eighty-one edge coordinates is an isomorphism from the integral cycle group to \(\mathbb Z^{81}\): the omitted tree coefficients are uniquely recovered from the zero-boundary condition. Under this isomorphism \(\partial_2\) is an \(81\times105\) integer matrix. Its Smith normal form has eighty-one nonzero diagonal entries, all equal to \(1\). Consequently the triangle boundaries generate the full cycle lattice, so \(H_1=0\) integrally, not merely rationally. The kernel of \(\partial_2\) is free of rank \(105-81=24\); because there are no three-simplices, it is \(H_2\). These calculations prove the stated integral groups. They do not by themselves prove simple connectivity; the homotopy assertion uses the independently identified Whitehouse-complex theorem.
+\end{proof}
+
+\begin{proposition}[Independent checks at \(n=5,6\)]
+\label{proposition-p5b3}
+Write \(d=3g-3+n\). On a genus-\(g\) surface with \(n\) labelled marks, \(P_k\) is the inclusion poset of multicurves with at least \(d-k\) components, including the empty one when \(k\ge d\). The stack \(W_k\) consists of the deleted tubes of boundary strata of dimension at most \(k\), with the full moduli stack included at \(k\ge d\). The fibres for \((n,k)=(5,1)\) and \((6,2)\) are respectively
+connected and simply connected by an independent argument on the
+actual configuration spaces. The fibre for \((6,3)\) is contractible.
+\end{proposition}
+
+
+\begin{proof}
+Normalize three points to \(0,1,\infty\). For \(d=n-3\),
+\[\mathcal M_{0,n}
+ =\operatorname{Conf}_{d}(\mathbb C\setminus\{0,1\})
+ =\mathbb C^d\setminus\bigcup\{z_i=0,\ z_i=1,\ z_i-z_j=0\}.\]
+Let \(\mathcal L\) be these affine linear forms, and put
+\[f(z)=\sum_i |z_i|^2+\sum_{\ell\in\mathcal L}|\ell(z)|^{-2}.\]
+The function is proper: the first term controls infinity and the
+others diverge along every deleted hyperplane. If \(a_\ell\)
+denotes the coefficient vector of \(\ell\), its Levi matrix is
+\[I_d+\sum_{\ell\in\mathcal L}
+                            |\ell(z)|^{-4}a_\ell a_\ell^*,\]
+which is positive definite. A generic real linear perturbation
+leaves this matrix unchanged and makes \(f\) Morse.
+The critical points are the inverse image of a regular value
+of its real gradient. That gradient is semialgebraic, so its
+zero-dimensional regular inverse image is finite.
+The perturbed function remains proper and bounded below.
+
+At a critical point the real Hessian satisfies
+\(Q(v)+Q(Jv)>0\) for nonzero \(v\). A negative subspace of
+dimension larger than \(d\) would intersect its \(J\)-translate
+nontrivially, contradicting that inequality.
+Every Morse index is therefore at most \(d\).
+A regular sublevel above all critical values is a compact
+\(2d\)-manifold with handle indices at most \(d\). Reversing
+the handles gives a relative decomposition from its boundary
+with indices at least \(d\). Its boundary inclusion is consequently
+\((d-1)\)-connected. For the precise handle statements see
+[Milnor1963, Theorems 3.2 and 3.5, Remark 3.3, Theorem 7.2, and the
+reversed-index proof of Theorem 7.4]; the exhaustion
+and index estimate were supplied here.
+
+Properness of \(\overline{\mathcal M}_{0,n}\) gives its NC
+boundary a stable collar. The Morse level above all critical
+values also has a stable collar. These are cofinal neighbourhoods
+of the same end, and their product retractions identify their
+homotopy types over \(\mathcal M_{0,n}\).
+Thus this boundary computes \(W_{d-1}\) and its actual homotopy
+fibre. For \(d=2\) that fibre is connected; for \(d=3\) it is
+simply connected. At \(n=6,k=3\) the empty multicurve gives
+contractibility by Theorem~\ref{theorem-p5b1}.
+
+The exact check \texttt{levels\_stein.py} replaces
+\(|\ell|^{-4}\) by independent positive variables and expands
+every nonempty principal minor over \(\mathbb Z\).
+For \(n=5\) it finds five forms and 14 positive determinant
+monomials; for \(n=6\), nine forms and 93 positive determinant
+monomials. Every minor has constant coefficient one and positive
+remaining coefficients. This verifies the displayed exhaustion
+algebra; the proof, rather than a finite quotient computation,
+establishes connectivity of the infinite fibres.
+\end{proof}
+
+\begin{proposition}[The higher-genus extrapolation]
+\label{proposition-p5b4}
+Write \(d=3g-3+n\). On a genus-\(g\) surface with \(n\) labelled marks, \(P_k\) is the inclusion poset of multicurves with at least \(d-k\) components, including the empty one when \(k\ge d\). The stack \(W_k\) consists of the deleted tubes of boundary strata of dimension at most \(k\), with the full moduli stack included at \(k\ge d\). The assertion that \(|P_k|\) is always \((k-1)\)-connected in
+every genus is false. A counterexample is \((g,n,k)=(2,1,3)\).
+\end{proposition}
+
+
+\begin{proof}
+Here \(d=4\), so \(P_3\) contains all nonempty multicurves.
+Its realization is the barycentric subdivision of
+\(\mathcal C_{2,1}\). By
+[Harer1988, Chapter 4, Theorem 4.1 and Corollary 4.2],
+this complex has the homotopy type of a nontrivial wedge of
+spheres of dimension \(2g-3+n=2\).
+Its nonzero second homology is the dualizing module appearing
+in that corollary. Hence it is not two-connected.
+The all-genera fibre identification and the contractible
+endpoint \(k\geq d\) remain valid. The all-genera two-level
+statement \(k\leq2\), proved next, also remains valid.
+\end{proof}
+
+\begin{theorem}[The two-dimensional presentation procedure in all genera]
+\label{theorem-p5c1}
+Write \(d=3g-3+n\). On a genus-\(g\) surface with \(n\) labelled marks, \(P_k\) is the inclusion poset of multicurves with at least \(d-k\) components, including the empty one when \(k\ge d\). The stack \(W_k\) consists of the deleted tubes of boundary strata of dimension at most \(k\), with the full moduli stack included at \(k\ge d\). For every stable \((g,n)\), \(P_0\) is nonempty, \(|P_1|\) is
+connected, and \(|P_2|\) is simply connected.
+The action of \(\Gamma_{g,n}\) on \(|P_2|\) therefore gives a
+developable complex of groups with fundamental group
+\(\Gamma_{g,n}\), retaining all stabilizers.
+When \(d\geq3\) the quotient uses boundary strata of dimension
+at most two and their incidence flags.
+Stabilizers, incidence injections, transport elements, and
+triangle relations give a presentation. Dimension-two
+generators can be represented by lower-dimensional tube loops;
+thus dimension one supplies generators and dimension two
+supplies relations. The local groups are retained with their own
+presentations at every level; the level-two assertion concerns the
+additional gluing relations.
+\end{theorem}
+
+
+\begin{proof}
+For \(k\geq d\) use the empty-multicurve cone. For \(k=0\)
+a pants decomposition proves nonemptiness. It remains to
+treat \(1\leq k\leq2<d\), or \(k=1<d\).
+The sphere dimensions of [Harer1988, Chapter 4, Theorem 4.1]
+show that a curve complex of complexity one is nonempty, one of
+complexity two is connected, and one of complexity at least three
+is simply connected. Explicitly the sphere dimensions are \(n-4\)
+for \(g=0\), \(2g-3+n\) for \(g>0,n>0\), and \(2g-2\)
+for closed surfaces; each has the asserted lower bound
+in the indicated stable range.
+
+The link of a multicurve is the join of the curve complexes
+of its cut components. If the residual complexities are
+\(d_i\), their sum is \(d-|\sigma|\); complexity-zero
+components contribute join units. When that sum is at
+least two, the join is connected: either one factor
+already has complexity at least two, or two nonempty
+factors occur. When it is at least three, the join is
+simply connected: either one factor has complexity at
+least three, a connected factor joins a nonempty factor,
+or at least three nonempty factors occur. These assertions
+follow from the join connectivity inequality.
+
+Now delete vertices of the barycentric curve complex in
+increasing face-size order, down to sizes at least \(d-k\).
+At each deletion the remaining link is the upper link,
+namely the curve complex of the cut surface just considered.
+Its residual complexity is at least \(k+1\), so it is
+\((k-1)\)-connected. Coning it is a \(k\)-connected
+attachment. The initial curve complex already has this
+connectivity, and the deletion argument of
+Theorem~\ref{theorem-p5b2} applies. All realizations use the weak
+CW topology; relative cone attachments, or finite compact
+witnesses therein, justify the infinite family of deletions.
+This proves the all-genera assertions at levels zero,
+one, and two.
+
+The action on the order complex has no inversions, because
+the ranks of the vertices in a chain are distinct.
+Its quotient has finitely many cells, represented by
+stable labelled dual graphs and contraction flags.
+Take a further barycentric subdivision and choose lifts
+of its cells. Let \(G_v\) be the full stabilizer of each
+chosen cell barycentre. A face incidence is oriented
+from the larger cell to its face, giving after transport
+an injection \(\psi_a:G_{i(a)}\to G_{t(a)}\).
+For composable incidences choose the comparison element
+\(g_{a,b}\in G_{t(a)}\), so that
+\[\psi_a\psi_b
+                 =\operatorname{Ad}(g_{a,b})\psi_{ab}.\]
+Use generators of all \(G_v\)'s and symbols for the
+incidence arrows, with the internal stabilizer relations,
+\[ah a^{-1}=\psi_a(h),\qquad
+ ab=g_{a,b}(ab)_{\mathrm{edge}},\]
+and set a maximal tree of edge symbols equal to one.
+Reversed orientations give inverse symbols.
+Every \(g_{a,b}\) is determined by comparing the specified
+lifts; none is silently discarded.
+
+For completeness, a path from a chosen lift to its
+translate by \(\gamma\in\Gamma_{g,n}\) gives a word in
+these transport and stabilizer generators. This proves
+surjectivity. A word in the kernel lifts to a closed
+edge path, which bounds a simplicial disc because
+\(|P_2|\) is simply connected. Removing its triangles
+uses the displayed triangle relations; changing lifts
+at its corners uses the stabilizer and conjugation
+relations. This proves injectivity, including for
+ineffective elements which act trivially on the
+underlying complex but remain in its local groups.
+
+The stabilizers are the mapping class groups of cut
+surfaces with gluing twists retained, together with
+the finite symmetries of their dual graphs.
+The subgroup preserving all components and branches
+is an extension of the product of component mapping
+class groups by the gluing-twist lattice.
+This extension and its coherence are retained; a
+general-genus splitting is not asserted.
+The component dimensions sum to at most two, so the
+only positive-dimensional indecomposable factors
+are of types \((0,4),(1,1),(0,5),(1,2)\).
+At a dimension-two factor the already proved
+connectedness of its \(P_1\) means that its boundary
+tube maps onto its fundamental group. For a product
+of two dimension-one factors, the join of their
+nonempty boundary fibres is connected, giving the
+same surjectivity. This remains true equivariantly
+under graph symmetries and after taking normal-torus
+bundles. Thus dimension-two generators can be replaced
+by lower-dimensional words, leaving their relations.
+
+In genus zero the dual graphs are trees, pure labels
+remove the graph permutations, and framings split the
+twist extensions noncanonically. The positive-dimensional
+factors are then \(\mathcal M_{0,4}\),
+\(\mathcal M_{0,5}\), or \(\mathcal M_{0,4}^2\).
+For \(n=5\), \(P_2\) contains the empty vertex with
+stabilizer \(\Gamma_{0,5}\); the abstract presentation
+would be tautological there. The following independent
+calculation supplies that elementary group.
+\end{proof}
+
+\begin{proposition}[An explicit presentation of \(\Gamma_{0,5}\)]
+\label{proposition-p5c2}
+\emph{In its source, before it:} Write \(F_m\) for a free group of rank \(m\), and use \(c(u,v)=v^{-1}u^{-1}vu\) throughout.
+
+Here \(\Gamma_{0,n}\) is the pure mapping class group of the labelled sphere, \(A_{ij}\) denotes the positive pure braid winding strand \(j\) around strand \(i\), and \(c(v,w)=w^{-1}v^{-1}wv\). One has
+\[\Gamma_{0,5}=F(x,y,z)\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  F(a,b),\]
+where \(a=A_{13}, b=A_{23}, x=A_{14}, y=A_{24}, z=A_{34}\).
+A complete presentation consists of these five generators
+and the six relations
+\[\begin{array}{lll}
+ axa^{-1}=z^{-1}xz,&
+ aya^{-1}=c(x,z)y c(x,z)^{-1},&
+ aza^{-1}=c(x,z)z,\\[2pt]
+ bxb^{-1}=x,&
+ byb^{-1}=z^{-1}yz,&
+ bzb^{-1}=c(y,z)z .
+\end{array}\]
+The presentation complex is aspherical, with cell
+counts \((1,5,6)\).
+\end{proposition}
+
+
+\begin{proof}
+Forget the second moving point of
+\(\operatorname{Conf}_2(\mathbb C\setminus\{0,1\})\).
+The base is \(\mathbb C\setminus\{0,1\}\), with free
+generators \(a,b\), and the fibre is
+\(\mathbb C\setminus\{0,1,z_1\}\), with free generators
+\(x,y,z\). This is the locally trivial fibration of
+[FadellNeuwirth1962, Theorem 1].
+A section places the last point on the positive
+real axis farther from the origin than every
+preceding point and than \(1\). Base and fibre
+are aspherical, so the homotopy exact sequence
+gives the split group extension and asphericity
+of its total space.
+
+Our Artin convention is
+\(\sigma_i(X_i)=X_iX_{i+1}X_i^{-1}\),
+\(\sigma_i(X_{i+1})=X_i\), with other letters fixed.
+For the stated kernel generators, conjugation
+by a positive base braid is the Artin action of
+its mirror word, obtained by negating each
+Artin-generator exponent. Substituting \(A_{13}\)
+and \(A_{23}\) gives the six displayed formulae.
+The program \texttt{levels\_braids.py} compares
+each equality using the actual braid words in
+the free-group automorphism representation on
+four letters. That representation is faithful;
+see [Shpilrain2001, Theorem A, representation (1),
+parameter \(1\)].
+The checks concern full noncommutative words.
+
+Replace the base by a two-petalled rose and
+the fibre by a three-petalled rose. Realize the
+two monodromies by based graph homotopy
+equivalences and form their mapping cylinders
+over the base loops. The resulting graph bundle
+up to homotopy has one vertex, five edges,
+and exactly the six indicated two-cells.
+Its universal cover is a tree of contractible
+fibre trees and is contractible. The displayed
+presentation is therefore complete and
+aspherical.
+\end{proof}
+
+\begin{proposition}[A presentation and all first syzygies for
+\(\Gamma_{0,6}\)]
+\label{proposition-p5c3}
+\emph{In its source, before it:} Write \(F_m\) for a free group of rank \(m\), and use \(c(u,v)=v^{-1}u^{-1}vu\) throughout.
+
+Here \(\Gamma_{0,n}\) is the pure mapping class group of the labelled sphere, \(A_{ij}\) denotes the positive pure braid winding strand \(j\) around strand \(i\), and \(c(v,w)=w^{-1}v^{-1}wv\). The base generators are \(a=A_{13},b=A_{23},x=A_{14},y=A_{24},z=A_{34}\). Adjoin \(p=A_{15},q=A_{25},r=A_{35},s=A_{45}\).
+Then
+\(\Gamma_{0,6}=F(p,q,r,s)\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \Gamma_{0,5}\).
+Keep the six base relators and add the twenty
+relations \(huh^{-1}=\phi_h(u)\) in this table:
+\[\begin{array}{c|cccc}
+h&\phi_h(p)&\phi_h(q)&\phi_h(r)&\phi_h(s)\\ \hline
+a&r^{-1}pr&c(p,r)q c(p,r)^{-1}&c(p,r)r&s\\
+b&p&r^{-1}qr&c(q,r)r&s\\
+x&s^{-1}ps&c(p,s)q c(p,s)^{-1}
+                 &c(p,s)r c(p,s)^{-1}&c(p,s)s\\
+y&p&s^{-1}qs&c(q,s)r c(q,s)^{-1}&c(q,s)s\\
+z&p&q&s^{-1}rs&c(r,s)s
+\end{array}\]
+This gives nine generators and twenty-six
+relators and a finite aspherical three-complex
+with cell counts \((1,9,26,24)\).
+The twenty-four identities specified below,
+one for each of the six base relators and
+each of \(p,q,r,s\), freely generate all
+first identities modulo Peiffer identities,
+equivalently the \(\pi_2\) of this presentation
+complex, over \(\mathbb Z\Gamma_{0,6}\).
+\end{proposition}
+
+
+\begin{proof}
+Forget the third moving point. The fibre is
+the affine line with four points removed,
+and the far-out-point section splits the
+Fadell--Neuwirth extension. Substitution in
+the mirrored Artin action gives the table.
+Every entry is checked in
+\texttt{levels\_braids.py} against actual
+conjugation of \(A_{i5}\) in the five-strand
+braid group. Each of the six base relators
+also acts trivially on all four fibre
+generators, giving twenty-four exact
+free-word checks. Thus the table defines
+the required action of \(\Gamma_{0,5}\);
+the split extension proves completeness
+of the twenty-six defining relations.
+
+Here are the full identity words as a
+finite recursive schema. Temporarily
+regard all nine generators as free.
+For a base word \(w\) and a fibre word
+\(v\), put
+\[D_w(v)=wvw^{-1}\phi_w(v)^{-1}.\]
+For positive generators \(h,u\), \(D_h(u)\)
+is its mixed relator. Expand other
+\(D\)-words as products of conjugates
+of those relators using the exact rules
+\[\begin{split}
+ D_{ab}(v)&=aD_b(v)a^{-1}D_a(\phi_b(v)),\\
+ D_h(vv')&=D_h(v)\phi_h(v)D_h(v')\phi_h(v)^{-1},\\
+ D_h(v^{-1})&=\phi_h(v)^{-1}D_h(v)^{-1}\phi_h(v),\\
+ D_{h^{-1}}(v)&=h^{-1}
+                    D_h(\phi_h^{-1}(v))^{-1}h .
+\end{split}\]
+The inverse automorphisms are fixed by the
+mirrored-braid convention and supplied as
+integer words in
+\texttt{levels\_braids\_actions.json}.
+Let \(R\) run through the six base words
+\(hvh^{-1}(\text{its displayed image})^{-1}\),
+with \(h=a,b\) and \(v=x,y,z\).
+For each new generator \(u=p,q,r,s\),
+\(\phi_R(u)=u\) freely, and the identity is
+\[R\,(uR^{-1}u^{-1})\,D_R(u)^{-1}=1. \qquad(\text{*})\]
+The first two factors are a base relator
+and a conjugate inverse base relator;
+the last expands into conjugates of the
+twenty mixed relators by the stated rules.
+This specifies every word and sign.
+The program \texttt{levels\_syzygies.js} records each of
+these twenty-four products and verifies
+that it freely reduces to the empty word.
+The products have between eight and 640
+conjugate factors; the largest conjugating
+word has length 171.
+
+A check that identities hold does not
+establish their completeness. For that,
+let \(K_5\) be the aspherical two-complex
+just constructed, and \(R_4\) a
+four-petalled rose. Each component of
+\[\operatorname{Map}_*(R_4,R_4)\simeq(\Omega R_4)^4\]
+is contractible, since \(R_4\) is
+aspherical. Based self-homotopy
+equivalences form the components indexed
+by \(\operatorname{Aut}(F_4)\).
+The exact action therefore constructs
+a graph bundle up to homotopy over
+\(K_5\), with a section. Choose the
+graph maps over base edges and the
+relator homotopies over base two-cells.
+Contractibility of the mapping-space
+components supplies their coherence.
+
+Over a base \(q\)-cell attach its
+section \(q\)-cell first. The remaining
+relative pair is
+\[(D^q\times R_4,\
+   S^{q-1}\times R_4\ \cup\ D^q\times\{*\}),\]
+with quotient \(S^q\wedge R_4\), a
+wedge of four \((q+1)\)-spheres.
+Thus the base counts \((1,5,6)\) give
+\[c_0=1,\quad c_1=5+4=9,\quad
+ c_2=6+4\cdot5=26,\quad c_3=4\cdot6=24.\]
+The additional two-cells are the
+twenty mixed relators. A base relator
+disc crossed with a fibre edge has
+boundary the sphere \((*)\).
+The total space is aspherical by the
+homotopy exact sequence of this
+homotopy bundle: its base and fibre
+have no higher homotopy, and its
+group is the specified extension.
+
+Let \(G=\Gamma_{0,6}\) and pass to
+universal covers. There are no
+cells above degree three, and
+contractibility of the full cover
+gives an exact sequence
+\[0\longrightarrow \mathbb Z G^{24}
+       \xrightarrow{\partial_3}\mathbb Z G^{26}
+       \xrightarrow{\partial_2}\mathbb Z G^9 .\]
+Hence \(\partial_3\) is injective
+onto \(\ker\partial_2\).
+The universal cover of the
+presentation two-skeleton is
+simply connected, so Hurewicz
+identifies its \(\pi_2\) with
+that kernel. The twenty-four
+attaching spheres are consequently
+a free \(\mathbb Z G\)-basis of all
+first identities modulo Peiffer
+identities.
+\end{proof}
+
+\begin{theorem}[Two levels, their elementary cases, and dimension-three
+identities]
+\label{theorem-p5c4}
+\emph{In its source, before it:} Write \(F_m\) for a free group of rank \(m\), and use \(c(u,v)=v^{-1}u^{-1}vu\) throughout.
+
+Write \(d=3g-3+n\). On a genus-\(g\) surface with \(n\) labelled marks, \(P_k\) is the inclusion poset of multicurves with at least \(d-k\) components, including the empty one when \(k\ge d\). The stack \(W_k\) consists of the deleted tubes of boundary strata of dimension at most \(k\), with the full moduli stack included at \(k\ge d\). In every genus, strata of modular
+dimension at most two suffice
+for the ordinary fundamental-group
+presentation, with full incidence
+and stabilizer data.
+The four indecomposable positive
+dimensional types in folio 29,
+scan 60, are
+\[(0,4),\ (1,1),\ (0,5),\ (1,2).\]
+The first two have dimension one,
+the last two dimension two.
+
+In genus zero, dimension-three
+coherence has the support types
+\[\mathcal M_{0,6},\qquad
+ \mathcal M_{0,5}\times\mathcal M_{0,4},\qquad
+ \mathcal M_{0,4}^3,\]
+with zero-dimensional factors allowed.
+The finite presentations specified
+above and below have respectively
+24, 12, and 8 complete first identities.
+\end{theorem}
+
+
+\begin{proof}
+The all-genera group presentation
+is Theorem~\ref{theorem-p5c1}.
+Solving \(3g-3+n=1\) in the stable
+range gives \((0,4),(1,1)\);
+solving \(3g-3+n=2\) gives
+\((0,5),(1,2)\).
+For an independent published
+topological formulation,
+[HatcherLochakSchneps2000, Section 2, Theorem 2,
+and Remark 4]
+prove simple connectivity of
+the maximal-curve-system complex
+with elementary moves and
+relations and identify these
+four support types. Their
+disjoint-support commutation
+relations are included.
+This is an ordinary topological
+two-level statement, not a
+profinite or Galois reconstruction
+assertion.
+
+In genus zero each stratum is
+a product of \(\mathcal M_{0,n_v}\),
+with dimensions adding.
+The partitions of three give
+exactly the three listed types.
+Theorem~\ref{theorem-p5b2} at \(k=3\)
+says that this level kills
+the remaining \(\pi_2\)
+obstructions to its comparison.
+Proposition~\ref{proposition-p5c3} gives
+the first type explicitly.
+
+For the second type use the
+five-generator presentation
+of \(\Gamma_{0,5}\) and add
+two generators \(t_1,t_2\).
+Keep its six relators and
+impose the ten commutators
+\([h,t_i]=1\), where
+\(h=a,b,x,y,z\).
+The aspherical model is
+\(K_5\times R_2\), with
+cell counts
+\[(1,7,16,12).\]
+Its twelve first identities
+are \((*)\) for the six
+base relators and the two
+new letters, with trivial
+action \(\phi_h(t_i)=t_i\).
+
+For the third type take
+generators \(a_1,a_2\),
+\(b_1,b_2\), \(c_1,c_2\)
+and all twelve commutators
+between distinct pairs of
+these three free factors.
+The model \(R_2^3\) has
+cell counts
+\[(1,6,12,8).\]
+Its eight cube identities
+are the same schema for
+the four base relators
+\(a_i b_j a_i^{-1}b_j^{-1}\)
+and each \(c_\ell\).
+Both product models are
+aspherical and have no cells
+above dimension three.
+The universal-cover and
+Hurewicz argument of
+Proposition~\ref{proposition-p5c3}
+therefore proves that the
+12 and 8 identities are
+complete free bases for
+their presentation modules.
+The expanded-word check
+verifies all of them;
+the second family has
+six to fourteen conjugate
+factors per identity,
+and the cube identities
+have six each.
+
+Normal tori and lower
+pieces can already have
+internal higher cells.
+Thus this support statement
+does not say that every
+three-cell first appears at
+modular dimension three.
+Nor does it extend the
+higher-connectivity assertion
+to every genus: the
+counterexample in
+Proposition~\ref{proposition-p5b4}
+explains the precise limit.
+\end{proof}
+
+\section{Fermat’s theorem for Selmer sections of the punctured Fermat curve}
+\label{section-fermat-s-theorem-for-selmer-sections-of--4}
+
+\noindent
+Results library, Chapter 111. For odd exponents the all-plus Fermat curve has three rational cusps. Result 111.1 identifies their packets with all Selmer sections, using Stoll’s finite descent (2007, corrected 2017), Mazur’s rational torsion theorem (1977) and the refined form of Serre modularity. Extending this to all sections in 111.2 requires the proper local section hypothesis. The Stacks chapters Fundamental Groups of Schemes, Étale Cohomology, Algebraic Curves, Moduli of Curves and Semistable Reduction supply background for the finite-cover, Kummer and genus arguments. Chapter 112 distinguishes the classical and all-plus equations at even exponents.
+
+\begin{lemma}[Genus of the modular curve of level four times ell]
+\label{lemma-lem-modulargenus}
+For an odd prime \(\ell\),
+\[g(X_0(4\ell))=\frac{\ell-3}{2}.\]
+\end{lemma}
+
+
+\begin{proof}
+The index of \(\Gamma_0(4\ell)\) is
+\(4\ell(1+1/2)(1+1/\ell)=6(\ell+1)\). The cusp formula
+\(\sum_{d\mid4\ell}\varphi(\gcd(d,4\ell/d))\) gives six: the six
+divisors are \(1,2,4,\ell,2\ell,4\ell\), and each summand is one.
+There are no elliptic points of order two since \(4\mid4\ell\), and
+none of order three since \(x^2+x+1\) has no root modulo two.
+The standard modular genus formula gives
+\(1+6(\ell+1)/12-6/2=(\ell-3)/2\).
+\end{proof}
+
+\section{The arithmetic quotient of the profinite Grothendieck–Teichmüller group}
+\label{section-the-arithmetic-quotient-of-the-profinite-5}
+
+\noindent
+Results library, Chapter 152. This chapter compares full profinite GT with its arithmetic subgroup through radical fields, cyclotomic homology and the integral Magnus filtration. The relative abelian splitting in 152.169 and the explicit quadratic section in 152.35 distinguish the unresolved relative characters from the arithmetic classes that already lift. The dyadic free-product theorem 152.40 and the exceptional index-four calculation at 163 in 152.155 give different kinds of control over the full and arithmetic images. The constructions use Furusho (2003), the tangential unramifiedness of Hain and Matsumoto (2003), and the CM reciprocity comparison of Otsubo (2016). Read alongside chapters 101 and 150 and the pro-two presentation in chapter 155, the chapter extends the Stacks Project treatments in Fundamental Groups of Schemes, Étale Cohomology, Fields, Commutative Algebra, Algebraic Curves, Moduli of Curves and Brauer Groups.
+
+\begin{lemma}[The level-three involution on the principal subgroup]
+\label{lemma-lem-level3-principal-image}
+\emph{In its source, before it:} Write \(\mathcal M=\operatorname{PSL}_2(\mathbf Z)\), with generators \[u=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad v=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad s=uvu.\] All matrix identities in this subsection are in the centreless group.
+
+In the signed modular representation, \(u,v\) are the standard braid generators with images \(U=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\) and \(V=\left(\begin{smallmatrix}1&0\\-1&1\end{smallmatrix}\right)\). Write \(S=UVU\) and \(R=UV\). Use the modular group \(\operatorname{PSL}_2(\mathbb Z)\) with its usual principal and upper-triangular congruence subgroups.
+
+Let \(P=\Gamma(3)\), the kernel of
+\(\mathcal M\to\operatorname{PSL}_2(\mathbf F_3)\). Then
+\[d_3(P)=\Gamma^0(9),\qquad
+ \vartheta_3(P)=\Gamma_0(9).\]
+In particular \(\vartheta_3\) does not preserve \(P\).
+The intersection \(P\cap\Gamma_0(9)\) has index \(36\) in
+\(\mathcal M\); its modular curve has genus one and six cusps, of
+widths \(3,3,3,9,9,9\).
+\end{lemma}
+
+
+\begin{proof}
+A matrix in \(P\) has, up to its common scalar sign, diagonal
+entries \(1\) modulo \(3\), and off-diagonal entries divisible
+by \(3\). Conjugating by \(\operatorname{diag}(3,1)\)
+multiplies its upper-right entry by \(3\) and divides its
+lower-left entry by \(3\). Its image therefore has upper-right
+entry divisible by \(9\).
+Conversely a determinant-one integral matrix with upper-right
+entry divisible by \(9\) has both diagonal entries congruent
+to the same sign modulo \(3\). Its inverse conjugate belongs
+to \(P\). This proves the first equality; conjugation by \(s\)
+gives the second. For example \(v^3\in P\) does not belong
+to \(\Gamma_0(9)\).
+
+The group \(P\) is torsion-free of index \(12\) in \(\mathcal M\).
+It has four cusps, each of width \(3\): the image of \(u\)
+has order \(3\) in \(\operatorname{PSL}_2(\mathbf F_3)\).
+Its Euler characteristic is \(-12/6=-2\), so its compactified
+modular curve has genus zero.
+
+On \(P\), choose the representative congruent to \(I\)
+modulo \(3\). Its lower-left entry divided by \(3\), reduced
+modulo \(3\), is a surjective homomorphism to
+\(\mathbf F_3\). Its kernel is \(P\cap\Gamma_0(9)\);
+thus the latter has index three in \(P\).
+For a cusp represented by \(p/q\), a positive peripheral
+matrix is
+\[I+3\begin{pmatrix}-pq&p^2\\-q^2&pq\end{pmatrix}.\]
+Its value under this homomorphism is \(-q^2\) modulo \(3\).
+The cusp at infinity therefore has three unramified lifts,
+of width \(3\). Each of the other three cusps has one lift
+of ramification index three, of width \(9\).
+There are six cusps in all. Riemann--Hurwitz for this
+three-sheeted cover, branched at three points, gives
+\[2g-2=3(-2)+3(3-1)=0.\]
+Thus \(g=1\), as claimed.
+\end{proof}
+
+\begin{proposition}[No CM preserving tate degeneration]
+\label{proposition-prop-no-cm-preserving-tate-degeneration}
+A family of smooth elliptic curves in characteristic zero,
+equipped with an origin-preserving automorphism of exact
+order four, has constant \(j\)-invariant \(1728\).
+It cannot have a degeneration to a multiplicative Tate
+cusp while retaining that automorphism on the generic
+elliptic curve. If additional marked points are allowed
+to collide in a stable compactification, forgetting
+those points and stabilizing still has a smooth
+elliptic core of \(j\)-invariant \(1728\).
+\end{proposition}
+
+
+\begin{proof}
+Over an algebraic closure of the generic field, put the
+curve in short Weierstrass form
+\(y^2=x^3+ax+b\). An automorphism fixing the origin
+has the form \((x,y)\mapsto(u^2x,u^3y)\).
+Exact order four gives \(u^2=-1\). Preservation of
+the equation then forces \(b=0\); smoothness forces
+\(a\ne0\). The formula
+\[j=1728\frac{4a^3}{4a^3+27b^2}\]
+gives \(j=1728\).
+
+For a multiplicative degeneration over a trait, a minimal
+semistable equation has nonzero reduction of \(c_4\)
+and vanishing discriminant. Hence
+\(j=c_4^3/\Delta\) has a pole. This is incompatible
+with the constant value \(1728\). Equivalently, in
+the compactified moduli of one-pointed elliptic curves,
+the boundary has \(j=\infty\), whereas the constant
+map has image \(1728\). The same conclusion after
+forgetting and stabilizing additional marks proves the
+last assertion.
+\end{proof}
+
+\begin{proposition}[Nonunique stabilizer extension]
+\label{proposition-prop-nonunique-stabilizer-extension}
+Let \(\sigma=\{\gamma_1,\ldots,\gamma_{g-1}\}\) be a cut system with
+connected complement, and let \(H\) be its oriented stabilizer in the
+full profinite pure mapping class group. Let \(H_i\) be the oriented
+stabilizer of \(\sigma\setminus\{\gamma_i\}\). The identity
+of \(H\) has more than one inertia-preserving extension to \(H_i\).
+\end{proposition}
+
+
+\begin{proof}
+The twist \(\tau_{\gamma_i}\) is central in \(H\), since every element
+of the oriented stabilizer fixes its twist. Thus the identity and
+\(\operatorname{Ad}(\tau_{\gamma_i})\) restrict to the same automorphism
+of \(H\). Both are inertia-preserving automorphisms of \(H_i\).
+Choose a simple curve \(\beta_i\) meeting \(\gamma_i\) once and disjoint
+from the other curves of the cut system. Its twist belongs to \(H_i\).
+On the symplectic plane generated by these two curves, their twist
+matrices are
+\[U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ V=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.\]
+They do not commute, already after reduction modulo three. Thus
+\(\tau_{\gamma_i}\) is not central in \(H_i\), and its inner automorphism
+is not the identity. This finite symplectic quotient also shows that
+the distinction survives profinite completion.
+\end{proof}
+
+\begin{lemma}[The level-two marked cover and its regular closure]
+\label{lemma-lem-level3-marked-regular-closure}
+\emph{In its source, before it:} Write \(\mathcal M=\operatorname{PSL}_2(\mathbf Z)\), with generators \[u=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad v=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad s=uvu.\] All matrix identities in this subsection are in the centreless group.
+
+Use the modular group \(\operatorname{PSL}_2(\mathbb Z)\) with its usual principal and upper-triangular congruence subgroups.
+
+Let \(F=\Gamma(2)\) and \(J=F\cap\Gamma_0(3)\).
+The inclusion \(J\subset F\) has index four and its
+compactified modular curve has genus zero, with cusp
+widths \(2,2,2,6,6,6\).
+Its regular closure over \(F\) is \(\Gamma(6)\), with
+deck group \(A_4\). The principal subgroup \(\Gamma(6)\) has index \(72\) in
+\(\operatorname{PSL}_2(\mathbf Z)\), twelve cusps of width
+six, and compactified genus one.
+\end{lemma}
+
+
+\begin{proof}
+Reduction modulo three maps \(F\) onto
+\(\operatorname{PSL}_2(\mathbf F_3)=A_4\): the images of
+\(u^2,v^2\) generate this group. The subgroup \(J\) is the
+inverse image of a cyclic subgroup of order three, namely
+the stabilizer of one point of \(\mathbf P^1(\mathbf F_3)\).
+Thus the coset action has degree four. Each of the three
+positive peripheral elements of \(F\) maps to a nontrivial
+three-cycle. Its cycle structure on the four cosets is
+\(1+3\). Each of the three base cusps, of width two,
+therefore has one lift of width two and one of width six.
+The index of \(J\) in the modular group is \(24\), and its
+six cusps give
+\[2-2g-6=-24/6=-4,\]
+hence \(g=0\).
+
+The core of a point stabilizer in the faithful \(A_4\)
+action on four points is trivial. The core of \(J\) in
+\(F\) is consequently the kernel of this reduction, which
+is \(\Gamma(2)\cap\Gamma(3)=\Gamma(6)\).
+Its modular index is \(6\cdot12=72\). The image of \(u\)
+in the corresponding modular quotient has order six,
+so all its cusp widths are six and there are twelve cusps.
+Finally
+\[2-2g-12=-72/6=-12\]
+gives \(g=1\).
+\end{proof}
+
+\bibliography{moduli-curves-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

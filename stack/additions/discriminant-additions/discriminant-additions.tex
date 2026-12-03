@@ -1,0 +1,2314 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Discriminants and Differents}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{discriminant-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 38 of them, from 9 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{accessible categories and the relative classifying topos}
+\label{section-accessible-categories-and-the-relative-c-1}
+
+\begin{theorem}[From the integral theorem: the relative statement]
+\label{theorem-geo-e-relative}
+Let \(S\) be any scheme, \(E\) locally free of rank \(N\), and
+\(M\hookrightarrow\operatorname{Sym}^d E\) an invertible subbundle. Let
+\(X\subset\mathbf P(E)\) be the corresponding relative degree-\(d\) hypersurface.
+There is a canonical section
+\[\delta_X\in
+ \Gamma\bigl(S,M^{-D}\otimes(\det E)^{\otimes w}\bigr).\]
+Its formation commutes with arbitrary base change, and \(X\to S\) is smooth
+if and only if \(\delta_X\) generates this line bundle at every point of \(S\).
+In particular the exponent \((d-1)(r+1)\) in cote 23/006 is false in general;
+the corrected exponent is \((r+1)(d-1)^r\).
+\end{theorem}
+
+
+\begin{proof}
+On an open set trivializing \(E\) and \(M\), write the image of the chosen generator
+of \(M\) as a homogeneous polynomial \(f\). Evaluate the integral polynomial of
+Theorem~[geo-E-normalization] on its coefficients. Multiplying the generator
+of \(M\) by \(u\) multiplies this value by \(u^D\). Changing the frame of \(E\) by \(g\)
+multiplies the value by \(\det(g)^{-w}\), because coordinates in the new frame
+are obtained by the inverse change of variables. These are exactly the
+coefficient changes for a section of \(M^{-D}\otimes(\det E)^w\). They give
+compatible sections on overlaps; polynomial evaluation also proves arbitrary
+base-change compatibility.
+
+For a point \(s\in S\), the subbundle hypothesis makes \(f_s\) nonzero. Over an
+algebraic closure of \(\kappa(s)\), a projective hypersurface defined by this
+nonzero form is singular precisely when \(f_s\) and all its homogeneous partial
+derivatives vanish at a projective point. This follows on each affine chart
+from the hypersurface Jacobian criterion; Euler's identity ensures the
+equivalence of the homogeneous and chart versions, without dividing by \(d\)
+(on \(X_i=1\), the missing homogeneous derivative is a linear combination of
+the others and \(df\)). The integral theorem therefore says that \(\delta_X(s)\)
+is nonzero precisely when this geometric fibre is smooth.
+
+No separate fibrewise flatness criterion is needed: at a point with one
+invertible chart derivative the standard Jacobian presentation makes \(X/S\)
+smooth directly. Conversely a smooth
+morphism has smooth geometric fibres. Thus the desired equivalence follows
+point by point. Finally, a section of a line bundle generates it exactly when
+it is nonzero in every residue field.
+\end{proof}
+
+\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
+\label{section-an-effective-one-prime-criterion-for-wei-2}
+
+\noindent
+Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+
+\begin{lemma}[Signed permutation discriminants]
+\label{lemma-lem-weyl-signed-discriminant}
+\emph{In its source, before it:} Throughout this subsection, discriminants are discriminants of number fields, rather than discriminants of possibly nonmaximal orders. Let \(A\) be a polarized abelian variety of balanced Weil type for an imaginary quadratic field \(K\), of dimension \(m=2n\geq4\), and suppose that \(A\) is of CM type.
+
+Let \(L/\mathbb Q\) be Galois with group
+\(G=S_m\times\{\pm1\}\), \(m\geq4\), and let
+\(E=L^{S_{m-1}\times\{1\}}\), where \(S_{m-1}\) is a natural point
+stabilizer. Put \(N=2\cdot m!\).
+Then
+\begin{equation}
+ |d_L|\mid |d_E|^{N/4}.
+\end{equation}
+In particular \(|d_L|\leq |d_E|^{N/4}\), with no restriction on wild
+ramification. Here \(d_L\) and \(d_E\) are the respective field discriminants.
+\end{lemma}
+
+
+\begin{proof}
+Identify \(G/(S_{m-1}\times\{1\})\) with
+\(X=\{1,\ldots,m\}\times\{\pm1\}\), on which
+\((s,\epsilon)(i,\eta)=(s(i),\epsilon\eta)\).
+Every nonidentity element moves at least four points of \(X\):
+an element with \(\epsilon=-1\) fixes no point, while a nontrivial
+permutation with \(\epsilon=1\) moves at least two letters in each
+of the two signed copies. A transposition attains the minimum four.
+For any subgroup \(J\subset G\), Burnside's lemma therefore gives
+\[\#(J\backslash X)
+ =\frac{1}{|J|}\sum_{g\in J}|X^g|
+ \leq 2m-4\bigl(1-|J|^{-1}\bigr).\]
+For the permutation representation \(V=\mathbb C[X]\) and the regular
+representation \(R=\mathbb C[G]\), this says
+\begin{equation}
+ \operatorname{codim} R^J
+ =N\bigl(1-|J|^{-1}\bigr)
+ \leq\frac N4\operatorname{codim} V^J
+ \qquad(J\subset G).
+\end{equation}
+
+At a rational prime \(p\), let \(I_i\) be the lower ramification groups
+at a chosen prime of \(L\) above \(p\). The Artin conductor formula is
+\[a_p(U)=\sum_{i\geq0}\frac{|I_i|}{|I_0|}
+                      \operatorname{codim}U^{I_i}.\]
+All coefficients are nonnegative, so
+[eq:weyl-all-subgroups] implies
+\(a_p(R)\leq (N/4)a_p(V)\), including at wildly ramified primes.
+The conductor--discriminant identity gives
+\(a_p(R)=v_p(|d_L|)\) and \(a_p(V)=v_p(|d_E|)\).
+Since \(N/4=m!/2\) is an integer, this proves
+[eq:weyl-discriminant-divisibility] prime by prime.
+For the conductor--discriminant identity and the equivalent positive
+expansion in upper ramification groups, see
+[JonesRoberts14WO, \S3C, equations (3-5)--(3-7), pp.~614--615];
+the comparison is also the present signed-action specialization of
+[JonesRoberts14WO, Theorem~7.3, p.~634].
+\end{proof}
+
+\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
+\label{section-inertia-characters-frobenius-ranks-good--3}
+
+\begin{lemma}[Cubes close to one at absolute ramification two]
+\label{lemma-lem-b-rd37-units}
+If \(u\in(K^\times)^3\) and \(v(u-1)>0\), then \(v(u-1)\ge3\).
+\end{lemma}
+
+
+\begin{proof}
+Write \(u=x^3\). Then \(x\) is a unit and its residue has cube one.
+In characteristic three this forces \(\overline x=1\). Write
+\(x=1+w\), with \(v(w)\ge1\). Each term of
+\(3w+3w^2+w^3\) has valuation at least three, proving the claim.
+\end{proof}
+
+\begin{lemma}[The two unit depths over absolute ramification two]
+\label{lemma-lem-b-rd39-units}
+Let \(K\) be complete of mixed characteristic \((0,3)\), with algebraically
+closed residue field, and normalize \(v_K(3)=2\). Choose \(\pi^2=3\).
+Every unit in \(1+\pi^3\mathcal O_K\) is a cube. A noncube unit \(D\)
+therefore has a well-defined cube-approximation depth \(s\in\{1,2\}\):
+for every unit \(t\) with \(v_K(t^3-D)>0\), one has
+\(v_K(t^3-D)=s\). The inverse unit \(D^{-1}\) has the same depth.
+
+If \(L/K\) is totally ramified of degree three, and a cube
+\(u\in(L^\times)^3\) satisfies \(0<v_L(u-1)<9\), then
+\(v_L(u-1)\) is either three or six.
+\end{lemma}
+
+
+\begin{proof}
+For \(b\in\mathcal O_K\), the equation
+\[(1+\pi w)^3=1+\pi^3b
+       \quad\Longleftrightarrow\quad
+                     w^3+w+\pi w^2=b
+                                                        \qquad(\text{B-RD39.1})\]
+has a solution in \(\mathcal O_K\): its reduction has a root over the
+algebraically closed residue field and its derivative is a unit.
+This proves the first assertion. Choose a unit \(t\) whose residue is
+the unique cube root of \(\overline D\). The positive valuation of
+\(t^3-D\) must be one or two, since valuation at least three would
+make \(D/t^3\), and hence \(D\), a cube. Any two such \(t\) differ by a
+multiple of \(\pi\), and their cubes differ by a multiple of \(\pi^3\).
+The positive valuation is therefore independent of \(t\).
+Replacing \(t\) and \(D\) by their inverses preserves it.
+
+For the last assertion write \(u=x^3\). Its residue is one, so
+\(x=1+w\) with \(r=v_L(w)\ge1\). Since \(v_L(3)=6\), the three terms in
+\(u-1=3w+3w^2+w^3\) have valuations \(6+r,6+2r,3r\).
+For \(r=1,2\) their minimum is uniquely \(3r\). For \(r\ge3\) every term
+has valuation at least nine. This proves the claim.
+\end{proof}
+
+\begin{lemma}[An elementary lower-break bound]
+\label{lemma-lem-b-rd60-break}
+\emph{In its source, before it:} Throughout B60--B61, \(p\ge5\), \(K\) is complete discretely valued of mixed characteristic \((0,p)\) with algebraically closed residue field, \(e_K=p-1\), and \(\mu_p\subset K\).
+
+Let \(E/D\) be a finite totally ramified Galois extension of complete
+discretely valued fields with residue characteristic \(p\), and let
+\(g\) be a nonidentity wild inertia element. Normalize \(v_E\) to have
+value group \(\mathbf Z\), and put
+\[b(g)=v_E(g\varpi-\varpi)-1\]
+for a uniformizer \(\varpi\) of \(E\). For every \(x\in\mathfrak m_E\),
+\[v_E(gx-x)\ge v_E(x)+b(g).                              \qquad(\text{B-RD60.2})\]
+Equality holds if \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  v_E(x)\); if \(p\mid v_E(x)\) the inequality
+is strict. The statements allow \(gx=x\), with valuation \(+\infty\).
+\end{lemma}
+
+
+\begin{proof}
+Choose representatives in \(\mathcal O_D\) of every residue-field
+element. Completeness gives an expansion
+\(x=\sum_{j\ge A}a_j\varpi^j\), with \(A=v_E(x)\), all \(a_j\) among
+these fixed representatives and \(a_A\) a unit. Write
+\(g\varpi=\varpi(1+d\varpi^{b(g)}+\cdots)\), with \(d\) a unit.
+The change of the degree-\(j\) term has valuation at least \(j+b(g)\).
+If \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  A\), its degree-\(A\) term has exactly that valuation and
+nonzero leading coefficient \(Aa_A\bar d\); all higher terms change
+later. If \(p\mid A\), the linear binomial coefficient is in the
+maximal ideal, while every higher binomial term has strictly larger
+valuation because \(b(g)\ge1\). The degree-\(A\) change and all changes
+from \(j>A\) are therefore strictly later than \(A+b(g)\). This proves
+all assertions. No identification of lower and upper numbering is
+used here.
+\end{proof}
+
+\begin{lemma}[The last cyclotomic break after the tame good extension]
+\label{lemma-lem-b-rd86-cyclotomic}
+If \(\mu_{p^2}\subset L\), then \(\mu_{p^2}\subset K\),
+\([L(\mu_{p^3}):L]=p\), and every nonidentity element
+of that cyclic group has lower break \(N^2\).
+\end{lemma}
+
+
+\begin{proof}
+Because \(\mu_p\subset K\), the degree of
+\(K(\mu_{p^2})/K\) divides \(p\). It also divides
+the prime-to-\(p\) degree \(N\), so is one.
+Choose a Cohen coefficient ring \(\Lambda\subset\mathcal O_K\)
+and put \(K_0=\operatorname{Frac}(\Lambda)\);
+its existence follows from the full Cohen structure
+theorem Theorem \ref{algebra-theorem-cohen-structure-theorem}.
+The residue field is perfect, so \(\Lambda\) is an
+unramified complete discrete valuation ring with
+uniformizer \(p\) and the same residue field.
+
+For a primitive \(p^2\)-th root \(\zeta_2\), the
+polynomial \(\Phi_{p^2}(1+T)\) is Eisenstein over
+\(\Lambda\), of degree \(p(p-1)\). Its root
+\(\zeta_2-1\) is therefore a uniformizer of \(K\).
+The complete subring \(\Lambda[\zeta_2]\) contains
+fixed representatives of every residue element and
+that uniformizer. Successive uniformizer expansion
+therefore gives \(\mathcal O_K=\Lambda[\zeta_2]\),
+and \(K=K_0(\zeta_2)\). This explicitly justifies
+the coefficient-field identification at the exact
+absolute index; no canonical choice of \(\Lambda\)
+is required.
+
+Let \(K_3=K_0(\zeta_3)\), where \(\zeta_3\) has
+order \(p^3\) and \(\zeta_3^p=\zeta_2\).
+The analogous Eisenstein polynomial has degree
+\(p^2(p-1)\), and \(K_3/K\) is cyclic of degree
+\(p\). A uniformizer is \(\pi=\zeta_3-1\).
+For a nonidentity automorphism \(\sigma\),
+\[\sigma\pi-\pi=\zeta_3(\zeta_p^a-1),\quad
+   p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a,\qquad v_{K_3}(\sigma\pi-\pi)=p^2.
+                                                        \qquad(\text{B-RD86.1})\]
+Thus its lower break is \(p^2-1=N\).
+
+The extensions \(L/K\) and \(K_3/K\) are disjoint.
+Their composite \(C=LK_3\) is the tame extension of
+\(K_3\) of degree \(N\). Since the residue field is
+algebraically closed, every unit has an \(N\)-th root
+by Hensel's lemma. The tame extension consequently
+admits a uniformizer \(t\) with \(t^N=\pi\);
+this is also the direct tame uniformizer argument in
+[ColmezCorpsLocaux, Proposition 2.12 and proof, p.~11].
+Extend \(\sigma\) by fixing \(L\). Since it is wild,
+\(\sigma(t)/t\) has residue one. The identity
+\[\left(\frac{\sigma(t)}t\right)^N
+           =\frac{\sigma\pi}{\pi}
+                                                        \qquad(\text{B-RD86.2})\]
+and the unit \(N\) show that
+\[v_C\left(\frac{\sigma(t)}t-1\right)
+   =v_C\left(\frac{\sigma\pi}{\pi}-1\right)
+   =N\,v_{K_3}\left(\frac{\sigma\pi}{\pi}-1\right)
+   =N^2.                                               \qquad(\text{B-RD86.3})\]
+This is the asserted lower break of \(C/L\).
+\end{proof}
+
+\begin{lemma}[A coordinate whose high-displacement line is not the last line]
+\label{lemma-lem-b-rd87-coefficient}
+Let \(E/L\) be a totally ramified Galois extension of
+complete discretely valued mixed-characteristic fields
+with group \(G\simeq\mathbf F_p^2\) and the same perfect
+residue field. Suppose \(G\) has two lower breaks
+\(t<u\), with last ramification line \(T\).
+Let \(x\in\mathfrak m_E\), put \(A=v_E(x)\), and
+suppose \(v_p(A)=1\). Assume a line \(H\subset G\)
+and integers \(D_0<D_1<v_E(p)\) satisfy
+\[v_E(gx-x)=
+ \begin{cases}
+  D_1,&0\ne g\in H,\\
+  D_0,&g\notin H.
+ \end{cases}                                         \qquad(\text{B-RD87.1})\]
+If \(H\ne T\), then
+\[\frac{u+(p-1)t}{p}=\frac{D_0-A}{p}.              \qquad(\text{B-RD87.2})\]
+The left side is the lower break of any cyclic
+degree-\(p\) quotient in which \(T\) has nonzero image.
+\end{lemma}
+
+
+\begin{proof}
+Choose a uniformizer \(\varpi\) of \(E\) and fixed
+residue representatives in \(\mathcal O_L\). Write
+\(x=\sum_{j\ge A}a_j\varpi^j\), with \(a_A\) a unit
+and all nonzero \(a_j\) units. Let \(J\) be the first
+degree with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  J\) and \(a_J\ne0\), allowing
+\(J=+\infty\).
+
+Up to valuation \(D_1<v_E(p)\), terms whose integer
+binomial coefficient is divisible by \(p\) do not
+contribute. If an automorphism has lower break \(b\),
+the leading degree \(A\), whose \(p\)-adic order is
+exactly one, first changes in degree \(A+pb\), with
+nonzero coefficient. Every higher degree divisible
+by \(p\) changes later. The first prime-to-\(p\)
+degree first changes in degree \(J+b\). Therefore
+the first possible change has degree
+\[m(b)=\min\{A+pb,J+b\},              \qquad(\text{B-RD87.3})\]
+and it is the actual change degree when the two
+quantities are distinct and below \(v_E(p)\).
+Only equality of the two quantities permits
+cancellation. These assertions follow directly
+by expanding \(g\varpi=\varpi(1+d\varpi^b+\cdots)\);
+the same fixed-coefficient convention is used in B60
+and B81.
+
+Take \(0\ne g\in H\) and \(0\ne h\in T\).
+Since the lines differ, their breaks are \(t,u\),
+and their coordinate displacements are \(D_1,D_0\).
+In particular \(m(u)\le D_0\). Both expressions in
+(B-RD87.3) strictly increase with \(b\), so
+\(m(t)<D_0<D_1\). The first change for \(g\) must
+cancel. Consequently \(J\) is finite and
+\[J=A+(p-1)t.                    \qquad(\text{B-RD87.4})\]
+At the larger break \(u\), the degree \(J+u\) is
+strictly less than \(A+pu\), hence is the unique
+first change. Thus
+\(D_0=J+u=A+(p-1)t+u\), proving the identity.
+
+For the quotient assertion, every nonzero coset of
+a kernel line different from \(T\) contains one
+element of \(T\) and \(p-1\) elements outside it.
+The exact norm-polynomial quotient formula
+[ColmezCorpsLocaux, Proposition 3.7 and full proof,
+pp.~14--15] averages their
+\(b+1\) values and gives precisely
+\((u+(p-1)t)/p\). The quotient killing \(T\) instead
+has break \(t\). Thus the former is the larger
+of these two cyclic quotient breaks.
+\end{proof}
+
+\begin{lemma}[An explicit allowed base with the required cyclotomic quotient]
+\label{lemma-lem-b-rd89-base}
+Let \(k\) be an algebraically closed field of characteristic five,
+put \(K_0=W(k)[1/5]\), choose a primitive fifth root \(\zeta_5\),
+and set
+\[K_1=K_0(\zeta_5),\qquad \pi_1=\zeta_5-1.\]
+Let \(t\) be a root of
+\[(1+T)^5-\zeta_5+\pi_1^4T^2=0,
+       \qquad K=K_1(t).                              \qquad(\text{B-RD89.1})\]
+Then \(K\) is complete discretely valued, has residue field \(k\),
+and satisfies \(e_K=20\) and \(\mu_5\subset K\).
+The extension \(C=K(\mu_{25})/K\) is cyclic of degree five,
+with lower break three. The extension \(K(\mu_{125})/K\)
+is cyclic of degree 25. If \(L/K\) is the tame extension
+of degree 24, then \(L(\mu_{25})/L\) has break 72.
+\end{lemma}
+
+
+\begin{proof}
+The usual cyclotomic Eisenstein polynomial
+\(\Phi_5(1+X)\) shows that \(K_1/K_0\) has degree four,
+with uniformizer \(\pi_1\). Expanded over \(K_1\), the
+polynomial in (B-RD89.1) is
+\[T^5+5T^4+10T^3+(10+\pi_1^4)T^2+5T-\pi_1.
+                                                        \qquad(\text{B-RD89.2})\]
+It is Eisenstein at \(\pi_1\), so \([K:K_1]=5\),
+\(t\) is a uniformizer, \(v_K(\pi_1)=5\), and
+\(v_K(5)=20\). Completeness and the residue-field assertion
+follow from this finite totally ramified extension.
+
+Choose \(\zeta_{25}\) with \(\zeta_{25}^5=\zeta_5\),
+and put \(\alpha=\zeta_{25}-1\). The element
+\(x=\alpha-t\) satisfies the exact shifted polynomial
+\[-\pi_1^4t^2+
+ \sum_{j=1}^5\binom5j(1+t)^{5-j}X^j=0.               \qquad(\text{B-RD89.3})\]
+Its constant coefficient has \(K\)-valuation 22,
+its coefficients in degrees one through four have
+valuation 20, and its leading coefficient is one.
+Thus every intermediate point lies strictly above
+the chord from \((0,22)\) to \((5,0)\). All its roots,
+and in particular \(x\), have valuation \(22/5\).
+
+Since \(\mu_5\subset K\), adjoining \(\zeta_{25}\)
+gives a Galois extension of degree dividing five.
+The denominator in \(v_K(x)=22/5\) forces the degree
+to equal five. Normalizing \(v_C\), one has
+\(v_C(x)=22\). For every nonidentity
+\(g\in\operatorname{Gal}(C/K)\),
+\[gx-x=(\zeta_5^j-1)\zeta_{25}
+       \quad\text{for some }j\in\{1,2,3,4\},
+  \qquad v_C(gx-x)=25.                               \qquad(\text{B-RD89.4})\]
+The leading valuation 22 is prime to five, so the
+exact lower-break equality of
+Lemma~\ref{lemma-lem-b-rd60-break} applies to this actual
+coordinate and gives \(b(C/K)=25-22=3\).
+This also proves \(\mu_{25}\not\subset K\).
+
+For the next cyclotomic layer,
+\(K_1(\mu_{125})/K_1\) is cyclic of degree 25,
+with unique degree-five subfield \(K_1(\mu_{25})\).
+Its intersection with the degree-five extension
+\(K/K_1\) is therefore \(K_1\): a nontrivial intersection
+would make \(K=K_1(\mu_{25})\), contrary to what was
+just proved. Hence \(K(\mu_{125})/K\) is cyclic of
+degree 25. Finally the degree-24 tame extension is
+disjoint from every such cyclotomic five-extension.
+The tame uniformizer/Hensel calculation written in
+Corollary~[cor:B-RD88-cyclotomic] gives
+\(b(L(\mu_{25})/L)=24\cdot3=72\).
+\end{proof}
+
+\begin{lemma}[A lower bound for the actual cyclotomic conductor]
+\label{lemma-lem-b-rd93-cyclotomic}
+\emph{In its source, before it:} Throughout this subsection the field is complete discretely valued of mixed characteristic \((0,5)\), with algebraically closed residue field, \(e_K=20\), and \(\mu _5\subset K\).
+
+If \(\mu _{25}\not\subset K\), then
+\(K(\mu _{125})/K\) is cyclic of degree 25 and its last upper
+break is at least 20. More precisely, choose a Cohen coefficient
+field \(K_0\subset K\), put \(K_1=K_0(\mu _5)\), and let
+\(d=v_K(\mathfrak D_{K/K_1})\). Its last upper break is
+\[44-d\ge20.              \qquad(\text{B-RD93.1})\]
+After a tame extension of degree 24 the last upper break is
+therefore at least 480.
+\end{lemma}
+
+
+\begin{proof}
+The complete Cohen-ring argument used in B86 supplies \(K_0\)
+with the given residue field. Since \(e(K_1/K_0)=4\),
+the extension \(K/K_1\) is totally ramified of degree five.
+For a uniformizer \(t\) of \(K\), its minimal polynomial is
+Eisenstein of degree five. In its derivative the leading term
+\(5t^4\) has valuation 24. Every other nonzero term has valuation
+congruent to one of \(0,1,2,3\) modulo five, so cannot cancel
+this term. Thus
+\[d\le24.              \qquad(\text{B-RD93.2})\]
+
+Let \(T/K_1\) be the normal closure. Its group acts faithfully
+and transitively on five letters. Because the residue field is
+algebraically closed, the group is inertia; its wild subgroup is
+normal and nontrivial. A five-subgroup of \(S_5\) has order at
+most five, so the wild subgroup is the regular cyclic group of
+order five. Its normalizer in \(S_5\) gives
+\[\operatorname{Gal}(T/K_1)=C_5\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_m,\qquad m\mid4,\]
+where a nontrivial tame complement acts faithfully. There is just
+one positive lower break, say \(b_T\), and \(T/K\) is tame of
+degree \(m\). The different formula and transitivity give
+\[5m-1+4b_T=(m-1)+md,
+ \qquad u_T=\frac{b_T}{m}=\frac{d-4}{4}\le5.            \qquad(\text{B-RD93.3})\]
+
+Put \(C_2=K_0(\mu _{125})\) and \(C_1=K_0(\mu _{25})\).
+The cyclic extension \(C_2/K_1\) has degree 25. With uniformizer
+\(\zeta_{125}-1\), its order-25 elements have lower break four
+and its nontrivial order-five elements have lower break 24:
+the two differences have valuations five and 25, respectively.
+Thus its upper breaks are four and eight.
+
+The intersection \(T\cap C_2\) is \(K_1\). Indeed, a nontrivial
+intersection would contain \(C_1\), and give a cyclic quotient
+of order five of \(\operatorname{Gal}(T/K_1)\). This is impossible
+when \(m>1\), since the faithful tame action kills its wild
+subgroup in the abelianization. When \(m=1\), one has \(T=K\),
+and the intersection would force \(K=C_1\), contrary to the
+hypothesis. In particular \([KC_2:K]=25\).
+
+The last upper break eight of \(C_2/K_1\) is strictly above
+the last upper break of \(T/K_1\). Upper-quotient compatibility
+and the subgroup Herbrand conversion therefore give the last
+upper break of \(TC_2/T\) as
+\[\psi_{T/K_1}(8)
+ =m u_T+5m(8-u_T)=m(44-d).                            \qquad(\text{B-RD93.4})\]
+This is an equality: the order-five last cyclotomic subgroup
+is still present after the other factor has become trivial.
+The extension \(T/K\) is tame of degree \(m\), and is disjoint
+from the cyclic 25-extension \(KC_2/K\). Tame base change
+multiplies upper breaks by \(m\), proving (B-RD93.1).
+The final assertion follows by the same tame conversion.
+All subgroup and quotient conversions here are those of the
+complete Herbrand proof already used in B88--B92; no finite
+residue-field hypothesis is introduced.
+\end{proof}
+
+\begin{lemma}[A large quotient break forces equal displacement gaps]
+\label{lemma-lem-b-rd96-gap}
+\emph{In its source, before it:} In this subsection their residual wild action is nontrivial.
+
+Let \(T/S\) be an actual totally ramified elementary-abelian degree25
+extension of
+complete mixed-characteristic \((0,5)\) fields with perfect residue
+field. Let \(H\) be a line in its group. Suppose coordinates \(x_i\)
+have valuations \(A_i>0\), with \(5\mid A_i\), and fixed displacements
+\(D_{1,i}\) on \(H\setminus\{0\}\) and \(D_{0,i}\) outside \(H\), where
+\(A_i<D_{0,i}<D_{1,i}<v_T(5)\). Put \(\Delta_i=D_{0,i}-A_i\).
+If the conductor \(z\) of the cyclic quotient killing \(H\) satisfies
+\[z>\frac9{25}\min_i\Delta_i,
+ \qquad z>\frac15\max_i\Delta_i,
+                                                        \qquad(\text{B-RD96.15})\]
+then all \(D_{1,i}-D_{0,i}\) are equal.
+\end{lemma}
+
+
+\begin{proof}
+Choose fixed residue representatives in \(\mathcal O_S\) as in
+B60, and expand each \(x_i\) in a uniformizer of \(T\). Up to the
+stated cutoff, every exponent divisible by five has its first
+possible change at degree at least \(A_i+5h\) at a break \(h\).
+The first nonzero ordinary exponent \(J_i\) changes at degree
+\(J_i+h\), with nonzero coefficient; all later ordinary terms
+change later. This remains true if \(A_i\) is divisible by25 or125.
+Terms with five-divisible binomial coefficients lie beyond the
+cutoff. No nonzero coefficient at any specified ordinary degree
+is presumed.
+
+If there is a single break, it equals \(z\). The second inequality
+puts all divisible-exponent changes after \(D_{0,i}\). An element
+outside \(H\) therefore forces a finite first ordinary term with
+\(J_i+z=D_{0,i}\). Its leading coefficient is nonzero for every
+nonidentity element at that break, including those in \(H\).
+This would give \(D_{1,i}=D_{0,i}\), impossible.
+
+Suppose there are two lower breaks \(t<u\), with last line \(T_1\).
+If \(T_1\ne H\), choose an index with minimal \(\Delta_i\).
+An element of \(T_1\) is outside \(H\), so the unconditional
+fixed-coordinate inequality of B60 gives \(u\le\Delta_i\).
+If \(t>\Delta_i/5\), all divisible changes are after \(D_{0,i}\)
+already at \(t\). The displacement at \(u\) forces
+\(J_i+u=D_{0,i}\); at \(t\) this ordinary term is uniquely first
+and gives \(J_i+t<D_{0,i}<D_{1,i}\) for an element of \(H\).
+This is impossible. Hence \(t\le\Delta_i/5\), and the exact
+cyclic-quotient average gives
+\[z=\frac{u+4t}{5}\le\frac{9\Delta_i}{25},
+                                                        \qquad(\text{B-RD96.16})\]
+contrary to (B-RD96.15).
+
+The last line must therefore be \(H\), and \(t=z\). At the first
+break the second inequality in (B-RD96.15) puts every divisible
+term after \(D_{0,i}\). Thus the outside-\(H\) displacement forces
+\(J_i+t=D_{0,i}\). At the later break \(u\), divisible terms have
+increased at least five times as fast, whereas this ordinary
+term has increased by \(u-t\). It remains uniquely first below
+the prescribed displacement cutoff, so
+\[D_{1,i}=J_i+u,
+ \qquad D_{1,i}-D_{0,i}=u-t.
+                                                        \qquad(\text{B-RD96.17})\]
+If this putative first change were beyond the prescribed cutoff,
+it could not produce \(D_{1,i}\); thus the same equality is forced
+in all cases. This proves the assertion, including every possible
+vanishing of earlier ordinary coefficients.
+\end{proof}
+
+\begin{lemma}[A lower bound for the second cyclotomic upper break]
+\label{lemma-lem-b-rd98-different}
+Let \(p\ge5\) and let \(K\) be complete discretely valued of mixed
+characteristic \((0,p)\) with algebraically closed residue field,
+\(e_K=p(p-1)\) and \(\mu_p\subset K\), but \(\mu_{p^2}\not\subset K\).
+Then \(C=K(\mu_{p^3})/K\) is cyclic of degree \(p^2\). If its two
+upper breaks are \(\delta_1<\delta_2\), then
+\[\delta_1+p\delta_2\ge p(p^2-p-1).
+                                                        \qquad(\text{B-RD98.1})\]
+Consequently, if \(\delta_1\le p-1\), then
+\[\delta_2\ge p^2-p-2+\frac1p.
+                                                        \qquad(\text{B-RD98.2})\]
+No integrality theorem for upper breaks is needed.
+\end{lemma}
+
+
+\begin{proof}
+Choose a Cohen coefficient ring \(\Lambda\subset\mathcal O_K\)
+and put \(K_0=\operatorname{Frac}(\Lambda)\), as in the full
+proof of Lemma~\ref{lemma-lem-b-rd86-cyclotomic}. Its residue field
+is the same perfect field and its uniformizer is \(p\).
+For completeness, \([K:K_0]=e_K\): if \(\pi\) is a uniformizer
+of \(K\), the elements \(1,\pi,\ldots,\pi^{e_K-1}\) give a basis
+of \(\mathcal O_K/p\mathcal O_K\) over the residue field.
+Lifting coefficients to \(\Lambda\) and iterating \(p\)-adically
+shows that they span \(\mathcal O_K\) over \(\Lambda\).
+Their distinct valuations modulo \(e_K\) prove independence.
+This also proves the required finiteness over the chosen Cohen
+field without a finite-residue assumption.
+
+Set
+\[K_1=K_0(\mu_p),\qquad C_0=K_0(\mu_{p^3}),\qquad C=KC_0.
+                                                        \qquad(\text{B-RD98.3})\]
+Cyclotomic Eisenstein polynomials give
+\([K_1:K_0]=p-1\), \([K:K_1]=p\), and \(C_0/K_1\) cyclic of
+degree \(p^2\). Its unique degree-\(p\) subfield is
+\(K_0(\mu_{p^2})\). Therefore \(K\cap C_0=K_1\): a larger
+intersection would equal the degree-\(p\) field \(K\) and force
+\(\mu_{p^2}\subset K\), contrary to hypothesis. It follows that
+\[[C:K]=p^2,\qquad[C:C_0]=p.
+                                                        \qquad(\text{B-RD98.4})\]
+All these extensions have unchanged residue field and are
+totally ramified. The first assertion of the lemma follows.
+
+Write \(d(A/B)=v_A(\mathfrak D_{A/B})\) for a different exponent.
+The two elementary estimates needed are
+\[d(K/K_1)\le p^2-1,
+                      \qquad d(C/C_0)\ge p-1.
+                                                        \qquad(\text{B-RD98.5})\]
+To prove the first, a uniformizer \(\pi\) of \(K\) generates its
+ring over \(\mathcal O_{K_1}\) by the same uniformizer-expansion
+argument. Let its Eisenstein polynomial be
+\(f(X)=X^p+\sum_{i=0}^{p-1}a_iX^i\).
+The different is generated by \(f'(\pi)\), by the full
+monogenic different proof in [ColmezCorpsLocaux, Proposition3.18 and proof,
+pp.~17--18]. The leading derivative term
+has valuation
+\[v_K(p\pi^{p-1})=p^2-1.
+                                                        \qquad(\text{B-RD98.6})\]
+Every other nonzero derivative term \(i a_i\pi^{i-1}\),
+\(1\le i\le p-1\), has valuation congruent to \(i-1\) modulo \(p\),
+because \(v_K(a_i)\) is divisible by \(p\) and \(i\) is a unit.
+These residues are pairwise distinct and differ from \(-1\),
+the residue of (B-RD98.6). Thus no cancellation can remove the
+least term, and the first estimate follows. For \(C/C_0\) the
+same monogenic Eisenstein derivative formula shows that every
+term has valuation at least \(p-1\), proving the second estimate.
+
+The known cyclotomic extension \(C_0/K_1\) has lower breaks
+\(p-1\) and \(p^2-1\). Indeed \(\zeta_{p^3}-1\) is a uniformizer;
+an element whose cyclotomic exponent is \(1+pa\) with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a\)
+has uniformizer displacement of valuation \(p\), whereas a nonzero
+exponent \(1+p^2a\) gives valuation \(p^2\).
+The different formula, obtained by summing these displacement
+valuations, therefore gives
+\[d(C_0/K_1)=2p^2(p-1).
+                                                        \qquad(\text{B-RD98.7})\]
+This is also the integral ramification formula in
+[ColmezCorpsLocaux, Corollary3.19 and proof, p.~18].
+Different transitivity, whose complete trace-dual proof is
+[ColmezCorpsLocaux, Proposition3.17 and proof, p.~17],
+applied to the two actual towers over \(K_1\) gives
+\[\begin{split}
+ d(C/K)+p^2d(K/K_1)
+   &=d(C/C_0)+p\,d(C_0/K_1),\\
+ d(C/K)&\ge p-1+2p^3(p-1)-p^2(p^2-1)\\
+       &=p^2(p-1)^2+p-1.
+\end{split}                                             \qquad(\text{B-RD98.8})\]
+The ramification indices, not just the field names, determine
+the factors \(p^2\) and \(p\) in this identity.
+
+A cyclic group of order \(p^2\) has two positive lower breaks:
+the \(p\)th-power subgroup has larger break because its first
+ramification coefficient vanishes on taking a \(p\)th power.
+They are \(\delta_1\) and \(p\delta_2-(p-1)\delta_1\).
+Summing its lower ramification groups, or equivalently applying
+the same different formula, yields
+\[d(C/K)=(p-1)(\delta_1+p\delta_2+p+1).
+                                                        \qquad(\text{B-RD98.9})\]
+Substitute (B-RD98.8), divide by \(p-1\), and subtract \(p+1\).
+This proves (B-RD98.1). Using \(\delta_1\le p-1\) gives
+(B-RD98.2), with its rational endpoint retained. No Hasse--Arf
+integrality or finite-residue class-field theorem is invoked.
+\end{proof}
+
+\begin{lemma}[The scaled cyclotomic alternatives]
+\label{lemma-lem-b-rd99-cyclotomic}
+Under (B-RD99.1), the following statements hold for the common
+tame extension \(L/K\) of degree \(N\).
+If \(\mu_{p^2}\subset L\), then \(L(\mu_{p^3})/L\) has degree
+\(p\) and lower break \(tN^2\).
+If \(\mu_{p^2}\not\subset K\), then \(C=K(\mu_{p^3})/K\)
+is cyclic of degree \(p^2\) and its upper breaks satisfy
+\[\delta_1+p\delta_2\ge tp(p^2-p-1).
+                                                        \qquad(\text{B-RD99.12})\]
+In particular \(\delta_1\le t(p-1)\) implies
+\(\delta_2\ge t(p^2-p-2+1/p)\).
+\end{lemma}
+
+
+\begin{proof}
+Choose a Cohen ring in \(\mathcal O_K\) and let \(K_0\) be its
+fraction field. The uniformizer-basis argument of B98 gives
+\([K:K_0]=e\) for this arbitrary perfect residue field. Put
+\(K_1=K_0(\mu_p)\), \(K_2=K_0(\mu_{p^2})\) and
+\(C_0=K_0(\mu_{p^3})\).
+If \(\mu_{p^2}\subset L\), its degree over \(K\) divides both
+\(p\) and \(N\), so it lies in \(K\). Then \(K/K_2\) is totally
+ramified of degree \(t\), prime to \(p\), and is tame. The
+cyclotomic \(C_0/K_2\) has degree \(p\) and break \(N\), by its
+actual uniformizer \(\zeta_{p^3}-1\). Tame base change first
+by degree \(t\) and then degree \(N\) gives degree \(p\) and break
+\(tN^2\). The disjointness follows from coprime degrees at
+each step; no assumption that \(t\) is prime to \(N\) is needed.
+
+Now suppose \(\mu_{p^2}\not\subset K\). The actual degree
+\([K:K_1]=tp\) has \(p\)-adic order one. The cyclic \(p^2\) field
+\(C_0/K_1\) intersects \(K\) in degree at most \(p\); its unique
+degree-\(p\) field is \(K_2\), forbidden by hypothesis. Therefore
+\(K\cap C_0=K_1\), \([C:K]=p^2\) and \([C:C_0]=tp\).
+All are actual totally ramified extensions.
+
+For a uniformizer \(\pi\) of \(K\), let \(f\) be its degree-\(tp\)
+Eisenstein polynomial over \(K_1\). Its leading derivative term
+has valuation
+\[v_K(tp\pi^{tp-1})=e+tp-1=tp^2-1.
+                                                        \qquad(\text{B-RD99.13})\]
+For \(1\le i<tp\), the other nonzero term \(i a_i\pi^{i-1}\)
+has valuation congruent to \(i-1\) modulo \(tp\). Indeed
+\(v_K(a_i)\) is a multiple of \(tp\) and
+\(v_K(i)=tp(p-1)v_p(i)\) is too, including when \(p\mid i\).
+The residues are distinct and different from the leading
+residue \(tp-1\). Hence no cancellation removes the least term,
+and \(d(K/K_1)\le tp^2-1\). Monogenicity and the derivative
+formula are exactly the full B98 argument and the original
+[ColmezCorpsLocaux, Proposition3.18 and complete proof, pp.~17--18]. The degree-\(tp\) Eisenstein derivative
+for \(C/C_0\) has every term of valuation at least \(tp-1\),
+so \(d(C/C_0)\ge tp-1\).
+
+The exact cyclotomic different is still
+\(d(C_0/K_1)=2p^2(p-1)\). Different transitivity in the two
+actual towers, with ramification factors \(p^2\) and \(tp\),
+gives
+\[\begin{split}
+ d(C/K)&\ge tp-1+tp\,2p^2(p-1)-p^2(tp^2-1)\\
+       &=(p-1)\{tp(p^2-p-1)+p+1\}.
+\end{split}                                             \qquad(\text{B-RD99.14})\]
+The full trace-dual transitivity and ramification-different
+proofs are [ColmezCorpsLocaux, Proposition3.17 and Corollary3.19,
+pp.~17--18]. A cyclic group of order \(p^2\)
+has two positive lower breaks, since its nontrivial \(p\)th-power
+subgroup has strictly later leading ramification coefficient.
+Its different is \((p-1)(\delta_1+p\delta_2+p+1)\).
+Comparison gives (B-RD99.12) and its consequence. This retains
+the rational endpoint and uses neither a finite-residue theorem
+nor upper-break integrality.
+\end{proof}
+
+\section{Ramification thresholds for Grothendieck’s inertia character question after Bondarko and Drinfeld}
+\label{section-ramification-thresholds-for-grothendieck-4}
+
+\noindent
+Results library, Chapter 312. This chapter studies how much actual finite torsion is needed to recover the special inertia character of a height-two Barsotti–Tate group over a complete mixed-characteristic field. The exact prime-to-p index in 312.1, the wild bands in 312.5 and 312.12, and the general recovery result in 312.10 combine graph valuations with explicit mixed comparison constructions. The elliptic results distinguish full-class, elliptic and prescribed-field existence, culminating in the exact level-p-squared criterion 312.179 and the wild three-power torsion construction 312.202. The divisorial Cartan invariants and regular charts in 312.188–312.195 are accompanied by separate constraints on point fields, Cartier indices, finite images and universal frames. The arguments use Bondarko (2006), Drinfeld (1974), Serre and Tate (1968), and Király and Lütkebohmert (2013). It refines inertia results collected in chapter 268 and the earlier material in chapters 296–297, and is continued by chapter 320.
+
+\begin{theorem}[Exact last cyclotomic upper break]
+\label{theorem-thm-cyclotomic-exact}
+Let \(p\ge3\), and suppose that \(K\) is complete discretely valued of characteristic zero with algebraically closed residue field of characteristic \(p\), \(e_K=p(p-1)\), \(\mu_p\subset K\), and \(\mu_{p^2}\not\subset K\). Choose a Cohen coefficient field \(K_0\subset K\), put \(K_1=K_0(\mu_p)\), and write \(d=v_K(\mathfrak D_{K/K_1})\). The last upper ramification break of \(K(\mu_{p^3})/K\) is exactly
+\begin{equation}
+ \delta_2=(p-1)(2p+1)-d\ge p(p-1).
+\end{equation} Here \(e_K=v_K(p)\) for \(v_K(K^\times)=\mathbb Z\), \(\mathfrak D\) denotes the different ideal, and upper breaks use the classical ramification numbering.
+\end{theorem}
+
+
+\begin{proof}
+A Cohen coefficient field gives \([K:K_0]=p(p-1)\), hence \([K:K_1]=p\). The Eisenstein derivative calculation given below proves \(d\le p^2-1\). Let \(T/K_1\) be the normal closure of \(K/K_1\). Its Galois group acts faithfully and transitively on the \(p\) roots of a minimal polynomial. Since the residue field is algebraically closed, the entire group is inertia. Its wild subgroup is a nontrivial normal \(p\)-subgroup of the symmetric group on \(p\) letters, hence has order \(p\) and acts regularly. The normalizer of this subgroup is the affine group \(C_p\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbf F_p^\times\). Thus
+\[\operatorname{Gal}(T/K_1)=C_p\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_m,\qquad m\mid p-1,\]
+with faithful tame action when \(m>1\). The extension \(T/K\) is tame of degree \(m\). If \(b\) is the unique positive lower break of \(T/K_1\), the different formula in the tower \(T/K/K_1\) gives
+\[pm-1+(p-1)b=(m-1)+md,
+ \qquad u_T=\frac bm=\frac{d-(p-1)}{p-1}\le p.\]
+Here \(u_T\) is its unique positive upper break.
+
+Set \(C_0=K_0(\mu_{p^3})\). The cyclic extension \(C_0/K_1\) has upper breaks \(p-1\) and \(2(p-1)\): its lower breaks, computed on \(\zeta_{p^3}-1\), are \(p-1\) and \(p^2-1\). It is disjoint from \(T\) over \(K_1\). Indeed, a nontrivial intersection would contain \(K_0(\mu_{p^2})\) and give a cyclic quotient of order \(p\) of \(C_p\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_m\). If \(m>1\), the faithful tame action makes the \(C_p\) factor trivial in the abelianization. If \(m=1\), the intersection would force \(K=K_0(\mu_{p^2})\), contrary to the hypothesis.
+
+Since \(2(p-1)>u_T\), the last cyclotomic ramification group persists after the \(T\) factor has become trivial. The quotient and subgroup forms of Herbrand's theorem therefore give the last upper break of \(TC_0/T\) as
+\begin{align*}
+ \psi_{T/K_1}\bigl(2(p-1)\bigr)
+ &=m u_T+pm\bigl(2(p-1)-u_T\bigr)\\
+ &=m\bigl((p-1)(2p+1)-d\bigr).
+\end{align*}
+The tame extension \(T/K\) has degree \(m\) and is disjoint from the cyclotomic extension over \(K\). Tame base change multiplies its positive upper breaks by \(m\). Dividing the displayed expression by \(m\) proves the identity; \(d\le p^2-1\) gives the lower bound \(p(p-1)\).
+\end{proof}
+
+\begin{theorem}[Lower bound for two cyclotomic breaks]
+\label{theorem-thm-cyclotomic-bound}
+Let \(p\ge3\). Suppose that \(K\) is complete discretely valued of characteristic zero with algebraically closed residue field of characteristic \(p\), \(e_K=p(p-1)\), \(\mu_p\subset K\), and \(\mu_{p^2}\not\subset K\). Then \(C=K(\mu_{p^3})\) is cyclic of degree \(p^2\) over \(K\). If \(\delta_1<\delta_2\) are its upper ramification breaks, in the classical convention without a conductor shift, then
+\begin{equation}
+ \delta_1+p\delta_2\ge p(p^2-p-1).
+\end{equation}
+Consequently \(\delta_1\le p-1\) implies
+\begin{equation}
+ \delta_2\ge p^2-p-2+\frac1p.
+\end{equation} Here \(e_K=v_K(p)\) for the integer-valued normalized valuation.
+\end{theorem}
+
+
+\begin{proof}
+Choose a Cohen coefficient ring \(W(k)\subset\mathcal O_K\) and write \(K_0=W(k)[1/p]\). The extension \(K/K_0\) is finite of degree \(e_K\). For completeness, if \(\pi\) is a uniformizer of \(K\), then \(1,\pi,\ldots,\pi^{e_K-1}\) give a basis of \(\mathcal O_K/p\mathcal O_K\) over \(k\). Successive \(p\)-adic lifting spans \(\mathcal O_K\) over \(W(k)\), and distinct valuations modulo \(e_K\) prove independence. This argument works for infinite perfect \(k\).
+
+Put
+\[K_1=K_0(\mu_p),\qquad C_0=K_0(\mu_{p^3}),\qquad C=KC_0.\]
+Cyclotomic Eisenstein polynomials give \([K_1:K_0]=p-1\) and \([K:K_1]=p\). For odd \(p\), \(C_0/K_1\) is cyclic of degree \(p^2\) and its unique degree-\(p\) subfield is \(K_0(\mu_{p^2})\). The hypothesis \(\mu_{p^2}\not\subset K\) therefore implies \(K\cap C_0=K_1\). Consequently
+\[[C:K]=p^2,\qquad[C:C_0]=p.\]
+All fields have the same residue field and all extensions in these towers are totally ramified.
+
+We need two elementary bounds:
+\begin{equation}
+ d(K/K_1)\le p^2-1,
+ \qquad d(C/C_0)\ge p-1.
+\end{equation}
+A uniformizer of \(K\) generates its ring of integers over \(\mathcal O_{K_1}\). Its minimal polynomial is Eisenstein,
+\(f(X)=X^p+\sum_{i=0}^{p-1}a_iX^i\).
+The leading derivative term \(p\pi^{p-1}\) has valuation \(p(p-1)+(p-1)=p^2-1\). Each other nonzero term \(ia_i\pi^{i-1}\) has valuation congruent to \(i-1\) modulo \(p\), because \(1\le i<p\) and \(v_K(a_i)\) is divisible by \(p\). These residues are pairwise distinct and exclude the residue \(-1\) of the leading term. Thus the least valuation occurs only once and cannot cancel, proving the first inequality. For the degree-\(p\) extension \(C/C_0\), the Eisenstein derivative formula gives valuation at least \(p-1\) for every term, proving the second.
+
+The cyclotomic extension \(C_0/K_1\) has lower breaks \(p-1\) and \(p^2-1\). Indeed, \(\zeta_{p^3}-1\) is a uniformizer. An exponent \(1+pa\), with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a\), displaces it by an element of valuation \(p\); an exponent \(1+p^2a\), with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a\), gives valuation \(p^2\). Summing these displacements gives
+\[d(C_0/K_1)=(p^2-p)p+(p-1)p^2=2p^2(p-1).\]
+Different transitivity in the two towers over \(K_1\) yields
+\begin{align*}
+ d(C/K)+p^2d(K/K_1)
+ &=d(C/C_0)+p\,d(C_0/K_1),\\
+ d(C/K)&\ge p-1+2p^3(p-1)-p^2(p^2-1)\\
+ &=p^2(p-1)^2+p-1.
+\end{align*}
+
+A totally ramified cyclic group of order \(p^2\) has two positive breaks. In terms of its upper breaks \(\delta_1<\delta_2\), the lower breaks are \(\delta_1\) and \(p\delta_2-(p-1)\delta_1\). The upper-to-lower conversion is the Herbrand function of [Serre1979, Chapter~IV, \S3, pp.~73--76]. Summing the lower groups gives
+\[d(C/K)=(p^2-1)(\delta_1+1)
+ +(p-1)\bigl(p\delta_2-p\delta_1\bigr)
+ =(p-1)(\delta_1+p\delta_2+p+1).\]
+Substitution of the preceding lower bound gives
+\(\delta_1+p\delta_2\ge p(p^2-p-1)\). If \(\delta_1\le p-1\), divide the resulting inequality for \(p\delta_2\) by \(p\) to obtain~[eq:second-break].
+\end{proof}
+
+\begin{lemma}[Upper breaks of successive common point fields]
+\label{lemma-lem-point-conductors}
+Let \(p\ge5\) and let \(K\) be a complete discretely valued characteristic-zero field with algebraically closed residue field of characteristic \(p\), \(e_K=p(p-1)\) and \(\mu_p\subset K\). Let \(G_1,G_2/K\) be height-two Barsotti--Tate groups with potentially supersingular good reduction and an actual \(p^3\)-torsion isomorphism. Put \(q=p^2\), \(N=p^2-1\), and let \(L/K\) be the common tame good-reduction extension of degree \(N\). Assume, for the irreducible unequal-character comparison considered here, that the common residual inertia representation is irreducible over \(\mathbf F_p\) and that the finite special inertia characters differ. Both models then have one-slope first-level polygons and rational \(p\)-torsion over \(L\). Using the common torsion module and a chosen basis, let \(W_1\subset M_2(\mathbf F_p)\) be the image \(A\bmod p\) of inertia matrices \(1+pA\) modulo \(p^2\), let \(W_2\) be the terminal image of matrices \(1+p^2B\) modulo \(p^3\), and put \(r_1=\dim_{\mathbf F_p}W_1\). Write \(F_j=L(G_1[p^j])=L(G_2[p^j])\) for the common division fields. Choose a primitive \(p^2\)-torsion point \(P\) and a lift \(P^+\) of exact order \(p^3\) with \(pP^+=P\), and put \(E=L(P)\) and \(T=L(P^+)\). The last upper breaks of \(E/L\) and \(T/E\) are respectively
+\[c_1=N(p-1),\qquad c_2=(q^2-1)(p-1).\]
+The last upper break of \(F_2/L\) is \(c_1\), and that of \(F_3/F_2\) is at most \(p^{r_1-2}c_2\).
+\end{lemma}
+
+
+\begin{proof}
+In either successive point extension the group is \(\mathbf F_p^2\), the coordinate valuation is \(A=e\), and every nonidentity element has displacement \(D\), with \(D=qA\) or \(q^2A\). The two leading translation maps fill \(\mathbf F_q\) and have the Frobenius relation. Put \(b_0=(D-A)/p\).
+
+If there is just one lower break \(b<b_0\), cancellation in~[eq:first-change] forces \(J=A+(p-1)b\) and \(d_g^{p-1}=\kappa\ne0\) on all \(q-1\) nonzero leading ramification coefficients. This is impossible for a polynomial of degree \(p-1\). If \(b>b_0\), the unique ordinary term of degree \(D-b\) makes the leading maps scalar proportional, also impossible. Hence a single break equals \(b_0\).
+
+If there are two lower breaks \(t<u\), then \(t<b_0\). For if \(t\ge b_0\), no ordinary term can precede degree \(D\) at \(t\), and every term would follow \(D\) at \(u\). Cancellation at \(t\) therefore forces \(J=A+(p-1)t\). At \(u\) it is uniquely earliest, so
+\[u+(p-1)t=D-A.\]
+Herbrand's formula makes the last upper break \((u+(p-1)t)/p=b_0\). This proves the two stated values.
+
+Choose a basis \(P_1,P_2\) of \(p^2\)-torsion. Then \(F_2=L(P_1)L(P_2)\). Both elementary abelian point fields have last break \(c_1\), so their compositum has that last break: every cyclic character is a sum of characters coming from the factors, and conductors do not increase under addition.
+
+Lift the basis to \(P_i^+\) and set \(E_i=L(P_i)\), \(T_i=L(P_i^+)\) and \(D_i=F_2T_i\). The terminal translations are already the full translations of \(T_i/E_i\), giving
+\[F_2\cap T_i=E_i,\quad[D_i:F_2]=q,\quad
+ [F_2:E_i]=p^{r_1-2},\quad D_1D_2=F_3.\]
+For completeness let \(H_i\) and \(S_i\) be the stabilizers of \(P_i\) and \(P_i^+\) in \(\operatorname{Gal}(F_3/L)\), and let \(U\) be the terminal subgroup. Surjectivity of terminal translations says \(US_i=H_i\), which proves the intersection. The subgroup \(U\cap S_i\) is central. For first-layer matrices \(A,C\) of \(H_i\), both kill the residual vector \(v_i\), so \([A,C]v_i=0\); their \(p\)th powers also kill it. Hence \(D_i/E_i\) is an elementary abelian Galois extension.
+
+For upper index \(u>c_2\), its ramification group has trivial image in \(\operatorname{Gal}(T_i/E_i)\). Its intersection with \(\operatorname{Gal}(D_i/F_2)\) is therefore trivial, since \(D_i=F_2T_i\). The subgroup form of Herbrand's theorem bounds the last break of \(D_i/F_2\) by \(\psi_{F_2/E_i}(c_2)\le p^{r_1-2}c_2\). The two fields \(D_i\) generate the elementary abelian terminal extension, proving the same bound for \(F_3/F_2\). These are the quotient and subgroup conversions of [Serre1979, Chapter~IV, \S3, Propositions~14--15, pp.~75--76].
+\end{proof}
+
+\begin{lemma}[Cyclotomic lower break at the first wild index]
+\label{lemma-lem-first-wild-cyclotomic-break}
+Let \(p\ge5\), let \(K\) be a complete discretely valued characteristic-zero field with algebraically closed residue characteristic \(p\), \(e_K=p(p-1)\) and \(\mu_p\subset K\), put \(N=p^2-1\), and let \(L/K\) be the tame extension of degree \(N\). If \(\mu_{p^2}\subset L\), then \(\mu_{p^2}\subset K\), the extension \(C=L(\mu_{p^3})/L\) is cyclic of degree \(p\), and every nonidentity element has lower break \(N^2\).
+\end{lemma}
+
+
+\begin{proof}
+The degree of \(K(\mu_{p^2})/K\) divides both \(p\) and the prime-to-\(p\) integer \(N\), so this extension is trivial.
+Choose a Cohen coefficient ring \(\Lambda\subset\mathcal O_K\) with the same perfect residue field, using Theorem \ref{algebra-theorem-cohen-structure-theorem}, and put \(K_0=\operatorname{Frac}\Lambda\). The shifted polynomial \(\Phi_{p^2}(1+T)\) is Eisenstein of degree \(p(p-1)=e_K\). Its root \(\zeta_{p^2}-1\) is a uniformizer of \(K\), and successive expansion in that uniformizer with coefficients in \(\Lambda\) gives \(K=K_0(\zeta_{p^2})\). The analogous \(p^3\)-cyclotomic polynomial gives a cyclic degree-\(p\) extension \(K_3/K\) with uniformizer \(\pi_3=\zeta_{p^3}-1\). Every nonidentity automorphism satisfies
+\[v_{K_3}(\sigma\pi_3-\pi_3)=v_{K_3}(\zeta_p-1)=p^2,\]
+so its lower break is \(N\). The compositum \(C=LK_3\) has degree \(p\) over \(L\). In its normalized valuation, \(v_C(\pi_3)=N\) and \(v_C(\pi_L)=p\). Choose integers \(a,b\) with \(aN+bp=1\). Then \(\pi_3^a\pi_L^b\) is a uniformizer, \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a\), and its nonidentity displacement ratio has valuation \(N^2\). Thus
+\begin{equation}
+                   b(C/L)=N^2.
+\end{equation}
+\end{proof}
+
+\begin{lemma}[Conductor with an opposite displacement line]
+\label{lemma-lem-opposite-line-conductor}
+Let \(p\) be a prime, and let \(T/S\) be a totally ramified Galois extension of complete discretely valued mixed-characteristic fields with the same perfect residue field, group \(\mathbf F_p^2\), and two lower breaks \(t<u\), with last line \(V\). Suppose a coordinate \(x\) has \(v_p(A)=1\), where \(A=v_T(x)\), and displacement \(D_1\) on a line \(H\setminus\{0\}\) and \(D_0\) off it, with \(A<D_0<D_1<v_T(p)\). If \(H\ne V\), the last upper break is \((D_0-A)/p\). Displacement means \(v_T(\sigma(x)-x)\) for a nonidentity automorphism \(\sigma\), and \(V\) is the order-\(p\) subgroup surviving at the last lower break.
+\end{lemma}
+
+
+\begin{proof}
+Use the expansion~[eq:first-change]. A nonzero element of \(H\) has break \(t\) and displacement \(D_1\), while a nonzero element of \(V\) has break \(u\) and displacement \(D_0\). Both possible first-change degrees increase strictly with the break. Thus the first change at \(t\) would occur before \(D_0\) unless it cancels. Cancellation forces a nonzero ordinary term of degree \(J=A+(p-1)t\). At \(u\) that term is uniquely first, giving \(J+u=D_0\). The last upper break is therefore \((u+(p-1)t)/p=(D_0-A)/p\).
+\end{proof}
+
+\begin{lemma}[Numerical breaks for a common high-displacement line]
+\label{lemma-lem-common-high-numbers}
+\emph{In its source, before it:} Throughout this section \(e=20\), \(N=24\), \(s=120\), and \(v_L(5)=480\).
+
+Let the extension be a totally ramified Galois extension of complete discretely valued mixed-characteristic \((0,5)\) fields with common perfect residue field and Galois group \(\mathbf F_5^2\). Suppose an elementary abelian degree 25 extension has two coordinate rows
+\[A_i=5m_i,\qquad D_{0,i}=125m_i,\qquad
+ D_{1,i}=15000-625m_i,\qquad v(5)=60000,\]
+with a common high-displacement line, where \(1\le m_1<m_2\le19\) and both \(m_i\) are prime to five. Then that line is last, and the two lower breaks and the larger upper break are
+\[t=24m_1,\qquad u=15000-630m_2-96m_1,
+ \qquad C=3000-126m_2.\] In each coordinate row \(A_i=v(x_i)\), and \(D_{1,i}\) (respectively \(D_{0,i}\)) is \(v(\sigma x_i-x_i)\) on the common high-displacement line minus zero (respectively outside that line); \(v\) is the normalized valuation of the upper field.
+\end{lemma}
+
+
+\begin{proof}
+A single break \(h\) is impossible. If the first coordinate change were below \(D_{0,i}\), a nonzero additive polynomial of degree at most five would vanish on all 25 injective leading coefficients. At \(D_{0,i}\) a unique monomial could not vanish precisely on the high line. A tie is therefore necessary, forcing \(h=(D_{0,i}-A_i)/5=24m_i\) for both models. These values differ.
+
+For two breaks \(t<u\), a last line different from the high line would give larger upper break \(24m_i\) in both models by Lemma~\ref{lemma-lem-opposite-line-conductor}. Hence the high line is last. Put \(r_i=24m_i\). The expansion~[eq:first-change], with first ordinary exponent \(J_i\), gives
+\[\begin{array}{c|c|c}
+ &J_i&\text{last-break equality}\\\ hline
+ t<r_i&5m_i+4t&u+4t=15000-630m_i\\
+ t>r_i&125m_i-t&u-t=15000-750m_i.
+\end{array}\]
+In the first row the two earlier terms must cancel; in the second the ordinary term is uniquely first. At the later break it is uniquely first in both cases. The same strict row in both models forces equal parameters. The mixed strict case gives \(t=150m_1-126m_2<24m_1\), contrary to its assumed position. At \(t=r_2\), the first model gives \(u=15000-750m_1+24m_2\). For the second model, \(A_2+5u-D_{1,2}=750(80-5m_1+m_2)>0\), because \(m_1<m_2\le19\). Thus the ordinary term controls the later displacement. The boundary requires \(J_2\ge101m_2\), but that later displacement forces \(J_2=750m_1-649m_2\), implying \(m_1\ge m_2\). Thus \(t=r_1\), and the larger parameter supplies the asserted formulas.
+\end{proof}
+
+\begin{lemma}[A large quotient break forces equal displacement gaps]
+\label{lemma-lem-large-gap}
+\emph{In its source, before it:} Throughout this section \(e=20\), \(N=24\), \(s=120\), and \(v_L(5)=480\).
+
+Let \(T/S\) be a totally ramified Galois extension of complete discretely valued mixed-characteristic \((0,5)\) fields with common perfect residue field and elementary abelian Galois group of order 25, with a line \(H\) in its group. Suppose coordinates have values \(A_i>0\), \(5\mid A_i\), and displacements \(D_{1,i}\) on \(H\setminus\{0\}\) and \(D_{0,i}\) off \(H\), with
+\[A_i<D_{0,i}<D_{1,i}<v_T(5).\]
+Put \(\Delta_i=D_{0,i}-A_i\). If the cyclic quotient killing \(H\) has conductor \(z\) satisfying
+\[z>\frac9{25}\min_i\Delta_i,\qquad
+ z>\frac15\max_i\Delta_i,\]
+then every gap \(D_{1,i}-D_{0,i}\) is the same. Coordinate displacement is \(v_T(\sigma x_i-x_i)\); conductor here means the classical upper ramification break, without a shift by one.
+\end{lemma}
+
+
+\begin{proof}
+In the expansion in a uniformizer with fixed coefficient representatives, every five-divisible exponent has its first possible change at degree at least \(A_i+5h\) at break \(h\). The first nonzero ordinary exponent \(J_i\) changes at \(J_i+h\) with nonzero coefficient. This holds also when \(25\mid A_i\); terms with five-divisible binomial coefficients are beyond the stated mixed-characteristic cutoff.
+
+If there is a single break \(z\), the second inequality places all divisible terms after \(D_{0,i}\). An ordinary term must give \(J_i+z=D_{0,i}\), and it is nonzero for every nonidentity element, including those of \(H\). This contradicts \(D_{1,i}>D_{0,i}\).
+
+Suppose the lower breaks are \(t<u\), with last line \(V\ne H\). Choose \(i\) minimizing \(\Delta_i\). The displacement on \(V\) gives \(u\le\Delta_i\). If \(t>\Delta_i/5\), the ordinary term forced at \(u\) would already give \(J_i+t<D_{0,i}<D_{1,i}\) on \(H\), a contradiction. Thus \(t\le\Delta_i/5\), and the quotient conductor is \((u+4t)/5\le9\Delta_i/25\), again impossible. Hence \(V=H\) and \(t=z\). At \(t\), every divisible term is later than \(D_{0,i}\), so \(J_i+t=D_{0,i}\). At \(u\) these terms increase at least five times as fast as the ordinary term; therefore \(D_{1,i}=J_i+u\). The common gap is \(u-t\).
+\end{proof}
+
+\begin{lemma}[The valuation change in a cyclic degree-p extension]
+\label{lemma-cr-lem-valuation}
+Let \(F/F_0\) be a totally ramified cyclic extension of degree \(p\) of
+complete discretely valued fields of characteristic zero, with common
+perfect residue field of characteristic \(p\). Let \(w\) be the integer
+valuation of \(F\), let \(\sigma\) be nonidentity, and let \(b\) be its lower
+ramification break. For every \(x\) in the maximal ideal of \(\mathcal O_F\),
+\[w(\sigma(x)-x)\geq w(x)+b.\]
+Equality holds when \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  w(x)\).
+\end{lemma}
+
+
+\begin{proof}
+Choose a uniformizer \(\varpi\) of \(F\). The residue of
+\(\sigma(\varpi)/\varpi\) has order dividing \(p\) in the multiplicative
+group of a field of characteristic \(p\), so it is~\(1\). Thus \(b\geq1\), and
+\[\sigma(\varpi)=\varpi+u\varpi^{b+1}
+                  +\text{terms of larger valuation},\qquad u\in\mathcal O_F^*.\]
+Use Teichmüller representatives from the coefficient ring of \(F_0\) for
+the common residue field; they are fixed by \(\sigma\). Every element of
+\(\mathcal O_F\) has a convergent expansion in powers of \(\varpi\) with
+these coefficients. The binomial expansion gives
+\[w\bigl(\sigma(\varpi^j)-\varpi^j\bigr)\geq j+b\qquad(j\geq1).\]
+When \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j\), the first binomial term has exactly this valuation, and
+all later terms have larger valuation because \(b\geq1\). Apply these
+estimates to the expansion of \(x\). If its first exponent \(w(x)\) is prime
+to \(p\), its change has strictly smaller valuation than the changes of all
+subsequent terms. This proves the equality assertion as well.
+\end{proof}
+
+\begin{proposition}[A cyclotomic base with lower break three]
+\label{proposition-prop-break-three-base}
+There is a complete discretely valued field \(K\) with algebraically closed residue field of characteristic five, absolute index \(20\) and \(\mu_5\subset K\), such that \(K(\mu_{25})/K\) is cyclic of degree five with lower break three, and \(K(\mu_{125})/K\) is cyclic of degree \(25\). After a tame extension \(L/K\) of degree \(24\), the extension \(L(\mu_{25})/L\) has lower break \(72\).
+\end{proposition}
+
+
+\begin{proof}
+Let \(k\) be algebraically closed of characteristic five, put \(K_0=W(k)[1/5]\), \(K_1=K_0(\zeta_5)\) and \(\pi_1=\zeta_5-1\). The shifted cyclotomic polynomial is Eisenstein, so \(e_{K_1}=4\) and \(\pi_1\) is a uniformizer. Set
+\[f(T)=(1+T)^5-\zeta_5+\pi_1^4T^2.\]
+Its constant term is \(-\pi_1\), all its other nonleading coefficients have positive valuation, and it is monic. Thus it is Eisenstein. For a root \(t\), the field \(K=K_1(t)\) has index \(20\) and uniformizer \(t\).
+
+Put \(z=\zeta_{25}-(1+t)\). The equation \(f(t)=0\) gives
+\[z^5+5(1+t)z^4+10(1+t)^2z^3+10(1+t)^3z^2
+           +5(1+t)^4z-\pi_1^4t^2=0.\]
+The constant coefficient has \(K\)-valuation \(22\), while all four intermediate coefficients have valuation \(20\). They lie strictly above the Newton segment from \((0,22)\) to \((5,0)\). Hence every root has valuation \(22/5\), and \([K(\zeta_{25}):K]=5\). This extension is cyclic because \(\mu_5\subset K\).
+
+Normalize its valuation by \(w=5v_K\). For a nonidentity automorphism,
+\[w(z)=22,\qquad
+ \sigma(z)-z=(\zeta_5^a-1)\zeta_{25},\qquad
+ w(\sigma(z)-z)=25.\]
+Since \(22\) is prime to five, the uniformizer-expansion equality gives lower break \(25-22=3\).
+
+The extension \(K_1(\mu_{125})/K_1\) is cyclic of degree \(25\) and has unique degree-five subfield \(K_1(\mu_{25})\). A nontrivial intersection with the degree-five field \(K\) would force equality with that subfield, contrary to \([K(\mu_{25}):K]=5\). The intersection is therefore \(K_1\), proving the degree and cyclicity assertion. The same tame uniformizer calculation as above multiplies the degree-five break by \(24\), giving \(72\) over \(L\). No formal-group existence is inferred from this field construction.
+\end{proof}
+
+\begin{lemma}[Different and cyclic ramification criteria]
+\label{lemma-cor-fixed-wild-classical-criterion}
+Let \(p\ge5\), let \(R\) be a complete discrete valuation ring of characteristic zero with algebraically closed residue field \(\kappa\) of characteristic \(p\), and put \(K=\operatorname{Frac}(R)\), \(e=v_R(p)=p(p-1)\) and \(g=(p-1)^2/2\). For a uniformizer \(\pi\) put \(C=-p/\pi^e\in R^\times\). Choose a Cohen coefficient ring \(W(\kappa)\subset R\), put \(K_0=\operatorname{Frac}W(\kappa)\) and \(K_1=K_0(\mu_p)\subset K\), and normalize different exponents in the top field. The existence over \(K\) of a potentially supersingular elliptic curve of exact semistability defect two with a rational point of exact order \(p^2\), equivalently the existence of such a curve whose actual \(p^2\)-torsion agrees with that of a split Tate curve, or equivalently that \(C\) is a \(p\)th power modulo \(\pi^g\) but not modulo \(\pi^{g+1}\), is also equivalent to each of
+\[d(K/K_0)=\frac{3p^2-4p-1}{2},\qquad
+ d(K/K_1)=\frac{p^2-1}{2},\]
+and to the condition that \(K/K_1\) be cyclic of degree \(p\) with unique positive lower ramification break \((p-1)/2\). No Galois hypothesis on \(K/K_0\) or \(K/K_1\) is imposed.
+\end{lemma}
+
+
+\begin{proof}
+The coefficient-ring argument in Section~[sec:different] gives \([K:K_0]=e\). Expand
+\[C=-p/\pi^e=\sum_{j\ge0}[c_j]\pi^j,
+ \qquad c(T)=\sum_{j\ge0}[c_j]T^j\in W(\kappa)[[T]]^\times,\]
+using Teichmüller coefficients. The series \(f(T)=p+T^ec(T)\) has an Eisenstein Weierstrass polynomial of degree \(e\), which generates the kernel of evaluation at \(\pi\). Differentiating the unit times that polynomial shows that \(f'(\pi)\) generates the different, by the derivative formula recalled in Section~[sec:different]. Thus
+\[f'(\pi)=\pi^{e-1}\left(eC+\sum_{j\ge1}j[c_j]\pi^j\right).\]
+The term \(eC\) has value \(e\). A nonzero summand with \(p\mid j\) has value at least \(e+j\), whereas one with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j\) has value \(j\). If \(\delta<e\) is the least index with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax \delta\) and \(c_\delta\ne0\), it is the unique least term in the parentheses, so
+\begin{equation}
+                         d(K/K_0)=e+\delta-1.
+\end{equation}
+If there is no such index below \(e\), the different exponent is at least \(2e-1\).
+
+For \(n\le e\), the coefficient map identifies \(R/(\pi^n)\) with \(\kappa[T]/(T^n)\). Because \(\kappa\) is perfect, its Frobenius image consists exactly of the expansions supported in degrees divisible by \(p\). Consequently condition~(3) of Theorem~[thm:fixed-wild-exact-criterion] is equivalent to \(\delta=g\). Formula~[eq:fixed-wild-unit-different] proves the first different criterion and its converse. The extension \(K_1/K_0\) is tame of degree \(p-1\), with different \(p-2\), and \([K:K_1]=p\). Transitivity gives
+\[d(K/K_0)=d(K/K_1)+p(p-2),\]
+which proves the second equivalent criterion.
+
+To obtain cyclicity, let \(L\) be the normal closure of \(K/K_1\), with group \(G\). It acts faithfully and transitively on \(p\) letters. The residue field is algebraically closed, so \(G\) is all inertia. Its wild subgroup \(P\) is a nontrivial normal \(p\)-subgroup and therefore has order \(p\), since \(G\subset S_p\). The normalizer of a regular \(p\)-cycle is the affine group on \(\mathbf F_p\), and its centralizer is the cyclic group itself. Hence
+\[G=C_p\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_m,\qquad m\mid p-1,\]
+with faithful conjugation of \(C_m\) on \(P\). The extension \(L/K\) is tame of degree \(m\). There is a single positive lower break \(B\), with \(G_i=P\) for \(1\le i\le B\).
+
+For completeness, the tame order and this lower break satisfy \(\gcd(m,B)=1\). If \(\rho\) is a uniformizer of \(L\), write
+\[\sigma(\rho)=\rho+a\rho^{B+1}\pmod{\rho^{B+2}}\quad(1\ne\sigma\in P),
+ \qquad \tau(\rho)=\zeta\rho\pmod{\rho^2}.\]
+The leading-coefficient map on \(P\) is injective. Substitution of these expansions shows that conjugation by \(\tau\) multiplies it by \(\zeta^B\). The tame multipliers form a cyclic group of order \(m\). Faithful conjugation makes the \(B\)th-power map injective on that group, giving the coprimality.
+
+The lower-group sum and different transitivity yield
+\[pm-1+(p-1)B=(m-1)+m\,d(K/K_1),
+ \qquad d(K/K_1)=(p-1)\left(1+\frac Bm\right).\]
+At the stated different this gives \(B=m(p-1)/2\), so \(m\mid B\). Coprimality forces \(m=1\). Thus \(L=K\), the degree-\(p\) extension is cyclic, and its break is \((p-1)/2\). Conversely, that cyclic extension has different \((p-1)(1+(p-1)/2)=(p^2-1)/2\), proving the remaining implication.
+\end{proof}
+
+\begin{proposition}[The last Cartan layer at a divisorial valuation]
+\label{proposition-prop-divisorial-last-cartan}
+Let \(p\) be odd and \(n\ge2\). Let \(k=\overline{\mathbf F}_p\), and let \(R_n\) be the complete regular local universal deformation ring over \(W(k)\) of a fixed one-dimensional height-two formal group with full Drinfeld \(p^n\)-level structure. In its integral formal coordinate, normalized to have leading special multiplication-by-\(p\) term \(T^{p^2}\), write \(x_j,y_j\) for the coordinates of the labelled level-\(p^j\) basis obtained from the full frame by multiplication by \(p^{n-j}\); \(x_n,y_n\) are regular parameters. Level matrices act by precomposition on the frame. Put
+\[A=p^2+p+1,\qquad B=p^2,\qquad N=p^{2n-2}.\]
+Let \(w\) be the divisorial monomial valuation on \(\operatorname{Frac}(R_n)\) with \(w(x_n)=A\) and \(w(y_n)=B\), normalized to value group \(\mathbf Z\), and let \(F\) be its completion. Then its residue field is \(k(t)\), where
+\[t=\operatorname{res}(x_n^B/y_n^A),\]
+and
+\begin{equation}
+ w(x_j)=A p^{2n-2j},\qquad w(y_j)=B p^{2n-2j}
+ \quad(1\le j\le n),\qquad
+ w(p)=(p^4-1)N.
+\end{equation}
+Fix a nonsquare \(\epsilon\in\mathbf Z_p^\times\) and put
+\[J=\begin{pmatrix}0&\epsilon\\1&0\end{pmatrix},\qquad
+ U=I+p^{n-1}I,\qquad V=I+p^{n-1}J,\qquad H=\langle U,V\rangle .\]
+The level actions preserve \(w\) and extend faithfully to \(F\). The elements \(U,V\) have order \(p\), and \(H\) has order \(p^2\). The exact relative invariants are
+\[\begin{array}{c|cc}
+ \text{extension}&\text{ramification index}&\text{residue degree}\\ \hline
+ F/F^{\langle U\rangle}&1&p\\
+ F/F^{\langle V\rangle}&p&1\\
+ F/F^H&p&p .
+\end{array}\]
+Each residue extension is purely inseparable, with the trivial extension included in this terminology. The full principal Cartan subgroup
+\[C=(1+p\mathbf Z_p[J])/(1+p^n\mathbf Z_p[J])\]
+also preserves \(w\), has order \(p^{2n-2}\), and satisfies
+\begin{equation}
+ f(F/F^C)\ge p,\qquad e(F/F^C)\le p^{2n-3}.
+\end{equation}
+No equality for the full subgroup \(C\) is asserted.
+\end{proposition}
+
+
+\begin{proof}
+\emph{The valuation and the torsion values.}
+The monomial valuation exists over the mixed-characteristic regular surface without choosing a coefficient field \(k\) inside \(R_n\). Blow up the closed point repeatedly. When the positive weights are \(a>b\), the chart with parameters \(x/y,y\) has weights \(a-b,b\); use the other chart when \(b>a\). The Euclidean algorithm reaches weights \(1,1\), and the generic point of the next exceptional divisor is the required discrete valuation ring. Reversing these unimodular monomial changes gives residue field \(k(t)\) and value group \(\mathbf Z\). If \(X,Y\) denote the initial forms of \(x=x_n,y=y_n\), the associated graded fraction field is
+\begin{equation}
+ \operatorname{Frac}(\operatorname{gr}_w F)=k(X,Y).
+\end{equation}
+Indeed, choose integers \(a,b\) with \(aA+bB=1\). The monomials \(x^ay^b\) and \(x^B/y^A\) give a uniformizer and a transcendental residue coordinate, and their exponent matrix has determinant \(-1\).
+
+Let \(m\) be the minimum value of a nonzero \(p\)-torsion point. The full-level product gives
+\[[p](T)=q(T)\prod_{P\in G[p]}(T-T(P)),\]
+where \(q\) is a unit whose constant residue is one. If \(0<w(z)<m\), every factor has initial form \(z\), including the factor for the zero point. Thus
+\begin{equation}
+ w([p]z)=p^2w(z),\qquad
+ \operatorname{in}_w([p]z)=\operatorname{in}_w(z)^{p^2}.
+\end{equation}
+One of \(x_1,y_1\) attains \(m\): a formal \(\mathbf F_p\)-linear combination cannot have value smaller than both basis points.
+
+Multiplication by \(p\) strictly raises the value of every positive-valued point with nonzero image, because its linear term is \(pT\) and every other term has degree at least two. All ancestors of a minimum point therefore have value below \(m\). Formula~[eq:divisorial-small-root] shows that either \(m=NA\) or \(m=NB\). The first possibility is impossible: starting from \(y\) of value \(B<A\), iteration would give \(w(y_1)=NB<NA=m\). Hence \(m=NB\) and the entire \(y\)-chain has the displayed values. In the \(x\)-chain the last input before reaching \(x_1\) has value \(AN/p^2<BN\). The same formula proves all its values and, for both chains,
+\[\operatorname{in}_w(x_j)=X^{p^{2n-2j}},
+ \qquad \operatorname{in}_w(y_j)=Y^{p^{2n-2j}}.\]
+At the first level, \(p-1\) nonzero points have value \(AN\), and the other \(p^2-p\) have value \(BN\). The linear coefficient of the product is \(p\) up to a unit. Therefore
+\[w(p)=\bigl((p-1)A+(p^2-p)B\bigr)N=(p^4-1)N,\]
+which proves~[eq:divisorial-level-values].
+
+\emph{The action and its leading derivations.}
+An element of \(C\) has the form \(aI+bJ\), with \(a\equiv1\pmod p\) and \(b\equiv0\pmod p\). Its off-diagonal contribution to \(x\) has value at least \(p^2B>A\), and the correction to its diagonal contribution has value at least \(p^2A>A\). The corresponding corrections to \(y\) also have greater value than \(y\). Thus the initial forms of \(x,y\) are fixed. The action fixes \(W(k)\), preserves \(w\), and extends to \(F\). It remains faithful because the original fraction field embeds in its completion. The two last-layer matrices have order \(p\) and commute. Their coefficients \(I,J\) in the last congruence layer are linearly independent over \(\mathbf F_p\), giving \(|H|=p^2\).
+
+Use the basis-column convention \(\phi\mapsto\phi\circ g\). Formal addition and the torsion initial forms give
+\[\begin{aligned}
+ \operatorname{in}_w(Ux-x)&=X^N,&
+ \operatorname{in}_w(Uy-y)&=Y^N,\\
+ \operatorname{in}_w(Vx-x)&=Y^N,&
+ \operatorname{in}_w(Vy-y)&=\overline\epsilon X^N .
+\end{aligned}\]
+A transposed level convention moves the nonzero scalar \(\overline\epsilon\) between the last two formulas and has no effect on the argument.
+The smaller displacement excess for \(U\) is \(B(N-1)\), attained on \(y\); for \(V\) it is \(BN-A\), attained on \(x\). Both are positive. The first nonzero graded differences therefore define derivations of~[eq:divisorial-graded-field]:
+\begin{equation}
+ D_U=Y^N\frac{\partial}{\partial Y},\qquad
+ D_V=Y^N\frac{\partial}{\partial X}.
+\end{equation}
+
+Here the derivation assertion applies to the complete field. To justify it, first work on \(R_n\): lift a homogeneous initial form by a polynomial in \(x,y\) with Teichmüller coefficients from \(W(k)\), subtract, and repeat. The positive monomial weights give convergent approximations; this filtration is comparable with the maximal-ideal filtration. The action fixes the coefficient lifts. If \(d>0\) is the smaller displacement excess, the identity
+\[g(fh)-fh=(g(f)-f)h+f(g(h)-h)+(g(f)-f)(g(h)-h)\]
+shows that the degree-\(d\) term is a derivation, since the last summand has larger degree. The bound and its initial term pass to the convergent approximations, to fractions by the quotient rule, and then to the completion. In particular a higher-weight tail cannot cancel a nonzero value of the derivation in~[eq:divisorial-derivations].
+
+\emph{Fixed graded fields.}
+For a finite group \(\Gamma\) of these automorphisms, \(E=F^\Gamma\) is complete and \(F/E\) is Galois of degree \(|\Gamma|\). A finite extension of complete discrete valuation fields satisfies \([F:E]=ef\), with the total residue degree, even if that residue extension is inseparable. One way to see this is to use the finite integral closure \(\mathcal O_F\) over \(\mathcal O_E\): it is free of rank \([F:E]\), and reduction modulo a uniformizer of \(E\) has length \(ef\). Finiteness follows by placing integral elements in the trace-dual of a lattice generated by an integral field basis; separability makes that trace pairing nondegenerate. The same valuation classes and a residue-field basis give
+\begin{equation}
+ [k(X,Y):\operatorname{Frac}(\operatorname{gr}_w E)]=ef=|\Gamma|.
+\end{equation}
+Independence is checked first in distinct valuation classes modulo \(e\), then in the residue field; successive leading-term subtraction proves spanning.
+
+An element fixed by \(U\) has initial form killed by \(D_U\), so
+\[\operatorname{Frac}(\operatorname{gr}_w F^{\langle U\rangle})
+ \subset k(X,Y^p).\]
+Both fields on the right and left have degree \(p\) in \(k(X,Y)\), by~[eq:divisorial-graded-degree]; hence equality holds. The weight group of \(k(X,Y^p)\) is generated by \(A,pB\) and is \(\mathbf Z\). Its degree-zero field is \(k(t^p)\). This gives \(e=1,f=p\) for the scalar subgroup.
+
+For \(V\) the same argument gives
+\[\operatorname{Frac}(\operatorname{gr}_w F^{\langle V\rangle})
+ =k(X^p,Y).\]
+Its weight group is \(p\mathbf Z\), since \(\gcd(pA,B)=p\), and its degree-zero field is \(k(t)\), since \((X^p)^p/Y^A=X^B/Y^A\). This gives \(e=p,f=1\).
+
+For \(H\), both derivations kill every invariant initial form. Their common kernel is \(k(X^p,Y^p)\), because \(k\) is perfect. Its degree is \(p^2\), so~[eq:divisorial-graded-degree] again gives equality with the fixed graded fraction field. Its weight group is \(p\mathbf Z\) and its degree-zero field is \(k(t^p)\). Thus \(e=f=p\) for \(H\), proving the table and its purely inseparable residue assertions.
+
+\emph{The full principal subgroup.}
+The principal-unit filtration of the unramified quadratic ring \(\mathbf Z_p[J]\) gives \(|C|=p^{2n-2}\). Since \(F^C\subset F^H\), residue degrees in the tower multiply, giving \(f(F/F^C)\ge p\). The degree formula gives~[eq:divisorial-full-cartan-bound]. This does not compute that full residue degree.
+\end{proof}
+
+\begin{proposition}[Scalar invariants at level p to the fourth]
+\label{proposition-prop-divisorial-scalar-level-four}
+Let \(p\) be odd and take \(n=4\). Let \(k=\overline{\mathbf F}_p\), and let \(R_n\) be the complete regular local universal deformation ring over \(W(k)\) of a fixed one-dimensional height-two formal group with full Drinfeld \(p^n\)-level structure. In its integral formal coordinate, normalized to have leading special multiplication-by-\(p\) term \(T^{p^2}\), write \(x_j,y_j\) for the coordinates of the labelled level-\(p^j\) basis obtained from the full frame by multiplication by \(p^{n-j}\); \(x_n,y_n\) are regular parameters. Level matrices act by precomposition on the frame. Put \(A=p^2+p+1\), \(B=p^2\), and let \(F\) be the completion of \(\operatorname{Frac}(R_n)\) for the divisorial monomial valuation \(w(x_n)=A\), \(w(y_n)=B\), with value group \(\mathbb Z\). Its residue field is \(k(t)\) with \(t=\operatorname{res}(x_n^B/y_n^A)\). Choose \(\epsilon\in\mathbb Z_p^\times\) with nonsquare residue, put \(J=\left(\begin{smallmatrix}0&\epsilon\\1&0\end{smallmatrix}\right)\), and let \(C=(1+p\mathbb Z_p[J])/(1+p^n\mathbb Z_p[J])\) act by its level action. For a valued field \(E\) write \(\mathcal G(E)=\operatorname{Frac}(\operatorname{gr}_w E)\). Thus
+\[A=p^2+p+1,\qquad B=p^2,\qquad N=p^6,
+ \qquad w(x)=A,\quad w(y)=B,\]
+where \(x=x_4\), \(y=y_4\), and \(p\) is odd. Write \(X,Y\) for their initial forms and put
+\[S=(1+p\mathbf Z_p)/(1+p^4\mathbf Z_p)\subseteq\operatorname{GL}_2(\mathbf Z/p^4),
+ \qquad t=\operatorname{res}(x^B/y^A).\]
+Then
+\begin{equation}
+ \operatorname{Frac}(\operatorname{gr}_w F^S)
+       =k(X^p,Y^{p^2}),
+ \qquad e(F/F^S)=p,
+ \qquad \kappa(F^S)=k(t^{p^2}).
+\end{equation}
+In particular \(f(F/F^S)=p^2\), and the residue extension is purely inseparable. For the full principal nonsplit Cartan subgroup
+\[C=(1+p\mathbf Z_p[J])/(1+p^4\mathbf Z_p[J])\]
+one has
+\begin{equation}
+ f(F/F^C)\ge p^2,\qquad e(F/F^C)\le p^4.
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+Put
+\[E=w(p)=(p^4-1)p^6,\qquad Q_j=p^{2j},
+ \qquad d_j=(Q_j-1)B,\quad d'_j=(Q_j-1)A
+ \quad(1\le j\le3).\]
+Let \(\sigma_j\) denote scalar multiplication by \(1+p^j\). The coordinate calculation in Proposition~\ref{proposition-prop-divisorial-last-cartan}, with the height-two leading coefficient normalized to one, gives
+\begin{equation}
+ \operatorname{in}([p^j]x)=X^{Q_j},\qquad
+ \operatorname{in}([p^j]y)=Y^{Q_j}.
+\end{equation}
+The formal group law satisfies \(G(T,Z)-T=Z(1+\text{terms in }(T,Z))\). Consequently
+\[\operatorname{in}(\sigma_jx-x)=X^{Q_j},\qquad
+ \operatorname{in}(\sigma_jy-y)=Y^{Q_j}.\]
+These substitutions preserve the weighted filtration and induce the identity on its associated graded ring; the inverse substitutions do likewise. They therefore preserve \(w\) and extend to \(F\).
+
+The least displacement excess on \(F\) is \(d_j\), since \(B<A\). Its degree-\(d_j\) operator is
+\begin{equation}
+ D_j=Y^{Q_j}\frac{\partial}{\partial Y}
+       \quad\text{on }\mathcal G(F)=k(X,Y).
+\end{equation}
+It is a derivation because the product of two positive displacements has strictly higher degree. The preceding continuation argument extends the generator calculation to the complete field. Its kernel is \(k(X,Y^p)\).
+
+For odd \(p\), the scalar group \(S\) is cyclic of order \(p^3\), generated by \(\sigma_1\). Its subgroups of orders \(p^2\) and \(p\) are generated by \(\sigma_2\) and \(\sigma_3\), respectively: the binomial formula gives
+\[v_p\bigl((1+p)^{p^r}-1\bigr)=r+1.\]
+Write
+\[L=F^{\langle\sigma_3\rangle},\qquad
+ K=F^{\langle\sigma_2\rangle},\qquad M=F^S.\]
+The level action is faithful, so each step in \(F/L/K/M\) has degree \(p\). These fixed fields are complete for the restricted valuation. The last scalar calculation in Proposition~\ref{proposition-prop-divisorial-last-cartan} gives
+\begin{equation}
+ \mathcal G(L)=k(X,Y^p)=\ker D_3.
+\end{equation}
+
+We will take ordinary \(p\)th powers as well as formal-group multiples. If \(w(z)=r\) and \(w(\sigma z-z)=r+s\), then
+\begin{equation}
+ \operatorname{in}\bigl(\sigma(z^p)-z^p\bigr)
+       =\operatorname{in}(\sigma z-z)^p
+       \quad\text{provided }E>(p-1)s.
+\end{equation}
+Indeed the mixed binomial terms have value at least \(E+pr+s\), whereas the pure last term has value \(pr+ps\). All applications below satisfy this condition because
+\[A<p^3,\qquad
+ E>(p-1)(p^6-1)A.\]
+For the second inequality, its right side is less than
+\((p-1)p^9=p^{10}-p^9\), while \(E=p^{10}-p^6\). We also have
+\begin{equation}
+ B<A<pB.
+\end{equation}
+
+Apply Lemma~\ref{lemma-lem-divisorial-controlled-lift} to \(\sigma_3\), first with \(x\) and then with the ordinary power \(y^p\). It gives \(a,b\in L\) with
+\begin{align}
+ \operatorname{in}(a)&=X,&
+ w(a-x)&\ge C_x:=p^6A-(p^6-1)B,\\
+ \operatorname{in}(b)&=Y^p,&
+ w(b-y^p)&\ge C_y:=p^7B-(p^6-1)B.
+\end{align}
+The error bounds exceed \(A\) and \(pB\), respectively. For \(j=1,2\) one has the exact strict inequalities
+\begin{align*}
+ C_x+d_j-Q_jA&=(p^6-Q_j)(A-B)>0,\\
+ C_y+d_j-pQ_jB&=(p-1)(p^6-Q_j)B>0.
+\end{align*}
+Thus the errors in these lifts do not affect the leading displacements:
+\begin{equation}
+ \operatorname{in}(\sigma_ja-a)=X^{Q_j},\qquad
+ \operatorname{in}(\sigma_jb-b)=Y^{pQ_j}
+ \quad(j=1,2).
+\end{equation}
+In the independent coordinates \(X,Z=Y^p\) of \(\mathcal G(L)\), inequality~[eq:divisorial-weight-order] makes the least displacement excess \(d'_j\). Its initial derivation is
+\[D'_j=X^{Q_j}\frac{\partial}{\partial X},\qquad
+ \ker D'_j=k(X^p,Y^p).\]
+The continuation argument gives the same bound on all of \(L\). Every initial form from \(K\) lies in \(\ker D'_2\). This kernel has degree \(p\) in \(\mathcal G(L)\), while \([L:K]=p\). Equation~[eq:divisorial-graded-inequality] therefore forces
+\begin{equation}
+ \mathcal G(K)=k(X^p,Y^p).
+\end{equation}
+
+There are now controlled representatives for the final scalar action. Apply Lemma~\ref{lemma-lem-divisorial-controlled-lift} on \(L\), using \(\sigma_2\), its shift \(d'_2\), and~[eq:divisorial-middle-fixed]. Starting with \(a^p\) and \(b\) gives \(u,v\in K\) such that
+\begin{align}
+ \operatorname{in}(u)&=X^p,&
+ w(u-a^p)&\ge C_u:=(p^5-p^4+1)A,\\
+ \operatorname{in}(v)&=Y^p,&
+ w(v-b)&\ge C_v:=p^5B-(p^4-1)A.
+\end{align}
+Here~[eq:divisorial-ordinary-power] gives initial displacement \(X^{p^5}\) for \(a^p\), and~[eq:divisorial-middle-displacements] gives \(Y^{p^5}\) for \(b\). The second error exceeds \(pB\) because
+\[C_v-pB=(p^4-1)(pB-A)>0.\]
+To compute \(\sigma_1\) on these lifts, use its shift \(d'_1\) on \(L\). The two error estimates needed are
+\begin{align*}
+ C_u+d'_1-p^3A&=p^2(p-1)(p^2-1)A>0,\\
+ C_v+d'_1-p^3B&=p^2(p^2-1)(pB-A)>0.
+\end{align*}
+It follows that
+\[\operatorname{in}(\sigma_1u-u)=X^{p^3},\qquad
+ \operatorname{in}(\sigma_1v-v)=Y^{p^3}.\]
+The independent coordinates \(U_0=X^p,V_0=Y^p\) of \(\mathcal G(K)\) have weights \(pA,pB\). The smaller displacement excess is now \(p(p^2-1)B\), and the initial derivation is
+\[D''=V_0^{p^2}\frac{\partial}{\partial V_0},\qquad
+ \ker D''=k(U_0,V_0^p)=k(X^p,Y^{p^2}).\]
+The action of \(S/\langle\sigma_2\rangle\) on \(K\) has order \(p\) and fixed field \(M\). Its invariant initial forms lie in this kernel, which has degree \(p\) in \(\mathcal G(K)\). Since \([K:M]=p\), equation~[eq:divisorial-graded-inequality] forces
+\[\mathcal G(M)=k(X^p,Y^{p^2}).\]
+
+The two final homogeneous generators have weights \(pA,p^2B\), whose greatest common divisor is \(p\). Thus the value group of \(M\) is \(p\mathbf Z\), and \(e(F/M)=p\). Since \(\gcd(A,pB)=1\), its degree-zero subfield is generated by
+\[\frac{(X^p)^{pB}}{(Y^{p^2})^A}
+      =\left(\frac{X^B}{Y^A}\right)^{p^2}=t^{p^2}.\]
+Therefore \(\kappa(M)=k(t^{p^2})\), and the residue extension from \(F\) has degree \(p^2\), purely inseparable. This proves~[eq:divisorial-scalar-graded].
+
+Finally \(C\) preserves \(w\), has order \(p^6\) and contains \(S\), by Proposition~\ref{proposition-prop-divisorial-last-cartan}. The inclusion \(F^C\subseteq F^S\) gives
+\[f(F/F^C)\ge [k(t):k(t^{p^2})]=p^2.\]
+Since \([F:F^C]=p^6\), the fundamental inequality gives \(e(F/F^C)\le p^4\), proving~[eq:divisorial-cartan-scalar-bound].
+\end{proof}
+
+\begin{lemma}[Controlled lifts to an actual fixed field]
+\label{lemma-lem-divisorial-controlled-lift}
+Let \(K\) be a complete discretely valued field and let \(\sigma\) be a finite-order valuation-preserving automorphism. Put \(L=K^{\langle\sigma\rangle}\). Suppose that \(\sigma-1\) raises every value by at least \(d>0\), its degree-\(d\) initial operator is a derivation \(D\) of \(\mathcal G(K)\), and
+\[\mathcal G(L)=\ker D.\]
+If \(c=w(\sigma z-z)>w(z)+d\), there is \(a\in L\) such that
+\[w(z-a)\ge c-d.\]
+The conclusion also holds with \(a=z\) when \(z\) is fixed. Here \(w\) is the discrete valuation and \(\mathcal G(E)=\operatorname{Frac}(\operatorname{gr}_w E)\) for each valued field \(E\); \(\operatorname{in}(z)\) denotes the leading homogeneous form.
+\end{lemma}
+
+
+\begin{proof}
+The strict inequality implies \(D(\operatorname{in}(z))=0\). Choose \(a\in L\) with the same initial form as \(z\). If the error \(b=z-a\) has value below \(c-d\), then
+\[\sigma b-b=\sigma z-z,
+ \qquad w(\sigma b-b)>w(b)+d.\]
+Hence \(D(\operatorname{in}(b))=0\), and \(\operatorname{in}(b)\) lifts to an element of \(L\). Adding that element to \(a\) strictly increases the error value. Discreteness makes this a finite procedure before the value reaches \(c-d\).
+\end{proof}
+
+\begin{proposition}[The full divisorial principal Cartan invariants]
+\label{proposition-prop-divisorial-full-cartan}
+Let \(p\) be odd and \(n\ge2\). Let \(k=\overline{\mathbf F}_p\), and let \(R_n\) be the complete regular local universal deformation ring over \(W(k)\) of a fixed one-dimensional height-two formal group with full Drinfeld \(p^n\)-level structure. In its integral formal coordinate, normalized to have leading special multiplication-by-\(p\) term \(T^{p^2}\), write \(x_j,y_j\) for the coordinates of the labelled level-\(p^j\) basis obtained from the full frame by multiplication by \(p^{n-j}\); \(x_n,y_n\) are regular parameters. Level matrices act by precomposition on the frame. Put \(A=p^2+p+1\), \(B=p^2\), and let \(F\) be the completion of \(\operatorname{Frac}(R_n)\) for the divisorial monomial valuation \(w(x_n)=A\), \(w(y_n)=B\), with value group \(\mathbb Z\). Its residue field is \(k(t)\) with \(t=\operatorname{res}(x_n^B/y_n^A)\). Choose \(\epsilon\in\mathbb Z_p^\times\) with nonsquare residue, put \(J=\left(\begin{smallmatrix}0&\epsilon\\1&0\end{smallmatrix}\right)\), and let \(C=(1+p\mathbb Z_p[J])/(1+p^n\mathbb Z_p[J])\) act by its level action. For a valued field \(E\) write \(\mathcal G(E)=\operatorname{Frac}(\operatorname{gr}_w E)\). Thus
+\[A=p^2+p+1,\qquad B=p^2,\qquad
+ w(x)=A,\quad w(y)=B,\quad
+ w(p)=(p^4-1)p^{2n-2},\]
+where \(x=x_n\), \(y=y_n\), and \(F\) is the completed valued field. Let \(X,Y\) be the initial forms of \(x,y\), put \(t=\operatorname{res}(x^B/y^A)\), and write
+\[\mathcal O=\mathbf Z_p[J],\qquad
+ C=(1+p\mathcal O)/(1+p^n\mathcal O),\qquad r=p^{n-1}.\]
+Then
+\begin{equation}
+ \mathcal G(F^C)=k(X^r,Y^r),\qquad
+ e(F/F^C)=r,\qquad \kappa(F^C)=k(t^r).
+\end{equation}
+In particular \(f(F/F^C)=r\), and the residue extension is purely inseparable.
+At \(n=4\), let \(S=(1+p\mathbf Z_p)/(1+p^4\mathbf Z_p)\) be the scalar subgroup. Then
+\begin{equation}
+ e(F^S/F^C)=p^2,\qquad f(F^S/F^C)=p,
+\end{equation}
+and the latter residue extension is purely inseparable.
+\end{proposition}
+
+
+\begin{proof}
+We use \(\mathcal G(K)=\operatorname{Frac}(\operatorname{gr}_wK)\) with the restriction of the same valuation \(w\) on every intermediate field.
+
+\textit{Numerical and fixed-field preliminaries.}
+
+We first record the bounds needed to lift initial forms inside actual fixed fields. Set
+\[D=A-B=p+1,\qquad E=w(p)=(p^4-1)p^{2n-2},
+ \qquad C_j=(1+p^j\mathcal O)/(1+p^n\mathcal O).\]
+Here \(C_n=1\), \(|C_j|=p^{2(n-j)}\), and \(C_j/C_{j+1}\) is the additive group \(\mathcal O/p\mathcal O\). Its independent generators are represented by
+\[\sigma_j=1+p^j,\qquad \tau_j=1+p^jJ.\]
+All these elements commute. Their induced actions on \(F^{C_{j+1}}\) have order \(p\), and their joint fixed field is \(F^{C_j}\). These degrees follow from the faithful finite group action on \(F\). Faithfulness persists in the completion because it holds on the dense fraction field. The fixed subfields are complete.
+
+The following inequalities hold for every \(p\ge3\):
+\begin{equation}
+ p^2D>A,\qquad
+ (p-1)B-pD=p(p^2-2p-1)>0,\qquad p^4-1>pA.
+\end{equation}
+If \(0\le m\le n-2\), \(r_m=p^m\), \(j=n-m-1\), and \(Q=p^{2j}\), they imply
+\begin{equation}
+ E>p r_m Q A,
+\end{equation}
+since \(p r_m Q=p^{2n-m-1}\le p^{2n-1}\).
+
+For positive-valued \(z,h\) and a power \(s\) of \(p\), all intermediate binomial coefficients in \((z+h)^s-z^s\) are divisible by \(p\). If \(E>s\,w(h)\), their terms have value greater than \(s\,w(h)\), so
+\begin{equation}
+ \operatorname{in}\bigl((z+h)^s-z^s\bigr)
+       =\operatorname{in}(h)^s.
+\end{equation}
+For a lower bound, if \(w(h)\ge c>0\) and \(E>sc\), the same expansion gives \(w((z+h)^s-z^s)\ge sc\). These statements concern ordinary powers in the characteristic-zero field, not formal multiplication by \(p\).
+
+We shall repeatedly use Lemma~\ref{lemma-lem-divisorial-controlled-lift}. If an order-\(p\) automorphism \(g\) has positive displacement shift \(d\) and first derivation \(D_g\) on \(\mathcal G(K)\), then
+\[\mathcal G(K^{\langle g\rangle})\subseteq\ker D_g.\]
+When \([\mathcal G(K):\ker D_g]=p\), equation~[eq:divisorial-graded-inequality] and \([K:K^{\langle g\rangle}]=p\) force equality. Only after establishing that equality do we choose an invariant lift \(z_0\) with
+\begin{equation}
+ w(z_0-z)\ge w(gz-z)-d
+\end{equation}
+for an initial form in \(\ker D_g\). A fixed \(z\) needs no correction. Displacement bounds on homogeneous rational generators extend to the complete field by successive leading-term approximation, as proved above. The coefficient field \(k\) has fixed Teichmüller representatives in \(W(k)\).
+
+\textit{The invariant-coordinate induction.}
+
+We keep a quantitative comparison with the original coordinate powers. For \(0\le m\le n-1\), put
+\[K_m=F^{C_{n-m}},\qquad r_m=p^m.\]
+We prove
+\begin{equation}
+ \mathcal G(K_m)=k(X^{r_m},Y^{r_m}),
+\end{equation}
+and choose \(u_m,v_m\in K_m\) with those initial forms such that, for \(m\ge1\),
+\begin{equation}
+ \begin{split}
+ w(u_m-x^{r_m})&\ge H_m,\\
+ w(v_m-y^{r_m})&\ge H_m,
+ \end{split}
+ \qquad H_m=r_m p^{2(n-m)}D.
+\end{equation}
+At \(m=0\), take \(u_0=x\), \(v_0=y\). The assertion about the graded field is already known. The errors are zero. For \(m\ge1\), \(H_m>r_mA>r_mB\), so the stated error bound preserves the initial forms.
+
+Suppose the assertions hold at \(m\le n-2\). Write
+\[\rho=r_m,\qquad j=n-m-1,\qquad Q=p^{2j},
+ \qquad u=u_m,\quad v=v_m,\quad U=X^{\rho},\quad V=Y^{\rho}.\]
+When \(m\ge1\), the previous error bound satisfies
+\begin{equation}
+ H_m=\rho p^2QD>\rho QA.
+\end{equation}
+Thus valuation preservation alone makes the displacement of each old error too large to affect any of the coordinate initial forms below.
+
+\textit{The induced coordinate displacements.}
+
+The torsion initial forms from Proposition~\ref{proposition-prop-divisorial-last-cartan} and the identity
+\[G(T,Z)-T=Z\bigl(1+\text{terms in }(T,Z)\bigr)\]
+give initial differences \(X^Q,Y^Q\) for \(\sigma_j\) on \(x,y\), and \(Y^Q,\bar\epsilon X^Q\) for \(\tau_j\), with \(\bar\epsilon\in\mathbf F_p^*\). Equations~[eq:full-cartan-power-bound] and [eq:full-cartan-ordinary-power] give their ordinary \(\rho\)-th powers. Equation~[eq:full-cartan-old-error] then permits replacement by the actual invariant coordinates \(u,v\). The table of initial differences is
+\begin{equation}
+ \begin{array}{c|cc}
+       &u&v\\ \hline
+ \sigma_j-1&U^Q&V^Q\\
+ \tau_j-1&V^Q&\bar\epsilon U^Q .
+ \end{array}
+\end{equation}
+The weights of the four entries are \(\rho QA,\rho QB,\rho QB,\rho QA\), respectively.
+
+For \(\tau=\tau_j\) on \(K_m\), the smallest relative shift is
+\[d_\tau=\rho(QB-A)>0.\]
+The shift on \(v\) is larger by \(\rho(Q+1)D\). The first derivation is therefore
+\begin{equation}
+ D_\tau=V^Q\frac{\partial}{\partial U}
+       \quad\text{on }k(U,V).
+\end{equation}
+For \(\sigma=\sigma_j\) on \(K_m\), the smallest relative shift and derivation are
+\begin{equation}
+ d_\sigma=\rho(Q-1)B>0,\qquad
+ D_\sigma=V^Q\frac{\partial}{\partial V}.
+\end{equation}
+The bounds hold on the entire complete field by the approximation argument stated above.
+
+\textit{First fix the cross generator.}
+
+We construct coordinates in \(L=K_m^{\langle\tau\rangle}\) before treating the scalar action there. The kernel of [eq:full-cartan-cross-derivation] is \(k(U^p,V)\), of index \(p\) in \(k(U,V)\). Since \([K_m:L]=p\), the graded-degree argument proves
+\begin{equation}
+ \mathcal G(L)=k(U^p,V).
+\end{equation}
+The ordinary-power estimate gives \(w(\tau(u^p)-u^p)=p\rho QB\), while the table gives \(w(\tau v-v)=\rho QA\). Formula~[eq:full-cartan-control] produces \(a,b\in L\) satisfying
+\begin{equation}
+ \begin{split}
+ w(a-u^p)&\ge E_a:=\rho((p-1)QB+A),\\
+ w(b-v)&\ge E_b:=\rho(QD+A).
+ \end{split}
+\end{equation}
+Here \(E_a>p\rho A\) and \(E_b>\rho B\). These strict inequalities verify the hypotheses of the controlled-lifting lemma and give initial forms \(U^p,V\) and weights \(p\rho A,\rho B\).
+
+\textit{Then fix the scalar generator.}
+
+We determine its action on the actual coordinates \(a,b\). The Cartan is abelian, so \(\sigma\) preserves \(L\), acts there with order \(p\), and has fixed field \(K_{m+1}\). The bound on \(K_m\) gives
+\[w\bigl(\sigma(b-v)-(b-v)\bigr)\ge E_b+d_\sigma>\rho QB,\]
+where the strict margin is \(E_b-\rho B=\rho(Q+1)D\). Hence
+\begin{equation}
+ \operatorname{in}(\sigma b-b)=V^Q.
+\end{equation}
+For the other coordinate, the ordinary-power estimate and the same displacement bound give
+\begin{equation}
+ w(\sigma a-a)\ge\min(p\rho QA,E_a+d_\sigma).
+\end{equation}
+Both terms on the right exceed \(p\rho A+d_\sigma\), because
+\[\begin{split}
+ p\rho QA-p\rho A-d_\sigma&=\rho(Q-1)(pA-B)>0,\\
+ E_a-p\rho A&=\rho(p-1)(QB-A)>0.
+ \end{split}\]
+Thus on \(\mathcal G(L)=k(U^p,V)\) the first scalar derivation still has shift \(d_\sigma\), vanishes on \(U^p\), and sends \(V\) to \(V^Q\). Its kernel is \(k(U^p,V^p)\), of index \(p\). The second actual degree-\(p\) fixed-field extension therefore gives
+\begin{equation}
+ \mathcal G(K_{m+1})=k(U^p,V^p)=k(X^{p\rho},Y^{p\rho}).
+\end{equation}
+
+\textit{Errors for the next congruence layer.}
+
+We complete the induction by constructing sufficiently accurate coordinates in \(K_{m+1}\). Put \(H=p\rho QD=H_{m+1}\). Applying the controlled-lifting lemma to \(a\) inside \(L\) gives an invariant \(u'\) with
+\begin{equation}
+ w(u'-a)\ge\min(p\rho QA-d_\sigma,E_a).
+\end{equation}
+For \(b^p\), equations~[eq:full-cartan-power-bound], [eq:full-cartan-ordinary-power] and [eq:full-cartan-scalar-b] give \(w(\sigma(b^p)-b^p)=p\rho QB\). An invariant \(v'\) satisfies
+\begin{equation}
+ w(v'-b^p)\ge E_v:=p\rho QB-d_\sigma
+                  =\rho((p-1)Q+1)B.
+\end{equation}
+The required error margins are
+\begin{equation}
+ \begin{split}
+ E_a-H&=\rho\{Q((p-1)B-pD)+A\}>0,\\
+ p\rho QA-d_\sigma-H&=\rho\{(p-1)Q+1\}B>0,\\
+ E_v-H&=\rho\{Q((p-1)B-pD)+B\}>0,\\
+ pE_b-H&=p\rho A>0.
+ \end{split}
+\end{equation}
+The first and third inequalities use [eq:full-cartan-elementary]. Since \(E>p\rho QA>H\), the binomial expansion of \(b^p-v^p\) gives
+\[w(b^p-v^p)\ge\min(pE_b,E)>H.\]
+Equations~[eq:full-cartan-first-errors], [eq:full-cartan-second-u] and [eq:full-cartan-error-margins] give \(w(u'-u^p)>H\). Equations~[eq:full-cartan-second-v] and [eq:full-cartan-error-margins] similarly give \(w(v'-v^p)>H\).
+
+For \(m\ge1\), taking ordinary \(p\)-th powers of the old approximation errors gives valuation at least \(\min(pH_m,E)>H\), because \(pH_m=p^2H\). At \(m=0\) those errors vanish. Consequently
+\[w(u'-x^{p\rho})\ge H,\qquad w(v'-y^{p\rho})\ge H.\]
+Taking \(u_{m+1}=u'\) and \(v_{m+1}=v'\) completes [eq:full-cartan-induction-field]--[eq:full-cartan-induction-error].
+
+\textit{Ramification and residue fields.}
+
+The final induction step has \(m=n-1\), so \(K_m=F^C\) and \(r_m=r\). Its graded field is \(k(X^r,Y^r)\). The value group is generated by \(rA,rB\) and is therefore \(r\mathbf Z\), since \(\gcd(A,B)=1\). Its homogeneous degree-zero field is
+\[k\bigl((X^r)^B/(Y^r)^A\bigr)=k(t^r).\]
+This proves [eq:full-cartan-field]: the residue extension \(k(t)/k(t^r)\) is purely inseparable of degree \(r\). The product \(ef=r^2\) agrees with the group order after the fixed field has been computed.
+
+At \(n=4\), Proposition~\ref{proposition-prop-divisorial-scalar-level-four} gives \(e(F/F^S)=p\) and \(f(F/F^S)=p^2\). Multiplicativity in the actual tower \(F/F^S/F^C\) now yields [eq:full-cartan-scalar-relative]. The intermediate residue extension is \(k(t^{p^2})/k(t^{p^3})\), hence purely inseparable.
+\end{proof}
+
+\section{Grothendieck's Picard and Jacobian dossiers}
+\label{section-grothendieck-s-picard-and-jacobian-dossi-5}
+
+\begin{lemma}[F13b: the Swan bound is unchanged by a finite \'etale resolution cover]
+\label{lemma-f13b}
+\emph{In its source, before it:} Throughout, \(A\) is a complete normal two-dimensional local domain of equal characteristic \(p>0\) with algebraically closed residue field, and \(U\) is its punctured spectrum.
+
+Let \(f:X_1\to X_0\) be any connected finite étale cover, and put
+\(U_1=f^{-1}(U_0)\) and \(D_1=f^{-1}(D_0)\). If \(C'_a\) lies over
+\(C_i\) with degree \(d_a\), every finite \(p\)-primary character on
+\(U_1\) has Kato Swan conductor at \(C'_a\) at most \(t_i\).
+In particular the bound is independent of \(\deg f\).
+\end{lemma}
+
+
+\begin{proof}
+The surface \(X_1\) is regular and proper over \(A_0\), the
+normalization underlying \(U_0\). Its Stein factor is the spectrum
+of the normalization of \(A_0\) in the connected cover \(U_1\).
+This normalization is finite, complete and local with residue
+field \(k\); \(X_1\) is a resolution of it, and \(D_1\) is its reduced
+exceptional SNC divisor. These assertions can also be checked
+from the finite étale morphism over \(X_0\): away from \(D_0\)
+it is exactly the specified finite étale cover, regularity
+and the SNC condition are preserved, and the connected proper
+closed fiber follows from proper henselian specialization.
+Thus the proof of F10 applies to \(X_1\).
+
+Let \(B'\) be the intersection matrix of the components \(C'_a\).
+The finite étale curve map \(C'_a\to C_i\) gives
+\[2g(C'_a)-2=d_a(2g(C_i)-2),\qquad \nu'_a=d_a\nu_i.
+ \qquad(\text{F13.3})\]
+Consequently \(k'_a=d_a k_i\). The projection formula gives, for
+any rational vector \(v=(v_i)\),
+\[\left(B'f^*v\right)_a
+ =\left(f^*\sum_i v_iC_i\right)\cdot C'_a
+ =d_a(Bv)_i,
+ \qquad (f^*v)_a=v_i.
+ \qquad(\text{F13.4})\]
+Taking \(v=t\) shows \((-B')f^*t=k'\), so
+\((-B')^{-1}k'=f^*t\). Apply F10's refined-Swan inequality
+\(B's'\geq-k'\) and its nonnegative inverse-matrix argument:
+\(s'_a\leq(f^*t)_a=t_i\). This uses the same
+Krishna--Majumder levelwise refined-Swan input as F10; it does
+not assert a bound on the total order of the character.
+\end{proof}
+
+\begin{proposition}[F13: a uniform logarithmic conductor after one fixed cover; Proved]
+\label{proposition-f13}
+\emph{In its source, before it:} Throughout, \(A\) is a complete normal two-dimensional local domain of equal characteristic \(p>0\) with algebraically closed residue field, and \(U\) is its punctured spectrum.
+
+For every prime \(\ell\ne p\) and every finite locally constant
+\(\mathbf F_\ell\)-sheaf \(M\) on \(U\) with metabelian monodromy,
+the highest logarithmic break of \(M|_{U_0}\) at \(C_i\) is at most
+\(t_i\). The fixed cover and all the bounds are independent of
+\(\ell\), the rank and the finite metabelian monodromy group.
+\end{proposition}
+
+
+\begin{proof}
+Let \(\Gamma\) be the monodromy group of \(M\), and let
+\(\Gamma_0\) be the image of \(\pi_1(U_0)\). Put
+\(N=\Gamma_0\cap\Gamma'\). It is abelian and normal, and
+\(\Gamma_0/N\) is abelian. By F10b, the pullback of the original
+abelian quotient \(\Gamma^{\mathrm{ab}}\) extends over \(X_0\).
+Therefore the image of every boundary inertia group in
+\(\Gamma_0\) lies in this specified subgroup \(N\).
+
+Extend scalars to \(\overline{\mathbf F}_\ell\) and take a
+composition series of the restricted representation. For a
+simple constituent \(V\), F13a gives
+\(V=\operatorname{Ind}_K^{\Gamma_0}\theta\) with \(K\supset N\).
+The associated cover \(U_1\to U_0\) is unramified at every
+exceptional DVR, because all boundary inertia lies in \(N\).
+Purity on the regular surface \(X_0\) extends its normalization
+to a finite étale cover \(f:X_1\to X_0\).
+The character \(\theta\) is a rank-one local system on \(U_1\).
+All its values lie in a finite extension of \(\mathbf F_\ell\).
+Split \(\theta\) into its \(p\)-primary part and its part of order
+prime to \(p\). The latter is tame and has logarithmic break zero.
+The former has Kato Swan conductor at \(C'_a\) at most \(t_i\)
+by F13b.
+
+Kato--Saito, Theorem~1.3, identifies the rank-one Kato Swan
+conductor with the Abbes--Saito logarithmic conductor over the
+completed DVR, including imperfect residue fields
+[KatoSaito2019, Theorem~1.3, p.~2].
+Identifying the finite cyclic character values with complex
+roots of unity does not change its kernel or either conductor.
+Thus the logarithmic break of \(\theta\) at \(C'_a\) is at most
+\(t_i\).
+
+For precision, induction through this finite étale cover does
+not multiply the break by its degree. At the completed DVR of
+\(C_i\), each local field extension belonging to a component of
+\(f\) is unramified. For any positive rational \(r\), Abbes--Saito
+base-change compatibility identifies its logarithmic group
+\(G^r_{\log}\) with the same subgroup of the original absolute
+Galois group [AbbesSaito2002, Proposition~3.15(3)].
+For \(r>t_i\), this subgroup acts trivially on each conjugate
+character in the restricted induced representation, and trivially
+on the cosets of every unramified local extension. It therefore
+acts trivially on the induced representation. This proves the
+claim for each simple constituent.
+
+Finally the image of any positive logarithmic ramification group
+is a finite \(p\)-group. Its representations in characteristic
+\(\ell\ne p\) are semisimple. Hence triviality on every constituent
+implies triviality on the whole representation. Scalar extension
+is faithful, so the same assertion holds for \(M\). This last step
+also shows that no semisimplicity of \(M\) was assumed.
+\end{proof}
+
+\begin{proposition}[F13e: zeros on the original exceptional curves]
+\label{proposition-f13e}
+Retain the fixed pair \(X_0,D_0\), matrix \(B\), and cutoff vector \(t\)
+of F13. Let \(f:X_1\to X_0\) be a connected finite étale cover
+of degree \(d\), and let \(\chi\) be a finite \(p\)-primary character
+on \(U_1\). Write
+\[S_\chi=\sum_a s_aC'_a\]
+for its Swan divisor. If \(C'_a\) lies above \(C_i\) with degree \(d_a\)
+and \(s_a>0\), let \(Z_a\) be the zero divisor of its nonzero refined
+Swan section
+\[\omega_a\in H^0\!\left(C'_a,
+ \Omega^1_{X_1}(\log D_1)|_{C'_a}
+                  \otimes\mathcal O_{X_1}(S_\chi)|_{C'_a}\right).\]
+More precisely, \(Z_a\) is defined by saturating the image of
+\(\mathcal O_{C'_a}\xrightarrow{\omega_a}\) in this rank-two
+vector bundle. Then
+\[0\leq\deg Z_a\leq d_a(-B_{ii})(t_i-s_a),\qquad
+ \sum_{a:s_a>0}\deg Z_a
+       \leq d\sum_i(-B_{ii})t_i.
+ \qquad(\text{F13.9})\]
+In particular the total number of zeros, counted with their
+vanishing multiplicities on the component normalizations, is
+bounded linearly in the cover degree. If \(s_a=t_i\), that section
+has no zero on \(C'_a\).
+\end{proposition}
+
+
+\begin{proof}
+The section exists and is nonzero by the exact refined-Swan
+input used in F10: Krishna--Majumder, Corollary~9.7 and
+Theorem~9.4, with the regular \(F\)-finite hypotheses explicitly
+checked there [KrishnaMajumder2026]. Its saturated image
+is a line subbundle of the displayed rank-two vector bundle.
+The map from \(\mathcal O_{C'_a}\) to that line bundle has divisor
+\(Z_a\), so the degree of the line bundle is \(\deg Z_a\).
+
+The residue sequence (F10.4) on \(C'_a\) has line subbundle and
+line quotient of degrees \(2g(C'_a)-2+\nu'_a\) and \(0\).
+Every line subbundle of its middle term has degree at most
+\(k'_a=d_a k_i\). Indeed, its map to the line quotient is either
+nonzero, in which case its degree is at most zero, or vanishes,
+in which case it maps into the line subbundle and has degree at
+most \(2g(C'_a)-2+\nu'_a\). Tensoring by
+\(\mathcal O_{X_1}(S_\chi)|_{C'_a}\) therefore gives
+\[\deg Z_a\leq d_a k_i+S_\chi\cdot C'_a.
+ \qquad(\text{F13.10})\]
+
+The components over a fixed \(C_i\) are disjoint: their union is
+the finite étale inverse image of the smooth curve \(C_i\).
+The projection formula consequently gives
+\[(C'_a)^2=d_aB_{ii},\qquad
+ \sum_{b:C'_b\mapsto C_j}(C'_b\cdot C'_a)=d_aB_{ij}
+                     \quad(j\ne i).\]
+By F13b, \(0\leq s_b\leq t_j\) for every component over \(C_j\).
+All intersection numbers between distinct components are
+nonnegative. It follows that
+\[S_\chi\cdot C'_a
+ \leq d_a\left(s_aB_{ii}+\sum_{j\ne i}t_jB_{ij}\right).\]
+The identity \((-B)t=k\) transforms the right side of (F13.10)
+into \(d_a(-B_{ii})(t_i-s_a)\). This proves the first inequality.
+For each \(i\), the degrees of all components above \(C_i\) sum to
+\(d\). Dropping the nonnegative \(s_a\) terms and summing proves
+the second inequality. The final assertion follows because an
+effective divisor of degree zero on a proper smooth curve over
+an algebraically closed field is zero.
+\end{proof}
+
+\begin{lemma}[F13g: a negative Swan intersection forces a $p$-divisible coefficient]
+\label{lemma-f13g}
+Let \(X\to\operatorname{Spec}A\) be an SNC resolution in the
+equal-characteristic complete-local surface setting of F10, and
+let \(S=\sum_i s_iC_i\) be the Swan divisor of a finite
+\(p\)-primary character on the punctured spectrum. If \(s_i>0\)
+and \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  s_i\), then \(S\cdot C_i\geq0\). Consequently, if
+\(S\ne0\), there is a component \(C_i\) such that
+\[S\cdot C_i<0\quad\hbox{and}\quad p\mid s_i.
+ \qquad(\text{F13.11})\]
+In particular \(S\ne0\) implies \(\max_i s_i\geq p\).
+\end{lemma}
+
+
+\begin{proof}
+We first check the local residue explicitly. At the completed
+DVR of \(C_i\), put \(n=s_i\) and choose a uniformizer \(z\).
+The character has a Witt representative
+\(a=(a_{m-1},\ldots,a_0)\) in the filtration
+\(p^jv(a_j)\geq-n\). For \(j\geq1\), the assumption \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n\)
+implies
+\[p^jv(a_j)\geq-p^j\lfloor n/p^j\rfloor\geq-(n-1).\]
+The refined Swan conductor is represented by
+\[-\sum_{j=0}^{m-1}a_j^{p^j-1}\,da_j
+ \qquad(\text{F13.12})\]
+modulo logarithmic pole order at most \(n-1\); these coordinate
+conventions and the formula are displayed in
+[Yatagawa2017Cycle, Definition~2.1 and (2.5), pp.~8--9].
+All terms with \(j\geq1\) have pole order at most \(n-1\).
+The remaining coordinate must have pole exactly \(n\), since
+otherwise the character would have Swan conductor at most
+\(n-1\). Write \(a_0=uz^{-n}\) with \(u\) a unit. The logarithmic
+residue of \(-da_0\) in pole degree \(n\) is
+\(n\bar u\), which is nonzero.
+
+The global refined-Swan section of F10 maps, under the residue
+sequence (F10.4) tensored by \(\mathcal O_X(S)|_{C_i}\), to a
+section of \(\mathcal O_X(S)|_{C_i}\). Its generic value is the
+nonzero residue just calculated; this generic compatibility is
+Krishna--Majumder, Corollary~9.6, and the global map is
+Corollary~9.7. Their Lemma~9.11 identifies this local refined
+conductor with Kato's refined Swan conductor used in (F13.12)
+[KrishnaMajumder2026, Corollaries~9.6--9.7, pp.~55--56, and Lemma~9.11,
+p.~57].
+Thus this line bundle on the proper smooth curve \(C_i\) has a
+nonzero section. Its degree \(S\cdot C_i\) is nonnegative.
+
+Suppose \(S\ne0\). Negative definiteness gives
+\[0>S^2=\sum_i s_i(S\cdot C_i).\]
+There is therefore an \(i\) with \(s_i>0\) and \(S\cdot C_i<0\).
+The first assertion forces \(p\mid s_i\), proving (F13.11) and
+the final conclusion.
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing, part 1}
+\label{section-cohomological-dimension-picard-group-sch-6}
+
+\begin{lemma}[Arithmetic defect over a proper curve when radial indices are one]
+\label{lemma-d-proper-curve-arithmetic-defect}
+Let \(k\) be algebraically closed, let \(Y\) be a smooth integral surface
+over \(k\), and let \(E\subset Y\) be a smooth proper connected curve
+of genus \(g\). Let \(\pi:Y'\to Y\) be a finite dominant generically
+separable morphism of degree \(n\), with \(Y'\) normal and every
+irreducible component dominating \(Y\).
+Assume that every ramification index over the generic point of \(E\)
+is one. Write \(\mathcal B=\pi_*\mathcal O_{Y'}\), let \(D_\pi\)
+be its trace-discriminant divisor, and put \(C=Y'\times_Y E\).
+
+Then \(C\) is reduced. If its normalization is
+\(\coprod_F F^\nu\), with genera \(g_F\), its total normalization
+defect
+\(\delta(C)=\dim_k H^0(C,\nu_*\mathcal O_{C^\nu}/\mathcal O_C)\)
+satisfies
+\[\delta(C)=\sum_F(1-g_F)-n(1-g)+\frac{D_\pi\cdot E}{2}.
+ \qquad(\text{AD1})\]
+Factor each finite map \(F^\nu\to E\) into relative Frobenius
+followed by a separable map, of separable degree \(s_F\), and
+denote its different divisor by \(\Delta_F\). Then
+\[2\delta(C)+\sum_F\deg\Delta_F
+       =2(g-1)\left(n-\sum_Fs_F\right)+D_\pi\cdot E.
+ \qquad(\text{AD2})\]
+If the discriminants are supported on a fixed finite set of
+divisors \(D_j\) and their coefficients satisfy
+\(0\leq\operatorname{ord}_{D_j}(D_\pi)\leq c_j n\), then
+\(\delta(C)\leq C_E n\), with \(C_E\) independent of the covering.
+\end{lemma}
+
+
+\noindent
+This is a special case of Lemma \ref{curves-lemma-rr}.
+
+\begin{proof}
+A finite dominant normal surface over a regular surface is flat.
+Indeed its local rings are Cohen--Macaulay, its fibres have
+dimension zero, and miracle flatness applies
+Lemma \ref{algebra-lemma-CM-over-regular-flat}.
+Thus \(\mathcal B\) is a vector bundle of rank \(n\).
+At the generic point of \(E\), the assumed indices say that its
+base change to \(E\) is a product of fields, although those fields
+may be inseparable over \(k(E)\). Hence \(C\) is generically
+reduced. Its structure sheaf is torsion-free over \(\mathcal O_E\)
+by flatness, so its nilradical, which is generically zero, is zero.
+
+The trace pairing is a map
+\(\mathcal B\to\mathcal B^\vee\), generically invertible by
+separability. Its determinant is a nonzero section of
+\((\det\mathcal B)^{-2}\); by definition its zero divisor is
+\(D_\pi\). Therefore
+\[(\det\mathcal B)^2=\mathcal O_Y(-D_\pi),\qquad
+ \deg(\mathcal B|_E)=-\tfrac12 D_\pi\cdot E.\]
+This is the discriminant construction in
+Section \ref{discriminant-section-discriminant}.
+Finite pushforward and Riemann--Roch on \(E\) give
+\[\chi(C,\mathcal O_C)
+   =\chi(E,\mathcal B|_E)
+   =n(1-g)-\tfrac12 D_\pi\cdot E.\]
+Normalization of a reduced proper curve is finite. Its quotient
+sheaf is supported at finitely many points, and its Euler
+characteristic is its length. The normalization exact sequence
+therefore proves (AD1).
+
+The pure-then-separable factorization preserves the genus of each
+normalized source component; this is
+[StacksResidualGenusB, Lemmas 53.13.4--53.13.5 and Proposition 53.13.7]. Riemann--Hurwitz, with the different, gives
+\[\deg\Delta_F=2g_F-2-s_F(2g-2)\]
+by [StacksResidualGenusB, Lemma 53.12.2].
+Adding these equalities to twice (AD1) proves (AD2).
+Finally there are at most \(n\) components, all their genera are
+nonnegative, and
+\[|D_\pi\cdot E|\leq n\sum_jc_j|D_j\cdot E|.\]
+These estimates in (AD1) prove the claimed linear bound.
+\end{proof}
+
+\begin{lemma}[Frobenius saturation of a finite normalization lattice]
+\label{lemma-d-normalization-frobenius-saturation}
+Let \(A\) be a complete discrete valuation ring of characteristic
+\(p>0\), with uniformizer \(\pi\) and fraction field \(K\). Let \(B\)
+be its integral closure in a finite separable extension \(L/K\).
+Write \(e\) for the ramification index and \(\delta\) for the
+different exponent. For every power \(q\) of \(p\),
+\[\pi^{\lceil(q-1)\delta/e\rceil}B
+                     \subset A\cdot B^q\subset B.      \qquad(\text{D.AG.6})\]
+No separability of the residue extension is assumed.
+
+Consequently, let \(\rho:Y'\to Y\) be finite, dominant and
+generically separable between normal surfaces in characteristic
+\(p\), with \(Y\) smooth. Put \(\mathcal B=\rho_*\mathcal O_{Y'}\).
+Suppose all ramification is supported on fixed prime divisors
+\(D_j\), and at every prolongation of \(D_j\) we have
+\(\delta/e\le c_j\). Then \(\mathcal B\) is locally free, and the
+relative Frobenius map gives actual inclusions
+\[\mathcal B(-H)\subset
+       \operatorname{im}(F_Y^*\mathcal B\longrightarrow\mathcal B)
+       \subset\mathcal B,
+ \qquad H=\sum_j\lceil(p-1)c_j\rceil D_j.              \qquad(\text{D.AG.7})\]
+The divisor \(H\) is independent of the degree of the covering.
+\end{lemma}
+
+
+\begin{proof}
+Choose an \(A\)-basis \(b_1,\ldots,b_n\) of \(B\) and its trace-dual
+\(K\)-basis \(b_1^*,\ldots,b_n^*\) of \(L\). The inverse different is
+the trace-dual lattice, so \(v_B(b_i^*)\ge-\delta\); this is the
+trace construction of the different
+[StacksDDifferent, Section~49.8]. Since
+\(\operatorname{Tr}(x^q)=\operatorname{Tr}(x)^q\) in characteristic
+\(p\), the bases \(b_i^q\) and \((b_i^*)^q\) are also trace-dual.
+For \(b\in B\) we therefore have
+\[b=\sum_i\operatorname{Tr}_{L/K}
+                         \bigl(b(b_i^*)^q\bigr)b_i^q.\]
+Set \(M=\lceil(q-1)\delta/e\rceil\). The element
+\(\pi^M b(b_i^*)^{q-1}\) is integral, because its valuation
+is at least \(eM-(q-1)\delta\ge0\). Pairing it with \(b_i^*\)
+therefore has integral trace. Thus
+\[\pi^M\operatorname{Tr}_{L/K}\bigl(b(b_i^*)^q\bigr)\in A\]
+for every \(i\), proving (D.AG.6). The proof works componentwise
+if the completed normalization is a product of DVRs, with
+\(M\) the largest corresponding ceiling.
+
+A normal surface is Cohen--Macaulay. Miracle flatness over the
+regular surface \(Y\) therefore makes \(\mathcal B\) locally free
+Lemma \ref{algebra-lemma-CM-over-regular-flat}. The map
+\(F_Y^*\mathcal B\to\mathcal B\), \(a\otimes b\mapsto ab^p\),
+is generically an isomorphism, by separability of the function
+field extension. At every codimension-one point, completion
+and (D.AG.6) show that its inverse carries
+\(\mathcal B(-H)\) into \(F_Y^*\mathcal B\).
+Both are vector bundles on the normal scheme \(Y\). A rational
+morphism between them which is regular at every codimension-one
+point extends everywhere, by the intersection description of
+reflexive sheaves Lemma \ref{divisors-lemma-reflexive-S2-extend}. This gives the first actual sheaf inclusion
+in (D.AG.7); the second is the original Frobenius map. In
+particular we have not replaced its image by a reflexive hull
+without justification.
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing, part 2}
+\label{section-cohomological-dimension-picard-group-sch-7}
+
+\begin{lemma}[A rank-independent invariant-lattice bound]
+\label{lemma-d-different-frobenius-invariant-lattice}
+Let \(k\) be algebraically closed of characteristic \(p>0\), let
+\(A=k[[t]]\), and let \(B=k[[s]]\) be the integral closure of \(A\)
+in a finite Galois extension \(L/k((t))\), with group \(G\).
+Write \(e=[L:k((t))]=v_s(t)\) and
+\(\mathfrak D_{B/A}=s^\delta B\) for its different.
+Fix \(q=p^f\), a representation \(\rho:G\to\mathrm{GL}_r(\mathbb F_q)\),
+and its coefficient twists \(\rho_a=\rho^{[p^a]}\), indexed
+cyclically by \(a\in\mathbb Z/f\mathbb Z\).
+Give \(W_a=B^r\) the semilinear action
+\(g(w)=\rho_a(g)g(w)\), where the second occurrence of \(g\)
+acts on the coefficients, and put \(E_a=W_a^G\).
+Then \(E_a\) is a free \(A\)-module of rank \(r\).
+Coordinatewise \(p\)-th power induces an injective linearization
+\[\phi_a:F_A^*E_a\longrightarrow E_{a+1},\qquad
+ t^cE_{a+1}\subset\operatorname{im}\phi_a\subset E_{a+1},
+ \quad c=\left\lceil\frac{p\delta}{e}\right\rceil .
+ \qquad(\text{D.DF.1})\]
+The same \(c\) works at every phase and is independent of \(r\) and \(f\).
+More generally the \(p^h\)-power map from phase \(a\) to phase \(a+h\)
+satisfies (D.DF.1) with \(c_h=\lceil p^h\delta/e\rceil\).
+
+If \(G^v=1\) for all upper indices \(v>b\), where \(b\ge0\), then
+\[\frac\delta e\le b+1,
+       \qquad c\le\lceil p(b+1)\rceil.                 \qquad(\text{D.DF.2})\]
+For the trivial extension \(\delta=0\) and every displayed map
+is an isomorphism. These statements concern the actual invariant
+lattices for a fixed local Galois representation. They impose no
+effectiveness assertion for arbitrary families of local types.
+\end{lemma}
+
+
+\begin{proof}
+All actions in the proof fix \(k\), so they preserve its specified
+copy of \(\mathbb F_q\). The extension has no residual part because
+\(k\) is algebraically closed. In particular it is totally ramified,
+\(B\) is finite free of rank \(e\) over \(A\), and its generic Galois
+group has order \(e\).
+
+\emph{A trace calculation with no division by \(|G|\).}
+Choose an integral \(A\)-basis \(b_1,\ldots,b_e\) of \(B\) and its
+generic trace-dual basis \(b_1^*,\ldots,b_e^*\) in \(L\).
+By the definition of the complementary module and the different,
+\[s^\delta b_i^*\in B.                 \qquad(\text{D.DF.3})\]
+These trace identifications, including the equality with
+\(\operatorname{Hom}_A(B,A)\), are
+Section \ref{discriminant-section-dedekind-different}.
+The trace-dual identity for a Galois extension is
+\[\sum_i b_i g(b_i^*)=
+                   \begin{cases}1&g=1,\\0&g\ne1.\end{cases}
+                                                               \qquad(\text{D.DF.4})\]
+For example it follows by multiplying the embedding matrix
+\((g(b_i))_{g,i}\) by the transpose of its trace-dual embedding
+matrix; the product is the identity.
+For \(w\in W_a\) and \(d=s^\delta\), (D.DF.3)--(D.DF.4) give
+\[d w=\sum_i b_i\left(\sum_{g\in G}g(d b_i^*w)\right).
+                                                               \qquad(\text{D.DF.5})\]
+Each inner sum is integral and invariant, hence belongs to \(E_a\).
+The factor \(d\) is not assumed invariant; its conjugate occurs
+\emph{inside} each inner sum. Thus, writing
+\(L_a=\operatorname{im}(B\otimes_AE_a\to W_a)\), we have
+\[s^\delta W_a\subset L_a\subset W_a.
+                                                               \qquad(\text{D.DF.6})\]
+
+The invariant module \(E_a\) is finite and torsion-free over the
+DVR \(A\), so it is free. For completeness, independent invariant
+vectors over \(K=k((t))\) remain independent over \(L\): a shortest
+\(L\)-linear dependence, normalized to have one coefficient \(1\),
+can be subtracted from each of its \(G\)-translates. Minimality
+forces every coefficient into \(L^G=K\), a contradiction.
+It follows that \(\operatorname{rank}_AE_a\le r\) and that
+\(B\otimes_AE_a\to W_a\) is injective. Equation (D.DF.6) makes
+its generic image all of \(L^r\), giving equality of the ranks.
+In particular this is integral descent by a lattice calculation,
+not an application of averaging with \(1/|G|\).
+
+\emph{Frobenius and faithfully flat descent.}
+The map \(w\mapsto w^{[p]}\) carries invariants for \(\rho_a\) to
+invariants for \(\rho_{a+1}\), since
+\((\rho_a(g)g(w))^{[p]}=\rho_{a+1}(g)g(w^{[p]})\).
+Let \(L_{a,p}\) be the \(B\)-span of this image inside \(W_{a+1}\).
+Apply coordinatewise Frobenius to the generators in (D.DF.6).
+The constant coordinate vectors of \(B^r\) show that
+\[s^{p\delta}W_{a+1}\subset L_{a,p}\subset L_{a+1}.
+                                                               \qquad(\text{D.DF.7})\]
+If \(ec\ge p\delta\), multiplication by \(t^c\) takes \(L_{a+1}\)
+into the leftmost module. Under the injective identifications
+\(B\otimes_AE_{a+1}=L_{a+1}\), this is precisely the scalar
+extension of \(t^cE_{a+1}\subset\operatorname{im}\phi_a\).
+The finite free extension \(B/A\) is faithfully flat, so the
+inclusion descends to \(A\).
+The linearization is generically an isomorphism by (D.DF.7),
+and its free source has no torsion, so it is injective.
+Repeating the identical argument with \(p^h\) proves the more
+general assertion. No replacement of \(\mathbb F_q^r\) by its
+\(fr\)-dimensional restriction of scalars is made.
+
+\emph{The upper-break comparison.}
+We include the calculation to specify the endpoint convention.
+Write \(G_i\) for the lower ramification groups, and put
+\(G_u=G_{\lceil u\rceil}\) for real \(u\ge0\). The Herbrand
+function and upper indexing are
+\[\varphi(v)=\int_0^v\frac{|G_u|}{e}\,du,
+                 \qquad G^{\varphi(v)}=G_v.
+                                                               \qquad(\text{D.DF.8})\]
+This is the convention of
+[Kedlaya2010DifferentLatticeB, Section~10, printed pp.~28--29].
+The monogenic description of \(B/A\) is Lemma~10.1 there.
+If \(P\) is the minimal polynomial of a uniformizer \(s\), then
+the monogenic different formula gives
+\[\delta=v_s(P'(s))
+     =\sum_{g\ne1}v_s(s-g(s))
+     =\sum_{i\ge0}(|G_i|-1).                           \qquad(\text{D.DF.9})\]
+Here the derivative formula is
+Lemma \ref{discriminant-lemma-flat-gorenstein-agree-noether}, Section \ref{discriminant-section-formula-different}; the last equality simply counts
+the integers \(i\) with \(i+1\le v_s(s-g(s))\) for each \(g\ne1\).
+Thus the use of the different is compatible with (D.DF.3).
+
+If the extension is nontrivial, let \(a\ge0\) be the largest
+integer with \(G_a\ne1\). Its highest upper break is
+\(b_0=\varphi(a)\le b\); in the tame case \(a=b_0=0\).
+Equations (D.DF.8)--(D.DF.9) yield the exact equality
+\[\frac\delta e
+ =1-\frac1e+\frac1e\sum_{i=1}^a(|G_i|-1)
+ =1+b_0-\frac{a+1}{e}\le 1+b.
+                                                               \qquad(\text{D.DF.10})\]
+The trivial extension is immediate. This proves (D.DF.2).
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing, part 3}
+\label{section-cohomological-dimension-picard-group-sch-8}
+
+\begin{proposition}[First-power Noether differents on all punctured covers]
+\label{proposition-d-cover-uniform-noether-different}
+Use the complete equicharacteristic surface ring \(R\), the fixed regular
+Noether normalizations \(S_i\subset R\), and the fixed ideal
+\(J\subset\sum_i\mathfrak N(R/S_i)\) from
+Proposition~[D:cover-uniform-canonical-defect]. For every finite normal
+\(R\)-torsion-free algebra \(A\) etale on the puncture, one has
+\[\mathfrak N(R/S_i)A\subset\mathfrak N(A/S_i)
+ \quad\hbox{for every }i,\qquad
+ JA\subset\sum_i\mathfrak N(A/S_i).                     \qquad(\text{D.ND.1})\]
+Consequently, multiplication by every \(z\in J\) on every maximal
+Cohen--Macaulay \(A\)-module factors through a finite free \(A\)-module.
+In particular \(J\operatorname{Ext}^1_A(M,N)=0\) for every such source \(M\)
+and every finite target \(N\).
+
+The same factorization holds after a finite local Artinian coefficient
+extension \(T/k\) for any finite \(A_T=A\otimes_kT\)-module \(M_T\) which is
+\(T\)-flat and whose special fibre is maximal Cohen--Macaulay. Thus this
+first-power ideal also supplies the relative source-only annihilator
+and prescribed-jet lifting input of
+Lemma~[D:relative-Noether-different-jets].
+\end{proposition}
+
+
+\begin{proof}
+First suppose \(A\) is a domain, and fix \(i\). The canonical-defect proof,
+including its specified generic trace identifications, established
+\[z\omega_{A/S_i}\subset A\tau_{A/S_i}
+ \quad(z\in\mathfrak N(R/S_i)),                        \qquad(\text{D.ND.2})\]
+where \(\tau\) is the trace section and is nonzero generically.
+Define an \(A\)-linear map
+\[\varphi_z:\omega_{A/S_i}\longrightarrow A,
+ \qquad \alpha\longmapsto z\alpha/\tau_{A/S_i}.\]
+It takes values in \(A\) by (D.ND.2), and
+\(\varphi_z(\tau_{A/S_i})=z\). Since \(A\) is finite free over \(S_i\),
+the evaluation description of the Noether different applies and gives
+\(z\in\mathfrak N(A/S_i)\)
+Lemma \ref{discriminant-lemma-noether-different-flat-quasi-finite}. This proves (D.ND.1); finite normal products
+are treated componentwise.
+
+Write an element of \(\mathfrak N(A/S_i)\) as the product
+\(\mu(\eta)\) of a separability tensor
+\(\eta=\sum_\alpha a_\alpha\otimes b_\alpha\in A\otimes_{S_i}A\)
+annihilated by all diagonal differences. If \(M\) is maximal
+Cohen--Macaulay over \(A\), then it is finite free over the regular ring
+\(S_i\). The maps
+\[M\longrightarrow A\otimes_{S_i}M\longrightarrow M,
+ \qquad m\longmapsto\sum_\alpha a_\alpha\otimes b_\alpha m,
+ \qquad a\otimes m\longmapsto am\]
+are \(A\)-linear and have composite \(\mu(\eta)\operatorname{id}_M\).
+The middle term is finite free over \(A\). Sums of these factorizations
+prove the assertion for \(J\). Lifting the second map from the finite free
+middle module through an arbitrary surjection with target \(M\) proves the
+stated Ext annihilation.
+
+For the relative assertion, put \(S_{i,T}=S_i\otimes_kT\). The module
+\(M_T\) is finite over this complete local ring. It is in fact free over
+\(S_{i,T}\). Choose lifts of a basis of the free \(S_i\)-module \(M_T/\mathfrak m_T M_T\);
+they give a surjection \(S_{i,T}^a\to M_T\) by nilpotent Nakayama. In its
+kernel sequence, tensoring with \(k=T/\mathfrak m_T\) remains exact on
+the left because \(M_T\) is \(T\)-flat. The kernel has zero reduction, hence
+vanishes by the same Nakayama argument. Base-change the actual tensors
+\(\eta\) to \(T\). The preceding two maps then factor multiplication through
+the finite free module \(A_T\otimes_{S_{i,T}}M_T\).
+No flatness condition on a target module is needed for this source
+factorization. Once a chosen parameter pair is regular on the target,
+the two successive one-parameter divisions in the already proved
+prescribed-jet lemma apply unchanged.
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing, part 4}
+\label{section-cohomological-dimension-picard-group-sch-9}
+
+\begin{lemma}[A degree-independent tube bound]
+\label{lemma-d-different-conductor-bound}
+Let \(A\) be a complete discrete valuation ring of positive residue
+characteristic, with fraction field \(K\)
+and uniformizer \(\pi\), and let \(B\) be its integral closure in a finite
+separable field extension \(L/K\). Normalize \(v\) by \(v(\pi)=1\).
+If \(\pi^M\Omega_{B/A}=0\) for an integer \(M\geq0\), then the
+nonlogarithmic Abbes--Saito conductor satisfies
+\[c(L/K)\leq2M.                 \qquad(\text{D.UB.1})\]
+In particular, writing \(e=e(L/K)\) and
+\(\delta=v_L(\mathfrak D_{B/A})\), we have
+\[c(L/K)\leq2\left\lceil\delta/e\right\rceil .
+                                                        \qquad(\text{D.UB.2})\]
+No separability of the residue extension is assumed.
+\end{lemma}
+
+
+\begin{proof}
+We use the tube definition in [AbbesSaito2002D, sections 3.1 and 6,
+Proposition 6.2(i), Definition 6.3 and Proposition 6.4,
+preprint pp.5--6 and 15--16].
+Lemma 7.1 of that source, on preprint p.19, gives a presentation
+\[B=A[X_1,\ldots,X_r]/(f_1,\ldots,f_r).\]
+Let \(J=(\partial f_i/\partial X_j)\). Its transpose presents
+\(\Omega_{B/A}\). The annihilation assumption therefore gives
+a matrix \(H\) over \(B\) with \(JH=\pi^M I_r\).
+Indeed, transposing the initial relation gives a scaled left
+inverse of \(J\), and over the field \(L\) this is also a scaled
+right inverse. Integral polynomial lifts of \(H\) satisfy
+\[JH-\pi^M I_r=\sum_i f_i H_i             \qquad(\text{D.UB.3})\]
+for polynomial matrices \(H_i\) over \(A\).
+
+Fix a rational \(a>2M\), and work in a complete algebraically
+closed valued extension of \(K\). On the tube
+\[X^a=\{x:\ v(x_j)\geq0,\ v(f_i(x))\geq a\text{ for all }i,j\},\]
+(D.UB.3) gives \(J(x)H(x)=\pi^M(I_r+E(x))\), with
+\(v(E(x))\geq a-M>0\). Thus \(J(x)\) is invertible and every
+entry of its inverse has valuation at least \(-M\).
+Here valuations of vectors and matrices mean the minimum
+of the valuations of their entries.
+
+Apply Newton iteration
+\(x_{n+1}=x_n-J(x_n)^{-1}f(x_n)\), starting at \(x_0=x\).
+If \(v(f(x_n))\geq a_n\), the correction has valuation
+at least \(a_n-M\), and integral Taylor expansion gives
+\(v(f(x_{n+1}))\geq2(a_n-M)\).
+With \(a_0=a\) and \(a_{n+1}=2(a_n-M)\), we have
+\(a_n=2M+2^n(a-2M)\to+\infty\). Every iterate remains integral
+and in \(X^a\). Completeness gives a zero \(\alpha\) of all the
+\(f_i\) such that
+\[v(x-\alpha)\geq a-M>M.          \qquad(\text{D.UB.4})\]
+Since \(B[1/\pi]=L\), this zero is one of the finitely many
+embeddings into the algebraic closure. We do not assert
+convergence inside the noncomplete separable closure.
+
+Distinct zeros \(\alpha,\beta\) satisfy
+\(v(\alpha-\beta)\leq M\). Otherwise put \(h=\beta-\alpha\),
+\(b=v(h)>M\). Taylor expansion gives
+\(h=-J(\alpha)^{-1}Q(h)\) with \(v(Q(h))\geq2b\), which would
+force \(b\geq2b-M>b\), a contradiction.
+
+Over a finite splitting extension containing elements of
+the required rational valuations, intersect \(X^a\) with
+the finitely many closed polydiscs
+\[v(x_j-\alpha_j)\geq a-M\quad(1\leq j\leq r).\]
+These rational subdomains are pairwise disjoint, and
+(D.UB.4) says that they cover all geometric points.
+They form a finite admissible partition, each member
+open and closed in the tube. No component contains two
+zeros. Proposition 6.2(i) of the cited source says that
+every geometric component contains a zero. Hence the
+embeddings map bijectively to the components. Ramification
+is bounded by every \(a>2M\), which proves (D.UB.1), including
+\(M=0\).
+
+For a finite flat complete intersection the different is
+the zeroth Fitting ideal of \(\Omega_{B/A}\) and annihilates it
+Section \ref{discriminant-section-kahler-different}, Section \ref{discriminant-section-formula-different}.
+If \(M=\lceil\delta/e\rceil\), then \(v_L(\pi^M)=eM\geq\delta\),
+so \(\pi^M\) belongs to the different. This proves (D.UB.2).
+\end{proof}
+
+\begin{proposition}[A uniform different bound on a fixed surface resolution]
+\label{proposition-d-surface-uniform-different}
+Let \((S,s)\) be a normal surface germ of finite type over an
+algebraically closed field. Let \(Y\to S\) be a projective
+resolution which is an isomorphism away from \(s\), with
+exceptional integral curves \(E_1,\ldots,E_r\).
+Choose positive integers \(a_i\) such that
+\[A=\sum_i a_iE_i,\qquad c_i=-A\cdot E_i>0.           \qquad(\text{D.UB.5})\]
+For any connected finite Galois cover of \(S-\{s\}\),
+let \(e_i,\delta_i\) be the ramification index and different
+exponent at any prolongation of \(E_i\). Then
+\[\sum_i c_i\,\delta_i/e_i
+                         \leq K_Y\cdot A+\sum_i a_i.       \qquad(\text{D.UB.6})\]
+The same statement holds for covers of the punctured
+strict henselization, with the same intersection numbers.
+\end{proposition}
+
+
+\begin{proof}
+The exceptional intersection matrix is negative definite
+with nonnegative off-diagonal entries
+[Kollar2013D, section 10.1, Theorem 10.1].
+Put \(M=-(E_i\cdot E_j)\) and solve \(Ma=(1,\ldots,1)^t\).
+To see that \(a\) is nonnegative, write \(a=a_+-a_-\) with
+disjointly supported nonnegative vectors. If \(a_-\ne0\), then
+\(a_-^tMa=a_-^tMa_+-a_-^tMa_-\leq-a_-^tMa_-<0\),
+using the off-diagonal signs and positive definiteness.
+This contradicts \(a_-^tMa=a_-^t(1,\ldots,1)^t>0\).
+Clear denominators.
+Every coordinate is positive: if one were zero, its row
+equation would have nonpositive left side.
+This constructs (D.UB.5).
+
+Normalize \(S\) in the cover, normalize \(Y\) in the same field,
+and resolve the latter surface, preserving the smooth open
+away from the exceptional locus. We obtain a smooth surface
+\(Z\), proper over the normal source \(S'\), and a proper
+generically finite morphism \(f:Z\to Y\) of degree \(n\)
+Theorem \ref{resolve-theorem-resolve}.
+Contract only smooth rational \((-1)\)-curves which map to
+points of \(Y\), using
+Lemma \ref{resolve-lemma-contract-ample}.
+The morphism to \(Y\) descends through each contraction:
+its graph image over the contracted smooth surface is
+proper and quasi-finite, since its fibre over the contracted
+point is one point. The projection is finite birational onto
+a normal surface, hence is an isomorphism.
+Each contraction decreases the number of exceptional
+components, so this process terminates.
+
+Let \(F_{i\lambda}\) dominate \(E_i\), and let \(Q_j\) denote the
+remaining exceptional curves. All are exceptional over
+the finite set above \(s\) in \(S'\), so each has negative square.
+Adjunction gives
+\[K_Z\cdot Q_j=2p_a(Q_j)-2-Q_j^2\geq0,\qquad
+                          K_Z\cdot F_{i\lambda}\geq-1.    \qquad(\text{D.UB.7})\]
+For \(Q_j\) the only possible negative case would be a
+smooth rational \((-1)\)-curve, which has been removed.
+For \(F_{i\lambda}\) use only \(p_a\geq0\) and \(F_{i\lambda}^2\leq-1\).
+
+The divisor \(f^*A\) is effective, has coefficient
+\(a_i e_{i\lambda}\) along \(F_{i\lambda}\), and has nonnegative
+coefficients along all the \(Q_j\). Consequently
+\[K_Z\cdot f^*A
+          \geq-\sum_i a_i\sum_\lambda e_{i\lambda}
+          \geq-n\sum_i a_i,                              \qquad(\text{D.UB.8})\]
+because \(\sum_\lambda e_{i\lambda}f_{i\lambda}=n\) with
+\(f_{i\lambda}\) the full residue degree.
+
+The determinant of the differential defines an effective
+divisor \(R_f\) with \(K_Z=f^*K_Y+R_f\). The morphism is
+étale outside the exceptional locus. At \(F_{i\lambda}\)
+its coefficient is the different exponent
+\(\delta_{i\lambda}\), also for inseparable residue extensions,
+by Lemma \ref{discriminant-lemma-discriminant-quasi-finite-morphism-smooth}.
+Here \(f\) is quasi-finite on a neighborhood of the generic
+point of each \(F_{i\lambda}\), which is where that lemma is
+applied; the global effective divisor only uses the
+nonzero determinant of the differential.
+Every point-mapped curve has intersection zero with \(f^*A\).
+Projection therefore gives the exact identity
+\[K_Z\cdot f^*A
+       =nK_Y\cdot A-
+           \sum_i c_i\sum_\lambda\delta_{i\lambda}f_{i\lambda}.
+                                                               \qquad(\text{D.UB.9})\]
+Galois conjugacy of the prolongation DVRs makes
+\(e_{i\lambda},\delta_{i\lambda}\) independent of \(\lambda\),
+so the inner sum is \(n\delta_i/e_i\).
+Combining (D.UB.8) and (D.UB.9) proves the assertion.
+No equivariant resolution is required: the conjugacy is
+intrinsic to the valuations, all of which survive on \(Z\).
+
+A finite cover and its finite Galois action over the punctured
+strict henselization descend to an étale neighborhood.
+The exceptional curves and their intersection numbers
+are unchanged, since the residue field is algebraically
+closed. Applying the same argument there proves the
+strict-local assertion.
+\end{proof}
+
+\begin{proposition}[The original fixed-boundary correction]
+\label{proposition-d-fixed-boundary-uniform-different}
+In Proposition~\ref{proposition-d-surface-uniform-different}, let \(T\subset S\)
+be any proper closed subset containing \(s\), and let \(D\) be
+the strict transform on \(Y\) of its reduced divisorial part.
+For every connected finite Galois cover of \(S-T\) which is
+tame at the original codimension-one points of \(T\), we have
+\[\sum_i c_i\,\delta_i/e_i
+                     \leq (K_Y+D)\cdot A+\sum_i a_i.       \qquad(\text{D.UB.10})\]
+In particular, \(s\) need not be isolated in \(T\).
+\end{proposition}
+
+
+\begin{proof}
+Repeat the resolution and contraction construction of the
+preceding proposition. Resolution of the normal source may
+also introduce curves over points outside the exceptional
+locus, but these have zero intersection with \(f^*A\).
+For the point-mapped components in the support of \(f^*A\)
+the same contractions and adjunction estimates apply.
+Thus (D.UB.8) remains valid.
+
+Decompose the relative canonical divisor into components
+dominating exceptional curves, components mapped to points,
+and the horizontal part \(R_{\rm hor}\) dominating \(D\).
+Tameness at an original boundary divisor implies that at
+every prolongation there its coefficient is \(e-1\) and the
+residue extension is separable. Hence the coefficient of
+\(f_*R_{\rm hor}\) at that component of \(D\) is
+\[\sum_\lambda(e_\lambda-1)f_\lambda
+                          =n-\sum_\lambda f_\lambda\leq n.\]
+There are no other horizontal ramification components.
+Since \(A\) is effective and exceptional, no component of \(D\)
+is contained in \(A\), and intersections are nonnegative.
+Projection gives
+\[R_{\rm hor}\cdot f^*A
+                      =(f_*R_{\rm hor})\cdot A\leq nD\cdot A.\]
+Add this term to the right side of (D.UB.9), then use
+(D.UB.8). This gives (D.UB.10).
+\end{proof}
+
+\begin{lemma}[A rank-independent exceptional break bound]
+\label{lemma-d-surface-uniform-conductor}
+Assume that the ground field has positive characteristic.
+Put \(C_A=(K_Y+D)\cdot A+\sum_i a_i\), where \(D=0\) in the
+punctured case. Every finite cover in the preceding
+propositions, and every finite-monodromy representation
+arising from it, has nonlogarithmic and logarithmic
+Abbes--Saito breaks at \(E_i\) at most
+\[2\lceil C_A/c_i\rceil.           \qquad(\text{D.UB.11})\]
+For a sole smooth exceptional curve of genus \(g\geq2\)
+and square \(-d\) in the punctured case, the stronger
+bound is
+\[2\left\lceil1+(2g-2)/d\right\rceil.
+                                                               \qquad(\text{D.UB.12})\]
+No finite-generation conclusion is asserted from these
+bounds alone.
+\end{lemma}
+
+
+\begin{proof}
+Every \(\delta_i\) is nonnegative. Apply the separate
+normalized-different bounds and
+Lemma~\ref{lemma-d-different-conductor-bound} to the completed
+boundary DVRs. An arbitrary finite cover is dominated by
+its Galois closure, which remains in the same cover class.
+For logarithmic breaks use
+\(G^a_{\log}\subseteq G^a\) from
+[AbbesSaito2002D, Proposition 3.15(1), preprint p.8].
+For the sole positive-genus curve, Galois conjugacy in
+(D.PG.1) gives
+\[\delta/e\leq1-1/e+
+       \frac{2g-2}{d}\left(1-\frac1{f^{\rm insep}}\right)
+                  \leq1+\frac{2g-2}{d}.\]
+A finite-monodromy representation factors through one
+finite Galois cover, and none of these bounds involves
+its dimension.
+\end{proof}
+
+\bibliography{discriminant-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

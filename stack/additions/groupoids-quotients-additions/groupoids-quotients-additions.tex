@@ -1,0 +1,409 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Quotients of Groupoids}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{groupoids-quotients-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 10 of them, from 2 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
+\label{section-from-grothendieck-s-manuscripts-montpell-1}
+
+\noindent
+Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
+
+\begin{proposition}[Affine testing of universal categorical quotients]
+\label{proposition-h037-75}
+Universal categorical quotient is equivalent to the categorical universal property on all affine base changes, and is local on an affine open cover of the quotient.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/006.6–17, Remark (5); left stated. The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+The three conditions of typescript scan 6, Remark (5), are
+equivalent. A universal quotient restricts to every base change,
+hence to affine tests and affine opens. Conversely apply the
+affine-test condition to an affine cover of any proposed base
+change. An invariant morphism out of \(X\) factors uniquely
+on each member. On overlaps the factorizations agree after
+another affine cover, by uniqueness. Morphisms of schemes
+glue. This proves both the global universal property and
+its uniqueness, without restricting the target to be affine.
+\end{proof}
+
+\begin{proposition}[An invariant closed-set criterion for a categorical quotient]
+\label{proposition-h037-76}
+The three displayed conditions imply that \ensuremath{\varphi} is a categorical quotient of the group action.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/006.18–31; 008.1–13; left proved on the page. The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+Assume the three conditions of Remark (6), scan 6:
+invariance, equality of the structure sheaf with the invariant
+direct image, and closed images of invariant closed sets with
+preservation of arbitrary intersections. The sheaf injection
+makes the image dense; closedness applied to \(X\) then makes
+the map surjective. For an invariant map \(\psi:X\to Z\), take
+affine opens \(V_i\) of \(Z\), and put
+\(W_i=X\setminus\psi^{-1}(V_i)\) and
+\(U_i=Y\setminus\phi(W_i)\). The \(U_i\) cover, since the
+intersection of the \(W_i\) is empty. On \(U_i\), invariant
+regular functions give the factorization to the affine \(V_i\);
+uniqueness glues them. This verifies the proof on scan 8,
+including its empty-set symbols. The more general marginal
+relation criterion is a different assertion, H037.113.
+\end{proof}
+
+\begin{proposition}[Flat base change of a geometric quotient]
+\label{proposition-h037-77}
+In the standing finite-type group setting, a geometric quotient with qcqs quotient map remains geometric under flat base change.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/008.14–last; 010.1; left proved on the page. The run records the statement as known; the proof is the run's.
+
+\begin{proof}
+In the standing setting of an algebraic group action, with
+\(\phi\) quasi-compact and quasi-separated as the margin inserts,
+flat base change preserves geometric quotients. The orbit
+condition and universal submersiveness are preserved by base
+change. The sheaf condition is the kernel of
+\(\phi_*\mathcal O_X\mathchar\numexpr"3000+\symAMSa*"100+"13\relax 
+\psi_*\mathcal O_{G\times X}\).
+Flat base change commutes with these degree-zero direct images
+and is exact. Thus the same kernel is \(\mathcal O_{Y'}\).
+The required direct-image statement is EGA III 1.4.15; both
+maps are quasi-compact and quasi-separated in the standing
+finite-type group setting. No claim is made for nonflat
+base change of invariants.
+\end{proof}
+
+\begin{proposition}[Fpqc descent of quotient properties]
+\label{proposition-h037-78}
+Universal categorical, geometric, and universal geometric quotient properties descend under an fpqc change of the quotient base.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/010.2–8, Remark (8); left stated. The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+For an fpqc \(Y'\to Y\), each of the three quotient properties
+on scan 10 descends. For the categorical universal property,
+factor after \(Y'\), compare on \(Y'\times_Y Y'\) by uniqueness,
+and use fpqc descent of morphisms, SGA 1 VIII 5.2.
+Surjectivity and equality of geometric orbit fibres are checked
+after an algebraic closure and a point above it. Universal
+submersiveness descends because an fpqc map is a universal
+quotient map of topological spaces. Finally the invariant-sheaf
+kernel equality descends by faithfully flat descent of
+quasi-coherent modules, SGA 1 VIII 1.1, in the qcqs setting of
+H037.77. Apply this after every base change for the universal
+versions.
+\end{proof}
+
+\begin{proposition}[A free SL2 action with closed relation and nonproper action map]
+\label{proposition-h037-80}
+This is a smooth quasi-affine complex example with trivial stabilizers and geometric quotient A\ensuremath{^{1}}, closed orbit relation, but a nonproper action map.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/016.1–last; 014.1–13, Example 0.4; left proved on the page. The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+Work over \(\mathbb C\), with the action on forms \(F(v)\mapsto F(g^{-1}v)\). Let \(X\) consist of pairs
+\((F_1,F_4)\) with \(F_1\ne0\) and \(F_4=Q^2\), where the
+binary quadratic \(Q\) has discriminant one. Its quartic
+factor is the homogeneous space \(\mathrm{SL}_2/N(T)\),
+the orbit of \(X^2Y^2\). Hence the pair space is the associated
+bundle with fibre \(\mathbb A^2\setminus0\). It is smooth and
+quasi-affine, as the locally closed subset specified in
+the page's affine representation.
+
+On that fibre write \(F_1=aX+bY\). The diagonal torus acts
+with weights \(1,-1\), and the other component of \(N(T)\)
+takes \(ab\) to \(-ab\). Thus the invariant ring on the
+punctured plane is \(\mathbb C[(ab)^2]\). Its fibres are
+\(N(T)\)-orbits: for a nonzero value the two torus orbits are
+interchanged, while for zero the two punctured coordinate
+axes are interchanged. The morphism to \(\mathbb A^1\) is
+flat, since its local rings are torsion-free modules over
+the PID \(\mathbb C[(ab)^2]\), and is surjective. It is
+therefore universally submersive. Localization of this
+invariant computation verifies the sheaf condition.
+It gives exactly the page's map
+\[\phi(\alpha X+\beta Y,F_4)=F_4(-\beta,\alpha).\]
+Consequently it is a geometric quotient and the orbit
+relation is closed.
+
+A diagonal element fixing a nonzero vector has to be the
+identity. Every element of the other normalizer component
+squares to \(-I\), and so has no eigenvalue one. Stabilizers
+are trivial, including scheme structure in characteristic zero.
+For \(\lambda\ne0\), the matrix and vector on scan 14 give
+\[g_\lambda=\begin{pmatrix}0&-\lambda^{-1}\\
+                    \lambda&0\end{pmatrix},\qquad
+ g_\lambda(\lambda X+Y)=-\lambda X+Y,
+ \qquad g_\lambda(X^2Y^2)=X^2Y^2.\]
+The pairs \((g_\lambda,\lambda X+Y,X^2Y^2)\) form a closed
+subset of \(G\times X\): the matrix entries force
+\(\lambda\lambda^{-1}=1\). Its image omits, but has in its
+closure, the pair \((Y,X^2Y^2),(Y,X^2Y^2)\).
+The action map is not closed, hence not proper. This verifies
+every advertised property and the historical qualification
+about \emph{free} in H037.79.
+\end{proof}
+
+\begin{proposition}[Finite type of a normal geometric quotient]
+\label{proposition-h037-82}
+A geometric quotient of a normal finite-type k-scheme by an algebraic group is finite type over k.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/022, inverted typescript .1–6; left stated. The run records the statement as known; the proof is the run's.
+
+\begin{proof}
+For a normal finite-type \(k\)-scheme \(X\) with an algebraic
+group action and a geometric quotient \(X\to Y\), the quotient
+is finite type over \(k\). Here the historical definition
+includes universal submersiveness. The quotient is universally
+open: the saturation of an open \(V\) has inverse image
+\(G\cdot V\), which is open because projection from \(G\times X\)
+is open; use submersiveness, after every base change.
+The invariant-sheaf injection makes \(Y\) reduced.
+Hashimoto, \emph{A note on quotients by flat group schemes}
+(2003), Theorem 2.3, printed p.~4, applies: over a
+universally catenary Nagata base, a surjective universally
+open map from a finite-type scheme to a reduced scheme makes
+the target finite type. A field satisfies the base hypotheses.
+This is stronger than the normal-source special case in the
+typescript; it does not answer its preceding unrestricted
+noetherianity question.
+\end{proof}
+
+\begin{proposition}[When a universal categorical quotient is geometric]
+\label{proposition-h037-83}
+In the geometric-orbit convention, a universal categorical quotient is universal geometric iff it is universally submersive and has exactly the geometric orbit relation.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/022, inverted typescript .7–17; left sketched. The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+A universal categorical quotient is surjective, since base
+change to a missing point would assert that a nonempty point
+is the categorical quotient of the empty scheme. After
+restriction to opens, maps to the affine line identify its
+structure sheaf with the invariant direct image. Therefore
+the two remaining conditions for a universal geometric
+quotient are precisely universal submersiveness and the
+geometric orbit relation. The phrase \emph{image is
+\(X\times_YX\)} is read in the geometric, universally
+surjective sense of the surrounding geometric-quotient
+definition; equality of sets of nonclosed rational points
+alone would not suffice. With that historical convention
+the assertion on scan 22 is proved.
+\end{proof}
+
+\begin{proposition}[An invariant p-power complement for a semisimple representation]
+\label{proposition-h037-89}
+For a semisimple group in characteristic p\textgreater0 and an invariant hyperplane, the quotient symmetric power splits invariantly in some p-power degree.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/036.1–10; left asked. The run records the statement as known; the proof is the run's.
+
+\begin{proof}
+For a semisimple algebraic group \(G\) in characteristic
+\(p>0\), an invariant hyperplane \(V_0\subset V\), and the
+trivial one-dimensional quotient \(V/V_0\), there is a
+\(\nu\ge0\) for which
+\[V_0 S^{p^\nu-1}V\subset S^{p^\nu}V\]
+has an invariant one-dimensional complement.
+Semisimplicity makes the quotient character trivial.
+This is geometric reductivity in quotient form with the
+power a \(p\)-power. The opened source Demazure (1976),
+Bourbaki Expose 462, section 3, printed p.~140, states
+Haboush's theorem for reductive groups; section 2(b)--(c),
+pp.~139--140, gives both the \(p\)-power refinement and
+this equivalent quotient formulation. These are the exact
+quantifiers of the conjecture on scan 36. The theorem is
+due to Haboush (1975); the Haboush article metadata were
+opened, while the theorem text actually checked is Demazure's
+exposition. In characteristic zero ordinary complete
+reducibility gives the degree-one version.
+\end{proof}
+
+\begin{proposition}[Rational destabilizing one-parameter subgroups]
+\label{proposition-h037-90}
+Over a perfect field, an unstable rational point in a reductive-group linearized representation has a destabilizing one-parameter subgroup defined over the field.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/036, final paragraph; 034.1–6; left asked. The run records the statement as known; the proof is the run's.
+
+\begin{proof}
+Over a perfect field \(k\), an unstable \(k\)-rational point
+for a reductive group in a linearized projective
+representation has a destabilizing one-parameter subgroup
+defined over \(k\). Apply the affine-cone formulation to a
+nonzero \(k\)-rational lift. Kempf's original 1976 manuscript,
+as reproduced in arXiv:1807.02890v1, section 4 and
+Theorem 7(c), printed pp.~8--10, proves that an optimal
+destabilizing subgroup can be chosen over \(k\).
+Its positive weight convention is the negative
+\(\mu(x,\lambda)\) convention on scan 34. Perfection is
+explicit in both the manuscript question and the source.
+This settles that question; it does not assert uniqueness
+of a single subgroup, since the optimal set has the
+parabolic-conjugacy freedom described in Kempf's theorem.
+\end{proof}
+
+\section{Ramification thresholds for Grothendieck’s inertia character question after Bondarko and Drinfeld}
+\label{section-ramification-thresholds-for-grothendieck-2}
+
+\noindent
+Results library, Chapter 312. This chapter studies how much actual finite torsion is needed to recover the special inertia character of a height-two Barsotti–Tate group over a complete mixed-characteristic field. The exact prime-to-p index in 312.1, the wild bands in 312.5 and 312.12, and the general recovery result in 312.10 combine graph valuations with explicit mixed comparison constructions. The elliptic results distinguish full-class, elliptic and prescribed-field existence, culminating in the exact level-p-squared criterion 312.179 and the wild three-power torsion construction 312.202. The divisorial Cartan invariants and regular charts in 312.188–312.195 are accompanied by separate constraints on point fields, Cartier indices, finite images and universal frames. The arguments use Bondarko (2006), Drinfeld (1974), Serre and Tate (1968), and Király and Lütkebohmert (2013). It refines inertia results collected in chapter 268 and the earlier material in chapters 296–297, and is continued by chapter 320.
+
+\begin{proposition}[Regularity of the Cartan torus chart]
+\label{proposition-prop-cartan-torus-regularity}
+Let \(p\) be odd and \(n\ge2\). Let \(k=\overline{\mathbf F}_p\), and let \(R_n\) be the complete regular local universal deformation ring over \(W(k)\) of a fixed one-dimensional height-two formal group with full Drinfeld \(p^n\)-level structure. In its integral formal coordinate, normalized to have leading special multiplication-by-\(p\) term \(T^{p^2}\), write \(x_j,y_j\) for the coordinates of the labelled level-\(p^j\) basis obtained from the full frame by multiplication by \(p^{n-j}\); \(x_n,y_n\) are regular parameters. Level matrices act by precomposition on the frame. Put \(x=x_n\), \(y=y_n\), \(A=p^2+p+1\), \(B=p^2\), and use the divisorial monomial valuation \(w(x)=A\), \(w(y)=B\). For a unit \(\epsilon\in\mathbb Z_p^\times\) with nonsquare residue put \(J=\left(\begin{smallmatrix}0&\epsilon\\1&0\end{smallmatrix}\right)\) and \(C=(1+p\mathbb Z_p[J])/(1+p^n\mathbb Z_p[J])\), acting by its level action. In the fraction field of the regular full-level ring \(R_n\), put
+\[\pi=x^{1-p}y^p,\qquad t=x^B/y^A,\qquad
+ S_0=R_n[\pi,t,t^{-1}].\]
+For \(c\in k^*\), let \([c]\in W(k)\) be its Teichmüller representative and set
+\[B_c=(S_0)_{(\pi,t-[c])},\qquad A_c=B_c^C,
+ \qquad P=p^{n-1}.\]
+Then \(B_c\) is a regular local ring of dimension two, the principal Cartan acts on \(B_c\), and \(A_c\) is regular. The unique reduced vertical divisor of \(A_c\) is regular and Cartier. It has a local equation \(\rho\) for which
+\[\rho/\pi^P\in B_c^*,\qquad
+ A_c/(\rho)=k[t^P,t^{-P}]_{(t^P-c^P)}\]
+as subrings of the divisorial residue field. After multiplication by a unit of \(A_c\), one may arrange \(\operatorname{in}(\rho)=\operatorname{in}(\pi)^P\). Moreover
+\begin{equation}
+ p=u\rho^{(p^4-1)p^{n-1}},\qquad u\in A_c^*.
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+\medskip\noindent\textbf{The regular chart and the action.}
+The identity \((1-p)A+pB=1\) gives the inverse monomial formulas
+\begin{equation}
+ x=\pi^A t^p,\qquad y=\pi^B t^{p-1}.
+\end{equation}
+The quotient \(S_0/(\pi)\) is exactly \(k[t,t^{-1}]\). Indeed \(x,y\) vanish in this quotient by~[eq:cartan-torus-coordinates], and they generate the maximal ideal of \(R_n\). Thus the quotient is generated by \(t,t^{-1}\) over \(k\). The monomial valuation sends \(t\) to a transcendental residue in \(k(t)\), which excludes any further Laurent-polynomial relation. Consequently \((\pi,t-[c])\) is a maximal ideal, and the prime chain
+\[(0)\mathchar\numexpr"3000+\symAMSb*"100+"28\relax (\pi)\mathchar\numexpr"3000+\symAMSb*"100+"28\relax (\pi,t-[c])\]
+shows that its localization has dimension at least two. Its maximal ideal has two generators, so Krull's height theorem gives the reverse inequality. This proves regularity of \(B_c\), with parameters \(\pi,t-[c]\), and
+\begin{equation}
+ B_c/(\pi)=k[t,t^{-1}]_{(t-c)}.
+\end{equation}
+These are uncompleted local rings; their fraction field remains \(\operatorname{Frac}(R_n)\).
+
+For every \(g\in C\), the principal level action and the torsion initial forms proved above give
+\[w(gx-x)>A,\qquad w(gy-y)>B.\]
+In the regular local ring \(B_c\), divisibility by \(\pi^a\) is equivalent to divisorial value at least \(a\). One can verify this by intersecting the height-one valuation rings: \(\pi\) is a unit at every other height-one prime. Since \(gx-x\) and \(gy-y\) belong to \(R_n\subset B_c\), formula~[eq:cartan-torus-coordinates] implies
+\[gx/x,\ gy/y\in1+\pi B_c.\]
+The monomial definitions then give \(g\pi/\pi,gt/t\in1+\pi B_c\). Thus \(g\) sends the generators of \(S_0\) into \(B_c\), fixes its reduction modulo \(\pi\), and preserves the closed point \(t=c\). Denominators outside that point map to units. Applying the same argument to \(g^{-1}\) proves that \(g\) is an automorphism of \(B_c\).
+
+All invariant rings below are finite Noetherian local quotients. Here is a direct verification. The full-level ring is finite over the fixed Noetherian deformation base \(R_0\). Form the \(R_0\)-algebra \(S\) generated by all translates of a finite set of \(R_0\)-algebra generators of \(S_0\). Then \(S\) is a finite-type \(C\)-stable subalgebra of \(B_c\). If \(\mathfrak m\) is the contraction of the maximal ideal of \(B_c\), the inclusions \(S_0\subset S\subset B_c\) give \(B_c=S_{\mathfrak m}\). For any subgroup \(H\), the coefficients of the finitely many orbit polynomials generate a Noetherian subring of \(S^H\) over which \(S\) is finite. Its submodule \(S^H\) is therefore finite and Noetherian. Since \(\mathfrak m\) is \(H\)-stable, the norm of any denominator outside \(\mathfrak m\) is invariant and remains outside it. Hence
+\[(B_c)^H=(S^H)_{\mathfrak m\cap S^H},\]
+and \(B_c\) is finite over this ring. Normality follows from normality of \(B_c\). All closed residue fields are \(k\), because the action fixes \(W(k)\).
+
+\medskip\noindent\textbf{The unique vertical divisor.}
+Write \(N=p^{2n-2}\) and \(E=(p^4-1)N\). The full level structure gives a Weierstrass factorization of \([p](T)\). Differentiating it at the zero point expresses \(p\) as a unit times the product of all nonzero first-level torsion coordinates. There are \(p-1\) points with initial form a nonzero multiple of \(X^N\), and \(p(p-1)\) with initial form a nonzero multiple of \(Y^N\). Thus
+\[\operatorname{in}(p)=a_0X^{(p-1)N}Y^{p(p-1)N},
+ \qquad a_0\in k^*.\]
+By~[eq:cartan-torus-coordinates], this is
+\[a_0\operatorname{in}(\pi)^E t^{p^2(p-1)N}.\]
+The Laurent coefficient is a unit at every \(c\in k^*\). Divisibility in \(B_c\) therefore proves
+\begin{equation}
+ p=\pi^E h,\qquad h\in B_c^*.
+\end{equation}
+There is exactly one vertical prime through this chart, and the same holds in every intermediate finite invariant quotient.
+
+\medskip\noindent\textbf{Field information and actual local rings.}
+We use the complete induction of Proposition~[prop:divisorial-full-cartan], including its first derivations and actual fixed-field degrees. Its order is cross first, then scalar. The completed fixed fields also describe the divisorial completions of the invariant fraction fields of the local rings. To verify this point, approximate an invariant element of \(F\) by an element of \(\operatorname{Frac}(R_n)\) and average over the finite subgroup. Division by its order loses only a fixed finite amount of valuation. Thus invariant elements of the dense fraction field are dense in the completed fixed field. This argument takes place in fields and makes no claim about integral averaging.
+
+At the beginning of a complete congruence layer write
+\[r=p^m,\quad j=n-m-1\ge1,\quad Q=p^{2j},\quad
+ U=X^r,\quad V=Y^r,\]
+and introduce the homogeneous quantities
+\begin{equation}
+ P_0=U^{1-p}V^p=\operatorname{in}(\pi)^r,
+ \qquad T=U^B/V^A=t^r.
+\end{equation}
+They satisfy \(U=P_0^A T^p\) and \(V=P_0^B T^{p-1}\). The current graded field is \(k(U,V)\), its value group is \(r\mathbf Z\), and its residue field is \(k(T)\).
+
+Inductively, let \(\mathcal B\) be the current actual local invariant ring. We prove simultaneously that \(\mathcal B\) and its reduced vertical divisor are regular. If \(f\) generates the vertical prime, its pullback to \(B_c\) is \(\pi^r\) times a unit: the unique vertical divisor has that multiplicity by the field ramification calculation. Thus
+\[\operatorname{in}(f)=P_0 a(T),\]
+where \(a\) is regular and nonzero at \(T=c^r\). The divisor ring is the local ring of \(k(T)\) at \(c^r\). Indeed it is a discrete valuation ring with that fraction field, dominated by the finite local ring~[eq:cartan-torus-original-divisor]; the restricted valuation is precisely the valuation at \(T=c^r\). A parameter on this curve therefore has residue \(g(T)\) with a simple zero at \(c^r\), and \(g'(c^r)\ne0\). It lifts to an element of \(\mathcal B\). These local induction assertions hold at \(m=0\) by the explicit chart construction.
+
+\medskip\noindent\textbf{The cross step and its integral parameter.}
+By~[eq:full-cartan-cross-derivation], the first derivation of \(\tau_j\) on \(k(U,V)\) is \(V^Q\partial_U\), with shift \(r(QB-A)\). As \(B=p^2\) is zero in characteristic \(p\), it satisfies
+\begin{equation}
+ D_\tau(T)=0,\qquad
+ D_\tau(P_0)=(1-p)P_0^{QB-A+1}T^{(p-1)Q-p}.
+\end{equation}
+Put \(d=QB-A>0\). The second expression has a nonzero Laurent-monomial coefficient at the closed point. Since \(D_\tau\) kills \(a(T)\), the difference \(\tau_j(f)-f\) is \(f^{d+1}\) times a unit in \(\mathcal B\).
+
+For any element of positive divisorial value in \(\mathcal B\), the global shift bound gives displacement at least \(r(d+1)\). For an element of value zero, the initial form belongs to \(k(T)\) and is killed by~[eq:cartan-torus-cross-local]. Its displacement has value strictly greater than \(rd\), hence at least \(r(d+1)\) by discreteness. Divisibility along the prime parameter \(f\) now shows that the entire augmentation ideal is
+\[I_{\tau_j}=(\tau_j(b)-b:b\in\mathcal B)=(f^{d+1}).\]
+The principal-augmentation theorem of [KiralyLutkebohmert2013, Theorem~2 and Proposition~5, pp.~64--69] proves that \(\mathcal A=\mathcal B^{\langle\tau_j\rangle}\) is regular, that \(\mathcal B\) is finite free over \(\mathcal A\), and, since the augmentation ideal is generated by \(\tau_j(f)-f\), that
+\[\mathcal B=\mathcal A[f],\qquad \mathcal B\simeq\mathcal A[Z]/(P_f(Z)),\]
+where \(P_f\) is the monic degree-\(p\) orbit polynomial and \(1,f,\ldots,f^{p-1}\) is an \(\mathcal A\)-basis. All the hypotheses of that theorem hold here: the rings are Noetherian normal local domains, \(\mathcal B\) is regular, and the action has order \(p\).
+
+The actual fixed graded field is \(k(U^p,V)\) by~[eq:full-cartan-cross-field]. Its value group is \(rp\mathbf Z\), and its residue field remains \(k(T)\). Therefore \(q=\operatorname{Norm}(f)\) has multiplicity one at the unique vertical prime of \(\mathcal A\). It has no other prime divisor, since each conjugate of \(f\) is an equation of the vertical divisor. Regularity of \(\mathcal A\) implies that \(q\) generates that prime up to a unit. The monogenic presentation gives the exact isomorphism
+\begin{equation}
+ \mathcal B/(f)\simeq\mathcal A/(q).
+\end{equation}
+The reduced divisor of \(\mathcal A\) is consequently regular. Moreover
+\[\operatorname{in}(q)=P_0^p a(T)^p,\]
+because all conjugates of \(f\) have the same initial form. This constructs the needed parameter inside the actual local invariant ring, without extending a fractional controlled field lift across the closed point.
+
+\medskip\noindent\textbf{The scalar step and descent of the reduced divisor.}
+Equations~[eq:full-cartan-scalar-b]--[eq:full-cartan-scalar-a] in the field induction show that on \(k(U^p,V)\) the first scalar derivation is \(D_\sigma=V^Q\partial_V\), with shift \(rB(Q-1)\). It kills \(P_0^p\) and satisfies
+\begin{equation}
+ D_\sigma(T)=-A P_0^{B(Q-1)}T^{1+(p-1)(Q-1)}.
+\end{equation}
+Relative to the current value group \(rp\mathbf Z\), its shift is the positive integer
+\[d_s=B(Q-1)/p=p(Q-1).\]
+Choose a lift \(z\in\mathcal A\) of a parameter \(g(T)\) of the regular divisor in~[eq:cartan-torus-norm-divisor]. Its simple zero gives \(g'(c^r)\ne0\). Formula~[eq:cartan-torus-scalar-local] shows that \(\sigma_j(z)-z\) is \(q^{d_s}\) times a unit: its normalized leading coefficient is
+\[\frac{-A g'(T)T^{1+(p-1)(Q-1)}}{a(T)^{p d_s}},\]
+which is nonzero at \(c^r\). The global shift bound puts every local difference in \((q^{d_s})\). Hence the augmentation ideal is exactly this principal ideal.
+
+The same principal-augmentation theorem proves that \(\mathcal A'=\mathcal A^{\langle\sigma_j\rangle}\) is regular and \(\mathcal A\) is finite free over \(\mathcal A'\). The actual scalar field step has ramification index one and residue field \(k(T^p)\), by~[eq:full-cartan-next-field]. Let \(q'\) generate the unique vertical prime of the regular ring \(\mathcal A'\). Its pullback is \(q\) times a unit, because that prime has ramification index one and no other vertical prime lies above it. Thus \(\mathcal A/(q')=\mathcal A/(q)\) is regular, and
+\[\mathcal A'/(q')\longrightarrow\mathcal A/(q')\]
+is faithfully flat. Regularity descends under this map, so the reduced divisor of \(\mathcal A'\) is regular as well as Cartier. Its local ring is
+\[k[T^p,T^{-p}]_{(T^p-c^{rp})}.\]
+Its vertical parameter pulls back to \(\pi^{rp}\) times a unit. In the graded field \(k(U^p,V^p)\) its initial coefficient is a rational function of \(T^p\) that is regular and nonzero at the indicated point. We have obtained every local induction assertion with \(r\) replaced by \(rp\).
+
+\medskip\noindent\textbf{The final unit factorization.}
+Iteration through all \(n-1\) congruence layers proves regularity of \(A_c\) and of its reduced vertical divisor. With \(P=p^{n-1}\), a local equation \(\rho\) has pullback \(\pi^P\) times a unit and the asserted divisor ring. Its initial coefficient belongs to \(k(t^P)\) and is a unit in that divisor ring. Lifting its inverse to a unit of \(A_c\) normalizes \(\operatorname{in}(\rho)=\operatorname{in}(\pi)^P\).
+
+Equation~[eq:cartan-torus-upstairs-unit] and the pullback-unit statement show that \(p/\rho^{E/P}\) and its inverse are units in \(B_c\). They are invariant, so they belong to \(A_c^*\). Since \(E/P=(p^4-1)p^{n-1}\), this proves~[eq:cartan-torus-p-factorization].
+\end{proof}
+
+\bibliography{groupoids-quotients-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

@@ -1,0 +1,535 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to The Trace Formula}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{trace-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 12 of them, from 5 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg}
+\label{section-effective-and-ineffective-lifts-of-mulmu-1}
+
+\begin{proposition}[An obstruction to a fixed Frobenius interpretation]
+\label{proposition-prop-poles}
+Let a sequence \((a_s)_{s\ge1}\) have a finite-dimensional graded trace representation
+\[a_s=\sum_i(-1)^i\operatorname{tr}(F_i^s\mid V_i)\]
+over a characteristic-zero field embedded in \(\mathbb C\). Then \(\sum_{s\ge1}a_st^s\) is rational and all its nonzero finite poles are simple. Consequently a rational Hilbert series with a pole of order at least two cannot itself be the extension-field point-count series of one variety through such a trace formula.
+\end{proposition}
+
+
+\begin{proof}
+Triangularize each \(F_i\) over an algebraic closure. Its trace at the \(s\)th power is the sum of the \(s\)th powers of its eigenvalues with algebraic multiplicities, even when it has Jordan blocks. Therefore the generating function is a finite integral linear combination of \(\alpha t/(1-\alpha t)\). Each term has a simple pole, and taking a sum cannot increase pole orders. A Lefschetz point-count formula is of precisely this form, proving the consequence.
+\end{proof}
+
+\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
+\label{section-grothendieck-s-conformal-surgery-thesis--2}
+
+\begin{proposition}[Reduction to the conductor formula]
+\label{proposition-b-subject5}
+Let \(U\) be a smooth connected curve over an algebraically closed field of characteristic \(p\), let \(C\) be its smooth projective completion, and let \(A/U\) be an abelian scheme. Fix \(\ell\ne p\) and a finite-dimensional semisimple \(\mathbb Q\)-algebra \(R\) acting on \(A\). Put \(V=T_\ell(A)\otimes\overline{\mathbb Q}_\ell\). After decomposing the split algebra \(R\otimes\overline{\mathbb Q}_\ell\), write
+\[V=\bigoplus_\rho W_\rho\otimes M_\rho,\]
+where \(W_\rho\) are its distinct simple modules and \(M_\rho\) are lisse multiplicity sheaves. In its representation Grothendieck group,
+\[\sum_i(-1)^i[H_c^i(U,V)]
+ =\chi_c(U,\overline{\mathbb Q}_\ell)[V_{\bar\eta}]
+ -\sum_{x\in C\setminus U}\sum_\rho\operatorname{Sw}_x(M_\rho)[W_\rho].\]
+\end{proposition}
+
+
+\begin{proof}
+The operator action commutes with monodromy, so the central idempotents and matrix units of the split semisimple algebra give the displayed decomposition into constant operator modules tensored with local systems. Tensoring by a finite-dimensional constant vector space and taking these direct summands commute with compactly supported cohomology. Consequently the left-hand side is \(\sum_\rho\chi_c(U,M_\rho)[W_\rho]\). Apply the curve case of Theorem~[B:subject4] separately to each \(M_\rho\) and sum. This proves the formula coefficient by coefficient in a basis of the representation group, hence proves equality there. It makes the operator refinement precise. Integral operator lattices, nonsemisimple coefficient algebras and characteristic-primary coefficients are additional questions, not consequences of this rational decomposition.
+\end{proof}
+
+\section{explicit equations, bounded excess, heights as counting problems}
+\label{section-explicit-equations-bounded-excess-height-3}
+
+\begin{proposition}
+\label{proposition-prop-ff-betti-finite}
+Fix a finite field \(\mathbb F_q\) and an integer \(B\geq1\). Among nonempty smooth geometrically connected projective varieties over \(\mathbb F_q\) whose total geometric \(\ell\)-adic Betti number is at most \(B\), the number of possible zeta functions is at most
+\[\mathcal N(q,B)=(B+1)^{2B-1}3^B2^{B^2}q^{(B^3-B)/2}
+                 \leq 2^{6B^3\log_2q}.\]
+If the variety dimension is fixed at \(a\), an alternative bound is
+\[\mathcal N_a(q,B)=(B+1)^{2a+1}3^B2^{B^2}q^{aB(B+1)/2}.\]
+Consequently an unbounded exact witness count cannot be recovered from the zeta function alone on a family with fixed \(q,B\). The assertion does not rule out encoding a fixed-prime residue or a decision problem by the choice among these finitely many zeta functions.
+\end{proposition}
+
+
+\begin{proof}
+Let \(a=\dim X\) and let \(h\) be the first Chern class of an ample line bundle. For every \(0\leq j\leq a\), the class \(h^j\) is nonzero: otherwise \(h^a=h^jh^{a-j}\) would vanish, contrary to the positive degree of the ample top intersection. Thus \(b_{2j}\geq1\) and \(a+1\leq B\).
+
+Write
+\[P_i(T)=\det(1-TF\mid H^i(X_{\overline{\mathbb F}_q},\mathbb Q_\ell)),
+ \qquad Z(X,T)=\prod_{i=0}^{2a}P_i(T)^{(-1)^{i+1}}.\]
+Deligne's integrality and purity theorem gives \(P_i\in\mathbb Z[T]\) and complex absolute value \(q^{i/2}\) for each reciprocal root [ff-deligne, Theorem~1.6, p.~276]. If \(P_i(T)=\sum_j c_{ij}T^j\), expansion into elementary symmetric functions gives
+\[|c_{ij}|\leq\binom{b_i}{j}q^{ij/2}
+          \leq 2^Bq^{B(B-1)}.\]
+Pad the Betti tuple with zeros through degree \(2B-2\). There are at most \((B+1)^{2B-1}\) such tuples. For a fixed tuple, the coefficient \(c_{ij}\) has at most \(3\binom{b_i}{j}q^{ij/2}\) possible integral values: its absolute-value bound is at least one, so \(2\lfloor A\rfloor+1\leq3A\). The constant coefficient is one and needs no choice. The base-two logarithm of the number of choices of all remaining coefficients is at most
+\begin{align*}
+ &\sum_i\sum_{j=1}^{b_i}
+   \left(\log_2 3+\log_2\binom{b_i}{j}
+                     +\frac{ij}{2}\log_2q\right)\\
+ &\qquad\leq B\log_2 3+\sum_i b_i^2
+             +\frac{\log_2q}{4}\sum_i i b_i(b_i+1)\\
+ &\qquad\leq B\log_2 3+B^2+\frac{B^3-B}{2}\log_2q.
+\end{align*}
+Here \(\sum_i b_i\leq B\), \(\sum_i b_i^2\leq B^2\), and \(i\leq2B-2\). This proves the first bound. Its final estimate uses \(\log_2(B+1)\leq B\) and \(\log_2q\geq1\). If \(a\) is fixed, retain only \(2a+1\) tuple entries and use \(i\leq2a\) in the same calculation to obtain \(\mathcal N_a\). Multiple tuples may define the same zeta function, which only improves these upper bounds. A function on this finite set has finite image, so it cannot return arbitrary nonnegative integers. A finite-valued function can still be computationally hard to evaluate from a succinct input; the last sentence of the proposition therefore makes no contrary inference.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-thm-cubic}
+The affine hypersurface
+\begin{equation}
+ X_\Phi:\quad t^2-t=\sum_{i=1}^h y_i f_i(x)
+ \quad\subset\mathbb A^{v+h+1}_{\mathbb Z}
+\end{equation}
+is smooth over \(\mathbb Z\), with geometrically integral fibers of dimension \(v+h\), and has a sparse cubic equation of polynomial bit size. Writing \(\mathbb L=[\mathbb A^1_{\mathbb Z}]\), one has
+\[[X_\Phi]=\mathbb L^{v+h}+S\mathbb L^h,
+ \qquad
+ \#X_\Phi(\mathbb F_q)=q^{v+h}+Sq^h\]
+for every prime power \(q\). For every field \(k\) and \(\lambda\neq\operatorname{char}k\), its geometric compactly supported cohomology is
+\[H_c^{2h}(X_{\Phi,\bar k},\mathbb Q_\lambda)
+        =\mathbb Q_\lambda(-h)^S,
+ \qquad
+ H_c^{2(v+h)}(X_{\Phi,\bar k},\mathbb Q_\lambda)
+        =\mathbb Q_\lambda(-v-h),\]
+with all other groups zero, compatibly with the Galois action. Consequently
+\[Z(X_\Phi/\mathbb F_q,T)
+      =\frac{1}{(1-q^{v+h}T)(1-q^hT)^S},
+ \qquad
+ \zeta_{X_\Phi}(s)=\zeta(s-v-h)\zeta(s-h)^S.\]
+\end{theorem}
+
+
+\begin{proof}
+Write \(G=t^2-t-\sum y_if_i\). In the coordinate ring,
+\[(2t-1)\frac{\partial G}{\partial t}
+        +4\sum_i y_i\frac{\partial G}{\partial y_i}
+ =(2t-1)^2-4\sum_i y_if_i=1.\]
+The relative partial derivatives in the \(t,y\) coordinates generate the unit ideal. Thus projection \(\pi:X_\Phi\to\mathbb A^v_{\mathbb Z}\) is smooth of relative dimension \(h\), including in characteristic two. Composition with the smooth affine base proves the first smoothness assertion.
+
+Over an algebraic closure \(\bar k\), view \(G\) as a polynomial in \(y_1\) over \(R=\bar k[x,t,y_2,\ldots,y_h]\). Its leading coefficient is the nonzero polynomial \(-f_1(x)\), and its constant coefficient is monic in \(t\). They have no common irreducible factor: a factor of \(f_1\) depends only on \(x\) and cannot divide a polynomial with leading \(t\)-coefficient one. Thus \(G\) is primitive over the UFD \(R\). It is irreducible of degree one in \(y_1\) over \(\operatorname{Frac}(R)\), so Gauss's lemma makes the quotient an integral domain. This proves geometric integrality.
+
+Stratify \(\mathbb A^v\) by \(Y\) and the locally closed loci where \(f_i\) is the first nonzero member of the list. Over the latter locus solve uniquely for \(y_i\); the other \(h-1\) variables \(y_j\) and \(t\) are free. The fiber is therefore \(\mathbb A^h\). Over \(Y\) the equation is \(t(t-1)=0\), giving two disjoint copies of \(Y\times\mathbb A^h\). Since \([Y]=S\), additivity yields the class and point-count identities.
+
+The cohomology statement requires more than a class calculation. By compact-support base change, the geometric stalks of \(R^j\pi_!\mathbb Q_\lambda\) are zero except for \(j=2h\), because every fiber is either one or two affine \(h\)-spaces. Write \(\mathcal T=R^{2h}\pi_!\mathbb Q_\lambda\). The involution \(\iota:t\mapsto1-t\) yields the projectors \((1\pm\iota)/2\) over \(\mathbb Q_\lambda\), also when \(\lambda=2\). Off \(Y\), it acts trivially on the top compact cohomology of the affine-space fiber. Over \(Y\) it exchanges the two labeled components.
+
+The relative trace \(\mathcal T(h)\to\mathbb Q_\lambda\) restricts to an isomorphism on the plus eigensheaf: on a single component it is the affine-space trace, and on the diagonal in two components it is multiplication by two. The minus eigensheaf has zero stalks off \(Y\) and the anti-diagonal line over every point of \(Y\). With \(i:Y\hookrightarrow\mathbb A^v\), localization therefore identifies it with \(i_*\mathbb Q_\lambda(-h)\). These stalkwise identifications are isomorphisms of sheaves and are defined over the ground field. Hence
+\[R\pi_!\mathbb Q_\lambda
+   \simeq(\mathbb Q_\lambda\oplus i_*\mathbb Q_\lambda)(-h)[-2h].\]
+Taking compact supports on the base gives the two displayed groups. The ingredients are compact-support base change, the relative trace, and affine-space cohomology in SGA~4, Exposé~XVII, Theorems~5.2.6 and~5.4.3, and Exposé~XVIII, (2.8.1) and Theorem~2.9 [ff-sga4]. No cancellation in a virtual representation is being used. The zeta identities follow from the all-extension-field counts; the arithmetic Euler product converges initially for \(\operatorname{Re}s>v+h+1\).
+\end{proof}
+
+\begin{lemma}
+\label{lemma-cor-ff-betti-information}
+Suppose a construction over \(\mathbb F_q\) encodes every Boolean witness count on \(n\) witness bits by a smooth geometrically connected projective variety of total Betti number at most \(B_n\), and the exact count is a function of its zeta function alone (with \(n,q\) allowed as known parameters). Then
+\[B_n>\left(\frac{n}{6\log_2q}\right)^{1/3}.\]
+For fixed variety dimension \(a\) and fixed \(q\), the stronger asymptotic lower bound \(B_n=\Omega(\sqrt n)\) holds. These statements already apply if the inputs are restricted to Boolean circuits of size \(O(n)\), or their parsimonious three-CNF encodings of size \(O(n)\).
+\end{lemma}
+
+
+\begin{proof}
+For each \(0\leq s\leq2^n\), the comparator accepting the binary integers \(x<s\) on \(n\) bits has exactly \(s\) accepting witnesses and a circuit with \(O(n)\) gates. The endpoints use the constant rejecting and accepting circuits. Encoding each gate by a constant number of clauses gives a three-CNF formula of size \(O(n)\); each legal input has a unique extension to gate variables, so its count remains \(s\). Hence the output zeta functions must take at least \(2^n+1\) distinct values. Proposition~\ref{proposition-prop-ff-betti-finite} gives
+\[2^n+1\leq\mathcal N(q,B_n)\leq2^{6B_n^3\log_2q},\]
+which proves the first assertion. At fixed \(a,q\), the logarithm of \(\mathcal N_a(q,B_n)\) is \(O_{a,q}(B_n^2)\), giving the second. The requirement that decoding use only the zeta function is essential: permitting the original verifier as additional information would make this counting argument inapplicable. No analogous lower bound for a fixed finite residue range follows from the argument.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-cor-ff-zeta}
+For every positive integer \(s\),
+\[a_s:=\#Z(\mathbb F_{2^s})=KS\,\mathbf 1_{L\mid s},
+ \qquad
+ Z(Z,t)=(1-t^L)^{-KS/L}.\]
+For a prime \(\lambda\neq2\), each \(L\)th root of unity occurs as a Frobenius eigenvalue on \(H^0_{\mathrm{\acute et}}(Z_{\overline{\mathbb F}_2},\overline{\mathbb Q}_\lambda)\) with multiplicity \(KS/L\). If \(S=0\), \(Z\) is empty, \(H^0=0\), and its zeta function is one.
+\end{lemma}
+
+
+\noindent
+This is a special case of \ref{trace-theorem-B}.
+
+\begin{proof}
+The scheme is the disjoint union of \(KS/L\) spectra of \(\mathbb F_{2^L}\). Each contributes \(L\) embeddings into \(\mathbb F_{2^s}\) when \(L\mid s\), and none otherwise. Thus
+\[\sum_{s\geq1}\frac{a_s}{s}t^s
+  =\frac{KS}{L}\sum_{j\geq1}\frac{t^{Lj}}j
+  =-\frac{KS}{L}\log(1-t^L).\]
+On geometric points Frobenius is a disjoint union of cycles of length \(L\). The characteristic polynomial of one cycle is \(U^L-1\), which splits with distinct roots in characteristic zero. This proves the eigenvalue multiplicities, including the case where \(\lambda\) divides \(L\).
+\end{proof}
+
+\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
+\label{section-inertia-characters-frobenius-ranks-good--4}
+
+\begin{theorem}
+\label{theorem-thm-plane-all-residues}
+Let \(k\) be a finite field of characteristic \(p\). For every \(d\geq4\),
+every nonempty Zariski open \(U\subset S_d\), and every \(a\in\mathbf F_p\),
+there exist a finite extension \(k'/k\) and a smooth plane curve
+\(C\in U(k')\) of degree \(d\) with \(\#C(k')\equiv a\pmod p\).
+For \(d=1,2\) the only residue for smooth curves is \(1\).
+For \(d=3\), the residues on the ordinary smooth locus are exactly
+\(\mathbf F_p\setminus\{1\}\), and every nonempty open of that locus
+attains every such residue after a finite extension. Supersingular
+smooth cubics give residue \(1\), so all residues occur among all smooth
+cubics; the every-open assertion for all residues fails in degree three.
+\end{theorem}
+
+
+\begin{proof}
+\smallskip\noindent\textbf{Elliptic input.}
+For every \(\lambda\in\mathbf F_p^\times\), there is an ordinary elliptic
+curve \(E/\mathbf F_Q\), with \(\mathbf F_Q/k\) finite, for which geometric
+Frobenius on \(H^1_{\mathrm{et}}(E_{\bar k},\mathbf F_p)\) is multiplication
+by \(\lambda\). For \(p=2\) take any ordinary elliptic curve. For odd \(p\),
+write \(m=(p-1)/2\). The Legendre family
+\(y^2=x(x-1)(x-t)\) has Hasse polynomial
+\[A(t)=(-1)^m\sum_{i=0}^{m}\binom mi^2t^i.\]
+Its roots are simple and avoid \(0,1\): its values there are nonzero,
+and it satisfies
+\(t(1-t)A''+(1-2t)A'-m^2A=0\) modulo \(p\).
+A repeated root away from \(0,1\) would, by successive differentiation,
+force all derivatives through degree \(m<p\) to vanish, a contradiction.
+At a simple root, the Kummer cover \(z^{p-1}=A(t)^{-1}\) is totally
+ramified of degree \(p-1\). Its geometric monodromy is therefore the
+whole \(\mathbf F_p^\times\). Finite-field Chebotarev on the ordinary
+Legendre locus gives every scalar \(\lambda\).
+Moreover we may replace \(Q\) by \(Q^e\) with arbitrarily large
+\(e\equiv1\pmod{p-1}\) without changing \(\lambda\).
+
+\smallskip\noindent\textbf{A nodal curve with prescribed residue.}
+Put \(r=d-3\geq1\) and embed \(E\) as a plane cubic by \(|3O|\).
+Choose rational lines \(L_1,\ldots,L_r\) in general position such that
+all intersections are transverse, no three components meet, the
+intersection \(E\cap L_i\) is split for \(i\geq2\), and
+\(E\cap L_1\) has either cycle type \(3\) or cycle type \(1+2\) under
+Frobenius. Write \(t=0\) or \(1\) for the number of rational points in
+this last intersection. Such lines exist after an extension of the
+above kind, as follows.
+
+Split lines arise from distinct \(P,Q,R\in E(\mathbf F_Q)\) with
+\(P+Q+R=0\), giving order \(Q^2\) choices. Lines of type \(1+2\) arise from
+\(P\in E(\mathbf F_{Q^2})\setminus E(\mathbf F_Q)\) and
+\(R=-(P+\pi P)\in E(\mathbf F_Q)\); the three points are distinct,
+collinear, and Frobenius invariant. There are order \(Q^2\) choices.
+For type \(3\), use nonrational points in
+\(\ker(1+\pi+\pi^2)\). This is the kernel of a separable isogeny,
+is contained in \(E(\mathbf F_{Q^3})\), and has cardinality
+\(\#E(\mathbf F_{Q^3})/\#E(\mathbf F_Q)\), of order \(Q^2\).
+At most nine of these points are rational, since rational points in
+the kernel lie in \(E[3]\). Thus there are order \(Q^2\) suitable lines
+of each required type. The finitely many incidence and tangency
+conditions excluded at each choice remove only order \(Q\) rational
+lines. This proves existence for sufficiently large \(Q\).
+
+The connected nodal curve
+\(C_0=E\cup L_1\cup\cdots\cup L_r\) has degree \(d\).
+Its normalization sequence
+\[0\longrightarrow\mathcal O_{C_0}\longrightarrow
+\mathcal O_E\oplus\bigoplus_i\mathcal O_{L_i}
+\longrightarrow\bigoplus_{P\text{ node}}k(P)\longrightarrow0\]
+shows that Frobenius on \(H^1(C_0,\mathcal O_{C_0})\) is bijective:
+it is bijective on the finite reduced node scheme, on constants of
+the normalization, and on \(H^1(E,\mathcal O_E)\).
+Inclusion--exclusion gives
+\begin{align*}
+ \#C_0(\mathbf F_Q)
+ &\equiv (1-\lambda)+r-\{t+3(r-1)\}-\binom r2\\
+ &\equiv 4-2r-\binom r2-t-\lambda\pmod p.
+\end{align*}
+As \(t\in\{0,1\}\) and \(\lambda\in\mathbf F_p^\times\) vary, these
+residues fill \(\mathbf F_p\), including when \(p=2\).
+
+\smallskip\noindent\textbf{Passage to an arbitrary smooth open.}
+The ordinary coherent-cohomology locus \(W_d\subset S_d\) introduced
+above is geometrically integral and contains \(C_0\).
+The finite etale local system \(\ker(F-1)\) is defined over all of \(W_d\),
+including its singular fibres. After base changing to \(\mathbf F_Q\),
+the Frobenius class of \(C_0\) belongs to the finite arithmetic
+monodromy group. Chebotarev gives that same class at a closed point
+of any nonempty open of \(W_d\). Apply this to
+\(U\cap W_d\cap S_d^{\mathrm{smooth}}\).
+The coherent Frobenius trace formula
+\[\#C(\mathbf F_{Q^e})\equiv
+ 1-\operatorname{Tr}\bigl(\operatorname{Frob}_{Q^e}^{\mathrm{geom}},
+ H^1_{\mathrm{et}}(C_{\bar k},\mathbf F_p)\bigr)\pmod p\]
+also applies to the proper nodal curve \(C_0\), so equality of the
+classes gives the desired residue. More precisely, the class at
+\(C_0\) maps to degree one in the finite constant-field quotient, and
+Chebotarev supplies it at degrees congruent to one in that quotient;
+the permitted residue fields are finite extensions of \(k\).
+This argument never assumes full general linear monodromy for
+degree-\(d\) plane curves.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-thm-projective-all-residues}
+Let \(k\) be finite of characteristic \(p\), let \(n\geq2\), and let
+\(d\geq pn+1\). Every nonempty open in the degree-\(d\) hypersurface
+parameter space of \(\mathbf P^n_k\) contains, over a finite extension,
+a smooth hypersurface with any prescribed point-count residue
+modulo \(p\).
+\end{theorem}
+
+
+\begin{proof}
+Choose the integer representative \(t\in\{0,\ldots,p-1\}\) of the
+desired residue. Over a sufficiently large finite extension
+\(\mathbf F_Q/k\), choose a general-position collection of \(d\)
+geometric hyperplanes on which Frobenius has \(t\) orbits of length \(n\)
+and one orbit of length \(d-nt>n\). Existence follows by taking a
+rational point in the open set of general-position configurations
+in the product of Weil restrictions of the dual projective space
+from the indicated extension degrees. This parameter space is
+geometrically integral, since over the algebraic closure it is a
+product of projective spaces; the general-position open is nonempty.
+Lang--Weil supplies rational points over arbitrarily large fields.
+One may first form these Weil restrictions over a fixed finite base
+field and then take extension degrees congruent to one modulo the
+least common multiple of the prescribed orbit lengths; this preserves
+their field factors while making the field arbitrarily large.
+Distinctness of every geometric hyperplane forces the specified
+orbit lengths to be exact.
+
+The union \(Y_0\) of these hyperplanes is defined over \(\mathbf F_Q\).
+A rational point lying on one hyperplane lies on its entire Frobenius
+orbit. An orbit of length \(n\) has exactly one common intersection
+point in \(\mathbf P^n\), and that point is rational. An orbit of
+length greater than \(n\) has empty intersection. The \(t\) points from
+the shorter orbits are distinct, because any \(n+1\) distinct
+hyperplanes have empty intersection. Therefore
+\[\#Y_0(\mathbf F_Q)=t\]
+as an equality of integers.
+The general-position hyperplane-union argument proves that
+\(H^{n-1}(Y_0,\mathcal O_{Y_0})\) has bijective Frobenius, of the full
+generic rank \(\binom{d-1}{n}\). Thus \(Y_0\) belongs to the same open
+\(W_d\) on which the entire Lang local system is defined.
+The coherent trace congruence, together with the standard vanishing
+of intermediate coherent cohomology for a projective hypersurface,
+reads
+\[\#Y(\mathbf F_{Q^e})\equiv
+ 1+(-1)^{n-1}\operatorname{Tr}(\operatorname{Frob}_{Q^e}^{\mathrm{geom}},V_Y)
+ \pmod p.\]
+Apply finite Chebotarev on \(W_d\) to the Frobenius class of \(Y_0\) and
+the given smooth open. The resulting smooth hypersurface has the
+same residue \(t\). No exact monodromy-group computation is required.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-cor-pn-odd-all-residues-sharp}
+Let \(k\) be finite of odd characteristic \(p\) and \(n\geq2\).
+For every \(d\geq n+2\), every nonempty open in the smooth
+degree-\(d\) hypersurface locus of \(\mathbf P^n_k\) contains,
+over suitable finite extensions of \(k\), hypersurfaces with
+each of the \(p\) point-count residues.
+For \(d\leq n\) every smooth hypersurface has residue \(1\).
+For \(d=n+1\) the ordinary open misses residue \(1\).
+Thus \(d=n+2\) is the exact threshold for the assertion involving
+every nonempty open.
+\end{lemma}
+
+
+\begin{proof}
+The finite-field coherent trace formula gives
+\[\#Y(k')\equiv 1+(-1)^{n-1}
+       \operatorname{Tr}(F_{k'}\mid H^{n-1}(Y,\mathcal O_Y)_{\rm ss})
+       \pmod p,\]
+because a projective hypersurface has no other positive
+coherent cohomology. In the zero-rank range the trace is zero.
+In rank one on the ordinary open it is nonzero.
+In rank \(h\geq2\), traces of invertible matrices take every
+value in \(\mathbf F_p\): the block
+\(\begin{pmatrix}0&-1\\1&a\end{pmatrix}\) has determinant one
+and trace \(a\), and adjoining an identity block allows any
+specified total trace. By the theorem the finite geometric
+and arithmetic image is the full group. The finite
+Chebotarev theorem already cited in the plane calculation
+therefore realizes each such conjugacy class in every
+nonempty open after suitable finite extension of \(k\).
+The intersection of that open with the ordinary locus is
+nonempty because the latter is dense.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-cor-pn-all-p-sharp-residue-threshold}
+\emph{In its source, before it:} Let \(b_A=\bigwedge_{i\in A}e_i\), indexed by the \(n\)-subsets \(A\subset\{1,\ldots,m\}\), be the exterior basis of \(V\).
+
+For every finite field \(k\), every \(n\geq2\), and every
+\(d\geq n+2\), each nonempty open in the smooth degree-\(d\)
+hypersurface parameter space of \(\mathbf P^n_k\) contains
+hypersurfaces, over suitable finite extensions of \(k\),
+with every point-count residue modulo the characteristic.
+The threshold \(n+2\) is exact: for \(d\leq n\) the only
+residue is \(1\), and for \(d=n+1\) the ordinary open misses \(1\).
+\end{lemma}
+
+
+\begin{proof}
+Odd characteristic was settled in
+Corollary~\ref{lemma-cor-pn-odd-all-residues-sharp}. In characteristic
+two, the full general linear group in rank at least two
+has both trace values. In the covector-stabilizer case,
+the trace is \(1+\operatorname{Tr}(B)\) with
+\(B\in\mathrm{GL}_{h-1}(\mathbf F_2)\); here \(h-1\geq2\),
+so again both values occur. The same finite Chebotarev
+and coherent trace argument gives both point-count
+residues in every open. The zero- and one-rank failures
+are as in the preceding corollary.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-thm-all-x-residue-density}
+\emph{In its source, before it:} Let \(H_0\) be the maximum, over these \(e\) polynomials, of the sum of the absolute values of their coefficients.
+
+Let \(k\) be a finite field of characteristic \(p>0\), let
+\(X\subset\mathbf P^r_k\) be smooth projective connected of
+dimension \(n\geq2\), and define the explicit integer
+\(d_{\rm res}\) by [eq:all-X-C-bound].
+For every \(d\geq d_{\rm res}\) and every nonempty open
+\(\mathcal U\) in the degree-\(d\) ambient hypersurface
+parameter space, each \(a\in\mathbf F_p\) occurs as
+\[\#(X\cap H)(k')\equiv a\pmod p\]
+for some finite extension \(k'/k\) and some
+\(H\in\mathcal U(k')\) with \(X\cap H\) smooth.
+Moreover, traces of the geometric generic relative
+Hasse--Witt monodromy group take every value in
+\(\mathbf F_p\) in this degree range.
+Geometric connectedness of \(X\) is not required.
+\end{theorem}
+
+
+\begin{proof}
+Write \(d=em+\rho\) with \(0\leq\rho<e\), so \(m\geq M_0\).
+The number of independent alternating factors is
+\(c_X\binom{m-1}{n}\), where \(c_X\geq1\) is the number of
+geometric connected components. In particular it is
+at least \(\binom{m-1}{n}\).
+Since \(m\geq2(n+1)\),
+\[\binom{m-1}{n}\geq\frac{m^n}{2^n n!},
+ \qquad
+ (m+1)^{n-1}\leq(3m/2)^{n-1}.\]
+The strict inequality in the definition of \(M_0\) therefore
+gives
+\[\binom{m-1}{n}>K_pC(m+1)^{n-1}.
+ \qquad(\text{17})\]
+Restrict the joint group of the preceding lemma to the
+inverse image of the product of alternating node groups.
+It still surjects to that product. Lemma
+[lem:alternating-factor-isolation], with the bound (12),
+shows that its traces on \(V\) take every value in
+\(\mathbf F_p\). This group maps into geometric monodromy
+on the full generic smooth maximal-stable-rank open, so
+the latter has the same trace-surjectivity.
+
+It remains to pass from traces to the stated rational
+points, with the exact extension-of-constants direction.
+Replace \(k\) by a finite extension splitting the geometric
+components of \(X\) and killing the finite Frobenius actions
+on all constant spaces
+\(H^i_{\mathrm{et}}(X_{\bar k},\mathbf F_p)\).
+We may further kill the finite arithmetic quotient of
+the generic finite monodromy image. A rational point
+over any further finite extension is also a point over a
+finite extension of the original \(k\), so this replacement
+preserves the required existential conclusion.
+Every original nonempty open remains nonempty after this
+base change and meets the dense smooth maximal-rank open.
+
+Apply the finite Chebotarev theorem used earlier
+[KatzSarnak1999, Theorem~9.7.13] to the finite
+representation over this open. Each geometric conjugacy
+class giving a specified trace occurs over a suitable
+finite extension, inside the prescribed open.
+The Artin--Schreier form of weak Lefschetz R1 identifies
+the lower stable cohomology of the section with that of
+\(X\), and identifies the remaining top quotient with \(V\).
+The coherent trace congruence
+[Katz1973Congruence, Corollary~3.2] consequently gives
+\[\#Y(k')\equiv
+  \sum_{i=0}^{n-1}(-1)^i
+       \dim_{\mathbf F_p}H^i_{\mathrm{et}}(X_{\bar k},\mathbf F_p)
+  +(-1)^{n-1}\operatorname{Tr}(F_{k'}\mid V)\pmod p.
+ \qquad(\text{18})\]
+Its first term is constant by the chosen field extension.
+The second takes every value, which proves the claim.
+If one uses arithmetic rather than geometric Frobenius
+in defining the monodromy representation, replace the
+chosen group element by its inverse; all conjugacy classes
+are still available. This keeps the coherent-Frobenius
+trace convention in (18) unchanged.
+\end{proof}
+
+\section{Sign-only purity, evanescent cohomology, and the limits of the Hodge-index comparison}
+\label{section-sign-only-purity-evanescent-cohomology-a-5}
+
+\begin{proposition}[SG-08: effective Gysin remainder]
+\label{proposition-prop-gysin}
+Let \(U/\mathbf F_q\) be smooth affine of pure dimension \(d\ge1\), and
+\(\mathcal F\) a lisse \(\overline{\mathbf Q}_\ell\)-sheaf. Put
+\(X=U^k\), \(D=kd\), and \(\mathcal F_k=\mathcal F^{\boxtimes k}\).
+Suppose \(i:Y\hookrightarrow X\) is a smooth affine hypersurface for which
+\[H^a(X,\mathcal F_k^\vee)\longrightarrow
+ H^a(Y,i^*\mathcal F_k^\vee)\]
+is an isomorphism for \(a<D-1\) and injective for \(a=D-1\).
+Let \(M_n\) be the trace sum of \(\mathcal F\) on \(U(\mathbf F_{q^n})\),
+\(N_{k,n}\) the trace sum of \(i^*\mathcal F_k\) on \(Y(\mathbf F_{q^n})\),
+and \(R_{k,n}=q^nN_{k,n}-M_n^k\). Then
+\begin{equation}
+ (-1)^{D-1}R_{k,n}
+   =\operatorname{Tr}(F^n,H_c^d(U,\mathcal F)^{\otimes k})
+      +\operatorname{Tr}(F^n,K_k),
+\end{equation}
+where the actual module is
+\begin{equation}
+ K_k=\ker\bigl(H_c^{D-1}(Y,i^*\mathcal F_k)(-1)
+                    \longrightarrow H_c^{D+1}(X,\mathcal F_k)\bigr).
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+Affine Artin vanishing for the dual lisse sheaf and Poincaré duality
+give \(H_c^j(U,\mathcal F)=0\) for \(j<d\), and similarly the groups on
+\(X\) and \(Y\) vanish below \(D\) and \(D-1\), respectively.
+Dualizing the restriction in the hypothesis gives the Frobenius-equivariant
+Gysin maps
+\[H_c^j(Y,i^*\mathcal F_k)(-1)\longrightarrow
+ H_c^{j+2}(X,\mathcal F_k),\]
+isomorphic for \(j>D-1\) and surjective for \(j=D-1\).
+For clarity about the twist, the target is equivalently
+\(H_c^{j+2}(X,\mathcal F_k)(1)\) when the source is not twisted.
+
+Write \(T_b=H_c^{D+b}(X,\mathcal F_k)\) and
+\(W_a=H_c^{D-1+a}(Y,i^*\mathcal F_k)\), \(a,b\ge0\).
+The trace formula and \((-1)\) twist give
+\[(-1)^{D-1}R_{k,n}
+ =\sum_{a\ge0}(-1)^a\operatorname{Tr}(F^n,W_a(-1))
+   +\sum_{b\ge0}(-1)^b\operatorname{Tr}(F^n,T_b).\]
+For \(a\ge1\), Gysin identifies \(W_a(-1)\) with \(T_{a+1}\), whose sign in
+the second sum is opposite. The remaining virtual class is
+\([W_0(-1)]+[T_0]-[T_1]\). Surjectivity at the border turns this into
+\([K_k]+[T_0]\). In total Künneth degree \(D=kd\), each of the \(k\) factors
+must have its minimum possible degree \(d\), hence
+\(T_0=H_c^d(U,\mathcal F)^{\otimes k}\).
+This is an equality of Frobenius-module classes, not merely dimensions.
+\end{proof}
+
+\bibliography{trace-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

@@ -1,0 +1,89 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Complexity theory}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter collects the results of this project's AI research runs in this area, 3 of them, from 1 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+
+\section{Computing Artin–Mazur heights, after Katz, Stienstra and Kawakami–Takamatsu–Yoshikawa}
+\label{section-computing-artin-mazur-heights-after-katz-1}
+
+\begin{theorem}[The complexity of infinite height]
+\label{theorem-fg-thm-infinite-hardness}
+Fix a prime \(p\) and the smooth anticanonical circuit model above. Deciding \(h(X)=\infty\) is \(\mathrm{Mod}_p\mathrm P\)-hard and belongs to polynomial space. Under the additional promise \(h(X)\in\{1,\infty\}\) it is \(\mathrm{Mod}_p\mathrm P\)-complete. Hardness persists after any fixed lower bound on the dimension. More precisely, a polynomial-time construction takes any homogeneous degree-\(u\) circuit \(G\) in \(u\ge1\) variables to one smooth geometrically integral anticanonical hypersurface whose height is one if \([(x_1\cdots x_u)^{p-1}]G^{p-1}\ne0\), and infinity otherwise.
+\end{theorem}
+
+
+\begin{proof}
+The Boolean normalization of Lemma~[lem:normalization] gives
+a homogeneous circuit \(G\) with \(H_p(G)=S\bmod p\), where \(S\) is the
+number of satisfying assignments. Theorem~[fg:thm:smooth-infinity]
+therefore maps zero residue to infinite height and nonzero residue
+to height one, within the required smooth hypersurface promise.
+
+Zero-residue counting is \(\mathrm{Mod}_p\mathrm P\)-complete at a fixed prime. For
+completeness, if a nondeterministic computation has count \(S\), the
+nonnegative count
+\[1+(p-1)S^{p-1}\]
+is a \(\#\mathrm P\) function and is nonzero modulo \(p\) precisely when
+\(S\) is zero modulo \(p\). It is obtained by a disjoint accepting
+branch and \(p-1\) labelled copies of the product of \(p-1\) independent
+computations. The formula construction can implement these finite
+products and sums with unique extensions, as in
+Lemma~[lem:tseitin]. This proves complement closure and the
+required reduction orientation. The construction above establishes
+hardness for infinite height.
+
+On the additional promise \(h(X)\in\{1,\infty\}\), infinite height
+is equivalent to the vanishing of the first coefficient \(h_p(F)\).
+Lemma~[fg:lem:circuit-coeff] and the fixed-prime residue test put
+that predicate in \(\mathrm{Mod}_p\mathrm P\). The hardness construction has exactly
+this promise. It is therefore complete on that restricted class,
+even when no presentation as two copies and a stabilizer is given
+to the deciding algorithm. The general polynomial-space upper bound
+is Theorem~[fg:thm:space].
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: Prime-field realization and a finite stopping rule]
+\label{theorem-main-realization-space}
+For every prime \(p\) and every finite \(h\ge1\), there is an explicit smooth geometrically integral hypersurface over \(\mathbb F_p\), of degree and variable count \(p^h+p+1\), whose top formal group has exact height \(h\). The equation has a circuit constructible in time polynomial in that degree. For an arbitrary promised circuit input of length \(L\), the full height, in binary or as infinity, is computable with \(O_p(L^2\log(L+2))\) working bits; every finite height is at most \(\binom{pd-1}{d-1}\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The projective Fedder criterion]
+\label{proposition-fg-prop-fedder-polynomial}
+Let \(f\in S\) be homogeneous of degree \(N\ge3\) and define a smooth
+anticanonical hypersurface \(X\subset\mathbb P^{N-1}_{\mathbb F_p}\). Set
+\[\mathfrak b_1=f^{p-1},\qquad
+ \mathfrak b_n=f^{p-1}\Delta(f^{p-1})^{1+p+\cdots+p^{n-2}}\quad(n\ge2).\]
+Then
+\[h(X)=\inf\{n\ge1:\mathfrak b_n\notin\mathfrak m^{[p^n]}\},
+ \qquad\inf\emptyset=\infty.\]
+\end{remark}
+
+
+\bibliography{results-complexity}
+\bibliographystyle{amsalpha}
+
+\end{document}

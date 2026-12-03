@@ -1,0 +1,1036 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Intersection Theory}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{intersection-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 20 of them, from 12 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
+\label{section-an-effective-one-prime-criterion-for-wei-1}
+
+\noindent
+Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+
+\begin{proposition}[Incidence degree and the Baily–Borel comparison]
+\label{proposition-prop-degree-certificate}
+Let \(S_0\) be the fine unitary family in its chosen projective coordinates, and let \(\mathcal D_D\) be its locus of fibres with a degree-at-most-\(D\) Weil detector. Let \(\Gamma_D\) be the corresponding closed projective cycle incidence space in a product of the base projective space and a projective cycle-parameter space. Let \(E_D\) be the sum of the degrees of the irreducible components of \(\Gamma_D\) in the Segre embedding; total degree, denoted \(\operatorname{tdeg}\), sums over geometric irreducible components of the reduced locus.
+
+Suppose that a projective realization of the Baily--Borel map on
+\(S_0\) is given by homogeneous forms of common degree \(r\) in the
+chosen coordinates, without a common zero on \(S_0\). Suppose its
+hyperplane bundle is \(\mathcal L_{\rm BB}^{\otimes e}\), with
+\(e\geq1\), and the map is finite on \(S_0\). If \(s=\dim S_0\), then
+\[\operatorname{tdeg}_{\rm BB}\mathcal D_D
+ \leq\max\{1,(r/e)^s\}E_D.\]
+An integer upper bound is therefore
+\[H(D)=\left\lceil\max\{1,(r/e)^s\}E_D\right\rceil.\]
+Here \(\mathcal L_{\rm BB}\) is an integral ample bundle in the
+normalization used in the discriminant theorem. For a rational
+normalization, first multiply by its fixed denominator.
+\end{proposition}
+
+
+\begin{proof}
+Let \(T\) be a component of \(\Gamma_D\), let \(Z\) be its image in
+\(\overline S_0\), and put \(k=\dim T\) and \(j=\dim Z\).
+Intersecting \(Z\) with \(j\) general hyperplanes gives \(\deg Z\)
+points in its dense image. Intersecting their inverse images with
+\(k-j\) general Segre hyperplanes gives a positive number of points
+above each. Consequently
+\[\deg Z\leq\int_T a^j(a+b)^{k-j}
+            \leq\int_T(a+b)^k.\]
+The last inequality follows from the nonnegativity of the mixed
+degrees of the two globally generated hyperplane bundles.
+Every irreducible component of the detector image is the image of
+one of these \(T\). Counting an image only once and summing proves
+\(\operatorname{tdeg}_{\mathbf P^N}\mathcal D_D\leq E_D\).
+
+For an irreducible \(j\)-dimensional \(Z\subset S_0\), pull back \(j\)
+general hyperplanes from the Baily--Borel projective realization.
+Their equations have degree \(r\). Bézout bounds the number of
+isolated intersection points in \(Z\) by \(r^j\deg\overline Z\).
+Any base points of the forms on the boundary can only increase the
+total intersection bound; they are not counted as points in \(Z\).
+The finite map has positive degree on each image, which gives
+\[e^j\deg_{\rm BB}Z\leq r^j\deg\overline Z.\]
+Since \(0\leq j\leq s\), summing and using the first bound proves
+the assertion.
+\end{proof}
+
+\begin{proposition}[An incidence degree bound from equation degrees]
+\label{proposition-prop-bezout-degree}
+Let \(\Gamma_D\) be the projective cycle incidence space whose image is the degree-at-most-\(D\) detector locus in an \(s\)-dimensional fine component \(S_0\). Write \(E_D\) for the total Segre degree of its reduced geometric components. The projective Baily--Borel map on \(S_0\) is finite, is given without common zeros on \(S_0\) by forms of common degree \(r\), and pulls back the hyperplane bundle to \(\mathcal L_{\rm BB}^{\otimes e}\), with \(e\geq1\) and the fixed integral normalization.
+
+Suppose \(\Gamma_D\subset\mathbf P^M\times\mathbf P^N\)
+is cut out set-theoretically by bihomogeneous equations of
+bidegrees \((a_i,b_i)\), where \(a_i,b_i\leq e_D\).
+Put
+\[R_D=(M+1)(N+1)-1,\qquad e_D^+=\max(2,e_D).\]
+Then
+\[E_D\leq(e_D^+)^{R_D},\qquad
+ H(D)=\left\lceil\max\{1,(r/e)^s\}
+                       (e_D^+)^{R_D}\right\rceil\]
+is an admissible degree certificate for the total Baily--Borel degree of the detector image.
+\end{proposition}
+
+
+\begin{proof}
+Multiply an equation of bidegree \((a_i,b_i)\) by every
+monomial of bidegree \((e_D-a_i,e_D-b_i)\).
+Their common zero set on the product is the original zero
+set: at each point some such monomial is nonzero.
+Every resulting form of bidegree \((e_D,e_D)\) is the restriction
+of a degree-\(e_D\) form in the Segre coordinates. Adjoin the
+quadratic Segre equations. Thus the Segre image is defined
+set-theoretically in \(\mathbf P^{R_D}\) by forms of degrees
+at most \(e_D^+\).
+
+For completeness, a projective set \(V\subset\mathbf P^R\)
+defined by equations of degrees at most \(E\) has total degree
+at most \(E^R\). After multiplying by monomials, use equations
+of common degree \(E\). Start with \(\mathbf P^R\) and weight an
+irreducible component \(T\) by \(\deg(T)E^{\dim T}\).
+Retain a component once it is contained in \(V\). Otherwise
+intersect it with a general linear combination of the defining
+equations which vanishes identically on none of the finitely
+many components still to be cut. The field is infinite, so
+such a combination exists. Bézout bounds the sum of the
+weights of the resulting components by the preceding weight.
+After at most \(R+1\) steps every retained component is in \(V\)
+and every other component has disappeared; a zero-dimensional
+component outside \(V\) disappears at the next step.
+Every irreducible component of \(V\) is among the retained
+components, since the intersections preserve the containment
+of \(V\) at each step. The initial weight was \(E^R\), and each
+final weight is at least its degree. Duplicate retained
+components can only enlarge this upper estimate. This proves
+the total-degree bound and then both displayed assertions.
+\end{proof}
+
+\section{Bounded division on Hecke orbits: corrected reductions, explicit transport, and the split eightfold family}
+\label{section-bounded-division-on-hecke-orbits-correct-2}
+
+\noindent
+Results library, Chapter 192. This chapter studies uniform effective representatives of rational Hodge classes in polarized abelian families and their Hecke orbits. The closed-locus criterion 192.2, polynomial Weil projector 192.10, and explicit transport estimates separate the algebraic parameter-space argument from the numerical bounds it uses. Results 192.26–192.34 construct an explicit cap for the split Eisenstein eightfold family from Severn’s supplier data, while 192.36–192.38 give an equidistribution criterion and exact degree, height and saturation calculations. The arguments use Kollár (2018) for bounded-degree Chow spaces, Severn’s 2026 construction, and the conductor-height formula identified in 192.37; missing bibliographic or defining data are recorded in the affected units. The chapter extends the Stacks treatments of Chow Homology, Weil Cohomology Theories, Cohomology of Schemes, Varieties, Duality for Schemes, and Chow Homology and Chern Classes through its cycle loci, regularity, duality and projector calculations. It continues the detector and degree questions of Chapters 189–191 with explicit Hecke transport and bounded division.
+
+\begin{proposition}[Effective-degree and saturation counterexamples]
+\label{proposition-a3}
+A fixed positive definite realization pairing and a fixed norm of a target do not formally bound its effective positive and negative degrees, even when the ambient integral lattice and the group generated by effective elements coincide. They also do not bound a varying integral saturation index.
+
+The first assertion is exhibited by the identity identification of the fixed lattice \(\mathbb Z^2\subset\mathbb Q^2\) with its Euclidean pairing, fixed target \(t=(1,0)\) and degree \(d(x,y)=x\). For \(m\ge1\), the effective monoid is \(\mathbb Z_{\ge0}(m,1)+\mathbb Z_{\ge0}(m+1,1)\). Its difference group is \(\mathbb Z^2\), yet the least maximum of the positive and negative degrees in a difference representing \(t\) is \(m+1\). The second assertion uses the inclusions \(m\mathbb Z\subset\mathbb Z\subset\mathbb Q\) with the square pairing and target \(1\): the least positive multiplier taking the target into \(m\mathbb Z\) is \(m\).
+\end{proposition}
+
+
+\begin{proof}
+In \(V=\mathbb Q^2\) take the Euclidean form, \(t=(1,0)\), and the degree functional \(d(x,y)=x\). For \(m\ge1\) let the effective monoid be generated by \(u_m=(m,1)\) and \(v_m=(m+1,1)\). Their determinant is \(-1\), so they form an integral basis and the difference group is \(\mathbb Z^2\). Every nonzero effective vector has positive degree. If
+\[t=(a u_m+b v_m)-(c u_m+d v_m),\qquad a,b,c,d\ge0,\]
+uniqueness in that basis gives \(a-c=-1\) and \(b-d=1\). Hence the positive part has degree at least \(m+1\) and the negative part at least \(m\). Equality is achieved by \(t=v_m-u_m\). The minimum of the maximum degree is therefore exactly \(m+1\), while \(\|t\|^2=1\) for all \(m\).
+
+For saturation separately, take the fixed integral lattice \(\mathbb Z\subset\mathbb Q\) with its positive square form, but algebraic sublattice \(m\mathbb Z\). The norm-one target \(1\) has least clearing multiplier \(m\).
+\end{proof}
+
+\section{primitive signs, special axes, and the 1964 programme}
+\label{section-primitive-signs-special-axes-and-the-196-3}
+
+\begin{theorem}[C44-A04]
+\label{theorem-thm-product-axis}
+Let \(r=m-1\ge2\), let \(S\) and \(T\) be abelian varieties of dimensions
+\(r\) and \(r+2\), and put \(X=S\times T\). Choose very ample classes
+\(s\) and \(t\) on \(S\) and \(T\) and let \(h=s+t\) on \(X\). Let
+\(B\subset X\) be a smooth complete intersection of two divisors of
+class \(h\). Suppose that it contains the distinct fibres
+\(S_i=S\times\{t_i\}\) for \(1\le i\le N\). Put
+\[d_S=\int_Ss^r,\qquad d_T=\int_Tt^{r+2},\qquad
+ a=\frac1{d_T}\sum_{j=0}^r(-1)^j(j+1)s^jt^{r-j},
+ \qquad w_i=[S_i]_B-\kappa^*a.
+ \qquad(\text{C44.A04.1})\]
+Then \(w_i\in A_B\) and the exact signed Gram matrix is
+\[\left((-1)^r\int_B w_iw_j\right)_{i,j}
+       =(r+1)d_S\left(I_N-\frac1{d_T}{\bf1}{\bf1}^{t}\right).
+ \qquad(\text{C44.A04.2})\]
+Smoothness of \(B\) forces \(N\le d_T\). Hence this matrix is positive
+semidefinite in every characteristic, without 032. If \(N<d_T\) it is
+positive definite, and the \(w_i\) are linearly independent rational
+algebraic classes. In particular a single contained fibre supplies a
+nonzero axis class of the required sign.
+
+Smooth such axes containing a prescribed fibre exist after replacing
+\(s,t\) by sufficiently divisible positive multiples. The two defining
+sections may be chosen to give a genuine Lefschetz pencil. Thus the
+construction includes products of supersingular elliptic curves and
+gives special axes with \(A_B\ne0\) over \(\overline{\mathbf F}_p\) for every \(p\).
+The assertion concerns the displayed subspace, not all of \(A_B\).
+\end{theorem}
+
+
+\begin{proof}
+All computations are in rational Weil cohomology, with their usual
+cycle representatives. Since \(s^{r+1}=0\) and \(t^{r+3}=0\), the finite
+identity \((1+z)^2\sum_{j=0}^r(-1)^j(j+1)z^j\equiv1\pmod{z^{r+1}}\)
+gives
+\[h^2a=t^{r+2}/d_T=[S_i]_X.\]
+Thus \(\kappa_*w_i=0\) by self-intersection, and \(w_i\in A_B\).
+The normal bundle of \(S_i\) in \(X\) is trivial of rank \(r+2\).
+Because \(B\) is smooth along \(S_i\), its normal sequence is exact:
+\[0\longrightarrow N_{S_i/B}\longrightarrow\mathcal O_S^{r+2}
+   \longrightarrow L_S\oplus L_S\longrightarrow0.\]
+Here \(c_1(L_S)=s\). Consequently
+\(c(N_{S_i/B})=(1+s)^{-2}\) and
+\[\int_B[S_i]^2=(-1)^r(r+1)d_S.\]
+Distinct fibres are disjoint, so their intersection is zero.
+Restriction of \(a\) to any \(S_i\) has degree
+\((-1)^r(r+1)d_S/d_T\); the same is true of
+\(\int_B(\kappa^*a)^2=\int_Xa h^2a\).
+Expanding each \(w_iw_j\) therefore gives (C44.A04.2).
+
+We prove the bound on the number of contained fibres without using a
+positivity conjecture. Write the two defining sections in a basis of
+\(H^0(S,L_S)\) as
+\(F_\nu=\sum_\alpha\sigma_\alpha\tau_{\nu\alpha}\),
+where \(\tau_{\nu\alpha}\in H^0(T,L_T)\) and \(\nu=1,2\).
+Let \(Z\subset T\) be the common zero scheme of all coefficients
+\(\tau_{\nu\alpha}\). Its geometric points are exactly the fibres
+contained in \(B\). Suppose \(T_zZ\) has positive dimension at a point
+\(z\in Z\). Differentiating the coefficients shows that the normal
+surjection along \(S\times\{z\}\) factors through
+\[\mathcal O_S^{r+1}\longrightarrow L_S\oplus L_S\]
+(or through a trivial bundle of still smaller rank). Its kernel
+would have rank at most \(r-1\) but total Chern class \((1+s)^{-2}\).
+Its \(r\)th Chern class would therefore be both zero, by rank, and
+\((-1)^r(r+1)s^r\), whose degree is nonzero. This is impossible.
+Thus \(Z\) has zero tangent space at every geometric point; it is a
+finite reduced scheme. Choose \(r+2\) general linear combinations of
+the coefficient sections. Since their common base scheme is finite,
+successive dimension cuts yield a zero-dimensional complete
+intersection containing \(Z\). Its degree is \(d_T\), so
+\(N\le\#Z\le d_T\).
+The eigenvalues of the matrix in parentheses in (C44.A04.2) are
+\(1\) with multiplicity \(N-1\) and \(1-N/d_T\) with multiplicity one.
+This proves all the asserted signs and, for \(N<d_T\), independence.
+
+For existence take the prescribed smooth centre \(S_0=S\times\{0\}\).
+For sufficiently positive \(L_S,L_T\), the linear system
+\(H^0(X,I_{S_0}\otimes(L_S\boxtimes L_T))\) separates second jets
+at each point off \(S_0\), separates the first jets at each pair of
+distinct points off \(S_0\), and maps onto the conormal first jets
+along \(S_0\). These are uniform assertions for all such points:
+apply relative Serre vanishing to the universal length-bounded
+jet subschemes and the fixed coherent ideal \(I_{S_0}\) (or use
+high powers of product sections). A common sufficiently high
+power satisfies all three conditions.
+The latter assertion also follows directly from product sections:
+sections of \(L_S\) generate its fibres and sections of \(I_0L_T\)
+generate the cotangent space of \(T\) at \(0\) after taking a high power.
+For two general sections, the locus on \(S_0\) where their normal
+derivatives have rank at most one has expected codimension \(r+1\);
+the evaluation to the two normal covectors is surjective at each
+point, so the incidence dimension estimate, with \(\dim S_0=r\),
+makes this locus empty. Away from \(S_0\), jet separation and
+Bertini give a smooth codimension-two intersection. Here are the
+dimension counts for the pencil condition. Write \(n=\dim X=2r+2\).
+At a specified point off \(S_0\), singularity imposes \(n+1\)
+independent first-jet equations on a section. Degeneracy of its
+quadratic part imposes an additional proper equation, by the
+second-jet surjectivity. Letting the point vary gives a bad locus
+of codimension at least two in the projective linear system.
+Singularities at two specified distinct points impose \(2(n+1)\)
+independent equations; their parameter space has dimension \(2n\),
+again giving codimension at least two. For singularity along the
+imposed centre, the normal covector must vanish; this imposes
+\(r+2\) conditions at a specified point of \(S_0\), and \(\dim S_0=r\).
+Its incidence image has codimension at least two as well. A general
+projective line avoids these bad loci. Smoothness of its axis
+also prevents the line from being tangent to the discriminant at
+a single ordinary quadratic point: such tangency says that the
+other pencil section vanishes at that point, putting a singular
+member's zero differential into the axis's defining pair.
+Thus the line gives a Lefschetz pencil, with distinct singular
+values and no singularity on \(S_0\). Since \(n\) is even, the
+nondegenerate quadratic forms are a nonempty open also in
+characteristic two. These are the ordinary Lefschetz local models.
+All conditions used are nonempty Zariski-open conditions over the
+algebraically closed field. Over \(\overline{\mathbf F}_p\) the chosen
+sections are defined over a finite extension. This proves existence.
+\end{proof}
+
+\begin{theorem}[C44-A09: a grid of product curves]
+\label{theorem-c44-a09}
+Let \(A,A'\) be abelian threefolds over an algebraically closed field
+of arbitrary characteristic, with ample classes \(s=c_1(L)\) and
+\(t=c_1(M)\). Let \(B\subset A\times A'\) be a smooth complete
+intersection of two members of \(|L\boxtimes M|\).
+Let \(C_1,\ldots,C_e\subset A\) and \(D_1,\ldots,D_f\subset A'\)
+be two nonempty families of smooth connected curves, pairwise
+disjoint within each family. Suppose that \(B\) contains every
+\(Z_{ij}=C_i\times D_j\). Put
+\[\begin{gathered}
+ V=\int_As^3,\qquad W=\int_{A'}t^3,\qquad
+ a_i=\int_{C_i}s,\quad b_j=\int_{D_j}t,\\
+ u_i=a_i/V,\qquad v_j=b_j/W,\qquad
+ U_0=\sum_i u_i,\quad V_0=\sum_jv_j,\\
+ w_{ij}=[Z_{ij}]_B-\kappa^*(L_{s+t}^2)^{-1}[Z_{ij}]_{A\times A'}.
+ \end{gathered}
+ \qquad(\text{C44.A09.1})\]
+Then \(0<U_0,V_0\le1\) and \(w_{ij}\in A_B\).
+The intersection form \(\int_Bww'\) is positive semidefinite on
+the entire rational span of the \(w_{ij}\). If \(e=1\) or \(f=1\), its
+Gram matrix in these generators is positive definite, so the
+generators are independent. All these statements are unconditional.
+
+More precisely, for any real coefficients \(x_{ij}\), define
+\[R_i=\sum_jv_jx_{ij},\qquad
+ S_j=\sum_i u_ix_{ij},\qquad
+ z=\sum_{i,j}u_iv_jx_{ij}.\]
+The exact axis form satisfies the explicit lower bound
+\[\begin{split}
+ \int_B\left(\sum_{i,j}x_{ij}w_{ij}\right)^2
+ \ge VW\left(2\sum_i u_iR_i^2+2\sum_jv_jS_j^2-3z^2\right)\ge0.
+ \end{split}
+ \qquad(\text{C44.A09.2})\]
+A vector of zero norm must therefore have every weighted row sum
+\(R_i\) and every weighted column sum \(S_j\) equal to zero. No assertion
+that every such vector has zero norm, or is a cohomological relation,
+is made.
+\end{theorem}
+
+
+\begin{proof}
+Write \(C=\coprod_iC_i\), \(D=\coprod_jD_j\) and
+\[K_C=H^0(A,I_CL),\qquad K_D=H^0(A',I_DM).\]
+The restriction kernel on \(C\times D\) is
+\(K_C\otimes H^0(M)+H^0(L)\otimes K_D\), by the same tensor-kernel
+identity as (C44.A07.3). At every pair \(C_i\times D_j\), the
+normal surjection associated with the smooth axis factors
+through the conormal derivatives of these two global spaces.
+The rank-zero and rank-one contradictions in part~1 of C44-A07
+apply to these spaces themselves: their proof used only this
+factorization, saturation on a smooth curve, and the surjectivity
+of the normal map. It did not require that all sections vanishing
+on the individual component be available. Hence \(K_C\) has
+conormal rank two generically on each \(C_i\), and \(K_D\) has rank
+two generically on each \(D_j\).
+
+Removing the common fixed divisor of \(K_C\), no component \(C_i\)
+can be contained in that divisor, since that would leave at most
+one conormal direction. Two general residual divisors meet
+properly and contain every \(C_i\). Restoring the fixed divisor
+by the general-translation intersection argument of C44-A07
+proves
+\[s^2-\sum_i[C_i]\ \text{and}\
+          t^2-\sum_j[D_j]\quad\text{are effective curve classes}.
+ \qquad(\text{C44.A09.3})\]
+In particular \(0<U_0,V_0\le1\).
+Writing \(c_i=2g(C_i)-2\) and \(d_j=2g(D_j)-2\), the conormal
+rank-two determinants also give \(c_i\le2a_i\), \(d_j\le2b_j\).
+The normal-bundle formula consequently yields
+\[T_{ij}:=\int_B[Z_{ij}]^2
+       =(c_i-2a_i)(d_j-2b_j)+2a_ib_j\ge2a_ib_j.
+ \qquad(\text{C44.A09.4})\]
+Distinct \(Z_{ij}\) are disjoint.
+
+\textit{A simultaneous Fourier bound.}
+
+Decompose
+\[L_s^{-1}[C_i]=u_is+\alpha_i,\quad s^2\alpha_i=0,
+ \qquad
+ L_t^{-1}[D_j]=v_jt+\beta_j,\quad t^2\beta_j=0.\]
+Let
+\[Q^C_{ik}=\int_As\alpha_i\alpha_k,\qquad
+ Q^D_{jl}=\int_{A'}t\beta_j\beta_l,
+ \qquad D_u=\operatorname{diag}(u_i),\quad
+ D_v=\operatorname{diag}(v_j).\]
+We claim the inequalities of real symmetric matrices
+\[0\le -Q^C\le2V(D_u-uu^t),\qquad
+ 0\le -Q^D\le2W(D_v-vv^t).
+ \qquad(\text{C44.A09.5})\]
+Here \(u=(u_i)\) and \(v=(v_j)\) are column vectors. Matrix
+inequalities mean nonnegative quadratic forms, not entrywise
+inequalities.
+
+Use the normalized Fourier map \(T_s\) of C44-A07. Each
+\(T_s([C_i])=2u_is-\alpha_i\) is nef, and (C44.A09.3) gives
+\(\sum_iT_s([C_i])\le2s\) in the nef order. Let \(E_i\) be the
+Rosati-self-adjoint endomorphism corresponding to this divisor.
+As proved in C44-A07 by Rosati positivity and Riemann--Roch,
+nef divisors correspond here to positive self-adjoint operators
+in the faithful left-regular representation of
+\(\operatorname{End}^0(A)\otimes\mathbf R\). To make the
+representation comparison explicit, the Tate representation is
+faithful, so every root of the minimal polynomial of a rational
+self-adjoint endomorphism occurs among the roots of its degree
+polynomial. The Riemann--Roch and nef arguments of C44-A07 make
+all these roots nonnegative. This is exactly positivity in the
+left-regular Rosati representation, and extends to real
+self-adjoint elements by continuity. Thus
+\[E_i\ge0,\qquad \sum_iE_i\le2I.\]
+For arbitrary real \(x_i\), elementary operator Cauchy--Schwarz gives
+\[\left(\sum_i x_iE_i\right)^2
+                         \le2\sum_i x_i^2E_i.
+ \qquad(\text{C44.A09.6})\]
+For example, let \(R\) be the block-row operator with entries
+\(E_i^{1/2}\) and let \(D\) act by the scalar \(x_i\) on its \(i\)-th
+summand. Then \(RR^*=\sum_iE_i\le2I\), so \(R^*R\le2I\), and
+\[(RDR^*)^2=RD(R^*R)DR^*\le2RD^2R^*.\]
+No commutativity among the \(E_i\) is needed.
+
+Let \(\tau=\tfrac12\operatorname{Tr}_{V_\ell A}\) on the rational
+endomorphism algebra, extended to the real algebra. It is
+positive on positive self-adjoint elements: such an element
+has a self-adjoint square root in the real finite-dimensional
+algebra, and Rosati trace positivity applies to its square.
+Also \(\tau(I)=3\) and \(\tau(E_i)=6u_i\). For
+\(E(x)=\sum_i x_iE_i\) and \(u(x)=\sum_i x_iu_i\), the degree
+polynomial calculation (C44.A07.11) gives
+\[\tau(E(x)^2)=12u(x)^2-\frac6Vx^tQ^Cx.
+ \qquad(\text{C44.A09.7})\]
+It is a polynomial identity, so is valid for real as well as
+rational \(x_i\). Applying \(\tau\) to (C44.A09.6) proves the
+upper bound in (C44.A09.5). The lower bound follows from
+\(\tau(E(x)^2)\ge\tau(E(x))^2/\tau(I)\), which is
+Cauchy--Schwarz for the positive Rosati trace pairing. The
+second matrix bound is identical.
+
+\textit{The complete Gram matrix and its lower bound.}
+
+The exact inverse and ambient subtraction in C44-A07, applied
+bilinearly to each pair, give
+\[G_{ij,kl}=\tfrac12 Q^C_{ik}Q^D_{jl}
+                              +VWu_iu_kv_jv_l,
+ \qquad
+ Q_B=\operatorname{diag}(T_{ij})-G.
+ \qquad(\text{C44.A09.8})\]
+The first identity also follows by multiplying the displayed
+inverse (C44.A07.14) for \(C_i\times D_j\) against
+\([C_k][D_l]\). The remaining terms have too high a degree on one
+threefold factor and vanish. The second identity uses disjointness
+of distinct centres and the same projection formula as C44-A07.
+
+The tensor product of positive semidefinite forms preserves
+inequalities. Applying (C44.A09.5) therefore shows
+\[\begin{split}
+ G&\le2VW(D_u-uu^t)\otimes(D_v-vv^t)
+                           +VWuu^t\otimes vv^t,\\
+ Q_B&\ge VW\left(2D_u\otimes vv^t+
+                  2uu^t\otimes D_v-3uu^t\otimes vv^t\right),
+ \end{split}
+ \qquad(\text{C44.A09.9})\]
+where (C44.A09.4) was used in the second line. Evaluation on
+\(x=(x_{ij})\) is the first inequality of (C44.A09.2).
+Its right-hand quadratic form is nonnegative because it equals
+\[2\sum_i u_i(R_i-z/U_0)^2+
+ 2\sum_j v_j(S_j-z/V_0)^2+
+       (2/U_0+2/V_0-3)z^2.
+ \qquad(\text{C44.A09.10})\]
+The last coefficient is at least one. All weights are strictly
+positive. Thus equality in this lower form forces \(z=0\) and
+all \(R_i,S_j\) zero. If either family has a single component,
+the weighted row and column sums determine every \(x_{ij}\);
+hence the lower form is positive definite. This proves all
+claims, including independence in that case.
+\end{proof}
+
+\begin{proposition}[C44-W01]
+\label{proposition-c44-algebraic-bezout}
+\emph{In its source, before it:} The statements in this section distinguish an unconditional intersection estimate from the positivity and algebraicity inputs.
+
+Let \(A\) be an abelian variety of dimension \(2n\) over an algebraically
+closed field, and let \(h=c_1(L)\) be an integral ample class. Put
+\[D(Z)=\deg(h^n\cdot Z),\qquad
+ V=\frac{\deg h^{2n}}{(2n)!}=\chi(L)\in\mathbf Z_{>0},\qquad
+ b_h=\frac{2^n}{n!\sqrt V}.\]
+For effective integral cycles \(Z,Z'\) of dimension \(n\), including cycles
+with multiplicities,
+\begin{equation}
+ 0\leq\deg(Z\cdot Z')\leq b_h^2D(Z)D(Z').
+\end{equation}
+No standard conjecture and no lifting hypothesis is used.
+\end{proposition}
+
+
+\begin{proof}
+It suffices by bilinearity to treat integral subvarieties. On
+\(Z\times Z'\) consider \(f(z,z')=z-z'\) and \(s(z,z')=z+z'\). Translation
+moving, or equivalently refined pullback of a general point of \(A\) by
+\(f\), gives
+\[f_*[Z\times Z']=e[A],\qquad e=\deg(Z\cdot Z')\geq0.\]
+If \(f\) is not dominant, both sides have coefficient \(e=0\). If it is
+dominant, it is generically finite and \(e\) is its degree, including any
+inseparable multiplicity. To see explicitly that the intersection
+coefficient agrees with this degree, a general translate of \(Z'\) meets
+\(Z\) properly and avoids the singular loci of both subvarieties: the
+bad incidence loci have dimension at most \(2n-1\). At the resulting
+zero-dimensional intersections the two smooth subvarieties are local
+complete intersections in the smooth variety \(A\), and properness gives
+the usual length intersection multiplicity. The same description
+applies to the generic fibre of \(f\). Translation preserves cycle
+classes. This also proves the assertion without separability or
+transversality assumptions.
+
+Let \(h_1,h_2\) be the pullbacks of \(h\) to \(Z\times Z'\), and set
+\(\alpha=f^*h\), \(\beta=s^*h\). Both are nef. The theorem of the cube,
+in its parallelogram consequence, gives the numerical identity
+\[\alpha+\beta=2(h_1+h_2).\]
+Here \([-1]^*h=h\) numerically; no symmetric representative of the
+original line bundle is required. A convenient exact source is
+Milne, \emph{Abelian Varieties}, Corollary 6.5, applied to the maps
+\(z,z',-z'\); the numerical consequence is the displayed identity.
+All mixed intersections of nef divisors with an effective cycle are
+nonnegative, by approximation by ample rational classes. Therefore
+\begin{align*}
+ e\deg h^{2n}
+ &=\deg(\alpha^{2n}\cap[Z\times Z'])\\
+ &\leq\deg((\alpha+\beta)^{2n}\cap[Z\times Z'])\\
+ &=2^{2n}\binom{2n}{n}D(Z)D(Z').
+\end{align*}
+The last equality uses \(\dim Z=\dim Z'=n\). Division by
+\(\deg h^{2n}=(2n)!V\) proves the bound. The asserted formula and
+integrality for \(V\) are the abelian Riemann--Roch theorem, Milne,
+Theorem 13.3(b); ampleness gives \(V>0\).
+\end{proof}
+
+\begin{proposition}[C44-W12: a sharp algebraic complementary-cycle estimate]
+\label{proposition-c44-w12}
+Let \(A\) be an abelian variety of dimension \(g\geq1\) over an
+algebraically closed field of arbitrary characteristic, and let
+\(h=c_1(L)\) be an integral ample class. Put
+\[V=\frac{\int_Ah^g}{g!}=\chi(L)>0.\]
+If \(Z,Z'\) are effective cycles of dimensions \(r\) and \(g-r\) with
+nonnegative integer coefficients, then
+\[0\leq\deg(Z\cdot Z')
+   \leq\frac{\deg(h^rZ)\deg(h^{g-r}Z')}{r!(g-r)!V}.
+ \qquad(\text{C44.W12.1})\]
+The coefficient is sharp. Neither the standard conjectures nor a
+characteristic-zero lift is an input.
+\end{proposition}
+
+
+\begin{proof}
+By bilinearity it suffices to treat integral subvarieties. Their
+product \(T=Z\times Z'\) is an integral projective variety, which may
+be singular. Set \(e=\deg(Z\cdot Z')\). The translation-moving
+argument in C44-W01, with complementary dimensions \(r,g-r\), gives
+\[f_*[T]=e[A],\qquad f(z,z')=z-z',\qquad e\geq0.\]
+Inseparable generic degrees are included. Let \(s(z,z')=z+z'\).
+The degree of this map, interpreted as zero when it is not dominant,
+is \(\deg(Z\cdot[-1]_*Z')\). In a Weil cohomology of characteristic
+different from the coefficient prime, \([-1]^*\) acts by \((-1)^i\)
+on \(H^i(A)\), and therefore acts identically on every cycle class.
+It follows that
+\[s_*[T]=e[A].
+ \qquad(\text{C44.W12.2})\]
+This is an equality of top-dimensional pushforward cycles, whose
+coefficients have just been computed as intersection numbers; no
+algebraic equivalence between \(Z'\) and \([-1]_*Z'\) is asserted.
+
+Write \(h_1,h_2\) for the pullbacks to \(T\) and put
+\(\alpha=f^*h\), \(\beta=s^*h\). The two classes are nef and the
+numerical parallelogram identity gives
+\[\alpha+\beta=2(h_1+h_2),\qquad
+ \int_T\alpha^g=\int_T\beta^g=e\int_Ah^g.\]
+The Khovanskii--Teissier inequality for two nef divisors gives
+\[\left(\int_T(\alpha+\beta)^g\right)^{1/g}
+       \geq\left(\int_T\alpha^g\right)^{1/g}
+            +\left(\int_T\beta^g\right)^{1/g}.
+ \qquad(\text{C44.W12.3})\]
+It applies to integral possibly singular projective varieties in
+arbitrary characteristic: see Lazarsfeld, \emph{Positivity in
+Algebraic Geometry I}, Corollary~1.6.3(iii), pp.~90--91, and
+Remark~1.6.5, p.~91. Equivalently, Cutkosky,
+\emph{Teissier's problem on inequalities of nef divisors over an
+arbitrary field}, Corollary~6.3, formula~(20), gives precisely this
+statement for a complete integral variety over any field.
+In particular no smoothness of \(Z\) or \(Z'\) is being assumed here.
+
+Substitute the preceding equalities into (C44.W12.3) and cancel
+the factor \(2\). Raising to the \(g\)-th power gives
+\[e\int_Ah^g\leq\int_T(h_1+h_2)^g
+       =\binom gr\deg(h^rZ)\deg(h^{g-r}Z').\]
+Using \(\int_Ah^g=g!V\) proves (C44.W12.1).
+
+For sharpness, take a product of principally polarized abelian
+varieties of dimensions \(r\) and \(g-r\), with its product principal
+polarization, and take the two complementary factors as \(Z,Z'\).
+Then \(e=1\), \(V=1\), and their degrees are \(r!\) and \((g-r)!\),
+respectively. Equality holds. The cases \(r=0\) or \(r=g\) are given
+by a point and the whole variety.
+\end{proof}
+
+\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
+\label{section-hodge-conjecture-weil-classes-mumford-s--4}
+
+\begin{proposition}[C15: correction of the unsigned display]
+\label{proposition-c15}
+\emph{In its source, before it:} The observations in this section distinguish a mathematical correction to a displayed formula, the quantitative scope of cited inputs, and the exact locations of historical source passages.
+
+With the usual intersection normalization, the positive primitive form is
+\[(a,b)\longmapsto(-1)^r ab\xi^{g-2r}.\]
+The unsigned displayed formula is false already for a primitive divisor on a product of two elliptic curves.
+\end{proposition}
+
+
+\begin{proof}
+Let \(A=E\times E\), let \(\theta_1,\theta_2\) be the pullbacks of the origin divisor, and put \(\xi=\theta_1+\theta_2\). Then
+\[\theta_1^2=\theta_2^2=0,\qquad \theta_1\theta_2=1.\]
+The first identities follow because the classes are pulled back from curves; the second follows from the transverse intersection of the coordinate divisors. The nonzero class \(a=\theta_1-\theta_2\) is primitive, since \(a\xi=0\), whereas \(a^2=-2\). Hence the unsigned form cannot be positive definite. The usual Hodge--Riemann sign in degree \(k=2r\) and type \((r,r)\) is
+\[(-1)^{k(k-1)/2}i^{r-r}=(-1)^{r(2r-1)}=(-1)^r.\]
+Any factorial normalization is a positive scalar and leaves this sign unchanged. The corrected value in the example is two.
+\end{proof}
+
+\begin{proposition}[C03: translation pullback estimate]
+\label{proposition-prop-cm-pullback}
+Let \(A,B\) be abelian varieties over an algebraically closed field, of dimensions \(g,d\). Let \(h:A\to B\) be a homomorphism, \(H\) an ample integral divisor on \(A\), and \(L\) a symmetric ample integral divisor on \(B\). Let \(0\leq r\leq\min(g,d)\) and let \(Z\) be an effective codimension-\(r\) cycle on \(B\). Set
+\[J_r=H^{g-r}(h^*L)^r,\qquad
+\beta(d,r)=
+\begin{cases}
+\dfrac{d^d}{r^r(d-r)^{d-r}},&0<r<d,\\[4pt]
+1,&r=0\text{ or }r=d.
+\end{cases}\]
+A general translate of \(Z\) has an effective refined pullback \(Y\) of codimension \(r\), possibly zero. Its degree satisfies
+\begin{align}
+\deg_H Y&=\deg\bigl(Z\cdot h_*H^{g-r}\bigr),
+\\
+\deg_H Y&\leq
+\beta(d,r)\binom dr\frac{J_r}{L^d}\deg_L Z.
+\end{align}
+The factor \(\beta(d,r)\) can always be replaced by \(2^d\). If \(H,L\) are very ample and
+\[\Delta_h=\deg_{H\mathchar\numexpr"2000+\symAMSa*"100+"01\relax  L}\Gamma_h=(H+h^*L)^g,\]
+then also
+\begin{equation}
+\deg_HY\leq
+\beta(d,r)\frac{\binom dr}{\binom gr}
+\frac{\Delta_h}{L^d}\deg_L Z.
+\end{equation}
+No assertion of optimality among all geometric pullback estimates is made.
+\end{proposition}
+
+
+\begin{proof}
+First let \(V\) be an integral component of \(Z\) and consider the translation incidence map
+\[F:A\times V\longrightarrow B,\qquad F(x,z)=h(x)-z.\]
+If \(F\) is not dominant, its general fiber is empty. If it is dominant, generic flatness gives a nonempty open subset of \(B\) over which \(F\) is flat. The fiber over \(y\) is the scheme-theoretic inverse image \(h^{-1}(V+y)\). The flatness makes intersection with the regular embedding of \(y\) Tor-independent; the refined pullback is therefore represented by the effective fundamental cycle of this fiber. This is the necessary justification of effectivity for a possibly nonflat \(h\). Intersect the finitely many admissible open sets for the components of \(Z\). Translation preserves numerical classes, so the projection formula proves [eq:cm-exact-degree].
+
+Choose \(e>0\) so that \(eH\) is very ample, and intersect \(g-r\) general members of \(|eH|\) to obtain an effective complete-intersection cycle \(S\) of dimension \(r\) on \(A\). For
+\[F_S:S\times V\longrightarrow B,\qquad (x,z)\longmapsto h(x)-z,\]
+the proper pushforward formula gives
+\begin{equation}
+(L^d)e^{g-r}\deg_Hh^*[V+y]
+=\int_{S\times V}(F_S^*L)^d.
+\end{equation}
+If \(F_S\) is dominant, both sides count its generic degree, including inseparable length. If it is not dominant, both sides vanish. This identity does not replace scheme-theoretic multiplicities by the number of reduced points.
+
+On \(S\times V\) put
+\[P_1=\operatorname{pr}_S^*(h^*L|_S),\qquad
+P_2=\operatorname{pr}_V^*(L|_V).\]
+Both are nef. The theorem of the cube for the symmetric line bundle \(L\) gives
+\[F_S^*L+(h(x)+z)^*L=2P_1+2P_2;\]
+see [MilneAV, Corollaries 6.4--6.6]. Thus \(2(P_1+P_2)-F_S^*L\) is nef. Differences of powers are sums of intersections of nef divisors, so
+\begin{align*}
+\int_{S\times V}(F_S^*L)^d
+&\leq 2^d\int_{S\times V}(P_1+P_2)^d\\
+&=2^d\binom dr e^{g-r}J_r\deg_LV.
+\end{align*}
+Only the term with exponent \(r\) on \(P_1\) contributes, for dimensional reasons. Combining with [eq:cm-degree-identity] and summing over components proves the bound with \(2^d\).
+
+For positive integers \(u,v\), the same quadratic identity gives the sharper nef difference
+\[\left(1+\frac uv\right)P_1+
+\left(1+\frac vu\right)P_2-F_S^*L
+=\frac1{uv}([u]h(x)+[v]z)^*L.\]
+The preceding argument therefore replaces \(2^d\) by
+\[(1+s)^r(1+1/s)^{d-r},\qquad s=u/v>0.\]
+For \(0<r<d\) its minimum occurs at \(s=(d-r)/r\) and equals \(\beta(d,r)\). For \(r=0\) take \(s\to\infty\), and for \(r=d\) take \(s\to0\). The limiting inequalities hold because the quantity being bounded is fixed. This proves [eq:cm-nef-bound].
+
+Finally, all mixed intersections in
+\[\Delta_h=\sum_{i=0}^g\binom giH^{g-i}(h^*L)^i\]
+are nonnegative. Hence \(\Delta_h\geq\binom grJ_r\), proving [eq:cm-graph-bound].
+\end{proof}
+
+\begin{proposition}[C31: the low-degree graph entry budget]
+\label{proposition-c31}
+Let \(h:E^2\to E^2\) be an isogeny with \(d=\deg h\in\{1,2\}\), and suppose its graph has product-polarization degree at most fourteen. Then every entry of \(h\) has norm at most three. In characteristic \(p\geq11\), all its entries belong to \(\mathcal O_K\).
+\end{proposition}
+
+
+\begin{proof}
+Write \(\lambda=\theta_1+\theta_2\) on \(E^2\) and \(T=\sum_{i,j}n(h_{ij})\). On the graph the ambient polarization pulls back to \(\lambda+h^*\lambda\). Since
+\[\lambda^2=2,\qquad (h^*\lambda)^2=2d,
+\qquad \lambda\,h^*\lambda=T,\]
+its degree is \(2(1+d+T)\). The middle identity follows from the projection formula; the last follows by restricting the two coordinate pullback divisors to the coordinate elliptic curves, with their inseparable multiplicities included. Hence \(T\leq5\) for \(d=1\) and \(T\leq4\) for \(d=2\).
+
+If all four entries are nonzero, their norms are positive integers, so each is at most two in the first case and at most one in the second. If an entry is zero, row and column permutations make the matrix triangular. Its degree is the product of the norms of its two nonzero diagonal entries. For \(d=1\), both norms are one, leaving at most three for the off-diagonal entry. For \(d=2\), their norms are one and two, leaving at most one. This covers every zero pattern of an isogeny matrix. Proposition C30 gives the final assertion.
+\end{proof}
+
+\begin{proposition}[P14: the unrestricted positive-characteristic inequality is false]
+\label{proposition-prop-p14}
+\emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
+
+The inequality \(|z(V)|\leq\sqrt{ab}\) of Lemma~[lem:P08] does not hold for all supersingular surfaces.
+\end{proposition}
+
+
+\begin{proof}
+At \(p=5\) let \(j\) be Frobenius of the trace-zero \(j=0\) elliptic curve. Then \(j^2=-5\) and \(j\omega=\bar\omega j\). The matrix
+\[h=\begin{pmatrix}2&j\\-j&2\end{pmatrix}\]
+is an automorphism: its product with \(\left(\begin{smallmatrix}2&-j\\j&2\end{smallmatrix}\right)\) is \(-I\). Its graph has both projection degrees one, while \(h_K=2I\) gives \(z(\Gamma_h)=4\). Its degree is \(2(1+1+4+5+5+4)=40\). Thus it refutes the unrestricted inequality, and leaves the low-degree argument of Theorem~[thm:P13] intact.
+\end{proof}
+
+\section{Independent degree and lattice calculation for small Weil detectors}
+\label{section-independent-degree-and-lattice-calculati-5}
+
+\begin{lemma}
+\label{lemma-lem-degrees}
+For \(\theta_G=a+b\) and \(L=2a-P+2b\), one has
+\[\deg_{\theta_G}(4T+D+D_-)=48,\qquad
+ \deg_L(D+T)=36,\qquad \frac1{4!}\int L^4=9.\]
+The polarization \(L\) has type \((1,1,3,3)\).
+\end{lemma}
+
+
+\begin{proof}
+The restriction of \(\theta_G\) to either diagonal is \(2[C]\), so each diagonal
+has degree \(8\). Also \(\int (a+b)^2ab=8\). This proves the first equality.
+On the diagonal, \(L\) restricts to \(2[C]\), giving degree \(8\). On \(C\times C\),
+the terms of incorrect bidegree vanish and [eq:intersections] gives
+\[\int L^2T=8\int a^2b^2+\int P^2ab=32-4=28.\]
+Hence the total is \(36\). The alternating form of \(L\) is the tensor product
+of the standard symplectic form on \(H_1(J,\mathbf Z)\) with
+\[M=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.\]
+This matrix is positive definite, has determinant \(3\), and has Smith
+invariants \((1,3)\). Thus \(L\) has the asserted type and Euler characteristic
+\(\det(M)^2=9\).
+\end{proof}
+
+\section{Obstructions to cycle constructions and criteria for Mumford's exceptional classes}
+\label{section-obstructions-to-cycle-constructions-and--6}
+
+\begin{proposition}[The degree of a transported support]
+\label{proposition-prop-transport}
+Let \(f:(A_0,L_0)\to(A,L)\) be an isogeny of complex polarized abelian varieties with \(f^*c_1(L)=q\,c_1(L_0)\), where \(q\) is a positive integer. For an integral \(r\)-dimensional subvariety \(Z\subset A_0\),
+\[\deg_L f(Z)=
+ \frac{q^r\deg_{L_0}Z}
+ {|\ker f\cap\operatorname{Stab}(Z)|}.\]
+If \(\operatorname{Stab}(Z)\) is finite, this is at least
+\(q^r\deg_{L_0}Z/|\operatorname{Stab}(Z)|\).
+\end{proposition}
+
+
+\noindent
+This is a special case of Lemma \ref{varieties-lemma-intersection-number-and-pullback}.
+
+\begin{proof}
+The restriction \(Z\to f(Z)\) has generic degree
+\(e=|\ker f\cap\operatorname{Stab}(Z)|\). Indeed a translate by a kernel element not stabilizing \(Z\) meets it in a proper closed subset; remove the finitely many such intersections. Over what remains, the points identified by \(f\) are exactly the stabilizer translates. Projection formula gives
+\(e\deg_L f(Z)=\int_Zf^*c_1(L)^r=q^r\deg_{L_0}Z\).
+\end{proof}
+
+\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
+\label{section-inertia-characters-frobenius-ranks-good--7}
+
+\begin{lemma}[Three sections force a degree-six intersection]
+\label{lemma-lem-de-three-section-divisor-degree}
+Let \(H\) be an ample globally generated line bundle of type
+\((1,3)\) on an abelian surface. If a line bundle \(D\) has
+at least three independent sections, then
+\[c_1(D)\cdot c_1(H)\ge6.     \qquad(\text{DE-P13.4})\]
+\end{lemma}
+
+
+\begin{proof}
+Choose an effective divisor representing \(D\). Every effective
+divisor on an abelian surface is nef: translate it to avoid
+containing any given curve, and compute the nonnegative proper
+intersection. If \(D^2>0\), the Hodge index theorem and the
+absence of negative-square curves imply that \(D\) is ample.
+Ample-line cohomology vanishing on an abelian variety and
+Riemann--Roch give \(D^2=2h^0(D)\ge6\). Since \(H^2=6\),
+Hodge index gives \((D\cdot H)^2\ge D^2H^2\ge36\), proving
+the assertion in this case.
+
+Suppose \(D^2=0\), and write \(D=\sum n_i C_i\) as an
+effective divisor. All summands are nef, so \(C_i^2=0\) and
+\(C_i\cdot C_j=0\) for every pair. Adjunction gives
+\(p_a(C_i)=1\). An abelian variety contains no rational curve:
+a map from \(\mathbf P^1\) factors through its zero Albanese.
+Thus the normalization has genus one and its delta invariant is
+zero. Each \(C_i\) is a smooth elliptic translate. After choosing
+an origin, the map of that elliptic curve into the abelian surface
+is a homomorphism, so its image is an elliptic subgroup translate.
+Two different elliptic subgroup directions intersect positively:
+their addition map onto the surface is an isogeny. The zero
+intersections therefore force every \(C_i\) to be a fibre of
+one elliptic quotient \(q:A\to B\).
+
+Consequently \(D=q^*D_0\) for an effective divisor \(D_0\)
+of degree \(n=\sum n_i\) on the elliptic curve \(B\).
+Connected fibres give \(q_*\mathcal O_A=\mathcal O_B\), so
+\(h^0(D)=h^0(D_0)=n\ge3\). On an elliptic fibre \(E\),
+the restriction of \(H\) is globally generated and has positive
+degree. Degree one is impossible, since its unique section has
+a zero. Hence \(H\cdot E\ge2\), and
+\(D\cdot H=n(E\cdot H)\ge6\).
+This proves the degenerate-divisor case directly, in characteristic
+two as well.
+\end{proof}
+
+\section{The Hodge conjecture for abelian varieties as a uniform bound over finite fields}
+\label{section-the-hodge-conjecture-for-abelian-varieti-8}
+
+\begin{lemma}[The Poincar\'e pairing]
+\label{lemma-lem-positive}
+Let \(t\ne0\) be a real Hodge class of codimension \(p\) on a polarized complex abelian \(g\)-fold and put \(d=g-p\). Then
+\[q_t=\left|\int_{A\times A}(t\boxtimes t)P^{2d}\right|>0.\]
+If \(t\) and \(\theta\) vary as flat sections in a connected family of Hodge classes, \(q_t\) is constant. For effective \(d\)-cycles \(Z,Z'\) over any algebraically closed field,
+\begin{equation}
+ \left|\int_{Z\times Z'}P^{2d}\right|
+ \leq \binom{2d}{d}\deg_\theta Z\deg_\theta Z'.
+\end{equation}
+Consequently, if \(Mt=\operatorname{cl}(Z^+)-\operatorname{cl}(Z^-)\), then
+\begin{equation}
+ M^2q_t\leq \binom{2d}{d}
+       (\deg_\theta Z^++\deg_\theta Z^-)^2.
+\end{equation}
+The same inequality holds for a smooth proper specialization of the equation.
+\end{lemma}
+
+
+\begin{proof}
+Let \(V=H_1(A,\mathbf R)\), let \(J\) be its complex structure, and let \(E\) be the Riemann form of \(\theta\). Choose the convention in which \(G(u,v)=E(u,Jv)\) is positive definite. Let \(x\in\bigwedge^{2d}V\) be Poincaré dual to \(t\). In symplectic coordinates, the mixed part of \(m^*\theta\) is the bilinear form \(E\) between the two copies of \(V\). Expanding its \(2d\)-th power gives
+\[\left|\int_{A\times A}(t\boxtimes t)P^{2d}\right|
+ =(2d)!\,\left|(\bigwedge^{2d}E)(x,x)\right|.\]
+Here the exterior-power form is defined on decomposable vectors by
+\[(\bigwedge^r E)(u_1\wedge\cdots\wedge u_r,
+ v_1\wedge\cdots\wedge v_r)=\det(E(u_i,v_j)).\]
+The factorial counts the permutations of the mixed factors; the sign disappears under the absolute value. Since \(x\) has homological type \((-d,-d)\), \(\bigwedge^{2d}J\) fixes \(x\). Therefore
+\[(\bigwedge^{2d}E)(x,x)
+ =(\bigwedge^{2d}G)(x,x)>0.\]
+The last inequality is positive definiteness of the exterior-power metric. Constancy follows because the original integral contains only flat classes.
+
+Write \(U=H+P\) and \(V'=H-P\). All mixed intersections of \(U\) and \(V'\) with the effective cycle \(Z\times Z'\) are nonnegative. Expanding \((U-V')^{2d}\) and applying the triangle inequality, then using \(U+V'=2H\), gives
+\[\left|\int_{Z\times Z'}P^{2d}\right|
+ \leq\int_{Z\times Z'}H^{2d}
+ =\binom{2d}{d}\deg_\theta Z\deg_\theta Z'.\]
+Only the term of degree \(d\) on each factor survives in the final expansion. This argument is intersection theory with nef divisor classes and works in every characteristic. Apply it to the four products arising from \((Z^+-Z^-)\times(Z^+-Z^-)\) to obtain [eq:denominator]. Smooth proper specialization preserves the pairing and the intersection numbers, so it preserves the same positive rational number \(q_t\) and the same inequality.
+\end{proof}
+
+\begin{lemma}[Norm and degree]
+\label{lemma-lem-weil-norm}
+The Weil plane is primitive for \(\theta\), and
+\[B(u,v)=(-1)^n\int_Au\smile v\]
+is a positive definite integral form on its integral lattice. With
+\(v_\theta=\int_A\theta^{2n}/(2n)!\in\mathbf Z_{>0}\) and
+\(\|u\|^2=B(u,u)\), every effective \(n\)-cycle \(Y\) satisfies
+\[\|e_W\operatorname{cl}(Y)\|\leq\frac{\deg_\theta Y}{n!\sqrt{v_\theta}}.\]
+For any chosen signed presentation \(C=C^+-C^-\) whose class lies in \(W\), its norm is at most
+\((\deg C^++\deg C^-)/(n!\sqrt{v_\theta})\).
+\end{lemma}
+
+
+\begin{proof}
+Over \(\mathbf C\) write \(V=H^1(A,\mathbf C)=V_\sigma\oplus V_{\bar\sigma}\) for the two eigenspaces of \(K\), each of dimension \(2n\). The signature hypothesis makes the extreme determinant lines
+\[W_\mathbf C=\bigwedge^{2n}V_\sigma\oplus\bigwedge^{2n}V_{\bar\sigma}\]
+of Hodge type \((n,n)\). Rosati compatibility gives \(a^*\theta=q\theta\), so \(\theta\) lies in \(V_\sigma\otimes V_{\bar\sigma}\). Its product with either extreme line vanishes for dimension reasons. This proves primitivity.
+
+The primitive Hodge-star formula gives \(*w=(-1)^nw\) for \(w\in W_\mathbf R\), and consequently \(B(w,w)=\int_A w\wedge*w>0\). This is the middle-degree Hodge--Riemann form, with the stated sign [Ballmann, Theorem~5.42 and (5.43)]. The cup product is integral on integral cohomology.
+
+Use the translation-invariant Kähler metric determined by \(\theta\). Harmonic forms are translation-invariant, so a vector \(w\) of cohomological norm one has pointwise norm \(v_\theta^{-1/2}\). Wirtinger's formula gives \(\operatorname{vol}(Y)=\deg_\theta(Y)/n!\), including for singular \(Y\) by integration on its regular locus. Therefore
+\[\left|\int_Yw\right|\leq\frac{\deg_\theta Y}{n!\sqrt{v_\theta}}.\]
+The cup-product projection onto \(W\) is the metric projection: for \(w\in W\), its metric pairing with any middle-degree class \(u\) is \(\int_Au\wedge*w=B(u,w)\). Taking the supremum over unit \(w\) proves the assertion for an effective cycle, and the triangle inequality proves it for a signed cycle.
+\end{proof}
+
+\section{Grothendieck's generic Frobenius ranks for primitive odd polarizations, after Cartier, Sun, and Karpenko}
+\label{section-grothendieck-s-generic-frobenius-ranks-f-9}
+
+\begin{lemma}[Divisor bound]
+\label{lemma-lem-divisor}
+Let \(H\) be ample and globally generated on an abelian surface, with odd \(N=h^0(H)>1\). If \(h^0(D)\ge N\) for a line bundle \(D\), then \(D\cdot H\ge2N\).
+\end{lemma}
+
+
+\begin{proof}
+Choose an effective representative of \(D\). Every effective divisor on an abelian variety is nef: a suitable translate contains no chosen curve, so its intersection with that curve is nonnegative. If \(D^2>0\), Hodge index excludes a curve orthogonal to \(D\), since such a curve would have negative square. Thus \(D\) is ample. Vanishing and Riemann--Roch give \(D^2=2h^0(D)\ge2N\), and Hodge index with \(H^2=2N\) gives the bound.
+
+If \(D^2=0\), write \(D=\sum n_iC_i\) with integral components. Nefness forces \(C_i^2=C_i\cdot C_j=0\). Adjunction gives \(p_a(C_i)=1\). An abelian variety contains no rational curve; hence the normalization of \(C_i\) has genus one, its delta invariant is zero, and \(C_i\) is smooth. After translation it is an elliptic subgroup. Different elliptic subgroup directions have positive intersection, since their addition map onto the surface is an isogeny. All components are therefore fibres of one elliptic quotient \(q:A\to E\). We have \(D=q^*D_0\) with \(D_0\) effective, and connected fibres give \(h^0(D)=h^0(D_0)=\deg D_0\). The restriction of \(H\) to a fibre is globally generated and has positive degree. It cannot have degree one, whose sole section vanishes. Thus \(H\) has degree at least two on each fibre, and \(D\cdot H\ge2\deg D_0\ge2N\).
+\end{proof}
+
+\section{Grothendieck's generic Frobenius ranks on mixed abelian surfaces}
+\label{section-grothendieck-s-generic-frobenius-ranks-o-10}
+
+\noindent
+Results library, Chapter 287. This chapter determines exact and eventual stable Frobenius ranks for ample curves on abelian surfaces of 2-rank one. Results 287.1–287.7 give sharp ranges, integral polarization roots, a specialization bound and an obstruction to the existence of an ordinary-index-zero ample class; 287.20–287.36 describe the remaining determinant-direction problem without claiming its uniform solution. The integral block arguments use the Dieudonné theory cited as Oda (1969), while the supplied proofs cite abelian-variety, genus-two monodromy and Artin–Schreier results without a complete bibliography in the package. It develops the mixed-surface part of chapter 268 and the principal-cubic constructions associated with chapters 282–286, with this specific-paper chapter retained as the canonical location for repeated statements. Its Stacks context is Crystalline Cohomology, Cohomology of Schemes, More on Groupoid Schemes and Algebraic Curves; the explicit mixed-surface ranks and variation criteria are additional results.
+
+\begin{lemma}[Positive-square ampleness on an abelian surface]
+\label{lemma-lem-ample-positive-square}
+Let \(M\) be ample on an abelian surface. A line bundle \(R\) with \(R^2>0\) and \(M\cdot R>0\) is ample. If \(N\) is also ample, then
+\[(M\cdot N)^2\ge M^2N^2.\]
+\end{lemma}
+
+
+\begin{proof}
+The abelian Riemann--Roch identities, valid for every line bundle, are
+\[\chi(R)=R^2/2,\qquad \deg\lambda_R=\chi(R)^2;\]
+the degree is zero when the polarization homomorphism is not finite [EGM, Theorem~9.11 and proof, pp.~131--133]. Since \(M\cdot R>0\), the line bundle \(R^{-1}\) has no nonzero section: a nonzero effective divisor has positive intersection with an ample class. The canonical bundle is trivial, so Serre duality gives \(h^2(R)=0\). Therefore
+\[h^0(R)=\chi(R)+h^1(R)>0.\]
+The same Riemann--Roch identities make \(\ker\lambda_R\) finite. An effective line bundle with finite polarization kernel is ample [EGM, Proposition~2.22 and proof, p.~25; Lemma~2.21, pp.~24--25]. This proves the first assertion.
+
+For the second, set \(x=M^2\), \(y=M\cdot N\), \(z=N^2\), and use additive divisor notation for \(R=xN-yM\). Then \(M\cdot R=0\) and \(R^2=x(xz-y^2)\). If \(xz-y^2>0\), Riemann--Roch and Serre duality imply
+\[h^0(R)+h^0(R^{-1})\ge\chi(R)>0.\]
+One of \(R,R^{-1}\) would have a nonzero effective divisor of intersection zero with \(M\), a contradiction. Hence \(y^2\ge xz\).
+\end{proof}
+
+\section{Primitive monodromy in Grothendieck's crystalline programme, after Cartier and Sun}
+\label{section-primitive-monodromy-in-grothendieck-s-cr-11}
+
+\begin{lemma}[Three sections and an intersection bound]
+\label{lemma-lem-divisor-2}
+Let \(H\) be ample and globally generated of type \((1,3)\) on an abelian surface. If \(h^0(D)\ge3\) for a line \(D\), then \(D\cdot H\ge6\).
+\end{lemma}
+
+
+\begin{proof}
+Choose an effective divisor for \(D\). It is nef. If \(D^2>0\), Hodge index excludes a curve orthogonal to it, since that curve would have negative square. The surface ampleness criterion makes \(D\) ample. Vanishing and Riemann--Roch give \(D^2=2h^0(D)\ge6\), and Hodge index with \(H^2=6\) gives \(D\cdot H\ge6\).
+
+If \(D^2=0\), write \(D=\sum a_iC_i\). Nefness forces every \(C_i^2\) and every \(C_i\cdot C_j\) to vanish. Adjunction gives arithmetic genus one. The normalization cannot be rational; hence every \(C_i\) is a smooth elliptic translate. Different elliptic subgroup directions have positive intersection, since their addition map is an isogeny onto the surface. All components are therefore fibres of one elliptic quotient \(\pi:A\to E'\). We have \(D=\pi^*D_0\) with \(D_0\) effective. Connected fibres give \(h^0(D)=h^0(D_0)=\deg D_0\ge3\). The restriction of \(H\) to an elliptic fibre is globally generated and of positive degree, hence has degree at least two. Therefore \(D\cdot H\ge2\deg D_0\ge6\).
+\end{proof}
+
+\section{Picard schemes, very ample surfaces and metabelian local groups After Grothendieck, Raynaud and Suzuki}
+\label{section-picard-schemes-very-ample-surfaces-and-m-12}
+
+\begin{lemma}[The surface projection inequality]
+\label{lemma-lem-surface-projection-double-point}
+Let \(X\) be a smooth projective integral surface over an algebraically
+closed field \(k\) of arbitrary characteristic, and let \(H\) be a very ample
+invertible sheaf. Put \(d=H^2\) and write \(c_2(X)=\deg c_2(T_X)\).
+Then
+\begin{equation}
+ d^2\geq 10d+5K_X\cdot H+K_X^2-c_2(X).
+\end{equation}
+More precisely, there is a finite unramified morphism
+\(f:X\to\mathbf P^4\) with \(f^*\mathcal O_{\mathbf P^4}(1)=H\) such that
+\[X\times_{\mathbf P^4}X=\Delta_X\amalg Z,\]
+where \(Z\) is a finite \(k\)-scheme, and
+\begin{equation}
+ d^2=10d+5K_X\cdot H+K_X^2-c_2(X)
+       +\operatorname{length}_k Z.
+\end{equation}
+\end{lemma}
+
+
+\noindent
+This is a special case of Lemma \ref{chow-lemma-gysin-fundamental}.
+
+\begin{proof}
+This is a form of the classical double-point formula; compare
+[CataneseOguiso2020, Section~5]. We give a proof retaining the
+scheme structure of the finite off-diagonal locus, so no assertion
+about ordinary double points or generic transversality is needed.
+
+Embed \(X\) in \(\mathbf P^r\) using \(H\). If \(r\leq4\), compose with a linear
+inclusion into \(\mathbf P^4\). In this case \(f\) is a closed immersion and
+\(Z\) is empty, and the intersection calculation below applies directly.
+Suppose therefore that \(r\geq5\). Let
+\[G=\operatorname{Gr}(r-4,r+1),\qquad \dim G=5(r-4),\]
+parametrize the projective centres \(\Lambda\simeq\mathbf P^{r-5}\).
+The union of the embedded tangent planes \(T_xX\) is a closed subset
+of \(\mathbf P^r\) of dimension at most four: it is the image of a
+projective-plane bundle over \(X\).
+Centres containing a prescribed point have codimension five in \(G\).
+It follows by incidence that the centres meeting any tangent plane
+form a proper closed subset. Its complement \(G_{\mathrm{tan}}\)
+is a nonempty open subset of \(G\).
+
+For a fixed line \(\ell\subset\mathbf P^r\), centres meeting \(\ell\)
+have dimension at most \(\dim G-4\): choose a point of \(\ell\) and
+then a centre through it. This bound includes centres containing
+the entire line. Consequently the incidence scheme
+\[I=\{(x,y,\Lambda)\in (X\times X\setminus\Delta_X)\times G:
+              \Lambda\cap\overline{xy}\ne\emptyset\}\]
+has dimension at most \(4+(\dim G-4)=\dim G\).
+There is a nonempty open \(G_{\mathrm{sec}}\subset G\) on which
+all fibres of \(I\to G\) are empty or zero-dimensional.
+Indeed, discard the closures of the images of its nondominating
+irreducible components. Every dominating component has generic
+fibre of dimension zero, so the generic fibre-dimension theorem,
+followed by a finite intersection of open subsets, gives the claim.
+This argument does not require \(I\to G\) to be proper or separable.
+
+Choose a centre in \(G_{\mathrm{tan}}\cap G_{\mathrm{sec}}\).
+It misses \(X\), so projection defines \(f:X\to\mathbf P^4\) and
+\(f^*\mathcal O(1)=H\). Avoidance of every embedded tangent plane makes
+\(df\) injective at every point. Equivalently,
+\(f^*\Omega_{\mathbf P^4}\to\Omega_X\) is surjective, and
+\(\Omega_{X/\mathbf P^4}=0\). Thus \(f\) is unramified.
+It is proper and locally quasi-finite, hence finite.
+Its diagonal in \(W=X\times_{\mathbf P^4}X\) is open by
+Lemma \ref{morphisms-lemma-diagonal-unramified-morphism}, and closed by separatedness. Hence
+\(W=\Delta_X\amalg Z\) as schemes. The chosen secant-incidence
+condition makes \(Z\) zero-dimensional. Since \(Z\) is closed in the
+proper scheme \(W\), it is finite over \(k\).
+The exact tangent sequence defines a rank-two vector bundle \(N_f\):
+\[0\longrightarrow T_X\longrightarrow f^*T_{\mathbf P^4}
+  \longrightarrow N_f\longrightarrow0.\]
+
+Consider the regular diagonal
+\(i:\mathbf P^4\hookrightarrow\mathbf P^4\times\mathbf P^4\) and its pullback
+\(j:W\hookrightarrow X\times X\) by \(u=f\times f\).
+The normal bundle of \(i\) is \(T_{\mathbf P^4}\).
+On the open-and-closed component \(\Delta_X\subset W\), the
+immersion \(j\) is the regular diagonal of \(X\), with normal bundle
+\(T_X\), and its excess quotient is \(N_f\).
+At a point of \(Z\), the four pulled-back equations of the diagonal
+of \(\mathbf P^4\) cut a zero-dimensional scheme in the regular fourfold
+\(X\times X\). They are a system of parameters in a regular local
+ring of dimension four, hence a regular sequence. The two normal
+bundles there have the same rank four; the natural conormal
+surjection is an isomorphism, so the excess quotient on \(Z\) is zero.
+The refined excess-intersection formula therefore gives
+\begin{equation}
+ i_u^![X\times X]=c_2(N_f)\cap[X]+[Z]
+       \quad\text{in }\operatorname{CH}_0(W).
+\end{equation}
+Here the first term is placed on the diagonal component, and
+\([Z]\) is the fundamental zero-cycle with its full local lengths.
+The required excess and expected-cycle identities hold over every
+field; see Lemma \ref{chow-lemma-gysin-excess}, Lemma \ref{chow-lemma-gysin-fundamental}, Lemma \ref{chow-lemma-gysin-easy}.
+
+Refined Gysin pullback commutes with proper pushforward
+Section \ref{chow-section-bivariant}. Thus the degree of the
+left side of [eq:surface-projection-gysin] is
+\[\deg i^!(f\times f)_*[X\times X].\]
+Writing \(h\) for the hyperplane class on \(\mathbf P^4\), the projection
+formula gives \(f_*[X]=d h^2\). Proper pushforward of products gives
+\[(f\times f)_*[X\times X]=d^2h_1^2h_2^2,\]
+whose pullback by the diagonal has degree \(d^2\).
+Taking degrees in [eq:surface-projection-gysin] yields
+\[d^2=\deg c_2(N_f)+\operatorname{length}_k Z.\]
+Finally,
+\[c(N_f)=\frac{(1+H)^5}{1-K_X+c_2(T_X)},\qquad
+ c_2(N_f)=10H^2+5HK_X+K_X^2-c_2(T_X).\]
+This proves [eq:surface-projection-exact], and the
+nonnegativity of the length proves
+[eq:surface-projection-inequality].
+\end{proof}
+
+\bibliography{intersection-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

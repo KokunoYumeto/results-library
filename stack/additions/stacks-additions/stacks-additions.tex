@@ -1,0 +1,427 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Stacks}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{stacks-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 8 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{accessible categories and the relative classifying topos}
+\label{section-accessible-categories-and-the-relative-c-1}
+
+\begin{proposition}[Uniqueness removes the cocycle obstruction]
+\label{proposition-geo-ka}
+Let \(\mathcal X\) be a stack for a topology in which descent is effective,
+and let \(U\to S\) be a covering. Suppose \(\xi\in\mathcal X(U)\) has trivial
+automorphism sheaf after every base change, and its two pullbacks to
+\(U\times_S U\) are locally isomorphic. Then \(\xi\) descends to \(S\), uniquely
+up to a unique isomorphism compatible with the given object on \(U\).
+In particular, an object over a finite Galois extension \(L/k\) whose Galois
+conjugates are isomorphic and whose geometric automorphism group is trivial
+has a unique effective descent to \(k\) in such a stack.
+\end{proposition}
+
+
+\noindent
+This is a special case of Lemma \ref{stacks-lemma-stack-equivalences}.
+
+\begin{proof}
+Between two locally isomorphic objects with trivial automorphism sheaves,
+there is exactly one isomorphism wherever there is one. The local
+isomorphisms between the two pullbacks of \(\xi\) therefore agree on overlaps
+and glue. On \(U\times_S U\times_S U\), the composite of two of them equals
+the third because both have the same source and target. This is a descent
+datum; effectiveness supplies the descended object. The same argument
+descends its unique compatible isomorphisms. For a finite Galois extension,
+the components of \(\operatorname{Spec}L\times_k\operatorname{Spec}L\) are
+indexed by the Galois group, so the assumed conjugacy isomorphisms are
+exactly the required local isomorphisms.
+\end{proof}
+
+\section{Grothendieck's finite-field motivic gerbe and the scope of his absolute cohomology : a proof audit of cotes 11, 12, and 15}
+\label{section-grothendieck-s-finite-field-motivic-gerb-2}
+
+\begin{proposition}[Dictionary between gerbes and groupoids]
+\label{proposition-a-dictionary}
+\noindent\textbf{Status: Proved.}
+
+Let \(\mathcal{P}\) be a \(P\)-gerbe over \(\mathbb Q\) and choose
+\(x\in\mathcal{P}(\overline{\mathbb Q})\). Its groupoid over
+\(\mathop{\mathrm{Spec}}(\overline{\mathbb Q})\times_{\mathop{\mathrm{Spec}}\mathbb Q}\mathop{\mathrm{Spec}}(\overline{\mathbb Q})\)
+is the sheaf of isomorphisms between the two pullbacks of \(x\).
+Its diagonal kernel is \(P_{\overline{\mathbb Q}}\). For each place \(v\),
+a realization functor induces a morphism of such groupoids;
+its map on kernels is \(1\to P_{\mathbb Q_\ell}\) for \(\ell\ne p\),
+\(D(\mathbb Q)\to P_{\mathbb Q_p}\) at \(p\), and \({\mathbb G_m}\to P_\mathbb R\) at infinity.
+Conversely fpqc descent for this groupoid recovers \(\mathcal{P}\).
+Changing \(x\) changes the groupoid by an isomorphism whose
+conjugacy ambiguity is exactly the change of the chosen
+identification of objects.
+\end{proposition}
+
+
+\begin{proof}
+Composition of isomorphisms supplies multiplication and the
+identity of \(x\) supplies the unit; the cocycle condition is
+associativity of composition. Restriction to the diagonal gives
+\(\mathop{\mathrm{Aut}}(x)=P_{\overline{\mathbb Q}}\). An object on an arbitrary base is
+locally an object isomorphic to a pullback of \(x\), together with
+its descent isomorphisms. Those isomorphisms are exactly a torsor
+for the groupoid satisfying its cocycle identity. This constructs
+inverse functors and proves the converse, rather than identifying
+a groupoid with its kernel alone. A tensor realization gives a
+contravariant morphism on fibre-functor gerbes. The kernel maps
+are read from weight and slope, as calculated above, so all
+morphisms in the dictionary type-check. This is the dictionary
+used in [AMilne1994, \S3, Examples 3.26--3.28] and
+[AMilne2003, \S6].
+\end{proof}
+
+\begin{theorem}[Unconditional $H$-gerbe and its automorphisms]
+\label{theorem-a-unconditional}
+\noindent\textbf{Status: Proved unconditionally as a statement about banded gerbes.}
+
+The class in Theorem~[A:class] defines an \(H\)-gerbe over
+\(\mathbb Q\) with exactly the prescribed local classes. It is unique up
+to \(H\)-equivalence. No nonzero class can be added without changing
+some local class. The group of isomorphism classes of its
+band-preserving self-equivalences is
+\[H^1(\mathbb Q,H)=\mathbb Q^\times/\mathbb Q^{\times2}\times
+  \frac{\prod_n T_n(\mathbb Q)}
+  {\{(a_n f_n(a_{n+1})^{-1})_n:(a_n)_n\in\prod_nT_n(\mathbb Q)\}},\]
+for the explicit lattice exhaustion in Theorem~[A:hasse];
+\(f_n:T_{n+1}\to T_n\) is its transition. The group of automorphisms
+of any one such equivalence is \(H(\mathbb Q)=\{\pm1\}\).
+\end{theorem}
+
+
+\begin{proof}
+Banded commutative gerbes are classified by \(H^2\); the descent
+cocycle construction of Proposition~[A:eta] realizes any such
+class. Existence and uniqueness were proved in
+Theorem~[A:class]. Twisting a band-preserving equivalence by
+an \(H\)-torsor gives every other one, with \(H(\mathbb Q)\) as its
+\(2\)-automorphism group. This is the elementary torsor form of
+the gerbe classification in [AMilne2003, \S5].
+
+The same pro-zero argument used for \(H^1(\mathbb Q,T_n)\) gives
+\(H^1(\mathbb Q,H^0)=\varprojlim{}^1 T_n(\mathbb Q)\). The displayed quotient
+is the explicit countable-system definition of that derived
+limit, and Kummer gives the other factor. Finally any rational
+point of \(H^0\) evaluates on \(m/n\) in a fixed number field
+(the stabilizer of \(m/n\) is the stabilizer of \(m\)). Its value on
+\(m\) is therefore divisible by every positive integer inside that
+number field's multiplicative group. The intersection of all
+power subgroups there is \(1\), by valuations, Dirichlet units,
+and the finite root-of-unity group. Thus \(H^0(\mathbb Q)=1\).
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
+\label{section-cohomological-dimension-picard-group-sch-3}
+
+\begin{proposition}[Under stated hypotheses: reconstruction with products]
+\label{proposition-d-alpha-products-image}
+In the setting of 29/202--204, assume in addition that \(C\) is closed
+under nonempty finite products in \(\mathcal{R}\): if \(M,N\in C_T\),
+there is an object \(M\times N\in C_T\) whose image is
+\(\varphi(M)\times\varphi(N)\). Keep full faithfulness and the margin
+hypothesis \(\varphi(M)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  e_T\).
+For every admissible sieve \(C_0\), the functor \(\alpha\) is an equivalence
+onto the full subcategory of cartesian sections \(Z\) for which every
+\(Z(M)\to s(M)\) is constant on its degree strata. This is an exact
+necessary and sufficient condition on its essential image.
+\end{proposition}
+
+
+\begin{proof}
+We first verify the elementary realization lemma. Over any object
+\(P\in\mathcal{R}_T\), realization is an equivalence between objects
+constant on degree strata over \(P\) and finite covers constant on
+degree strata over \(r(P)\). R2 lifts all clopen partitions uniquely.
+R1 realizes finite constant objects and all maps of finite sets.
+A map between finite constant objects is specified by a finite
+clopen partition and a map of finite sets on every part, so this
+also proves full faithfulness. R4 gives the covering by degree
+strata, and R3 glues these objects and morphisms when the ranks are
+unbounded. Realization commutes with pullback of such objects:
+it preserves finite disjoint sums, and it preserves pullback of a
+summand because it preserves that summand and its complement.
+
+The required condition on \(Z\) is necessary by the definition of
+subordination. Conversely, lift its values and cartesian transition
+isomorphisms uniquely to objects \(A_M\) over \(\varphi(M)\) and
+isomorphisms
+\[A_N\simeq \varphi(u)^*A_M\qquad(u:N\to M).\]
+An admissible sieve contains an object \(M\) after an étale base
+covering; we work over such a base. Since \(C_0\) is a sieve, it
+contains \(M\times M\) and \(M\times M\times M\). Its value at
+\(M\times M\) supplies an isomorphism between the two pullbacks
+of \(A_M\) to \(\varphi(M)\times\varphi(M)\). The cartesian identities
+at \(M^3\) give the cocycle identity, and the diagonal gives the identity
+condition. Epimorphisms in a multigaloisian category are effective
+descent morphisms. We therefore obtain an object \(X\) of \(\mathcal{R}_T\)
+with \(X\times\varphi(M)\simeq A_M\).
+
+For any other \(N\in C_0\), the object \(M\times N\) gives compatible
+identifications after pullback to \(\varphi(M)\times\varphi(N)\).
+This is an epimorphic cover of \(\varphi(N)\), so descent identifies
+\(X\times\varphi(N)\) with \(A_N\). Thus \(X\) belongs to the required
+source category and realizes \(Z\). A morphism of cartesian sections
+is treated by the same descent along \(\varphi(M)\to e_T\);
+compatibility at \(M^2\) is exactly its descent condition. This proves
+full faithfulness. The local objects \(X\) and their unique transition
+isomorphisms glue by the stack property of \(\mathcal{R}\), completing
+the proof over the original base.
+\end{proof}
+
+\begin{lemma}[Under stated hypotheses: finite realizations]
+\label{lemma-d-alpha-products-finite}
+With the product hypothesis of Proposition~\ref{proposition-d-alpha-products-image},
+assume that every \(s(M)\to T\) is finite and retain the generating
+and common-refinement hypotheses. Then reconstruction holds after
+the filtered colimit over admissible sieves:
+\[\mathcal{R}_S\simeq
+ \mathop{\mathrm{2\!\operatorname{colim}}}_{C_0}
+          \operatorname{Cart}(C_0,\mathcal E).\]
+\end{lemma}
+
+
+\begin{proof}
+A finite étale cover of a finite \(T\)-scheme splits after an
+étale covering of \(T\). Indeed, over a strict henselization of
+\(T\) the finite scheme is a finite disjoint union of strictly
+henselian local schemes. Every finite étale cover of each of
+these is constant; the finite collection of idempotents and
+trivializing isomorphisms descends to an étale neighborhood by
+finite presentation.
+
+Choose objects \(M_i\in C_0\) over an étale covering \(T_i\to S\),
+and refine that covering to split the finitely presented covers
+\(Z(M_i)\to s(M_i)\). Restrict to the sieve generated by these
+base-changed objects. Every value of the restricted cartesian
+section is now a pullback of a split value, hence is constant on
+degree strata. Proposition~\ref{proposition-d-alpha-products-image} supplies
+its preimage. It also gives full faithfulness after intersecting
+admissible sieves. Finally, the generating condition says exactly
+that every object of \(\mathcal{R}_S\) appears in one of the source
+subcategories. These facts prove the displayed equivalence.
+\end{proof}
+
+\begin{proposition}[Under stated hypotheses: genuine local cofiltering]
+\label{proposition-d-alpha-strict-filtering}
+Suppose that local filtering means both common refinements and the
+following parallel-arrow condition: for every pair \(u,v:N\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  M\)
+in \(C_T\), an étale covering \(T_i\to T\) and arrows \(Q_i\to N_{T_i}\)
+exist which equalize \(u\) and \(v\). Under full faithfulness, generation,
+and \(\varphi(M)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  e_T\) for every \(M\), every
+\(\varphi(M)\) is isomorphic to \(e_T\). In particular the product hypothesis
+of Proposition~\ref{proposition-d-alpha-products-image} holds, and its exact-image
+conclusion and Corollary~\ref{lemma-d-alpha-products-finite} apply.
+\end{proposition}
+
+
+\begin{proof}
+Fix \(P=\varphi(M)\) and decompose \(e_T\) into its rank strata \(e_n\)
+for \(P\to e_T\). The epimorphism hypothesis gives \(e_0=\emptyset\).
+Generation supplies, after an étale base covering, an object \(N\)
+such that \(P\times\varphi(N)\to\varphi(N)\) is constant on every
+degree stratum. On its stratum of degree one choose the unique
+section; on every stratum of degree \(n\geq2\) choose two distinct
+constant sections. The rank strata form an effective covering by
+R3--R4, so these sections glue to two maps
+\(a,b:\varphi(N)\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  P\) with equalizer
+\[\operatorname{Eq}(a,b)=\varphi(N)\times e_1.\]
+Full faithfulness lifts \(a,b\) to parallel arrows of \(C\). The assumed
+local equalization gives objects \(Q_i\) whose maps to \(\varphi(N)\)
+factor through this equalizer. Hence each map
+\(\varphi(Q_i)\to e_{T_i}\) factors through \((e_1)_{T_i}\).
+It is an epimorphism, so \((e_1)_{T_i}=e_{T_i}\). Descent of this
+equality gives \(e_1=e_T\). Thus \(P\to e_T\) has rank one and is
+an isomorphism.
+
+All images of objects of \(C_T\) are therefore terminal; full
+faithfulness makes every map between two such objects unique.
+Whenever this fibre is nonempty, any one of its objects represents
+the product of any nonempty finite family of its images. This is
+exactly the additional hypothesis in the cited reconstruction
+proposition. The assertion is local on the base, as required.
+\end{proof}
+
+\begin{proposition}[A precise form of the unwritten Proposition 5]
+\label{proposition-d-prop5}
+Let \(B\to S\) be quasi-compact and quasi-separated. Let \(I\) be a
+filtered index category and let \((Z_i,G_i)\) be an inverse system of
+schemes with admissible actions of finite groups. Suppose that
+\(Z_i\to B\) is finite, \(Z_i/G_i=B\), and each transition is equivariant
+for a surjection \(G_j\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  G_i\), with
+\[Z_i\simeq Z_j/\ker(G_j\to G_i).\]
+Over an étale \(T\to S\), let \(\mathcal{R}_i(T)\) consist of the
+\(G_i\)-equivariant finite étale covers of \(Z_i\times_ST\)
+which become piecewise constant after an étale covering of \(T\).
+Then the étale stackification of
+\(T\mapsto\mathop{\mathrm{2\!\operatorname{colim}}}_i\mathcal{R}_i(T)\),
+with realization induced by quotient by \(G_i\), is a ramification datum
+satisfying R1--R4. Transition functors are fully faithful and exact.
+If the original datum is generated étale locally by the corresponding
+global Galois objects, this construction reconstructs it.
+\end{proposition}
+
+
+\begin{proof}
+For a transition, put \(H=\ker(G_j\to G_i)\). An object \(W_i\to Z_i\)
+pulls back to \(W_j=W_i\times_{Z_i}Z_j\). Since finite-group
+quotients commute with flat base change and \(W_i\to Z_i\) is
+étale, \(W_j/H=W_i\). An equivariant map between two such pullbacks
+descends uniquely to the \(H\)-quotients. This proves full faithfulness.
+Finite limits, finite sums and finite equivalence-relation quotients
+of equivariant finite étale covers commute with pullback, proving
+exactness. Iterated quotient also gives
+\(W_j/G_j=W_i/G_i\), so realizations agree.
+
+At one level, this is the construction of 29/196, Proposition 4.
+Here are direct checks of its axioms. Finite sums and quotient by an
+equivalence relation commute with the final group quotient, giving R1.
+An invariant clopen part of \(W_i\) is exactly the inverse image of a
+clopen part of \(W_i/G_i\); this gives R2. Covers by such parts have
+effective descent for finite étale covers, giving R3. Ranks of
+finite étale covers are locally constant, and their rank strata
+cover; hence R4. The condition of being piecewise constant after
+an étale base covering is stable under the operations just used
+and under descent.
+
+Finite diagrams in a filtered colimit occur at a common level, so
+R1, R2 and the finite categorical axioms pass to the colimit.
+For R3, work over an affine étale base \(T\). Every realization is
+finite over the quasi-compact scheme \(B_T\), so any cover of it by
+clopen parts has a finite subcover. The finitely many objects, maps
+and descent identities then occur at one common index. Effectiveness
+at that index proves the claim. The same quasi-compactness bounds
+the finitely many ranks needed for R4. Finally étale stackification
+glues the constructions; realizations glue as finite \(B_T\)-schemes,
+for which effective étale descent holds. This verifies all four
+axioms for the resulting datum.
+
+For reconstruction, every object of the original datum belongs,
+étale locally on the base, to the subcategory locally subordinate
+to one of the stated Galois objects. The equivariant description of
+that subcategory on 29/195 is precisely \(\mathcal{R}_i\). Its proof
+is ordinary descent of an object made piecewise constant by the
+Galois object, together with R1--R4: clopen partitions lift uniquely by R2,
+finite constant objects lift by R1, and R3 glues their degree strata. The fully faithful local equivalences
+therefore glue. Without this local generation assumption one only
+obtains the generated subdatum, exactly as the warning after
+``Prop. 5'' on 29/197 says.
+\end{proof}
+
+\begin{proposition}[The general construction with clopen descent]
+\label{proposition-d-prop5-completion}
+For an arbitrary inverse system of admissible finite-group actions
+\((Z_i,G_i)\) with common quotient \(B\), surjective group transitions,
+and \(Z_i=Z_j/\ker(G_j\to G_i)\), the following construction always
+produces a ramification datum satisfying R1--R4. Start with the
+finite-level categories of equivariant finite étale covers which
+are locally piecewise constant as in Proposition~\ref{proposition-d-prop5}.
+First complete their filtered union for descent under arbitrary
+covers by clopen subsets of \(B_T\), and then for étale descent
+in \(T\to S\) (equivalently, use the topology generated by both
+kinds of covers). Realization is defined by gluing the finite-level
+quotient schemes.
+
+This is universal among ramification data receiving compatible
+exact functors from the finite-level categories and preserving
+their realizations. The ordinary étale stackified filtered union
+embeds fully faithfully into this completion. It need not be
+essentially surjective, by Example~[D:prop5-counterexample].
+The completion is not asserted to preserve the additional global
+bounded-rank condition preceding Proposition 5 in the manuscript.
+\end{proposition}
+
+
+\begin{proof}
+We give the descent argument, including the point that replaces
+quasi-compactness. At a fixed finite level an object is represented
+by a \(G_i\)-equivariant finite étale map \(W_i\to Z_i\), and its
+realization is \(W_i/G_i\). The structural map
+\[q:W_i/G_i\longrightarrow Z_i/G_i=B\]
+is open and closed and has finite geometric fibres. To see the
+first assertion, pull an open or closed subset of \(W_i/G_i\) back
+to \(W_i\), take its image under the finite étale map to \(Z_i\),
+and then take the finite-group quotient. Finite étale maps are
+open and closed; the quotient topology and saturation by the finite
+group preserve both properties. For a geometric point of \(B\),
+the points above it in \(Z_i\) form a single finite orbit. Every
+orbit above it in \(W_i\) meets the finite fibre over any one of
+these points, proving finiteness. We do not assume that \(q\) is a
+finite morphism for arbitrary rings.
+
+Descent for clopen base covers is ordinary stackification on the
+site of clopen subsets of \(B_T\). It glues the quotient realizations
+as schemes along open-and-closed pieces. Finite diagrams and their
+identities can be put at one common index after refining such a
+cover. Thus finite limits, sums, equivalence-relation quotients,
+and their exactness properties are inherited from the finite-level
+categories. This proves the multigaloisian finite categorical axioms
+and R1. Clopen parts of a realization lift uniquely at each level,
+by the invariant-clopen description. They glue uniquely, giving R2.
+
+For R3, it suffices locally on a clopen base cover to start with an
+object having a fixed-level realization \(W\). Suppose its clopen
+subobjects have realizations \(V_\alpha\) covering \(W\). For each
+geometric point \(b\) of \(B_T\), finitely many of the \(V_\alpha\),
+say those indexed by a finite set \(J\), cover \(q^{-1}(b)\). The set
+\[B_J=B_T\setminus q\left(W\setminus\bigcup_{\alpha\in J}
+ V_\alpha\right)\]
+is a clopen neighborhood of \(b\). The \(B_J\) cover \(B_T\). Over each
+one only finitely many pieces are needed, so the objects, maps and
+cocycle identities involved in descent occur at a common finite
+index after a further clopen refinement. Finite clopen descent
+there is effective: one refines a finite clopen cover to a finite
+disjoint partition and glues the finite étale covers and actions.
+The imposed clopen descent then glues these local solutions.
+This proves R3 for arbitrary, possibly infinite, clopen coverings
+of arbitrary objects, not merely of the final object. Rank strata
+and their covering property are checked at each finite level and
+are local for these covers, proving R4. For completeness, the
+finite-degree axiom is also inherited: a connected target has
+connected realization by R2, so exactly one of these clopen rank
+strata is nonempty. Its finite rank bounds the number of disjoint
+sections after every base change, which is G5. Thus the resulting
+fibres are multigaloisian, not merely categories with finite exact
+operations. Étale stackification in
+\(T\) preserves these verifications and glues the scheme realizations.
+
+Maps between two fixed-level objects are already sheaves for clopen
+covers. Any map that appears only after a later index descends
+uniquely by the full faithfulness proved in Proposition~\ref{proposition-d-prop5}.
+Consequently the original union embeds fully faithfully. Finally,
+in any receiving ramification datum, R2 uniquely lifts the clopen
+base pieces and R3 glues their objects and morphisms; its étale
+stack condition supplies the remaining gluing. These operations
+force the extension functor and all its compatibilities uniquely.
+This proves the universal property.
+\end{proof}
+
+\bibliography{stacks-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

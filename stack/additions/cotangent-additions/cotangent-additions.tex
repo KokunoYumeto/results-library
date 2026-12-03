@@ -1,0 +1,176 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to The Cotangent Complex}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{cotangent-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Research on Grothendieck's Descentes Cotes 126–133}
+\label{section-research-on-grothendieck-s-descentes-cot-1}
+
+\begin{theorem}[Construction of the manuscript's complex]
+\label{theorem-b-delta}
+For a commutative finite locally free group scheme \(G\) over a scheme
+\(S\), there is a contravariant perfect complex \(\Delta_S(G)\) of Tor
+amplitude \([0,1]\), compatible with arbitrary base change, and a
+functorial distinguished triangle
+\begin{equation}
+ \ell_G[-1]\longrightarrow\Delta_S(G)
+ \longrightarrow\ell_{G^D}^{\vee}\longrightarrow\ell_G.
+\end{equation}
+In particular it exists on every base on which \(p\) is locally
+nilpotent, as asked on cote 129, scan 94.
+\end{theorem}
+
+
+\begin{proof}
+Raynaud's embedding theorem gives, Zariski locally on \(S\), an exact
+sequence of fppf sheaves represented by group schemes
+\[0\longrightarrow G\longrightarrow A\xrightarrow{q}B\longrightarrow0\]
+with \(A,B\) abelian schemes and \(q\) an isogeny. We use the exact
+statement in [B:ALB, Theorem 4.65], which cites BBM, Theorem
+3.1.1. Define on such an open set
+\begin{equation}
+ C(A,q)=
+ [H^1_{\mathrm{dR}}(B/S)\xrightarrow{q^*}
+  H^1_{\mathrm{dR}}(A/S)]
+ \quad\text{in degrees }0,1.
+\end{equation}
+Both terms are vector bundles commuting with arbitrary base change,
+and their Hodge sequences are functorial exact sequences
+\(0\to\omega_A\to H^1_{\mathrm{dR}}(A/S)\to
+\operatorname{Lie}(A^D)\to0\).
+These standard abelian-scheme facts are recalled, with the BBM
+reference, in [B:ALB, Proposition 4.57].
+Consequently there is a termwise exact sequence of complexes
+\[0\to[\omega_B\to\omega_A]\to C(A,q)
+ \to[\operatorname{Lie}(B^D)\to\operatorname{Lie}(A^D)]\to0,\]
+all written in degrees \(0,1\).
+
+The square defining \(G\) as the inverse image of the identity of \(B\)
+is Tor independent because \(q\) is finite flat. Cotangent-complex
+base change and transitivity therefore identify
+\(\ell_G\) with \([\omega_B\to\omega_A]\) in degrees \(-1,0\).
+Dualizing the isogeny gives
+\(0\to G^D\to B^D\to A^D\to0\); the same argument, followed by
+duality of perfect complexes, identifies the rightmost complex
+with \(\ell_{G^D}^{\vee}\) (with the usual sign in the dual
+differential). The short exact sequence yields
+[B:Delta-triangle] locally.
+
+We give the descent argument, since merely choosing an abelian
+embedding would not define a global object. A morphism between
+two such presentations which induces the identity on \(G\) gives,
+by pullback of de Rham cohomology, a map between their complexes
+in the reverse direction. The preceding cotangent identifications
+are natural for this map and identify both outer terms of the
+triangle with the identity. Hence the map of the middle complexes
+is a quasi-isomorphism. Two presentations have a common refinement:
+embed \(G\) diagonally in \(A_1\times A_2\) and take its abelian
+quotient. Its projections give morphisms to both presentations.
+Products of any finite list give these refinements associatively,
+and the projection maps strictly commute.
+
+Here is an explicit way to retain all descent coherence. Choose
+an open cover \(U_i\) with presentations. On an intersection
+\(U_{i_0}\cap\cdots\cap U_{i_r}\) use the product presentation
+\(G\hookrightarrow\prod_j A_{i_j}\) and its complex. For an
+inclusion of lists use the pullback map induced by the projection
+of products. These maps are quasi-isomorphisms by the preceding
+paragraph, and their compositions agree, so they form a derived
+\v{C}ech descent datum. Totalizing its \v{C}ech complex, with derived
+extension from the intersections, produces a complex on \(S\).
+Its restriction to \(U_i\) is quasi-isomorphic to \(C(A_i,q_i)\):
+adjoining the index \(i\) gives the usual extra-index contraction
+of the augmented \v{C}ech diagram, and every comparison involved
+is a quasi-isomorphism. Thus this totalization is locally a
+two-term vector-bundle complex, proving perfection and the stated
+Tor amplitude. Applying the identical construction to the short
+exact sequence of complexes glues the distinguished triangle.
+Refining a cover or adding another set of presentations gives
+the same comparison by products and the same contraction;
+therefore it does not change the resulting object or triangle.
+
+For completeness, a homomorphism \(f:G\to H\) also gives the
+contravariant map asserted in the theorem. If \(G\hookrightarrow A\)
+and \(H\hookrightarrow C\) are presentations, replace the first
+embedding by its graph \(G\hookrightarrow A\times C\) using \(f\).
+Projection to \(C\) extends \(f\) and induces a map of quotients, hence
+a chain map \(C(C,C/H)\to C(A\times C,(A\times C)/G)\).
+Projection to \(A\) identifies the latter complex with the one for
+\(G\). This defines \(\Delta(H)\to\Delta(G)\).
+Two extensions of \(f\) between fixed presentations differ by a map
+\(A\to C\) vanishing on \(G\); it factors uniquely through \(B=A/G\).
+Pullback by that factor is the chain homotopy between the two
+maps of two-term de Rham complexes. Products compare arbitrary
+choices, and products of three presentations prove compatibility
+with composition. The same products used in the \v{C}ech
+construction give its higher coherence. All formulas commute
+with arbitrary base change, since abelian quotients, the
+cotangent complexes in question, and \(H^1_{\mathrm{dR}}\) do.
+This completes the construction and all its comparisons.
+\end{proof}
+
+\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
+\label{section-inertia-characters-frobenius-ranks-good--2}
+
+\begin{theorem}
+\label{theorem-thm-de-coherent-obstruction}
+For every pair \((d,p)\) outside the general-linear split list, the explicitly defined smooth projective threefold \(S=Y/\Gamma\) above carries a rank-\(d\) \'etale \(\mathbf F_p\)-local system with full monodromy \(\Gamma=\operatorname{GL}_d(\mathbf F_p)\) whose coherent co-Lie class \(\xi\) is nonzero. In the split cases this class vanishes on every base. Full monodromy alone does not imply nonvanishing, even on smooth projective bases.
+\end{theorem}
+
+
+\begin{proof}
+The quotient is a smooth projective \(k\)-scheme and \(Y\to S\) is a connected finite \emph{étale} \(\Gamma\)-torsor. In particular the corresponding monodromy map \(\pi_1^{\text{ét}}(S)\to\Gamma\) is surjective. Let \(M=Y\times^\Gamma V\) and \(E=M\otimes_{\mathbf F_p}\mathcal O_S\). The co-Lie complex of \(D(M)\) is
+\[\ell_{D(M)/S}\simeq M\otimes^{\mathbf L}_{\mathbb Z}\mathcal O_S,\]
+as in [BerghRydh2019, Proposition~B.4]; its \(k\)-invariant is the image of \(\kappa\). The coherent Cartan--Leray spectral sequence is
+\[H^a\bigl(\Gamma,H^b(Y,\mathcal O_Y)\otimes_k\operatorname{End}_k(V\otimes k)\bigr)
+       \Longrightarrow H^{a+b}(S,\operatorname{End}(E)).\]
+Since \(H^0(Y,\mathcal O_Y)=k\) and \(H^1(Y,\mathcal O_Y)=0\), its edge map in degree two is injective. Extension of scalars from \(\mathbf F_p\) to \(k\) also preserves group cohomology and nonzero classes. Lemma~[lem:DE-kappa] therefore gives
+\[\xi\ne0\quad\text{for every nonsplit pair }(d,p).\]
+This answers the existential question with explicit equations and a proof of survival of the class. In the split cases the universal class is zero and hence \(\xi=0\) on every base. The last assertion follows from the curve construction below.
+\end{proof}
+
+\section{Congruence sections and non-split co-Lie complexes}
+\label{section-congruence-sections-and-non-split-co-lie-3}
+
+\noindent
+Results library, Chapter 257. This chapter connects lifts of finite-group representations modulo p squared with the splitting of co-Lie complexes of groups of multiplicative type. The classification in 257.2 yields the minimal ranks in 257.4, and 257.1 realizes nonzero obstruction classes on smooth projective surfaces through the free complete intersections of 257.13. Its background is the Godeaux–Serre construction and group-cohomological descent; the package does not provide complete publication dates, while the descent comparison is available in Stacks Tag 09Z2. The chapter extends The Cotangent Complex, Groupoid Schemes and Étale Cohomology in the Stacks project and is continued by chapter 311. Chapter 256 is its empty companion entry.
+
+\begin{lemma}
+\label{lemma-thm-minrank}
+Here \(p\) is a prime, \(\Gamma\) is a finite group, \(V\) is a finite-dimensional \(\mathbf F_p\)-representation, and for its associated étale locally constant sheaf \(M\) on \(S\), \(D(M)\) is the finite group scheme of multiplicative type with character sheaf \(M\), \(\ell_{D(M)/S}\) is its co-Lie complex, and \(E=M\otimes_{\mathbf F_p}\mathcal O_S\). Let \(r(p)\) be the smallest rank of an étale locally constant \(\mathbf F_p\)-sheaf \(M\) on some smooth connected projective scheme over an algebraically closed field of characteristic \(p\) for which \(\ell_{D(M)/S}\) does not split as \(E[1]\oplus E\). Then
+\[r(p)=\begin{cases}4,&p=2,\\3,&p=3,\\2,&p\geq5.\end{cases}\]
+Each minimum is attained on a smooth connected projective surface with full monodromy \(\mathop{\mathrm{GL}}_{r(p)}(\mathbf F_p)\). If \(\operatorname{rank}M<r(p)\), the co-Lie complex splits on every scheme \(S\) of characteristic \(p\), without a finiteness, smoothness, or connectedness assumption. The splitting need not be canonical.
+\end{lemma}
+
+
+\begin{proof}
+If \(d<r(p)\), Theorem~[thm:sections] provides a section of \(\mathop{\mathrm{GL}}_d(\mathbb Z/p^2)\to\mathop{\mathrm{GL}}_d(\mathbb F_p)\). The frame torsor of any rank-\(d\) locally constant sheaf can be extended along this section, giving a locally constant free \(\mathbb Z/p^2\)-sheaf lifting it. Lemma~[lem:lift], applied to this lifting and then to its associated sheaves, makes the connecting class of the co-Lie complex vanish. This works on an arbitrary base scheme. At rank \(r(p)\) the tautological representation of \(\mathop{\mathrm{GL}}_{r(p)}(\mathbb F_p)\) does not lift by the same classification. Theorem~[thm:surface] realizes its nonzero class on a smooth projective surface, with full monodromy. These two implications give the asserted minimum in every characteristic.
+\end{proof}
+
+\bibliography{cotangent-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

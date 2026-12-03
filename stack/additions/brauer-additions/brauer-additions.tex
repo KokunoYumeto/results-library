@@ -1,0 +1,559 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Brauer Groups}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{brauer-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 9 of them, from 6 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Thakur's descent bound and Grothendieck's finite-field realization question An abelian threefold, Kummer surfaces, and cubic fourfolds}
+\label{section-thakur-s-descent-bound-and-grothendieck--1}
+
+\begin{lemma}
+\label{lemma-lem-torsion}
+If \(L\) is a subfield of \(D\) containing \(K\), then \([L:K]\) is
+\(1\) or \(3\), and the only roots of unity in \(L\) are \(1\) and \(-1\).
+\end{lemma}
+
+
+\noindent
+This is a special case of Lemma \ref{brauer-lemma-maximal-subfield}.
+
+\begin{proof}
+Every subfield of a central division algebra is contained in a
+maximal subfield. A maximal subfield of an algebra of degree three
+has degree three over the center; see
+Lemma \ref{brauer-lemma-maximal-subfield}. Hence \([L:\mathbf Q]\) is \(2\)
+or \(6\). If a primitive \(r\)th root of unity belongs to \(L\), then
+\(\varphi(r)\) divides \(6\). The possible orders are
+\[1,2,3,4,6,7,9,14,18.\]
+Orders divisible by \(3\) or \(4\) would give the quadratic subfield
+\(\mathbf Q(\sqrt{-3})\) or \(\mathbf Q(i)\). Its compositum with \(K\) would have
+degree four over \(\mathbf Q\), impossible inside a field of degree two or
+six. For order \(7\) or \(14\), the field would be \(\mathbf Q(\zeta_7)\).
+Its unique quadratic subfield is \(\mathbf Q(\sqrt{-7})\): indeed
+\(u=\zeta_7+\zeta_7^2+\zeta_7^4\) satisfies \(u^2+u+2=0\),
+and the cyclic group \((\mathbf Z/7\mathbf Z)^\times\) has one subgroup of
+index two. This also excludes \(K\subset\mathbf Q(\zeta_7)\).
+Only orders \(1\) and \(2\) remain.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-lem-local}
+Let \(D_2\) be a central division algebra of degree three over
+\(\mathbf Q_2\). If \(x\in D_2\) and \(x^3=c^3\) for some nonzero
+\(c\in\mathbf Q_2\), then \(x=c\).
+\end{lemma}
+
+
+\noindent
+This is a special case of Lemma \ref{brauer-lemma-maximal-subfield}.
+
+\begin{proof}
+Because \(c\) is central,
+\[(x-c)(x^2+cx+c^2)=0.\]
+If \(x\ne c\), the absence of zero divisors gives
+\((x/c)^2+x/c+1=0\). The polynomial \(T^2+T+1\) is irreducible
+over \(\mathbf Q_2\), since its reduction is irreducible over \(\mathbf F_2\).
+It would define a quadratic subfield of \(D_2\), which is impossible
+by the maximal-subfield degree formula just used.
+\end{proof}
+
+\section{Research on Grothendieck's Descentes Cotes 126–133}
+\label{section-research-on-grothendieck-s-descentes-cot-2}
+
+\begin{theorem}[Under stated hypotheses: actual central division factors]
+\label{theorem-c-henselian-central-simple-algorithms}
+Let \(F\) have the effective valued-field data of
+Lemma~[C:henselian-projective-decisions].
+For every explicitly supplied finite central simple \(F\)-algebra
+\(A\), there are ordinary algorithms computing its index and
+an actual isomorphism \(A\simeq M_r(D)\), including the
+multiplication table of the central division algebra \(D\),
+all matrix units and primitive idempotents.
+There is no prime-to-characteristic restriction.
+If factorization over all finite towers over \(F\) is also supplied,
+reduced norms and reduced characteristic polynomials are computable.
+\end{theorem}
+
+
+\begin{proof}
+Put \(\dim_F A=n^2\). For \(1\le j\le n\), form the closed
+subscheme \(X_j\) of \(\operatorname{Gr}_{nj}(A)\) consisting
+of the \(nj\)-dimensional left ideals.
+This is an explicit projective scheme. In Pluecker coordinates
+\(w\in\bigwedge^{nj}A\) use the usual Grassmannian equations
+and, for every basis element \(b\) of \(A\) and every basis
+\((nj-1)\)-covector \(\xi\), impose
+\[L_b(\iota_\xi w)\wedge w=0.             \qquad(\text{C.3.HP4})\]
+For a decomposable nonzero \(w\) the contractions span its
+subspace, so these equations express precisely left stability.
+
+The scheme \(X_j\) is smooth. Indeed after a finite separable
+splitting extension it is the ordinary Grassmannian
+\(\operatorname{Gr}_j(F^n)\): for \(A=M_n\), a stable direct
+summand is \(F^n\otimes W\), with \(W\) a rank-\(j\) direct summand
+of the row module. Matrix idempotents and matrix units give
+this correspondence over every algebra over the splitting field,
+so this is an identification of schemes, not only of field points.
+Grassmannian graph charts are affine spaces; smoothness descends
+along the splitting field extension.
+Apply Lemma~[C:henselian-projective-decisions] to every \(X_j\).
+
+If \(A\simeq M_r(D)\) with \(\dim_FD=d^2\) and \(n=rd\),
+every left ideal has \(F\)-dimension a multiple of \(nd\),
+and all multiples \(nd,2nd,\ldots,n^2\) occur.
+This follows directly by viewing left ideals as sums of
+simple column modules, each of dimension \(rd^2=nd\).
+Consequently
+\[d=\min\{j\ge1:X_j(F)\ne\emptyset\}.          \qquad(\text{C.3.HP5})\]
+This computes the index without a period--index theorem.
+
+Enumerate \(e\in A\) until \(e^2=e\) and
+\(\dim_F Ae=nd\); both tests are finite linear algebra.
+A primitive matrix idempotent supplies such an \(e\), so the
+search terminates. Then \(D=eAe\) is a division algebra, with
+its actual multiplication table read from a computed basis.
+Put \(r=n/d\). Enumerate finite lists \(u_{ij}\in A\) with
+\(u_{11}=e\), \(u_{ij}u_{kl}=\delta_{jk}u_{il}\) and
+\(\sum_i u_{ii}=1\). Such matrix units exist by the matrix
+decomposition. They give the mutually inverse maps
+\[A\longrightarrow M_r(D),\quad
+ a\longmapsto(u_{1i}au_{j1})_{ij},\qquad
+ (d_{ij})\longmapsto\sum_{i,j}u_{i1}d_{ij}u_{1j}.\]
+All searches use exact arithmetic and a proved existing witness.
+
+For reduced norms, enumerate finite separable tower fields and
+actual matrix-algebra splitting isomorphisms. A finite separable
+splitting field exists for every central simple algebra
+Proposition \ref{brauer-proposition-separable-splitting-field}.
+The determinant and characteristic polynomial in such a splitting
+lie in \(F\) by invariance under inner conjugation and separable
+descent. Their ground-field coordinates are read from the tower
+basis, exactly as in
+Theorem~\ref{theorem-c-global-function-central-simple-algorithms}.
+The supplied factorization verifies all field candidates.
+This proves the final assertion, including wild degrees.
+\end{proof}
+
+\begin{lemma}[Central division and hermitian arithmetic]
+\label{lemma-c-greenberg-valued-algebra-decisions}
+Let \(F\) satisfy Lemma~[C:Greenberg-congruence-decisions].
+Every explicit finite central simple \(F\)-algebra has computable
+index, actual central division factor, matrix units and an explicit
+matrix-algebra isomorphism. If effective data satisfying that lemma
+are supplied uniformly for every valid finite tower field over \(F\), their validity
+and factorization are decidable, and reduced norms and reduced
+characteristic polynomials are computable.
+
+If \(\operatorname{char}F\ne2\), let \(D\) be an explicit finite-dimensional
+division algebra with center \(L\) and an explicit \(F\)-linear involution
+\(\sigma\) such that \(L^\sigma=F\). For either sign, isometry of
+nonsingular hermitian forms over \((D,\sigma)\) is decidable, and
+positive decisions construct actual isometries. The literal
+least-Gram and least-pair coordinates, group operations and actual
+representatives of Theorem~[C:henselian-hermitian-isometry]
+are therefore available under these hypotheses as well.
+\end{lemma}
+
+
+\begin{proof}
+We check exactly which parts of the earlier constructions are used.
+For a central simple algebra \(A\) of dimension \(n^2\), the closed
+left-ideal scheme \(X_j\subseteq\operatorname{Gr}_{nj}(A)\) is given
+by (C.3.HP4). Those homogeneous equations require only finite
+linear algebra in the supplied multiplication table. It is projective,
+so Lemma~[C:Greenberg-congruence-decisions] decides each
+\(X_j(F)\ne\emptyset\). The elementary left-ideal dimension
+calculation in the proof of
+Theorem~\ref{theorem-c-henselian-central-simple-algorithms} identifies
+the least such \(j\) with the index \(d\).
+The same proof then enumerates an idempotent with
+\(\dim_F Ae=nd\) and a complete set of matrix units.
+These are exact finite identities with guaranteed witnesses;
+they need neither finite residue nor a completion argument.
+The resulting corner \(eAe\) and the displayed mutually inverse
+matrix maps are the actual asserted division factor and isomorphism.
+With the additional uniform tower data, apply the factorization clause
+of the lemma successively to decide validity of every tower stage.
+The data for a new stage are requested only after its defining
+polynomial has passed the preceding stage's irreducibility test.
+The finite separable splitting-field search in that earlier proof
+then computes reduced determinants and characteristic polynomials.
+
+For hermitian forms of common positive \(D\)-rank \(n\), form
+\(b=h\perp(-g)\) and the closed projective scheme of right
+\(D\)-stable, totally isotropic subspaces of \(D^{2n}\) of half its
+\(F\)-dimension. Its equations are (C.3.HP4) and (C.3.HP6).
+The checked algebraic argument (C.3.HP7), using \(2\ne0\) and
+hermitian Witt cancellation, says exactly that this scheme has
+an \(F\)-point if and only if \(h\) and \(g\) are isometric.
+Lemma~[C:Greenberg-congruence-decisions] decides that point
+question for the actual projective scheme; no smoothness assertion
+or residue-field classification is required.
+Unequal ranks give a negative answer and common rank zero the
+unique zero-space isometry. For a positive answer the exact
+matrix enumeration of the earlier proof constructs an isometry.
+Finally, the least-code tests search only the finite set of smaller
+codes and use this terminating isometry decision. Cancellation
+turns equality of two Gram pairs into isometry of their cross sums.
+Thus the same literal coordinate and operation algorithms terminate.
+All finite-residue decisions in the earlier arguments have now been
+replaced explicitly by the lemma; the earlier finite-residue
+hypothesis is not asserted for the present fields.
+\end{proof}
+
+\begin{theorem}[Splitting, division factors, and reduced norms]
+\label{theorem-c-global-function-central-simple-algorithms}
+\emph{In its source, before it:} The use of global arithmetic in this subsection is limited to the Albert--Brauer--Hasse--Noether theorem and equality of period and index over global fields, in their full characteristic-positive versions.
+
+Let \(K\) be as in
+Lemma~[C:global-function-field-arithmetic] and let \(A\)
+be a finite-dimensional central simple \(K\)-algebra given by
+structure constants. There are ordinary algorithms which
+decide whether \(A\) is split, compute its index, construct
+an actual division algebra \(D\) and an explicit isomorphism
+\[A\cong M_r(D),\]
+and compute reduced norms. They also construct matrix units
+and primitive idempotents. The result includes degrees
+divisible by \(\operatorname{char}K\) and applies uniformly
+over every further finite tower.
+\end{theorem}
+
+
+\begin{proof}
+Write \(\dim_K A=n^2\). We first decide splitting by two
+complementary searches.
+
+\emph{A projective splitting variety.}
+On the Grassmannian of \(n\)-dimensional subspaces of the
+\(n^2\)-dimensional vector space \(A\), impose stability under
+left multiplication by every element of a fixed basis of
+\(A\). This is a projective variety \(X_A\) defined by an
+effectively computed finite system of homogeneous equations.
+One explicit construction uses the Plücker coordinates of
+\(w\in\bigwedge^n A\). Impose the usual Plücker equations.
+For each basis left multiplication \(L_b\) and each basis
+\((n-1)\)-fold contraction \(\iota_\xi\), also impose
+\[L_b(\iota_\xi w)\wedge w=0.       \qquad(\text{C.3.GA1})\]
+These are homogeneous quadratic equations, computable from
+the structure constants. For a nonzero decomposable \(w\),
+its contractions span its associated subspace \(W\), and
+\(z\wedge w=0\) is equivalent to \(z\in W\). Thus (C.3.GA1)
+is exactly left stability, in every characteristic.
+
+For any field extension \(L/K\), the points of \(X_A(L)\)
+are exactly the \(n\)-dimensional left ideals of \(A_L\).
+If \(A_L\cong M_s(D_L)\) with
+\(\dim_LD_L=d^2\), then \(n=sd\) and every nonzero left ideal
+has dimension a positive multiple of \(sd^2=nd\).
+The simple left module has precisely that dimension.
+It follows that
+\[X_A(L)\ne\emptyset
+               \quad\Longleftrightarrow\quad A_L\text{ is split}.
+                                                               \qquad(\text{C.3.GA2})\]
+These module facts follow directly from matrix-algebra
+Morita equivalence; see
+[C-StacksGlobalFunctionArithmetic, Lemma 11.4.6].
+
+\emph{Positive and negative searches.}
+The positive search enumerates finite matrices over \(K\)
+and stops when it finds a unital algebra isomorphism
+\(A\to M_n(K)\). All multiplication and invertibility
+conditions are finite equality and linear-algebra tests.
+This search terminates exactly when \(A\) is split.
+
+The negative search enumerates all place certificates of
+Lemma~[C:global-function-field-arithmetic] and all
+positive integers \(N\). For each place, multiply each
+homogeneous defining equation of \(X_A\) by a suitable power
+of its named uniformizer so that all coefficients are
+integral. Their reductions modulo \(U^N\) are computable.
+Exhaust all coordinate vectors over the finite ring
+\(\kappa_v[U]/(U^N)\) with at least one unit coordinate.
+If none satisfies the equations, stop and declare \(A\)
+nonsplit. Such a verdict is sound: a point over \(K\) would
+give a point over \(K_v\), and a homogeneous vector representing
+the latter can be scaled to integral coordinates with a
+unit coordinate, giving a solution at every finite level.
+
+Conversely, if \(X_A(K_v)=\emptyset\), some finite level
+has no such vector. Indeed, otherwise the finite nonempty
+sets of solution vectors at levels \(N\) form a finitely
+branching tree under reduction, with a vertex at every
+depth. An infinite path yields a compatible vector in
+\(\kappa_v[[U]]\) with a unit coordinate, solving all the
+equations by separatedness. It would be a point of
+\(X_A(K_v)\), a contradiction.
+
+If \(A\) is nonsplit, the injectivity part of the
+Albert--Brauer--Hasse--Noether theorem gives a place \(v\)
+where \(A_{K_v}\) is nonsplit. Hence (C.3.GA2) and the last
+paragraph guarantee a terminating negative search.
+We use the theorem for all global fields, including
+positive characteristic, as stated and proved in
+[C-PoonenRationalPoints2017, Theorem 1.5.36(i), pp.\ 25--26];
+see also [C-HurlimannABHN1992, Section 2].
+Dovetailing the positive and negative searches therefore
+decides splitting. No uniform bound on bad places or
+congruence precision is needed.
+
+\emph{Index and an actual division algebra.}
+The period of a central simple algebra of degree \(n\)
+divides \(n\). Apply the splitting decision to tensor powers
+\(A^{\otimes j}\), \(1\leq j\leq n\), and take the least
+split exponent \(d\). This is the period; it equals the
+index over a global field by
+[C-PoonenRationalPoints2017, Proposition 1.5.17 and Theorem 1.5.36(iv)]. There is no restriction that
+\(d\) be prime to the characteristic.
+
+Enumerate \(e\in A\) until
+\[e^2=e,
+              \qquad \dim_K Ae=nd.                    \qquad(\text{C.3.GA3})\]
+The image of right multiplication by \(e\) gives \(Ae\), so
+both conditions are decidable. The matrix-algebra structure
+theorem guarantees such an \(e\). The left ideal \(Ae\) is
+simple because \(nd\) is the minimum positive left-ideal
+dimension. Consequently \(D=eAe\), with identity \(e\), is a
+division algebra, of dimension \(d^2\) over \(K\).
+Its multiplication table is obtained by linear algebra.
+Set \(r=n/d\). Enumerate a family \(u_{ij}\in A\) satisfying
+\[u_{ij}u_{k\ell}=\delta_{jk}u_{i\ell},\qquad
+ \sum_i u_{ii}=1,\qquad u_{11}=e.\]
+Such a family exists for every primitive idempotent \(e\)
+in \(M_r(D)\), so the finite-equation search terminates.
+It gives the explicit mutually inverse maps
+\[A\longrightarrow M_r(D),\quad
+ a\longmapsto (u_{1i}a u_{j1})_{ij},
+ \qquad
+ (d_{ij})\longmapsto\sum_{i,j}u_{i1}d_{ij}u_{1j}.\]
+This also produces all the diagonal primitive idempotents.
+
+\emph{Reduced norms.}
+Enumerate finite separable towers \(L/K\) and finite matrices
+certifying an isomorphism \(A_L\cong M_n(L)\).
+Every central simple algebra has a finite separable
+splitting field
+[C-StacksGlobalFunctionArithmetic, Proposition 11.8.5],
+so this positive search terminates. For an input \(a\in A\),
+compute the determinant of its image. This belongs to \(K\)
+and is independent of the chosen splitting isomorphism:
+over a separable closure the isomorphisms differ by inner
+automorphisms, and determinant is invariant under them.
+This is precisely the reduced norm. Its value in \(K\) is
+read from the known tower coordinates in \(L\).
+The same argument computes the reduced characteristic
+polynomial and applies to matrices over \(A\).
+The determinant descent argument is also recorded in
+[C-StacksGlobalFunctionArithmetic, proof of Theorem 59.67.8].
+All constructions use the field algorithms already proved,
+so they remain ordinary after any finite tower.
+\end{proof}
+
+\section{Hecke comparisons, strict Selmer groups and the even K-groups of the integers}
+\label{section-hecke-comparisons-strict-selmer-groups-a-3}
+
+\noindent
+Results library, Chapter 122. This chapter extends the Hecke comparisons of Chapters 114 and 121 to higher weights and studies what a residual Eisenstein system can detect about a strict Selmer group. Results 122.12 (KT-E.3) and 122.16 (KT-S.6) give the endoscopic, symmetric-square and remaining factors. Under the stated arithmetic comparison the computations yield vanishing in further degrees, while (SP.13) exhibits residual congruences even when the primary K-group vanishes. The arguments use Rogawski (1990), Sun (2000), and the Vandiver checks of Hart, Harvey and Ong (2017). The closing results compare point sections and real multiplication on genus-two curves with the constructions elsewhere in this area. The algebraic comparisons extend results in the Stacks Project chapters Commutative Algebra, Deformation Problems and Fundamental Groups of Schemes. Its final geometric examples also use Fields, Brauer Groups, Étale Cohomology and Picard Schemes of Curves.
+
+\begin{example}[An alternating outer block in a self-dual algebra]
+\label{example-kt-bk2026-long-root-sign-scope}
+\emph{In its source, before it:} The class-number theorems in this section are known inputs, not new results.
+
+Let \(F\) have characteristic different from two and let \(\mathcal B\simeq M_2(F)\times F\) act on \(F^3\) by the outer two coordinates and the middle coordinate, respectively. A transpose anti-involution of \(\mathcal B\) can preserve the determinant, interchange the outer diagonal idempotents and fix the middle idempotent, yet act as minus one on both long-root spaces \(F E_{13}\) and \(F E_{31}\). Thus the positive sign in the third algebraic case of Berger--Klosin, Lemma 6.8, requires an additional polarization condition.
+\end{example}
+
+
+\noindent
+\textit{Argument.} Over a field \(F\) of characteristic different from two put
+\[\mathcal B=
+ \left\{\begin{pmatrix}a&0&b\\0&t&0\\ c&0&d\end{pmatrix}
+           :a,b,c,d,t\in F\right\},\qquad
+ C=\begin{pmatrix}0&0&1\\0&1&0\\-1&0&0\end{pmatrix},
+ \qquad \tau_C(X)=CX^tC^{-1}.                                \qquad(\text{AF.13})\]
+Then \(\mathcal B\simeq M_2(F)\times F\), \(\tau_C\) is an
+anti-automorphism, and
+\[\begin{gathered}
+ C C^{-t}=\operatorname{diag}(-1,1,-1),\qquad
+ \tau_C^2|_{\mathcal B}=1,\\
+ \tau_C(E_{11})=E_{33},\qquad \tau_C(E_{22})=E_{22},\qquad
+ \tau_C(E_{13})=-E_{13},\quad \tau_C(E_{31})=-E_{31}.
+ \end{gathered}                                               \qquad(\text{AF.14})\]
+The diagonal matrix in (AF.14) lies in the centralizer of
+\(\mathcal B\) but is not scalar on \(F^3\). The determinant
+pseudorepresentation is invariant under \(\tau_C\). Thus
+determinant self-duality and outer-idempotent interchange alone
+do not force the asserted positive action on the long block.
+
+\section{The arithmetic quotient of the profinite Grothendieck–Teichmüller group}
+\label{section-the-arithmetic-quotient-of-the-profinite-4}
+
+\noindent
+Results library, Chapter 152. This chapter compares full profinite GT with its arithmetic subgroup through radical fields, cyclotomic homology and the integral Magnus filtration. The relative abelian splitting in 152.169 and the explicit quadratic section in 152.35 distinguish the unresolved relative characters from the arithmetic classes that already lift. The dyadic free-product theorem 152.40 and the exceptional index-four calculation at 163 in 152.155 give different kinds of control over the full and arithmetic images. The constructions use Furusho (2003), the tangential unramifiedness of Hain and Matsumoto (2003), and the CM reciprocity comparison of Otsubo (2016). Read alongside chapters 101 and 150 and the pro-two presentation in chapter 155, the chapter extends the Stacks Project treatments in Fundamental Groups of Schemes, Étale Cohomology, Fields, Commutative Algebra, Algebraic Curves, Moduli of Curves and Brauer Groups.
+
+\begin{proposition}[Local Brauer frame]
+\label{proposition-prop-local-brauer-frame}
+Let
+\[\mathcal D=\{(T,W)\in\operatorname{SL}_2(\mathbb Z_3)^2:
+       \operatorname{tr}(T)\operatorname{tr}(W^2)\in\mathbb Z_3^\times\}.\]
+On this domain define
+\[\mathfrak b(T,W)=
+ \big[(\operatorname{tr}(T)\operatorname{tr}(W^2),3)_{\mathbb Q_3}\big]
+       \in\operatorname{Br}(\mathbb Q_3)[2].\]
+Here brackets denote a quaternion algebra's Brauer class.
+This invariant is unchanged by independent conjugation of \(T\) and \(W\).
+Suppose their reductions have the form
+\[\bar T\in(-I)^{\epsilon_3}\langle R_0\rangle,
+ \qquad \bar W\in S_0^{\epsilon_2}\langle-I\rangle,\]
+where \(R_0\) is the standard nonidentity unipotent matrix of order three
+in \(\operatorname{SL}_2(\mathbb F_3)\) and \(S_0^2=-I\).
+Then \((T,W)\in\mathcal D\) and
+\[\mathfrak b(T,W)=(\epsilon_2+\epsilon_3)
+                 [(-1,-3)_{\mathbb Q_3}].\]
+Its local Hilbert sign is \((-1)^{\epsilon_2+\epsilon_3}\).
+\end{proposition}
+
+
+\begin{proof}
+Every power of \(R_0\) has trace \(2\) in \(\mathbb F_3\), including its
+zeroth power. Also \(\bar W^2=(-I)^{\epsilon_2}\). Consequently
+\[\operatorname{tr}(T)\equiv2(-1)^{\epsilon_3},\qquad
+ \operatorname{tr}(W^2)\equiv2(-1)^{\epsilon_2}\pmod3.\]
+Both traces are units and their product has residue
+\((-1)^{\epsilon_2+\epsilon_3}\). By Hensel's lemma, a unit of
+\(\mathbb Z_3\) is a square in \(\mathbb Q_3\) precisely when its residue
+is a square in \(\mathbb F_3\). The odd-prime Hilbert formula gives
+\((e,3)_3=(e/3)\) for a unit \(e\). In particular \((-1,-3)_3=-1\),
+so this quaternion algebra represents the unique nonzero class of
+\(\operatorname{Br}(\mathbb Q_3)[2]\). The formula follows.
+Both traces are unchanged by independent conjugation, which proves
+its invariance on the entire stated domain.
+\end{proof}
+
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
+\label{section-degrees-theta-norms-and-semiregularity-i-5}
+
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{theorem}[Residual tensor algebra and reduced rank]
+\label{theorem-thm-semireg-residual-tensor-rank}
+Here \(\widehat X=\operatorname{Pic}^0(X)\), \(P_t\) is the degree-zero line bundle represented by \(t\), and a coherent equivariant lift means an object equipped with isomorphisms from its translated and tensored transforms satisfying the specified multiplication coherence. Virtual rank is the alternating sum of the ranks of cohomology sheaves. In the equivariant perfect category, simple means scalar endomorphisms and gluable means vanishing of negative self-Ext. Full semiregularity means injectivity of the degree-two categorical trace map to Hochschild homology of degree \(-2\); in the effective translation--tensor setting this is the full Buchweitz--Flenner trace--Atiyah map on invariant self-Ext, with target \(\bigoplus_{j\ge0}H^{j+2}(X,\Omega_X^j)\) in the fixed Hochschild--Kostant--Rosenberg convention.
+
+Let \(X\) be a complex abelian variety and let \(T\subset\widehat X\) be a finite subgroup. Fix a coherent action by the tensor functors \[\Phi_t(-)=P_t\otimes(-),\qquad t\in T,\] where \(P_t\) represents the indicated point of \(\widehat X\). A choice of the coherent multiplication maps makes \[\mathcal{A}=\bigoplus_{t\in T}P_t
+ \qquad(\text{S38.1})\] an associative strongly graded algebra; replacing every \(P_t\) by its inverse or passing to the opposite algebra only changes the conventions, not the conclusions. Let \(b:T\times T\to\mathbf C^*\) be its scalar commutator, let \(R=\operatorname{rad}(b)\), and put \[r=|R|,\qquad d=\sqrt{|T|/r}.
+ \qquad(\text{S38.2})\]
+
+\textbf{(a) Center and reduced rank.} The integer \(d\) is positive. The center is \(\bigoplus_{t\in R}P_t\), its spectrum is a connected finite étale cover \[p:B\longrightarrow X,\qquad\deg p=r,
+ \qquad(\text{S38.3})\] and, after choosing an origin above zero, \(B\) is an abelian variety and \(p\) is an isogeny. Viewed over its center, \(\mathcal{A}\) is an Azumaya algebra \(\mathcal{A}_B\) of degree \(d\) on \(B\). A further finite étale isogeny trivializes \(\mathcal{A}_B\) as a matrix algebra.
+
+Suppose a perfect object \(\mathcal E\) on \(X\) of positive virtual rank \(N\) has a coherent \(T\)-equivariant lift. Then \[m:=\frac{N}{rd}\in\mathbf Z_{>0},\qquad
+ |T|r=(rd)^2\mid N^2.
+ \qquad(\text{S38.4})\] If \(\beta=[\mathcal{A}_B]\in\operatorname{Br}(B)\), then \[m\beta=0,\qquad d\beta=0,
+ \qquad\operatorname{ind}(\beta_{\mathbf C(B)})\mid m.
+ \qquad(\text{S38.5})\] In particular, \(m=1\), or more generally \(\gcd(m,d)=1\), forces \(\beta=0\). Here the index is the usual index over the function field; no assertion that a minimal generic splitting rank is realized by a global bundle is needed.
+
+\textbf{(b) Exact character conversion when the Brauer class splits.} If \(\beta=0\), choose a vector bundle \(S\) of rank \(d\) with \(\mathcal{A}_B\simeq\mathcal End(S)\). Then \[\operatorname{ch}(S)=d\exp\!\left(\frac{c_1(S)}d\right).
+ \qquad(\text{S38.6})\] There is an ordinary perfect object \(F\) of virtual rank \(m\) on \(B\) such that \[p^*\operatorname{ch}(\mathcal E)
+       =rd\exp\!\left(\frac{c_1(S)}d\right)\operatorname{ch}(F).
+ \qquad(\text{S38.7})\] For the numerical conclusion it is enough to construct \(F\) from the alternating sum of the equivariant cohomology sheaves. Thus (S38.7) does not require an unproved comparison of equivariant derived categories.
+
+\textbf{(c) Balanced real multiplication.} Suppose now that \(X\) is a polarized abelian fourfold with a Rosati-invariant rational real-quadratic action \(\mathbf Q(\sqrt{\Delta_0})\), of type \((2,2)\), where \(\Delta_0>1\) is squarefree. Write \(\theta=\theta_1+\theta_2\) for the orthogonal polarization components along the two real-multiplication eigenspaces, and use \[D=\int_X\frac{\theta^4}{24},\qquad
+ C=\frac{\theta_1^2+\theta_2^2}{2},\qquad
+ v_q=1-qC+q^2\frac{\theta^4}{24},\qquad q>0.\] Assume \[e^{-c_1(\mathcal E)/N}\operatorname{ch}(\mathcal E)=Nv_q.
+ \qquad(\text{S38.8})\] If \(\beta=0\), the ordinary object \(F\) in (b), with the integral polarization \(\theta_B=p^*\theta\), satisfies \[e^{-c_1(F)/m}\operatorname{ch}(F)=m\,p^*v_q,
+ \qquad D_B=rD.
+ \qquad(\text{S38.9})\]
+
+If the original \(T\)-equivariant lift is simple, gluable and fully semiregular, the already checked S-22 numerical identity gives \[k=\frac{4DN^2q^2}{|T|}\in\{2,4\}.
+ \qquad(\text{S38.10})\] Then, whenever \(\beta=0\), \[\boxed{\Delta_0\mid m,\qquad k=2\Longrightarrow 2\mid m.}
+ \qquad(\text{S38.11})\] In particular \textbf{reduced rank \(m=1\) is impossible for every coherent pure-tensor action}, including nondegenerate commutator actions. This conclusion applies to positive virtual rank, not merely to vector bundles. It does not assume that the ordinary \(F\) is semiregular.
+\end{theorem}
+
+
+\begin{proof}
+\medskip\noindent\textbf{1. The center cover}\quad
+
+The coherence maps identify \(P_t\otimes P_u\) with \(P_{t+u}\) and are associative. Comparing the maps for \((t,u)\) and \((u,t)\) gives a scalar \(b(t,u)\) because an automorphism of a line bundle on the connected projective variety \(X\) is scalar. Associativity shows that \(b\) is an alternating bicharacter. The standard finite Heisenberg representation theorem identifies every central-character block of the twisted group algebra with a matrix algebra of size \(d=\sqrt{|T|/r}\); see Polishchuk, Section 1.1, printed pp.4--5, with its reduction by the radical in Lemma 1.2.1, printed pp.6--7. These are imported background statements, not a new representation-theoretic claim.
+
+The grading also identifies the center directly. A component in \(P_t\) commutes with every \(P_u\) exactly when \(b(t,u)=1\) for every \(u\). Since the graded components are independent, sums do not introduce further central terms. Hence \[Z(\mathcal{A})=\bigoplus_{t\in R}P_t.
+ \qquad(\text{S38.12})\]
+
+Let \(M\) be an exponent of \(T\). Pullback by \([M]:X\to X\) trivializes every \(P_t\). The resulting multiplication maps are constant, because they are holomorphic functions on a connected projective variety. Thus \([M]^*\mathcal{A}\) is a constant twisted group algebra and its center is the constant algebra \(\mathbf C^r\). It follows by finite étale descent that \(\operatorname{Spec}_X Z(\mathcal{A})\) is a finite étale cover of degree \(r\), and that the corresponding algebra over this cover is étale locally \(\operatorname{Mat}_d\).
+
+The cover is connected. For a nontrivial \(P\in\operatorname{Pic}^0(X)\) one has \(H^0(X,P)=0\): a nonzero section would give a numerically trivial effective divisor, whose intersection with a power of an ample class is positive unless the divisor is empty; the latter case trivializes \(P\). Therefore \[H^0(B,\mathcal O_B)=H^0(X,Z(\mathcal{A}))=\mathbf C.\] Since \(B\) is proper and reduced, this proves connectedness. Analytically, a connected finite étale cover of \(X=V/\Lambda\) is \(V/\Lambda'\) for a finite-index subgroup \(\Lambda'\subset\Lambda\). Choosing an origin makes it a complex torus and the cover a group homomorphism; pullback of a polarization makes it an abelian variety. A connected component of the pullback of \(B\) along \([M]\) gives an isogeny \(f:Y\to B\) on which \(\mathcal{A}_B\) is a constant matrix algebra. This proves (a)'s geometric assertions.
+
+\medskip\noindent\textbf{2. Virtual rank and Brauer divisibility}\quad
+
+Tensoring by a line bundle is exact for the usual coherent-sheaf \(t\)-structure. Thus every cohomology sheaf \(\mathcal H^i(\mathcal E)\) inherits its coherent tensor equivariance, equivalently a left \(\mathcal{A}\)-module structure. Passing to the center identifies it with a coherent \(\mathcal{A}_B\)-module \(M_i\) on \(B\), whose pushforward is \(\mathcal H^i(\mathcal E)\). Étale locally \(\mathcal{A}_B=\operatorname{Mat}_d\), and a module is a column module of rank \(d\) tensored with an ordinary coherent sheaf. Its generic rank is therefore \(d\) times an integer. Since \(B\) is connected, these ranks are well defined, and \[N=r\sum_i(-1)^i\operatorname{rk}(M_i)
+   =rd\sum_i(-1)^i m_i.\] This gives \(m=\sum_i(-1)^im_i=N/(rd)>0\) and (S38.4).
+
+On the gerbe of local splittings of \(\mathcal{A}_B\), local Morita transforms of the \(M_i\) are twisted coherent sheaves of ranks \(m_i\), with the opposite Brauer sign if the alternative left/right convention is used. This gerbe is smooth over the regular variety \(B\), so these sheaves are perfect. Their alternating class has virtual rank \(m\). The determinant of that perfect class is an invertible \(m\)-fold twisted sheaf: a scalar \(z\) acts on it by \(z^m\), directly from the alternating determinant formula. Lieblich, Lemma 3.1.1.8 and Theorem A.3, therefore give \(m\beta=0\). The same determinant argument applied to the tautological local splitting bundle of rank \(d\) gives \(d\beta=0\); see also Stacks, Lemma 59.62.2.
+
+At the generic point, the rank of every twisted coherent sheaf is divisible by the central division-algebra index, by the standard module classification, recorded in Lieblich, Proposition 3.1.2.1(ii). That index consequently divides the alternating rank \(m\). If \(\gcd(m,d)=1\), the two annihilation equations for \(\beta\) force \(\beta=0\). This proves all of (S38.5). Notice that no global vector bundle of rank equal to the generic index was asserted.
+
+\medskip\noindent\textbf{3. Splitting bundles have exponential character}\quad
+
+Assume \(\beta=0\). The gerbe of splittings then has a global section, which is a vector bundle \(S\) of rank \(d\) with \(\mathcal End(S)\simeq\mathcal{A}_B\). Let \(f:Y\to B\) be the isogeny from Step 1. It gives \[\mathcal End(f^*S)\simeq\operatorname{Mat}_d(\mathcal O_Y)
+                      =\mathcal End(\mathcal O_Y^{\oplus d}).\] By Stacks, Lemma 59.62.1, there is a line bundle \(Q\) on \(Y\) such that \(f^*S\simeq Q^{\oplus d}\). Consequently \[f^*\operatorname{ch}(S)=d e^{c_1(Q)},\qquad
+ f^*c_1(S)=d c_1(Q).\] Pullback by a finite isogeny is injective in rational cohomology, since \(f_*f^*=(\deg f)\operatorname{id}\). This proves the full identity (S38.6), including its odd Chern-character components. It uses no classification of semihomogeneous bundles.
+
+Ordinary Morita equivalence now writes \(M_i=S\otimes F_i\) for coherent sheaves \(F_i\) on \(B\). Since \(B\) is smooth, each \(F_i\) is perfect. Let \(F\) be the direct sum of the \(F_i\) placed in the cohomological degrees \(i\); its virtual rank is \(m\). Additivity of the Chern character and Riemann--Roch for the finite étale map \(p\), whose source and target have trivial tangent bundles, give \[\operatorname{ch}(\mathcal E)
+    =p_*\bigl(\operatorname{ch}(S)\operatorname{ch}(F)\bigr).\] For an isogeny, \(p^*p_*\) on rational cohomology is the sum of translations by the kernel, and each translation acts trivially; thus \(p^*p_*=r\operatorname{id}\). Inserting (S38.6) proves (S38.7). This cohomology-sheaf construction is sufficient even if no comparison functor for equivariant derived categories has been chosen.
+
+\medskip\noindent\textbf{4. Normalization and the arithmetic obstruction}\quad
+
+Taking the degree-two component in (S38.7), and using \(N=rdm\), gives \[\frac{p^*c_1(\mathcal E)}N
+      =\frac{c_1(S)}d+\frac{c_1(F)}m.
+ \qquad(\text{S38.13})\] Multiplying (S38.7) by the exponential of the negative of (S38.13), and applying (S38.8), proves (S38.9). The rational real-multiplication action transports through the isogeny, is Rosati-invariant for \(p^*\theta\), and has the same two eigenspace dimensions. The polarization \(p^*\theta\) is integral and its volume is \(D_B=rD\).
+
+When the original equivariant numerical identity (S38.10) holds, its expression in the reduced variables is exactly \[k=\frac{4DN^2q^2}{|T|}
+   =4D\frac{r^2d^2m^2q^2}{rd^2}
+   =4D_Bm^2q^2.
+ \qquad(\text{S38.14})\] Apply the integral Chern-class conclusion S30.3 to the ordinary perfect object \(F\) in (S38.9). It yields \[m^4D_Bq^2=\frac{m^2k}{4}\in\Delta_0\mathbf Z_{>0}.
+ \qquad(\text{S38.15})\] If \(k=4\), squarefreeness gives \(\Delta_0\mid m\). If \(k=2\), integrality first forces \(m\) even, and the same divisibility gives \(\Delta_0\mid m\). These prove (S38.11). In particular \(m=1\) first forces \(\beta=0\) by Step 2 and then contradicts (S38.15), since \(\Delta_0>1\). No property of the full semiregularity map on \(F\) has entered the argument.
+\end{proof}
+
+\section{Grothendieck's generic Frobenius ranks for primitive odd polarizations, after Cartier, Sun, and Karpenko}
+\label{section-grothendieck-s-generic-frobenius-ranks-f-6}
+
+\begin{lemma}[Prime-degree incompressibility]
+\label{lemma-lem-incompressible}
+Let \(D\) be a central division algebra of prime degree \(\ell\) over a field \(K\). Every rational self-map of \(Y=\operatorname{SB}(D)\) is dominant, with no separability assumption.
+\end{lemma}
+
+
+\begin{proof}
+Every closed point of \(Y\) has degree divisible by \(\ell\). Indeed, its residue field \(E\) splits \(D\), so the left \(D\)-module \(E^\ell\) has \(K\)-dimension \(\ell[E:K]\), divisible by \(\dim_KD=\ell^2\). Thus every zero-cycle degree is divisible by \(\ell\).
+
+Set \(n=\ell-1\) and let \(\Gamma\in\operatorname{CH}^n(Y\times Y)\) be the closure of the graph of a rational self-map. Over an algebraic closure write
+\[\overline\Gamma=\sum_{i=0}^n a_i h_1^i h_2^{n-i}.\]
+Here \(h_1,h_2\) are the hyperplane classes on the two split factors. Its first projection is birational, so \(a_0=1\). These split correspondences are mutually orthogonal idempotents under composition: intersection in the middle factor has degree one precisely when the indices agree. The coefficients of \(\Gamma^{\circ(\ell-1)}\) are therefore \(a_i^{\ell-1}\). Pulling back by the diagonal regular embedding gives a zero-cycle of degree
+\[\sum_{i=0}^{\ell-1}a_i^{\ell-1}.\]
+Modulo \(\ell\) this is the number of coefficients not divisible by \(\ell\). It must be zero modulo \(\ell\), and \(a_0=1\) ensures that this number is positive. There are exactly \(\ell\) coefficients, so all are nonzero modulo \(\ell\). In particular \(a_n\ne0\). But \(a_n\) is the multiplicity of the second projection and would be zero for a nondominant map. This is the required contradiction. The argument uses ordinary correspondence composition and refined diagonal intersection, and works in arbitrary characteristic.
+\end{proof}
+
+\bibliography{brauer-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

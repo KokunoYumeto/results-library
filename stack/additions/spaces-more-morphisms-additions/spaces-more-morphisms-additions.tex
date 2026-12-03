@@ -1,0 +1,660 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to More on Morphisms of Spaces}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{spaces-more-morphisms-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 5 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Picard schemes, very ample surfaces and metabelian local groups After Grothendieck, Raynaud and Suzuki}
+\label{section-picard-schemes-very-ample-surfaces-and-m-1}
+
+\begin{theorem}
+\label{theorem-thm-torsor-projective-bundle}
+Let \(S\) be an arbitrary scheme, let \(A\) be an abelian \(S\)-scheme,
+and let \(Q\) be an fppf \(A\)-torsor algebraic space. Let \(E\) be a finite
+locally free \(\mathcal O_Q\)-module whose rank is everywhere positive.
+Then \(\mathbf P_Q(E)\) is a scheme if and only if \(Q\) is a scheme.
+\end{theorem}
+
+
+\begin{proof}
+First let \(S\) be excellent noetherian local, with closed point
+\(s\), and suppose \(X=\mathbf P_Q(E)\) is a scheme. Let \(W\to S\) be the
+finite normalization of \(S_{\mathrm{red}}\).
+Proposition~\ref{proposition-prop-torsor-projective-after-normalization}
+makes \(Q_W\) projective over the affine \(W\), so every finite
+set of its points has a common affine open neighborhood.
+
+Choose an affine open \(U\subset X\) meeting \(X_s\).
+The smooth map \(U\to S\) is surjective, hence is an fpqc cover.
+The morphism \(U\to X\to Q\) gives a section of \(Q_U\), so
+\(Q_U\simeq A_U\) is a locally noetherian scheme.
+Apply [RaynaudDescent, Theorem~4.2] to the fppf sheaf \(Q\),
+using \(U\to S\) as the fpqc cover and \(W\to S\) as the separate
+finite surjective cover. All finite orbits associated to
+\(W\times_S W\) lie in affine opens of \(Q_W\). It follows that
+\(Q\) is a scheme. The normalization was not assumed flat;
+the original nilpotent structure of \(S\) is present in
+\(U\to S\).
+
+Now let \(S\) be excellent and noetherian. For \(s\in S\), the
+local result makes \(Q\times_S\operatorname{Spec}\mathcal O_{S,s}\) a scheme.
+We spread a finite affine open cover of it to a neighborhood
+of \(s\). Choose an affine neighborhood \(S_0\).
+The finitely many affine charts and their quasi-compact open
+immersions into the localized \(Q\) are of finite presentation.
+EGA IV\(_3\), 8.8.2 and 8.10.5(iii), together with
+Lemma \ref{spaces-limits-lemma-descend-finite-presentation}, descend them to open immersions over
+an affine neighborhood \(T\subset S_0\) of \(s\).
+For an algebraic-space target the open-immersion assertion is
+checked on a finite affine étale presentation and descends
+from those charts. The complement of their finite union is
+closed in \(Q_T\) and has empty fibre over \(s\). Its image in
+\(T\) is closed by properness. Removing that image gives a
+neighborhood on which the charts cover, so \(Q\) is a scheme
+there. These neighborhoods cover \(S\).
+
+Finally take an arbitrary affine base \(S=\operatorname{Spec}R\) and write
+\(R=\varinjlim R_i\) as the filtered union of its finitely
+generated \(\mathbf Z\)-subalgebras. Each \(R_i\) is excellent and
+noetherian. We descend all the finite-presentation data needed
+for a model of the hypothesis.
+Descend the schemes \(A\) and \(X\), the algebraic space \(Q\),
+the group and action maps, and the isomorphism
+\[A\times_R Q\longrightarrow Q\times_R Q,\qquad
+ (a,q)\longmapsto(a+q,q),\]
+with its inverse and both composition identities.
+Choose a finite affine étale presentation \(V\to Q\)
+on which \(E\) is trivial on each chart. Descend that
+presentation, its overlaps, the vector-bundle transition
+matrices and their inverse and cocycle identities.
+This produces a finite locally free \(E_i\) of positive ranks.
+Also descend
+\[X\simeq\mathbf P_Q(E),\]
+its inverse and its two identity equations.
+Thus \(X_i\) is a scheme and is isomorphic to
+\(\mathbf P_{Q_i}(E_i)\).
+These are the scheme and algebraic-space limit theorems
+EGA IV\(_3\), \S{}\S{}8.8--8.10, and Lemma \ref{spaces-limits-lemma-descend-finite-presentation}.
+
+After increasing \(i\), properness of \(A_i\) follows from
+EGA IV\(_3\), 8.10.5(xii), and smoothness by EGA IV\(_4\),
+17.7.8(ii). The group identities hold at the finite stage.
+The geometric-integrality failure locus of its fibres is
+constructible by EGA IV\(_3\), 9.7.7.
+Its inverse image in \(\operatorname{Spec}R\) is empty and the property
+is preserved and reflected by residue-field extension.
+Hence that constructible locus disappears at some later
+stage. To see this explicitly, decompose it into finitely
+many locally closed affine pieces; emptiness after the
+filtered colimit means that \(1\) belongs to their defining
+ideals after localization, a finite relation already true
+at a finite stage. Thus \(A_i\) is an abelian scheme.
+
+We also arrange étaleness and surjectivity of the presentation, and
+smoothness and surjectivity of \(V_i\to\operatorname{Spec}R_i\), using
+EGA IV\(_4\), 17.7.8(ii), and IV\(_3\), 8.10.5(vi).
+The map \(V_i\to Q_i\) supplies local sections. Together with
+the descended simple-transitivity isomorphism, it makes
+\(Q_i\) an fppf \(A_i\)-torsor.
+Its smoothness and properness follow by fppf descent from
+\(A_i\). The construction therefore gives an fppf torsor,
+a vector bundle of positive rank, and a scheme projective
+bundle over the excellent noetherian model.
+The case already proved makes \(Q_i\) a scheme, and base
+change makes \(Q\) a scheme. Covering an arbitrary \(S\) by
+affines proves the theorem.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-thm-surface-torsor-modification}
+Let \(S\) be an arbitrary scheme, let \(A\) be an abelian \(S\)-scheme of
+relative dimension two, and let \(Q\) be an fppf \(A\)-torsor algebraic space.
+Let \(X\) be a scheme, proper, flat and finitely presented over \(S\), with
+geometrically integral fibres. Suppose that \(f:X\to Q\) is a projective \(S\)-morphism
+and that one of the following conditions holds:
+
+\begin{enumerate}
+\item
+  every geometric fibre \(f_{\bar s}:X_{\bar s}\to Q_{\bar s}\) is
+  birational;
+\item
+  there is a dense open subspace \(V\subset Q\) such that
+  \(f^{-1}V\to V\) is an isomorphism.
+\end{enumerate}
+
+Then \(Q\) is a scheme.
+\end{theorem}
+
+
+\begin{proof}
+We first assume that \(S\) is noetherian affine and condition~(1) holds.
+Choose an \(f\)-ample line bundle \(L\) and take \(n\) as in
+Lemma~[lem:ample-pushforward-flat-basechange]. Write
+\(\mathcal F=f_*L^n\). On every geometric fibre,
+\[\mathcal F_{\bar s}=(f_{\bar s})_*L_{\bar s}^n\]
+is torsion-free of rank one. Birationality gives rank one. To check
+torsion-freeness, a section killed by a nonzero function on the
+integral target vanishes over a dense open. Its pullback is a section
+of a line bundle on the integral \(X_{\bar s}\), so it is zero.
+
+Apply Lemma~[lem:relative-surface-rank-one-defect] to obtain an
+invertible \(\mathcal D\) and a finite locally free closed subscheme
+\(Z\subset Q\) with \(\mathcal F=\mathcal D\otimes\mathcal I_Z\).
+For every geometric \(s\), we claim
+\[Z_{\bar s}=\emptyset
+ \quad\Longleftrightarrow\quad
+ f_{\bar s}\text{ is an isomorphism}.\]
+If \(f_{\bar s}\) is an isomorphism then \(\mathcal F_{\bar s}\) is
+invertible. The fibre criterion makes \(\mathcal F\) invertible at
+all points of that fibre, so \(Z_{\bar s}\) is empty.
+Conversely, if \(Z_{\bar s}\) is empty, the evaluation map is a
+surjection of line bundles
+\[f_{\bar s}^*\mathcal D_{\bar s}\longrightarrow L_{\bar s}^n,\]
+hence an isomorphism. The line bundle \(L_{\bar s}^n\) is therefore
+trivial on each fibre of \(f_{\bar s}\). Since it is relatively ample,
+these proper fibres are zero-dimensional. Thus \(f_{\bar s}\) is
+finite. It is birational onto the normal surface \(Q_{\bar s}\) and
+has integral source, so it is an isomorphism.
+
+The rank of \(Z/S\) is locally constant. Decompose \(S\) into the open
+and closed parts \(S_0\) and \(S_+\) on which that rank is respectively
+zero and positive. Over \(S_0\) every fibre map is an isomorphism, and
+so is \(f\). Indeed, its non-quasi-finite locus is empty, making \(f\)
+finite. The coherent cokernel of \(\mathcal O_Q\to f_*\mathcal O_X\) has zero fibres,
+so it is zero by Nakayama's lemma. The source and target of this
+surjection are \(S\)-flat; hence its kernel also has zero fibres and
+is zero by Nakayama's lemma. It follows that \(Q_{S_0}\simeq X_{S_0}\)
+is a scheme. This also explains why, over a local base, an isomorphism
+on the closed fibre cannot hide a nonisomorphic fibre elsewhere:
+the proper image of the closed non-quasi-finite locus would avoid
+the closed point, so that locus would be empty. For the resulting
+finite map, the cokernel of \(\mathcal O_Q\to f_*\mathcal O_X\) vanishes along the
+closed fibre by Nakayama. Its support is proper over the local base,
+and therefore it is empty. The kernel then vanishes by the same
+argument, using \(S\)-flatness to preserve exactness on the closed fibre.
+
+Over \(S_+\), the map \(Z\to S_+\) is finite locally free and surjective.
+Its inclusion in \(Q\) gives a section of \(Q_Z\), so \(Q_Z\simeq A_Z\).
+An abelian scheme over an affine base is AF, meaning that every finite
+set of its points lies in an affine open; see the application following
+[RaynaudDescent, Corollary~3.8, p.~5-15]. Finite morphisms preserve AF on
+their source. Thus, after restricting to an affine part of \(S_+\),
+\(A_Z\) is AF because it is finite over \(A\).
+
+Apply [RaynaudDescent, Theorem~4.2, pp.~5-16--5-18] with
+\(Z\to S_+\) as both its fpqc cover and its finite cover. On that cover
+\(Q_Z=A_Z\) is a noetherian scheme, and its finite descent orbits have
+affine neighborhoods because it is AF. Therefore \(Q_{S_+}\) is a
+scheme. This proves the noetherian case under condition~(1).
+
+We now handle both conditions over an arbitrary base. Work on an
+affine open \(S=\operatorname{Spec}R\) and write \(R\) as a filtered union of finitely
+generated \(\mathbf Z\)-subalgebras. Descend \(A\) and \(X\) as schemes,
+\(Q\) as an algebraic space, and the morphism \(f\), the group law,
+the action, and the torsor isomorphism, together with its inverse.
+The descent of finitely presented algebraic spaces and their maps
+is Lemma \ref{spaces-limits-lemma-descend-finite-presentation}; the scheme version is
+[EGA, IV$_3$, 8.8--8.10]. All finitely many identities hold
+after increasing the index.
+
+One can retain the torsor property by also descending an actual
+trivializing cover. Choose an affine scheme \(W\) with an {étale}
+surjection \(W\to Q\) of finite presentation. Then \(W\to S\) is smooth
+and surjective, and \(W\to Q\) gives a section of \(Q_W\). Descend \(W\),
+this section, and the resulting isomorphism \(Q_W\simeq A_W\) with
+its inverse. Retain smoothness and surjectivity of \(W_i\to S_i\).
+The descended \(Q_i\) is consequently an \(A_i\)-torsor; in particular
+it is proper and smooth over \(S_i\).
+
+Retain properness of the scheme morphisms \(X_i\to S_i\) and
+\(A_i\to S_i\) by [EGA, IV$_3$, 8.10.5], flatness by
+[EGA, IV$_3$, 11.2.6(ii)], and smoothness of \(A_i\) and \(W_i\)
+by [EGA, IV$_4$, 17.7.8(ii)]. Geometric integrality of the
+\(X_i\)-fibres and geometric connectedness of the \(A_i\)-fibres can
+also be retained. The bad loci on a noetherian model are constructible
+by [EGA, IV$_3$, 9.7.7], and their inverse images in \(S\) are
+empty. Each bad locus is a finite union of locally closed pieces
+\(\operatorname{Spec}((R_i/I)[1/a])\). The tensor product of the coordinate ring
+of such a piece with \(R\) is zero; the equation \(1=0\) already holds
+at a finite stage. Increasing the index removes all the pieces.
+The relative dimension of \(A_i\) can be fixed to two by removing its
+other open-and-closed dimension loci, whose pullback to \(S\) is empty.
+
+Finally descend \(L\) as an invertible sheaf and retain its relative
+ampleness. Choose a finite affine {étale} cover of a model
+of \(Q\) and pull it back through the system. On each such affine
+target, relative ampleness is ampleness on the inverse-image scheme.
+The limit criterion [EGA, IV$_3$, 8.10.5.2], equivalently
+Lemma \ref{limits-lemma-limit-ample}, makes \(L_i\) ample there at a common finite
+stage. Relative ampleness is {étale} local on the target,
+so \(L_i\) is \(f_i\)-ample. The map \(f_i\) is proper because \(X_i\) is
+proper over \(S_i\) and \(Q_i\) is separated over \(S_i\). At this point
+no birationality assertion about \(f_i\) has been imposed.
+
+On this noetherian model choose \(n\) by
+Lemma~[lem:ample-pushforward-flat-basechange] and put
+\[\mathcal F_i=(f_i)_*L_i^n.\]
+This sheaf is \(S_i\)-flat and commutes with arbitrary base change.
+By Lemma~[lem:smooth-surface-flat-perfect] it is perfect on
+\(Q_i\). Its virtual rank \(r_i\), the alternating sum of the ranks in
+a finite locally free resolution, is locally constant and is preserved
+by base change. Since the fibres of \(Q_i/S_i\) are geometrically
+connected, \(r_i\) is constant on each fibre. It therefore comes from
+a locally constant function \(\rho_i\) on \(S_i\): the images of its
+disjoint rank loci are disjoint opens, because \(Q_i\to S_i\) is
+smooth, open and surjective.
+
+Under condition~(1), the base change \(\mathcal F=f_*L^n\) has generic
+rank one on every geometric fibre, hence virtual rank one everywhere.
+To see this directly, a finite locally free resolution remains exact
+after base change on \(S_i\), since \(\mathcal F_i\) and its syzygies
+are \(S_i\)-flat. At the generic point of an integral fibre its Euler
+rank is the dimension of its sole cohomology module. Under
+condition~(2), \(\mathcal F\) is invertible on the dense open \(V\) where
+\(f\) is an isomorphism. Its locally constant virtual rank is then one
+on a dense subset, hence everywhere. In either case \(S\to S_i\)
+factors through the open-and-closed locus where \(\rho_i=1\).
+Replace \(S_i\) by that locus.
+
+Let \(\bar s\) be a geometric point of the resulting model, and let
+\(\eta\) be the generic point of the integral surface \(Q_{i,\bar s}\).
+Flatness and base change give
+\[\dim_{\kappa(\eta)}
+ H^0\bigl((X_i)_\eta,L_i^n|_{(X_i)_\eta}\bigr)=1.\]
+Indeed, base-changing a finite locally free resolution to \(\bar s\)
+and then localizing at \(\eta\) gives a complex of finite-dimensional
+vector spaces with sole cohomology \((\mathcal F_i)_{\bar s,\eta}\),
+so that dimension equals its virtual rank one.
+The evaluation map is surjective; consequently the single nonzero
+global section generates the line bundle on \((X_i)_\eta\), making
+it trivial. It is also ample. A proper scheme over a field with
+ample trivial line bundle is zero-dimensional and hence finite.
+Its function algebra has dimension one, so
+\[(X_i)_\eta=\operatorname{Spec}\kappa(\eta).\]
+The integral source \(X_{i,\bar s}\) therefore maps birationally to
+\(Q_{i,\bar s}\). This holds for every geometric \(\bar s\) of the
+model. The noetherian case already proved applies, making \(Q_i\) a
+scheme. Its base change \(Q\) is a scheme. The affine opens of \(S\)
+cover the original base, which proves the theorem.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-lem-torsor-finite-translation-kernel}
+Let \(S\) be the spectrum of a noetherian local ring, with closed point
+\(s\), let \(A/S\) be an abelian scheme, and let \(Q\) be an fppf
+\(A\)-torsor algebraic space. Choose a geometric point \(\bar s\) above
+\(s\) and a point \(q_0\in Q_{\bar s}\). For a line bundle \(M\) on \(Q\),
+put \(L_M=\tau_{q_0}^*(M|_{Q_{\bar s}})\), where
+\(\tau_{q_0}:A_{\bar s}\to Q_{\bar s}\) is the torsor isomorphism.
+If there are finitely many line bundles \(M_1,\ldots,M_n\) on \(Q\) such
+that
+\[\bigcap_{i=1}^n\ker\phi_{L_{M_i}}\subset A_{\bar s}\]
+is finite, then \(Q\) is a scheme.
+\end{lemma}
+
+
+\begin{proof}
+Corollary~[cor:picard-schematic-abelian-torsor], applied to \(A\)
+itself, shows that \(P=\operatorname{Pic}_{A/S}\) is a separated \(S\)-scheme locally
+of finite presentation. For every line bundle \(M\) on \(Q\), the action
+map \(A\times_S Q\to Q\) pulls \(M\) back to a family of line bundles
+on \(A\), and therefore defines a morphism
+\[f_M:Q\longrightarrow P.\]
+More explicitly, a point \(q\in Q(T)\) is sent to the relative Picard
+class of \(\tau_q^*M\) on \(A_T\). On the geometric closed fibre, the
+identification given by \(q_0\) writes \(f_M\) as
+\[a\longmapsto[L_M]+\phi_{L_M}(a).\]
+In particular the nonempty fibres of
+\(f=(f_{M_1},\ldots,f_{M_n}):Q\to P^n\) over \(\bar s\) are translates
+of the indicated finite intersection of kernels.
+
+The morphism \(f\) is proper. Its graph in \(Q\times_S P^n\) is a closed
+immersion because \(P^n\) is separated over \(S\), and the projection
+\(Q\times_S P^n\to P^n\) is proper because \(Q\to S\) is proper.
+It is quasi-finite at every point over \(s\), as can be checked after
+the residue-field extension to \(\bar s\). The non-quasi-finite locus
+is closed in \(Q\). Its image in \(S\) is closed by properness, and does
+not contain \(s\). A nonempty closed subset of a local scheme contains
+its closed point, so this locus is empty. Hence \(f\) is proper and
+quasi-finite, and is finite Lemma \ref{spaces-more-morphisms-lemma-characterize-finite}.
+A finite algebraic space over a scheme is a scheme, proving the lemma.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-normal-local-torsor-projective-bundle}
+Theorem~\ref{theorem-thm-torsor-projective-bundle} holds when \(S\) is
+the spectrum of a normal noetherian local ring.
+\end{proposition}
+
+
+\begin{proof}
+Write \(X=\mathbf P_Q(E)\), let \(\pi:X\to Q\) be the projection, and suppose
+that \(X\) is a scheme. The torsor \(Q\to S\) is smooth, proper and
+finitely presented, with geometrically integral fibres. It is
+connected, since its fibres are connected and the base is local.
+Thus \(E\) has constant rank \(r\). If \(r=1\), the morphism \(\pi\) is an
+isomorphism and the conclusion follows. Assume \(r\geq2\).
+The scheme \(X\to S\) is smooth and proper with geometrically integral
+fibres, so Lemma~[lem:normal-affine-relative-boundary] applies.
+
+We first record the line-bundle decomposition on \(X\). For every
+invertible sheaf \(H\) on \(X\) there are an integer \(m\) and an invertible
+sheaf \(M\) on \(Q\) with
+\begin{equation}
+ H\simeq\mathcal O_X(m)\otimes\pi^*M.
+\end{equation}
+This formula is valid for the algebraic-space base \(Q\). On affine
+étale charts of \(Q\), the ordinary projective-bundle formula gives
+a locally constant fibre degree. These degrees agree on overlaps,
+and connectedness makes their value \(m\) constant. After twisting
+by \(\mathcal O_X(-m)\), every projective-space fibre has trivial restriction.
+Cohomology and base change makes \(\pi_*(H(-m))\) invertible, and the
+evaluation map is an isomorphism on every fibre, hence an isomorphism.
+The Hilbert-polynomial and base-change assertions used here are
+EGA III\(_2\), 7.9.11 and 7.9.8--7.9.9, together with 7.7.5
+[EGA]. These statements and the resulting line bundle
+descend along the
+étale charts, giving [eq:torsor-bundle-picard-decomposition].
+The same calculation proves uniqueness.
+
+Let \(U\subset X\) be an affine open meeting the closed fibre, and let
+\(D\) be its effective Cartier boundary from
+Lemma~[lem:normal-affine-relative-boundary]. In
+[eq:torsor-bundle-picard-decomposition] for \(H=\mathcal O_X(D)\),
+one has \(m\geq0\). Indeed, choose a geometric point of \(U\) and
+restrict the canonical section of \(\mathcal O_X(D)\) to its
+\(\pi\)-fibre \(\mathbf P^{r-1}\). This is a nonzero section of \(\mathcal O(m)\),
+which is impossible for \(m<0\). Other \(\pi\)-fibres may be contained
+in \(D\); this sign argument makes no flatness assertion over \(Q\).
+
+Suppose, towards a contradiction, that \(Q\) is not a scheme. Put
+\(k=\overline{\kappa(s)}\), choose \(q_0\in Q_k\), and use it to
+identify \(Q_k\) with \(A_k\). For every global line bundle \(M\) on \(Q\)
+define \(L_M\) as in Lemma~\ref{lemma-lem-torsor-finite-translation-kernel}.
+Consider the scheme-theoretic intersection
+\[K=\bigcap_{M\in\operatorname{Pic}(Q)}\ker\phi_{L_M}\subset A_k.\]
+This intersection is already a finite intersection. To see this,
+its defining quasi-coherent ideal is the sum of the ideals of the
+individual kernels. On the noetherian scheme \(A_k\) this ideal is
+of finite type. On each member of a finite affine cover, finitely
+many sections drawn from finitely many of those ideals generate
+the sum. Taking the union of the finite lists proves the assertion.
+Thus no finite-generation assertion about \(\operatorname{Pic}(Q)\) or its image
+in a Néron--Severi group is needed.
+
+By Lemma~\ref{lemma-lem-torsor-finite-translation-kernel}, \(K\) is not
+finite. A zero-dimensional closed subscheme of the proper
+\(k\)-scheme \(A_k\) is finite, so \(K\) has positive dimension. Over the
+algebraically closed field \(k\), its reduced identity component
+\[B=(K_{\mathrm{red}})^0\]
+is consequently a positive-dimensional abelian subvariety of \(A_k\).
+Choose an integral projective curve \(C_0\subset B\) and let
+\(C=\tau_{q_0}(C_0)\subset Q_k\). Such a curve exists because an
+abelian variety over a field is projective. Smoothness of the curve
+is not needed.
+
+For every global line bundle \(M\) on \(Q\), the homomorphism
+\(\phi_{L_M}\) vanishes on \(B\). The observation preceding
+Lemma~\ref{lemma-lem-torsor-finite-translation-kernel} shows that
+\(L_M|_B\) is algebraically trivial. In particular,
+\begin{equation}
+ \deg(M|_C)=0\quad\text{for every }M\in\operatorname{Pic}(Q),
+ \qquad \deg((\det E)|_C)=0.
+\end{equation}
+Set \(Y=\mathbf P_C(E|_C)\), an integral projective \(k\)-scheme of dimension
+\(r\), and put \(\xi=c_1(\mathcal O_Y(1))\). The inclusion \(C\hookrightarrow
+Q_k\) identifies \(Y\) with a closed subscheme of \(X_k\).
+The projective-bundle formula and Chern relation give
+\begin{equation}
+ \deg\bigl(\xi^r\cap[Y]\bigr)
+   =\deg((\det E)|_C)=0.
+\end{equation}
+For clarity, with the quotient convention the relation over the
+curve is
+\(\xi^r\cap[Y]=\pi_C^*c_1(E|_C)\,\xi^{r-1}\cap[Y]\);
+pushing forward uses
+\(\pi_{C*}(\xi^{r-1}\cap[Y])=[C]\).
+These formulas apply to an integral, possibly singular curve
+Lemma \ref{chow-lemma-chow-ring-projective-bundle}, Section \ref{chow-section-chern-classes-vector-bundles}.
+
+We now prove, for every positive-dimensional integral closed
+subvariety \(Z\subset Y\), that
+\begin{equation}
+ \deg\bigl(\xi^d\cap[Z]\bigr)>0,
+ \qquad d=\dim Z.
+\end{equation}
+Choose a point of \(Z\) and an affine open \(U\subset X\) containing
+its image. This open meets the closed fibre of \(X\to S\).
+Let \(D\) be its boundary from
+Lemma~[lem:normal-affine-relative-boundary], and write
+\[\mathcal O_X(D)\simeq\mathcal O_X(m)\otimes\pi^*M,
+ \qquad m\geq0.\]
+The mixed intersection contributed by \(M\) is zero. More explicitly,
+the projection formula gives
+\[\deg\bigl(c_1(\pi_C^*(M|_C))\,\xi^{d-1}\cap[Z]\bigr)
+ =\deg\bigl(c_1(M|_C)\cap
+       \pi_{C*}(\xi^{d-1}\cap[Z])\bigr)=0.\]
+Indeed, the pushforward on the right is a one-cycle on the integral
+curve \(C\), hence an integer multiple of \([C]\), and
+[eq:torsor-curve-degrees-zero] applies. This also verifies the
+required numerical equality when \(C\) is singular or \(Z\) lies in
+a fibre of \(Y\to C\).
+
+The open \(U_k\cap Z\) is nonempty and affine: it is a closed
+subscheme of the affine scheme \(U_k\). It cannot be all of \(Z\), since
+a positive-dimensional integral projective scheme over a field is
+not affine. Thus the restriction \(D_Z\) is a nonempty effective
+Cartier divisor on \(Z\). Its associated cycle has the form
+\[[D_Z]=\sum_j a_j[Z_j],\qquad a_j>0,\]
+where every \(Z_j\) is integral of dimension \(d-1\).
+If \(d=1\), its degree is strictly positive, and the preceding
+projection calculation yields
+\[m\deg\bigl(\xi\cap[Z]\bigr)=\deg[D_Z]>0.\]
+Because \(m\geq0\), this proves \(m>0\) and
+[eq:torsor-bundle-positive-intersections] in dimension one.
+
+For \(d>1\), assume the assertion in all smaller positive dimensions.
+Intersecting \([D_Z]\) with \(\xi^{d-1}\) gives
+\[\begin{split}
+ m\deg\bigl(\xi^d\cap[Z]\bigr)
+  &=\deg\bigl(\xi^{d-1}\cap[D_Z]\bigr)\\
+  &=\sum_j a_j\deg\bigl(\xi^{d-1}\cap[Z_j]\bigr)>0.
+ \end{split}\]
+Again \(m\geq0\) proves the desired strict positivity. The induction
+is complete. Taking \(Z=Y\) contradicts
+[eq:torsor-bundle-top-intersection-zero].
+Therefore \(Q\) is a scheme.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-torsor-projective-after-normalization}
+Let \(S\) be the spectrum of an excellent noetherian local ring,
+let \(A/S\) be an abelian scheme, and let \(Q\) be an fppf \(A\)-torsor
+algebraic space. Suppose that \(E\) is finite locally free of
+everywhere positive rank and \(X=\mathbf P_Q(E)\) is a scheme. If
+\(W\to S\) is the normalization of \(S_{\mathrm{red}}\), then
+\(Q_W\) is projective over \(W\).
+\end{proposition}
+
+
+\begin{proof}
+Let \(s\) be the closed point of \(S\). The morphism \(W\to S\) is
+finite and surjective by excellence. The scheme \(W\) is normal,
+noetherian, affine and semilocal, and all its closed points lie
+over \(s\). Its finitely many integral components are open and
+closed. We do not assume that \(W\to S\) is flat.
+The dual \(B=A^\vee\) is an abelian \(S\)-scheme and commutes with
+base change [PR, \S3.1][LaurentSchroer, Corollary~4.6].
+Lemma~[lem:dual-projective-finite-normal-cover] makes \(B_W\)
+projective over \(W\).
+
+The rank \(r\) of \(E\) is constant. Its locally constant rank
+function is constant on each connected geometric fibre of
+\(Q\to S\), hence descends to the connected local base.
+If \(r=1\), then \(X=Q\) is a scheme. An affine open in \(Q\) meeting
+the closed fibre is saturated by the \(A\)-action, so
+[BLR, 6.6, Theorem~2(c)] makes \(Q\) AF. This property passes
+through the finite map \(Q_W\to Q\). One affine open in \(Q_W\)
+therefore meets all closed \(W\)-fibres, and part (d) of the same
+theorem makes \(Q_W\) projective, exactly as in
+Lemma~[lem:dual-projective-finite-normal-cover].
+Assume henceforth that \(r\geq2\).
+
+\emph{Global boundaries.}
+Let \(U\subset X\) be an affine open meeting \(X_s\). The map
+\(U\to S\) is smooth and open, so is surjective. Its finite
+pullback \(U_W\) is affine and meets every fibre over \(W\).
+Those fibres are geometrically integral, so \(U_W\) is dense
+in every fibre, including after a residue-field extension.
+The scheme \(X_W\) is smooth over normal \(W\), hence normal;
+on every integral component of \(W\) it is integral, by the
+generic-fibre argument in
+Lemma~[lem:normal-affine-relative-boundary].
+
+The inclusion \(U_W\hookrightarrow X_W\) is affine because
+\(X_W\) is separated over affine \(W\). EGA IV\(_4\), 21.12.7,
+therefore makes its boundary a finite union of prime divisors.
+Give each component multiplicity one. The support of this
+effective cycle contains no irreducible component of any
+fibre, so EGA IV\(_4\), 21.14.3(i), makes it locally principal
+[EGA]. Normality makes the local equations regular
+non-zero-divisors, and equations with the same Weil divisor
+differ by a unit. We obtain a global effective Cartier divisor
+\(D_U\) on \(X_W\) with support \(X_W\setminus U_W\).
+It remains effective Cartier on every geometric fibre,
+because the section is nonzero on the nonempty open
+\((U_W)_{\bar w}\) of the integral fibre.
+
+On each open-and-closed component of \(W\), the chartwise
+argument proving [eq:torsor-bundle-picard-decomposition] gives
+\[\mathcal O_{X_W}(D_U)\simeq
+ \mathcal O_{X_W}(m_U)\otimes\pi_W^*M_U.\]
+Here \(M_U\) is a global line bundle on \(Q_W\), and \(m_U\) is a
+locally constant integer function on \(W\). The componentwise
+line bundles glue over the disjoint union. Every value of
+\(m_U\) is nonnegative: on a projective-space fibre containing
+a point of \(U_W\), the canonical section restricts to a nonzero
+section of \(\mathcal O(m_U)\). These boundaries and their factors
+\(M_U\) are defined over the whole of \(W\).
+
+\emph{Finite common kernels on every closed fibre.}
+For every \(M\in\operatorname{Pic}(Q_W)\) let
+\(\phi_M:A_W\to B_W\) be its translation homomorphism.
+It is defined after a local choice of torsor point and is
+independent of that choice [PR, \S3.6].
+For a closed \(w\in W\), choose
+\(k=\overline{\kappa(w)}\) and put
+\[K_w=\bigcap_{M\in\operatorname{Pic}(Q_W)}\ker(\phi_{M,k})\subset A_k.\]
+This is a finite intersection, by the noetherian ideal argument
+in the proof of
+Proposition~\ref{proposition-prop-normal-local-torsor-projective-bundle}.
+We claim it is finite.
+
+If not, its reduced identity component is a positive-dimensional
+abelian subvariety. Choose a translated integral curve
+\(C\subset Q_k\) in that component, as in that proposition.
+Every global line bundle on \(Q_W\) has degree zero on \(C\),
+including \(\det E_W\). Set
+\[Y=\mathbf P_C(E_W|_C),\qquad \xi=c_1(\mathcal O_Y(1)).\]
+Then \(Y\) is integral projective of dimension \(r\), is closed
+in \(X_k\), and the Chern relation gives
+\[\deg(\xi^r\cap[Y])=0.\]
+
+For completeness, the boundaries just constructed give the
+contradictory positivity uniformly over \(W\).
+For a positive-dimensional integral \(Z\subset Y\), choose
+an affine open \(U\) in the original scheme \(X\) containing the
+image of a point of \(Z\). That image lies over \(s\), so \(U\)
+belongs to the preceding construction. The intersection
+\((U_W)_k\cap Z\) is nonempty and affine, but cannot equal the
+positive-dimensional projective \(Z\).
+Thus \(D_U\) restricts to a nonempty effective Cartier divisor
+\(D_Z\) on \(Z\). If \(d=\dim Z\) and \(m=m_U(w)\geq0\), projection
+formula gives
+\begin{equation}
+ m\deg(\xi^d\cap[Z])=
+ \deg(\xi^{d-1}\cap[D_Z]).
+\end{equation}
+Indeed the omitted term is
+\[\deg\bigl(c_1(M_U|_C)\cap
+       \pi_{C*}(\xi^{d-1}\cap[Z])\bigr)=0:\]
+the pushforward is a one-cycle on the integral curve \(C\),
+and \(M_U|_C\) has degree zero.
+
+For \(d=1\), the right side of
+[eq:uniform-boundary-intersection] is strictly positive.
+For \(d>1\), write
+\([D_Z]=\sum_j a_j[Z_j]\) with \(a_j>0\) and \(\dim Z_j=d-1\).
+Induction makes every degree
+\(\deg(\xi^{d-1}\cap[Z_j])\) positive. In either case
+[eq:uniform-boundary-intersection], together with \(m\geq0\),
+gives \(\deg(\xi^d\cap[Z])>0\).
+Taking \(Z=Y\) contradicts its zero top intersection.
+This proves that every \(K_w\) is finite.
+
+\emph{A finite map to projective Picard-class torsors.}
+There are finitely many closed points in \(W\). At each one,
+select finitely many global line bundles defining the
+finite intersection \(K_w\), and take the union of these finite
+selections. Denote the resulting bundles by \(M_1,\ldots,M_n\).
+Their common kernel is finite on every closed geometric fibre.
+
+For each \(M_i\), the action defines
+\[f_i:Q_W\longrightarrow\operatorname{Pic}_{A_W/W},
+ \qquad q\longmapsto[\tau_q^*M_i].\]
+Its class modulo \(B_W\) is a single section \(\delta_i\) over \(W\).
+Indeed local choices of \(q\) differ by translation, and the
+corresponding Picard classes differ by an element of \(B_W\).
+They therefore agree in the quotient and descend.
+The associated homomorphism is \(\phi_{M_i}\).
+Thus \(f_i\) factors through the torsor \(P_{\delta_i}\).
+Lemma~[lem:projective-picard-class-torsor] makes each of
+these torsors projective over \(W\).
+
+Consider
+\[f=(f_1,\ldots,f_n):Q_W\longrightarrow
+       \prod_{i=1}^n P_{\delta_i}.\]
+It is proper because its target is separated over \(W\) and
+\(Q_W\) is proper over \(W\). On each closed geometric fibre it is,
+after a torsor-point choice, a translate of the product
+homomorphism \((\phi_{M_i})_i\). Its nonempty fibres are
+translates of the finite common kernel.
+The non-quasi-finite locus of \(f\) is closed in \(Q_W\), and its
+proper image in \(W\) contains no closed point. It is therefore
+empty. Hence \(f\) is proper and quasi-finite, and so finite
+Lemma \ref{spaces-more-morphisms-lemma-characterize-finite}.
+A finite algebraic space over its scheme target is a scheme.
+The finite pullback of a \(W\)-ample invertible sheaf on that
+target is \(W\)-ample on \(Q_W\). Thus \(Q_W\) is projective.
+
+If \(A\) has relative dimension zero, the common kernel is
+already finite without choosing line bundles; take \(n=0\)
+and the target to be \(W\). The same finiteness argument applies.
+\end{proof}
+
+\bibliography{spaces-more-morphisms-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

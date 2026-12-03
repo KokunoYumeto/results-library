@@ -1,0 +1,2410 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Number theory}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter collects the results of this project's AI research runs in this area, 100 of them, from 9 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+
+\section{A polynomial bound for the least prime factor of an odd perfect number with restricted exponents}
+\label{section-a-polynomial-bound-for-the-least-prime-f-1}
+
+\noindent
+Results library, Chapter 167. This chapter collects least-prime-factor bounds for restricted-exponent families of odd perfect numbers, with the six mixed-family thresholds in 167.3 and the polynomial bound in 167.4. The valuation balance and parent-prime congruences in 167.1–167.2 repeat the proved versions in chapter 184 and are merged there. The common-progression argument of that companion chapter cites Rosser and Schoenfeld (1962) and Ernvall-Hytönen and Palojärvi (2022), together with the Dirichlet theorem accepted in the supplied hypothesis-status record. The four bound statements here are retained as distinct because their constants differ, but this extraction supplies no proofs and omits the exact definition of the exponent family. The subject belongs to number theory and has no assigned Stacks Project tag.
+
+\begin{remark}[Statement; no proof was located in the run's text: Six mixed-exponent least-prime bounds]
+\label{theorem-theorem-opn-support}
+\emph{In its source, before it:} Euler's form is \[N=q^\alpha\prod_{p\ne q}p^{a_p},\qquad q\equiv\alpha\equiv1\pmod4, \qquad a_p\equiv0\pmod2.\] Here and throughout a product indexed by \(p\mid N\) runs over distinct prime factors; \(q\) is the \emph{special prime}.
+
+Every \(N\in\mathcal F(\mathcal P)\) has a prime factor strictly smaller than \(e^g\) at the following thresholds.
+\[\begin{array}{c|rrrrrr}
+\mathcal P&\{3,5\}&\{3,7\}&\{5,7\}&\{3,5,7\}&\{3,5,7,11\}&\{3,5,7,11,13\}\\\hline
+g&58&83&98&125&184&270
+\end{array}\]
+Here \(\mathcal F(\mathcal P)\) denotes the source's restricted-exponent family of odd perfect numbers indexed by the finite set \(\mathcal P\) of odd primes; its exact defining exponent condition is absent from the supplied extraction.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Polynomial least-prime bound]
+\label{theorem-theorem-opn-polynomial}
+\emph{In its source, before it:} Euler's form is \[N=q^\alpha\prod_{p\ne q}p^{a_p},\qquad q\equiv\alpha\equiv1\pmod4, \qquad a_p\equiv0\pmod2.\] Here and throughout a product indexed by \(p\mid N\) runs over distinct prime factors; \(q\) is the \emph{special prime}.
+
+Let \(\mathcal P\) be a nonempty finite set of odd primes, \(h=|\mathcal P|\) and \(B=\prod_{j\in\mathcal P}j\). Every \(N\in\mathcal F(\mathcal P)\) has a prime factor smaller than
+\[\min\big\{(e^hB)^{9000},\;B^{16000}\big\}.\]
+With the classical prime progression estimates alone the bound is
+\[\exp\!\left(360\sum_{j\in\mathcal P}\max(j,e^9)\right).\]
+Here \(\mathcal F(\mathcal P)\) denotes the source's restricted-exponent family of odd perfect numbers indexed by the finite set \(\mathcal P\) of odd primes; its exact defining exponent condition is absent from the supplied extraction.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Common-progression numerical bounds]
+\label{theorem-theorem-opn-numeric}
+If \(N\in\mathcal F(\mathcal P)\), its least prime factor is strictly smaller than \(e^g\) for the following values of \(g\):
+\[\begin{array}{c|r}
+\mathcal P&g\\\hline
+\{3,5\}&123.61\\
+\{3,7\}&179.90\\
+\{5,7\}&247.63\\
+\{3,5,7\}&486.56\\
+\{3,5,7,11\}&3760.16\\
+\{3,5,7,11,13\}&49601.77
+\end{array}\]
+Here \(\mathcal F(\mathcal P)\) denotes the source's restricted-exponent family of odd perfect numbers indexed by the finite set \(\mathcal P\) of odd primes; its exact defining exponent condition is absent from the supplied extraction.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Uniform common-progression bound]
+\label{theorem-theorem-opn-general}
+For a nonempty finite set \(\mathcal P\) of odd primes, put \(B=\prod_{\ell\in\mathcal P}\ell\), let \(\varphi\) denote Euler's totient function, and define
+\[W(\mathcal P)=\varphi(B)\sum_{\ell\in\mathcal P}\frac1{\ell-1}
+ =\sum_{\ell\in\mathcal P}\prod_{j\in\mathcal P\setminus\{\ell\}}(j-1).\]
+Every \(N\in\mathcal F(\mathcal P)\) has a prime factor strictly below
+\begin{equation}
+ C(\mathcal P)=\exp\!\left(10^6 W(\mathcal P)(1+\log L)\right).
+\end{equation}
+Here \(L\) is the source's prime-size parameter, whose defining equation is also absent from this extraction.
+Here \(\mathcal F(\mathcal P)\) denotes the source's restricted-exponent family of odd perfect numbers indexed by the finite set \(\mathcal P\) of odd primes; its exact defining exponent condition is absent from the supplied extraction.
+\end{remark}
+
+
+\section{Least prime factors of odd perfect numbers with restricted exponents}
+\label{section-least-prime-factors-of-odd-perfect-numbe-2}
+
+\noindent
+Results library, Chapter 184. This chapter studies divisor sums and effective least-prime-factor bounds for restricted-exponent families of odd perfect numbers. The geometric and divisor-zeta interpretations in 184.1–184.9 lead to the valuation balance in 184.11 and the family reduction in 184.23, while 184.18 and 184.20 state explicit numerical and uniform bounds. Its sieve arguments use Rosser and Schoenfeld (1962), Yamada (2020), and Ernvall-Hytönen and Palojärvi (2022), together with Alpöge (2026) in the scope accepted by the supplied hypothesis-status record. Chapter 167 gives distinct stronger bounds and repeats the valuation and parent-prime results, whose proof-bearing representatives are retained here. The exact definition of the family and several auxiliary sieve constants were not included by the extractor, so the affected rows identify those gaps without changing the bounds. No Stacks Project tag was assigned to these arithmetic results.
+
+\begin{proposition}[Divisor sums as finite-field point counts]
+\label{proposition-p-counts}
+For a prime \(p\) and \(a\ge1\),
+\[\sigma(p^a)=\#\mathbb P^a(\mathbb F_p)=[p]_a
+ =\prod_{d\mid a+1,\ d>1}\Phi_d(p),\qquad
+ p^a=\#\mathbb A^a(\mathbb F_p).\]
+Consequently \(N\) is perfect if and only if
+\[\prod_{p\mid N}\#\mathbb P^{a_p}(\mathbb F_p)
+ =2\prod_{p\mid N}\#\mathbb A^{a_p}(\mathbb F_p).\]
+Here \(N=\prod_{p\mid N}p^{a_p}\) is the prime factorization, \(\sigma(N)=\sum_{d\mid N}d\) is the divisor sum, and \([x]_a=1+x+\cdots+x^a\). The symbol \(\Phi_d\) denotes the \(d\)th cyclotomic polynomial; \(\mathbb P^a\) and \(\mathbb A^a\) are projective and affine space.
+\end{proposition}
+
+
+\begin{proof}
+Every line through zero in \(\mathbb F_p^{a+1}\) has \(p-1\) nonzero vectors, and distinct lines partition all \(p^{a+1}-1\) nonzero vectors. Thus the projective count is \((p^{a+1}-1)/(p-1)\). Factor \(x^{a+1}-1\) into cyclotomic polynomials and cancel \(x-1\). The affine count is immediate, and multiplicativity of \(\sigma\) gives the last assertion.
+\end{proof}
+
+\begin{theorem}[The finite divisor zeta function and its zeros]
+\label{theorem-t-partition}
+The ideals of \(\mathbb Z/N\mathbb Z\) have index \(d\) for precisely the divisors \(d\mid N\), each once. Therefore \(Z_N\) is its ideal-index zeta function. Moreover
+\begin{align*}
+ Z_N(\beta)&=\prod_{p^{a}\parallel N}[p^{-\beta}]_a,\\
+ Z_N(-\beta)&=N^\beta Z_N(\beta),\\
+ \Xi_N(\beta):=N^{\beta/2}Z_N(\beta)
+ &=\prod_{p^a\parallel N}
+ \frac{\sinh((a+1)\beta\log p/2)}{\sinh(\beta\log p/2)}.
+\end{align*}
+Every apparent pole of the last expression is removable, and \(\Xi_N\) is entire and even. The zeros of \(Z_N\) are exactly
+\[\beta=\frac{2\pi i m}{(a+1)\log p},\qquad p^a\parallel N,
+ \quad m\in\mathbb Z,\quad (a+1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  m;\]
+all are simple and have real part zero. Finally,
+\[N\text{ is perfect}\quad\Longleftrightarrow\quad Z_N(1)=2
+ \quad\Longleftrightarrow\quad Z_N(-1)=2N.\]
+Here \(N\ge1\), \(Z_N(\beta)=\sum_{d\mid N}d^{-\beta}\), \([x]_a=1+x+\cdots+x^a\), and \(p^a\parallel N\) means that \(a\) is the exact exponent of \(p\) in \(N\).
+\end{theorem}
+
+
+\begin{proof}
+The inverse image of an ideal under \(\mathbb Z\to\mathbb Z/N\mathbb Z\) is an ideal \(d\mathbb Z\) containing \(N\mathbb Z\), so \(d\mid N\) and its index is \(d\). Unique factorization of divisors gives the product. The involution \(d\mapsto N/d\) gives the functional equation. For \(u=\beta\log p/2\),
+\[[e^{-2u}]_a=e^{-au}\frac{e^{(a+1)u}-e^{-(a+1)u}}{e^u-e^{-u}},\]
+which proves the hyperbolic expression wherever the denominator is nonzero and then everywhere by continuation. It is already a finite sum of exponentials; the functional equation proves its evenness.
+
+The polynomial \([X]_a\) has as its zeros the nontrivial \((a+1)\)st roots of unity, all simple. Composition with \(e^{-\beta\log p}\) preserves simplicity because its derivative is nonzero. A zero common to the factors for distinct primes \(p,r\) would imply a nonzero rational relation between \(\log p\) and \(\log r\), and hence \(p^u=r^v\) for nonzero integers \(u,v\), contrary to unique factorization. This proves the zero assertions. Finally \(Z_N(-1)=\sigma(N)\) and the functional equation gives \(Z_N(1)=\sigma(N)/N\).
+\end{proof}
+
+\begin{proposition}[The divisor probability law as independent projective flags]
+\label{proposition-p-gibbs}
+For real \(\beta\), let \(\mu_\beta(d)=d^{-\beta}/Z_N(\beta)\) on the divisors of \(N\). At \(\beta=1\), the exponents \(X_p=v_p(d)\) are independent and
+\[\mathbb P(X_p=j)=\frac{p^{a_p-j}}{[p]_{a_p}}
+ =\frac{\#\mathbb A^{a_p-j}(\mathbb F_p)}{\#\mathbb P^{a_p}(\mathbb F_p)}.\]
+Thus the divisor law is the law of the depths of independent uniform projective points in the standard flag stratifications. The probability that all the points lie in the largest affine charts is \(N/\sigma(N)\), and is \(1/2\) exactly when \(N\) is perfect.
+Here \(N=\prod_{p\mid N}p^{a_p}\) is the prime factorization, \(\sigma(N)=\sum_{d\mid N}d\) is the divisor sum, and \([x]_a=1+x+\cdots+x^a\). Also \(Z_N(\beta)=\sum_{d\mid N}d^{-\beta}\) and the displayed probability is for \(0\le j\le a_p\).
+\end{proposition}
+
+
+\begin{proof}
+The Euler product normalizes each coordinate separately. Multiplication of \(p^{-j}/[p^{-1}]_a\) by \(p^a/p^a\) gives the stated probability. The standard flag partitions \(\mathbb P^a\) into \(\mathbb A^a,\mathbb A^{a-1},\ldots,\mathbb A^0\); its stratum of depth \(j\) has \(p^{a-j}\) points. Taking \(j=0\) at every prime proves the final assertion.
+\end{proof}
+
+\begin{proposition}[Factorial divisor zeta limits and the perfect-number product]
+\label{proposition-p-limit}
+The functions \(Z_{n!}(\beta)\) converge locally uniformly to \(\zeta(\beta)\) on \(\Re\beta>1\), while \(Z_{n!}(1)\to\infty\). For a perfect number,
+\[\prod_{p\mid N}(1-p^{-1})^{-1}
+ =2\prod_{p\mid N}(1-p^{-a_p-1})^{-1}>2.\]
+If \(N\) is odd and \(q\) is its special prime, the right side is at most
+\[2(1-q^{-2})^{-1}\prod_{p\mid N,\ p\ne q}(1-p^{-3})^{-1}.\]
+Here \(N=\prod_{p\mid N}p^{a_p}\) is the prime factorization, \(\sigma(N)=\sum_{d\mid N}d\) is the divisor sum, and \([x]_a=1+x+\cdots+x^a\). Here \(Z_m(\beta)=\sum_{d\mid m}d^{-\beta}\) and, for an odd perfect number, \(q\) is its unique prime with odd exponent, satisfying \(q\equiv a_q\equiv1\pmod4\).
+\end{proposition}
+
+
+\begin{proof}
+Every integer \(d\le n\) divides \(n!\). On \(\Re\beta\ge1+\epsilon\), the absolute error is at most \(\sum_{d>n}d^{-1-\epsilon}\), which tends to zero. At \(\beta=1\) the divisor sum contains the first \(n\) terms of the harmonic series. The product identities follow from \(\sigma(N)/N=\prod_p(1-p^{-a_p-1})/(1-p^{-1})\). Euler's form gives \(a_q\ge1\) and \(a_p\ge2\) elsewhere. All product factors are positive, so the indicated comparisons follow.
+\end{proof}
+
+\begin{theorem}[Perfect-number hypersurfaces and cyclotomic norms]
+\label{theorem-t-hypersurface}
+Perfect numbers with distinct ordered prime factors and exponent vector \(\mathbf a\) correspond exactly to the points of \(V_{\mathbf a}(\mathbb Z)\) whose coordinates are distinct primes. On the open torus the maps \(y_i=x_i^{-1}\) identify \(V_{\mathbf a}\) and \(W_{\mathbf a}\). Every factor admits the norm expression
+\[[x]_a=\prod_{d\mid a+1,\ d>1}\Phi_d(x),\qquad
+ \Phi_d(x)=N_{\mathbb Q(\zeta_d)/\mathbb Q}(x-\zeta_d).\]
+For a prime \(r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  d\) and an integer \(x\), \(r\mid\Phi_d(x)\) if and only if \(x\) has order exactly \(d\) in \(\mathbb F_r^\times\). In that case \(r\equiv1\pmod d\).
+Here \(\mathbf a=(a_1,\ldots,a_k)\) has positive integer entries, \([z]_a=1+z+\cdots+z^a\), \(V_{\mathbf a}\subset\mathbb A^k\) is defined by \(\prod_i[x_i]_{a_i}=2\prod_i x_i^{a_i}\), and \(W_{\mathbf a}\subset\mathbb A^k\) by \(\prod_i[y_i]_{a_i}=2\). Here \(\zeta_d\) is a primitive \(d\)th root of unity and \(\Phi_d\) its cyclotomic polynomial.
+\end{theorem}
+
+
+\begin{proof}
+Multiplicativity proves the first assertion. The identity \([x^{-1}]_a=x^{-a}[x]_a\) proves the torus isomorphism over \(\mathbb Z\). The conjugates of \(\zeta_d\) are its primitive roots, whose product polynomial is \(\Phi_d\). If \(r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  d\), \(X^d-1\) is separable in characteristic \(r\), and the roots of its cyclotomic factor \(\Phi_d\) are exactly the elements of order \(d\). Such an element lies in \(\mathbb F_r\) exactly when its order divides \(r-1\). This is the elementary cyclotomic splitting condition used in the sieve.
+\end{proof}
+
+\begin{theorem}[Singularities of the perfect-number hypersurfaces]
+\label{theorem-t-singular}
+Let \(D_a(y)=\sum_{m=1}^a my^{m-1}\). The complex singular points of \(W_{\mathbf a}\) are exactly the tuples satisfying
+\[D_{a_i}(y_i)=0\ (1\le i\le k),\qquad \prod_i[y_i]_{a_i}=2.\]
+There are at most \(\prod_i(a_i-1)\) such points. In particular the hypersurface is nonsingular if some \(a_i=1\). Its positive real part is smooth and is the graph of a real-analytic function of the first \(k-1\) coordinates on
+\[\{(y_1,\ldots,y_{k-1})>0:\prod_{i<k}[y_i]_{a_i}<2\}.\]
+The same smoothness assertions hold for \(V_{\mathbf a}\) on the torus. Off the torus,
+\[V_{\mathbf a}\cap\{x_i=0\}
+ =\{x_i=0,\ \prod_{j\ne i}[x_j]_{a_j}=0\}.\]
+Here \(\mathbf a=(a_1,\ldots,a_k)\) has positive integer entries, \([z]_a=1+z+\cdots+z^a\), \(V_{\mathbf a}\subset\mathbb A^k\) is defined by \(\prod_i[x_i]_{a_i}=2\prod_i x_i^{a_i}\), and \(W_{\mathbf a}\subset\mathbb A^k\) by \(\prod_i[y_i]_{a_i}=2\).
+\end{theorem}
+
+
+\begin{proof}
+Every factor \([y_i]_{a_i}\) is nonzero on \(W_{\mathbf a}\). The \(i\)th partial derivative of its defining polynomial is \(D_{a_i}(y_i)\prod_{j\ne i}[y_j]_{a_j}\); hence it vanishes exactly when \(D_{a_i}(y_i)=0\). This gives the singularity criterion and degree bound. On the positive axis each \(D_a\) is positive and \([y]_a\) increases analytically from \(1\) to infinity. There is exactly one last coordinate with the required value whenever the product of the first factors is less than \(2\); the implicit function theorem proves analyticity. The torus isomorphism preserves smoothness. Setting \(x_i=0\) directly gives the last formula.
+\end{proof}
+
+\begin{proposition}[A finite nonsingularity certificate for small exponent vectors]
+\label{proposition-p-finite}
+For every vector of length at most four with entries in
+\(\{1,2,4,5,6,8,9,10,12\}\), \(W_{\mathbf a}(\mathbb C)\) is nonsingular. The smallest distance from \(2\) of a product of at most four associated critical values belongs to
+\[(0.00918989199914793968,\ 0.00918989199914793969).\]
+It occurs for exponents \((6,12,12)\).
+Here \(\mathbf a=(a_1,\ldots,a_k)\) has positive integer entries, \([z]_a=1+z+\cdots+z^a\), \(V_{\mathbf a}\subset\mathbb A^k\) is defined by \(\prod_i[x_i]_{a_i}=2\prod_i x_i^{a_i}\), and \(W_{\mathbf a}\subset\mathbb A^k\) by \(\prod_i[y_i]_{a_i}=2\). An associated critical value is \([z]_a\) at a root of \(D_a(z)=\frac{d}{dz}[z]_a\).
+\end{proposition}
+
+
+\begin{proof}
+For \(a=1\) there is no critical point. For each of the other eight exponents the polynomial \(D_a\) has \(a-1\) roots. They are simple: after multiplication by \((y-1)^2\), it becomes \(ay^{a+1}-(a+1)y^a+1\), whose derivative is \(a(a+1)y^{a-1}(y-1)\); neither \(0\) nor \(1\) is a root of \(D_a\). Certified complex root isolation at 160 bits therefore isolates all 48 critical points. Polynomial evaluation gives balls for the 48 critical values. Commutativity reduces all products of lengths one through four to the \(270724\) combinations with repetition of those 48 balls. Multiplying each and evaluating its distance from 2 produces a positive lower endpoint in every case. The smallest lower endpoint and smallest upper endpoint enclose the minimum in the rational interval displayed above. All root balls and the exact enumeration counts are in the certificate generated by the original program \texttt{structural\_checks}. The singularity criterion of Theorem~\ref{theorem-t-singular} completes the finite proof.
+\end{proof}
+
+\begin{proposition}[Descartes’ composite-coordinate point]
+\label{proposition-p-descartes}
+The point \((3,7,11,13,22021)\) lies in \(V_{(2,2,2,2,1)}(\mathbb Z)\). Its coordinates are odd and pairwise coprime, but \(22021=19^2\cdot61\) is composite. Thus replacing prime coordinates by odd pairwise coprime coordinates invalidates a proposed nonexistence statement.
+Here \(\mathbf a=(a_1,\ldots,a_k)\) has positive integer entries, \([z]_a=1+z+\cdots+z^a\), \(V_{\mathbf a}\subset\mathbb A^k\) is defined by \(\prod_i[x_i]_{a_i}=2\prod_i x_i^{a_i}\), and \(W_{\mathbf a}\subset\mathbb A^k\) by \(\prod_i[y_i]_{a_i}=2\).
+\end{proposition}
+
+
+\begin{proof}
+The factors on the left are \(13,57,133,183,22022\). Their product is \(397171152378\), which is also \(2\cdot3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021\). The factorization of the last coordinate proves pairwise coprimality and compositeness. This is Descartes' classical example; its numerical verification supplies the precise obstruction here.
+\end{proof}
+
+\begin{proposition}[Character sums for the perfect-number hypersurface]
+\label{proposition-p-characters}
+For an odd prime \(r\), extend every multiplicative character \(\chi\) of \(\mathbb F_r^\times\), including the trivial one, by \(\chi(0)=0\). Put
+\(T_a(\chi)=\sum_{y\in\mathbb F_r}\chi([y]_a)\). Then
+\[\#W_{\mathbf a}(\mathbb F_r)
+ =\frac1{r-1}\sum_\chi\overline\chi(2)\prod_iT_{a_i}(\chi),\]
+where
+\[T_a(\chi)=\chi(a+1)+\sum_{y\ne1}
+ \chi(y^{a+1}-1)\overline\chi(y-1).\]
+If \(m\mid r-1\) and \(\chi\) has order \(m\), the affine curve \(v^m=[y]_a\) has
+\(r+\sum_{j=1}^{m-1}T_a(\chi^j)\) points.
+Here \(\mathbf a=(a_1,\ldots,a_k)\) has positive integer entries, \([z]_a=1+z+\cdots+z^a\), \(V_{\mathbf a}\subset\mathbb A^k\) is defined by \(\prod_i[x_i]_{a_i}=2\prod_i x_i^{a_i}\), and \(W_{\mathbf a}\subset\mathbb A^k\) by \(\prod_i[y_i]_{a_i}=2\).
+\end{proposition}
+
+
+\begin{proof}
+Character orthogonality gives the indicator of a nonzero product being \(2\); any zero factor contributes zero by convention. Summation over the independent coordinates gives the first formula. The geometric-sum identity for \(y\ne1\) gives the second. For each nonzero \(z\), the number of \(m\)th roots is \(1+\sum_{j=1}^{m-1}\chi^j(z)\); for \(z=0\) the same expression is one under the extension convention. Summing proves the curve formula.
+\end{proof}
+
+\begin{proposition}[Valuations of geometric sums and cyclotomic factors]
+\label{proposition-p-valuations}
+For \(n\ge1\),
+\[v_r(p^n-1)=\begin{cases}0&o\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n,\\ c+v_r(n/o)&o\mid n,\end{cases}\]
+and
+\[v_r(\Phi_n(p))=\begin{cases}c&n=o,\\1&n=or^j, j\ge1,\\0&\text{otherwise}.\end{cases}\]
+In particular, if \(r\mid\Phi_n(p)\), either \(n=o\) and \(r\equiv1\pmod n\), or \(n=or^j\) with \(j\ge1\) and \(r\) is the largest prime factor of \(n\).
+Here \(p\) and \(r\) are distinct primes with \(r\) odd, \(o=\operatorname{ord}_r(p)\), \(c=v_r(p^o-1)\), \(v_r\) is the \(r\)-adic valuation, and \(\Phi_n\) is the \(n\)th cyclotomic polynomial.
+\end{proposition}
+
+
+\begin{proof}
+If \(X\equiv1\pmod r\), expansion of \((1+(X-1))^r\) shows that \((X^r-1)/(X-1)\) has valuation one: its first term is \(r\), and every other term has valuation at least two for odd \(r\). If \((m,r)=1\), the quotient \((X^m-1)/(X-1)\) is congruent to \(m\) modulo \(r\). Iteration gives \(v_r(X^m-1)=v_r(X-1)+v_r(m)\). Apply this with \(X=p^o\); if \(o\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n\), the residue is not one.
+
+To obtain the cyclotomic statement, sum \(v_r(\Phi_d(p))\) over \(d\mid n\). The proposed right side sums, when \(o\mid n\), to \(c\) plus the number of positive \(j\) for which \(or^j\mid n\), namely \(c+v_r(n/o)\), since \(o\mid r-1\). When \(o\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n\) it sums to zero. Uniqueness of divisor-sum inversion proves the formula. Finally every prime factor of \(o\) is less than \(r\), which proves the last assertion.
+\end{proof}
+
+\begin{theorem}[The prime-valuation balance for an odd perfect number]
+\label{theorem-t-balance}
+Let \(N=\prod p^{a_p}\) be odd and of Euler form, with one special prime \(q\equiv a_q\equiv1\pmod4\) and all other exponents even. For every odd prime \(r\) and \(p\mid N\), \(p\ne r\), let \(o=\operatorname{ord}_r(p)\). Then
+\[v_r(\sigma(p^{a_p}))=
+ \begin{cases}
+ 0&o\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a_p+1,\\
+ v_r(a_p+1)&o=1,\\
+ v_r(p^o-1)+v_r((a_p+1)/o)&o>1, o\mid a_p+1.
+ \end{cases}\]
+The integer \(N\) is perfect if and only if, for every odd prime \(r\),
+\[v_r(N)=\sum_{p\mid N,\ p\ne r}v_r(\sigma(p^{a_p})).\]
+Equivalently one may require these balances only for \(r\mid N\), together with the assertion that no odd prime outside \(N\) divides any \(\sigma(p^{a_p})\).
+Here \(a_p=v_p(N)\), \(v_r\) is the \(r\)-adic valuation, \(\sigma(m)=\sum_{d\mid m}d\), and \(\operatorname{ord}_r(p)\) is multiplicative order modulo \(r\).
+\end{theorem}
+
+
+\begin{proof}
+Subtract the valuation of \(p-1\) from that of \(p^{a_p+1}-1\) and apply Proposition~\ref{proposition-p-valuations}. When \(p=r\), the divisor sum is one modulo \(r\) and contributes zero. Necessity is obtained by taking valuations of \(\sigma(N)=2N\). For sufficiency, the balances give equality of all odd-prime valuations. Euler form gives \(v_2(\sigma(N))=1\): the unique even factor is \(\sigma(q^{a_q})\), and writing \(a_q+1=2t\) with \(t\) odd factors it into \(q+1\) times an odd sum; \(q+1\equiv2\pmod4\). Thus both sides have the same valuation at every prime, so they are equal. The last formulation is exactly the separation of the valuations at primes inside and outside the support.
+\end{proof}
+
+\begin{lemma}[Parent primes and Euler congruences]
+\label{lemma-c-parents}
+Let \(N\) be an odd perfect number. Every prime \(r\mid N\) has a different prime \(p\mid N\) with \(r\mid\sigma(p^{a_p})\). If \(p\) is non-special, its order modulo \(r\) is odd; writing \(2^s\parallel r-1\), it lies in \((\mathbb F_r^\times)^{2^s}\). In particular it is a quadratic residue. If \(p=q\), the order has 2-adic valuation at most one. If \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N\), then
+\[q\equiv N\equiv1\pmod{12},\qquad a_q\equiv1\text{ or }9\pmod{12}.\]
+Here \(N=\prod p^{a_p}\), \(\sigma(m)=\sum_{d\mid m}d\), and \(q\) is the unique prime with odd exponent in Euler's form, satisfying \(q\equiv a_q\equiv1\pmod4\). The relation \(2^s\parallel r-1\) means exact divisibility.
+\end{lemma}
+
+
+\begin{proof}
+A positive left side in the balance requires a positive summand. The order divides \(a_p+1\), which is odd for a non-special prime and has valuation one at 2 for \(q\). In a cyclic group of order \(2^sm\), \(m\) odd, the elements of odd order form its subgroup of \(2^s\)th powers. If \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N\) and \(q\equiv-1\pmod3\), then \(3\mid q+1\mid\sigma(q^{a_q})\), a contradiction. Thus \(q\equiv1\pmod3\), and the valuation formula implies \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a_q+1\). Combined with the Euler congruences this leaves \(a_q\equiv1,9\pmod{12}\). Every other factor occurs to an even exponent, so \(N\equiv1\pmod3\) and \(N\equiv1\pmod4\).
+\end{proof}
+
+\begin{proposition}[A density-sensitive high-integral sieve replacement]
+\label{proposition-prop-high-density}
+Assume the hypotheses of Proposition~\ref{proposition-prop-grid}, with \(y\ge10^8\). For each \(\ell\) also
+assume \(A_0+D_0\ge0\) and \(A_\ell+D_\ell\ge0\), and put
+\begin{align*}
+ \widehat Z_\ell={}&Z_\ell(c)
+ +2(\ell-1)\eta_B(y)(e^c-1)
+ +g(\ell-1)(e^c-1)y^{-1},\\
+ \mathcal M_\ell(x)={}&(1+\kappa_\ell)\operatorname{Ein}(c)
+       +(1-\kappa_\ell)\operatorname{Ein}(cx)+\widehat Z_\ell x/g,\\
+ \Xi_\ell(x)={}&1-\exp\{-cv/u+\mathcal M_\ell(x)\}
+ \qquad(0\le x\le1),
+\end{align*}
+with \(\operatorname{Ein}(0)=0\). Suppose
+\begin{equation}
+ (1-\kappa_\ell)c+\widehat Z_\ell/g\ge0,\qquad
+ cv/u>\mathcal M_\ell(1).
+\end{equation}
+For any rational partition \(0=x_0<x_1<\cdots<x_m=1\), the conclusion of
+Proposition~\ref{proposition-prop-grid} remains valid on replacing
+\(\mathcal H_\ell(g)\) in its formula by
+\begin{equation}
+ \mathcal H_\ell^{\rm dens}(g)
+ =\frac{v}{\kappa_\ell g}
+ \sum_{j=0}^{m-1}
+ \frac{x_{j+1}^{\kappa_\ell}-x_j^{\kappa_\ell}}
+      {\Xi_\ell(x_{j+1})}.
+\end{equation}
+Here \(0^{\kappa_\ell}=0\), and all other terms and prefactors remain as
+in Proposition~\ref{proposition-prop-grid}.
+The referenced grid criterion is 184.16 and \(\operatorname{Ein}(t)=\int_0^t(e^s-1)\,ds/s\).
+\end{proposition}
+
+
+\begin{proof}
+Take \(s\ge vg\), \(z=e^{s/v}\), \(\delta=cv/s\), and \(x=vg/s\).
+Then \(\log z=g/x\), \(\delta=cx/g\) and \(0<x\le1\).
+The actual sieve weight is bounded by
+\[\rho_\ell(p)\le1
+ +(\ell-1)\mathbf1_{p<y,\ p\equiv1\ (\ell)}
+ +(\ell-1)\mathbf1_{p\ge y,\ p\equiv1\ (B)}
+ +\mathbf1_{p=\ell}.\]
+The possible deletion of the special prime decreases this weight.
+
+For any set \(\mathcal C\) of primes whose weighted sum has density \(\alpha\), global lower constant
+\(A\) and endpoint upper constant \(D\), the integration-by-parts argument
+in Theorem~\ref{theorem-thm-criterion} gives
+\[\sum_{\substack{p<t\\ p\in\mathcal C}}\frac{p^\delta-1}{p}
+ \le\alpha\operatorname{Ein}(\delta\log t)
+ +(A+D)\frac{t^\delta-1}{\log t}-A\delta
+ \qquad(t\ge Y).\]
+Apply it to all primes up to \(z\) and to the class \(1\pmod\ell\) below \(y\).
+For the latter error term use
+\(e^{cx}-1\le x(e^c-1)\), valid for \(0\le x\le1\), and the assumed
+nonnegativity of \(A_\ell+D_\ell\). The combined errors from these two
+applications are at most
+\[\frac{x}{g}\{C_\ell(e^c-1)-A_\ell^*c\}.\]
+For the primes \(y<p<z\) in the class \(1\pmod B\), expand \(p^\delta-1\)
+in its positive power series and apply [eq:tailmoments]
+term by term. This gives
+\[\sum_{\substack{y<p<z\\ p\equiv1\ (B)}}
+       \frac{p^\delta-1}{p}
+ \le\frac{\operatorname{Ein}(c)-\operatorname{Ein}(cx)}{\varphi(B)}
+        +\frac{2\eta_B(y)x(e^c-1)}g.\]
+If \(y\) itself is prime, its omitted contribution to the extra classes
+is at most \((\ell-1)(e^{cx}-1)/y\), hence at most
+\((\ell-1)x(e^c-1)/y\). This bound is harmless also when \(y\) is not prime.
+Finally, since \(\log z\ge\log Y\),
+\[\frac{\ell^\delta-1}{\ell}
+ \le\frac{x\log Y}{g\ell}
+             \left(e^{c\log\ell/\log Y}-1\right)\]
+by the same convexity inequality. Adding the density terms and all
+errors proves the explicit moment bound
+\begin{equation}
+ \sum_{p<z}\frac{\rho_\ell(p)}p(p^\delta-1)
+ \le (1+\kappa_\ell)\operatorname{Ein}(c)
+       +(1-\kappa_\ell)\operatorname{Ein}(cx)+\widehat Z_\ell x/g
+ =\mathcal M_\ell(x).
+\end{equation}
+The formula also bounds the endpoint \(z=y\), where the high interval
+is empty.
+
+Since \(\varphi(B)\ge\ell-1\), we have \(0<\kappa_\ell\le1\).
+Differentiation gives
+\[\mathcal M_\ell'(x)
+ =(1-\kappa_\ell)\frac{e^{cx}-1}{x}+\widehat Z_\ell/g,\]
+with continuous value \((1-\kappa_\ell)c+\widehat Z_\ell/g\) at zero.
+The quotient increases, as its positive power series shows.
+Thus [eq:high-density-tests] makes \(\mathcal M_\ell\) nondecreasing
+and \(\Xi_\ell\) positive and nonincreasing throughout \([0,1]\).
+The Rankin argument now gives
+\[G_\ell(t^{1/u})\ge V_\ell(t^{1/v})^{-1}
+                         \Xi_\ell(vg/\log t)
+ \qquad(t\ge y^v).\]
+
+After the common product prefactors have been bounded as in
+Proposition~\ref{proposition-prop-grid}, the remaining high integral is
+\[v^{1+\kappa_\ell}g^{\kappa_\ell-1}
+ \int_{vg}^\infty\frac{s^{-1-\kappa_\ell}}
+                         {\Xi_\ell(vg/s)}\,ds
+ =\frac vg\int_0^1\frac{x^{\kappa_\ell-1}}{\Xi_\ell(x)}\,dx.\]
+On \([x_j,x_{j+1}]\) the reciprocal denominator is at most
+\(1/\Xi_\ell(x_{j+1})\). Integrating the power exactly yields
+[eq:high-density-grid]. The integral converges at zero because
+\(\kappa_\ell>0\) and \(\Xi_\ell(0)>0\). This proves the stated replacement.
+\end{proof}
+
+\begin{lemma}[An explicit Laplace minorant for the sieve sum]
+\label{lemma-lem-laplace}
+If \(P(X)=\sum_{j=1}^D a_jX^j\) satisfies
+\(P(e^{-t})\le\mathbf1_{[0,1)}(t)\) for all \(t\ge0\), then
+\[G^*_\ell(w)\ge\sum_{j=1}^D a_jF_\ell(j/\log w)\qquad(w>1).\]
+There is an explicitly certified rational polynomial of degree \(20\) with this
+property and \(\int_0^\infty tP(e^{-t})\,dt>0.245\).
+Here \(G_\ell^*(w)=\sum_{d<w}g_\ell^*(d)\) and \(F_\ell(s)=\sum_{d\ge1}g_\ell^*(d)d^{-s}\) are the cumulative sum and Dirichlet series of the source nonnegative sieve weights.
+\end{lemma}
+
+
+\begin{proof}
+Multiply the pointwise inequality at \(t=\log d/\log w\) by
+\(g^*_\ell(d)\) and sum. Absolute convergence of each of the finitely many
+Dirichlet series justifies the interchange, including coefficients of either sign.
+
+Here is the polynomial used throughout this paper. In the Bernstein basis put
+\[P(X)=\sum_{k=0}^{20}b_k\binom{20}{k}X^k(1-X)^{20-k},\qquad
+ b_k=\beta_k-\frac{k}{20\cdot10^6}.\]
+Take \(\beta_0=\cdots=\beta_4=0\), \(\beta_{14}=\cdots=\beta_{20}=1\),
+and take the following exact decimals for the remaining coefficients:
+\[\begin{array}{r|r|r|r}
+k&\beta_k&k&\beta_k\\\hline
+5&-0.0814494489&6&0.8392834516\\
+7&-5.0448233559&8&18.5134343659\\
+9&-41.6210123763&10&51.1242469801\\
+11&-32.3884797621&12&13.7424632908\\
+13&-1.7354744565&&
+\end{array}\]
+Let \(A=46/125\). The finite positive exponential series through degree \(11\)
+gives \(e>125/46\), hence \(A>e^{-1}\). The Bernstein coefficients of \(P\) on
+\([0,A]\) and \([A,1]\) respectively are
+\[L_k=\sum_{j=0}^k\binom kj A^j(1-A)^{k-j}b_j,
+ \qquad
+ R_k=\sum_{j=k}^{20}\binom{20-k}{j-k}A^{j-k}(1-A)^{20-j}b_j.\]
+Substitution of the displayed rationals gives \(L_k\le0\) and \(R_k\le1\)
+for all \(0\le k\le20\). These \(42\) exact rational comparisons are reproduced
+by the program \texttt{laplace\_minorant}. Since Bernstein basis functions are
+nonnegative and sum to one, \(P\le0\) on \([0,A]\) and \(P\le1\) on \([A,1]\).
+In particular the inequality holds also at \(t=1\), with right side zero.
+Termwise integration gives
+\[\int_0^\infty tP(e^{-t})\,dt=\sum_{j=1}^{20}\frac{a_j}{j^2}
+ =\frac{862758300360618683943697}{3518985453984000000000000}
+ >\frac{245}{1000}.\]
+All operations in this paragraph are rational; the certificate does not
+use the floating optimization that originally suggested the coefficients.
+\end{proof}
+
+\begin{lemma}[Meromorphic continuation and bounds for the sieve Dirichlet series]
+\label{lemma-lem-riesz-continuation}
+The product \(H_\ell\) is holomorphic for \(\Re s>-1/2\), and
+\[F_\ell(s)=\zeta(1+s)^2 A_\ell^{\rm R}(s),\qquad
+ A_\ell^{\rm R}(s)=(1-\ell^{-1-s})
+       \prod_{\chi\ne\chi_0}L(1+s,\chi)H_\ell(s).\]
+Suppose \(H_\ell^\star\) bounds \(|H_\ell(-1/4+it)|\) for all real \(t\). Then
+\[|F_\ell(-1/4+it)|\le
+ \begin{cases}M_{\ell,0},&|t|\le1,\\
+ M_{\ell,1}|t|^{\ell/4},&|t|\ge1,\end{cases}\]
+where
+\[M_{\ell,0}=2H_\ell^\star(20/3)^2(5\ell/6)^{\ell-2},
+ \qquad M_{\ell,1}=128H_\ell^\star(5+4\ell/3)^{\ell-2}.\]
+On each fixed strip \(-1/4\le\Re s\le c_0\), away from its pole,
+\(F_\ell(\sigma+it)=O_{\ell,c_0}((1+|t|)^{\ell/4})\) uniformly in \(\sigma\).
+Here \(\ell\) is an odd prime, the characters are Dirichlet characters modulo \(\ell\), \(\chi_0\) is principal, and \(F_\ell(s)=\sum_{d\ge1}g_\ell^*(d)d^{-s}\).
+\end{lemma}
+
+
+\begin{proof}
+The character values at \(p\ne\ell\) comprise the \(f_p\)-th roots of unity,
+each repeated \(\varphi/f_p\) times. Their local Euler product proves the
+factorization on \(\Re s>0\). For \(q=p^{-1-s}\) the linear coefficient in
+\[(1+\rho_\ell^*(p)q/(1-\rho_\ell^*(p)/p))
+                      (1-q)(1-q^{f_p})^{\varphi/f_p}\]
+is \(O_\ell(p^{-1})\): the coefficient from the last two factors is
+\(-\rho_\ell^*(p)\). Consequently, locally uniformly for \(\Re s>-1/2\),
+\[H_{\ell,p}(s)-1
+ =O_\ell(p^{-2-\Re s}+p^{-2-2\Re s}).\]
+Both comparison sums converge. This proves local uniform convergence and
+holomorphy of \(H_\ell\), and boundedness on every closed vertical strip
+inside that half-plane. Nonprincipal \(L(1+s,\chi)\) continue holomorphically
+there by bounded character partial sums. Thus the factorization continues
+meromorphically, with no pole other than the double pole at \(s=0\).
+No assertion about zeros of those functions is needed for the contour shift.
+
+Put \(z=3/4+it\) and \(T=|t|\). The partial sums
+\(B_\chi(x)=\sum_{n\le x}\chi(n)\) satisfy \(|B_\chi(x)|\le\ell/2\):
+complete periods vanish, and an incomplete period is bounded both by
+its length and by the length of its complement. For \(T\le1\),
+partial summation gives
+\[|L(z,\chi)|\le\frac{\ell|z|}{2\Re z}\le5\ell/6.\]
+The Euler summation identity
+\[\zeta(z)=1+\frac1{z-1}-z\int_1^\infty\{x\}x^{-z-1}\,dx\]
+gives \(|\zeta(z)|\le1+4+5/3=20/3\).
+
+For \(T\ge1\) choose \(N=\lceil T\rceil\). The initial sum of absolute
+values is at most \(4N^{1/4}-3\le5T^{1/4}\).
+The character tail is at most
+\[\frac\ell2N^{-3/4}\left(1+\frac{|z|}{3/4}\right)
+ \le\frac{4\ell}{3}T^{1/4}.\]
+The integer-endpoint Euler formula for \(\zeta\) adds to the initial sum
+terms bounded by \((5/4)T^{1/4}\) and \((5/3)T^{1/4}\), so
+\(|\zeta(z)|<8T^{1/4}\). Since \(|1-\ell^{-z}|<2\) and there are \(\ell-2\)
+nonprincipal characters, the claimed \(M_{\ell,0},M_{\ell,1}\) follow.
+The same truncation at \(\lceil T\rceil\) bounds each zeta or character
+factor by \(O_{\ell,c_0}(T^{1/4})\) uniformly when
+\(3/4\le\Re z\le1+c_0\): the initial sum is bounded by the sum with
+exponent \(3/4\), and the tails use \(\Re z\ge3/4\).
+Together with the uniform bound for \(H_\ell\), this proves the strip estimate.
+\end{proof}
+
+\begin{proposition}[A finite-grid exclusion criterion for small prime factors]
+\label{proposition-prop-grid}
+\emph{In its source, before it:} The definitions in this section are used both by the Riesz estimate and the finite polynomial alternative in Appendix~[sec:laplace].
+
+Assume \(Y>L\) and fix \(y=e^g>L\). For each \(\ell\in\mathcal P\), choose \(u>2\), \(v>u\), \(c>0\),
+with \(ug\ge v\log Y\), \(Z_\ell(c)<0\) and \(\Lambda_\ell>0\) as in
+Corollary~\ref{lemma-cor-integrated}. Choose a finite grid
+\(a_0=g/u<a_1<\cdots<a_m=g\) and positive certified numbers
+\(D_i\le G^*_\ell(e^{a_i})\) for \(0\le i<m\). Put
+\begin{align*}
+ J_\ell^{\rm grid}&=\sum_{i=0}^{m-1}\frac1{D_i}
+ \left\{u(a_{i+1}-a_i)+
+ \frac{e^{(2-u)a_{i+1}}-e^{(2-u)a_i}}{2/u-1}\right\},\\
+ \mathcal I_\ell^{\rm rest}(g)&=\frac{v^2}{d_\ell}
+ \log\frac{e^{\Lambda_\ell+d_\ell/(ug)}-1}
+ {e^{\Lambda_\ell+d_\ell/(vg)}-1},\\
+ U_\ell^{\rm grid}(y)&=\frac{y^{1/u-1}}{1-1/u}+J_\ell^{\rm grid}
+ +(1+y^{2-u})e^{-\gamma}\tau_\ell\widehat K_\ell
+ \left\{\left(1+\frac{v^2}{2u^2g^2}\right)\mathcal I_\ell^{\rm rest}(g)\right.\\
+ &\hspace{25mm}\left.+\left(1+\frac1{2g^2}\right)
+ (1-y^{-1})^{-(\ell-1)}e^{(\ell-1)\epsilon_B(e^g)}\mathcal H_\ell(g)
+ \right\}.
+\end{align*}
+If \(\sum_{\ell\in\mathcal P}U_\ell^{\rm grid}(e^g)\le T(e^g)\), every
+\(N\in\mathcal F(\mathcal P)\) has a prime factor strictly below \(e^g\).
+All parameters and grids may differ with \(\ell\).
+Here \(\operatorname{Ein}(t)=\int_0^t(e^s-1)\,ds/s\), \(T(y)=(\log2-1/(y-1))/(1+1/y)\), and the integrated criterion cited is 184.32.
+\end{proposition}
+
+
+\begin{proof}
+Suppose all prime factors of \(N\) are at least the fixed number \(y=e^g\).
+The proof of Proposition~\ref{proposition-prop-structure} applies with this lower bound
+in place of the actual least prime: no prime below \(y\) divides \(N\), and
+all estimates in its abundancy argument remain valid. Use the corresponding
+set \(R\) with its change at this fixed \(y\).
+For \(w\le y\), every prime factor of a squarefree \(d<w\) is below \(y\), so
+the actual sieve weights equal \(g^*_\ell(d)\). Thus
+\(G_\ell(w)\ge G^*_\ell(w)\). On
+\(e^{ua_i}\le t\le e^{ua_{i+1}}\), monotonicity gives
+\(G_\ell(t^{1/u})\ge D_i\). Integration of
+\((t+t^{2/u})/t^2\) over that interval gives exactly the corresponding term
+in \(J_\ell^{\rm grid}\).
+
+For \(t\ge y^u\), use the proof of Corollary~\ref{lemma-cor-integrated}.
+Its endpoint condition is now \(t^{1/v}\ge Y\), supplied by \(ug\ge v\log Y\).
+The low integral runs from \(ug\) to \(vg\) after \(s=\log t\) and is exactly
+\(\mathcal I_\ell^{\rm rest}(g)\). Its Rosser--Schoenfeld multiplier is at most
+\(1+v^2/(2u^2g^2)\). The factor \(1+t^{2/u-1}\) is at most \(1+y^{2-u}\).
+The high integral is unchanged. Its progression-product error is bounded by \(\epsilon_B(y)\); the weaker grid hypothesis does not require \(y\ge Y^v\). The first term of
+[eq:count] is integrated over the whole range \([y,\infty)\), once.
+This proves the upper bound \(U_\ell^{\rm grid}\) for the reciprocal sum.
+Summing contradicts [eq:abundance]. This is an exclusion at a fixed
+threshold; no monotonicity assertion about the finite grid is needed.
+\end{proof}
+
+\begin{proposition}[Prime-progression constants from Dirichlet L-values]
+\label{proposition-prop-ap-limiting-constants}
+\emph{In its source, before it:} More generally, the quantitative estimates in this section assume a nonnegative envelope \(E_\ell^\theta(x)\), valid for every sufficiently large real \(x\), with \[|\Delta_a(x)|\le E_\ell^\theta(x),\qquad \frac{E_\ell^\theta(x)}x\longrightarrow0,\qquad \int_{Y_0}^{\infty}\frac{E_\ell^\theta(t)}{t^2}\,dt<\infty.\] Only the required residue class is needed, except when both reduced classes modulo three are explicitly used.
+
+The following limits and formulas hold:
+\begin{align}
+ \mathfrak c_\ell
+ &=\lim_{x\to\infty}\left(\mathcal S_\ell(x)-\frac{\log x}{\varphi}\right)\notag\\
+ &=\frac{-\gamma-\log\ell/(\ell-1)
+       -\displaystyle\sum_{\chi\ne\chi_0}(L'/L)(1,\chi)}
+       {\varphi}
+       -\sum_{p\ne\ell}R_p,\\
+ R_p&=
+ \begin{cases}
+ \log p/[p(p-1)],&f_p=1,\\
+ \log p/(p^{f_p}-1),&f_p>1,
+ \end{cases}\notag\\
+ \mathfrak c_0
+ &=\lim_{x\to\infty}\left(\sum_{p\le x}\frac{\log p}{p}-\log x\right)
+ =-\gamma-\sum_p\frac{\log p}{p(p-1)},\\
+ K_{\infty,\ell}
+ &=\lim_{x\to\infty}(\log x)
+       \prod_{\substack{p<x\\ p\equiv1\pmod\ell}}(1-1/p)^\varphi
+       \notag\\
+ &=e^{-\gamma}(1-1/\ell)^{-1}
+       \prod_{\chi\ne\chi_0}L(1,\chi)^{-1}
+       \prod_{\substack{p\ne\ell\\ f_p>1}}
+          (1-p^{-f_p})^{-\varphi/f_p}.
+\end{align}
+The sums and the final product converge absolutely. The character
+products are positive real numbers, with nonreal characters paired
+with their conjugates.
+Here \(\ell\) is an odd prime, \(\varphi=\ell-1\), \(f_p=\operatorname{ord}_\ell(p)\) for \(p\ne\ell\), \(\gamma\) is Euler's constant, \(\chi\) ranges over characters modulo \(\ell\), \(\chi_0\) is principal, and \(\mathcal S_\ell(x)=\sum_{p\le x,\ p\equiv1\pmod\ell}(\log p)/p\).
+\end{proposition}
+
+
+\begin{proof}
+Partial summation and
+[eq:theta-integrable-hypothesis] first establish the ordinary
+limits \(\mathfrak c_\ell\) and
+\(M_\ell=\lim_{x\to\infty}(\mathcal A_\ell(x)-\varphi^{-1}\log\log x)\).
+More precisely,
+\begin{align}
+ \mathcal S_\ell(x)-\frac{\log x}{\varphi}-\mathfrak c_\ell
+ &=\frac{\Delta_1(x)}x-
+       \int_x^\infty\frac{\Delta_1(t)}{t^2}\,dt,
+\\
+ \mathcal A_\ell(x)-\frac{\log\log x}{\varphi}-M_\ell
+ &=\frac{\Delta_1(x)}{x\log x}-
+       \int_x^\infty
+       \frac{\Delta_1(t)(\log t+1)}{t^2\log^2t}\,dt.
+\end{align}
+Thus an Abelian limit is not being used to infer an ordinary limit.
+
+For \(\Re s>1\), the values \(\chi(p)\), as \(\chi\) varies, comprise
+the \(f_p\)-th roots of unity, each repeated \(\varphi/f_p\) times.
+Consequently
+\begin{equation}
+ \prod_\chi L(s,\chi)
+ =\prod_{p\ne\ell}(1-p^{-f_ps})^{-\varphi/f_p}.
+\end{equation}
+Taking logarithmic derivatives gives
+\[-\frac1\varphi\sum_\chi\frac{L'}L(s,\chi)
+ =\sum_{\substack{p\equiv1\pmod\ell}}\frac{\log p}{p^s}
+  +\sum_{p\ne\ell}R_p(s),\]
+where \(R_p(s)=\log p/[p^s(p^s-1)]\) if \(f_p=1\), and
+\(R_p(s)=\log p/(p^{f_ps}-1)\) otherwise. For real \(s\ge1\),
+these remainders are bounded by \(\log p/[p(p-1)]\).
+Since
+\[L(s,\chi_0)=(1-\ell^{-s})\zeta(s),\qquad
+ \frac{L'}L(s,\chi_0)=\frac{\zeta'}\zeta(s)
+                         +\frac{\log\ell}{\ell^s-1},\]
+the constant term at \(s=1+t\), \(t\downarrow0\), of the left-hand
+side after subtracting \(1/(\varphi t)\) is the first term on the
+right of [eq:ap-C-infinity]. On the other hand,
+\[\sum_{p\equiv1\pmod\ell}\frac{\log p}{p^{1+t}}
+   =t\int_1^\infty \mathcal S_\ell(x)x^{-t-1}\,dx
+   =\frac1{\varphi t}+\mathfrak c_\ell+o(1).\]
+Splitting the integral at a fixed large endpoint justifies the last
+error term. This proves [eq:ap-C-infinity].
+The same argument applied to \(-\zeta'/\zeta\) proves
+[eq:all-C-infinity]; existence of its ordinary limit follows
+also by combining the two reduced classes modulo three.
+
+For the product formula put
+\[Q_\ell(s)=\prod_{\substack{p\ne\ell\\ f_p>1}}
+            (1-p^{-f_ps})^{-\varphi/f_p},
+ \qquad
+ T_\ell=\sum_{p\equiv1\pmod\ell}\sum_{j\ge2}\frac1{jp^j}.\]
+Both converge absolutely at \(s=1\), and
+[eq:character-product-by-orders] implies
+\[\prod_{p\equiv1\pmod\ell}(1-p^{-s})^{-\varphi}
+  =\frac{(1-\ell^{-s})\zeta(s)
+         \prod_{\chi\ne\chi_0}L(s,\chi)}{Q_\ell(s)}.\]
+The reciprocal-prime limit gives
+\[\sum_{p\equiv1\pmod\ell}p^{-1-t}
+  =\frac{\log(1/t)}{\varphi}+M_\ell-\frac\gamma\varphi+o(1).\]
+Indeed, its partial-summation integral reduces, after \(u=\log x\),
+to the identity
+\[t\int_0^\infty e^{-tu}\log u\,du=\log(1/t)-\gamma;\]
+the finite initial interval and the limiting error contribute \(o(1)\).
+Taking real logarithms of the preceding product identity and comparing
+constant terms now yields
+\[\varphi(M_\ell+T_\ell)
+ =\gamma+\log(1-1/\ell)
+      +\sum_{\chi\ne\chi_0}\log L(1,\chi)-\log Q_\ell(1).\]
+Here the sum of character logarithms denotes the real logarithm of
+their positive product. The logarithm of the limit defining
+\(K_{\infty,\ell}\) equals \(-\varphi(M_\ell+T_\ell)\), proving
+[eq:ap-K-infinity]. Strict and non-strict prime cutoffs have
+the same limit.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: Explicit least-prime bounds for six exponent families]
+\label{theorem-thm-numeric}
+\emph{In its source, before it:} Euler's form is \[N=q^\alpha\prod_{p\ne q}p^{a_p},\qquad q\equiv\alpha\equiv1\pmod4, \qquad a_p\equiv0\pmod2.\] Here and throughout a product indexed by \(p\mid N\) runs over distinct prime factors; \(q\) is the \emph{special prime}.
+
+Every odd perfect number in the source family \(\mathcal F(\mathcal P)\) has a prime factor strictly below \(e^g\), for these exact decimal choices:
+\[\begin{array}{c|r}
+\mathcal P&g\\\hline
+\{3,5\}&123.65\\
+\{3,7\}&179.94\\
+\{5,7\}&247.67\\
+\{3,5,7,11\}&3760.20\\
+\{3,5,7\}&486.60\\
+\{3,5,7,11,13\}&49601.81
+\end{array}\]
+The analytic inputs are Alpöge's Dirichlet \(L\)-function theorem, Ernvall-Hytönen and Palojärvi's Theorem 2, Rosser and Schoenfeld's estimates, the large sieve, and the source finite arithmetic certificates.
+\end{remark}
+
+
+\begin{lemma}[Certified Euler-product and character-tail expansions]
+\label{lemma-lem-eulereval}
+For real \(s>0\), integers \(R>\ell\), \(M\ge1\), and \(N\ge0\),
+\begin{align*}
+ \log F_\ell(s)={}&\sum_{p\le R}\log(1+g^*_\ell(p)p^{-s})\\
+ &+\sum_{m=1}^M\frac1m\sum_{j=1}^m(-1)^{j+1}\binom mj
+ \left\{\mathcal P_R(m+js)+(\ell^m-1)\mathcal P_{R,\ell}(m+js)\right\}
+ +E_m,
+\end{align*}
+where
+\[0\le E_m\le
+ \frac{\ell^{M+1}}{M(M+1)(1-\ell/R)R^M}.\]
+For a Dirichlet character \(\chi\) modulo \(\ell\) and real \(z>1\),
+\begin{align*}
+ \sum_{p>R}\frac{\chi(p)}{p^z}
+ =\sum_{n=1}^N\frac{\mu(n)}n\left\{
+ \log L(nz,\chi^n)+\sum_{p\le R}\log(1-\chi(p)^np^{-nz})\right\}
+ +E_{\chi,N}(z),
+\end{align*}
+where the logarithms denote their Euler branches and
+\[|E_{\chi,N}(z)|\le
+ \mathcal E_{R,N}(z):=
+ \frac{R^{1-(N+1)z}}
+ {(N+1)((N+1)z-1)(1-R^{-z})(1-R^{-(N+1)z})}.\]
+The same formula with \(L=\zeta\) and every local character value equal to one
+evaluates \(\mathcal P_R\). Averaging over all \(\ell-1\) characters evaluates
+\(\mathcal P_{R,\ell}\) with the same error bound.
+Here \(F_\ell(s)=\sum_{d\ge1}g_\ell^*(d)d^{-s}\), \(\mathcal P_R(z)=\sum_{p>R}p^{-z}\), \(\mathcal P_{R,\ell}(z)=\sum_{p>R,\ p\equiv1\pmod\ell}p^{-z}\), and \(\mu\) is the Möbius function.
+\end{lemma}
+
+
+\begin{proof}
+For \(p>R\), set \(a=\rho^*_\ell(p)/p\). Directly expanding two logarithms gives
+\[\log(1+g^*_\ell(p)p^{-s})
+ =\log(1-a(1-p^{-s}))-\log(1-a)
+ =\sum_{m\ge1}\frac{a^m}{m}\{1-(1-p^{-s})^m\}.\]
+All summands are nonnegative. The binomial theorem gives the displayed
+finite sum, because \((\rho^*_\ell(p))^m=1+(\ell^m-1)
+\mathbf1_{p\equiv1\ (\ell)}\) for \(p>R>\ell\).
+The omitted part is at most
+\[\frac{\ell^{M+1}}{(M+1)(1-\ell/R)}
+ \sum_{n>R}n^{-M-1}
+ \le\frac{\ell^{M+1}}{M(M+1)(1-\ell/R)R^M}.\]
+The last integral comparison is valid because \(R\) is an integer.
+
+Expand each Euler logarithm in the second formula. The coefficient at
+\(\chi(p)^kp^{-kz}\) in the infinite sum is
+\(k^{-1}\sum_{n\mid k}\mu(n)\), which is one for \(k=1\) and zero otherwise.
+Absolute convergence for \(z>1\) justifies the rearrangement. The tail has
+absolute value at most
+\[\sum_{n>N}\frac1n\sum_{p>R}\sum_{k\ge1}\frac{p^{-nkz}}k
+ \le\frac1{(N+1)(1-R^{-z})(1-R^{-(N+1)z})}
+       \sum_{m>R}m^{-(N+1)z}.\]
+Integrating the last decreasing power proves the stated error. Character
+orthogonality gives the progression formula. Its weights have total absolute
+value one, so the individual uniform tail bound remains valid after averaging.
+Real parts may be taken in the average; the real part of an Euler logarithm
+is \(\log|L|\), independently of any choice of logarithm branch.
+\end{proof}
+
+\begin{theorem}[A uniform effective bound for every finite exponent-prime set]
+\label{theorem-thm-general}
+\emph{In its source, before it:} Euler's form is \[N=q^\alpha\prod_{p\ne q}p^{a_p},\qquad q\equiv\alpha\equiv1\pmod4, \qquad a_p\equiv0\pmod2.\] Here and throughout a product indexed by \(p\mid N\) runs over distinct prime factors; \(q\) is the \emph{special prime}.
+
+For every nonempty finite set \(\mathcal P\) of odd primes, every \(N\in\mathcal F(\mathcal P)\) has a prime factor below
+\begin{equation}
+ C(\mathcal P)=\exp\!\left(4\cdot10^6h\varphi(B)(1+\log L)\right).
+\end{equation}
+The same analytic inputs as in Theorem~\ref{theorem-thm-numeric} suffice; no prime enumeration is needed for [eq:generalC]. Thus a bound \(\exp\{O(h\varphi(B)\log L)\}\) has an absolute, effective implied constant.
+Here \(h=|\mathcal P|\), \(B=\prod_{\ell\in\mathcal P}\ell\), and \(\varphi\) is Euler's totient function; \(L\) is the source upper prime-size parameter.
+\end{theorem}
+
+
+\begin{proof}
+Put \(w=1+\log L\), \(Y=(eL)^{40}\) and \(g=10^5h\varphi(B)\log Y\). Take \(u=3\), \(v=24\), \(J_\ell=1\), and use Proposition~\ref{proposition-prop-classical}. We record explicitly the uniform error estimates used below. With \(s\ge10\), inspection of [eq:EHP] and the three cases for \(R_1\) gives
+\[\frac{E_\theta(e^s,k)}{e^s}
+ \le10^4(1+\log k)^3(s+1)^2e^{-s/2}.\]
+For example, each coefficient in [eq:EHP] is bounded by \(10^3(1+\log k)^3\), the terms \(e^{-s}\) and \(e^{-2s/3}\) are at most \(e^{-s/2}\), and the displayed factor \((s+1)^2\) absorbs \(s^2,s,1,s^{-1}\). The first range of \(R_1\) has \(k<4\cdot10^5\) and is bounded by the same coefficient; the other two ranges are bounded using \(\log\log k\le1+\log k\). Integration gives
+\begin{equation}
+ \epsilon_k(e^s)\le\eta_k(e^s)
+ \le10^5(1+\log k)^3(s+5)^2e^{-s/2}.
+\end{equation}
+The first inequality follows termwise from [eq:tails], since \((1+s)/s^2\le1\) and \(1/s\le1\).
+
+Since \(h\le L\), \(\log B\le L\log L\). For \(k=\ell\le L\) and \(s=40w\), [eq:crudeerror] gives \(L\eta_\ell(Y)<1\). To check this without an asymptotic convention, the upper bound is
+\[10^5w^3(40w+5)^2e^{-19w-1}<1\quad(w\ge1+\log3).\]
+Its logarithmic derivative is \(3/w+80/(40w+5)-19<0\), and its value at \(1+\log3\) is less than \(10^{-7}\). Similarly, using \(1+\log B\le2Lw\) and \(s=960w\) gives \(L\eta_B(Y^{24})<1\); the same derivative test, now with the term \(-476w\), verifies the endpoint with a still larger margin. Thus
+\[(\ell-1)\epsilon_\ell(Y)<1,\quad \eta_\ell(Y)<1,
+ \quad(\ell-1)\epsilon_B(Y^{24})<1,\quad(\ell-1)\eta_B(Y^{24})<1.\]
+Discarding the product below \(Y\) yields \(K_\ell\le e\log Y<3\log Y\). By [eq:RS], one may take
+\[D_\ell=\left(1-\frac1{\ell-1}\right)\log Y+\eta_\ell(Y).\]
+Because \(\varphi(B)\ge L-1\), the expression in Proposition~\ref{proposition-prop-classical} satisfies \(b_\ell(e^g)<3\). Here \(\lambda=8\), so \(\xi_\ell>1-e^{-8\log(8/3)+5}>1/2\).
+
+All remaining small corrections in [eq:U] can be bounded directly: \(1+e^{(2/u-1)g}<2\), both factors containing \(\log^{-2}y\) are below two, \((1-e^{-g})^{-(\ell-1)}<2\), and \(e^{(\ell-1)e}<3\). Since \(\varphi(B)\ge2\), the square bracket in [eq:U] is at most
+\[2\cdot24\cdot23+12\cdot24\frac{\varphi(B)}{\ell-1}
+ \le696\varphi(B).\]
+The second term of \(U_\ell(e^g)\) is consequently at most \(8352\varphi(B)\log Y/g=.08352/h\). The first term is below \(.01/h\): indeed it equals \((3/2)e^{-2g/3}\), while \(g\ge2\cdot10^5h\log Y\). Therefore \(\sum_\ell U_\ell(e^g)<.1\), whereas \(T(e^g)>1/2\). The criterion applies and \(g=4\cdot10^6h\varphi(B)(1+\log L)\) is exactly the exponent in [eq:generalC].
+\end{proof}
+
+\begin{lemma}[Euler’s form of an odd perfect number]
+\label{lemma-lem-euler}
+Every odd perfect number has a prime factorization \(N=q^\alpha\prod_{p\ne q}p^{2b_p}\), where \(q\equiv\alpha\equiv1\pmod4\), the product is over the other prime divisors and \(b_p\ge1\). There is at least one such non-special prime divisor.
+\end{lemma}
+
+
+\begin{proof}
+The factors \(\sigma(p^a)=1+p+\cdots+p^a\) multiply to \(2N\), whose \(2\)-adic valuation is one. Such a factor is even exactly when \(a\) is odd. Thus exactly one exponent \(\alpha\) is odd, at a prime \(q\). Write \(\alpha+1=2t\). Then
+\[\sigma(q^\alpha)=(1+q)(1+q^2+\cdots+q^{2t-2}).\]
+The second factor must be odd, so \(t\) is odd and \(\alpha\equiv1\pmod4\). The first has \(2\)-adic valuation one, so \(q\equiv1\pmod4\).
+An odd prime power cannot be perfect, since
+\[\frac{\sigma(p^a)}{p^a}<\frac p{p-1}\le\frac32<2.\]
+Thus an odd perfect number has a non-special prime factor. In particular
+\(\mathcal P_N\) is nonempty and the family associated to the empty set is empty.
+\end{proof}
+
+\begin{theorem}[A Riesz-mean lower bound for the sieve sum]
+\label{theorem-thm-riesz}
+Let \(k\ge1\) be an integer with \(k>\ell/4\) and write
+\(h_k=\sum_{j=1}^k1/j\), \(h_k^{(2)}=\sum_{j=1}^k1/j^2\). For every \(w>1\),
+with \(L_w=\log w\),
+\begin{align}
+ G_\ell^*(w)\ge{}&
+ a_\ell\left(\frac{L_w^2}{2}-h_kL_w+
+                   \frac{h_k^2+h_k^{(2)}}2\right)
+ +b_\ell(L_w-h_k)+c_\ell-\mathcal C_{\ell,k}w^{-1/4},
+ \\
+ \mathcal C_{\ell,k}={}&
+ \frac{k!}{\pi}\left\{
+ \frac{M_{\ell,0}}{(1/4)\prod_{j=1}^k(j-1/4)}
+ +\frac{M_{\ell,1}}{k-\ell/4}\right\}.
+ \notag
+\end{align}
+Here \(F_\ell(s)=\sum_{d\ge1}g_\ell^*(d)d^{-s}=a_\ell s^{-2}+b_\ell s^{-1}+c_\ell+O(s)\) at zero, \(G_\ell^*(w)=\sum_{d<w}g_\ell^*(d)\), and \(M_{\ell,0},M_{\ell,1}\) are the bounds of 184.15.
+\end{theorem}
+
+
+\begin{proof}
+The nonnegative sum
+\(R_k(w)=\sum_{d<w}g_\ell^*(d)(1-d/w)^k\) is at most \(G_\ell^*(w)\).
+The Mellin transform of \((1-x)^k\) on \(0<x<1\) is
+\(k!/[s(s+1)\cdots(s+k)]\), by \(k\) integrations by parts.
+Mellin inversion, or residue evaluation of this rational kernel, gives
+\[R_k(w)=\frac1{2\pi i}\int_{c_0-i\infty}^{c_0+i\infty}
+ F_\ell(s)w^s\frac{k!}{s(s+1)\cdots(s+k)}\,ds
+ \qquad(c_0>0).\]
+Absolute convergence on the original line justifies summation under the
+integral. At \(d=w\) the weight vanishes, agreeing with the strict cutoff.
+Shift to \(\Re s=-1/4\). Lemma~\ref{lemma-lem-riesz-continuation} implies that
+the horizontal integrals tend to zero; their integrands are
+\(O(T^{\ell/4-k-1})\) on a strip of fixed width. The new vertical integral
+is absolutely convergent because \(k>\ell/4\).
+Only the pole at zero is crossed. The kernel expansion is
+\[\frac{k!}{s(s+1)\cdots(s+k)}
+ =\frac1s-h_k+\frac{h_k^2+h_k^{(2)}}2s+O(s^2).\]
+Multiplying by \(F_\ell(s)e^{sL_w}\) gives exactly the polynomial in
+[eq:riesz-lower] as its residue.
+On the new line, the denominator modulus is at least
+\((1/4)\prod_{j=1}^k(j-1/4)\) for \(|t|\le1\), and at least
+\(|t|^{k+1}\) for \(|t|\ge1\). Integrating the two absolute bounds and
+including both halves of the line gives \(\mathcal C_{\ell,k}w^{-1/4}\).
+This proves the inequality.
+\end{proof}
+
+\begin{proposition}[Exponent-prime family reduction and forbidden residue classes]
+\label{proposition-prop-structure}
+Every odd perfect number belongs to \(\mathcal F(\mathcal P_N)\), where \(\mathcal P_N\) is the union of the prime factors of its non-special \(a_p+1\). In particular, nonexistence of odd perfect numbers is equivalent to emptiness of every \(\mathcal F(\mathcal P)\).
+
+Suppose \(N\in\mathcal F(\mathcal P)\), \((N,B)=1\), and \(y\) is its least prime factor. Set
+\[\begin{aligned}
+ Q_\ell&=\{p\mid N:p\ne q,\ \ell\mid a_p+1\},\\
+ R&=\{r\text{ prime}:r<y\}\cup
+ \{r\text{ prime}:r\ge y,\ r\equiv1\pmod B,\ r\ne q\}.
+ \end{aligned}\]
+No prime of \(R\) divides \(N\). Each \(p\in Q_\ell\) satisfies \(p\not\equiv1\pmod\ell\), and for every \(r\in R\) with \(r\equiv1\pmod\ell\), its residue modulo \(r\) does not have order \(\ell\). Furthermore
+\begin{equation}
+ \sum_{\ell\in\mathcal P}\sum_{p\in Q_\ell}\frac1p>
+ T(y):=\frac{\log2-1/(y-1)}{1+1/y}.
+\end{equation}
+Here \(N=\prod p^{a_p}\), \(q\) is its Euler special prime, and \(B=\prod_{\ell\in\mathcal P}\ell\).
+\end{proposition}
+
+
+\begin{proof}
+Each non-special exponent is positive and even, so \(a_p+1\) is an odd integer at least three. Its prime factors give the finite set \(\mathcal P_N\). This proves the first assertion.
+
+For \(p\in Q_\ell\), the cyclotomic factor
+\[\Phi_\ell(p)=1+p+\cdots+p^{\ell-1}
+ \quad\text{divides}\quad \sigma(p^{a_p})\mid2N.\]
+It is odd. If \(p\equiv1\pmod\ell\), then \(\ell\mid\Phi_\ell(p)\), contrary to \((N,B)=1\). A prime \(r<y\) cannot divide \(N\). If \(r\ge y\), \(r\equiv1\pmod B\), \(r\ne q\) and \(r\mid N\), then \(r\in Q_j\) for some \(j\in\mathcal P\); but \(r\equiv1\pmod j\) contradicts the assertion just proved. This proves \(R\cap\{p:p\mid N\}=\emptyset\). Finally, if \(r\equiv1\pmod\ell\), then \(r\ne\ell\) and the roots of \(\Phi_\ell\) over \(\mathbb F_r\) are exactly the elements of order \(\ell\). Such a root \(p\) would force \(r\mid N\).
+
+Since the sets \(Q_\ell\) cover all non-special primes, with possible repetitions,
+\[2=\frac{\sigma(N)}N<\prod_{p\mid N}(1-1/p)^{-1}
+ \le(1-1/q)^{-1}\prod_{\ell\in\mathcal P}\prod_{p\in Q_\ell}(1-1/p)^{-1}.\]
+For \(p\ge y\ge3\), the power series gives
+\[-\log(1-1/p)\le \frac1p+\frac1{2p(p-1)}
+ \le\frac{1+1/y}{p},\qquad
+ -\log(1-1/q)\le\frac1{y-1}.\]
+Taking logarithms proves [eq:abundance].
+\end{proof}
+
+\begin{lemma}[Convex endpoint bounds for the high integral]
+\label{lemma-cor-high-convex}
+Retain the hypotheses of Proposition~\ref{proposition-prop-grid} and the nonnegative
+endpoint constants in Proposition~\ref{proposition-prop-high-density}. Define
+\(\widehat Z_\ell\) and \(\mathcal M_\ell\) as there. For a rational partition
+of \([0,1]\), the same high-integral replacement remains valid with
+\(\Xi_\ell(x_{j+1})\) replaced by
+\[1-\exp\{-cv/u+
+       \max(\mathcal M_\ell(x_j),\mathcal M_\ell(x_{j+1}))\},\]
+provided all these denominators are positive. No monotonicity hypothesis
+on \(\mathcal M_\ell\) is needed.
+The grid criterion is 184.16 and the majorant \(\mathcal M_\ell\) and \(\widehat Z_\ell\) are defined in 184.13.
+\end{lemma}
+
+
+\begin{proof}
+The derivative formula in the preceding proof gives
+\(\mathcal M_\ell''(x)\ge0\). Hence its value on each partition interval
+is at most the larger of its endpoint values. Bound the reciprocal
+denominator by the corresponding constant and integrate
+\(x^{\kappa_\ell-1}\) exactly as before.
+\end{proof}
+
+\begin{lemma}[Independent blocks for the high-range sieve integral]
+\label{lemma-cor-high-pieces}
+Retain the hypotheses of Proposition~\ref{proposition-prop-grid}, the nonnegative
+endpoint constants of Proposition~\ref{proposition-prop-high-density}, and \(y\ge10^8\).
+Choose
+\[S_0=v<S_1<\cdots<S_r<S_{r+1}=\infty.\]
+For each \(0\le j\le r\) choose \(u<\nu_j\le S_j\) and \(\zeta_j>0\).
+Let \(\mathcal M_{\ell,\zeta_j}\) denote the preceding majorant with
+\(c=\zeta_j\). Choose a finite partition \(\mathcal T_j\) of
+\([\nu_j/S_{j+1},\nu_j/S_j]\), with \(\nu_j/\infty=0\).
+For every interval \([a,b]\) in this partition suppose
+\[X_j(a,b)=1-\exp\left\{-\zeta_j\nu_j/u+
+ \max\bigl(\mathcal M_{\ell,\zeta_j}(a),
+           \mathcal M_{\ell,\zeta_j}(b)\bigr)\right\}>0.\]
+Then Proposition~\ref{proposition-prop-grid} remains valid with its high integral
+replaced by
+\begin{equation}
+ \mathcal H_\ell^{\rm pieces}(g)=
+ \sum_{j=0}^r\frac{\nu_j}{\kappa_\ell g}
+ \sum_{[a,b]\in\mathcal T_j}
+       \frac{b^{\kappa_\ell}-a^{\kappa_\ell}}{X_j(a,b)}.
+\end{equation}
+All other terms and prefactors use the original low-range parameters
+\(v,c\). No sign condition on \(Z_\ell(\zeta_j)\) or on
+\(\zeta_j\nu_j/u-2\operatorname{Ein}(\zeta_j)\) is required.
+The underlying grid criterion is 184.16; \(\mathcal M_{\ell,\zeta}\) is the majorant from 184.13 with \(c=\zeta\).
+\end{lemma}
+
+
+\begin{proof}
+On the block \(S_jg\le s=\log t\le S_{j+1}g\) put
+\(z=e^{s/\nu_j}\) and \(\delta=\zeta_j\nu_j/s\).
+Since \(\nu_j\le S_j\), we have \(z\ge y\ge Y\).
+The moment calculation [eq:high-density-moment] therefore applies
+throughout this block, independently of the signs needed for the
+separate low-range integral. After the common product factors have been
+bounded, the block contribution is at most
+\[\nu_j^{1+\kappa_\ell}g^{\kappa_\ell-1}
+ \int_{S_jg}^{S_{j+1}g}
+ \frac{s^{-1-\kappa_\ell}}
+ {1-\exp\{-\zeta_j\nu_j/u+
+       \mathcal M_{\ell,\zeta_j}(\nu_jg/s)\}}\,ds.\]
+The change of variable \(x=\nu_jg/s\) gives \(\nu_j/g\) times the
+integral of \(x^{\kappa_\ell-1}\) divided by the same denominator on
+\([\nu_j/S_{j+1},\nu_j/S_j]\).
+Convexity, followed by exact integration of the power on each interval,
+gives the \(j\)-th summand in [eq:high-pieces].
+The Rosser--Schoenfeld multiplier is at most \(1+1/(2g^2)\) because
+\(z\ge y\); the progression error and possible deleted-prime factors are
+the same as before. The count multiplier is at most \(1+y^{2-u}\).
+Thus every common factor remains valid for every block. Summing the
+finitely many blocks proves the replacement. The low integral still
+runs from \(ug\) to \(vg\) with its original parameters.
+\end{proof}
+
+\begin{lemma}[Euler-factor bounds and certified logarithmic tails]
+\label{lemma-lem-riesz-tails}
+Let \(R\ge16\ell^4\) be an integer. For \(x=p^{1/4}\),
+\(t=x/p\) and \(\alpha=g_\ell^*(p)\), define
+\[\mathcal N_{\ell,p}=
+ \begin{cases}
+ 1+(\alpha-1/p)x+\alpha x^2/p,&p=\ell,\\
+ 2+(\alpha x-1)(1+t)^\ell,&f_p=1,\\
+ (1+(x+x^2)/(p(p-1)))(1+t^{f_p})^{(\ell-1)/f_p},&f_p>1.
+ \end{cases}\]
+Then
+\[H_\ell^\star=\left(\prod_{p\le R}\mathcal N_{\ell,p}\right)
+                 \exp(20\ell^2/\sqrt R)\]
+satisfies the hypothesis of Lemma~\ref{lemma-lem-riesz-continuation}.
+Let \(h_p=\log H_{\ell,p}\) near zero, choosing the real value at zero.
+For \(p\ne\ell\) its first three Taylor data are
+\begin{align*}
+ h_p(0)&=-\log(1-\rho/p)+\log(1-1/p)
+                  +\frac{\ell-1}{f_p}\log(1-p^{-f_p}),\\
+ h_p'(0)&=\log p\left(-\frac\rho p+\frac1{p-1}
+                           +\frac{\ell-1}{p^{f_p}-1}\right),\\
+ h_p''(0)&=(\log p)^2\left(\frac{\rho(p-\rho)}{p^2}
+             -\frac p{(p-1)^2}
+             -\frac{(\ell-1)f_pp^{f_p}}{(p^{f_p}-1)^2}\right),
+\end{align*}
+where \(\rho=\rho_\ell^*(p)\). At \(p=\ell\) omit the terms containing \(f_p\).
+The omitted sums satisfy
+\begin{align}
+ \left|\sum_{p>R}h_p(0)\right|&\le\ell^2/R,\notag\\
+ 0\le\sum_{p>R}h_p'(0)&\le2\ell(\log R+1)/R,\\
+ -3\ell^2(\log^2R+2\log R+2)/R
+       \le\sum_{p>R}h_p''(0)&\le0.\notag
+\end{align}
+Here \(\ell\) is an odd prime, \(f_p=\operatorname{ord}_\ell(p)\) for \(p\ne\ell\), and \(H_{\ell,p}\) is the local Euler factor of the product \(H_\ell\) in 184.15; the required bound is on \(|H_\ell(-1/4+it)|\) for all real \(t\).
+\end{lemma}
+
+
+\begin{proof}
+For a polynomial in \(z=p^{-s}\), the sum of the absolute coefficients
+times \(x^j\) bounds its modulus on \(|z|\le x\).
+At \(p=\ell\) the polynomial is
+\(1+(\alpha-1/p)z-\alpha z^2/p\), giving the first formula.
+For \(f_p=1\) it is \((1+\alpha z)(1-z/p)^\ell\).
+For \(1\le j\le\ell\), the coefficient of degree \(j\) has sign \((-1)^{j+1}\), because
+\[\frac{\alpha p\binom\ell{j-1}}{\binom\ell j}
+ =\frac{\ell p}{p-\ell}\frac j{\ell-j+1}>1.\]
+The coefficient of degree \(\ell+1\) is \(\alpha(-1/p)^\ell\) and has the same sign rule. The norm is therefore \(2+(\alpha x-1)(1+t)^\ell\).
+For \(f_p>1\) the polynomial is
+\[(1+z/[p(p-1)]-z^2/[p(p-1)])
+                       (1-z^{f_p}/p^{f_p})^{(\ell-1)/f_p}.\]
+If \(f_p\ge3\), the three residue classes of degrees are disjoint.
+If \(f_p=2\), overlapping even coefficients have the same sign.
+Thus multiplying the two coefficient norms gives exactly the third formula.
+
+For \(p>R\), put \(r=\ell/p\) and \(u=\ell p^{-3/4}\); both are below \(1/2\).
+At a split prime, \(B=(1+t)^\ell\) satisfies
+\(u\le B-1\le2u\) and \(\alpha x=u/(1-r)\le2u\). Hence
+\[\mathcal N_{\ell,p}-1
+ =\alpha x-(B-1)+\alpha x(B-1)
+ \le2ur+4u^2\le6\ell^2p^{-3/2}.\]
+At a nonsplit prime,
+\[\log\mathcal N_{\ell,p}
+ \le\frac{x+x^2}{p(p-1)}+\frac{\ell-1}{f_p}t^{f_p}
+ \le(4+\ell/2)p^{-3/2}\le6\ell^2p^{-3/2}.\]
+The integer tail is at most \(2/\sqrt R\). The resulting exponent
+\(12\ell^2/\sqrt R\) is no larger than the stated \(20\ell^2/\sqrt R\).
+
+Differentiation gives the three displayed data. For \(f_p=1\),
+\[0\le h_p(0)=\sum_{j\ge2}\frac{\ell^j-\ell}{jp^j}\le\ell^2/p^2,
+ \qquad h_p'(0)=\ell\log p/[p(p-1)].\]
+For \(f_p>1\), the first two logarithms in \(h_p(0)\) cancel, so its
+absolute value is at most
+\(2(\ell-1)/(3p^2)\le\ell^2/p^2\); also
+\[h_p'(0)=\log p\left(\frac1{p(p-1)}
+                  +\frac{\ell-1}{p^{f_p}-1}\right).\]
+Thus \(0\le h_p'(0)\le2\ell(\log p)/p^2\) in both cases.
+For a split prime direct simplification gives
+\[-h_p''(0)/(\log p)^2
+ =\ell^2/p^2+\ell(2p-1)/[p(p-1)^2]\le3\ell^2/p^2.\]
+For a nonsplit prime the same expression is
+\[\frac1{p^2}+\frac{2p-1}{p(p-1)^2}
+       +\frac{(\ell-1)f_pp^{f_p}}{(p^{f_p}-1)^2}
+ \le\frac{7+4(\ell-1)}{p^2}\le\frac{3\ell^2}{p^2}.\]
+Here \(f_pp^{2-f_p}\le2\) and \((1-p^{-f_p})^{-2}\le16/9\).
+All these expressions are nonnegative.
+Integrating the decreasing functions \(t^{-2}\),
+\((\log t)t^{-2}\) and \((\log t)^2t^{-2}\) over \(t\ge R\)
+proves [eq:riesz-tails].
+\end{proof}
+
+\begin{lemma}[Explicit tails for prime-progression constants]
+\label{lemma-lem-ap-constant-truncation}
+\emph{In its source, before it:} More generally, the quantitative estimates in this section assume a nonnegative envelope \(E_\ell^\theta(x)\), valid for every sufficiently large real \(x\), with \[|\Delta_a(x)|\le E_\ell^\theta(x),\qquad \frac{E_\ell^\theta(x)}x\longrightarrow0,\qquad \int_{Y_0}^{\infty}\frac{E_\ell^\theta(t)}{t^2}\,dt<\infty.\] Only the required residue class is needed, except when both reduced classes modulo three are explicitly used.
+
+For every integer \(H\ge2\),
+\begin{align}
+ 0\le\sum_{\substack{p>H\\ p\ne\ell}}R_p
+ &\le\frac{\log H+1}{H-1},\\
+ 0\le\sum_{\substack{p>H\\ f_p>1}}
+       \frac{\varphi}{f_p}\bigl[-\log(1-p^{-f_p})\bigr]
+ &\le\frac{\varphi}{4}\left(\frac1H+\frac1{H+1}\right).
+\end{align}
+The first bound also applies to the correction sum in
+[eq:all-C-infinity]. Truncating the positive correction sum
+in \(\mathfrak c_\ell\) or \(\mathfrak c_0\) gives an upper approximation; truncating the
+positive correction to \(\log K_{\infty,\ell}\) gives a lower
+approximation.
+Here \(\ell\) is an odd prime, \(\varphi=\ell-1\), \(f_p=\operatorname{ord}_\ell(p)\), and \(R_p=\log p/[p(p-1)]\) if \(f_p=1\), otherwise \(R_p=\log p/(p^{f_p}-1)\); the constants \(\mathfrak c_\ell,\mathfrak c_0,K_{\infty,\ell}\) are the limits displayed in 184.17.
+\end{lemma}
+
+
+\begin{proof}
+The function \(\log t/[t(t-1)]\) decreases for \(t>1\), so
+\[\sum_{p>H} \frac{\log p}{p(p-1)}
+ \le\int_H^\infty\frac{\log t}{t(t-1)}\,dt
+ \le\int_H^\infty\frac{\log t}{(t-1)^2}\,dt
+ =\frac{\log H}{H-1}+\log\frac H{H-1}
+ \le\frac{\log H+1}{H-1}.\]
+For the second bound, \(f_p\ge2\) and
+\(-\log(1-z)\le z/(1-z)\) give an upper bound
+\[\frac{\varphi}{2}\sum_{n>H}\frac1{n^2-1}
+  =\frac{\varphi}{4}\left(\frac1H+\frac1{H+1}\right).\]
+\end{proof}
+
+\begin{lemma}[Prime-progression reciprocal sums and products with tail errors]
+\label{lemma-lem-mertens}
+For \(z>y\ge10^8\) and \((a,k)=1\),
+\begin{align}
+ \left|\sum_{y<p\le z\atop p\equiv a\ (k)}\frac1p
+ -\frac1{\varphi(k)}\log\frac{\log z}{\log y}\right|&\le\epsilon_k(y),\notag\\
+ \left|\sum_{y<p\le z\atop p\equiv a\ (k)}\frac{\log p}p
+ -\frac1{\varphi(k)}\log\frac zy\right|&\le\eta_k(y),\notag\\
+ \prod_{y\le p<z\atop p\equiv a\ (k)}(1-1/p)
+ &\le\left(\frac{\log y}{\log z}\right)^{1/\varphi(k)}e^{\epsilon_k(y)}.
+\end{align}
+Both error functions decrease with \(y\).
+Here \(\varphi\) is Euler's totient function and the sums/products run over rational primes; \(\epsilon_k\) and \(\eta_k\) are the source tail-error bounds obtained from its explicit bound for \(\theta(t;k,a)-t/\varphi(k)\).
+\end{lemma}
+
+
+\begin{proof}
+Put \(R(t)=\theta(t;k,a)-t/\varphi(k)\). Partial summation against \(1/(t\log t)\) gives the error
+\[\frac{R(z)}{z\log z}-\frac{R(y)}{y\log y}
+ +\int_y^z\frac{R(t)(1+\log t)}{t^2\log^2t}\,dt.\]
+Partial summation against \(1/t\) gives \(R(z)/z-R(y)/y+\int_y^zR(t)t^{-2}\,dt\). The functions \(E_\theta(t,k)/t\) and \(E_\theta(t,k)/(t\log t)\) decrease for \(\log t\ge\log10^8\): each is a positive sum of terms \(t^{-1/2}\log^jt\), \(-2\le j\le2\), \(t^{-1}\log^jt\), and \(t^{-2/3}\log^jt\), whose derivatives have the asserted sign there. This proves the first two inequalities and the monotonicity of their upper bounds. Finally \(\log(1-1/p)\le-1/p\). Apply the lower reciprocal-sum estimate, include the factor at \(p=y\) if present, and approach \(z\) from below. This proves the product estimate with its exact endpoint convention.
+\end{proof}
+
+\begin{lemma}[Logarithmic prime moments from endpoint estimates]
+\label{lemma-lem-moments}
+Let \(S(x)=\sum_{p\le x,p\in\mathcal C}(\log p)/p\), where \(\mathcal C\) is a set of primes. Suppose
+\[S(t)\ge d\log t-A\quad(t\ge2),\qquad
+ S(x-)\le d\log x+D\quad(x\ge Y),\qquad A\ge d\log2.\]
+Then, for every integer \(j\ge1\) and \(x\ge Y\),
+\begin{equation}
+ \sum_{p<x\atop p\in\mathcal C}\frac{\log^jp}{p}
+ \le\frac{d\log^jx}{j}+\max(A+D,0)\log^{j-1}x.
+\end{equation}
+For \(z>y\ge Y\), the class \(1\pmod k\) also satisfies
+\begin{equation}
+ \sum_{y<p<z\atop p\equiv1\ (k)}\frac{\log^jp}{p}
+ \le\frac{\log^jz-\log^jy}{j\varphi(k)}+2\eta_k(y)\log^{j-1}z.
+\end{equation}
+Here \(S(x-)\) is the left limit, \(\varphi\) is Euler's totient function, and \(\eta_k\) in the second assertion is the weighted-prime tail bound of 184.28.
+\end{lemma}
+
+
+\begin{proof}
+For \(j=1\), the endpoint upper bound implies [eq:moments], since \(D\le\max(A+D,0)\). For \(j\ge2\), Stieltjes integration by parts gives
+\[(\log x)^{j-1}S(x-)-(j-1)\int_2^xS(t)\frac{\log^{j-2}t}{t}\,dt.\]
+Insert the two bounds and integrate. The result is
+\[\frac{d\log^jx}{j}+(A+D)\log^{j-1}x
+ +\log^{j-1}2\left(\frac{d(j-1)}j\log2-A\right).\]
+The last term is nonpositive by the hypothesis on \(A\); replacing \(A+D\) by its positive part proves [eq:moments]. For [eq:tailmoments], apply the same integration by parts to the sum over \((y,t]\), which differs from \(\log(t/y)/\varphi(k)\) by at most \(\eta_k(y)\). The endpoint contributes at most \(\eta_k(y)\log^{j-1}z\), and the integral at most \(\eta_k(y)(\log^{j-1}z-\log^{j-1}y)\). The main term is exactly the first term on the right.
+\end{proof}
+
+\begin{theorem}[A general sieve criterion excluding large least prime factors]
+\label{theorem-thm-criterion}
+Assume the constants satisfy [eq:endpoints] and [eq:constantsconditions]. If
+\[g\ge v\log Y,\quad e^g>L,\quad\xi_\ell(e^g)>0\quad(\ell\in\mathcal P),
+ \qquad\sum_{\ell\in\mathcal P}U_\ell(e^g)\le T(e^g),\]
+then every \(N\in\mathcal F(\mathcal P)\) has a prime factor below \(e^g\). Different choices of \(u,v,c_\ell\) may be made for different \(\ell\), provided every corresponding hypothesis is satisfied.
+Here \(T(y)=(\log2-1/(y-1))/(1+1/y)\) and \(\operatorname{Ein}(t)=\int_0^t(e^s-1)\,ds/s\).
+\end{theorem}
+
+
+\begin{proof}
+Suppose instead that the least prime \(y\) of such an \(N\) is at least \(e^g\). Then \(y>L\) implies \((N,B)=1\), so Proposition~\ref{proposition-prop-structure} applies. Fix \(\ell\) and \(t\ge y\), and put \(w=t^{1/u}\), \(z=t^{1/v}\).
+
+First we bound the denominator. For \(\delta=c/\log z>0\), the elementary Rankin inequality and the Euler product over primes below \(z\) give
+\begin{align*}
+ G_\ell(w)&\ge\sum_{d\mid\prod_{r<z}r}g_\ell(d)-
+ w^{-\delta}\sum_{d\mid\prod_{r<z}r}g_\ell(d)d^\delta\\
+ &\ge V_\ell(z)^{-1}\left[1-\exp\left\{-c\lambda+
+ \sum_{r<z}\frac{\rho_\ell(r)}r(r^\delta-1)\right\}\right].
+\end{align*}
+Indeed \((1+g(r)r^\delta)/(1+g(r))=1+\rho_\ell(r)(r^\delta-1)/r\le\exp\{\rho_\ell(r)(r^\delta-1)/r\}\).
+
+To bound the exponential moment more sharply than its individual powers, put
+\[f(t)=\frac{t^\delta-1}{\log t},\qquad f(1)=\delta.\]
+The identity \(f(t)=\int_0^\delta t^a\,da\) shows that \(f'(t)\ge0\).
+For a prime set satisfying the hypotheses of Lemma~\ref{lemma-lem-moments}, extend
+\(S(t)=0\) down to \(1\le t<2\). The same lower bound holds there because
+\(A\ge d\log2\). Integration by parts from \(1\) gives
+\begin{align*}
+ \sum_{p<z\atop p\in\mathcal C}\frac{p^\delta-1}{p}
+ &=f(z)S(z-)-\int_1^z S(t)f'(t)\,dt\\
+ &\le d\operatorname{Ein}(c)+(A+D)\frac{e^c-1}{\log z}-\frac{Ac}{\log z}.
+\end{align*}
+Indeed the main term is \(d\int_1^zf(t)\,dt/t=d\operatorname{Ein}(c)\), and the two
+constant terms are \(Df(z)+A(f(z)-f(1))\).
+For every sieving prime, including those above \(y\),
+\[\rho_\ell(r)\le1+(\ell-1)\mathbf1_{r\equiv1\ (\ell)}+\mathbf1_{r=\ell},\]
+since \(r\equiv1\pmod B\) implies \(r\equiv1\pmod\ell\).
+Thus the all-prime and class-\(\ell\) estimates give
+\[\sum_{r<z}\frac{\rho_\ell(r)}r(r^\delta-1)
+ \le2\operatorname{Ein}(c)+\frac{C_\ell(e^c-1)-A_\ell^*c}{\log z}
+       +\frac{e^{c\log\ell/\log z}-1}{\ell}.\]
+For \(a>0\), the function \(s(e^{a/s}-1)\) decreases, because its derivative is
+\(e^{a/s}(1-a/s)-1<0\). Since \(\log z\ge\log Y\), the last two terms are at
+most \(Z_\ell(c)/\log z\), hence at most
+\(v\max(Z_\ell(c),0)/\log y\). Substitution proves
+\begin{equation}
+ G_\ell(w)\ge V_\ell(z)^{-1}\xi_\ell(y).
+\end{equation}
+
+Next we bound the product. The factors at \(r=\ell\) contribute the multiplier \(\tau_\ell\) relative to the ordinary prime product. For \(r\equiv1\pmod\ell\),
+\[1-\frac\ell r\le(1-1/r)^\ell,\]
+and the exact ratios for \(r\le H\) contribute \(J_\ell(H)\). All those primes are below \(y\). Equations [eq:endpoints] and [eq:RS] therefore give
+\begin{equation}
+ V_\ell(z)\le\frac{e^{-\gamma}\tau_\ell\widehat K_\ell}{\log^2z}
+ \left(1+\frac1{2\log^2z}\right)\qquad(z\le y).
+\end{equation}
+For \(z>y\), the same estimate up to \(y\) is followed by the class \(1\pmod B\). At most one prime, \(q\), has to be removed from that class product. Its removal costs at most \((1-1/y)^{-1}\). Lemma~\ref{lemma-lem-mertens} gives
+\begin{equation}
+ V_\ell(z)\le\frac{e^{-\gamma}\tau_\ell\widehat K_\ell}{\log y\log z}
+ \left(1+\frac1{2\log^2z}\right)
+ \left[(1-1/y)^{-1}\left(\frac{\log y}{\log z}\right)^{1/\varphi(B)}e^e\right]^{\ell-1}.
+\end{equation}
+This includes the endpoint \(r=y\) if it belongs to the class and removes it if it is the special prime, exactly as required.
+
+Insert [eq:Gsharp] into [eq:count]. The finite reciprocal sum is
+\[\sum_{p\in Q_\ell}\frac1p=\int_y^\infty\frac{\pi_\ell(t)}{t^2}\,dt.\]
+The first term in [eq:count] integrates to \(y^{1/u-1}/(1-1/u)\). Since \(u>2\), \(1+t^{2/u-1}\le1+y^{2/u-1}\). The two remaining integrals are
+\[\int_y^{y^v}\frac{v^2}{t\log^2t}\,dt=\frac{v(v-1)}{\log y},\qquad
+ \int_{y^v}^\infty\frac{v^{1+\kappa_\ell}(\log y)^{\kappa_\ell-1}}
+ {t\log^{1+\kappa_\ell}t}\,dt=\frac v{\kappa_\ell\log y}.\]
+Bounding the remaining decreasing factors at the appropriate endpoints proves \(\sum_{p\in Q_\ell}1/p\le U_\ell(y)\).
+
+For fixed choices of the constants and parameters, \(E_\ell(c,y)\) decreases with \(y\), so \(\xi_\ell(y)\) increases. Every positive factor in [eq:U] is nonincreasing, while \(T(y)\) increases. Thus the assumed inequality at \(e^g\) also holds at \(y\). Summing the reciprocal upper bounds contradicts [eq:abundance].
+\end{proof}
+
+\begin{proposition}[The classical first-moment version of the sieve criterion]
+\label{proposition-prop-classical}
+Theorem~\ref{theorem-thm-criterion} also holds, without the moment assumptions [eq:constantsconditions], if \(\xi_\ell\) is replaced by
+\[1-\exp\{-\lambda\log(\lambda/b_\ell(y))+\lambda-b_\ell(y)\},\]
+where \(\lambda>b_\ell(y)\) and
+\[b_\ell(y)=2+\frac v{\log y}\max\!\left\{0,(\ell-1)D_\ell+
+ (\ell-1)(H_B+\log y/y)+\frac{\log\ell}{\ell}\right\}.\]
+The referenced criterion is 184.30 and \(\lambda=v/u\) is the ratio of its sieve exponents.
+\end{proposition}
+
+
+\begin{proof}
+The first-moment bounds give \(\sum_{r<z}\rho_\ell(r)\log r/r\le b_\ell(y)\log z\). By convexity, \(r^\delta-1\le(\log r/\log z)(e^c-1)\). The Rankin bound in the preceding proof is therefore at least
+\[V_\ell(z)^{-1}\{1-\exp[-c\lambda+b_\ell(y)(e^c-1)]\}.\]
+Take \(c=\log(\lambda/b_\ell(y))>0\). The rest of that proof is unchanged. The expression added to two in \(b_\ell\) is nonincreasing after taking its positive part and dividing by \(\log y\); hence the required monotonicity also holds.
+\end{proof}
+
+\begin{lemma}[An integrated improvement of the sieve denominator]
+\label{lemma-cor-integrated}
+Suppose that, for every \(\ell\in\mathcal P\), \(Z_\ell(c_\ell)<0\) and
+\(\Lambda_\ell=c_\ell\lambda-2\operatorname{Ein}(c_\ell)>0\). Put
+\(r_\ell=e^{-\Lambda_\ell}\), \(\xi_\ell^0=1-r_\ell\), and \(d_\ell=-vZ_\ell(c_\ell)>0\).
+For \(a>0\), define
+\begin{align*}
+ \mathcal I_\ell(a)&=\frac{v^2}{d_\ell}
+ \log\frac{e^{\Lambda_\ell+d_\ell/a}-1}{e^{\Lambda_\ell+d_\ell/(va)}-1},\\
+ \mathcal H_\ell(a)&=\frac{v}{\kappa_\ell\xi_\ell^0a}
+ -\frac{r_\ell d_\ell}
+ {(\kappa_\ell+1)a^2\xi_\ell^0(\xi_\ell^0+d_\ell/(va))}.
+\end{align*}
+The criterion in Theorem~\ref{theorem-thm-criterion} remains valid with \(U_\ell(y)\) replaced by
+\begin{align}
+ \widetilde U_\ell(y)={}&\frac{y^{1/u-1}}{1-1/u}
+ +(1+y^{2/u-1})e^{-\gamma}\tau_\ell\widehat K_\ell
+ \left[\left(1+\frac{v^2}{2\log^2y}\right)\mathcal I_\ell(\log y)\right.\notag\\
+ &\left.\hspace{12mm}+\left(1+\frac1{2\log^2y}\right)
+ (1-1/y)^{-(\ell-1)}e^{(\ell-1)e}\mathcal H_\ell(\log y)\right].
+\end{align}
+The referenced criterion is 184.30 and \(\operatorname{Ein}(t)=\int_0^t(e^s-1)\,ds/s\).
+\end{lemma}
+
+
+\begin{proof}
+Before replacing \(Z_\ell\) by its positive part, the proof of Theorem~\ref{theorem-thm-criterion} gives, with \(s=\log t\),
+\[G_\ell(t^{1/u})\ge V_\ell(t^{1/v})^{-1}
+       (1-r_\ell e^{-d_\ell/s}).\]
+The low-range integral is exactly
+\[\int_a^{va}\frac{v^2\,ds}{s^2(1-r_\ell e^{-d_\ell/s})}
+ =\mathcal I_\ell(a),\]
+by differentiating \(\log(e^{\Lambda_\ell+d_\ell/s}-1)\). For \(s\ge va\), use
+\(e^{-x}\le(1+x)^{-1}\) and \(d_\ell/s\le d_\ell/(va)\) to obtain
+\[\frac1{1-r_\ell e^{-d_\ell/s}}
+ \le\frac1{\xi_\ell^0}
+ -\frac{r_\ell d_\ell}
+ {\xi_\ell^0(\xi_\ell^0+d_\ell/(va))s}.\]
+Integration against \(v^{1+\kappa_\ell}a^{\kappa_\ell-1}s^{-1-\kappa_\ell}\) on \([va,\infty)\) gives precisely \(\mathcal H_\ell(a)\). The other factors are bounded exactly as in that theorem.
+
+For completeness these bounds decrease with \(a\), as required to pass from a proposed threshold to a larger least prime. In the low integral substitute \(s=ax\). The derivative of \(a(1-r e^{-d/(ax)})\) is \(1-r e^{-z}(1+z)>0\), where \(z=d/(ax)>0\) and \(0<r<1\); hence \(\mathcal I_\ell\) decreases. Write the high bound as \(A/a-B/[a(\xi a+d/v)]\), with \(A=v/(\kappa\xi)\) and \(B=rd/((\kappa+1)\xi)\). Its derivative multiplied by \(a^2\) is at most \(-A+Bv/d<0\), since \((2x+b)/(x+b)^2\le1/b\) for \(x,b>0\). It is positive, being an integral of the positive displayed majorant. Thus all the needed monotonicity and contradiction arguments remain valid.
+\end{proof}
+
+\begin{lemma}[A least-prime reformulation of odd-perfect-number nonexistence]
+\label{lemma-cor-gate}
+There is no odd perfect number if and only if there is no odd perfect number \(N\) with a prime factor below \(C(\mathcal P_N)\).
+Here \(\mathcal P_N\) is the union of prime factors of \(a_p+1\) for non-special prime powers \(p^{a_p}\parallel N\), and \(C(\mathcal P)=\exp(4\cdot10^6|\mathcal P|\varphi(B)(1+\log L))\), with \(B=\prod_{\ell\in\mathcal P}\ell\) and the source prime-size parameter \(L\).
+\end{lemma}
+
+
+\begin{proof}
+The forward implication is immediate. Conversely every odd perfect number belongs to \(\mathcal F(\mathcal P_N)\) by Proposition~\ref{proposition-prop-structure}, and the bound for that family supplies such a prime factor.
+\end{proof}
+
+\section{Giuga agoh: research}
+\label{section-giuga-agoh-research-3}
+
+\begin{example}
+\label{example-bounds-seed-audit}
+\textbar{} `bounds\_decimal\_rounding` \textbar{} Section 8 of this report, the Decimal enclosure defect \textbar{}
+\end{example}
+
+
+\noindent
+\textit{Argument.} \textbar{} `bounds\_decimal\_rounding` \textbar{} Section 8 of this report, the Decimal enclosure defect \textbar{}
+
+\begin{proposition}
+\label{proposition-bounds-decimal-rounding}
+This is an independently constructed normal set of 8138 odd primes. Its maximum is 321109. It satisfies \(3\notin W\), \(|W|\equiv2\pmod8\), and exactly 4033 of its primes are 3 modulo 4. Its prime sum is 4 modulo 8 and its product is 3 modulo 8. Its reciprocal excess lies strictly between zero and (1/321109), so deleting any prime makes the reciprocal sum strictly less than one. The floor of \(10^{18}(\sigma(W)-1)\) is 756939248954, obtained by exact rational arithmetic. The integer product has 40750 digits. Its cofactor at 5 is 2.
+\end{proposition}
+
+
+\begin{proof}
+This is an independently constructed normal set of 8138 odd primes. Its maximum is 321109. It satisfies \(3\notin W\), \(|W|\equiv2\pmod8\), and exactly 4033 of its primes are 3 modulo 4. Its prime sum is 4 modulo 8 and its product is 3 modulo 8. Its reciprocal excess lies strictly between zero and (1/321109), so deleting any prime makes the reciprocal sum strictly less than one. The floor of \(10^{18}(\sigma(W)-1)\) is 756939248954, obtained by exact rational arithmetic. The integer product has 40750 digits. Its cofactor at 5 is 2.
+\end{proof}
+
+\section{Size and counting bounds for Giuga–Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski}
+\label{section-size-and-counting-bounds-for-giuga-agoh--4}
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-giuga-count}
+Write \(F(x)=\log x\,\log_3x/\log_2x\), where \(\log_j\) denotes the \(j\)-fold iterated natural logarithm. For every fixed \(0<c<1/2\) and all sufficiently large \(x\),
+\[C(x)\ll_c \sqrt{x}\exp\{-cF(x)\}.\]
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-giuga-weak}
+For either fixed sign \(\sigma\in\{-1,1\}\), the number of composite \(n\le x\) for which
+\[\sum_{p\mid n}\frac1p+\frac{\sigma}{n}\quad\hbox{is an integer}\]
+is \(O(\sqrt{x})\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-giuga-local}
+Let \(S\) be a finite set of odd primes with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  q-1\) for distinct \(p,q\in S\). Fix any \(B>0\) and for each \(p\in S\) a unit \(b_p\bmod p^{a_p}\) with \(a_p\ge1\). For each \(\varepsilon>0\) and all sufficiently large \(X\), more than \(X^{1/168-\varepsilon}\) Carmichael numbers \(n\le X\) have \(S\subseteq\operatorname{supp}(n)\), all other prime factors larger than \(\max(\{B,1\}\cup S)\), and \(n/p\equiv b_p\pmod{p^{a_p}}\) for all \(p\in S\). Here \(\operatorname{supp}(n)\) denotes the set of prime divisors.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Giuga]
+\label{proposition-prop-giuga-criterion}
+The exact prime-divisor criterion for \(n\in\mathcal C\) is \(p^2(p-1)\mid n-p\) for every \(p\mid n\) [bbbg, Theorem 1].
+\end{remark}
+
+
+\section{Giuga's congruence and its local conditions: simultaneous realization after Larsen}
+\label{section-giuga-s-congruence-and-its-local-conditi-5}
+
+\begin{proposition}
+\label{proposition-g017}
+A counterexample to Giuga's primality conjecture supplies such a sequence consisting of odd primes, and its set of terms is normal.
+Consequently, the following are valid \emph{logical implications}: nonexistence of all-odd Giuga sequences would imply the conjecture; so would a theorem that every all-odd Giuga sequence contains two terms \(a_i,a_j\) with \(a_j\mid a_i-1\).
+These are the directions stated in Borwein et al.'s Problems~2 and~3 [BBBG, p.~49].
+The implications do not establish their premises.
+\end{proposition}
+
+
+\begin{proof}
+A counterexample to Giuga's primality conjecture supplies such a sequence consisting of odd primes, and its set of terms is normal.
+Consequently, the following are valid \emph{logical implications}: nonexistence of all-odd Giuga sequences would imply the conjecture; so would a theorem that every all-odd Giuga sequence contains two terms \(a_i,a_j\) with \(a_j\mid a_i-1\).
+These are the directions stated in Borwein et al.'s Problems~2 and~3 [BBBG, p.~49].
+The implications do not establish their premises.
+\end{proof}
+
+\begin{example}
+\label{example-g018}
+The blanket nonexistence premise is now false.
+Phillips gives an explicit sequence of 26 odd terms of value one [Phillips].
+We independently checked its cleared-denominator identity by exact integer arithmetic, together with oddness, strict ordering and pairwise coprimality.
+The largest term has 351997 decimal digits. The exact integer verification is documented in the workbench.
+One term is \(961=31^2\), and the sequence contains both 3 and 7.
+Thus the witness neither consists of primes nor satisfies normality.
+It does not produce an odd Giuga number or a counterexample to Giuga's primality conjecture, and it does not refute the divisibility-relation premise.
+Nonexistence assertions restricted to sufficiently long sequences, or to all-prime sequences, are not refuted merely by this 26-term example.
+\end{example}
+
+
+\noindent
+\textit{Argument.} The blanket nonexistence premise is now false.
+Phillips gives an explicit sequence of 26 odd terms of value one [Phillips].
+We independently checked its cleared-denominator identity by exact integer arithmetic, together with oddness, strict ordering and pairwise coprimality.
+The largest term has 351997 decimal digits. The exact integer verification is documented in the workbench.
+One term is \(961=31^2\), and the sequence contains both 3 and 7.
+Thus the witness neither consists of primes nor satisfies normality.
+It does not produce an odd Giuga number or a counterexample to Giuga's primality conjecture, and it does not refute the divisibility-relation premise.
+Nonexistence assertions restricted to sufficiently long sequences, or to all-prime sequences, are not refuted merely by this 26-term example.
+
+\begin{proposition}
+\label{proposition-prop-unbounded-carmichael-reciprocals}
+For every real \(T>0\) and every positive integer \(K\), there are infinitely many Carmichael numbers \(n\) satisfying
+\[\sum_{p\mid n}\frac1p>T,\qquad \omega(n)\geq K.\]
+\end{proposition}
+
+
+\begin{proof}
+Larsen's final theorem states
+\(\liminf_{n\text{ Carmichael}}\varphi(n)/n=0\) [Larsen, final theorem].
+For \(0<x<1\), the logarithmic series yields
+\[0\leq-\log(1-x)-x
+ =\sum_{j\geq2}\frac{x^j}{j}
+ \leq\frac{x^2}{1-x}.\]
+Every Carmichael number is odd. Summing with \(x=1/p\) therefore gives
+\[0\leq\log\frac n{\varphi(n)}-\sum_{p\mid n}\frac1p
+ \leq\sum_{p\mid n}\frac1{p(p-1)}
+ \leq\sum_{m\geq3}\frac1{m(m-1)}=\frac12.\]
+Thus the reciprocal-prime sums are unbounded along a sequence of distinct Carmichael numbers.
+Moreover \(\sum_{p\mid n}1/p\leq\omega(n)/3\), so their factor counts also exceed every fixed bound.
+Choosing arbitrarily large terms of that sequence proves the assertion.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-g019}
+Finally, the statement that every Carmichael number has a prime factor \(p\) with \(n/p\not\equiv1\pmod p\) is exactly equivalent to Giuga's conjecture; it is a reformulation, not an independently established sufficient premise.
+\end{lemma}
+
+
+\begin{proof}
+Finally, the statement that every Carmichael number has a prime factor \(p\) with \(n/p\not\equiv1\pmod p\) is exactly equivalent to Giuga's conjecture; it is a reformulation, not an independently established sufficient premise.
+\end{proof}
+
+\begin{theorem}[The exact system and its consequences]
+\label{theorem-thm-main-arithmetic}
+An integer \(n>1\) is a composite solution of [eq:giuga] if and only if \(n=n_P\) for a set of at least two primes such that
+\begin{equation}
+ \prod_{q\in P\setminus\{p\}}q\equiv1\pmod {p(p-1)}\qquad(p\in P).
+\end{equation}
+Such a set is normal and consists of odd primes; \(n\) is Carmichael and \(v\) is a positive integer. Moreover,
+\begin{equation}
+ m\equiv v+1\pmod8,\qquad \sum_{p\in P}p\equiv n+v\pmod8.
+\end{equation}
+If \(3\in P\), then \(m\) is odd and \(v\geq2\) is even.
+Every counterexample has at least \(8138\) prime factors, a prime factor at least \(321169\), and at least \(40748\) decimal digits; more precisely, \(\log_{10}n>40747.56\).
+If \(v\geq2\), then \(m\geq91476\).
+If \(m<91476\), then \(v=1\), \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n\), \(m\equiv2\pmod8\), and \(n\equiv1\pmod{12}\).
+In this case the number of factors congruent to three modulo four is divisible by four, the number congruent to two modulo three is even, and the difference between the counts of factors congruent to one and two modulo three is two modulo three.
+\end{theorem}
+
+
+\begin{proof}
+An even squarefree composite has an odd prime divisor \(p\); then \(p-1\) cannot divide the odd integer \(n-1\). Hence \(n\) is odd. If \(p\mid q-1\) for two prime factors, Korselt's condition at \(q\) would give \(p\mid n-1\), contradicting \(p\mid n\). This proves normality. The squarefree criterion \(p-1\mid n-1\) is Korselt's characterization of Carmichael numbers.
+Modulo each \(p\in P\), exactly one term of \(\sum_{q\in P}n/q\) survives, and it equals one. Thus
+\begin{equation}
+ \sum_{p\in P}n/p=vn+1
+\end{equation}
+for an integer \(v\). Its numerator is positive, so \(v\geq1\).
+
+Because every odd square is one modulo eight, \(n/p\equiv np\pmod8\). Multiplication of [eq:value] by \(n\) gives \(\sum p\equiv n+v\pmod8\).
+Let \(k\) count the factors \(p\equiv3\pmod4\). The local Giuga condition implies the Legendre symbol \((n/p\mid p)=1\). Multiply these symbols over \(p\), pair the factors for each unordered pair of distinct primes, and use quadratic reciprocity. The result is
+\((-1)^{\binom{k}{2}}=1\), so \(k\equiv0\) or \(1\pmod4\).
+Write \(p_i=1+2a_i\). Expanding the product modulo eight gives
+\[n\equiv1+2\sum_i a_i+4\sum_{i<j}a_ia_j\pmod8.\]
+The parity of the last sum is \(\binom{k}{2}\), because \(a_i\) is odd precisely for \(p_i\equiv3\pmod4\). Hence
+\(n\equiv1+2\sum a_i\pmod8\), whereas \(\sum p_i=m+2\sum a_i\). Subtracting and using the preceding congruence proves \(m-v\equiv1\pmod8\).
+
+If \(3\in P\), normality forces every other factor to be two modulo three. Its cofactor is one modulo three, so \(m-1\) is even. Thus \(m\) is odd and \(v\) is positive even.
+If \(v=1\), the count is even and three is absent. Were \(n\equiv3\pmod4\), Korselt's condition would exclude every factor one modulo four; all \(m\) factors would then be three modulo four and their product would be one modulo four, a contradiction. Thus \(n\equiv1\pmod4\). Reciprocity now gives \(k\equiv0\pmod4\).
+Were \(n\equiv2\pmod3\), Korselt would exclude every factor one modulo three; an even number of factors two modulo three would again have product one, a contradiction. Therefore \(n\equiv1\pmod3\), and the count \(b_3\) of factors two modulo three is even. Reducing the reciprocal identity in \(\mathbb Z_{(3)}\) gives \(a_3-b_3\equiv v+n^{-1}\equiv2\pmod3\). This proves all structural assertions once the bounds below are established.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: Finite local realization]
+\label{theorem-thm-main-local}
+Let \(S\) be a finite normal set of odd primes, with the least common multiple of an empty family taken to be one. For every \(p\in S\) prescribe an integer \(r_p\geq1\) and a residue \(c_p\equiv-1\pmod p\) modulo \(p^{r_p}\).
+For every \(\varepsilon>0\) and sufficiently large \(x\), more than \(x^{1/168-\varepsilon}\) Carmichael numbers \(n\leq x\) satisfy
+\[p^2(p-1)\mid n-p,\qquad nB_{n-1}\equiv c_p\pmod {p^{r_p}}
+ \quad(p\in S).\]
+They may simultaneously lie in any reduced residue class modulo a fixed integer coprime to
+\(\mathop{\mathrm{lcm}}_{p\in S}(p-1)\prod_{p\in S}p^{r_p+1}\).
+\end{remark}
+
+
+\begin{lemma}[Giuga's local criterion]
+\label{lemma-lem-criterion}
+For every integer \(n>1\), [eq:giuga] holds if and only if, for each prime divisor \(p\),
+\[p\mid n/p-1,\qquad p-1\mid n-1.\]
+These conditions force \(n\) squarefree. For composite \(n\) they are equivalent to [eq:system].
+\end{lemma}
+
+
+\begin{proof}
+Include the zero term in the power sum and group the \(n\) integers by residues modulo \(p\). Each residue occurs \(n/p\) times. If \(g\) generates \(\mathbb F_p^\times\), a geometric sum gives
+\[\sum_{a=1}^{p-1}a^{n-1}=
+ \begin{cases}-1,&p-1\mid n-1,\\0,&p-1\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n-1\end{cases}
+ \quad\text{in }\mathbb F_p.\]
+A sum congruent to \(-1\) therefore forces the first case and \(n/p\equiv1\pmod p\).
+If \(p^2\mid n\), the latter residue is zero, a contradiction; hence \(n\) is squarefree.
+Conversely the conditions give the power-sum congruence modulo each prime divisor. Squarefreeness and the Chinese remainder theorem give it modulo \(n\).
+Finally
+\(n-1=p(n/p-1)+(p-1)\), and \(p\) is invertible modulo \(p-1\); thus \(p-1\mid n-1\) is equivalent to \(p-1\mid n/p-1\). Since \(p\) and \(p-1\) are coprime, the two divisibilities combine to [eq:system].
+\end{proof}
+
+\begin{lemma}[Crossing an integer value]
+\label{lemma-lem-crossing}
+Suppose every normal odd prime set with reciprocal sum greater than one has at least \(b\) elements, and let \(q_b\) be the \(b\)th odd prime. A normal prime set with reciprocal sum greater than two has at least \(b+q_b\) elements.
+\end{lemma}
+
+
+\begin{proof}
+Order its primes increasingly and stop at the first prefix whose reciprocal sum exceeds one. This prefix is normal, has at least \(b\) elements, and ends at a prime \(p\geq q_b\). Its sum is at most \(1+1/p\). The remaining reciprocal sum is greater than \(1-1/p\), and every remaining prime exceeds \(p\). If there were at most \(p-1\) remaining terms, their sum would be strictly less than \((p-1)/p\), a contradiction. There are therefore at least \(p\) more terms and at least \(b+q_b\) altogether.
+\end{proof}
+
+\begin{lemma}[Nonnegative prices on forbidden pairs, after Hughes]
+\label{lemma-lem-dual}
+Let \(U\) be a finite vertex set with graph \(E\). Give every edge a nonnegative price \(\eta_e\) and every vertex a real weight \(w_p\). For every independent set \(I\subseteq U\),
+\[\sum_{p\in I}w_p\leq
+ D(w,\eta):=\sum_{e\in E}\eta_e+
+ \sum_{p\in U}\max\left(w_p-\sum_{e\ni p}\eta_e,0\right).\]
+\end{lemma}
+
+
+\begin{proof}
+At a selected vertex, its incident prices plus its nonnegative residual dominate its weight. An edge is incident to at most one selected vertex because \(I\) is independent. Sum these inequalities and include the nonnegative residuals at unselected vertices.
+\end{proof}
+
+\begin{lemma}[The exact slack and forced choices]
+\label{lemma-lem-slack}
+In the preceding graph let \(x_p\in\{0,1\}\) indicate an independent set, put
+\[a_p=(w_p-\sum_{e\ni p}\eta_e)_+,\qquad
+ b_p=(\sum_{e\ni p}\eta_e-w_p)_+,
+ \qquad D=\sum_e\eta_e+\sum_pa_p.\]
+Then
+\[D-\sum_pw_px_p
+ =\sum_{e=\{p,q\}}\eta_e(1-x_p-x_q)
+  +\sum_pa_p(1-x_p)+\sum_pb_px_p.\]
+If \(\sum_pw_px_p>T\) and \(G=D-T>0\), every edge with \(\eta_e\ge G\) satisfies \(x_p+x_q=1\), every vertex with \(a_p\ge G\) satisfies \(x_p=1\), and every vertex with \(b_p\ge G\) satisfies \(x_p=0\).
+\end{lemma}
+
+
+\begin{proof}
+Use \(w_p=\sum_{e\ni p}\eta_e+a_p-b_p\) and collect coefficients of each \(x_p\). Every term on the right is nonnegative, since an independent set has \(x_p+x_q\le1\). Their sum is strictly less than \(G\), so a term with coefficient at least \(G\) must have zero Boolean factor.
+\end{proof}
+
+\section{The Giuga–Agoh conjecture and its prime-divisor conditions}
+\label{section-the-giuga-agoh-conjecture-and-its-prime--6}
+
+\begin{theorem}[One exceptional largest prime]
+\label{theorem-thm-one-exception}
+Let \(P\) be a nonempty finite normal set of odd primes and let
+\(B>0\). For every odd prime \(p\), prescribe an integer
+\(a_p\geq1\) and an element \(\beta_p\in1+p\mathbb Z_p\).
+There are infinitely many normal extensions \(P^*\supset P\)
+by at most three new primes, all exceeding \(B\) and \(\max P\),
+such that, for \(n=\prod_{p\in P^*}p\) and \(Q=\max P^*\),
+\begin{equation}
+ Q>n/Q,\qquad
+ n/p\equiv\beta_p\pmod{p^{a_p}},\qquad
+ n\equiv1\pmod{p-1}\quad(p\in P^*,\ p\ne Q).
+\end{equation}
+If \(3\notin P\), or \(|P|\) is odd, two new primes suffice.
+Exactly the largest prime fails the ordinary full local condition:
+\[p^2(p-1)\mid n-p\quad(p\in P^*,\ p\ne Q),\qquad
+ Q\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n/Q-1,\quad Q-1\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n/Q-1.\]
+If every target equals one, the stronger conditions
+\(p^{a_p+1}(p-1)\mid n-p\) hold at all \(p\ne Q\).
+\end{theorem}
+
+
+\begin{proof}
+Put \(N=\prod_{p\in P}p\), and first suppose that \(3\notin P\)
+or \(|P|\) is odd. For each \(p\mid N\), choose
+\[b_p\in\mathbb F_p^\times\setminus\{1,(N/p)^{-1}\}.\]
+For \(p\geq5\), at most two of at least four units are excluded.
+If \(p=3\), normality makes every other member of \(P\) equal
+to \(-1\pmod3\). Since \(|P|\) is odd, \(N/3\equiv1\pmod3\),
+the excluded residues coincide, and \(b_3=2\) is available.
+
+The Chinese remainder theorem and Dirichlet's theorem provide a
+prime \(r>\max(N,B)\) satisfying \(r\equiv b_p\pmod p\)
+for every \(p\mid N\). The prime support of \(D=Nr\) is normal.
+For an old prime \(p\), the choice of \(b_p\) gives
+\(D/p=(N/p)r\not\equiv1\pmod p\).
+For the new prime \(r\), its cofactor \(N\) lies strictly between
+one and \(r\), so \(D/r\not\equiv1\pmod r\) as well.
+Lemma~[lem:one-prime-prefix] therefore applies to \(D\), including
+the prescribed target and precision at \(r\). Choose its final
+prime \(Q>\max(D,B)\). The resulting \(n=DQ\) has all the
+properties in [eq:one-exception-targets].
+
+In the remaining case \(3\in P\) and \(|P|\) is even.
+First choose a prime \(s>\max(N,B)\) with
+\(s\equiv-1\pmod p\) for every \(p\mid N\).
+Again the residue class is a unit class, so Dirichlet's theorem applies.
+The enlarged support remains normal and has odd cardinality.
+Apply the preceding two-prime construction to it. This uses three
+new primes in total and imposes the equations at \(s\) as well as
+at every original prime and the preparation prime \(r\).
+
+For every nonlargest prime, reduction modulo \(p\) of its target
+gives \(n/p\equiv1\pmod p\), while
+\(n\equiv1\pmod{p-1}\) gives \(n-p\equiv0\pmod{p-1}\).
+Since \(p^2\) and \(p-1\) are coprime, these are the asserted
+ordinary full conditions. If the target equals one modulo
+\(p^{a_p}\), the same argument gives the stronger power.
+At the largest prime, \(0<D-1<Q-1<Q\), so neither \(Q\) nor
+\(Q-1\) divides its cofactor minus one. Exactly this prime fails.
+Once \(D\) is fixed, infinitely many choices of \(Q\) remain in
+the unit class [eq:one-prime-crt]; hence infinitely many
+extensions have been constructed.
+\end{proof}
+
+\begin{theorem}[Carmichael completion of a finite normal prefix]
+\label{theorem-thm-carmichael-prefix}
+Let \(P\) be a finite nonempty normal set of odd primes. For
+each \(p\in P\), prescribe \(a_p\geq1\) and
+\(\beta_p\in1+p\mathbb Z_p\), and let \(B>0\).
+There are infinitely many Carmichael numbers \(n\) such that
+\[p\mid n,\qquad n/p\equiv\beta_p\pmod{p^{a_p}}
+       \quad(p\in P),\qquad n\equiv1\pmod4,\]
+and every prime factor outside \(P\) exceeds both \(B\)
+and \(\max P\). One may require \(n>\prod_{p\in P}p\).
+For every fixed \(0<\varepsilon<1/168\), more than
+\(X^{1/168-\varepsilon}\) such numbers are at most \(X\)
+for all sufficiently large \(X\), with the threshold depending
+on the fixed data.
+
+Consequently, \(q-1\mid n-1\) holds at every prime
+\(q\mid n\), and
+\(p^2(p-1)\mid n-p\) holds at every \(p\in P\).
+If \(\beta_p=1\), the latter strengthens to
+\(p^{a_p+1}(p-1)\mid n-p\).
+\end{theorem}
+
+
+\begin{proof}
+Put \(D=\prod_{p\in P}p\) and
+\(B_0=\max(B,\max P)\). Let \(R\) be the product of
+all primes at most \(B_0\) which are not in \(P\), and set
+\[L=\operatorname{lcm}(4,\lambda(D),R),\qquad
+ M=L\prod_{p\in P}p^{a_p+1}.\]
+Normality and oddness imply \(\gcd(D,L)=1\).
+The Chinese remainder theorem therefore supplies a residue
+\(r\pmod M\) satisfying
+\begin{equation}
+ r\equiv p\beta_p\pmod{p^{a_p+1}}\quad(p\in P),
+ \qquad r\equiv1\pmod L.
+\end{equation}
+Only finitely many prescribed digits of each \(\beta_p\)
+are used. Since each \(\beta_p\) is a \(p\)-adic unit,
+\(r\) has valuation exactly one at every \(p\in P\)
+and is coprime to \(L\). Thus \(\gcd(r,M)=D\).
+
+We verify Larsen's compatibility conditions in their exact form.
+For a progression \(r\pmod M\), set
+\(g=\gcd(r,M)\) and \(h=\gcd(\lambda(g),M)\).
+The incompatible cases are
+\[\gcd(g,2\varphi(g))>1,\qquad h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  r-1,\]
+or the simultaneous conditions
+\[36\mid M,\qquad r\equiv3\pmod{12},\qquad
+ r/g\equiv5\text{ or }7\pmod{12}.\]
+Here \(g=D\), so normality gives
+\(\gcd(g,2\varphi(g))=1\). Also
+\(h=\lambda(D)\mid L\mid r-1\).
+Finally \(r\equiv1\pmod4\), so
+\(r\not\equiv3\pmod{12}\). The third exclusion cannot
+occur, whether or not \(36\mid M\). The progression is
+therefore Carmichael compatible.
+
+Larsen's theorem provides infinitely many Carmichael numbers
+\(n\equiv r\pmod M\). Equation
+[eq:carmichael-prefix-progression] shows that each old
+prime divides \(n\) exactly once and gives the stated
+cofactor residue after division by \(p\).
+No prime in \(R\) divides \(n\), so every new prime
+factor exceeds \(B_0\). The congruence modulo four also
+holds. Korselt's criterion gives \(q-1\mid n-1\) at
+every prime factor. Combining it with
+\(n/p\equiv1\pmod p\) gives the ordinary full condition
+at every old prime; the higher assertion follows in the same
+way when its target equals one.
+
+Apply Larsen's quantitative theorem with \(\varepsilon/2\).
+Removing the possible single value \(n=D\) leaves more than
+\(X^{1/168-\varepsilon/2}-1\) numbers. For all sufficiently
+large \(X\), this exceeds \(X^{1/168-\varepsilon}\),
+as asserted. The progression is fixed before \(X\) varies.
+\end{proof}
+
+\begin{theorem}[Arbitrarily small nonzero reciprocal defect]
+\label{theorem-thm-one-exception-near-integer}
+For every integer \(v\geq1\), every \(\varepsilon>0\), and
+every \(B>0\), there are infinitely many odd squarefree composite
+integers \(n\) with normal prime support, all prime factors greater
+than \(B\), such that exactly the largest prime \(Q\) fails the
+full local condition and
+\begin{equation}
+ v<\sum_{p\mid n}\frac1p-\frac1n<v+\varepsilon.
+\end{equation}
+One can require \(Q>n/Q\) and, for every nonlargest prime, the
+arbitrary targets and precisions of Theorem~\ref{theorem-thm-one-exception}.
+\end{theorem}
+
+
+\begin{proof}
+Choose a tail of Erd\H{o}s's sequence with all primes greater than
+\(B\), \(3\), and \(4/\varepsilon\). Its reciprocal sum diverges.
+Stop at the first finite initial segment of this tail whose
+reciprocal sum exceeds \(v\), and call its support \(P\) and
+product \(N\). The overshoot is positive and less than
+\(\varepsilon/4\), since its last term is smaller than that.
+Equality to \(v\) cannot occur at an earlier finite segment:
+after multiplication by the product of its distinct primes, the
+numerator of their reciprocal sum is nonzero modulo each prime.
+
+As \(3\notin P\), Theorem~\ref{theorem-thm-one-exception} adds two
+primes \(r,Q\). Choose both greater than \(8/\varepsilon\),
+and choose \(Q>Nr\). Then
+\[\sum_{p\mid NrQ}\frac1p-\frac1{NrQ}
+ =\sum_{p\mid N}\frac1p+
+   \left(\frac1r+\frac1Q-\frac1{NrQ}\right).\]
+The parenthesized expression is positive and less than
+\(\varepsilon/4\). This proves the stricter upper bound
+\(v+\varepsilon/2\), and hence [eq:near-integer-defect].
+All other conclusions follow from the extension theorem, and every
+sufficiently large final prime in its progression works.
+\end{proof}
+
+\begin{remark}[Giuga--Agoh]
+\label{remark-conj-main}
+\noindent\textit{Conjecture.} For every integer \(n>1\),
+\[n\zeta(2-n)\equiv-1\pmod n
+ \quad\Longleftrightarrow\quad n\text{ is prime}.\]
+\end{remark}
+
+
+\begin{theorem}[A finite formula for every local residue]
+\label{theorem-thm-tower}
+Let \(p\) be an odd prime and let \(m\geq2\) be even. Set
+\[U_a(m)=\sum_{\substack{0\leq u<p^a\\p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  u}}u^m,\qquad a\geq1.\]
+The integer \(U_a(m)\) is divisible by \(p^{a-1}\), and
+\[p^{1-a}U_a(m)
+ \equiv p(1-p^{m-1})B_m
+ \pmod {p^{\,2a-1}}.\]
+For \(p\geq5\) the modulus can be replaced by \(p^{2a}\).
+Consequently, if \(n\geq3\) is odd and \(p\mid n\), then, for any
+\(r\geq1\) and \(a\) such that \(2a-1\geq r\),
+\[nB_{n-1}\equiv
+ \frac{n}{p}\,\frac{p^{1-a}U_a(n-1)}{1-p^{n-2}}
+ \pmod {p^r}.\]
+The denominator \(1-p^{n-2}\) is a \(p\)-adic unit.
+\end{theorem}
+
+
+\begin{proof}
+For \(X\) a positive integer write
+\[T_m(X)=\sum_{u=0}^{X-1}u^m
+       =\sum_{j=0}^m\binom mj\frac{B_j}{m+1-j}X^{m+1-j}.\]
+Subtracting the multiples of \(p\) gives
+\[U_a(m)=T_m(p^a)-p^mT_m(p^{a-1}).\]
+After multiplication by \(p^{1-a}\), the term with \(j=m\) is
+\(p(1-p^{m-1})B_m\). The term with \(j=1\) vanishes because its
+factor is \(1-p^{j-1}=0\). All other odd indices vanish. For each
+remaining term put \(d=m-j\). Then \(d\geq2\) is even and the term is
+\[\binom mj\frac{B_j}{d+1}\,
+          p^{1+ad}(1-p^{j-1}).\]
+If \(j\geq2\), von Staudt--Clausen bounds its valuation below by
+\(ad-v_p(d+1)\). If \(j=0\), the valuation of
+\(1-p^{-1}\) is \(-1\), and the same lower bound follows.
+For \(d=2\) the bound is \(2a-1\), improving to \(2a\) for \(p\geq5\).
+For even \(d\geq4\),
+\(v_p(d+1)\leq d-2\): indeed \(3^{d-1}>d+1\).
+Thus
+\[ad-v_p(d+1)\geq ad-(d-2)\geq2a.\]
+This proves the asserted error bounds.
+
+The main term is \(p\)-integral by von Staudt--Clausen, and the errors
+are \(p\)-integral. Therefore \(p^{1-a}U_a(m)\) is \(p\)-integral.
+It is a rational number with denominator a power of \(p\) and with
+integer numerator; hence it is an integer. Substitute \(m=n-1\),
+multiply by \(n/p\), and divide by the unit \(1-p^{n-2}\).
+\end{proof}
+
+\begin{theorem}[A unique cofactor target]
+\label{theorem-thm-cofactor-target}
+For every odd prime \(p\), let
+\(H_p(s)=p(s-1)\zeta_p(s)\) be the regularized trivial branch of
+the Kubota--Leopoldt function, normalized by
+\(H_p(1-m)=p(1-p^{m-1})B_m\) when \(m\geq2\) and \(p-1\mid m\).
+There is a unique \(u_p\in\mathbb Z_p\) with
+\[u_pH_p(2-pu_p)=-1.\]
+It belongs to \(1+p\mathbb Z_p\). Starting at \(u^{(0)}=1\),
+iteration of \(u\mapsto-H_p(2-pu)^{-1}\) gives
+\(u^{(j)}\equiv u_p\pmod{p^{2j+1}}\).
+If \(n\geq3\) is odd, \(p\mid n\), and \(p-1\mid n-1\),
+then for every \(1\leq r\leq n-2\),
+\[nB_{n-1}\equiv-1\pmod{p^r}
+ \quad\Longleftrightarrow\quad
+ n/p\equiv u_p\pmod{p^r}.\]
+Moreover, if \(v_p(n/p-u_p)<n-2\), then
+\(v_p(nB_{n-1}+1)=v_p(n/p-u_p)\).
+\end{theorem}
+
+
+\begin{proof}
+We first prove the difference estimate
+\begin{equation}
+ H_p(s)-H_p(t)\in p(s-t)\mathbb Z_p\qquad(s,t\in\mathbb Z_p).
+\end{equation}
+Put \(a=1+p\), \(\ell=\log a\), and \(z=1-s\). The integral
+Bernoulli measure construction of the trivial branch gives
+\[\zeta_p(s)=\frac{F_0(a^{1-s}-1)}{a^{1-s}-1},
+ \qquad F_0(T)\in\mathbb Z_p[[T]].\]
+Here is the precise normalization. In
+[sharifi, Definition 5.3.13, equation (5.3.1)], take the
+trivial character and \(c=a\). The measure \(E_a^{(1)}\) is
+integral by Proposition 5.3.5 and Remark 5.3.6 of that source.
+Write \(\langle x\rangle=x/\omega(x)\), where \(\omega(x)\) is the
+Teichmüller representative of \(x\bmod p\). Let \(\mu\) be the
+pushforward of \(x^{-1}dE_a^{(1)}(x)\) on \(\mathbb Z_p^\times\) by
+\(x\mapsto\log\langle x\rangle/\ell\). Its transform is
+\[F_0(T)=\sum_{j\geq0}
+ \left(\int_{\mathbb Z_p}\binom yj\,d\mu(y)\right)T^j\]
+by Corollaries 5.2.12--5.2.13 of that source. Every coefficient is
+integral, and the Mellin formula gives the asserted expression.
+Consequently, with \(F=-F_0\),
+\begin{equation}
+ H_p(s)=\frac p\ell\,
+ \frac{F(a^z-1)}{E(z)},\qquad
+ E(z)=\frac{a^z-1}{z\ell},\qquad E(0)=1.
+\end{equation}
+
+The power series
+\[E(z)=\sum_{j\geq0}\frac{\ell^j}{(j+1)!}z^j\]
+converges on \(\mathbb Z_p\). For \(j\geq1\), its coefficient has
+valuation
+\[j-v_p((j+1)!)\geq j-\frac j{p-1}\geq\frac j2.\]
+The first inequality follows from
+\(v_p((j+1)!)=((j+1)-s_p(j+1))/(p-1)\leq j/(p-1)\),
+where \(s_p\) is the sum of the base-\(p\) digits.
+Thus \(E(z)\in1+p\mathbb Z_p\), and subtraction of the series gives
+\(E(z)-E(w)\in p(z-w)\mathbb Z_p\). The same estimate holds for
+\(E(z)^{-1}-E(w)^{-1}\).
+Also,
+\[v_p(a^z-a^w)=1+v_p(z-w)\quad(z\ne w).\]
+An integral power series is 1-Lipschitz on \(p\mathbb Z_p\): factor
+each difference of powers and sum the convergent series.
+Since \(p/\ell\) is a unit, subtracting the two values in
+[eq:Hp-integral] proves [eq:Hp-lipschitz].
+Proposition~[prop:padic] already gives
+\(H_p(s)\equiv-1\pmod p\).
+
+It follows that \(T_p(u)=-H_p(2-pu)^{-1}\) takes \(\mathbb Z_p\)
+into \(1+p\mathbb Z_p\), and
+\[T_p(u)-T_p(v)\in p^2(u-v)\mathbb Z_p.\]
+Starting at \(u^{(0)}=1\), the first difference of successive
+iterates lies in \(p\mathbb Z_p\), and each subsequent difference gains
+two powers of \(p\). Completeness gives a limit \(u_p\).
+Continuity gives \(T_p(u_p)=u_p\). If two fixed points differed,
+their difference would have valuation at least two greater than
+itself, which is impossible. Applying the difference estimate to
+\(u^{(r)}-u_p\) proves
+\(u^{(r)}-u_p\in p^{2r+1}\mathbb Z_p\).
+
+Define \(F_p(u)=uH_p(2-pu)+1\). For every \(u,v\in\mathbb Z_p\),
+\[F_p(u)-F_p(v)
+ =(u-v)H_p(2-pu)
+   +v\bigl(H_p(2-pu)-H_p(2-pv)\bigr).\]
+The first coefficient of \(u-v\) is a unit; the second belongs
+to \(p^2\mathbb Z_p\). Hence
+\begin{equation}
+ v_p\bigl(F_p(u)-F_p(v)\bigr)=v_p(u-v).
+\end{equation}
+In particular, \(v_p(F_p(u))=v_p(u-u_p)\), using
+\(F_p(u_p)=0\). If \(u=n/p\), identity~[eq:Hp] gives
+\begin{equation}
+ nB_{n-1}+1
+ =\frac{F_p(u)-p^{n-2}}{1-p^{n-2}}.
+\end{equation}
+For \(1\leq r\leq n-2\), the term \(p^{n-2}\) vanishes
+modulo \(p^r\), while the denominator is a unit. Equation
+[eq:Fp-isometry] proves the asserted equivalence.
+If \(v_p(u-u_p)<n-2\), the two terms in the numerator of
+[eq:actual-euler-correction] have different valuations,
+so the valuation of their difference is the smaller one.
+\end{proof}
+
+\begin{theorem}[An explicit bound with a fixed number of factors]
+\label{theorem-thm-fixedk}
+Suppose \(n=p_1\cdots p_k\) is squarefree and composite, with
+\(p_1<\cdots<p_k\), and
+\[v=\sum_{i=1}^k\frac1{p_i}-\frac1n
+ \quad\text{is a positive integer}.\]
+Then
+\[n<\prod_{r=1}^k r^{\,2^{r-1}}.\]
+In particular, there are only finitely many such integers with a fixed
+number \(k\) of prime factors, and a finite exact search is possible.
+\end{theorem}
+
+
+\begin{proof}
+Put \(P_0=1\) and \(P_j=p_1\cdots p_j\). For \(0\leq j<k\), let
+\[d_j=v-\sum_{i=1}^j\frac1{p_i}
+     =\sum_{i=j+1}^k\frac1{p_i}-\frac1n.\]
+This is positive, because even its last reciprocal exceeds \(1/n\).
+Its denominator divides \(P_j\), so \(d_j\geq1/P_j\).
+At the same time,
+\[d_j<\frac{k-j}{p_{j+1}},
+ \qquad\text{hence}\qquad
+ p_{j+1}<(k-j)P_j.\]
+It follows that \(P_{j+1}<(k-j)P_j^2\). Iterating from \(P_0=1\)
+gives
+\[P_k<k^{2^{k-1}}(k-1)^{2^{k-2}}\cdots2^2
+     =\prod_{r=1}^k r^{2^{r-1}}.\]
+This bounds every possible \(n\), proving finiteness.
+\end{proof}
+
+\section{Counting counterexamples to the Giuga–Agoh conjecture, after Luca, Pomerance, Shparlinski and Pollack}
+\label{section-counting-counterexamples-to-the-giuga-ag-7}
+
+\begin{theorem}
+\label{theorem-thm-adaptive-counting}
+Let \(\mathcal C\) be the set of composite integers satisfying
+[eq:local], and, for sufficiently large \(x\), put
+\[F(x)=\frac{\log x\,\log_3x}{\log_2x}.\]
+For every fixed real \(c\) with \(0<c<1/2\), there are
+constants \(K_c,x_c>0\) such that
+\[C(x)\leq K_c\sqrt x\exp(-cF(x))\qquad(x\geq x_c).\]
+\end{theorem}
+
+
+\begin{proof}
+Fix \(c<b<1/2\), and for sufficiently large \(x\) put
+\[L=\log x,\quad\ell=\log L,\quad W=F(x)=L\log\ell/\ell,
+ \quad Z=e^{bW},\quad Y=x^{1/4}Z^{-1/2},\quad D=Z^2,\]
+\[T=\lfloor\ell\rfloor,\qquad
+ M=\left\lfloor\frac{\ell^2}{4\log\ell}\right\rfloor.\]
+Eventually \(2\leq T<M\), and \(W=o(L)\).
+Proposition~[prop:large-prime] applies, since
+\((L/\log3)D^2<Y\), and bounds the integers with
+largest prime exceeding \(Y\) by
+\[O\!\left(\sqrt x/Z+x^{1/3}LZ^4\right)
+ =O(\sqrt x/Z).\]
+The equality follows because the logarithm of the ratio of the
+second term to \(\sqrt x/Z\) is
+\(-L/6+5bW+\log L\to-\infty\).
+
+For the remaining integers in \((x/2,x]\), use the descending
+prefixes and stopping index from [eq:prefix-count].
+First consider those with stopping index \(m<M\).
+Their additive-one contributions total at most \(\sqrt x/Z\).
+Apply Lemma~[lem:few-factors] with \(t=\min(T,m)\).
+Its condition \(y=D_m^{t/m}/2^t\geq e\) holds uniformly.
+For \(m<T\),
+\[\log y\geq L/3-bW-T\log2\longrightarrow\infty;\]
+for \(m\geq T\), the lower bound is
+\((T/M)(L/3-bW)-T\log2\to\infty\).
+Also \(\log y\leq L\), so the logarithm of the extra factor
+in that lemma is
+\[O(2^T\ell)=o(W),\]
+since \(2^T\leq L^{\log2}\) and \(\log2<1\).
+For \(m<T\), this gives
+\[L_m\leq\exp(L/(m+1)+2bW+o(W))
+       \leq\exp(L/3+o(L)).\]
+For \(T\leq m<M\), it gives
+\[L_m\leq\sqrt x\exp\!\left(
+ -\frac{(T-1)L}{2m+2}+b\left(1+\frac Tm\right)W+o(W)\right).\]
+The principal exponent is increasing with real \(m\geq T\)
+eventually: its derivative is
+\[\frac{(T-1)L}{2(m+1)^2}-\frac{bTW}{m^2}>0,\]
+uniformly, because \(L/W\to\infty\).
+At \(m=M\), the exponent is \((b-2+o(1))W\).
+As \(b<1/2\), this is strictly less than \(-bW\).
+There are at most \(L/\log2\) factor counts, and
+\(\log L=o(W)\). The total weighted contribution with
+\(m<M\) is therefore \(o(\sqrt x/Z)\).
+
+Now consider a remaining integer whose stopping index satisfies
+\(m\geq M\). Set \(a=d_{M-1}\). Minimality gives
+\begin{equation}
+ a<D_{M-1}=x^{(M-1)/(2M)}/Z<\sqrt x/Z.
+\end{equation}
+Every later prime factor satisfies
+\begin{equation}
+ p_j\leq a^{1/(M-1)}<x^{1/(2M)}\qquad(j\geq M).
+\end{equation}
+If \(a^2\lambda(a)\geq x\), choose \(a\) as the divisor.
+There are at most \(\sqrt x/Z\) such choices, and each
+permits at most two integers \(n\leq x\) by
+Lemma~[lem:preliminaries].
+
+If \(a^2\lambda(a)<x\), continue adjoining the primes in
+descending order until the first index \(j\geq M\) with
+\(d_j^2\lambda(d_j)\geq x\).
+The index exists: at the final prefix, \(d_k=n>x/2\),
+so \(n^2\lambda(n)\geq n^2>x\) for \(x>4\).
+The preceding modulus is less than \(x\), and
+\[\lambda(d_{j-1}p_j)
+ =\operatorname{lcm}(\lambda(d_{j-1}),p_j-1)
+ \leq\lambda(d_{j-1})(p_j-1).\]
+Hence [eq:adaptive-prime] bounds the selected divisor
+\(d=d_j\) by
+\[x\leq d^2\lambda(d)<xe^E,
+ \qquad E=\frac{3L}{2M}=o(W).\]
+Each such \(d\) again permits at most two integers in its
+single residue class. Their number is at most \(B(xe^E)\).
+Dropping normality and squarefreeness only enlarges this count.
+Lemma~[lem:lambda-modulus] gives
+\[B(xe^E)\leq\sqrt x\,
+       \exp\bigl(-(1/2+o(1))W\bigr),\]
+because \(E=o(W)=o(L)\),
+\(F(xe^E)=(1+o(1))F(x)\), and \(e^{E/2}=\exp(o(W))\).
+This is \(O(\sqrt x\,e^{-cW})\) for the fixed \(c<1/2\).
+All cases together prove
+\[C(x)-C(x/2)\ll_c\sqrt x\,e^{-cF(x)}.\]
+
+For completeness, put \(f_c(t)=\sqrt t\,e^{-cF(t)}\).
+With \(u=\log t\) and \(\ell=\log u\),
+\[\frac{d\log f_c(t)}{d\log t}
+ =\frac12-c\left(\frac{\log\ell}{\ell}
+                 +\frac{1-\log\ell}{\ell^2}\right)
+ \geq\frac13\]
+eventually. Thus \(f_c(x/2^j)\leq2^{-j/3}f_c(x)\)
+above a fixed threshold. Summing the dyadic bounds gives a
+geometric series; the bounded remaining interval is absorbed
+as \(f_c(x)\to\infty\).
+\end{proof}
+
+\begin{theorem}
+\label{theorem-thm-counting}
+Let \(\mathcal C\) be the set of composite integers satisfying
+[eq:local]. Put
+\[c_0=\frac1{4\sqrt{2\log2}}.\]
+For every fixed real \(c\) with \(0<c<c_0\), there are constants
+\(K_c,x_c>0\) such that for every \(x\geq x_c\),
+\[C(x)\leq K_c\sqrt{x}
+       \exp\!\bigl(-c\sqrt{\log x}\log\log x\bigr).\]
+\end{theorem}
+
+
+\begin{proof}
+Fix \(0<c<c_0\). Choose a fixed \(\tau\) with
+\[16c^2<\tau<\frac1{2\log2},
+ \qquad \alpha=\sqrt\tau,\qquad b=\frac{\sqrt\tau}{4}>c.\]
+For sufficiently large \(x\), put
+\[L=\log x,\quad \ell=\log L,\quad W=\sqrt L\,\ell,
+ \quad Z=e^{bW},\quad Y=x^{1/4}Z^{-1/2},\quad D=Z^2,\]
+and take the integer cutoffs
+\[T=\lfloor\tau\ell\rfloor,\qquad M=\lfloor\alpha\sqrt L\rfloor.\]
+All estimates below are uniform in the indicated integer ranges;
+their fixed constants may depend on \(\tau\).
+Since \(W=o(L)\), the hypothesis
+\((L/\log3)D^2<Y\) of Proposition~[prop:large-prime]
+holds eventually. That proposition bounds its contribution by
+\[O\!\left(\sqrt x\,e^{-bW}+x^{1/3}Le^{4bW}\right).\]
+The second term is \(o(\sqrt x\,e^{-cW})\), since
+\(-L/6+(4b+c)W+\log L\to-\infty\).
+
+For the small-largest-prime part, use [eq:prefix-count].
+For \(2\leq m\leq M\), apply Lemma~[lem:few-factors]
+with \(t=\min(T,m)\).
+Its condition \(y\geq e\) holds uniformly: for large \(x\),
+\(\log D_m\geq L/3-bW\); when \(m<T\),
+\(\log y=\log D_m-m\log2\to\infty\) uniformly, and
+when \(m\geq T\),
+\[\log y\geq\frac{T}{M}(L/3-bW)-T\log2\to\infty.\]
+Also \(\log y\leq L\).
+The logarithm of the extra factor in that lemma is at most
+\[(T+1)\log2+1+(2^T-1)\log(1+L)
+ =O(2^T\ell)=o(W),\]
+because \(2^T\leq L^{\tau\log2}\) and
+\(\tau\log2<1/2\).
+
+If \(m<T\), then \(t=m\), so
+\[L_m\leq\exp\bigl(L/(m+1)+2bW+o(W)\bigr)
+ \leq\exp\bigl(L/3+2bW+o(W)\bigr).\]
+The sum of these terms is negligible compared with
+\(\sqrt x\,e^{-cW}\).
+For \(T\leq m\leq M\), the same lemma gives
+\[L_m\leq\sqrt x\,
+ \exp\!\left(-\frac{(T-1)L}{2m+2}
+          +\left(1+\frac Tm\right)bW+o(W)\right).\]
+The main exponent is increasing with real \(m\geq T\) for
+large \(x\): its derivative is
+\[\frac{(T-1)L}{2(m+1)^2}-\frac{bTW}{m^2}>0,\]
+uniformly in this range, since \(L/W\to\infty\).
+At \(m=M\), it equals
+\[\left(-\frac{\tau}{2\alpha}+b+o(1)\right)W
+ =(-b+o(1))W.\]
+There are only \(O(L)\) values of \(m\), and
+\(\log L=o(W)\), so the sum over \(m\leq M\) has this
+same exponential bound.
+
+For \(m>M\), use Lemma~[lem:many-factors].
+The function
+\(g(m)=m\log(m/(eC_1\ell))\) is increasing when
+\(m>C_1\ell\). At the lower endpoint,
+\[g(M)=\alpha\sqrt L\bigl(\tfrac12\ell-\log\ell+O(1)\bigr)
+     =\left(\frac\alpha2+o(1)\right)W.\]
+The positive term \(bW/m\) is \(o(W)\) uniformly for
+\(m>M\). Again there are at most \(L/\log2\) possible
+values of \(m\). Thus the sum of these terms is at most
+\[\sqrt x\exp\!\left(\left(b-\frac\alpha2+o(1)\right)W\right)
+ =\sqrt x\exp((-b+o(1))W).\]
+Together with the divisor count \(\sqrt x/Z\), this proves
+\[C(x)-C(x/2)\ll_c\sqrt x\,e^{-c\sqrt{\log x}\log\log x},\]
+since \(b>c\).
+
+Finally put \(f_c(t)=\sqrt t\exp(-c\sqrt{\log t}\log\log t)\).
+For all sufficiently large \(t\),
+\[\frac{d\log f_c(t)}{d\log t}
+ =\frac12-c\frac{\log\log t+2}{2\sqrt{\log t}}
+ \geq\frac13.\]
+Hence \(f_c(x/2^j)\leq2^{-j/3}f_c(x)\) whenever the
+argument is above a fixed threshold. Summing the dyadic bounds
+gives a geometric series. The bounded remaining interval contributes
+a fixed finite number, absorbed because \(f_c(x)\to\infty\).
+\end{proof}
+
+\begin{lemma}
+\label{lemma-cor-moments}
+For every nonnegative integer \(r\),
+\[\sum_{n\in\mathcal C}\frac{(\log n)^r}{\sqrt n}<\infty.\]
+Consequently the Dirichlet series
+\[D(s)=\sum_{n\in\mathcal C}n^{-s}\]
+and each of its termwise derivatives converge absolutely and
+uniformly on the closed half-plane \(\operatorname{Re}s\geq1/2\).
+In the open half-plane they are its holomorphic derivatives, and
+each extends continuously to the boundary. In particular the
+boundary function \(t\mapsto D(1/2+it)\) is smooth.
+\end{lemma}
+
+
+\begin{proof}
+Choose any \(0<c<c_0\). Partial summation and
+Theorem~\ref{theorem-thm-counting} bound the tail of each asserted sum by
+a constant multiple of an integral of the form
+\[\int_{u_0}^{\infty}(1+u)^r
+           e^{-c\sqrt u\log u}\,du,\]
+which converges. For example, its exponential factor is eventually
+less than \(u^{-r-2}\).
+For \(\operatorname{Re}s\geq1/2\), the absolute value of the
+\(r\)-th differentiated summand is at most
+\((\log n)^r/\sqrt n\). The Weierstrass test gives uniform
+absolute convergence. On the open half-plane the usual uniform
+convergence theorem permits differentiation; the same majorants
+give continuous boundary values and all derivatives along the
+boundary line.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-thm-quasianalytic}
+With \(\mathcal C,D\) as above, define the positive Borel measure
+\[\mu=\sum_{n\in\mathcal C}n^{-1/2}\delta_{\log n},\qquad
+ M_r=\int_{\mathbb R}u^r\,d\mu(u).\]
+There is a constant \(A>0\) such that
+\(M_r^{1/r}\leq Ar\log(r+2)\) for every integer \(r\geq1\).
+The measure \(\mu\) is uniquely determined among positive
+Borel measures on \(\mathbb R\) by the moments \((M_r)_{r\geq0}\).
+If \(\mathcal C\ne\emptyset\), the function
+\(f(t)=D(1/2+it)\) belongs to the quasianalytic class
+\[\mathcal Q_M=\left\{g\in C^\infty(\mathbb R;\mathbb C):
+ \exists B>0\ \forall r\geq0,\quad
+ \sup_{t\in\mathbb R}|g^{(r)}(t)|\leq B^{r+1}M_r\right\}.\]
+In particular, the derivatives of every order at one point
+determine \(f\) within this class.
+\end{theorem}
+
+
+\begin{proof}
+The assertion is immediate when \(\mathcal C\) is empty, so assume
+it is not. Put \(N(u)=C(e^u)\). Fix one positive constant
+in Theorem~\ref{theorem-thm-adaptive-counting}. Since \(\log\log u\)
+tends to infinity, its bound implies, for some fixed \(K,U_0>0\),
+\[N(u)\leq Ke^{u/2}\exp(-u/\log u)\qquad(u\geq U_0).\]
+Partial summation of \(u^re^{-u/2}\) against \(N(u)\)
+and Corollary~\ref{lemma-cor-moments} give
+\begin{equation}
+ M_r\leq K_0U_0^r+K(J_r/2+rJ_{r-1}),
+ \qquad
+ J_r=\int_{U_0}^{\infty}u^re^{-u/\log u}\,du.
+\end{equation}
+Here the absolute value of the derivative of the weight is at
+most \(e^{-u/2}(u^r/2+ru^{r-1})\), which handles its change
+of sign. The boundary term at infinity vanishes by the same
+counting estimate.
+
+Increase \(U_0\) if necessary and substitute \(u=v\log v\),
+so that \(v\geq e\). Then
+\[\log(v\log v)\leq2\log v,\qquad
+ u/\log u\geq v/2,\qquad du\leq2\log v\,dv.\]
+Consequently
+\[J_r\leq2\int_e^{\infty}v^r(\log v)^{r+1}e^{-v/2}\,dv.\]
+Set \(R=r+1\). Concavity of the logarithm gives
+\(\log v\leq\log R+v/R\); hence, for \(R\geq2\),
+\[(\log v)^R\leq(\log R)^R\exp(v/\log R).\]
+For \(\log R\geq4\), it follows that
+\[J_r\leq2(\log R)^R\int_0^{\infty}v^re^{-v/4}\,dv
+       =2(\log R)^R4^{r+1}r!.\]
+The same estimate applies to \(J_{r-1}\) for large \(r\).
+Taking \(r\)-th roots in [eq:moment-integrals], using
+\((r!)^{1/r}\leq r\), and increasing the constant to include
+the finitely many smaller indices proves
+\(M_r^{1/r}=O(r\log(r+2))\).
+
+Hölder's inequality gives
+\(M_r^2\leq M_{r-1}M_{r+1}\), so the sequence is positive
+and log-convex. The moment estimate implies
+\[\sum_{r\geq1}M_r^{-1/r}=\infty,
+ \qquad
+ \sum_{r\geq1}M_{2r}^{-1/(2r)}=\infty,\]
+by comparison with \(\sum_{r\geq1}1/(r\log(r+2))\).
+Termwise differentiation on the boundary gives
+\(\sup_t|f^{(r)}(t)|\leq M_r\).
+The Denjoy--Carleman theorem, in its log-convex form and
+equivalent root criterion, proves quasianalyticity
+[sodin, Theorem 2.8, p.~6; Remark 2.10, p.~7].
+Apply it to real and imaginary parts for the complex-valued
+class. Carleman's moment criterion gives the asserted
+uniqueness of the positive measure
+[sodin, Corollary 2.12, p.~8].
+\end{proof}
+
+\section{Exact geometric and divisor identities for odd perfect numbers}
+\label{section-exact-geometric-and-divisor-identities-f-8}
+
+\begin{proposition}
+\label{proposition-p-minorant}
+\emph{In its source, before it:} Let \(g\) be nonnegative and multiplicative on squarefree integers, with \(g(n)=0\) otherwise, and suppose \(F(s)=\sum_{n\ge1}g(n)n^{-s}\) converges for \(s>0\).
+
+If \(P(X)=\sum_{j=1}^D a_jX^j\) is a real polynomial with
+\(P(e^{-t})\le\mathbf1_{[0,1]}(t)\) for all \(t\ge0\), then, for \(w>1\),
+\[G(w)\ge\sum_{j=1}^D a_j F(j/\log w).\]
+There is an explicitly certified rational polynomial of degree 20 with this property and
+\[\int_0^\infty tP(e^{-t})\,dt>0.245.\]
+\end{proposition}
+
+
+\begin{proof}
+Multiply the pointwise inequality at \(t=\log n/\log w\) by \(g(n)\) and sum. Absolute convergence of each \(F(j/\log w)\) justifies the finite interchange.
+
+For the existence claim put \(A=46/125>e^{-1}\) and write
+\(P(X)=\sum_{k=0}^{20}b_k\binom{20}kX^k(1-X)^{20-k}\), where \(b_k=\beta_k-k/(20\cdot10^6)\), \(\beta_0=\cdots=\beta_4=0\), \(\beta_{14}=\cdots=\beta_{20}=1\), and the other exact terminating decimals are
+\[\begin{array}{c|r@{\qquad}c|r}
+k&\beta_k&k&\beta_k\\\hline
+5&-0.0814494489&6&0.8392834516\\
+7&-5.0448233559&8&18.5134343659\\
+9&-41.6210123763&10&51.1242469801\\
+11&-32.3884797621&12&13.7424632908\\
+13&-1.7354744565&&
+\end{array}\]
+On \([0,A]\) its Bernstein coefficients are
+\[L_k=\sum_{j=0}^k\binom kjA^j(1-A)^{k-j}b_j;\]
+on \([A,1]\) they are
+\[R_k=\sum_{j=k}^{20}\binom{20-k}{j-k}A^{j-k}(1-A)^{20-j}b_j.\]
+Exact fraction arithmetic verifies \(L_k\le0\) and \(R_k\le1\) for every \(k\). Bernstein basis functions are nonnegative and sum to one; hence \(P\le0\) on \([0,A]\) and \(P\le1\) on \([A,1]\). Since \(e^{-1}<A\), this proves the required minorant on the entire domain. The comparison \(e>125/46\) follows already from the first thirteen terms of its positive Taylor series.
+
+Termwise integration gives \(\int_0^\infty tP(e^{-t})dt=\sum_j a_j/j^2\). Equivalently, in the Bernstein basis this equals
+\[\sum_{k=1}^{20}b_k\frac{H_{20}-H_{k-1}}k,\]
+by differentiation of the beta integral; here \(H_j=\sum_{m=1}^j1/m\) and \(H_0=0\). Exact fraction arithmetic gives a rational number greater than \(245/1000\). The original program \texttt{laplace\_minorant} contains every coefficient and verifies all these finite rational inequalities without an optimizer.
+\end{proof}
+
+\section{Certificates}
+\label{section-certificates-9}
+
+\begin{example}
+\label{example-bounds-max321187}
+{
+"bound": 321187,
+"trial\_division\_prime\_count": 27700,
+"vertices": 15862,
+"forest\_components": 4910,
+"maximum": 580233154993812,
+"threshold": 580219780219780,
+"loss\_budget": 13374774031,
+"forced\_in": 2072,
+"forced\_out": 7281,
+"residual\_component\_sizes": {
+"3": 42,
+"2": 368,
+"1": 5647
+},
+"baseline\_tail\_count": 8136,
+"alternatives": {
+"-1": 5891,
+"0": 379,
+"1": 35
+},
+"residue\_moduli": {[}
+1584,
+5,
+7,
+13,
+17,
+19,
+23
+{]},
+"needed\_residue\_vector": {[}
+251,
+4,
+3,
+7,
+12,
+16,
+22
+{]},
+"zero\_cases": 30208,
+"positive\_cases": 4721,
+"product\_matches": 0,
+"noncritical\_margins": {[}
+37399128737,
+59820790132,
+33845666746
+{]},
+"input\_sha256": "76b72073975c0624a45e647b4688dc14075eb54e0b18ccaf9e6682de31038fcf",
+"source\_sha256": "ffd904437859034803c1f4bd8d5f62de0d6afe8dc95211aff62b6b635b82a306",
+"result": "PASS: complete necessary-condition exclusion"
+}
+\end{example}
+
+
+\noindent
+\textit{Argument.} {
+"bound": 321187,
+"trial\_division\_prime\_count": 27700,
+"vertices": 15862,
+"forest\_components": 4910,
+"maximum": 580233154993812,
+"threshold": 580219780219780,
+"loss\_budget": 13374774031,
+"forced\_in": 2072,
+"forced\_out": 7281,
+"residual\_component\_sizes": {
+"3": 42,
+"2": 368,
+"1": 5647
+},
+"baseline\_tail\_count": 8136,
+"alternatives": {
+"-1": 5891,
+"0": 379,
+"1": 35
+},
+"residue\_moduli": {[}
+1584,
+5,
+7,
+13,
+17,
+19,
+23
+{]},
+"needed\_residue\_vector": {[}
+251,
+4,
+3,
+7,
+12,
+16,
+22
+{]},
+"zero\_cases": 30208,
+"positive\_cases": 4721,
+"product\_matches": 0,
+"noncritical\_margins": {[}
+37399128737,
+59820790132,
+33845666746
+{]},
+"input\_sha256": "76b72073975c0624a45e647b4688dc14075eb54e0b18ccaf9e6682de31038fcf",
+"source\_sha256": "ffd904437859034803c1f4bd8d5f62de0d6afe8dc95211aff62b6b635b82a306",
+"result": "PASS: complete necessary-condition exclusion"
+}
+
+\begin{example}
+\label{example-seed-sign-rerun}
+Fresh execution; UTC 2026-11-29T21:09:03.842669+00:00
+Input program SHA256 2c326d0f991081ab0204904adf7b62d308da8903e1e4e8c322697f7e1ceeb026
+Command: python3 -I -B \textless attached-source\textgreater/ours/seed/programs/sign\_giuga\_gauss.py
+Exit status: 0
+
+(1) sum over F\_p\^{}* of a\^{}m = -1 mod p iff (p-1) \textbar{} m, else 0 ; primes \textless{} 60, m \textless{} 3p : True
+(2) S(n) mod p = -(n/p) if (p-1) \textbar{} (n-1) else 0 ; odd composite n \textless{} 3000: 2387 (n, p) cases, failures: 0 ; composite n with S(n) = -1 mod n: {[}{]}
+(3) p = 7 : tau(trivial) = -1.000000000000-1.1e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 3.55e-15
+(3) p = 11 : tau(trivial) = -1.000000000000+5.6e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 6.66e-15
+(3) p = 13 : tau(trivial) = -1.000000000000-5.0e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 4.88e-15
+(3) p = 29 : tau(trivial) = -1.000000000000-9.7e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 3.46e-14
+(4) p B\_k = -1 mod p for even k with (p-1) \textbar{} k ; p \textless{} 40, k \textless{} 80 : True
+(5) k = 1 : zeta(1-2k) = -1/12 ; (-1)\^{}k 2 \textbar K\_2\textbar{} / \textbar K\_3\textbar{} = -1/12 ; equal: True
+(5) k = 2 : zeta(1-2k) = 1/120 ; (-1)\^{}k 2 \textbar K\_6\textbar{} / \textbar K\_7\textbar{} = 1/120 ; equal: True
+(5) k = 3 : zeta(1-2k) = -1/252 ; (-1)\^{}k 2 \textbar K\_10\textbar{} / \textbar K\_11\textbar{} = -1/252 ; equal: True
+
+STDERR
+\end{example}
+
+
+\noindent
+\textit{Argument.} Fresh execution; UTC 2026-11-29T21:09:03.842669+00:00
+Input program SHA256 2c326d0f991081ab0204904adf7b62d308da8903e1e4e8c322697f7e1ceeb026
+Command: python3 -I -B \textless attached-source\textgreater/ours/seed/programs/sign\_giuga\_gauss.py
+Exit status: 0
+
+(1) sum over F\_p\^{}* of a\^{}m = -1 mod p iff (p-1) \textbar{} m, else 0 ; primes \textless{} 60, m \textless{} 3p : True
+(2) S(n) mod p = -(n/p) if (p-1) \textbar{} (n-1) else 0 ; odd composite n \textless{} 3000: 2387 (n, p) cases, failures: 0 ; composite n with S(n) = -1 mod n: {[}{]}
+(3) p = 7 : tau(trivial) = -1.000000000000-1.1e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 3.55e-15
+(3) p = 11 : tau(trivial) = -1.000000000000+5.6e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 6.66e-15
+(3) p = 13 : tau(trivial) = -1.000000000000-5.0e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 4.88e-15
+(3) p = 29 : tau(trivial) = -1.000000000000-9.7e-16j ; max over the other characters of \textbar{} \textbar tau\textbar{} - sqrt(p) \textbar{} = 3.46e-14
+(4) p B\_k = -1 mod p for even k with (p-1) \textbar{} k ; p \textless{} 40, k \textless{} 80 : True
+(5) k = 1 : zeta(1-2k) = -1/12 ; (-1)\^{}k 2 \textbar K\_2\textbar{} / \textbar K\_3\textbar{} = -1/12 ; equal: True
+(5) k = 2 : zeta(1-2k) = 1/120 ; (-1)\^{}k 2 \textbar K\_6\textbar{} / \textbar K\_7\textbar{} = 1/120 ; equal: True
+(5) k = 3 : zeta(1-2k) = -1/252 ; (-1)\^{}k 2 \textbar K\_10\textbar{} / \textbar K\_11\textbar{} = -1/252 ; equal: True
+
+STDERR
+
+\bibliography{results-number-theory}
+\bibliographystyle{amsalpha}
+
+\end{document}

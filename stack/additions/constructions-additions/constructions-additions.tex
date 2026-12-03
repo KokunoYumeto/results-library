@@ -1,0 +1,199 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Constructions of Schemes}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{constructions-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 2 of them, from 2 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{cote 66: algebraic cycles and the thesis subjects}
+\label{section-cote-66-algebraic-cycles-and-the-thesis--1}
+
+\begin{lemma}[Incidence and its Koszul resolution without trace splitting]
+\label{lemma-c-determinant-incidence}
+Let \(E\) be a finite locally free module of positive constant rank
+\(m\) on any scheme \(S\). Use the convention that \(\mathbf P(E)\)
+parametrizes rank-one locally free quotients of \(E\).
+On \(W=\mathbf P(E)\times_S\mathbf P(E^\vee)\) there is a canonical
+section
+\[\delta\in\Gamma(W,
+  \operatorname{pr}_1^*\mathcal O_{\mathbf P(E)}(1)
+  \otimes\operatorname{pr}_2^*\mathcal O_{\mathbf P(E^\vee)}(1))\]
+whose zero scheme is the incidence locus. It commutes with arbitrary
+base change, and
+\[0\longrightarrow\mathcal O_W(-1,-1)
+       \xrightarrow{\ \delta\ }\mathcal O_W
+       \longrightarrow\mathcal O_{V(\delta)}\longrightarrow0\]
+is exact. On a product with finitely many independent dual factors,
+the tensor product of these two-term complexes resolves their
+scheme-theoretic incidence intersection. These assertions need
+no invertibility condition on \(m\).
+\end{lemma}
+
+
+\noindent
+This is a special case of \ref{more-algebra-lemma-regular-koszul-regular}.
+
+\begin{proof}
+For any finite locally free \(\mathcal O_S\)-module \(E\), the canonical
+isomorphism \(E\otimes E^\vee\simeq\mathcal{E}nd(E)\) sends
+\(\sum_i e_i\otimes e_i^\vee\) to \(\operatorname{id}_E\).
+A basis change and its inverse dual cancel in this tensor, so it
+is independent of the local basis. Apply the two universal quotient
+maps to this identity tensor. This defines \(\delta\), with local
+equation \(\sum_iX_iY_i\), and shows directly that it commutes with
+base change. On a test scheme, let the two quotients be
+\(E\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  L\) and \(E^\vee\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  M\).
+The section corresponds to the composite
+\(M^\vee\hookrightarrow E\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  L\).
+Its vanishing is precisely incidence, proving the description of
+the zero scheme.
+
+On \(P=\mathbf P(E)\) the kernel \(K\) of the universal quotient
+\(\pi^*E\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \mathcal O_P(1)\) is locally free of
+rank \(m-1\). The quotient splits locally. On such an open, choose
+a basis with the quotient equal to the last-coordinate projection.
+The incidence locus in the dual projective bundle is then
+\(\mathbf P(K^\vee)\), cut out by the last homogeneous coordinate.
+On an affine projective chart the equation is either a polynomial
+coordinate, which is a nonzerodivisor over any coefficient ring,
+or a unit, in which case its zero scheme is empty. The displayed
+two-term complex is therefore exact on every chart and hence globally.
+
+For several dual factors, take product affine charts after the same
+local splitting over \(P\). If one incidence equation is a unit,
+its two-term complex is contractible and the intersection is empty.
+Otherwise the equations are distinct polynomial coordinates, one
+from each factor. Successive quotients remain polynomial rings
+over the same coefficient ring, so each next coordinate is a
+nonzerodivisor. They form a regular sequence. Inductively tensoring
+the two-term free resolutions consequently resolves their common
+quotient. Exactness is local and gives the asserted global Koszul
+resolution. For \(m=1\) each section is a unit and the same empty-locus
+argument applies.
+\end{proof}
+
+\section{explicit equations, bounded excess, heights as counting problems}
+\label{section-explicit-equations-bounded-excess-height-2}
+
+\begin{theorem}[A projective presentation by trinomials]
+\label{theorem-sp-thm-trinomials}
+Let \(f\) be a positive-degree homogeneous arithmetic circuit over \(\mathbb F_p\) in
+\(r\) variables. Addition gates have inputs of equal degree, multiplication
+gates are binary, and multiplication by a field element is unary.
+There is a deterministic algorithm, polynomial in the circuit bit length
+and \(\log p\), producing homogeneous equations with at most three monomials
+each in ordinary projective space whose common zero scheme is isomorphic
+over \(\mathbb F_p\) to \(V(f)\subset\mathbb P^{r-1}\).
+
+After subdividing edges, let \(s\) count all gates and let \(h\geq1\) be their
+maximum level, with every input at level zero and every edge joining
+successive levels. One may use \(r^2+2rs\) coordinates and at most
+\[r^3+r^2+2r^2s+3rs+r\]
+equations. Every equation has degree at most \(p^h\), and every exponent
+has \(O(h\log p+1)\) bits. In particular, fixed characteristic and
+logarithmic circuit depth give polynomial numerical degrees.
+\end{theorem}
+
+
+\begin{proof}
+Evaluate all degree-zero subcircuits and absorb their field values into
+unary scalar gates. The remaining inputs are variables and every
+remaining gate has positive homogeneous degree.
+Subdividing an edge by identity gates preserves homogeneity and increases
+the circuit size at most quadratically. Put \(D=p^h\). If \(g\) is a gate,
+write \(e_g\) for its homogeneous degree, \(\ell_g\) for its level, and
+\(t_g=p^{h-\ell_g}\). Since \(e_g\leq2^{\ell_g}\), we have \(t_ge_g\leq D\).
+Consider the following degree-\(D\) forms in the original variables:
+\begin{align*}
+ T_j&=x_j^D,&B_{ji}&=x_j^{D-1}x_i,\\
+ V_{jg}&=x_j^{D-e_g}f_g,&
+ U_{jg}&=x_j^{D-t_ge_g}f_g^{t_g}.
+\end{align*}
+Here \(B_{jj}\) means \(T_j\), and \(f_g\) is the polynomial computed at \(g\).
+The \(T_j\) have no common projective zero, so these forms define a morphism
+from \(\mathbb P^{r-1}\) to one ordinary projective space. Introduce coordinates
+with their displayed names and impose, for every indicated index,
+\begin{align}
+ B_{ji}T_k^{D-1}&=B_{kj}^{D-1}B_{ki},&
+ T_iT_k^{D-1}&=B_{ki}^{D},\\
+ V_{jg}T_k^{D-e_g}&=B_{kj}^{D-e_g}V_{kg},&
+ U_{jg}T_k^{D-t_ge_g}&=B_{kj}^{D-t_ge_g}U_{kg},\\
+ V_{jg}^{t_g}&=T_j^{t_g-1}U_{jg}.&&
+\end{align}
+For a fixed anchor \(j\), abbreviate its coordinates by \(T,V_g,U_g\).
+Impose the following two relations at each gate:
+\[\begin{array}{c|c|c}
+f_g&\text{ordinary relation}&\text{power relation}\\ \hline
+x_i&V_g=B_{ji}&U_g=T_i\\
+f_a+f_b&V_g=V_a+V_b&U_g^p=T^{p-1}(U_a+U_b)\\
+f_af_b&TV_g=V_aV_b&U_g^p=T^{p-2}U_aU_b\\
+c f_a&V_g=cV_a&U_g^p=cT^{p-1}U_a
+\end{array}\]
+The last row includes identity gates. These equations follow from
+\(t_a=t_b=pt_g\) on the preceding level and \(c^{p^v}=c\) in \(\mathbb F_p\).
+All exponents are nonnegative, including \(p-2\) when \(p=2\).
+
+We first prove that these relations alone define \(\mathbb P^{r-1}\) as a scheme.
+A homogeneous prime containing all \(T_j\) contains every \(B_{ji}\) by
+[sp:eq:cross1]. At input gates it contains every \(U_{jg}\).
+Induction through the circuit, using the power relations and primality,
+then puts every \(U_{jg}\) in the prime. At a multiplication gate in
+characteristic two the right side is \(U_aU_b\), so this induction still
+works. Equation~[sp:eq:powers] then puts every \(V_{jg}\) in the prime.
+Thus no projective point has all \(T_j=0\). This argument is about
+homogeneous primes, and establishes an open cover of the entire scheme,
+including any possible nonreduced structure.
+
+On \(D_+(T_k)\) set \(T_k=1\) and \(b_i=B_{ki}\); then \(b_k=1\).
+Equation~[sp:eq:cross1] forces
+\[T_i=b_i^D,\qquad B_{ji}=b_j^{D-1}b_i.\]
+The ordinary gate relations at \(k\) give \(V_{kg}=f_g(b)\) by induction.
+Equation~[sp:eq:powers] gives
+\(U_{kg}=f_g(b)^{t_g}\). The cross relations then give
+\[V_{jg}=b_j^{D-e_g}f_g(b),\qquad
+ U_{jg}=b_j^{D-t_ge_g}f_g(b)^{t_g}.\]
+Conversely, these substitutions satisfy every equation as polynomial
+identities in \(\mathbb F_p[b_i:i\ne k]\). The chart coordinate ring is therefore
+exactly this polynomial ring. In particular it has no extra infinitesimal
+structure. On overlaps the transition is \(b_i\mapsto b_i/b_j\), the usual
+transition of projective space.
+
+Finally impose \(V_{j,\mathrm{out}}=0\) for every anchor \(j\).
+On the \(k\)th chart these equations generate precisely \((f(b))\): the
+\(k\)th output equation is \(f(b)=0\), and the other equations are its
+monomial multiples. The chart identifications consequently restrict to
+an isomorphism with \(V(f)\), with its full scheme structure.
+
+The two cross families contribute \(r^3+r^2\) and \(2r^2s\) equations;
+the power identifications and gate equations contribute \(3rs\), and the
+output contributes \(r\). The displayed degree and bit bounds follow from
+\(e_g,t_g e_g\leq D\). Coordinates can be indexed in binary, and each
+relation requires only polynomially many bits. This also proves the
+algorithmic assertions.
+\end{proof}
+
+\bibliography{constructions-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

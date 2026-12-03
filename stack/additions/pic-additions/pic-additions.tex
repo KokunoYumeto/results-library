@@ -1,0 +1,2132 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Picard Schemes of Curves}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{pic-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 35 of them, from 13 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
+\label{section-grothendieck-s-conformal-surgery-thesis--1}
+
+\begin{proposition}[Scheme representability for every regular curve family]
+\label{proposition-b-picard-double-fibre}
+Let \(R=\mathbb C[[t]]\), \(R'=\mathbb C[[s]]\) with \(t=s^2\), and let \(E/\mathbb C\) be the elliptic curve \(y^2=x^3-x\), with origin \(O\) and two-torsion point \(T=(0,0)\). The involution
+\[(P,s)\longmapsto(P+T,-s)\]
+on \(Y=E\times\operatorname{Spec}R'\) has a scheme quotient \(X=Y/C_2\). The morphism \(X\to\operatorname{Spec}R\) is proper, flat and finitely presented, its total space is regular, and its generic fibre is a smooth geometrically connected genus-one curve. Nevertheless \(\operatorname{Pic}^0_{X/R}\) is not separated and is not representable by a scheme. The full Picard functor is represented by an algebraic space.
+\end{proposition}
+
+
+\begin{proof}
+The involution fixes \(t=s^2\) and squares to the identity. Translation by the nonzero point \(T\) has no fixed geometric point, so the action is free. Since \(Y\) is projective over \(R\), Stacks Lemma~66.14.2, tag~07S5, constructs the scheme quotient and makes \(q:Y\to X\) a finite étale \(C_2\)-torsor. The quotient is separated by Lemma~66.14.3. Finite presentation and flatness descend along \(q\), and properness follows because the image of every closed subset of a base change of \(X\) is also the image of its inverse image under the finite surjection from the proper scheme \(Y\). Regularity is étale-local and \(Y\) is smooth over the regular ring \(R'\). After the field extension \(\mathbb C((t))\subset\mathbb C((s))\), Galois descent identifies the generic fibre with \(E_{\mathbb C((s))}\), proving its asserted geometric properties.
+
+Put \(D=E\times\{s=0\}\). Its quotient is the smooth irreducible curve \(C=E/\langle T\rangle\). Since \(q\) is étale, the equality \(q^*(\operatorname{div}_X(t))=2D\) gives \(\operatorname{div}_X(t)=2C\): there is a single special-fibre component, with multiplicity two. Consequently the integer \(\delta\) of Theorem~[B:subject17] is \(2\). Its checked hypotheses hold because \(R\) is strictly henselian with perfect residue field and \(X\) is regular. That theorem proves both failure of separation and failure of scheme representability of \(\operatorname{Pic}^0\).
+
+For the final assertion, take any \(R\)-algebra \(A\). Functions on \(Y_A\) are \(A\otimes_R R'=A\oplus As\), since a proper geometrically connected elliptic curve has only base functions, universally. Descent identifies functions on \(X_A\) with the \(C_2\)-invariants; they are exactly \(A\), as \(2\) is invertible and the involution negates \(s\). This verifies the universal-functions condition of Theorem~[B:Picard-general], which gives the Picard algebraic space. Finally, on the chart \(x\ne0\) translation is \((x,y)\mapsto(-1/x,y/x^2)\). The program verifies preservation of the curve equation, the involution identity and the empty fixed-point ideal; the two omitted points \(O,T\) are exchanged. These exact symbolic checks supplement the quotient and multiplicity proof.
+\end{proof}
+
+\section{accessible categories and the relative classifying topos}
+\label{section-accessible-categories-and-the-relative-c-2}
+
+\begin{theorem}[From the nonprojective cube theorem]
+\label{theorem-geo-kj}
+Let \(p:A\to S\) be an abelian scheme with zero section \(e\), let \(L\) be an
+invertible sheaf, and let \(x,y\in A(S)\). Then
+\begin{align*}
+ t_{x+y}^*L\otimes(t_x^*L)^{-1}\otimes(t_y^*L)^{-1}\otimes L
+ \simeq p^*\bigl((x+y)^*L\otimes(x^*L)^{-1}
+ \otimes(y^*L)^{-1}\otimes e^*L\bigr).
+\end{align*}
+Thus \(x\mapsto[t_x^*L\otimes L^{-1}]\) is a homomorphism into the relative
+Picard functor. Neither this assertion nor its proof requires projectivity.
+\end{theorem}
+
+
+\noindent
+This is a special case of \ref{more-morphisms-theorem-of-the-cube}.
+
+\begin{proof}
+The relative theorem of the cube is
+[RaynaudOrsay1967, VII, Theorem 3.1, pp.~VII-6--VII-8]. It applies to
+proper flat factors with sections and with universally
+\(f_*\mathcal O=\mathcal O\); these hypotheses hold for an abelian scheme.
+On \(A^3\) form
+\[m_{123}^*L\otimes(m_{12}^*L)^{-1}\otimes(m_{13}^*L)^{-1}
+ \otimes(m_{23}^*L)^{-1}\otimes p_1^*L\otimes p_2^*L
+ \otimes p_3^*L\otimes p_0^*L^{-1}.\]
+Here \(m_I\) adds the coordinates in \(I\), \(p_0\) is the zero map to \(A\), and the last factor denotes
+pullback of \(e^*L\) from \(S\). On each coordinate hyperplane with one
+coordinate zero, factors cancel canonically. The cube theorem makes this
+rigidified line bundle trivial. Pull it back by
+\(a\mapsto(a,x(p(a)),y(p(a)))\) and rearrange its eight factors; the
+displayed formula results. Its right side is pulled back from the base,
+so its class in the relative Picard functor is zero. This proves the
+homomorphism law after every base change.
+\end{proof}
+
+\section{Research on Grothendieck's Descentes Cotes 126–133}
+\label{section-research-on-grothendieck-s-descentes-cot-3}
+
+\begin{lemma}[The fixed part and rational-point comparison]
+\label{lemma-d-fixed}
+\emph{In its source, before it:} In this section \(\rho(J')\) means \(\dim_{\mathbf Q}(J'(K)\otimes\mathbf Q)\), exactly the Mordell--Weil rank intended on cote 130; it is not the Picard number of the abelian variety \(J'\).
+
+The map \(\tau\) is the \(K/k\)-trace map, up to its possible finite kernel.
+Restriction and quotient induce an isomorphism
+\[\bigl(J(K)/\tau T(k)\bigr)\otimes\mathbf Q
+       \xrightarrow{\sim}J'(K)\otimes\mathbf Q.\]
+\end{lemma}
+
+
+\begin{proof}
+We recall directly why the Picard variety of the surface supplies the
+fixed part in this situation. For a constant abelian variety \(T_1/k\)
+and a homomorphism \(g:T_{1,K}\to J\), let \(a:C\to J\) be the Abel--Jacobi
+map based at \(O_K\) and let \(\lambda:J\to J^\vee\) be the positive principal
+polarization. The composite
+\[C\xrightarrow{a}J\xrightarrow{\lambda}J^\vee
+     \xrightarrow{g^\vee}T_{1,K}^\vee\]
+gives a rational \(k\)-map \(Y\dashrightarrow T_1^\vee\).
+A rational map from a smooth variety to an abelian variety extends to
+a morphism [MilneAV, Theorem 3.1]. It vanishes along \(O\), so, after
+choosing a \(k\)-point on \(O\) as base point, the Albanese universal property
+gives \(u:\operatorname{Alb}(Y)\to T_1^\vee\).
+Dualizing the restriction to \(C\) gives
+\(\tau u^\vee=-g\), because \(a^*\lambda=-\operatorname{id}_J\)
+[MilneJV, Lemma 6.9 and Remark 6.10(c), p.~23].
+Thus \(-u^\vee:T_1\to T\) gives the required factorization.
+For uniqueness, a homomorphism whose restriction is zero gives by
+duality a map out of \(\operatorname{Alb}(Y)\) vanishing on the generic
+curve, hence on \(Y\) by density and then on its Albanese variety.
+This proves the trace assertion. The finiteness of
+the trace kernel is Conrad's Theorem 6.4(4); for the regular extension
+\(K/k\) its connectedness is Theorem 6.12 [ConradTrace]. These
+statements allow the possible inseparable kernel in positive
+characteristic, rather than assuming that the trace is a closed immersion.
+
+By Poincaré complete reducibility, there is a homomorphism \(s:J'\to J\)
+with \(q s=[N]\) for some \(N>0\). Thus the cokernel of \(J(K)\to J'(K)\) is
+killed by \(N\). Also \(T_K\to B\) is an isogeny, so an inverse isogeny up
+to multiplication shows that \(B(K)/\tau T(k)\) is torsion: here
+\(T(K)=T(k)\), since rational maps \(\mathbf P^1\dashrightarrow T\) extend
+and are constant. Tensoring the resulting kernel and cokernel with
+\(\mathbf Q\) proves the displayed comparison. In particular the argument
+does not replace ``torsion cokernel'' by ``finite cokernel'' without a
+finite-generation input.
+The quotient \(J'\) has zero trace by Conrad's Theorem 6.4, so his
+Theorem 7.1 also shows that \(J'(K)\) is finitely generated. Thus the
+torsion cokernel in this particular situation is indeed finite.
+\end{proof}
+
+\begin{theorem}[The rank formula, including reducible fibres]
+\label{theorem-d-rank}
+\emph{In its source, before it:} In this section \(\rho(J')\) means \(\dim_{\mathbf Q}(J'(K)\otimes\mathbf Q)\), exactly the Mordell--Weil rank intended on cote 130; it is not the Picard number of the abelian variety \(J'\).
+
+Let \(r_v\) be the number of irreducible components of the fibre \(Y_v\).
+Then
+\[\boxed{\rho(J')=\rho(Y)-2-\sum_v(r_v-1)
+                 =\rho(X)+H^2-2-\sum_v(r_v-1).}\]
+Consequently the rank formula on cote 130, scan 14, holds under its
+explicit irreducibility hypothesis. We have inspected the scan: its
+left-hand term is \(\rho(\widetilde X)-2\), not \(\rho(\widetilde X)-1\).
+The integer entering the blow-up formula is \(|Z|=H^2\), regardless of the
+ambiguous gloss underneath the manuscript formula; it is not the number
+of singular pencil members.
+\end{theorem}
+
+
+\begin{proof}
+Every line bundle on \(C\) is represented by a divisor, and its closure on
+the regular surface \(Y\) is Cartier. Therefore
+\(\operatorname{Pic}(Y)\to\operatorname{Pic}(C)\) is surjective.
+Its kernel consists of vertical divisor classes: if a divisor restricts
+to a principal divisor on \(C\), subtract the divisor of the same rational
+function on \(Y\). The section identifies \(\operatorname{Pic}^0(C)\) with
+\(J(K)\) and splits the degree map. Hence the degree-zero subgroup of
+\(\operatorname{NS}(Y)\) maps onto \(J(K)/\tau T(k)\), with kernel the
+vertical classes.
+
+The degree map is intersection with \(F\) and is onto because \(O\cdot F=1\),
+so its kernel has rank \(\rho(Y)-1\). For each reducible fibre, omit the
+component meeting \(O\) and retain the other \(r_v-1\) components. Their
+intersection matrix is negative definite; for a connected fibre this is
+the usual negativity of the fibre intersection matrix after removal of
+its one-dimensional radical. Matrices at different fibres are mutually
+orthogonal. Together with \(F\) these classes are independent: intersection
+with \(O\) first kills the coefficient of \(F\), and negative definiteness
+kills the other coefficients. They span all vertical classes over
+\(\mathbf Q\), since the omitted component is obtained from the full fibre
+and the other components. The section forces its multiplicity to be
+one. Thus the vertical rank is \(1+\sum_v(r_v-1)\). Subtract this rank
+and apply Lemma~\ref{lemma-d-fixed}. Finally, blowing up \(n\) distinct smooth
+points adds \(n\) independent exceptional classes to \(\operatorname{NS}\).
+\end{proof}
+
+\begin{proposition}[Counterexample when irreducibility is omitted]
+\label{proposition-d-reducible-counterexample}
+Even a Lefschetz pencil of positive-genus hyperplane sections need not
+satisfy the uncorrected rank formula. Over \(\mathbf C\), take
+\[E:y^2=x^3-x,\qquad X=E\times\mathbf P^1,
+ \qquad H=\mathcal O_E(3O_E)\boxtimes\mathcal O_{\mathbf P^1}(1).\]
+Use homogeneous coordinates \([u:v]\) on the second factor and the pencil
+\[(yu+xv)+t\bigl((x+2)u+(y+1)v\bigr)=0.\]
+It has six distinct transverse base points, six singular members each
+with exactly one ordinary node, and every singular member has two
+irreducible components. Its generic Jacobian is the constant elliptic
+curve \(E_K\), so \(J'=0\). Nevertheless
+\(\rho(X)+H^2-2=2+6-2=6\).
+\end{proposition}
+
+
+\begin{proof}
+The three functions \(1,x,y\) give the complete sections of
+\(\mathcal O_E(3O_E)\), which is very ample. Thus \(H\) is very ample and
+\(H^2=6\). At a point of \(E\) where the two coefficients of a pencil member
+do not both vanish, that member is the graph of a unique point of
+\(\mathbf P^1\). A vertical component occurs precisely when
+\[y+t(x+2)=0,\qquad x+t(y+1)=0.\]
+There are no solutions for \(t=1,-1\); otherwise these equations give
+\[x=\frac{t(2t-1)}{1-t^2},\qquad
+ y=\frac{t(t-2)}{1-t^2}.\]
+Substitution into \(y^2=x^3-x\) gives
+\[p(t)=-t(7t^5-15t^4+13t^3+t^2-6t+1)=0.\]
+Its discriminant is \(-101056167\ne0\), and
+\(p(1)=-1\), \(p(-1)=-27\). These exact identities are checked in
+\texttt{code/D\_pencil\_checks.py}, with full output retained.
+There is no solution at \(t=\infty\), since \(x=-2,y=-1\) is not on \(E\).
+There is no base point or vertical component above \(O_E\): in the local
+trivialization of \(\mathcal O_E(3O_E)\), the coefficient matrix there is
+diagonal with nonzero entries.
+
+The displayed equations solve uniquely for \(x,y\) at each root of \(p\),
+so they give six distinct points of \(E\), with distinct pencil parameters.
+The coefficient matrix
+\(\left(\begin{smallmatrix}y&x\\x+2&y+1\end{smallmatrix}\right)\) has rank
+one at each such point and never has rank zero. The simple-root
+calculation says that its determinant has a simple zero on \(E\).
+Consequently its kernel gives one base point above each point of \(E\),
+and the two generators have independent differentials there. This
+verifies transversality of the six base points.
+
+At each exceptional parameter the member consists of one vertical
+\(\mathbf P^1\) and the residual graph of a morphism \(E\to\mathbf P^1\).
+In a local coordinate \(s\) on \(E\) at the common zero, its equation is
+\(s(a(s)u+b(s)v)=0\), with \((a(0),b(0))\ne(0,0)\). The two components
+therefore meet transversely at one point, giving one ordinary node.
+The determinant transversality also places the pencil base point on the
+vertical component away from this node. All other members are graphs
+and are smooth copies of \(E\). Blowing up the six transverse base points
+gives the required Lefschetz fibration, with six two-component fibres.
+Finally \(\operatorname{Pic}(E\times\mathbf P^1)=
+\operatorname{Pic}(E)\oplus\mathbf Z\), so \(\rho(X)=2\); the generic curve
+is \(E_K\), whence its mobile Jacobian is zero. The corrected formula
+gives \(2+6-2-6=0\), as required.
+\end{proof}
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 57}
+\label{section-from-grothendieck-s-manuscripts-montpell-4}
+
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Properness of normal Picard identity and torsion components]
+\label{proposition-h0a2-1-36}
+For geometrically normal proper X/k, Pic\^{}0\_X/k is proper; for projective X, Pic\^{}tau is proper as a finite union of its torsion components.
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{moduli-theorem-picard-identity-component-proper-normal}.
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/100.21;57/101.4–6 (stated; Undated; cote 57 catalogue: 1962–c.1968). The run records the statement as known; the proof is the run's.
+
+\begin{proof}
+Proper replaces projective in the published theorem; the page's version follows.
+
+FGA, Seminaire Bourbaki expose 236, Theorem 2.1(ii), states the first assertion exactly and is opened in the supplied LaTeX. Its proof gives both the finite-curve restriction mechanism and the affine-line invariance argument. Pic\^{}tau has finite torsion Neron--Severi component group; each component is a translate of the proper identity component over an algebraic closure, so properness descends. The ambiguity in the manuscript superscript is preserved, since both precise assertions have now been matched.
+
+FGA 236, Theorem 2.1(ii), and its proof, pp.231--232 of the supplied running pagination.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[Finite curve families detect Picard-tau by a closed immersion]
+\label{proposition-h0a2-1-37}
+Over an algebraically closed field, a finite family of smooth complete-intersection curves detects Pic\^{}tau of a normal connected projective variety by a closed immersion.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/100.22–24;57/101.1–3 (sketched; Undated; cote 57 catalogue: 1962–c.1968). The run records the statement as known; the proof is the run's.
+
+\begin{proof}
+The final curve statement is taken from the opened published proof.
+
+FGA 236, proof of Theorem 2.1(ii), explicitly states the finite family of smooth curves obtained by suitable linear sections and the monomorphism Pic\^{}tau\_X-\textgreater product Pic\^{}tau\_Yi. A finite-type monomorphism of group schemes into the proper target is a closed immersion in this setting, as the same proof explains. This is the exact published realization of the manuscript mechanism. The check does not infer finite choice merely from pointwise detection without the finite-type group argument.
+
+Published in FGA 236, proof of Theorem 2.1(ii).
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\section{\#SAT modulo p and Artin–Mazur height, after Katz and Stienstra}
+\label{section-sat-modulo-p-and-artin-mazur-height-afte-5}
+
+\noindent
+Results library, Chapter 166. This chapter studies the Artin–Mazur height of smooth Calabi–Yau hypersurfaces presented by arithmetic circuits and relates height strata to modular Boolean counting. Results 166.20 and 166.21 give height-two tests, while 166.29 and 166.32 collect the space and time bounds for exact height; separate results treat odd theta characteristics and specialization of orbit-separating equations. The geometric inputs include Katz (1972), Stienstra (1987), and van der Geer and Katsura (2003), with arithmetic-circuit input from Hesse, Allender, and Barrington (2002). It extends the Stacks chapters Cohomology of Schemes, Crystalline Cohomology, and Picard Schemes of Curves, and uses Cayley–Hamilton from Commutative Algebra. It continues the linked Counting Varieties and Closing Up PVSNP library results, whose cited units lie outside this supplied range; missing construction data are identified in the affected rows.
+
+\begin{theorem}[Maximal affine families of odd theta characteristics]
+\label{theorem-thm-maximal-odd-affine}
+Write \(\Theta(C)\) for the theta-characteristic torsor of a genus-\(g\) curve \(C\), \(V=\operatorname{Pic}^0(C)[2]\) for its \(2g\)-dimensional \(\mathbb F_2\) translation space, and \(B\) for the Weil-pairing form. For \(\theta\in\Theta(C)\) set \(\epsilon(\theta)=h^0(C,\theta)\bmod2\) and \(q_\theta(v)=\epsilon(\theta+v)+\epsilon(\theta)\); addition denotes tensoring by the corresponding two-torsion line bundle. A nonempty affine family \(A=\theta+W\subseteq\Theta(C)\) consists of
+odd theta characteristics precisely when \(\epsilon(\theta)=1\) and
+\(q_\theta|_W=0\). Every inclusion-maximal such family has dimension
+\(g-1\), and hence cardinality \(2^{g-1}\). Moreover:
+
+\begin{enumerate}
+\item
+  Every \((g-1)\)-dimensional \(B\)-isotropic subspace \(W\subset V\)
+  is the direction of exactly one maximal odd affine family.
+\item
+  These families form a single orbit under the natural symplectic
+  action on quadratic refinements.
+\item
+  Their number is
+  \begin{equation}
+   M_g=(2^g-1)\prod_{j=2}^g(2^j+1).
+  \end{equation}
+  Each odd theta characteristic lies in exactly
+  \(\prod_{j=2}^g(2^j+1)\) such families.
+\end{enumerate}
+
+Consequently, for \(g=2k\) the maximum dimension is \(2k-1\), the
+maximum cardinality is \(2^{2k-1}\), and the minimum ambient codimension
+is \(2k+1\).
+\end{theorem}
+
+
+\begin{proof}
+The first criterion follows directly from the definition of \(q_\theta\).
+Its polarization implies \(B|_{W\times W}=0\), so \(r=\dim W\leq g\).
+Extend a basis of a \(B\)-isotropic \(r\)-space \(W\) to a symplectic
+basis, with \(W=\langle e_1,\ldots,e_r\rangle\), and use
+[eq:theta-hyperbolic-coordinates]. An affine coset of \(W\) has
+constant parity exactly when \(b_1=\cdots=b_r=0\).
+Such cosets are indexed by the remaining \(2s\) coordinates, where
+\(s=g-r\), and their parity is
+\(\sum_{i=r+1}^g a_ib_i\). The character sum [eq:theta-gauss]
+therefore counts their odd and even constant cosets as
+\begin{equation}
+ O(g,r)=2^{s-1}(2^s-1),\qquad E(g,r)=2^{s-1}(2^s+1)
+ \quad(s\geq1).
+\end{equation}
+When \(s=0\), there is one constant even coset and no odd one.
+Thus no odd family has dimension \(g\), and each \(W\) of dimension
+\(g-1\) has exactly one odd coset.
+
+It remains to prove inclusion-maximality, rather than only the largest
+possible dimension. Suppose \(\theta+W\) is odd and \(r<g-1\).
+Here \(q_\theta\) has Arf invariant \(1\) and vanishes on \(W\).
+Choose a symplectic extension \(e_i,f_i\), \(1\leq i\leq r\), of a basis
+of \(W\), and replace each \(f_i\) by
+\(f_i+q_\theta(f_i)e_i\). This preserves the symplectic pairings and makes
+\(q_\theta(f_i)=0\). Hence these \(r\) hyperbolic planes split off an
+orthogonal complement of dimension \(2s=2(g-r)\) and Arf invariant \(1\).
+It has
+\[2^{2s-1}-2^{s-1}>1\]
+zeros, because \(s\geq2\), by [eq:theta-gauss]. A nonzero singular
+vector \(v\) in that complement extends \(W\) to \(W+\langle v\rangle\)
+while preserving \(q_\theta=0\). Therefore every lower-dimensional odd
+affine family has a one-dimensional extension. The already proved
+dimension bound makes all \((g-1)\)-dimensional odd families maximal.
+
+For completeness, count \(B\)-isotropic \(r\)-spaces by ordered bases.
+After choosing an isotropic \(i\)-space, its perpendicular contains
+\(2^{2g-i}\) vectors; exclude its own \(2^i\) vectors to choose the next
+basis vector. Dividing by the number of ordered bases of an \(r\)-space
+gives
+\begin{equation}
+ I(g,r)=
+ \prod_{i=0}^{r-1}
+ \frac{2^{2g-i}-2^i}{2^r-2^i}
+ =
+ \frac{\prod_{j=g-r+1}^g(2^{2j}-1)}
+      {\prod_{j=1}^r(2^j-1)}.
+\end{equation}
+At \(r=g-1\) this simplifies to [eq:odd-family-count].
+The symplectic group is transitive on isotropic subspaces of fixed
+dimension, by extension to symplectic bases. Its action
+\(q\mapsto q\circ S^{-1}\) preserves the Arf invariant and transports
+the unique odd coset attached to a direction; this proves the orbit
+claim. This action is also transitive on Arf-invariant-one refinements:
+successively split off hyperbolic planes using a nonzero singular vector
+until only a two-dimensional anisotropic plane remains, which has a
+unique nonzero-value quadratic form. Double-counting incident odd
+points and maximal families gives
+\[\frac{M_g\,2^{g-1}}{2^{g-1}(2^g-1)}
+ =\prod_{j=2}^g(2^j+1)\]
+families through each odd point.
+\end{proof}
+
+\begin{lemma}[Affine covering number of odd theta characteristics]
+\label{lemma-cor-odd-theta-cover}
+Write \(\Theta(C)\) for the theta-characteristic torsor of a genus-\(g\) curve \(C\), \(V=\operatorname{Pic}^0(C)[2]\) for its \(2g\)-dimensional \(\mathbb F_2\) translation space, and \(B\) for the Weil-pairing form. For \(\theta\in\Theta(C)\) set \(\epsilon(\theta)=h^0(C,\theta)\bmod2\) and \(q_\theta(v)=\epsilon(\theta+v)+\epsilon(\theta)\); addition denotes tensoring by the corresponding two-torsion line bundle. Covering all odd theta characteristics by affine families contained
+in the odd locus requires and suffices to use \(2^g-1\) families.
+More generally, if such a cover contains at least a fraction \(\delta\)
+of all odd characteristics, it has at least
+\(\lceil\delta(2^g-1)\rceil\) members.
+\end{lemma}
+
+
+\begin{proof}
+Each family has at most \(2^{g-1}\) points, whereas the odd locus has
+\(2^{g-1}(2^g-1)\) points. This proves the lower bounds by the union
+bound. For the upper bound, use \(q(a,b)=a\cdot b\) and, for each
+nonzero \(b\in\mathbb F_2^g\), take
+\[A_b=\{(a,b):a\cdot b=1\}.\]
+The \(2^g-1\) sets \(A_b\) are disjoint affine \((g-1)\)-flats and
+partition the odd locus.
+\end{proof}
+
+\section{Fermat’s theorem for Selmer sections in solvable quotients}
+\label{section-fermat-s-theorem-for-selmer-sections-in--6}
+
+\noindent
+Results library, Chapter 113. A point-or-cusp Selmer section is locally represented by a full point or cusp section at each place. The classification in 113.113 at odd exponents divisible by 3, 5 or a regular prime greater than 5 applies in every finite derived quotient and in the maximal prosolvable quotient. The compact localization theorem includes the degree-eleven Jacobian, of rank six. The arguments develop the Stacks Project chapters Fundamental Groups of Schemes, Étale Cohomology and Picard Schemes of Curves using Gross and Rohrlich (1978), McCallum (1994) and Stoll (2007). Chapters 111–112 treat finite descent and Chapter 119 gives the degree-eleven arithmetic separately. The local reductions also use the Stacks Project chapters Fields, Commutative Algebra, Varieties, Algebraic Curves and Semistable Reduction.
+
+\begin{proposition}[The integral quintic isogeny]
+\label{proposition-prop-quintic-five-isogeny}
+Write \(X_j\) for the smooth projective Fermat curve \(X^j+Y^j+Z^j=0\), \(D_j\) for its coordinate boundary, \(U_j=X_j\setminus D_j\), and \(J_j\) for its Jacobian. Let \(A\) be the Jacobian of the smooth projective model \(C:v^2+v=u^5\). The quotient maps \(f_Z,f_X,f_Y\) to \(C\) are \((-XY/Z^2,X^5/Z^5)\) and its two cyclic permutations. For the maps in the three cyclic maps to \(v^2+v=u^5\), put
+\[\Phi=(f_{Z,*},f_{X,*},f_{Y,*}):\operatorname{Jac}(X_5)\longrightarrow A^3,
+ \qquad
+ \Psi=f_Z^*+f_X^*+f_Y^*:A^3\longrightarrow\operatorname{Jac}(X_5).\]
+Then
+\[\Phi\Psi=[5]_{A^3},\qquad \Psi\Phi=[5]_{\operatorname{Jac}(X_5)}.\]
+In particular the kernels are killed by five, and
+\(T_3\operatorname{Jac}(X_5)\simeq(T_3A)^{\oplus3}\) as integral \(G_\mathbb Q\)-modules.
+\end{proposition}
+
+
+\begin{proof}
+Each \(f_i\) is the quotient by an order-five diagonal subgroup \(H_i\).
+For example the first map is invariant under
+\((x,y)\mapsto(\zeta_5x,\zeta_5^{-1}y)\); its function field has
+degree five because \(x^5=v\) and \(y=-u/x\).
+The other two cases follow by cyclic permutation.
+Consequently \(f_{i,*}f_i^*=[5]\) and
+\(f_i^*f_{i,*}=\sum_{h\in H_i}h\).
+
+The characters of the holomorphic differentials
+\(\omega_{a,b}=x^{a-1}y^{b-5}dx\) have \(a,b\ge1\) and \(a+b\le4\).
+The three invariant pairs, in the order \(Z,X,Y\), are
+\[\{(1,1),(2,2)\},\qquad
+ \{(1,2),(3,1)\},\qquad
+ \{(1,3),(2,1)\}.\]
+They are disjoint and exhaust the six characters, as also follows
+from [eq:differentials]. The \(H_i\)-trace is therefore five
+on its own invariant subspace and zero on the other two. This
+proves that \(f_{i,*}f_j^*=0\) for \(i\ne j\) and that the sum of
+the three trace operators is \([5]\). These are equalities of
+homomorphisms: a homomorphism of abelian varieties in characteristic
+zero with zero differential is zero. More explicitly, the product
+of distinct trace operators is zero; \(f_{j,*}\) is surjective and
+\(f_i^*\) has finite kernel, so the mixed composition itself is zero.
+The two displayed compositions
+follow. Since five is a unit in \(\mathbb Z_3\), the integral inverse of
+\(T_3\Phi\) is \(5^{-1}T_3\Psi\).
+\end{proof}
+
+\begin{lemma}[The integral septic isogeny]
+\label{lemma-lem-septic-seven-isogeny}
+Write \(X_j\) for the smooth projective Fermat curve \(X^j+Y^j+Z^j=0\), \(D_j\) for its coordinate boundary, \(U_j=X_j\setminus D_j\), and \(J_j\) for its Jacobian. Here \(A\) and \(B\) are the Jacobians of \(y^7=x(1-x)^a\) for \(a=1,2\), respectively. The five cyclic quotient maps of \(X_7\) induce homomorphisms
+\(\Phi:J_7\to A^3\times B^2\) and \(\Psi:A^3\times B^2\to J_7\)
+such that \(\Phi\Psi=[7]\) and \(\Psi\Phi=[7]\). Consequently
+\[T_3J_7\simeq(T_3A)^{\oplus3}\oplus(T_3B)^{\oplus2}\]
+integrally and \(G_\mathbb Q\)-equivariantly.
+\end{lemma}
+
+
+\begin{proof}
+For \(a=1,\ldots,5\), use the quotient curve
+\(C_a:y^7=x(1-x)^a\) and the rational morphism determined by
+\[x=-X^7/Z^7,\qquad y=(-1)^{a+1}XY^a/Z^{a+1}.\]
+Its geometric deck subgroup in \(\mu_7^2\) is
+\(H_a=\{(\zeta_7^u,\zeta_7^v):u+av=0\}\).
+The thirty characters occurring in \(H^1(X_7)\) are the pairs
+\((i,j)\) with \(i,j,i+j\ne0\) modulo seven. They partition into
+the five lines \(j=ai\) just listed. The triples for \(a=1,3,5\)
+are equivalent to \((1,1,5)\) by coordinate permutations and
+scaling all exponents by a unit modulo seven; those for
+\(a=2,4\) are equivalent to \((1,2,4)\). The resulting monomial
+changes of cyclic coordinates are defined over \(\mathbb Q\), so
+the product of their Jacobians is \(A^3\times B^2\).
+
+Let \(f_a\) denote these quotient maps. The trace identity gives
+\(f_a^*f_{a,*}=\sum_{h\in H_a}h\) on \(J_7\) and
+\(f_{a,*}f_a^*=[7]\) on \(\operatorname{Jac}(C_a)\). On a character line the
+first operator is seven if the line is fixed by \(H_a\) and
+zero otherwise. Thus \(f_{a,*}f_b^*=0\) for \(a\ne b\), and
+\(\sum_a f_a^*f_{a,*}=[7]\). These identities on a rational
+Tate module are identities of homomorphisms of abelian varieties,
+by faithfulness of that realization. Taking the product of
+the pushforwards and the sum of the pullbacks proves both
+composition formulas. Since seven is a unit in \(\mathbb Z_3\), they
+give the asserted integral Tate-module isomorphism.
+\end{proof}
+
+\begin{lemma}[An integral decomposition at eleven]
+\label{lemma-lem-eleven-integral-isogeny}
+Write \(X_j\) for the smooth projective Fermat curve \(X^j+Y^j+Z^j=0\), \(D_j\) for its coordinate boundary, \(U_j=X_j\setminus D_j\), and \(J_j\) for its Jacobian. Let \(J\) be the degree-eleven Fermat Jacobian and let \(A,B\) be the Jacobians of the cyclic quotients \(y^{11}=x(1-x)^a\) for \(a=1,2\), respectively. There are rational homomorphisms
+\[\Phi:J\longrightarrow A^3\times B^6,\qquad
+ \Psi:A^3\times B^6\longrightarrow J\]
+with \(\Phi\Psi=[11]\) and \(\Psi\Phi=[11]\). In particular,
+\[T_3J\simeq(T_3A)^{\oplus3}\oplus(T_3B)^{\oplus6}\]
+integrally and \(G_{\mathbb Q}\)-equivariantly.
+\end{lemma}
+
+
+\begin{proof}
+For \(a=1,\ldots,9\) use the cyclic quotient
+\(C_a:y^{11}=x(1-x)^a\) and the rational map
+\[x=-X^{11}/Z^{11},\qquad
+ y=(-1)^{a+1}XY^a/Z^{a+1}.\]
+Its geometric deck subgroup is
+\(H_a=\{(\zeta_{11}^u,\zeta_{11}^v):u+av=0\}\).
+The ninety characters in \(H^1(X_{11})\) have indices
+\((i,j)\) with \(i,j,i+j\ne0\) modulo eleven. They partition
+into the nine lines \(j=ai\). The branch-exponent triples
+for \(a=1,5,9\) are equivalent to \((1,1,9)\) under permutation
+and common nonzero scaling modulo eleven; those for
+\(a=2,3,4,6,7,8\) are equivalent to \((1,2,8)\).
+These branch-coordinate and monomial transformations are defined
+over \(\mathbb Q\), so the product of the nine quotient Jacobians
+is \(A^3\times B^6\).
+
+For the quotient maps \(f_a\), pullback followed by trace satisfies
+\(f_a^*f_{a,*}=\sum_{h\in H_a}h\), while
+\(f_{a,*}f_a^*=[11]\). The first operator acts by eleven
+on its own character lines and by zero on every other line.
+It follows that \(f_{a,*}f_b^*=0\) for \(a\ne b\) and
+\(\sum_a f_a^*f_{a,*}=[11]\). Faithfulness on a rational Tate
+module turns these into identities of abelian-variety
+homomorphisms. Taking the product of the traces and the
+sum of the pullbacks gives \(\Phi\) and \(\Psi\).
+Since eleven is a unit in \(\mathbb Z_3\), these identities
+give the integral Tate-module isomorphism.
+\end{proof}
+
+\begin{lemma}[Exact order of a coordinate-point difference]
+\label{lemma-lem-ff3-exact-cusp-order}
+Write \(X_j\) for the smooth projective Fermat curve \(X^j+Y^j+Z^j=0\), \(D_j\) for its coordinate boundary, \(U_j=X_j\setminus D_j\), and \(J_j\) for its Jacobian. Over an algebraically closed field of characteristic not dividing
+\(n\ge3\), the divisor class \(P-Q\) of any two distinct coordinate
+points on \(C_n\) has exact order \(n\) in its Jacobian.
+\end{lemma}
+
+
+\begin{proof}
+At a coordinate point the tangent line intersects the curve in
+\(n\) times that point. Therefore the ratio of the tangent lines at
+\(P,Q\) has divisor \(n(P-Q)\).
+
+It remains to exclude a proper divisor of \(n\) as the order.
+After permuting coordinates, write \(P=(0:u:1)\), with \(u^n=-1\).
+The tangent is \(L=Y-uZ\), and its zero divisor on the curve is \(nP\).
+On \(C_n\setminus\{P\}\), use affine coordinates
+\[x=X/L,\qquad z=Z/L.\]
+Their coordinate ring is
+\[\bar k[x,z]\big/\bigl(x^n+(1+uz)^n+z^n\bigr).\]
+The polynomial in \(z\) has degree \(n-1\), since \(u^n=-1\)
+and its leading coefficient is \(n u^{n-1}\ne0\).
+At \(P\), \(X/Z\) is a uniformizer, \(L\) vanishes to order \(n\),
+and \(Z\) is a unit. Hence \(x\) has pole order \(n-1\), and \(z\)
+has pole order \(n\).
+
+Every function regular away from \(P\) has a unique expression
+\[\sum_{i=0}^{n-1} a_i(z)x^i,\qquad a_i(z)\in\bar k[z],\]
+because the equation is monic of degree \(n\) in \(x\).
+The monomials \(z^j x^i\), \(j\ge0\), \(0\le i<n\), have pole orders
+\(jn+i(n-1)\). These orders are pairwise distinct: reduction modulo
+\(n\) determines \(i\), and then determines \(j\).
+Thus leading poles cannot cancel, and every nonconstant function
+whose only possible pole is \(P\) has pole order at least \(n-1\).
+
+If the order of \(P-Q\) were a proper divisor \(m\) of \(n\),
+a function with divisor \(m(Q-P)\) would have its only pole at
+\(P\), of order \(m\le n/2<n-1\). This is impossible.
+\end{proof}
+
+\begin{proposition}[The rational isogeny of the quintic Jacobian]
+\label{proposition-prop-isogeny}
+Write \(X_j\) for the smooth projective Fermat curve \(X^j+Y^j+Z^j=0\), \(D_j\) for its coordinate boundary, \(U_j=X_j\setminus D_j\), and \(J_j\) for its Jacobian. Let \(A\) be the Jacobian of the smooth projective model \(C:v^2+v=u^5\). There is a rational isogeny \(\operatorname{Jac}(X_5)\sim A^3\).
+\end{proposition}
+
+
+\begin{proof}
+The three rational maps
+\begin{equation}
+f_Z=\left(-\frac{XY}{Z^2},\frac{X^5}{Z^5}\right),\quad
+f_X=\left(-\frac{YZ}{X^2},\frac{Y^5}{X^5}\right),\quad
+f_Y=\left(-\frac{ZX}{Y^2},\frac{Z^5}{Y^5}\right)
+\end{equation}
+land on \(C\), since the Fermat equation makes \(v(v+1)=u^5\).
+They extend to morphisms between smooth proper curves and are
+nonconstant. On \(Z=1\) write \(x=X/Z,y=Y/Z\), and put
+\(\eta=dx/y^4\). Adjunction gives the regular-differential basis
+\[\eta, x\eta, y\eta, x^2\eta, xy\eta, y^2\eta\]
+on \(X_5\). A basis on \(C\) is
+\(\omega_0=du/(2v+1)\) and \(\omega_1=u\,du/(2v+1)\).
+Using \(dy=-x^4y^{-4}dx\), direct differentiation gives
+\begin{equation}
+\begin{array}{c|cc}
+ &f^*\omega_0&f^*\omega_1\\\hline
+f_Z&\eta&-xy\eta\\
+f_X&x^2\eta&-y\eta\\
+f_Y&y^2\eta&-x\eta.
+\end{array}
+\end{equation}
+For example \(d(-xy)=(2x^5+1)dx/y^4\), proving the first row.
+The other two rows follow by the same substitution, or by cyclic
+permutation. Thus the pullback on cotangent spaces of
+\((f_{Z,*},f_{X,*},f_{Y,*}):\operatorname{Jac}(X_5)\to A^3\) is an isomorphism.
+A homomorphism of abelian varieties of equal dimension with invertible
+differential has finite kernel and is surjective. It is therefore an
+isogeny, defined over \(\mathbb Q\). The determinant of the displayed
+differential change of basis is not being used as an isogeny degree.
+\end{proof}
+
+\section{Hecke comparisons, strict Selmer groups and the even K-groups of the integers}
+\label{section-hecke-comparisons-strict-selmer-groups-a-7}
+
+\noindent
+Results library, Chapter 122. This chapter extends the Hecke comparisons of Chapters 114 and 121 to higher weights and studies what a residual Eisenstein system can detect about a strict Selmer group. Results 122.12 (KT-E.3) and 122.16 (KT-S.6) give the endoscopic, symmetric-square and remaining factors. Under the stated arithmetic comparison the computations yield vanishing in further degrees, while (SP.13) exhibits residual congruences even when the primary K-group vanishes. The arguments use Rogawski (1990), Sun (2000), and the Vandiver checks of Hart, Harvey and Ong (2017). The closing results compare point sections and real multiplication on genus-two curves with the constructions elsewhere in this area. The algebraic comparisons extend results in the Stacks Project chapters Commutative Algebra, Deformation Problems and Fundamental Groups of Schemes. Its final geometric examples also use Fields, Brauer Groups, Étale Cohomology and Picard Schemes of Curves.
+
+\begin{theorem}[Real multiplication with prescribed Frobenius and theta avoidance]
+\label{theorem-kt-rm-frob-avoid}
+\(\mathcal O=\mathcal O_5\) is the full ring of integers of \(\mathbb Q(\sqrt5)\). The Raynaud theta support is that of the locally exact differential bundle in characteristic two. Let \(m\geq1\) be odd, let \(S\) be a finite set of odd primes, and
+let
+\[\gamma\in\operatorname{SL}_2(\mathcal O/m\mathcal O).
+                                                               \qquad(\text{RF.1})\]
+In every prescribed nonempty open of the ordinary genus-two
+Hilbert--Blumenthal locus in characteristic two there is a curve
+\(C/\mathbf F_Q\),
+with its specified integral Rosati-\(\mathcal O\) action defined
+over \(\mathbf F_Q\), such that:
+
+\begin{enumerate}
+\item
+  \(Q\equiv1\pmod m\), and the action of \(Q\)-power Frobenius
+  on the rank-two \(\mathcal O/m\) module
+  \(J=\operatorname{Pic}^0(C^{(1)})[m]\) is conjugate to \(\gamma\)
+  in an \(\mathcal O\)-linear symplectic frame;
+\item
+  the actual Raynaud theta support satisfies
+  \[\Theta_C(\overline{\mathbf F}_Q)\cap
+   \bigl(J_{C^{(1)}}(\overline{\mathbf F}_Q)\{S\}\setminus\{0\}\bigr)
+                            =\emptyset.                       \qquad(\text{RF.2})\]
+\end{enumerate}
+
+The notation \(\{S\}\) permits every exponent and every product
+of primes in \(S\). No disjointness between \(S\) and the prime
+divisors of \(m\) is assumed. No bound for \(Q\) is asserted.
+\end{theorem}
+
+
+\begin{proof}
+We use two precise carried inputs. AN\_GRH~A37, Steps~1--4,
+gives an ordinary genus-two universal family on a geometrically
+irreducible Hilbert--Blumenthal level scheme, full joint monodromy
+\(\operatorname{SL}_2(\mathcal O/n)\) at every odd level \(n\), and
+a nonempty open avoiding nonzero theta \(n\)-torsion for each fixed
+\(n\). Its inverse-different pairing convention includes the
+ramified prime five. AN\_GRH~A19 gives the following actual
+geometric statement: if \(\Phi^d\) fixes \(J[\ell]\) for every
+\(\ell\in S\), then every \(S\)-primary point on a translated genus-two
+Abel curve defined over \(\mathbf F_Q\) lies in
+\(J(\mathbf F_{Q^d})\). It does not require semisimple Frobenius.
+
+\smallskip\noindent\textbf{1. A lift of any finite class with bounded fixed torsion.}\quad\ignorespaces
+At each \(\ell\in S\), prescribe the reduction of \(\gamma\) modulo
+\(\ell^{v_\ell(m)}\) when \(\ell\mid m\); when \(\ell\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  m\),
+prescribe the identity modulo \(\ell\). Let \(D\geq1\) be a common
+multiple of the orders of the resulting actions on the underlying
+rank-four \(\mathbf F_\ell\) modules. Thus every lift \(G_\ell\)
+of these prescribed classes satisfies \(G_\ell^D\equiv1\pmod\ell\).
+
+There is such a lift
+\[G_\ell\in\operatorname{SL}_2(\mathcal O\otimes\mathbf Z_\ell)
+ \quad\hbox{with}\quad
+             \det_{\mathbf Z_\ell}(G_\ell^D-1)\ne0.          \qquad(\text{RF.3})\]
+Here the determinant is on the underlying rank-four module.
+We give the existence argument explicitly. Reduction maps for
+\(\operatorname{SL}_2\) over the local factors of
+\(\mathcal O\otimes\mathbf Z_\ell\) are surjective: lift a matrix
+with determinant one and correct an entry using a unit cofactor,
+then pass through the successive quotients. This works at five
+as well as at unramified primes. Fix one lift \(G_0\).
+
+The regular function
+\(g\mapsto\det_{\mathbf Q_\ell}(g^D-1)\) on
+\(\operatorname{Res}_{F\otimes\mathbf Q_\ell/\mathbf Q_\ell}
+\operatorname{SL}_2\), where \(F=\mathbf Q(\sqrt5)\), is not zero.
+For example \(g=\operatorname{diag}(a,a^{-1})\), with a rational
+\(\ell\)-adic unit \(a\) of infinite order, has nonzero value.
+Every congruence coset of this group is Zariski dense. An
+elementary verification uses the big cell
+\[G_0\begin{pmatrix}
+       1+x&y\\ z&(1+yz)/(1+x)
+     \end{pmatrix},\qquad
+ x,y,z\in\ell^r(\mathcal O\otimes\mathbf Z_\ell),             \qquad(\text{RF.4})\]
+for sufficiently large \(r\). Over \(\mathbf Q_\ell\) this is an
+open dense cell in an irreducible algebraic group; after choosing
+a \(\mathbf Z_\ell\) basis of \(\mathcal O\otimes\mathbf Z_\ell\),
+a nonzero numerator polynomial cannot vanish on the entire
+product of six open \(\ell\)-adic balls. The last assertion follows
+by induction on the number of variables from the finiteness of
+the roots of a nonzero one-variable polynomial. Hence the
+prescribed coset contains a point satisfying (RF.3).
+
+Set
+\[a_\ell=v_\ell\det_{\mathbf Z_\ell}(G_\ell^D-1),
+ \qquad N=\prod_{\ell\in S}\ell^{a_\ell}.                  \qquad(\text{RF.5})\]
+These are finite integers. Choose an odd integer \(L\) divisible
+by \(m\) and by every \(\ell^{a_\ell+1}\), and prescribe a class
+\(\delta\in\operatorname{SL}_2(\mathcal O/L)\) which reduces to
+\(\gamma\) modulo \(m\) and to \(G_\ell\) modulo
+\(\ell^{a_\ell+1}\) for every \(\ell\in S\). If
+\(v_\ell(m)>a_\ell+1\), retain the already prescribed higher
+precision of \(G_\ell\). The Chinese remainder theorem gives
+\(\delta\); outside \(S\), retain the prescribed components of
+\(\gamma\).
+
+For any integral matrix \(\Phi\) congruent to \(\delta\) at this
+level, polynomial continuity of powers and determinants gives
+\[v_\ell\det(\Phi^D-1)=a_\ell\quad(\ell\in S).              \qquad(\text{RF.6})\]
+On a prime-to-two Tate module, the kernel of \(\Phi^D-1\) on
+\(T_\ell J\otimes\mathbf Q_\ell/\mathbf Z_\ell\) is therefore
+killed by \(\ell^{a_\ell}\). For completeness, its Smith normal
+form has diagonal entries with total valuation \(a_\ell\);
+each diagonal valuation is at most their sum. Equivalently,
+the adjugate identity gives this annihilator directly.
+
+\smallskip\noindent\textbf{2. Specialize inside the finite theta-avoidance open.}\quad\ignorespaces
+Choose an auxiliary odd level \(h\geq3\) prime to \(L\).
+Apply the generic avoidance in A37 to \(N\), inside the prescribed
+nonempty ordinary open, and then take a nonempty smooth affine
+open \(U\) on which the actual theta has no nonzero \(N\)-torsion.
+After descending all data to a finite field
+\(k_0=\mathbf F_{q_0}\), enlarge it so that
+\(q_0\equiv1\pmod{hL}\). This does not affect geometric
+irreducibility or the theta-avoidance property.
+
+The full level-\(L\) torsor \(V\to U\) is geometrically integral
+with constant group \(\operatorname{SL}_2(\mathcal O/L)\), by
+the full joint monodromy input in A37. Twist it by \(\delta\)
+exactly as in A37, Step~5. The affine descent datum is effective,
+and the twist is geometrically integral. Lang--Weil supplies a
+point over \(\mathbf F_{q_0^r}\) for every sufficiently large \(r\).
+Choose \(r\equiv1\pmod{\operatorname{ord}(\delta)}\).
+The resulting point of \(U\) has arithmetic Frobenius class
+\(\delta\) in its level-\(L\) torsor. Let \(C/\mathbf F_Q\) be
+the universal curve at this point, with \(Q=q_0^r\).
+The actual Raynaud line bundle, its theta support, and the
+specified real multiplication are defined over this exact field.
+Thus item~1 holds, and \(\Phi\) satisfies (RF.6).
+
+\smallskip\noindent\textbf{3. Pass from a finite level to every supported order.}\quad\ignorespaces
+Since \(\Phi^D\) is the identity on each \(J[\ell]\) for
+\(\ell\in S\), A19 puts every geometric \(S\)-primary theta point
+in \(J(\mathbf F_{Q^D})\). By (RF.6) and the annihilator
+calculation after it, that rational \(S\)-primary group is killed
+by \(N\). The specialization was chosen to avoid all nonzero
+\(N\)-torsion on theta, so no such point exists. This proves
+(RF.2). If \(S\) is empty, only the torsor specialization is
+needed. All constructions started inside the specified open,
+which proves the final locus assertion.
+\end{proof}
+
+\begin{proposition}[Real multiplications preserving a translate of the theta curve]
+\label{proposition-kt-rm-theta-stabilizer}
+Let \(k\) be an algebraically closed field of characteristic two, let
+\(X/k\) be an ordinary smooth projective genus-two curve, and let
+\(A=\operatorname{Pic}^0(X)\). Let \(B\) be the actual locally exact
+differential line bundle and
+\[\Theta=\{\mathcal O_X(R)\otimes B^{-1}:R\in X(k)\}\subset A.
+                                                               \qquad(\text{RT.1})\]
+Suppose \(\mathcal O_5\hookrightarrow\operatorname{End}(A)\) is
+a unital integral action fixed by the Rosati involution for the
+canonical principal polarization. If \(0\ne u\in\mathcal O_5\)
+and \(a\in A(k)\) satisfy
+\[u(\Theta)\subset\Theta+a,
+                                                               \qquad(\text{RT.2})\]
+then \(u=1\) or \(u=-1\), and \(a=0\).
+Consequently, for every fixed \(u\in\mathcal O_5\setminus\{0,1,-1\}\)
+and every \(a\in A(k)\), the set
+\[\{z\in\Theta(k):u z\in\Theta+a\}
+                                                               \qquad(\text{RT.3})\]
+is finite. This conclusion concerns all torsion orders at once,
+but does not exclude choosing exceptional points in that finite set.
+\end{proposition}
+
+
+\begin{proof}
+Since \(u\bar u=N_{\mathbf Q(\sqrt5)/\mathbf Q}(u)\) is a nonzero
+integer, \(u\) is an isogeny. Thus (RT.2) is equality of reduced
+curves, and restriction gives a finite surjective morphism of
+genus-two curves of some degree \(d\ge1\). Write \(D=\deg_A(u)\)
+for the degree of the isogeny, which need not equal \(d\).
+
+Let \(h=[\Theta]\in\operatorname{NS}(A)\otimes\mathbf Q\).
+Translation acts trivially on this group, and proper pushforward
+therefore gives \(u_*h=d h\). The finite-flat identity
+\(u_*u^*=D\) shows that \(u_*\) is invertible on this finite-dimensional
+space. Hence
+\[u^*h=(D/d)h.                          \qquad(\text{RT.4})\]
+The polarization map \([L]\mapsto\lambda_\Theta^{-1}\phi_L\)
+is injective on \(\operatorname{NS}(A)\otimes\mathbf Q\).
+The pullback identity
+\(\phi_{u^*L}=u^\vee\phi_Lu\) sends \(u^*h\) to \(u^\dagger u=u^2\).
+It follows that
+\[u^2=c\in\mathbf Q_{>0},\qquad c=D/d.
+                                                               \qquad(\text{RT.5})\]
+Since \(u\) is an algebraic integer, \(c\) is a positive integer.
+Degrees on a surface give
+\(D^2=\deg(u^2)=\deg([c])=c^4\), so \(D=c^2\) and \(d=c\).
+In particular \(u^2=d\).
+
+Factor the curve morphism as a power of relative Frobenius
+followed by a separable map. The Frobenius twist still has
+genus two. Riemann--Hurwitz for the separable factor gives
+\(2\ge2\deg(f_{\mathrm{sep}})\), so that factor has degree one
+and is an isomorphism. Therefore \(d=2^r\) for some \(r\ge0\),
+and the original curve map is radicial. The equation
+\(u^2=2^r\) in \(\mathbf Q(\sqrt5)\) forces \(r=2b\) and
+\(u=\pm2^b\): for odd \(r\) it would put \(\sqrt2\) in
+\(\mathbf Q(\sqrt5)\).
+
+An ordinary genus-two curve in characteristic two has three
+distinct Weierstrass points \(W_0,W_1,W_2\). Their classes
+\(z_i=\mathcal O_X(W_i)\otimes B^{-1}\) are three distinct
+points of \(\Theta\cap A[2]\), because \(2W_i\sim K_X\sim2B\).
+They are nonzero because \(B\) is ineffective in the ordinary
+case. These are the carried A35, (T2F.3)--(T2F.4), facts for
+the actual Raynaud translate. If \(b>0\), \(u=\pm[2^b]\) sends
+all three \(z_i\) to zero, contradicting injectivity of a
+radicial curve map on geometric points. Thus \(b=0\) and
+\(u=\pm1\).
+
+The identity \(2B\sim K_X\) makes \(\Theta\) symmetric under
+\([-1]\), by the hyperelliptic involution. Hence (RT.2) now says
+\(\Theta+a=\Theta\). Such an \(a\) lies in the kernel of
+\(\phi_{\mathcal O_A(\Theta)}\), which is trivial because this
+polarization is principal. Thus \(a=0\).
+
+Finally, if (RT.3) were infinite, the closed subset
+\(\Theta\cap u^{-1}(\Theta+a)\) would be all of the irreducible
+projective curve \(\Theta\). This would give (RT.2), already
+excluded for the indicated \(u\).
+\end{proof}
+
+\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians, part 1}
+\label{section-hodge-conjecture-weil-classes-mumford-s--8}
+
+\begin{proposition}[SF-01: the cyclic character-field restriction]
+\label{proposition-sf-01}
+\emph{In its source, before it:} Throughout, determinant means its class in \(\mathbf Q^\times/\operatorname{Nm}_{K/\mathbf Q}(K^\times)\), without absorbing a dimension-dependent sign.
+
+Let \(C\to X\) be a connected etale cyclic cover with group \(C_d\) and
+\(g(X)=4\). For \(e>1\) dividing \(d\), let \(B_e\) be its rational cyclotomic
+isotypic abelian factor of order \(e\). Then
+\[\dim B_e=3\varphi(e).\]
+If \(B_e\) is a sixfold, then \(e=3,4,\) or \(6\), and its coefficient
+field is respectively \(\mathbf Q(\sqrt{-3}),\mathbf Q(i),\) or
+\(\mathbf Q(\sqrt{-3})\).
+\end{proposition}
+
+
+\begin{proof}
+Write \(L\) for the order-\(d\) line bundle defining the cover. The nontrivial
+holomorphic eigenspaces are \(H^0(X,\omega_X\otimes L^j)\). Riemann--Roch
+and \(H^0(X,L^{-j})=0\) give dimension \(g(X)-1=3\). There are
+\(\varphi(e)\) characters of exact order \(e\), giving the displayed
+formula. The equation \(\varphi(e)=2\) has exactly the three stated
+solutions. Passing from the original cover to its quotient of degree
+\(e\) does not change this cyclotomic constituent.
+\end{proof}
+
+\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians, part 2}
+\label{section-hodge-conjecture-weil-classes-mumford-s--9}
+
+\begin{proposition}[HD-G01: the kernel is the full two-torsion]
+\label{proposition-hd-g01}
+\emph{In its source, before it:} Throughout this section \(\pi:C\to X\) is a connected etale cyclic cover of degree four, \(g(X)=3\), and \(\sigma\) generates its deck group.
+
+The restricted Jacobian polarization on \(B\) equals \(2\xi\). Its type is
+\((2,2,2,2)\) and its polarization kernel is \(B[2]\), of order \(2^8\).
+\end{proposition}
+
+
+\begin{proof}
+The map \(C\to D\) is an etale double cover and its connected norm kernel
+is precisely \(B\). Apply Mumford, \emph{Prym Varieties I}, Section~3,
+Corollary~2, immediately after Corollary~1 on printed p.~332.
+That result identifies the restriction, not just its degree: its kernel
+is the full two-torsion and it is twice a principal polarization.
+The dimensions above then give the asserted type and order.
+This is a cited classical result applied to the intermediate cover, not
+a new proof of the Prym principal-polarization theorem.
+\end{proof}
+
+\begin{proposition}[HD-G03: the norm fibre needed in the Bezout argument]
+\label{proposition-hd-g03}
+\emph{In its source, before it:} Throughout this section \(\pi:C\to X\) is a connected etale cyclic cover of degree four, \(g(X)=3\), and \(\sigma\) generates its deck group.
+
+The fibre of \(\operatorname{Nm}_{C/X}:\operatorname{Pic}^4(C)
+\to\operatorname{Pic}^4(X)\) over \(K_X\) is a union of translates of the
+sixfold \(P\), not translates of the fourfold \(B\). Each connected
+component \(T_0\) has
+\[\operatorname{type}(\Theta|_P)=(1,1,1,1,4,4),\qquad
+ \deg_{3\Theta}T_0=3^6\,6!\,16=8\,398\,080.\]
+The full fibre \(W_4(C)\cap\operatorname{Nm}^{-1}(K_X)\) has dimension
+at most two.
+\end{proposition}
+
+
+\begin{proof}
+The norm is surjective, and its connected kernel has dimension
+\(g(C)-g(X)=6\). The polarization type is the etale cyclic-cover
+formula of Lange--Ortega, \emph{Prym varieties of cyclic coverings},
+Section~4, first paragraph on the induced polarization (preprint
+arXiv:0805.1020, p.~6), citing Birkenhake--Lange, Corollary~12.1.4 and
+Lemma~12.3.1. In their notation the type is
+\((1^{(d-2)(g-1)},d^{g-1})\); here \(d=4,g=3\).
+Riemann--Roch for polarized abelian varieties gives the displayed
+degree. The morphism \(\operatorname{Sym}^4 C\to\operatorname{Sym}^4 X\)
+is finite. The inverse image of \(|K_X|\simeq\mathbf P^2\) therefore
+has dimension two. Its image under the Abel map is exactly the
+indicated intersection, which proves the dimension assertion.
+
+In particular the four-dimensional degree
+\(3^4\,4!\,16\) cannot be substituted for the degree of this norm fibre.
+The polarization calculation in HD-G01 does not justify that
+substitution: it concerns a different abelian subvariety.
+\end{proof}
+
+\section{JAC1964: primitive incidence polarizations, pencil heights, and the arithmetic complement}
+\label{section-jac1964-primitive-incidence-polarization-10}
+
+\begin{lemma}[JAC-P00: rational descent of the incidence construction]
+\label{lemma-jac-p00}
+Let \(F\) be any field and let \(V/F\) be smooth and projective. The
+incidence Picard variety of \(V_{\overline F}\), together with its quotient
+map on algebraically trivial cycles, has a model over \(F\) in the isogeny
+category. If \(T/F\) is abelian and \(u:T\to P^p(V)\) is a rational
+homomorphism over \(F\), there is a cycle
+\(Z\in\mathrm{CH}^p(T\times V)_{\mathbf Q}\) whose family map is \(u\).
+\end{lemma}
+
+
+\begin{proof}
+Saito's quotient is canonical: its universal property among Picard
+homomorphisms gives a unique isomorphism from each conjugate quotient
+to the quotient of \(V_{\overline F}\). These isomorphisms satisfy the
+cocycle identity. The variety, its group law, the finite correspondence
+data witnessing that its quotient map is a Picard homomorphism, and
+one surjective generating family are defined over a finite extension
+of \(F\). The latter can be taken from Saito's Poincaré cycle, whose
+family map is a positive integer times the identity. An automorphism
+fixing these data fixes the quotient map on that generating family.
+Uniqueness of the comparison isomorphism, and surjectivity of the
+family map, then force that comparison to be the identity. This
+proves, using finite algebraic data rather than the set of all cycles,
+that the canonical descent datum is trivial on an open subgroup of
+the absolute Galois group.
+
+Here are the details that also cover an imperfect \(F\). Enlarge a
+finite separable extension to a finite Galois extension \(L/F\), and
+choose \(r\ge0\) so that the preceding finite field of definition lies
+in \(L^{1/p^r}\) in characteristic \(p\); take \(r=0\) in characteristic
+zero. Raising the coefficients of the variety and its group law to
+\(p^r\) gives an abelian variety \(Q/L\), and relative Frobenius gives an
+isogeny \(f:P_{\overline F}\to Q_{\overline F}\).
+Transport the canonical descent datum by \(f\) and its rational inverse.
+For \(\sigma\in\operatorname{Gal}(L/F)\) this gives
+\[c_\sigma:{}^\sigma Q\longrightarrow Q
+ \quad\text{in the rational category},\qquad
+ c_{\sigma\tau}=c_\sigma\,{}^\sigma c_\tau.\]
+These maps are defined over \(L\): homomorphisms of abelian varieties
+acquire no new elements under purely inseparable extensions, and the
+remaining Galois invariance follows from the cocycle identity and the
+triviality of the datum on automorphisms fixing \(L\). For the former
+standard rigidity fact, see [ConradAV, Example~4.2.14, p.~38].
+
+Rational Galois descent is effective by the following explicit
+construction. Let \(G=\operatorname{Gal}(L/F)\) and
+\(R=\operatorname{Res}_{L/F}Q\). Over \(L\) identify
+\(R_L=\prod_{\sigma\in G}{}^\sigma Q\). The maps
+\[i:Q\longrightarrow R_L,\quad
+ i(x)=(c_\sigma^{-1}x)_\sigma,
+ \qquad
+ q:R_L\longrightarrow Q,\quad
+ q((x_\sigma))=\frac1{|G|}\sum_\sigma c_\sigma x_\sigma\]
+satisfy \(qi=1\). The cocycle identity makes \(e=iq\) Galois invariant,
+so \(e\in\operatorname{End}^0_F(R)\). For a positive integer \(N\) with
+\(Ne\) integral, its image is an abelian variety over \(F\) whose base
+change is isomorphic to \(P\) in the isogeny category. This supplies the
+required rational model and its transported quotient map. Uniqueness
+in the rational category follows from the same quotient universal
+property.
+
+Finally clear a positive denominator \(d\) so that \(du\) is a morphism,
+pull a normalized rational Poincaré cycle back by \(du\) over
+\(\overline F\), and divide the resulting cycle by \(d\).
+The resulting family is defined over some finite
+extension \(F'/F\). Put \(d_s=[F':F]_{\rm sep}\) and
+\(d_i=[F':F]_{\rm insep}\), and let
+\(\pi:(T\times V)_{F'}\to T\times V\).
+Define \(Z=(d_sd_i)^{-1}\pi_*Z_{F'}\). After base change to
+\(\overline F\), flat base change for Chow groups expresses this as
+the average of the \(d_s\) conjugate cycles, each with multiplicity
+\(d_i\). The multiplicity is the length of the corresponding local
+factor of \(F'\otimes_F\overline F\). Every conjugate induces \(u\),
+because \(u\) is defined over \(F\) for the compatible quotient descent
+datum. Hence \(Z\) induces \(u\). This explains explicitly both the
+separable conjugates and the inseparable factor; it does not treat a
+purely inseparable extension as if it had extra automorphisms.
+\end{proof}
+
+\begin{lemma}[JAC-P01: detection by the odd realization]
+\label{lemma-jac-p01}
+Let \(V,W\) be smooth projective varieties over an algebraically closed
+field, and let
+\(\Gamma\in\mathrm{CH}^{\dim V-p+q}(V\times W)_{\mathbf Q}\).
+Fix a prime \(\ell\) invertible in the field. If the action of \(\Gamma\)
+from \(H^{2p-1}(V,\mathbf Q_\ell)\) to
+\(H^{2q-1}(W,\mathbf Q_\ell(q-p))\) is zero, then the induced rational
+homomorphism \(P^p(V)\longrightarrow P^q(W)\) is zero.
+
+More generally, for an abelian variety \(T\) and
+\(Z\in\mathrm{CH}^q(T\times W)_{\mathbf Q}\), the homomorphism
+\(T\longrightarrow P^q(W)\) defined by \(t\mapsto Z_t-Z_0\) depends only
+on the Künneth component
+\[[Z]_{1,2q-1}\in H^1(T,\mathbf Q_\ell)\otimes
+ H^{2q-1}(W,\mathbf Q_\ell(q)).\]
+In particular, it is zero if that component is zero.
+\end{lemma}
+
+
+\begin{proof}
+For the second assertion, test \(Z_t-Z_0\) by an arbitrary incidence
+correspondence
+\(\Xi\in\mathrm{CH}^{\dim W-q+1}(W\times S)\).
+The composition \(\Xi\circ Z\) is a divisor class on \(T\times S\).
+Its component in \(H^1(T)\otimes H^1(S)\) depends only on
+\([Z]_{1,2q-1}\), by the Künneth formula and integration over \(W\).
+A divisor correspondence on \(T\times S\) gives a homomorphism
+\(T\to\mathrm{Pic}^0(S)\); its rational Tate-module action is precisely
+the mixed degree-one component. Faithfulness of the rational Tate
+module on homomorphisms of abelian varieties therefore says that this
+homomorphism is zero when the indicated mixed component is zero.
+Consequently every \(Z_t-Z_0\) is annihilated by every incidence tester.
+It is zero in \(A^q(W)/I^q(W)\) by definition, proving the assertion.
+The argument applies to rational cycles after clearing denominators.
+
+Every algebraically trivial cycle is a finite sum of differences of
+fibres of families parametrized by smooth projective curves.
+For one such family
+\(U\in\mathrm{CH}^{p}(C\times V)\), its only relevant odd component
+gives the map \(H^1(C)\to H^{2p-1}(V)(p-1)\).
+Composition with \(\Gamma\) is zero by the hypothesis. Composing further
+with each incidence tester on \(W\) gives a divisor correspondence on
+\(C\times S\) with zero mixed component. The induced
+\(\operatorname{Alb}(C)\to\mathrm{Pic}^0(S)\) is zero, by the same
+faithfulness argument. Thus \(\Gamma_*\) sends every element of
+\(A^p(V)\) into \(I^q(W)\), and its action on \(P^p(V)\) is zero.
+\end{proof}
+
+\begin{theorem}[JAC-P02: Theorem~6 for incidence Picard varieties]
+\label{theorem-jac-p02}
+Let \(X\) be smooth projective of dimension \(n\) over an algebraically
+closed field, and assume that its normalized Lefschetz lowering
+operator is algebraic. For a smooth hyperplane section \(j:Y\hookrightarrow X\),
+restriction induces
+\[j^*:P^p(X)\longrightarrow P^p(Y).\]
+It is an isogeny if \(2p\le n-1\), has finite kernel if \(2p=n\), and
+is surjective if \(2p\ge n+1\). Each assertion means the corresponding
+split statement in the rational category of abelian varieties, hence
+the asserted statement for the original integral homomorphism.
+
+Suppose further that \(Y=Y_\eta\) is the generic member of a pencil with
+smooth codimension-two base locus, and put \(K=k(t)\). In the critical
+case \(n=2p\), the image of \(P^p(X)_K\) is the image of the \(K/k\)-trace
+of \(P^p(Y_\eta)\), up to isogeny. Thus the rational form of all clauses
+of cote~44, scan~4, Theorem~6, holds whenever the Lefschetz standard
+conjecture holds for \(X\). In particular, it holds for abelian \(X\)
+in every characteristic.
+\end{theorem}
+
+
+\begin{proof}
+Write \(L\) for multiplication by the hyperplane class and \(\Lambda\)
+for the normalized lowering operator: it sends \(L^a v\) to
+\(L^{a-1}v\) for a primitive vector \(v\) and \(a>0\), and kills \(v\).
+The standard conjecture supplies an algebraic correspondence for this
+operator. The correspondence
+\[R=\Lambda_X\circ j_*\]
+has degree zero and induces \(P^p(Y)\to P^p(X)\).
+Put \(r=2p-1\).
+For \(r<n\), no Lefschetz string terminates in degree \(r\), so
+\[Rj^*=\Lambda_X L_X=\operatorname{id}\quad\text{on }H^r(X).\]
+By Lemma~\ref{lemma-jac-p01}, the same identity holds on \(P^p(X)\).
+If \(r<n-1\), weak Lefschetz makes \(j^*:H^r(X)\to H^r(Y)\) an
+isomorphism, hence \(j^*R\) is also the identity on \(H^r(Y)\) and on
+\(P^p(Y)\). This proves the first assertion and, when \(r=n-1\),
+the assertion of finite kernel.
+
+For \(r\ge n\), the Gysin map
+\(j_*:H^r(Y)\to H^{r+2}(X)(1)\) is an isomorphism by the dual of
+weak Lefschetz. No Lefschetz string begins in degree \(r+2>n\),
+so \(L_X\Lambda_X=\operatorname{id}\) there. For \(y\in H^r(Y)\),
+\[j_*j^*Ry=L_X\Lambda_Xj_*y=j_*y.\]
+Injectivity of \(j_*\) gives \(j^*R=\operatorname{id}\) on \(H^r(Y)\);
+Lemma~\ref{lemma-jac-p01} transfers this identity to \(P^p(Y)\).
+These are precisely the algebraic inverse mechanisms of cote~16,
+scan~33, formula~B(4), and scans~40 and~45, clauses~(iv) and~(iv bis).
+
+Here is a cycle-level proof of the fixed-part assertion, so no inference
+from invariant cohomology to algebraicity of a correspondence is left
+unstated. Write \(p=m\), \(n=2m\), let \(B\) be the base locus, and let
+\[b:\widetilde X=\operatorname{Bl}_B X\longrightarrow X,
+ \qquad e:E\hookrightarrow\widetilde X,
+ \qquad q:E\longrightarrow B\]
+be the blow-up, exceptional divisor, and its projection. Let \(T/k\)
+be an abelian variety and
+\(u:T_K\longrightarrow P^m(Y_\eta)\) a homomorphism. Saito's
+Poincaré \(m\)-cycle supplies, after division by its positive integer
+multiplier, a rational cycle on \(P^m(Y_\eta)\times Y_\eta\)
+inducing the identity [Saito1979, \S4.1]. Lemma~\ref{lemma-jac-p00}
+descends its pullback by \(u\) to a rational cycle
+\[Z_\eta\in\mathrm{CH}^m(T_K\times Y_\eta)_{\mathbf Q}\]
+inducing \(u\). In particular the construction is valid even when
+\(K=k(t)\) is imperfect. Subtracting \(Z_0\) normalizes
+the family at the identity of \(T\).
+
+Close a cycle representative in \(T\times\widetilde X\).
+The codimension-two blow-up formula gives
+\[\overline Z=(1_T\times b)^*Z_X+
+ (1_T\times e)_*(1_T\times q)^*Z_B,\]
+where
+\(Z_X\in\mathrm{CH}^m(T\times X)_{\mathbf Q}\) and
+\(Z_B\in\mathrm{CH}^{m-1}(T\times B)_{\mathbf Q}\) are defined over
+\(k\). Write \(k_B:B\hookrightarrow X\) and \(i:B_K\hookrightarrow Y_\eta\).
+The mixed component relevant to \(Z_B\) is
+\(H^1(T)\otimes H^{n-3}(B)\).
+Weak Lefschetz identifies \(H^{n-3}(X)\) with \(H^{n-3}(B)\).
+An algebraic inverse is
+\[S=\Lambda_X^2\circ(k_B)_*.\]
+Indeed, \((k_B)_*k_B^*=L_X^2\) and \(\Lambda_X^2L_X^2\) is the
+identity on degree \(n-3\). Define an algebraic rational cycle over \(k\)
+by
+\[W_X=Z_X+L_X\circ S\circ Z_B\in
+ \mathrm{CH}^m(T\times X)_{\mathbf Q}.\]
+For \(x\in H^{n-3}(X)\) the projection formula gives
+\[i_*k_B^*x=i_*i^*j_\eta^*x=L_{Y_\eta}j_\eta^*x
+ =j_\eta^*L_Xx.\]
+It follows that \(Z_\eta\) and \(j_\eta^*W_X\) have the same
+\(H^1(T)\otimes H^{n-1}(Y_\eta)\) component. Lemma~\ref{lemma-jac-p01}
+says they induce the same rational homomorphism from \(T_K\) to
+\(P^m(Y_\eta)\). The latter factors through \(P^m(X)_K\) since \(W_X\)
+is defined over \(k\). When \(m=1\) the exceptional term has no mixed
+component, since \(H^{-1}(B)=0\), and the same conclusion follows.
+
+Every homomorphism from a constant abelian variety has therefore image
+in \(\operatorname{Im}j_\eta^*\). Conversely, this image is itself the
+image of a homomorphism from the constant variety \(P^m(X)_K\).
+The universal property of the \(K/k\)-trace proves the asserted equality
+of images up to isogeny, using the rational \(K\)-model of
+Lemma~\ref{lemma-jac-p00}.
+\end{proof}
+
+\begin{proposition}[JAC-P03: the uncorrected correspondence is indefinite]
+\label{proposition-jac-p03}
+There exist normalized algebraic families of codimension-two cycles
+on an abelian threefold for which the divisor correspondence of
+cote~44, scan~9, is nondegenerate and indefinite. Neither quotienting
+by its kernel nor multiplication by a common sign makes it a
+polarization. The primitive qualification in scan~8 is essential.
+\end{proposition}
+
+
+\begin{proof}
+Let \(E\) be an elliptic curve, set \(X=E_1\times E_2\times E_3\),
+write \(a_i\) for the pullback of \([0]\in\mathrm{CH}^1(E_i)\), and use
+\(h=a_1+a_2+a_3\) as polarization. On \(E\times E\) put
+\[P=[\Delta_E]-[E\times0]-[0\times E].\]
+As a correspondence \(P\) is the symmetric degree-one Chow--Künneth
+projector, hence \({}^tP\circ P=P\).
+As a divisor correspondence it induces
+\[E\longrightarrow\widehat E,
+ \qquad t\longmapsto\mathcal O_E(t-0)=-\lambda_{\mathcal O_E(0)}(t),\]
+where the polarization convention is
+\(\lambda_L(t)=t_t^*L\otimes L^{-1}\).
+Thus the sign calibration is fixed, rather than hidden in a convention.
+
+Define two families on \(E_t\times X\) by
+\[z_\pm=P_{t,1}\,(a_2\pm a_3).\]
+Their incidence divisor correspondences are
+\[D_\pm=\deg_{E_2\times E_3}(a_2\pm a_3)^2\,P
+       =\pm2P,\]
+and the mixed incidence correspondence between the two families
+is zero because \((a_2+a_3)(a_2-a_3)=0\).
+Use independent parameters for the two families, obtaining a family
+over \(T=E\times E\). Its symmetric homomorphism \(T\to\widehat T\)
+has diagonal blocks \(-2\lambda_{\mathcal O(0)}\) and
+\(+2\lambda_{\mathcal O(0)}\). It is an isogeny, but its associated
+rational line bundle restricts to a negative-degree line bundle on one
+elliptic factor and a positive-degree one on the other. It cannot be
+ample. Its negative cannot be ample either. Passing through a finite
+quotient does not change this conclusion, since the pullback of an
+ample line bundle by an isogeny is ample.
+
+The degree-one parameter components make the primitive issue explicit.
+For \(\alpha\in H^1(E_1)\), they have images
+\[u_\pm(\alpha)=\alpha(a_2\pm a_3).\]
+One has \(u_+(\alpha)=L_X\alpha\) and \(L_Xu_-(\alpha)=0\).
+Moreover, for \(\alpha,\beta\in H^1(E_1)\),
+\[\int_Xu_+(\alpha)u_+(\beta)=2\int_E\alpha\beta,
+ \qquad
+ \int_Xu_-(\alpha)u_-(\beta)=-2\int_E\alpha\beta,\]
+and the cross pairing vanishes. The lower Lefschetz and primitive
+pieces require different signs. In the divisor convention above,
+the primitive \(m=2\) correspondence \(D_-=-2P\) already gives the
+positive homomorphism \(2\lambda_{\mathcal O(0)}\).
+\end{proof}
+
+\begin{lemma}[JAC-T4.1: primitive incidence summand]
+\label{lemma-lem-primitive-summand}
+\emph{In its source, before it:} All varieties in this section are over an algebraically closed field \(k\).
+
+Let \(A\) be an abelian variety of dimension \(n=2m-1\), and let \(h\) be a
+rational ample divisor class. Let \(e_h\) denote the cohomological projector
+of \(H^n(A)\) onto
+\[H^n(A)_{\rm prim}=\ker\bigl(L_h:H^n(A)\longrightarrow H^{n+2}(A)\bigr)\]
+along \(L_hH^{n-2}(A)\), extended by zero in other degrees.
+It is represented by a rational algebraic correspondence. It induces an
+idempotent on \(P^m(A)\) in the isogeny category. Its image \(B=P^m(A)_{\rm prim}\)
+has a nondegenerate symmetric rational incidence correspondence
+\(d_B\in\operatorname{NS}(B\times B)_{\mathbf Q}\), rigidified along the two
+axes. For a rational Poincaré family \(z\in\operatorname{CH}^m(B\times A)_{\mathbf Q}\)
+inducing the inclusion \(B\longrightarrow P^m(A)\), it is
+\begin{equation}
+ d_B=\operatorname{pr}_{12*}(z_{13}\cdot z_{23})_{11}.
+\end{equation}
+The subscript \(11\) removes the pullbacks of divisor classes on the two
+factors. The family may be chosen with cohomology entirely in
+\(H^1(B)\otimes H^n(A)_{\rm prim}\).
+\end{lemma}
+
+
+\begin{proof}
+The Lefschetz standard conjecture and the algebraic Künneth projectors
+hold for abelian varieties; for an exact classical locator see
+[Kleiman68, Theorem~2A11]. Thus the primitive projector is algebraic.
+The incidence-detection lemma Lemma~\ref{lemma-jac-p01} says that a correspondence
+whose relevant odd cohomological action is zero acts as zero on higher
+Picard varieties. In particular, its action depends only on the
+homological class of that component. Applying this to \(e_h^2-e_h\) gives
+an actual idempotent in \(\operatorname{End}^0(P^m(A))\).
+
+The Poincaré pairing on \(H^n(A)\) makes its primitive summand orthogonal
+to \(L_hH^{n-2}(A)\): if \(L_hu=0\), then
+\(\int_Au\,L_hv=\int_A(L_hu)\,v=0\).
+Hard Lefschetz makes this an orthogonal direct sum of nondegenerate
+spaces. Consequently \(e_h\) is self-transpose in degree \(n\). Saito's
+transpose compatibility for incidence duality
+[Saito1979, Proposition~4.4, especially (4.4.1)--(4.4.2)], together
+with incidence detection, says that the induced idempotent is
+self-adjoint for the canonical rational duality of \(P^m(A)\).
+Writing the resulting isogeny decomposition as
+\(P^m(A)\sim B\times B'\), this duality is block diagonal. Since the full
+duality is an isogeny, each block is an isogeny. In particular the block
+on \(B\) is nondegenerate.
+
+Choose Saito's Poincaré cycle and divide it by its positive integer
+\(k_m\) so that it induces the identity, then pull it back to \(B\times A\).
+Apply the degree-one Künneth projector on the parameter factor and
+\(e_h\) on the \(A\) factor. These operations preserve the required map to
+the incidence quotient and give the asserted mixed cohomological
+component. Subtracting constant restrictions rigidifies the family at
+the origin without changing this component. Composition of
+correspondences gives [eq:incidence]. Equivalently, the
+unnormalized universal cycle would multiply this correspondence by
+\(k_m^2\), a positive rational square. Symmetry follows by interchanging
+the two parameter factors. The block argument proves its
+nondegeneracy. This also proves independence of the chosen normalized
+family, in the Néron--Severi group, from Saito's incidence identities.
+\end{proof}
+
+\begin{theorem}[JAC-T4.3: cote 44, Theorem 4, on the primitive incidence quotient]
+\label{theorem-thm-t4}
+\emph{In its source, before it:} All varieties in this section are over an algebraically closed field \(k\).
+
+Accept 032, Corollary~8.4, as in the task specification. For every
+abelian variety \(A\) of odd dimension \(2m-1\) over an algebraically closed
+field of any characteristic, and every rational ample class \(h\), the
+symmetric homomorphism on \(P^m(A)_{\rm prim}\) defined by
+\[(-1)^m d_B\]
+is a rational polarization. Equivalently, with
+\(\phi_L(x)=t_x^*L\otimes L^{-1}\), the rational divisor class
+\begin{equation}
+ \ell_B=\frac{(-1)^m}{2}\,\Delta_B^*d_B
+ \quad\in\operatorname{NS}(B)_{\mathbf Q}
+\end{equation}
+is ample. After multiplication by a positive integer it defines an
+actual polarization in every characteristic, including characteristic
+\(2\).
+\end{theorem}
+
+
+\begin{proof}
+Use Lemma~\ref{lemma-lem-primitive-summand} to choose a normalized universal
+family \(z\) and the nondegenerate symmetric incidence correspondence
+\(d_B\). For a symmetric rigidified divisorial correspondence, the
+class \(\Delta^*d_B/2\) is the rational Néron--Severi class inducing
+that correspondence. Indeed, for a line bundle \(L\) the associated
+biextension class is
+\(m_B^*c_1(L)-p_1^*c_1(L)-p_2^*c_1(L)\), whose diagonal pullback is
+\([2]^*c_1(L)-2c_1(L)=2c_1(L)\).
+Thus [eq:T4-divisor] induces \((-1)^md_B\), which is still
+nondegenerate.
+
+Let \(C\to B\) be the normalization of any integral curve in \(B\).
+It is nonconstant, so \(C\) has positive genus. Translate it so that a
+chosen point maps to the origin; translations do not change
+Néron--Severi classes. Pulling back \(z\) gives \(z_C\) on \(C\times A\),
+whose cohomology is in
+\(H^1(C)\otimes H^{2m-1}(A)_{\rm prim}\).
+Refined pullback and projection formula for the incidence product give
+\begin{equation}
+ \deg_C(\ell_B)=\frac{(-1)^m}{2}
+       \deg_{C\times A}(z_C\cdot z_C).
+\end{equation}
+There are no omitted degree-zero or degree-two parameter components:
+the family was projected to the degree-one component before this
+calculation. Lemma~[lem:curve-test] makes the right side
+nonnegative. Hence \(\ell_B\) is nef.
+
+A nef line bundle on an abelian variety whose associated symmetric
+homomorphism is an isogeny is ample. To recall a short precise version
+of this criterion, clear denominators and call the resulting bundle
+\(L\). Nondegeneracy gives \(\chi(L)\ne0\) and
+\(\deg\phi_L=\chi(L)^2\), whereas nefness and Riemann--Roch give
+\(\chi(L)>0\). For an ample \(H_0\), the polynomial
+\(\chi(L+tH_0)=(c_1(L)+tc_1(H_0))^{\dim B}/(\dim B)!\)
+is positive for all \(t\ge0\). Mumford's index theorem therefore gives
+index zero; its effective nondegenerate criterion then gives
+ampleness [MumfordAV, Chapter~III, \S16, Index Theorem, and Chapter~II,
+\S6, Application~1]. This argument is valid in arbitrary
+characteristic. Applying it to [eq:T4-divisor] proves the theorem.
+The zero-dimensional \(B\) case is immediate. Rational coefficients
+justify all divisions even when the characteristic divides a chosen
+integral denominator; no assertion about an integral principal
+polarization follows.
+\end{proof}
+
+\begin{lemma}[JAC-T4.5: descent over an arbitrary field]
+\label{lemma-jac-t4-5}
+\emph{In its source, before it:} All varieties in this section are over an algebraically closed field \(k\).
+
+Let \(A/F\) be an abelian variety of odd dimension and let the ample
+class \(h\) be defined over \(F\). In the rational descent category of
+JAC-P00 the primitive incidence Picard variety and its signed
+polarization are defined over \(F\). A positive integral multiple on an
+abelian representative of this isogeny class is an actual polarization
+over \(F\).
+\end{lemma}
+
+
+\begin{proof}
+Over \(\overline F\), the primitive cohomological projector is invariant
+under every automorphism over \(F\), because it is characterized by the
+Lefschetz decomposition for \(h\). Its induced endomorphism on the
+incidence Picard variety is independent of the algebraic representative
+of that projector, by JAC-P01. Thus it commutes with the rational
+descent datum of JAC-P00. Galois descent and invariance of homomorphisms
+under purely inseparable extensions, as used there, give a rational
+idempotent over \(F\) and hence its image over \(F\) in the isogeny category.
+JAC-P00 supplies a normalized rational Poincaré family for this image
+over \(F\). Its self-incidence and diagonal pullback therefore give the
+rational divisor class of JAC-T4.3 over \(F\). That class is ample after
+base change to \(\overline F\), and ampleness descends under a field
+extension (Stacks Project, Tag 0D2P, Lemma 35.25.6).
+Clearing a positive denominator gives an ample line bundle
+and its polarization over \(F\). This proves the assertion even when
+\(F\) is imperfect; it makes no claim that a preferred integral model of
+the higher Picard variety or a principal polarization descends.
+\end{proof}
+
+\begin{theorem}[JAC-T4.4]
+\label{theorem-thm-t44}
+\emph{In its source, before it:} All varieties in this section are over an algebraically closed field \(k\).
+
+Let \(A\) be an abelian threefold over an algebraically closed field of
+arbitrary characteristic, let \(h\) be an ample rational divisor class,
+and accept 032, Corollary~8.4. Let \(\operatorname{Ab}^2(A)\) be the
+universal regular algebraic representative for algebraically trivial
+codimension-two cycles. The algebraic projector onto
+\(H^3(A)_{\rm prim}\) induces an idempotent on
+\(\operatorname{Ab}^2(A)\) in the isogeny category. Write \(B_{\rm reg}\)
+for its image. The canonical quotient homomorphism induces an isogeny
+\[q:B_{\rm reg}\longrightarrow P^2(A)_{\rm prim}.
+                                                        \qquad(\text{JAC.T44.1})\]
+The normalized primitive incidence divisor on \(B_{\rm reg}\) is a
+rational polarization; in the divisor convention of JAC-T4.3 it is
+\(\Delta^*d_{\rm reg}/2\). This assertion needs neither a universal
+integral cycle nor surjectivity of the second Bloch map onto all of
+\(H^3(A)\).
+\end{theorem}
+
+
+\begin{proof}
+We use the following precise known results. The codimension-two
+algebraic representative exists, and a positive-degree miniversal
+cycle exists for any surjective regular homomorphism:
+Achter--Casalaina-Martin--Vial, \emph{Decomposition of the diagonal,
+intermediate Jacobians, and universal codimension-2 cycles in positive
+characteristic}, Astérisque 455 (2025), \S{}1.1 and \S{}1.3, printed
+pp.~3--6. Their Proposition~8.1, printed pp.~41--42, states that a
+homologically zero correspondence induces zero on an algebraic
+representative when the target codimension is \(1\), \(2\), or the
+dimension. It is valid in every characteristic. We use only
+codimension \(2\).
+
+Let \(R=\operatorname{Ab}^2(A)\), with universal regular homomorphism
+\(\varphi:\operatorname{CH}^2(A)_{\rm alg}\to R(k)\).
+Represent the primitive cohomological projector by a rational
+correspondence \(e\) supported in degree \(3\). Proposition~8.1 applied
+to \(e^2-e\) shows that its action \(e_R\) on \(R\) is an actual rational
+idempotent. Let \(\iota:B_{\rm reg}\to R\) denote its inclusion.
+Pull a miniversal family on \(R\times A\) back by \(\iota\) and divide
+by its positive degree. Subtract its fibre over the origin. The
+result is a rational family whose induced morphism is \(\iota\).
+Applying \(e\) on the \(A\) factor preserves this morphism.
+
+We can furthermore arrange that the cohomology of this family is
+entirely in \(H^1(B_{\rm reg})\otimes H^3(A)_{\rm prim}\) without
+altering its induced morphism. Here is an explicit justification
+which does not assume that regular homomorphisms are incidence
+homomorphisms. Put \(b=\dim B_{\rm reg}\) and choose a rational
+polynomial \(Q\) with
+\[Q(2)=1,\qquad Q(2^j)=0\quad(0\le j\le2b,\ j\ne1).\]
+Apply \(Q(([2]\times1)^*)\) to the family. On cohomology this is the
+degree-one projector on the parameter factor. On induced morphisms
+to \(R\) it acts as \(Q(2)\), since the original morphism is a group
+homomorphism and pullback by \([2]\) replaces it by \(2\iota\).
+Thus the induced morphism remains \(\iota\). If \(b=0\) the theorem is
+immediate, so this construction may be made with \(b>0\).
+Denote the resulting normalized family by \(z\).
+
+Form
+\[d_{\rm reg}=\operatorname{pr}_{12*}(z_{13}z_{23})_{11},
+ \qquad \ell_{\rm reg}=\tfrac12\Delta^*d_{\rm reg}.
+                                                        \qquad(\text{JAC.T44.2})\]
+For the normalization \(f:C\to B_{\rm reg}\) of any integral curve,
+translate so that a chosen point maps to zero and put
+\(z_C=(f\times1)^*z\). Its cohomological class is nonzero. Indeed,
+if that class were zero, Proposition~8.1, applied with source \(C\),
+source codimension \(1\) and target codimension \(2\), would make the
+induced homomorphism
+\(J(C)=\operatorname{Ab}^1(C)\to R\) zero. But this homomorphism
+composed with the pointed Abel map is \(\iota f\), which is
+nonconstant. This is the pointed-family consequence of
+Proposition~8.1; no assertion that an absolute constant family is
+determined by its cohomology is needed.
+
+JAC-T4.2 with \(m=2\) now gives
+\[\deg_C\ell_{\rm reg}
+       =\tfrac12\deg_{C\times A}(z_C^2)>0.
+                                                        \qquad(\text{JAC.T44.3})\]
+In particular \(\ell_{\rm reg}\) is nef. It is also nondegenerate.
+Otherwise the reduced identity component of the kernel of its
+symmetric homomorphism would be a positive-dimensional abelian
+subvariety \(K\). The restriction of \(\ell_{\rm reg}\) to \(K\) has
+zero associated homomorphism, hence is algebraically trivial. A
+curve in \(K\) would then have degree zero, contrary to
+(JAC.T44.3). The nef, nondegenerate ampleness criterion used in
+JAC-T4.3 therefore proves that \(\ell_{\rm reg}\) is ample.
+
+It remains to prove the comparison (JAC.T44.1), rather than assume
+it. The incidence quotient map is a regular homomorphism. The
+universal property of \(R\) supplies a surjection
+\(R\to P^2(A)\). It commutes with correspondences, so its primitive
+restriction \(q\) is surjective in the isogeny category. Saito's
+incidence identities, Proposition~4.4, identify
+\[d_{\rm reg}=(q\times q)^*d_{P,\rm prim}
+       \quad\hbox{in }\operatorname{NS}(B_{\rm reg}\times
+                                      B_{\rm reg})_{\mathbf Q}.
+                                                        \qquad(\text{JAC.T44.4})\]
+One can also check this identity directly: subtract the pullback
+of a normalized Poincaré family on \(P^2(A)\) from \(z\). The
+difference has zero incidence family map; testing it against either
+family makes the mixed divisor component zero. Thus replacing one
+family at a time leaves the \(11\) incidence component unchanged.
+If \(q\) had positive-dimensional kernel, (JAC.T44.4) would make
+\(\ell_{\rm reg}\) numerically trivial on a curve in that kernel,
+contradicting (JAC.T44.3). Its kernel is finite, proving the
+isogeny and completing the proof.
+\end{proof}
+
+\begin{theorem}[H9-T6a]
+\label{theorem-h9-t6a}
+Let \(X\) be smooth, projective and connected of even dimension \(2m\)
+over an algebraically closed field \(k\) of arbitrary characteristic.
+Assume that the Lefschetz lowering operator of \(X\) is algebraic, and
+let \(Y_\eta\) be the geometric generic fibre of a Lefschetz pencil of
+hyperplane sections for a projective embedding of \(X\).
+The variable incidence factor of \(P^m(Y_\eta)\) is polarized by its
+\((-1)^m\)-signed incidence correspondence.
+
+If \(X\) is abelian, then, accepting 032 Corollary~8.4, the same statement
+holds for the entire primitive factor of \(P^m(Y_\eta)\).
+If \(X\) is a smooth complete intersection in projective space, it holds
+for all of \(P^m(Y_\eta)\), without requiring 032.
+
+For any starting projective embedding, a general pencil of degree-\(d\)
+hypersurface sections is a Lefschetz pencil for every \(d\ge2\).
+Consequently these assertions give concrete families in every
+characteristic, including characteristic two.
+\end{theorem}
+
+
+\begin{proof}
+Write \(n=\dim X=2m\) and \(h\) for the hyperplane class of the pencil.
+Hard Lefschetz gives a nondegenerate ambient summand
+\(j^*H^{n-1}(X)\) in \(H^{n-1}(Y_\eta)\). Its orthogonal complement is
+the variable space \(E_\ell=\ker j_*\). The algebraic correspondence
+\[1-j^*(L_h:H^{n-1}(X)\longrightarrow H^{n+1}(X))^{-1}j_*\]
+is the self-adjoint projector onto \(E_\ell\) on the relevant degree.
+Lemma~\ref{lemma-jac-p01} and Saito's transpose compatibility give a
+nondegenerate incidence factor \(B\) and a normalized rational
+Poincaré cycle. If \(B=0\), its polarization assertion is empty.
+Suppose \(B\ne0\).
+
+The incidence formula makes the realization map
+\(V_\ell B\to E_\ell(m)\) injective for every invertible prime \(\ell\),
+so \(E_\ell\ne0\) for every such prime. SGA~7~II, XVIII,
+Theorem~6.6, printed pp.~323--325, says that the local vanishing
+cycles span \(E_\ell\) and are conjugate up to sign. Thus every local
+vanishing cycle is nonzero, for every \(\ell\). In particular the
+critical set is nonempty and one can choose the same critical point
+for all primes. Corollary~6.7.2, printed p.~326, says that every
+finite-index subgroup of geometric monodromy acts absolutely
+irreducibly on \(E_\ell\). Its hypotheses are satisfied: \(X\) is smooth
+projective, the pencil is Lefschetz, hard Lefschetz holds for \(X\), and
+\(n\) is even. The exception in Theorem~6.6 is the conjunction
+``\(n\) odd and characteristic two'', which is absent here.
+
+These are exactly the hypotheses used in H9-T6. Its all-primes
+monodromy argument therefore proves that the signed variable class
+is a rational polarization. A separate condition~A assumption was
+unnecessary: nonzero \(B\) itself supplied the nonzero variable
+cohomology and hence the nonzero local vanishing cycles.
+
+If \(X\) is abelian, H9-T4 polarizes the fixed primitive summand by 032
+on \(J(C)\times X\). The primitive fixed and variable projectors are
+orthogonal, so their polarizations combine and descend under the
+isogeny decomposition. If \(X\) is a smooth complete intersection of
+even dimension, \(H^{n-1}(X)=0\), so there is no fixed odd summand.
+Moreover \(H^{n+1}(Y_\eta)=0\) by dual weak Lefschetz, so all of its
+middle odd cohomology is primitive. Algebraicity of the lowering
+operator for a smooth complete intersection is supplied explicitly
+in JAC-P08 below. Thus the variable conclusion is the entire
+assertion in this case.
+
+Finally, SGA~7~II, XVII, Theorem~2.5.1, printed p.~217, states that
+every degree-\(d\) multiple of a projective embedding, for \(d\ge2\),
+is a Lefschetz embedding. The theorem has no characteristic
+restriction. The term ``quadratic ordinary'' includes the usual
+characteristic-two distinction, but in our even ambient dimension
+the local quadratic singularities are nondegenerate: XVII, p.~219
+explicitly notes this when the ambient dimension is even or the
+characteristic is not two. This verifies that the odd-fibre
+Picard--Lefschetz formula used in H9-T6 applies here as stated.
+\end{proof}
+
+\begin{proposition}[JAC-P08: further ambient varieties for Theorem~6]
+\label{proposition-jac-p08}
+The rational hyperplane and trace conclusions of JAC-P02 apply to
+smooth complete intersections and to products of smooth complete
+intersections, curves, and abelian varieties, in every characteristic.
+For an even-dimensional smooth complete intersection \(X\), the
+critical incidence variety \(P^m(Y_\eta)\) has zero \(K/k\)-trace up to
+isogeny. Products with nonzero ambient odd cohomology give further
+instances of the nonzero fixed-part equality in JAC-P02.
+\end{proposition}
+
+
+\begin{proof}
+For a smooth complete intersection \(X\) of dimension \(n\), with
+hyperplane class \(h\) and \(e=\deg h^n>0\), weak Lefschetz and duality
+show that its cohomology outside the middle degree consists of the
+one-dimensional spaces generated by \(h^r\) in degree \(2r\).
+The normalized lowering operator is the algebraic correspondence
+\[\Lambda_X=\frac1e\sum_{r=1}^{n}
+           h^{n-r}\times h^{r-1}
+ \quad\in\mathrm{CH}^{n-1}(X\times X)_{\mathbf Q}.\]
+It sends \(h^r\) to \(h^{r-1}\). It kills the middle primitive
+cohomology: this is automatic by parity in odd dimension, and in
+even dimension follows from its orthogonality to \(h^{n/2}\).
+The same elementary construction applies to curves. For abelian
+varieties algebraicity of the lowering operator is the known
+Lefschetz standard theorem used throughout this paper.
+
+For completeness, algebraic Lefschetz operators are stable under
+products. Replace each normalized lowering operator by the usual
+\(\mathfrak{sl}_2\) lowering operator, which acts on a primitive string
+by \(L^av\mapsto a(d-i-a+1)L^{a-1}v\). The degree projectors and
+primitive-string projectors are algebraic, so this replacement is
+algebraic. Explicitly, put \(P=1-L\Lambda\). On primitive vectors the
+operator
+\(P(\Lambda^rL^r-\Lambda^{r+1}L^{r+1})P\) selects precisely strings
+of length \(r+1\); conjugating these selectors by \(L^a\) and
+\(\Lambda^a\) selects each level. This also constructs the needed
+grading projectors directly from the two algebraic operators.
+On a product the sums of the raising, lowering, and
+grading operators give the tensor-product \(\mathfrak{sl}_2\) action.
+Its Casimir and grading have finite integer spectra. Rational
+polynomial interpolation in these commuting operators rescales the
+nonzero lowering coefficients to one, and gives zero on primitive
+vectors; hence the normalized product lowering operator is again
+algebraic. Applying JAC-P02 proves the assertions.
+
+In the even complete-intersection case all odd cohomology of \(X\)
+vanishes. Lemma~\ref{lemma-jac-p01}, applied to the identity correspondence,
+then gives \(P^p(X)=0\) for every \(p\). The critical trace equality
+of JAC-P02 therefore gives zero trace for \(P^m(Y_\eta)\), even when
+that incidence variety itself is nonzero. For example, this is a
+substantive assertion for generic curve sections of smooth surfaces
+and for odd-dimensional generic complete intersections carrying a
+nonzero middle incidence Picard variety.
+\end{proof}
+
+\section{Grothendieck's Picard and Jacobian dossiers}
+\label{section-grothendieck-s-picard-and-jacobian-dossi-11}
+
+\begin{theorem}
+\label{theorem-h11-n}
+\textit{Theorem H11.N.}
+
+Let \(S\) be integral noetherian of dimension at most one, and let
+\(f:X'\to X\) be a surjective morphism of projective \(S\)-schemes whose geometric
+generic fibres are normal. After replacing \(S\) by a nonempty open, the map
+\(f^*:\operatorname{Pic}_{X/S}\to\operatorname{Pic}_{X'/S}\) is affine.
+In particular the finite normal-family counterexample suggested on 57:78
+cannot exist after further shrinking of the base.
+\end{theorem}
+
+
+\noindent
+This generalizes \ref{moduli-theorem-picard-pullback-proper-surjective-affine}.
+
+\begin{proof}
+Shrink first so both families are flat with geometrically normal fibres,
+and so both Picard functors are separated group schemes locally of finite
+presentation and \(u=f^*\) is quasi-affine of finite presentation, as in
+SGA~6 XII Theorem~1.1 and Corollary~1.2 (also Kleiman, Theorem~4.18.5).
+Write \(P=\operatorname{Pic}_{X/S}\), \(P'=\operatorname{Pic}_{X'/S}\),
+\(H=P^\tau\), \(H'=P'^\tau\). These are open-and-closed group subschemes of
+finite presentation. Their generic fibres are proper, since the generic
+geometric fibres of \(X,X'\) are normal. Generic flatness and spreading out
+properness for a finitely presented morphism allow one more shrinking so
+that \(H,H'\) are proper and flat over \(S\).
+
+By H6 the quotients \(Q=P/H\), \(Q'=P'/H'\) are separated unramified schemes
+locally of finite presentation over \(S\). The projections \(P\to Q\) and
+\(P'\to Q'\) are fppf torsors under \(H,H'\), respectively, and hence are proper,
+flat, surjective, and of finite presentation. Pullback induces \(v:Q\to Q'\).
+
+First \(v\) is a monomorphism. On a geometric fibre, a line bundle whose
+pullback is numerically trivial is itself numerically trivial. In the finite
+case, for every integral curve \(C\subset X_s\) one takes a component
+\(C'\subset X'_s\) finite and surjective onto \(C\) and uses
+\[\deg_{C'}f^*L=[k(C'):k(C)]\deg_C L.\]
+For a proper surjection one can use Chow's lemma and successive hyperplane
+sections over \(C\) to obtain such a dominating proper curve, and the same
+degree formula applies. Numerical triviality is equivalent to membership
+in \(\operatorname{Pic}^\tau\) for a proper scheme over an algebraically closed
+field. Thus \(v\) is injective on geometric points. If two \(T\)-points of \(Q\)
+have the same image, their values agree on every geometric fibre of \(T\).
+Their equalizer is open, since \(Q/S\) is unramified, and contains all points
+of \(T\); therefore the two \(T\)-points are equal.
+
+Next \(v\) is quasi-compact. For any quasi-compact open \(V\subset Q'\), the
+scheme \(P'\times_{Q'}V\) is quasi-compact because \(P'\to Q'\) is proper.
+Its inverse image under the quasi-compact map \(u\) is quasi-compact, and maps
+surjectively to \(v^{-1}(V)\). Thus \(v^{-1}(V)\) is quasi-compact. The morphism
+\(v\) is consequently separated and quasi-finite. Every local ring of \(Q'\)
+has dimension at most one, since \(Q'/S\) is unramified and \(\dim S\le1\).
+Zariski's Main Theorem embeds \(v^{-1}(V)\), for affine \(V\), as a quasi-compact
+open in a finite \(V\)-scheme. Such a finite scheme is affine and noetherian
+of dimension at most one, and every quasi-compact open in it is affine
+(Stacks, Lemma~33.38.2, tag~09N9). Thus \(v\) is affine.
+
+Finally consider
+\[P\xrightarrow{\psi} P'\times_{Q'}Q\longrightarrow P'.\]
+Both \(P\to Q\) and \(P'\times_{Q'}Q\to Q\) are proper, and the latter is
+separated, so \(\psi\) is proper. It is quasi-affine: this follows by taking
+the graph over \(P'\) and using that \(u\) is quasi-affine and the second map
+is separated. A proper quasi-affine morphism is finite. The second map
+is affine as a base change of \(v\), so their composite \(u\) is affine.
+
+The proof keeps the finite-type hypothesis on \(H\) visible: normality alone
+does not make \(H\) proper over the original unshrunk base, as Theorem E4.N
+shows. The smooth birational case on 57:78 is covered by the same proof.
+One must not claim that the full Picard functor is unchanged by a blowup:
+exceptional divisor classes enlarge the Néron--Severi group. The familiar
+birational invariance concerns the neutral Picard variety, and pullback on
+the full Picard functor is injective when \(f_*\mathcal O_{X'}=\mathcal O_X\).
+The argument above does not address nonnormal fibres. The following theorem
+settles that branch by a different quotient, using the kernel itself.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-h11-g}
+\textit{Theorem H11.G.}
+
+Let \(S\) be an integral noetherian scheme of dimension at most one, and let
+\(f:X'\to X\) be a surjective morphism of proper \(S\)-schemes. After replacing
+\(S\) by a nonempty open subscheme, the pullback
+\[f^*:\operatorname{Pic}_{X/S}\longrightarrow\operatorname{Pic}_{X'/S}\]
+is affine. No normality or projectivity assumption is necessary.
+Thus the general one-dimensional question on 57:74 and 57:78 has an
+affirmative answer, extending Theorem H11.N above.
+\end{theorem}
+
+
+\noindent
+This generalizes \ref{moduli-theorem-picard-pullback-proper-surjective-affine}.
+
+\begin{proof}
+SGA~6 XII Theorem~1.1 and Corollary~1.2,
+[BCESGA6XII, original p.~596], allow a first shrinking so that
+\(P=\operatorname{Pic}_{X/S}\) and \(P'=\operatorname{Pic}_{X'/S}\) are separated
+group schemes locally of finite presentation, and \(u=f^*:P\to P'\) is
+quasi-affine of finite presentation. Its kernel \(K\) is a quasi-affine group
+scheme of finite presentation over \(S\). The generic fibre \(K_\eta\) is an
+affine algebraic group, by SGA~3 VI\(_B\)~11.11. Affineness spreads out for a
+finitely presented scheme over the generic point: take an affine model of
+\(K_\eta\) over a nonempty open and spread out the generic isomorphism and
+its inverse. After further shrinking, \(K\) is therefore affine. Generic
+flatness permits a final shrinking making \(K/S\) flat.
+
+The free translation action of the flat finitely presented group \(K\) on
+\(P\) has a quotient algebraic space \(Q=P/K\) (Stacks tag~06PH). The quotient
+map \(p:P\to Q\) is an fppf \(K\)-torsor, hence affine and of finite presentation
+by descent. The map \(u\) factors through a monomorphism \(v:Q\to P'\).
+This map is locally of finite presentation, by fppf descent from \(u\) along
+\(p\), and is quasi-compact: over a quasi-compact open \(V\subset P'\), the
+quasi-compact scheme \(u^{-1}(V)\) maps surjectively to \(v^{-1}(V)\).
+Thus \(v\) is a quasi-finite separated morphism of finite presentation.
+Stacks tag~0418 shows that it is representable by schemes, so \(Q\) is a
+scheme as well.
+
+For every point \(s\in S\), the morphism \(v_s\) is a quasi-compact
+monomorphism of group schemes locally of finite type over the field
+\(\kappa(s)\). SGA~3 VI\(_B\), Corollary~1.4.2, original pp.325--326, says
+precisely that such a monomorphism is a closed immersion. In particular
+\(v_s\) is finite. Now apply SGA~3 XVI, Lemma~4.2, original pp.521--522
+(p.~19 of the opened retyped exposé): over a locally noetherian base
+of dimension at most one, a quasi-finite separated morphism between
+schemes locally of finite type, whose morphism on every fibre is finite,
+is affine. Therefore \(v\) is affine and so is \(u=v\circ p\).
+
+For clarity, the quoted lemma imposes no dimension bound on \(P'\) itself.
+Its proof passes to complete local bases and then a DVR. Zariski's Main
+Theorem splits the source over a complete local target into a finite part
+and a part missing its closed point. Fibrewise finiteness forces the latter
+part to lie in the generic fibre; that generic fibre is a principal affine
+open over the DVR. Both parts are affine over the target. This is the
+one-dimensional input that removes the earlier normality restriction.
+The statement does not assert the corresponding affineness over an
+arbitrary higher-dimensional base.
+\end{proof}
+
+\section{Picard schemes, very ample surfaces and metabelian local groups After Grothendieck, Raynaud and Suzuki}
+\label{section-picard-schemes-very-ample-surfaces-and-m-12}
+
+\begin{lemma}
+\label{lemma-cor-picard-schematic-abelian-torsor}
+For every scheme \(S\), every abelian \(S\)-scheme \(A\) in this sense, and every fppf \(A\)-torsor \(T\) represented by a scheme, the full fppf Picard functor \(\operatorname{Pic}_{T/S}\) is a separated \(S\)-scheme locally of finite presentation.
+\end{lemma}
+
+
+\begin{proof}
+The same approximation as in the theorem reduces to a noetherian
+base, since relative Picard sheaves commute with arbitrary base
+change. Write \(P_A=\operatorname{Pic}_{A/S}\) and \(B=A^\vee\).
+The Picard functor is a separated algebraic space locally of finite
+presentation [Stacks, Section~108.9, Lemmas~3--4]:
+the proper smooth morphism has geometrically integral fibres and
+its degree-zero direct image is universally the structure sheaf.
+Its open neutral subfunctor \(B\) is an abelian scheme; see,
+with the definition of abelian scheme used here,
+[LaurentSchroer, Corollary~4.6, author version pp.~14--15].
+Since \(B\) is proper over \(S\) and \(P_A\) is separated, \(B\) is also
+closed in \(P_A\).
+
+Form the quotient algebraic space \(N=P_A/B\) for the free action
+of the smooth group \(B\) Lemma \ref{bootstrap-lemma-quotient-free-action}. The map \(P_A\to N\) is a \(B_N\)-torsor.
+Local finite presentation of \(N\to S\) descends through this smooth
+surjection. The pullback of \(\Delta_{N/S}\) to \(P_A\times_S P_A\)
+is the inverse image of \(B\) under the difference map, so is closed.
+Thus \(N\) is separated over \(S\). Its geometric fibres are discrete,
+being the quotients of the geometric Picard groups by their open
+identity components. Hence \(N\to S\) is locally quasi-finite, and
+the separated locally quasi-finite algebraic-space theorem
+Proposition \ref{spaces-morphisms-proposition-locally-quasi-finite-separated-over-scheme} makes \(N\) a scheme. We do not assert
+that \(N\) is flat or that its ranks are locally constant.
+
+Regard \(Q_A=P_A\to N\) as the \(B_N\)-torsor of the universal class
+\(\delta\in N(N)\). Inversion \(\iota=[-1]^*\) acts by \(-1\) on \(B\)
+and by \(+1\) on \(N\)
+[PR, \S\S3.1--3.2, pp.~1311--1312].
+Its fixed subsheaf \(R\subset Q_A\) is a \(B[2]_N\)-torsor:
+if \(x\) is a local point of \(Q_A\) and \(d=\iota(x)-x\in B\), then
+\[\iota(x+b)-(x+b)=d-2b.\]
+The finite locally free surjection \([2]:B\to B\) therefore gives
+fixed points locally, whose differences lie in \(B[2]\).
+Consequently \(R\to N\) is finite locally free and surjective, and
+\(R\) is a scheme. It supplies a tautological section of \((Q_A)_R\),
+so \((Q_A)_R\simeq B_R\).
+
+For each affine open \(V\subset N\), the scheme \(R_V\) is affine and
+noetherian. An abelian scheme over an affine base is AF
+[RaynaudDescent, application after Corollary~3.8, p.~5-15].
+Raynaud's criterion, using \(R_V\to V\) for both covers, makes
+\((Q_A)_V\) a scheme. Hence \(Q_A\) is a scheme over \(N\).
+This proves schematicity of the component torsor; it does not
+replace that torsor by the trivial one.
+
+For a local section \(t\) of \(T\), let
+\(j_t:A\to T\) send \(a\) to \(t+a\).
+The induced identifications of \(\operatorname{Pic}_{T/S}\) with \(P_A\) identify
+the neutral parts with \(B\). Changing \(t\) acts by translation on
+\(A\), and translation fixes both \(B\) and \(N\). The quotient parameters
+therefore glue to a canonical map
+\[P_T=\operatorname{Pic}_{T/S}\longrightarrow N,\]
+which is a \(B_N\)-torsor. The universal class \(\delta\) defines
+a homomorphism
+\[\lambda_\delta:A_N\longrightarrow B_N,\qquad
+ a\longmapsto \tau_a^*L\otimes L^{-1},\]
+where \(L\) is any local representative of \(\delta\).
+The expression is independent of that representative because
+translation fixes \(B\), and is a homomorphism by the theorem of
+the square.
+
+The scheme \(U=T_N\times_N Q_A\) is a torsor under the abelian
+\(N\)-scheme \(A_N\times_N B_N\). On relative Picard classes define
+\[m:U\longrightarrow P_T,\qquad
+ (t,L)\longmapsto(j_t^{-1})^*L.\]
+There is no need to choose a universal line bundle in this formula.
+Since \(j_{t+a}^{-1}=\tau_{-a}\circ j_t^{-1}\), one has
+\[m(t+a,L+b)=m(t,L)+b-\lambda_\delta(a).\]
+Thus \(m\) is equivariant for
+\(h(a,b)=b-\lambda_\delta(a)\) and induces an isomorphism
+\(h_*U\simeq P_T\) of \(B_N\)-torsors. It is an isomorphism because,
+after choosing \(t\) and \(L\) fppf locally, it is the identity of \(B_N\).
+Theorem~[thm:schematic-abelian-pushout] now makes \(P_T\) a
+scheme. Its separatedness and local finite presentation were
+already properties of the Picard algebraic space.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-lem-projective-picard-class-torsor}
+Let \(T\) be a noetherian affine scheme and let \(C/T\) be an abelian
+scheme whose dual \(B=C^\vee\) is projective over \(T\). Put
+\(P=\operatorname{Pic}_{C/T}\), and let \(\delta\) be a section of the fppf quotient
+\(P/B\) over \(T\). Then
+\[P_\delta=P\times_{P/B,\delta}T\]
+is a projective \(T\)-scheme.
+\end{lemma}
+
+
+\begin{proof}
+The sheaf \(P_\delta\) is a \(B\)-torsor. In particular it is an
+algebraic space, smooth and proper of finite presentation over \(T\).
+No representability or local constancy assertion about the whole
+quotient \(P/B\) is needed. The Picard identities
+[PR, \S\S3.1--3.2] say that
+\(\iota=[-1]^*\) acts as \(-1\) on \(B\) and as \(+1\) on \(P/B\).
+Thus it preserves \(P_\delta\). If \(x\) is a local section of this
+torsor and \(b\) is a section of \(B\), then
+\[\iota(x+b)-(x+b)=\iota(x)-x-2b.\]
+Multiplication by \(2\) on \(B\) is finite locally free and surjective,
+including in characteristic \(2\)
+[LaurentSchroer, Corollary~4.6].
+The fixed subsheaf \(R_\delta\) is consequently a torsor under
+\(B[2]\). By descent of finite locally free affine morphisms,
+\(R_\delta\to T\) is a finite locally free surjective scheme. On
+a relative-dimension-\(g\) component its degree is \(2^{2g}\).
+
+The inclusion \(R_\delta\to P_\delta\) supplies a tautological
+section after base change, and hence an isomorphism
+\[(P_\delta)_{R_\delta}\simeq B_{R_\delta}.\]
+Only a relative Picard class is used here; a universal line bundle
+on \(C\times_TP_\delta\) is not required.
+The right side is projective over the affine scheme \(R_\delta\),
+and therefore every finite set in it has an affine neighborhood.
+Apply [RaynaudDescent, Theorem~4.2] with both the fpqc cover
+and the separate finite surjective cover equal to
+\(R_\delta\to T\). The pullback is a locally noetherian scheme
+with the required affine neighborhoods. It follows that
+\(P_\delta\) is a scheme.
+
+We can now apply the norm to schemes. Write
+\(g:(P_\delta)_{R_\delta}\to P_\delta\) for the finite locally free
+projection, and pull a \(T\)-ample invertible sheaf on \(B\) back to
+\(B_{R_\delta}\simeq(P_\delta)_{R_\delta}\). Denote the resulting
+sheaf by \(L'\). It is ample over \(T\), since \(B_{R_\delta}\to B\) is
+finite. Its norm is the invertible sheaf
+\[N_g(L')=
+ \det(g_*L')\otimes
+ \det\bigl(g_*\mathcal O_{(P_\delta)_{R_\delta}}\bigr)^{-1}.\]
+EGA II, 6.6.1, makes this sheaf ample over \(T\)
+[EGA]. Since \(P_\delta\) is proper over \(T\), it is projective.
+\end{proof}
+
+\section{Residual genus bounds and birational stabilization of Picard schemes}
+\label{section-residual-genus-bounds-and-birational-sta-13}
+
+\noindent
+Results library, Chapter 328. This chapter combines uniform genus bounds for curves above a resolved surface singularity with birational Picard results in positive characteristic. Result 328.1 bounds residual genera and differents in fixed punctured or tame surface-covering problems; 328.2 proves first coherent direct-image vanishing; and 328.3 gives stabilization on all geometrically normal modifications above one chosen model. Result 328.4 applies the stabilization statement in transcendence degree at most three. The arguments use finite-torsor purity of Marrama (2026), the Albanese–Picard duality cited as ACMV (2026), and resolution of threefolds of Cossart–Piltant (2019). The surface result continues chapter 358, while the birational assertions are developed in chapters 323 and 373. Relevant Stacks chapters are Resolution of Surfaces, Algebraic Curves, Cohomology of Schemes, Descent, and More on Algebra.
+
+\begin{theorem}[Picard stabilization above a regular model]
+\label{theorem-b-b2-regular-model-stabilization}
+Let \(k\) be a field of characteristic \(p>0\) and let \(K/k\) be a finitely generated regular extension, meaning that \(K/k\) is separably generated and \(k\) is algebraically closed in \(K\). A proper model means a proper integral \(k\)-scheme with function field identified with \(K\), and a modification means a proper birational morphism respecting that identification. Suppose that \(K/k\) has a proper regular model \(Y\). Given any proper geometrically normal model \(X_*\), there is a proper geometrically normal modification \(X_0\to X_*\) such that every proper geometrically normal modification \(W\to X_0\) induces an isomorphism
+\[\operatorname{Pic}^{\tau}_{X_0/k}\xrightarrow{\sim}\operatorname{Pic}^{\tau}_{W/k}.\]
+Here \(\operatorname{Pic}^{\tau}\) is the subgroup scheme of the Picard scheme consisting of components whose classes in the Néron--Severi group are torsion. This is stabilization on the collection of models above \(X_0\); no assertion is made that this collection is cofinal among all proper geometrically normal models of \(K/k\).
+\end{theorem}
+
+
+\begin{proof}
+Write \(P=\operatorname{Pic}^{\tau}_{Y/k}\). This is a commutative
+group scheme of finite type; it need not be proper over \(k\).
+For every permitted model \(X\to X_*\), normalize the main graph
+between \(X\) and \(Y\), obtaining \(T\to X,Y\). Statement B.1g
+identifies \(\operatorname{Pic}^{\tau}_T\) with \(P\).
+Since the proper birational map \(T\to X\) has universal direct
+image of its structure sheaf equal to \(\mathcal O_X\), pullback
+gives a closed immersion
+\[P_X:=\operatorname{Pic}^{\tau}_{X/k}
+                              \lhook\joinrel\longrightarrow P.\]
+Here \(P_X\) is proper because \(X\) is geometrically normal.
+A further normal common graph shows that the immersion is
+independent of the choice of \(T\), and that these immersions are
+compatible with domination. We henceforth regard the \(P_X\) as
+closed subgroup schemes of \(P\).
+
+Choose \(X_1\to X_*\) for which \(\dim P_{X_1}\) is maximal.
+Such a choice exists because these dimensions are nonnegative
+integers bounded by \(\dim P\). Let \(A_0\) be the largest abelian
+subvariety of \(P_{X_1}\), obtained from the stable multiplication
+image in B.2r. Since \(P_{X_1}\) is proper, its geometric reduced
+identity component is an abelian variety; multiplication by \(p\)
+is surjective on that component. The stable image therefore
+has dimension \(\dim P_{X_1}\), so \(P_{X_1}/A_0\) is finite.
+Every subsequent \(X\to X_1\) has the same largest abelian
+subvariety \(A_0\) inside \(P\): the inclusion of these abelian
+subvarieties has equal dimensions, again using properness.
+Statement B.2r shows that \(P\) has no geometric torus.
+
+We construct, after finitely many further permitted modifications,
+a closed subgroup \(H\subset P\) containing all the subsequent
+\(P_X\) and having maximal abelian subvariety exactly \(A_0\).
+Initially take \(H=P\). The largest abelian subvariety \(B\subset H\)
+exists by the stable-multiplication-image construction in B.2r.
+It contains \(A_0\). If it equals \(A_0\), the construction is finished.
+Suppose instead that \(\dim B>\dim A_0\).
+
+\smallskip\noindent\textbf{A bad divisor attached to the excessive abelian part.}\quad
+The Albanese torsor of the proper geometrically integral variety
+\(Y\) is dual to the maximal abelian subvariety of its Picard
+scheme [C\_ACMV2026, Theorem 3.2 and Remark 3.3, pp.~12--13 of the
+author manuscript]. Pushing this torsor out along
+the dual of the inclusion of \(B\) gives a torsor \(\mathcal A_B\)
+under \(B^\vee\) and a morphism \(Y\to\mathcal A_B\) whose pullback
+on \(\operatorname{Pic}^0\) is the inclusion \(B\subset P\).
+Thus there is a rational map \(X_1\dashrightarrow\mathcal A_B\).
+Using the torsor avoids any extension of the ground field to
+choose an origin.
+
+Let \(G\) be the normalization of its closed graph. This is a
+proper normal model with maps to \(X_1\) and \(\mathcal A_B\).
+If \(G\) were geometrically normal, it would be a permitted
+modification of \(X_1\) and its Picard image would contain \(B\),
+contrary to the maximality of \(\dim A_0\).
+Consequently \(G\) is not geometrically normal.
+Normality implies geometric \(S_2\) under field extensions
+Lemma \ref{algebra-lemma-tensor-fields-CM}, Lemma \ref{algebra-lemma-Sk-goes-up}. Geometric integrality
+follows from the regularity of \(K/k\). By Serre's criterion,
+there is a codimension-one point of \(G\) whose local ring fails
+geometric normality. More explicitly, the failure occurs after
+a finite algebraic extension, and a bad codimension-one point
+there lies above a codimension-one point of \(G\).
+Denote the resulting divisorial valuation of \(K\) by \(v\) and its
+residue field by \(\kappa(v)\).
+
+This valuation cannot have a divisorial centre on any permitted
+model. Otherwise the common normal graph over that model and
+\(G\) would be an isomorphism near the two codimension-one DVRs,
+identifying the bad local ring with a geometrically normal one.
+Its centre therefore has dimension at most \(n-2\), where
+\(n=\operatorname{trdeg}_k K\).
+The divisor on \(G\), on the other hand, has image of dimension
+\(n-1\) in \(X_1\times\mathcal A_B\), because normalization of
+the graph is finite over its image.
+
+Among permitted modifications of \(X_1\), choose \(X_2\) on which
+the centre \(C_2\) of \(v\) has maximal dimension. For every
+permitted \(W\to X_2\), its centre \(C_W\) maps dominantly and
+properly to \(C_2\) and has the same dimension. In particular
+\[F:=k(C_2)\ \subset\ k(C_W)\]
+is a finite extension inside the fixed residue field \(\kappa(v)\).
+We use the reduced centre in this assertion.
+
+\smallskip\noindent\textbf{Restriction to a fixed proper generic fibre.}\quad
+Take a normal proper common graph \(T\) dominating \(G,Y,X_2\).
+Let \(D\) be the normalization of the strict transform on \(T\)
+of the divisor defining \(v\). It is proper over the centre
+\(C_2\), and the generic fibre \(D_F\) is a proper normal integral
+\(F\)-scheme with function field \(\kappa(v)\).
+Pullback from \(Y\) followed by restriction defines a homomorphism
+\[P_F\longrightarrow\operatorname{Pic}_{D_F/F}.\]
+Let \(K_F\) be its closed scheme-theoretic kernel.
+
+There is a largest closed \(k\)-subgroup \(K_v\subset P\) whose
+base change to \(F\) factors through \(K_F\), with the corresponding
+factorization property on every test scheme.
+To see this directly, on an affine open \(\operatorname{Spec}R\)
+of \(P\) choose finitely many generators of the ideal of \(K_F\)
+in \(R\otimes_k F\). Expand the finitely many coefficients in
+a \(k\)-basis of \(F\) and let \(I\subset R\) be generated by their
+coefficients in \(R\). For every \(k\)-algebra \(S\), a map \(R\to S\)
+annihilates \(I\) exactly when its base change to \(F\) annihilates
+the original ideal. Thus these closed subschemes glue; the
+group law, inverse and identity restrict by this universal
+property. No Weil restriction along an infinite field
+extension is being asserted.
+
+Every \(P_W\) for a permitted \(W\to X_2\) is contained in \(K_v\).
+Indeed, take a further normal common graph over \(T\) and \(W\),
+and normalize the strict transform \(D'\) of \(D\). The morphism
+\(D'_F\to D_F\) is proper birational between normal integral
+schemes. Its direct image of the structure sheaf
+is \(\mathcal O_{D_F}\); this remains so on every parameter base
+change, since every \(F\)-scheme is flat over the field \(F\).
+Thus pullback of relative Picard sheaves
+is injective. The map \(D'_F\to W\) factors through
+\(\operatorname{Spec}k(C_W)\) at the generic fibre of \(C_2\).
+A line bundle pulled back from \(W\) is therefore, on this
+generic fibre, pulled back from this finite field extension of
+\(F\). Its relative Picard class is zero on all parameter
+schemes: a line bundle on a finite locally free algebra becomes
+trivial after the smooth surjective generator-open cover used
+in B.2m. This argument includes nonreduced parameters.
+Injectivity of pullback to \(D'_F\) proves the assertion on \(D_F\),
+and the defining property of \(K_v\) proves \(P_W\subset K_v\).
+
+The subgroup \(B\) is not contained in \(K_v\).
+Indeed the image of \(D\) in \(X_1\times\mathcal A_B\) still has
+dimension \(n-1\), whereas \(\dim C_2\le n-2\).
+The image of \(D\) in \(C_2\times\mathcal A_B\) dominates this
+first image and therefore has dimension at least \(n-1\).
+Consequently the restriction \(D_F\to(\mathcal A_B)_F\) has
+positive-dimensional image. After an algebraic closure of
+\(F\), at least one reduced irreducible component has a
+nonconstant map to the torsor, and so does its normalization.
+It is a proper geometrically integral variety. The Albanese
+universal property and Picard duality show that a nonconstant
+map from it to an abelian torsor has nonzero pullback on
+\(\operatorname{Pic}^0\). Since this pullback is the restriction
+of \(B\to P_F\), we obtain \(B\not\subset K_v\).
+
+Replace \(H\) by \(H\cap K_v\) and the current model by \(X_2\).
+At the next step we relabel this current model as \(X_1\);
+the subgroup \(A_0\) stays fixed throughout the construction.
+All later Picard images lie in the new \(H\). Its largest
+abelian subvariety is contained in the proper closed subgroup
+\(B\cap K_v\) of \(B\), and hence has strictly smaller dimension.
+It still contains \(A_0\). Repeating this construction can take
+at most \(\dim B-\dim A_0\) steps. We therefore reach a permitted
+model \(X_3\) and a fixed closed subgroup \(H\subset P\) such that
+all \(P_W\), for \(W\to X_3\), lie in \(H\) and its largest abelian
+subvariety is \(A_0\).
+
+\smallskip\noindent\textbf{The remaining finite quotient has a uniform order bound.}\quad
+By B.2r there is an integer \(N>0\) with \([N]H\subset A_0\).
+For every later \(W\), the quotient \(P_W/A_0\) is finite, and
+the map \(P_W[N]\to P_W/A_0\) is fppf-surjective.
+For an explicit verification, if \(x\) is a local section of
+\(P_W\), then \(Nx\in A_0\); fppf locally we can choose
+\(a\in A_0\) with \(Na=Nx\), since multiplication by \(N\) on an
+abelian variety is faithfully flat. The section \(x-a\) belongs
+to \(P_W[N]\) and represents the same quotient class.
+
+After one algebraically closed extension, every such \(P_W\)
+embeds compatibly into a fixed \(g\)-dimensional Jacobian \(J\) by
+B.2d. To apply that statement, one may use normal graphs over
+one fixed projective model after algebraic closure; no
+geometrically normal common refinement over \(k\) is needed.
+We obtain
+\[|P_W/A_0|\le |P_W[N]|\le |J[N]|=N^{2g}.\]
+Choose \(X_0\to X_3\) for which the finite order \(|P_{X_0}/A_0|\)
+is maximal. Every later closed immersion
+\(P_{X_0}\hookrightarrow P_W\) induces a closed immersion of
+finite quotients of the same order, hence an isomorphism.
+It follows that \(P_{X_0}\to P_W\) itself is an isomorphism.
+This proves the theorem without a filteredness assumption.
+\end{proof}
+
+\begin{lemma}[Picard stabilization in dimension at most three]
+\label{lemma-corollary-0de9e378}
+Let \(k\) be any field of characteristic \(p>0\), and let \(K/k\) be a finitely generated field extension with \(\operatorname{trdeg}_kK\leq3\). Suppose that there is a proper geometrically normal integral \(k\)-scheme with function field \(K\). For every such model \(X_*\) there is a proper geometrically normal modification \(X_0\to X_*\) such that every proper geometrically normal modification \(W\to X_0\) induces an isomorphism
+\[\operatorname{Pic}^{\tau}_{X_0/k}\xrightarrow{\sim}\operatorname{Pic}^{\tau}_{W/k}.\]
+A modification is a proper birational morphism respecting the identification of function fields, and \(\operatorname{Pic}^{\tau}\) denotes the union of Picard-scheme components with torsion Néron--Severi class. This assertion concerns the models above \(X_0\) and does not assert cofinality in the entire model category.
+\end{lemma}
+
+
+\begin{proof}
+For a geometrically integral function field in dimension at most
+three, a proper regular birational model exists by
+[CossartPiltant2019B, Theorem 1.1, pp.~3--4 of the author manuscript].
+The hypotheses of that theorem include finite-type schemes over
+arbitrary fields: they are excellent, and the asserted resolution
+is proper and birational.
+If \(K\) has nontrivial algebraic constants \(k_0/k\), geometric
+normality of a permitted model implies that \(k_0/k\) is finite
+separable. We apply the result over \(k_0\), where \(K/k_0\) is
+regular, and descend the resulting Picard isomorphisms through
+\(\operatorname{Res}_{k_0/k}\), as in B.2o.
+\end{proof}
+
+\bibliography{pic-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

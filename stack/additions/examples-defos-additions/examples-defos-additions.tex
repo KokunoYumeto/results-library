@@ -1,0 +1,2507 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Deformation Problems}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{examples-defos-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 24 of them, from 7 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 57}
+\label{section-from-grothendieck-s-manuscripts-montpell-1}
+
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Picard tangent kernels and an incompatible alpha-p configuration]
+\label{proposition-h0a2-1-110}
+The tangent kernel is H1(X,O\_X(-Y)) when constants restrict isomorphically. Cotner--Zavyalov Example 3.3.6 does not state a smooth or very ample divisor; the additional hypotheses in Example 3.4.6(ii) have no realization with its asserted noninjective alpha\_p restriction.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/097.8 and 57/099–100; modern comparison (stated; 2026-11-26; explicit version, consequence, or audit in this run). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+A hypothesis audit of a modern example, kept distinct from the historical point-group questions.
+
+The sequence \(0\to\mathcal O_X(-Y)\to\mathcal O_X\to\mathcal O_Y\to0\) and equality of constants identify \(H^1(\mathcal O_X(-Y))\) with the kernel of \(H^1(\mathcal O_X)\to H^1(\mathcal O_Y)\). Transition functions \(1+\epsilon a_{ij}\) identify these latter spaces with Picard tangent spaces, proving the asserted map. For a smooth scheme over a perfect field, the sheaf sequence \(0\to\mathcal O^p\to\mathcal O\xrightarrow{d}B^1\to0\) identifies the fppf \(\alpha_p\) torsor group with \(H^0(B^1)\), with the constant-field term treated by the same Frobenius sequence. The natural map \(H^1_{\rm fppf}(\alpha_p)\to H^0(\Omega^1)\) is therefore injective; locally it sends \(z^p=a\) to \(da\). Restriction commutes with it. An injective map on global one-forms consequently forces injectivity on \(H^1(\alpha_p)\). Example~3.3.6 supplies noninjectivity; Example~3.4.6(ii) adds smoothness and an isomorphism on global one-forms, contradicting the displayed natural injections. This is the exact incompatibility checked earlier as E:RESEARCH\_SA14\_SA19:a:cz-vacuity. It refutes use of that configuration as an example; it does not infer a point-kernel from a tangent vector. Indeed \(\alpha_p(k)=\{0\}\), whereas \(\epsilon\in\alpha_p(k[\epsilon]/\epsilon^2)\) is nonzero. These evaluation maps explicitly describe what the tangent computation detects.
+
+Cotner--Zavyalov 2024 Examples 3.3.6 and 3.4.6, opened in the published full text; SA14 A-CZ346ii supplies the earlier audit.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\section{Hecke comparisons, strict Selmer groups and the even K-groups of the integers}
+\label{section-hecke-comparisons-strict-selmer-groups-a-2}
+
+\noindent
+Results library, Chapter 122. This chapter extends the Hecke comparisons of Chapters 114 and 121 to higher weights and studies what a residual Eisenstein system can detect about a strict Selmer group. Results 122.12 (KT-E.3) and 122.16 (KT-S.6) give the endoscopic, symmetric-square and remaining factors. Under the stated arithmetic comparison the computations yield vanishing in further degrees, while (SP.13) exhibits residual congruences even when the primary K-group vanishes. The arguments use Rogawski (1990), Sun (2000), and the Vandiver checks of Hart, Harvey and Ong (2017). The closing results compare point sections and real multiplication on genus-two curves with the constructions elsewhere in this area. The algebraic comparisons extend results in the Stacks Project chapters Commutative Algebra, Deformation Problems and Fundamental Groups of Schemes. Its final geometric examples also use Fields, Brauer Groups, Étale Cohomology and Picard Schemes of Curves.
+
+\begin{lemma}[Opposite signs of the two lower-root directions]
+\label{lemma-kt-host-tangent-sign}
+\emph{In its source, before it:} Matrix units in this section use indices \(1,2,3\); the Lean files use \(0,1,2\).
+
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). Here \(r_0\) is the source's diagonal base lift and \(I_t\) is the ideal specifying its distinguished local deformation component. The local coefficient valuation ring is \(O\). The weight \(-1\) space for the adjoint action of \(r_0\) splits as
+\[\langle E_{21},E_{32}\rangle
+  =\langle E_{21}-E_{32}\rangle
+       \oplus\langle E_{21}+E_{32}\rangle,
+                                                               \qquad(\text{HS.2})\]
+with global characters \(\Psi^{-1}\) and \(\eta\Psi^{-1}\),
+respectively. The rational strict Selmer injection used by
+\texttt{ShaInjGen} takes its values in the first line. The lower
+root of the normalized principal adjoint embedding takes its values
+in the second line.
+\end{lemma}
+
+
+\begin{proof}
+The differential of the involution is
+\(\theta_{\rm Lie}(X)=-JX^tJ\), so it interchanges
+\(E_{21}\) and \(-E_{32}\). Conjugation by
+\(\operatorname{diag}(z,1,z^{-1})\) multiplies both matrix units
+by \(z^{-1}\). This proves the two characters in (HS.2).
+In particular complex conjugation acts by \(+1\) and \(-1\) on
+the two lines, because \(\Psi(c)=1\) and \(\eta(c)=-1\).
+
+The literal definition \texttt{shaInj\_mat} is
+\(t\mapsto t(E_{21}-E_{32})\); the following theorem
+\texttt{shaInj\_ad} proves its equivariance with character
+\(\Psi^{-1}\) for every global group element.
+For the second assertion, use the ordered basis
+\[E=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ F=\begin{pmatrix}0&0\\1&0\end{pmatrix}\]
+of \(\mathfrak{sl}_2\) and replace \(H\) by \(sH\), where
+\(s^2=-1/2\). Then
+\[\operatorname{ad}(F)=-s^{-1}E_{21}+2sE_{32}
+                  =-s^{-1}(E_{21}+E_{32}).                    \qquad(\text{HS.3})\]
+The preserved trace form in this basis is
+\[K=\begin{pmatrix}0&0&1\\0&-1&0\\1&0&0\end{pmatrix}.
+                                                               \qquad(\text{HS.4})\]
+The construction below identifies this basis with the involution
+in (HS.1), proving the asserted normalization.
+\end{proof}
+
+\begin{lemma}[Ordinary lifts on the distinguished local component]
+\label{lemma-kt-ordinary-on-base-component}
+\emph{In its source, before it:} Matrix units in this section use indices \(1,2,3\); the Lean files use \(0,1,2\).
+
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). Here \(r_0\) is the source's diagonal base lift and \(I_t\) is the ideal specifying its distinguished local deformation component. The local coefficient valuation ring is \(O\). Let \(O\) be the ring of integers of any finite extension of
+\(\mathbf Q_\ell\),
+and let \(D_{\rm loc}\) be the source's local data with unramified
+\(\eta\), trivial \(\tau\), and \(\Psi|_I=\varepsilon_\ell^e\).
+Let \(U\) be its unrestricted framed universal ring. Assume the
+carried local component theorem
+\[\mathrm{primesAt0}(D_{\rm loc},U)=\{I_t\}.                  \qquad(\text{HS.5})\]
+Let \(A\) be a complete Noetherian local \(O\)-algebra with the same
+residue field. Suppose an integral lift of \(r_0\bmod\mathfrak m_O\)
+to \(GG_3(A)\) is conjugate, by a matrix congruent to the identity,
+to a lift valued in \(B\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \{\pm1\}\), where \(B\) is the standard
+upper Borel, and its diagonal character on inertia is exactly
+\(\operatorname{diag}(\varepsilon_\ell^e,1,
+\varepsilon_\ell^{-e})\). Then its map \(U.R\to A\) kills \(I_t\).
+This holds whether the quadratic local extension is split or
+unramified quadratic.
+\end{lemma}
+
+
+\begin{proof}
+\smallskip\noindent\textbf{A smooth integral family with the prescribed inertia.}\quad\ignorespaces
+First consider the framed functor of lifts valued in
+\(B\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \{\pm1\}\), with the projection \(\eta\) fixed and the
+specified torus character on inertia fixed. It is prorepresented
+by a complete Noetherian local \(O\)-algebra: this is the usual
+framed lifting construction, imposing the Borel and inertial
+matrix equations. Its finite tangent space follows from local
+Galois cohomological finiteness. The unipotent radical \(N\),
+its Lie algebra \(\mathfrak n\), the Borel Lie algebra
+\(\mathfrak b\), and \(\mathfrak t=\mathfrak b/\mathfrak n\)
+are all stable under \(\theta\).
+
+Here is the full lifting argument, including the unramified
+quadratic case. For a small surjection \(A'\to A\) with kernel
+\(J\), the obstruction to lifting a homomorphism with fixed
+projection \(\eta\) is the usual two-cocycle in
+\(H^2(G_{\mathbf Q_\ell},\mathfrak b_{\bar r_0})\otimes J\).
+The fixed outer action merely makes this the indicated twisted
+adjoint module; it does not introduce an additional Frobenius
+descent condition. On inertia the composition factors of
+\(\mathfrak b\) have characters
+\[1,\quad\bar\varepsilon_\ell^e,
+                         \quad\bar\varepsilon_\ell^{2e}.
+                                                               \qquad(\text{HS.6})\]
+Every exponent is even. The Tate dual of each factor has an
+odd exponent, which is nonzero modulo the even number
+\(\ell-1\). Local Tate duality therefore gives
+\[H^2(G_{\mathbf Q_\ell},\mathfrak b_{\bar r_0})
+   =H^2(G_{\mathbf Q_\ell},\mathfrak n_{\bar r_0})=0.
+                                                               \qquad(\text{HS.7})\]
+This proves that a Borel lift exists over \(A'\). Its torus
+restriction may differ from the required inertia character by
+an element of \(H^1(I,\mathfrak t)^{G/I}\otimes J\).
+The correction map
+\[H^1(G,\mathfrak b)\longrightarrow
+ H^1(G,\mathfrak t)\longrightarrow
+ H^1(I,\mathfrak t)^{G/I}                                  \qquad(\text{HS.8})\]
+is surjective: the first arrow is surjective by (HS.7), and
+the second by \(\operatorname{cd}_\ell(G/I)=1\).
+Changing the lift by a one-cocycle consequently corrects its
+inertia without changing the given reduction. Here inertia acts
+trivially on \(\mathfrak t\), so equality of its cohomology classes
+is equality of the actual torus correction cocycles; there is
+no unaccounted inertia coboundary. Thus the functor
+is formally smooth and its representing ring \(R_B\) is a power
+series ring over \(O\), in particular a domain. No unramifiedness
+of the coefficient DVR is used: (HS.6)--(HS.8) are statements
+over its finite residue field, and formal smoothness is relative
+to the given \(O\).
+
+For split \(\eta\) this is precisely the lifting argument in
+Patrikis, \emph{Deformations of Galois representations and
+exceptional monodromy}, \S{}4.1, Proposition~4.4, preprint
+pp.~12--13. Its hypotheses {(REG)} and
+{(REG*)} hold here: the negative-root inertia
+characters are \(\bar\varepsilon_\ell^{-e}\) and
+\(\bar\varepsilon_\ell^{-2e}\), nontrivial by
+\((\ell-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\), and their cyclotomic twists have odd
+nonzero exponents. The preceding obstruction calculation
+provides the necessary adaptation for nonsplit unramified
+\(\eta\) directly. In particular we have not substituted a
+naive fixed-point condition for descent of a homomorphism.
+
+Adjoin nine formal variables to \(R_B\) and conjugate its
+universal lift by the matrix \(1+(X_{ij})\). The resulting
+domain \(R'=R_B[[X_{ij}]]\) is a family containing every
+congruently conjugate lift in the lemma. It also contains
+the exact base representation \(r_0\).
+
+\smallskip\noindent\textbf{The saturation and the chosen component.}\quad\ignorespaces
+Recall the literal definitions in the source:
+\(I_Y=(I_{\rm ord}:\delta^\infty)\),
+\(I_{\rm cr}=\sqrt{I_Y}\), and \(I_t\) is the intersection of
+the minimal primes of \(I_{\rm cr}\) lying under the base-point
+kernel. Here \(I_{\rm ord}\) is generated by the prescribed
+inertia characteristic polynomials and the entries of
+\[(r(s_0)-\Psi(s_0))
+ (r(s_1)-1)
+ (r(s_2)-\Psi(s_2)^{-1}),\qquad s_i\in I.                   \qquad(\text{HS.9})\]
+Every expression in (HS.9) vanishes on an upper triangular
+lift in the indicated order: the rightmost factor maps the
+three-dimensional space to the second flag step, the next
+maps that step to the first, and the leftmost kills the first.
+The characteristic polynomial equations also vanish. These
+statements are preserved under conjugation, so the map
+\(\phi:U.R\to R'\) kills \(I_{\rm ord}\).
+
+The image of the saturation element \(\delta\) in \(R'\) is
+nonzero. To check this without assuming it is nonzero at
+the base, specialize to the diagonal family
+\(r_0(\eta,\Psi u_T)\), where \(u_T\) is unramified and sends
+a chosen Frobenius to \(1+T\). If the source's chosen
+\(\mathrm{fr}\) has Frobenius exponent \(m\geq1\), put
+\(y=\Psi(\mathrm{fr})(1+T)^m\) and
+\(v=\varepsilon_\ell(\mathrm{fr})\). Writing \(c_i\) for the
+source's nonzero products of distinct inertia eigenvalue
+differences, direct substitution gives
+\[\delta=\ell\,c_0c_1^2c_2\,y^{-1}(y-v)^2\ne0
+                                  \quad\text{in }O[[T]].     \qquad(\text{HS.10})\]
+The \(c_i\) are nonzero because the chosen inertia element has
+cyclotomic character of infinite order. The function \(y\) is
+nonconstant and the coefficient ring has characteristic zero.
+Formula (HS.10) is also the computation used in the archived
+\texttt{del\_unr\_twist} proof. Since \(R'\) is a domain,
+\(\phi\) kills \(I_Y\) and hence \(I_{\rm cr}\).
+
+Set \(P=\ker\phi\). It is prime. The base specialization
+\(R'\to O\) shows \(P\subseteq\ker x_0\), where \(x_0\) is the
+unique framed base-point map. Choose a minimal prime \(Q\) of
+\(I_{\rm cr}\) contained in \(P\). Such a prime exists since
+\(U.R\) is Noetherian. Then \(Q\subseteq\ker x_0\), so \(Q\)
+belongs to \texttt{primesAt0}. By (HS.5), \(Q=I_t\).
+Thus \(I_t\subseteq P\). Specializing the family to the lift
+in the lemma proves the assertion.
+\end{proof}
+
+\begin{lemma}[The integral ordinary local component]
+\label{lemma-kt-ordinary-integral-component}
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). Here \(r_0\) is the source's diagonal base lift and \(I_t\) is the ideal specifying its distinguished local deformation component. The local coefficient valuation ring is \(O\). Under the hypotheses above and the carried local component
+theorem, the source's local quotient \(U.R/I_t\) represents the
+framed ordinary functor with prescribed ordered inertial
+characters \((\varepsilon_\ell^e,1,\varepsilon_\ell^{-e})\).
+It is a power series ring in twelve variables over \(O\).
+Consequently \(I_t\) is stable under \(\kappa\).
+\end{lemma}
+
+
+\begin{proof}
+The proof of KT-ORDINARY-ON-BASE-COMPONENT already establishes
+formal smoothness of the fixed-inertia Borel lifting functor,
+including unramified nonsplit \(\eta\). Its relative tangent
+dimension is nine, as follows. The twisted adjoint Borel Lie
+algebra \(\mathfrak b\) has dimension six and \(H^2(G,\mathfrak b)=0\).
+Local Euler characteristic over \(G=G_{\mathbf Q_\ell}\) gives
+\(h^1(\mathfrak b)-h^0(\mathfrak b)=6\). Therefore the framed
+cocycle space \(Z^1(G,\mathfrak b)\) has dimension twelve.
+The map to \(H^1(I,\mathfrak t)^{G/I}\) is onto by the proof of
+(HS.8). Since \(\dim\mathfrak t=3\), \(H^2(G,\mathfrak t)=0\),
+and \(\dim H^1(G/I,\mathfrak t)=h^0(\mathfrak t)\), the latter
+space has dimension three. Prescribing inertia leaves nine
+parameters. In the nonsplit case \(h^0(\mathfrak t)=1\), whereas
+in the split case it is three; the cancellation just used works
+in both cases. Thus \(R_B\simeq O[[z_1,\ldots,z_9]]\).
+
+Choose an inertia element \(\tau\) for which the three residual
+eigenvalues \(\bar\Psi(\tau),1,\bar\Psi(\tau)^{-1}\) are distinct;
+the stated GD condition ensures such an element. The
+characteristic polynomial of the unrestricted universal
+matrix \(r(\tau)\) has three simple residual roots. Hensel
+factorization in the unrestricted complete local ring itself
+therefore gives three ordered roots and their spectral
+idempotents. The resulting ordered eigenflag lies in the big
+cell around the standard flag. For an ordinary lift it is the
+unique invariant flag in that neighborhood: an invariant flag
+is stable under \(r(\tau)\) and its residual ordering specifies
+which spectral lines it contains.
+
+The big cell is uniquely parametrized by a lower unipotent
+matrix congruent to one, with three coordinates. Consequently
+every framed ordinary lift is uniquely a conjugate of a Borel
+lift by such a matrix. This gives a representing ring
+\[R_{\rm ord}=R_B[[z_{10},z_{11},z_{12}]].        \qquad(\text{KP.7})\]
+It also shows that this is a closed subfunctor of the
+unrestricted framed functor. Indeed use its canonical Hensel
+eigenflag, require every \(r(g)\) to preserve it, and require the
+three diagonal inertia characters to have the prescribed
+values. These are closed matrix equations in the universal
+ring. For the sign \(-1\) action, preservation means preservation
+under the semidirect action on flags; conjugation into
+\(B\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \{\pm1\}\) is the same condition because \(\theta\)
+preserves the upper Borel. Thus \(U.R\to R_{\rm ord}\) is
+surjective, with prime kernel \(P\).
+
+KT-ORDINARY-ON-BASE-COMPONENT gives \(I_t\subset P\). The carried
+theorem \texttt{component\_basic} states that \(I_t\) is prime and
+\(\dim U.R/I_t=13\); see
+\texttt{OrdinaryComponentUniquePrimeDimThirteenNearBase.lean:11-\/-35}.
+Equation (KP.7) gives \(\dim U.R/P=13\). A strict inclusion of
+these primes would append one more prime to a chain of length
+thirteen in \(U.R/P\), a contradiction. Hence \(P=I_t\).
+
+Finally \(\kappa\) preserves \(B\), reverses and inverts its three
+diagonal characters, and therefore preserves their prescribed
+ordered list. It carries a congruent conjugating matrix to
+another such matrix. It thus preserves the represented
+ordinary functor, proving the asserted stability of \(I_t\).
+\end{proof}
+
+\begin{lemma}[An involution of the marked global deformation ring]
+\label{lemma-kt-equivariant-marked-slice}
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). The actual source ring
+\[S=\operatorname{Univ}\bigl(\operatorname{NormCond}(c,g_1)
+                        (\operatorname{BoxCond}(\mathrm{Kill},I_t))\bigr)\]
+admits an \(O\)-algebra involution \(\kappa_S\), commuting with the
+source torus action and fixing its base augmentation. On
+unmarked representations it is (KP.6); on the marked slice it
+is this operation followed by a functorial normalization.
+The ordinary adjoint points constructed above admit
+\(\kappa_S\)-fixed representatives. On the rational strict
+Selmer dual-number directions, \(\kappa_S\) acts by \(-1\).
+\end{lemma}
+
+
+\begin{proof}
+The local lemma, \(\kappa(r_0)=r_0\), and \(\kappa(1)=1\) show that
+the unnormalized box conditions are stable. Congruent
+conjugation preserves them by the source's local conjugacy
+theorem and the definition of the killed subgroup.
+
+It remains to treat the actual marking, rather than assume
+that its linearization suffices. Work first with
+\(r(c).\mathrm{mat}=1\), as in the source's normalized functor,
+and set \(M=r(g_1).\mathrm{mat}\). Since \(\eta(g_1)=1\), the two
+remaining marking equations are
+\[Z_1(M)=M_{12}-M_{23}=0,\qquad
+ Z_2(M)=M_{21}-M_{32}=0.                                    \qquad(\text{KP.8})\]
+This is the literal marking after
+\texttt{MatGstar} and \texttt{NormEx.anti\_shape}; indices here
+are one-based. Define genuinely odd functions
+\[F_i(M)=\frac{Z_i(M)-Z_i(\kappa M)}2.              \qquad(\text{KP.9})\]
+They have torus weights \(1\) and \(-1\) and satisfy
+\(F_i(\kappa M)=-F_i(M)\).
+
+Put \(X=E_{12}-E_{23}\), \(Y=E_{21}-E_{32}\), and use the Cayley
+cross-section
+\[W=xX+yY,\qquad
+ H(x,y)=(1-W/2)^{-1}(1+W/2),\qquad x,y\in\mathfrak m_R.
+                                                                  \qquad(\text{KP.10})\]
+Both \(X\) and \(Y\) lie in \(\mathfrak{so}(J)\).
+Consequently \(H J H^t=J\), so conjugation by \(H\) preserves
+\(r(c).\mathrm{mat}=1\). The cross-section has the identities
+\[\begin{split}
+ H(x,y)^{-1}&=H(-x,-y),\\
+ \kappa H(x,y)&=H(-x,-y),\\
+ T(t)H(x,y)T(t)^{-1}&=H(tx,t^{-1}y).
+ \end{split}                                                    \qquad(\text{KP.11})\]
+The first identity, in particular, stays within the same
+cross-section; an arbitrary ordered product of root groups
+would not have this property.
+
+At \(M_0=\operatorname{diag}(q,1,q^{-1})\), the Jacobian in
+\((x,y)\) of either pair
+\(Z_i(HMH^{-1})\) or \(F_i(HMH^{-1})\) is
+\[\begin{pmatrix}q^{-1}-q&0\\0&q-q^{-1}\end{pmatrix}.
+                                                                  \qquad(\text{KP.12})\]
+For \(Z\) this follows by differentiating \([xX+yY,M_0]\).
+For \(F\) the same derivative follows because these gauge
+directions are \(\kappa\)-odd and \(M_0\) is fixed. The residual
+value \(q=\bar\Psi(g_1)\) satisfies \(q^2-1\in k(O)^\times\)
+by \texttt{D.Marked(g1)}. Thus the formal implicit function
+theorem gives a unique \((x,y)\in\mathfrak m_R^2\) making either
+pair of marking functions zero. Equivalently one may solve
+successively modulo every power of \(\mathfrak m_R\) using the
+unit Jacobian, and take the unique limit. This also proves
+functoriality in every complete coefficient algebra.
+
+Let \(N_F\) send the old \(Z\)-slice to the new \(F\)-slice using
+this gauge, and let \(N_Z\) send the new slice to the old.
+They are mutual inverses: if \(r'=H\cdot r\), then
+\(H^{-1}=H(-x,-y)\) is a gauge in the same cross-section taking
+\(r'\) back to its required old marking; uniqueness forces it
+to be the inverse normalization. The same argument applies
+in the other direction. Formula (KP.11) and uniqueness show
+that \(N_F\) is torus-equivariant, and that the \(F\)-normalization
+on the \(c\)-normalized functor is \(\kappa\)-equivariant.
+Transport the genuine involution of the \(F\)-slice through
+\(N_Z\circ\kappa\circ N_F\). This proves the functorial
+involution on the old slice, and representability gives
+\(\kappa_S\). The base lift needs no gauge, so its augmentation
+is fixed.
+
+The original global adjoint lift in (HS.14) is literally fixed by
+(KP.6): its matrices are \(A(g)D^{j(g)}\), where \(A(g)\)
+preserves \(K\), and both \(A(g)\) and \(D\) are fixed by \(\kappa\).
+Its matrix at \(c\) is already one. The local conjugation in
+(HS.15) was used to verify its ordinary local property;
+we do not replace the global representative by that locally
+conjugated one. The original lift is therefore on the
+\(F\)-slice. Applying \(N_Z\) gives a \(\kappa_S\)-fixed point on
+the actual old slice, with all the host conditions unchanged.
+
+Finally the source's rational strict Selmer cocycles have
+the literal shape \(\gamma(g)=t(g)(E_{21}-E_{32})\) and satisfy
+\(t(c)=t(g_1)=0\); see
+\texttt{ShaInjGen.lean:101-\/-129,153-\/-187,216-\/-288}.
+The differential of \(\kappa\) is \(X\mapsto-KX^tK\), which sends
+\(E_{21}-E_{32}\) to its negative. The corresponding
+dual-number lift has \(M=M_0\) exactly, so both marking gauges
+are one. The transported involution therefore sends its
+derivation to its negative, as claimed.
+\end{proof}
+
+\begin{theorem}[Odd conormal minors and strict Selmer length]
+\label{theorem-kt-odd-conormal-gate}
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). For the normalized marked global deformation ring \(S\) with involution \(\kappa_S\) and diagonal augmentation \(x_0:S\to O\), put \(J_0=\ker x_0\). Write \(C^-_{-1}\) for the minus-eigenspace of torus weight \(-1\) in \(J_0/J_0^2\). For every \(0\ne b\in O\), the rational strict Selmer torsion
+chunk \(\mathcal X[b]\) used in \texttt{sha\_inj} injects into
+\[\operatorname{Hom}_O(C^-_{-1},O/(b)).         \qquad(\text{KP.14})\]
+Here \(\mathcal X\) is exactly the rational strict Selmer module
+for the character \((\Psi)^{-1}\) in the source's convention.
+In particular, if \(C^-_{-1}\) has finite length, then
+\[\operatorname{length}_O\mathcal X
+                   \leq\operatorname{length}_O C^-_{-1}.    \qquad(\text{KP.15})\]
+Choose a finite torus- and involution-equivariant presentation
+of \(S\) over \(O\). Let \(u_1,\ldots,u_n\) be its odd variables of
+weight \(-1\), and let \(f_1,\ldots,f_m\) be its odd defining
+equations of weight \(-1\). Write
+\[f_j=\sum_{i=1}^n b_{ij}u_i+\text{terms of degree at least two},
+       \qquad B_-=(b_{ij})\in M_{n\times m}(O).              \qquad(\text{KP.16})\]
+Then \(C^-_{-1}=\operatorname{coker} B_-\). If \(\Delta\) is any
+nonzero \(n\)-rowed minor, then
+\[\operatorname{length}_O\mathcal X
+                  \leq\operatorname{length}_O C^-_{-1}
+                  \leq v_O(\Delta).                         \qquad(\text{KP.17})\]
+A unit maximal minor therefore proves vanishing. If the
+matrix has full rank, the best bound in (KP.17) is exactly
+the valuation of its maximal-minor ideal. For \(n=0\) the
+empty minor is one and the module is zero.
+\end{theorem}
+
+
+\begin{proof}
+The explicit proof of \texttt{ShaInjGen} gives an injective
+map from \(\mathcal X[b]\) to the normalized cocycles just used.
+Although the abstract \texttt{sha\_inj} statement permits an
+annihilator \(a\), its proof takes \(a=b\); see
+\texttt{ShaInj.lean:29-\/-38}. The construction
+\texttt{ModelLower.main\_der} gives, before passing to the
+ambient model, a derivation
+\(D:S\to O/(b)\) at \(x_0\) with
+\[D\bigl(r(g)_{ij}\bigr)=\Psi(g)^{\mathrm{wt}_1(j)}\gamma(g)_{ij}.
+                                                                  \qquad(\text{KP.18})\]
+The unit factor in (KP.18) and the injectivity of the cocycle
+map make the map to derivations injective. Equivalently, two
+derivations agreeing on all universal matrix entries agree
+by uniqueness of the representing dual-number lift. Each
+derivation factors through \(J_0/J_0^2\). The cocycle has only
+weight \(-1\), so torus-equivariance, or (KP.18) applied to
+torus conjugates, makes it zero on every other weight.
+KT-EQUIVARIANT-MARKED-SLICE gives \(D\circ\kappa_S=-D\).
+Since two is a unit, it is zero on the even summand. This
+proves (KP.14). The construction is additive; no unproved
+compatibility with the saturated ambient quotient is used.
+
+For a finite-length \(O\)-module \(C\), the elementary divisor
+decomposition shows
+\[\operatorname{length}_O\operatorname{Hom}_O(C,O/(b))
+\leq\operatorname{length}_O C.\]
+The finite residue field
+converts the injection into the same length inequality for
+each torsion chunk, even if only its additive injectivity is
+used. The source's \(\mathcal X\) is torsion, as in
+\texttt{VlenLe.lean:13-\/-42}; taking the increasing union of
+its bounded torsion chunks proves (KP.15).
+
+For completeness, an equivariant finite presentation is
+obtained by choosing weight and involution eigenvectors in
+\(J_0/(J_0^2+\mathfrak m_OJ_0)\), lifting them to \(J_0\), and
+using the corresponding power series variables. The torus
+is diagonalizable and two is invertible, so the lifts can be
+projected to the specified weight and sign. The resulting
+map from a finite power series ring is onto by complete
+Nakayama. Its ideal is closed and finitely generated;
+apply the same weight/sign projections and Nakayama to
+choose finitely many homogeneous eigen-equations. The
+formal torus action here is the one induced by the entry
+weights; the Cayley change of slice is equivariant for it.
+
+Modulo the square of the augmentation ideal, an equation
+can affect the odd weight \(-1\) variables only if it has that
+same weight and sign. Thus (KP.16) is exactly a presentation
+of (KP.13). Selecting a nonzero maximal minor gives a
+square full-rank relation submatrix; its cokernel surjects
+onto \(\operatorname{coker}B_-\). Smith normal form proves
+the bound by \(v_O(\Delta)\) and the equality for the
+maximal-minor ideal.
+\end{proof}
+
+\begin{theorem}[The odd conormal dual of the strict Selmer group]
+\label{theorem-kt-odd-conormal-selmer-equivalence}
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). For the normalized marked global deformation ring \(S\) with involution \(\kappa_S\) and diagonal augmentation \(x_0:S\to O\), put \(J_0=\ker x_0\). Write \(C^-_{-1}\) for the minus-eigenspace of torus weight \(-1\) in \(J_0/J_0^2\). Put
+\[C=\bigl(\ker(x_0:S\to O)/(\ker x_0)^2\bigr)_{-1}^{\kappa_S=-1}.
+                                                                  \qquad(\text{KE.2})\]
+For every \(0\ne b\in O\) there is an isomorphism
+\[\operatorname{Hom}_O(C,O/(b))\simeq\mathcal X[b].    \qquad(\text{KE.3})\]
+Use \(O/(b)\simeq(K_O/O)[b]\), \(u\mapsto u/b\), to specify
+the coefficient identification. The isomorphisms are
+compatible with the usual inclusions of torsion chunks;
+in particular
+\[\mathcal X\simeq\operatorname{Hom}_O(C,K_O/O).
+                                                                  \qquad(\text{KE.4})\]
+Thus \(C=0\) if and only if \(\mathcal X=0\). Under the
+established finiteness of \(\mathcal X\) in the carried
+source chain, \(C\) has finite length and
+\[\operatorname{length}_O C
+                       =\operatorname{length}_O\mathcal X. \qquad(\text{KE.5})\]
+Consequently the unit-minor criterion of
+KT-ODD-CONORMAL-GATE is equivalent to the original strict
+Selmer vanishing problem. Without an independently
+evaluated minor or a new arithmetic comparison, it does
+not constitute a stricter arithmetic gate or the removal
+of an automorphic branch.
+\end{theorem}
+
+
+\begin{proof}
+Write \(M=(K_O/O)(\alpha)\) and \(A_b=(O/(b))(\alpha)\).
+We give both directions, including the coefficient and
+local-condition checks.
+
+\smallskip\noindent\textbf{Global coefficient identification and normalization.}\quad\ignorespaces
+The marked element \(g_1\) satisfies
+\(\Psi(g_1)^2-1\in O^\times\). Therefore
+\(\alpha(g_1)-1\in O^\times\), so \(M^{G_{\mathbf Q}}=0\).
+The exact sequence
+\[0\longrightarrow A_b\longrightarrow M
+         \xrightarrow{\ b\ }M\longrightarrow0              \qquad(\text{KE.6})\]
+gives
+\(H^1(G_{\mathbf Q},A_b)\simeq H^1(G_{\mathbf Q},M)[b]\).
+Every class on the left has a unique cocycle representative
+\(t\) with \(t(g_1)=0\): subtract its uniquely determined
+coboundary using the unit \(\alpha(g_1)-1\). This is the
+normalization performed in
+\texttt{ShaInjGen.shaInj\_norm:33-\/-99}. Also \(t(c)=0\),
+because \(c^2=1\), \(\alpha(c)=1\), and two is invertible.
+
+\smallskip\noindent\textbf{From an odd conormal functional to a scalar cocycle.}\quad\ignorespaces
+A functional in \(\operatorname{Hom}_O(C,O/(b))\) extends by
+zero on every other weight and sign to an \(O\)-derivation
+\(D:S\to O/(b)\) at \(x_0\). Conversely such a derivation
+factors uniquely through \(C\). The homomorphism
+\[F(s)=x_0(s)+\epsilon D(s),\qquad
+           \epsilon^2=0,\quad b\epsilon=0                  \qquad(\text{KE.7})\]
+takes values in the complete local ring
+\(O\oplus\epsilon O/(b)\), which is \texttt{IsCO}.
+Continuity introduces no extra condition: if
+\(\mathfrak m_S=\mathfrak m_O S+\ker x_0\), Leibniz gives
+\(D(\mathfrak m_S^r)\subset\mathfrak m_O^{r-1}O/(b)\),
+which is zero for all sufficiently large \(r\).
+The universal representation evaluated at (KE.7) is a
+continuous dual-number lift.
+
+Pass through the isomorphism to the genuinely equivariant
+\(F\)-marked slice of KT-EQUIVARIANT-MARKED-SLICE. On this
+slice \(\kappa\) is the literal matrix operation (KP.6).
+The left multiplicative cocycle of the lift therefore has
+weight \(-1\) and is odd for
+\(X\mapsto-KX^tK\). Hence it has exactly the form
+\[\gamma(g)=t(g)Y_-,\qquad Y_-=E_{21}-E_{32},        \qquad(\text{KE.8})\]
+and the scalar cocycle relation is
+\(t(gh)=t(g)+\alpha(g)t(h)\), by (HS.2).
+At \(g_1\), put \(q=\Psi(g_1)\). The linearized second odd
+marking (KP.9), applied to (KE.8), is
+\[(q+1)t(g_1)=0.                    \qquad(\text{KE.9})\]
+Since \(q+1\) is a unit, \(t(g_1)=0\). The old marking has
+the same linearized value on this odd direction, so both
+Cayley changes of slice are the identity for this
+dual-number lift. Thus (KE.8) and its normalization
+describe the functional on the actual original ring as
+well; we have not confused a transported tangent sign
+with a literal matrix-entry equation.
+
+\smallskip\noindent\textbf{The local condition at \(\ell\) is strict.}\quad\ignorespaces
+KT-ORDINARY-INTEGRAL-COMPONENT identifies the actual local
+quotient \(U.R/I_t\) with the integral ordered ordinary
+functor. Therefore the local lift just constructed has
+its unique ordinary flag. After setting \(\epsilon=0\)
+this is the standard flag of \(r_0\): its ordered inertial
+eigenvalues are distinct. Its lower-unipotent flag
+coordinate consequently has the form \(1+\epsilon W\),
+with \(W\) strictly lower triangular over \(O/(b)\).
+Writing the lift as the conjugate of an upper Borel
+lift and comparing lower entries gives
+\[\gamma|_{G_{\mathbf Q_\ell}}
+            =\operatorname{cob}(W)
+                       \quad\text{in the lower-weight space}.
+                                                                  \qquad(\text{KE.10})\]
+The base adjoint action preserves weights and commutes
+with \(\kappa_{\rm Lie}\). Project (KE.10) to weight \(-1\)
+and sign \(-1\). The projected \(W\) is a scalar multiple
+of \(Y_-\), so \(t|_{G_{\mathbf Q_\ell}}\) is a coboundary
+already with coefficients in \(A_b\). This argument works
+for both split and unramified nonsplit \(\eta\).
+
+\smallskip\noindent\textbf{All away-prime inertia conditions.}\quad\ignorespaces
+For the trivial Dirichlet character, the exact
+\texttt{DatFacts.dat\_facts} description of
+\texttt{Kill} is the union, over all places away from
+\(\ell\), of
+\[I_q\cap\ker\eta .                  \qquad(\text{KE.11})\]
+See \texttt{RhoKApply.lean:61-\/-62} and
+\texttt{DatFacts.lean:70-\/-100}.
+The cyclotomic character is unramified at each such
+place, so \(\alpha|_{I_q}=1\) and \(t|_{I_q}\) is a
+continuous additive homomorphism. The box condition
+makes it zero on (KE.11). It therefore factors through
+a group of order at most two. Two is a unit on \(A_b\),
+so this homomorphism is zero on all of \(I_q\). This
+includes the ramified quadratic place \(q=3\); no
+unramifiedness of \(\eta\) at that place is being assumed.
+Together with the local strict condition at \(\ell\),
+all inertia groups in the literal \texttt{shaFam} have
+been handled.
+
+\smallskip\noindent\textbf{The extra decomposition group at \(2\).}\quad\ignorespaces
+The parameter is \(2\ell\), so the source also requires
+triviality on a full decomposition group at \(2\).
+After embedding \(A_b\) in \(M\), the class just obtained
+is unramified there. Its unramified cohomology is
+\[H^1_{\rm unr}(G_{\mathbf Q_2},M)
+       =M/(2^{-e}-1)M=0.                                   \qquad(\text{KE.12})\]
+Indeed \(e>0\), so \(2^{-e}-1\ne0\) in \(K_O\), and
+multiplication by any nonzero element of \(O\) is
+surjective on \(K_O/O\). Formula (KE.12) uses divisible
+coefficients. The corresponding group with coefficients
+in \(O/(b)\) need not vanish, and no such assertion is
+used. The usual conjugacy of decomposition groups
+handles every extension of the place to the algebraic
+closure. The definitions of \texttt{shaFam} and
+\texttt{ShaU} now show that the image lies in
+\(\mathcal X[b]\).
+
+\smallskip\noindent\textbf{The inverse construction.}\quad\ignorespaces
+Given \(\xi\in\mathcal X[b]\), use (KE.6) to obtain its
+unique finite-coefficient class and normalize its
+cocycle \(t\) at \(g_1\). On every inertia group away from
+\(\ell\) the action on \(A_b\) and \(M\) is trivial. Since
+\(\xi\) restricts to zero in \(H^1(I_q,M)\) and the
+coefficient inclusion is injective, \(t|_{I_q}=0\).
+
+At \(\ell\), choose an inertia element \(\tau\) for which
+\(\bar\Psi(\tau)\ne1\), as supplied by GD. Then
+\(\alpha(\tau)-1\) is a unit and
+\(M^{G_{\mathbf Q_\ell}}=0\). Applying (KE.6) locally
+shows that
+\[H^1(G_{\mathbf Q_\ell},A_b)
+                   \longrightarrow H^1(G_{\mathbf Q_\ell},M)
+                    \quad\text{is injective}.              \qquad(\text{KE.13})\]
+The strict local condition on \(\xi\) therefore makes
+\(t\) a local coboundary with finite coefficients. Form
+the cocycle (KE.8) and the corresponding dual-number
+GG lift. It kills \texttt{Kill}. Its local restriction
+is conjugate by \(1+\epsilon wY_-\) to the exact base
+representation, hence is integrally ordinary with the
+specified inertia; the local component lemma gives
+the required \(I_t\) condition. The equations
+\(t(c)=t(g_1)=0\) give the source normalization. The
+universal property of \(S\) now supplies (KE.7).
+It is odd and of weight \(-1\), so its derivation factors
+through \(C\).
+
+Uniqueness of the \(g_1\)-normalized scalar cocycle and
+uniqueness in \texttt{S.rep} show that these two
+constructions are inverses. They respect addition
+and scalar multiplication. The choice of cyclic
+generator in the archived \texttt{sha\_inj} may change
+its displayed cocycle map by a coefficient unit;
+the explicit identification \(u\mapsto u/b\) fixes that
+choice in (KE.3).
+
+Finally use \(b=\varpi^n\) and take the direct limit.
+Every homomorphism from the finite \(O\)-module \(C\) to
+\(K_O/O\) has bounded torsion image, giving (KE.4).
+This dual functor detects every nonzero finite
+\(O\)-module. Its elementary-divisor decomposition
+shows that it has a divisible summand for every free
+summand of \(C\), while a summand \(O/(\varpi^a)\) is
+dual to another summand of the same length. Finiteness
+of \(\mathcal X\) therefore forces \(C\) to be torsion
+and proves (KE.5).
+\end{proof}
+
+\begin{lemma}[A finite graded normal module]
+\label{lemma-kt-finite-graded-normal-module}
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). For the normalized marked global deformation ring \(S\) with involution \(\kappa_S\) and diagonal augmentation \(x_0:S\to O\), put \(J_0=\ker x_0\). Write \(C^-_{-1}\) for the minus-eigenspace of torus weight \(-1\) in \(J_0/J_0^2\). Use the weighted presentation of the actual normalized
+source ring \(S\) in \texttt{ModelOfPres}, together with the
+same carried finiteness of \texttt{weightZeroSubalgebra}
+used in \texttt{ModelUpper}. Let \(S_j\) be its
+weight spaces and let
+\[A=\bigoplus_{j\in\mathbf Z}S_j\subset S,
+ \qquad Q_A=(a-\kappa_S(a):a\in A),
+ \qquad B=A/Q_A.
+                                                                  \qquad(\text{KF.1})\]
+Then \(B_0\) is a finite \(O\)-algebra, and
+\[L=(Q_A/Q_A^2)_{-1}                        \qquad(\text{KF.2})\]
+is a finite \(B_0\)-module. There is a natural surjective
+\(O\)-linear map
+\[L\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  C,         \qquad(\text{KF.3})\]
+where \(C\) is the odd weight \(-1\) cotangent in (KE.2).
+The involution acts by minus one on \(Q_A/Q_A^2\).
+\end{lemma}
+
+
+\begin{proof}
+The source construction supplies a weighted power series
+presentation of \(S\) with finitely many variables of
+weights in \(\{-2,-1,0,1,2\}\) and homogeneous kernel.
+Precisely, \texttt{ModelOfPres.mop\_cover} constructs the
+surjection \(q_h:R\to S\) and its finitely generated
+homogeneous kernel; \texttt{mop\_main} identifies the
+variables with differences of universal matrix entries
+and checks the weight bounds. These are
+\texttt{ModelOfPres.lean:34-\/-121,168-\/-238,243-\/-284}.
+Composing its weighted presentation of \(R\) with \(q_h\)
+gives the asserted presentation of \(S\).
+
+The degree-zero image of this presentation is the image
+of the ambient model's degree-zero piece. The complete
+proof of
+\texttt{ModelIdealFinitenessOfWeightZeroFinite.lean:101-\/-189}
+places it inside the already finite
+\texttt{weightZeroSubalgebra} by compactness and proves
+it finite over \(O\). Hence \(S_0\) is finite over \(O\).
+The standard weighted-presentation argument
+\texttt{CommutativeAlgebra/IsWRing.lean:8-\/-56}, theorem
+\texttt{isWRing}, makes \(A\) a finite-type algebra over
+\(S_0\). Its invoked generation theorem is exactly
+\texttt{GrGen.lean:72-\/-109}, \texttt{gr\_gen}, whose
+homogeneous-series decomposition is proved at lines
+15--57: finitely many
+nonzero-weight monomials generate all homogeneous
+series, with their remaining zero-weight factors in
+\(S_0\). Thus \(A\) is Noetherian. The involution commutes
+with the torus, so it preserves every \(S_j\) and \(A\).
+Its ideal \(Q_A\) is homogeneous and finitely generated
+by homogeneous odd elements. Therefore \(B_0\) is the
+quotient of \(S_0\) by \(Q_A\cap S_0\) and is finite over \(O\).
+
+The conormal \(N_A=Q_A/Q_A^2\) is a finite graded
+\(B\)-module. Each of its weight pieces is finite over
+\(B_0\). Here is a proof that also applies with negative
+weights. For a fixed \(j\), form the \(B\)-submodule of
+\(N_A\) spanned by \((N_A)_j\). Since \(N_A\) is Noetherian,
+finitely many elements \(z_1,\ldots,z_r\) of that weight
+generate this submodule. If
+\(z=\sum_i b_i z_i\) has weight \(j\), its weight-\(j\)
+projection is \(z=\sum_i(b_i)_0z_i\). Thus the same
+finite list generates \((N_A)_j\) over \(B_0\). This is
+the module version of the exact argument in
+\texttt{GradedModulesLength/FgHolds.lean:5-\/-45}.
+Taking \(j=-1\) proves the finiteness of \(L\).
+
+The augmentation kills every odd element, so the image
+of \(Q_A\) lies in \(J_0=\ker x_0\) and that of \(Q_A^2\)
+lies in \(J_0^2\). Every element of the odd weight \(-1\)
+piece of \(J_0/J_0^2\) has an odd homogeneous lift in
+\(S_{-1}\subset A\): apply the weight projector and
+\((1-\kappa_S)/2\) to any lift. That lift belongs to
+\(Q_A\), proving (KF.3). Finally the proof of
+KT-UNSQUARED-NORMAL-JACOBIAN, applied to \(A\), shows
+that \(N_A\) is entirely odd. This argument needs no
+identification of an algebraic conormal with its
+completed counterpart beyond the displayed
+surjection.
+\end{proof}
+
+\begin{lemma}[First-order Selmer directions invisible to traces]
+\label{lemma-kt-trace-invisible-selmer-tangent}
+Use the ordinary unitary source over \(E=\mathbb Q(\sqrt{-3})\) with quadratic character \(\eta=\chi_{-3}\) and residual diagonal characters \(\overline\Psi,1,\overline\Psi^{-1}\) on \(G_E\), where \(\Psi\) is the source weight character. The source comparison concerns rational strict Selmer classes for \(\Psi^{-1}\). For the normalized marked global deformation ring \(S\) with involution \(\kappa_S\) and diagonal augmentation \(x_0:S\to O\), put \(J_0=\ker x_0\). Write \(C^-_{-1}\) for the minus-eigenspace of torus weight \(-1\) in \(J_0/J_0^2\). Let \(S,x_0,C\) be the actual normalized source ring, its diagonal
+augmentation, and the odd weight \(-1\) cotangent from
+KT-ODD-CONORMAL-SELMER-EQUIVALENCE. For every nonzero \(b\in O\),
+each element of \(\operatorname{Hom}_O(C,O/b)\) induces zero
+first-order variation of every characteristic coefficient of
+the universal representation restricted to \(G_E\). In particular
+it is zero on every trace coordinate and on every polynomial
+in such coordinates.
+\end{lemma}
+
+
+\begin{proof}
+The proved inverse map identifies the corresponding lift over
+\(O\oplus\epsilon O/b\), \(\epsilon^2=0\), as
+\[r_\epsilon(g)=(1+\epsilon t(g)Y)r_0(g),\qquad
+ Y=E_{21}-E_{32},\qquad g\in G_E,                           \qquad(\text{KH.6})\]
+with the prescribed normalized strict Selmer cocycle \(t\).
+The matrix \(r_0(g)\) is diagonal, so \(r_\epsilon(g)\) is lower
+triangular with exactly the same diagonal entries. Its
+characteristic polynomial is therefore equal to that of
+\(r_0(g)\), as an exact equality over this square-zero coefficient
+ring. This includes traces of every group element, hence also
+traces of all products of group matrices. Equivalently the
+displayed first derivative is
+\[\operatorname{tr}(t(g)Y r_0(g))=0.            \qquad(\text{KH.7})\]
+The equality is integral and uses no semisimplification of the
+first-order representation. The product rule proves the claim
+for polynomial trace coordinates. The weight description gives
+the same conclusion: such coordinates have torus weight zero,
+while this derivation is supported on weight \(-1\).
+\end{proof}
+
+\begin{lemma}[Symmetric polarization on the actual image algebra]
+\label{lemma-kt-actual-image-symmetric-polarization}
+\emph{In its source, before it:} The class-number theorems in this section are known inputs, not new results. Matrix indices in this section are \(1,2,3\).
+
+Write \(H=G_E\) for the absolute Galois group of the imaginary quadratic source field and \(E_{ij}\) for a matrix unit. A block ideal \(\mathfrak a_{ij}\) is defined by \(E_{ii}\mathcal E E_{jj}=\mathfrak a_{ij}E_{ij}\) in the actual integral image algebra \(\mathcal E\). Let \(R\) be a commutative local ring with \(2\in R^\times\), and
+let \(r:G_{\mathbf Q}\to GG_3(R)\) be a normalized marked lift
+in the source's conventions. Put \(\rho=r|_H\) and
+\(\mathcal E=R[\rho(H)]\subset M_3(R)\). Then
+\[\rho(g^*)=\tau(\rho(g)),\qquad
+ \rho(g^c)^tJ\rho(g)=J.                                     \qquad(\text{AP.2})\]
+The standard diagonal idempotents belong to \(\mathcal E\).
+Writing
+\[e_i\mathcal E e_j=\mathfrak a_{ij}E_{ij},\qquad
+ \mathfrak a_{ii}=R,                                        \qquad(\text{AP.3})\]
+the anti-involution induces the identity on
+\(\mathfrak a_{13}E_{13}\) and \(\mathfrak a_{31}E_{31}\), and
+\(\mathfrak a_{12}=\mathfrak a_{23}\),
+\(\mathfrak a_{21}=\mathfrak a_{32}\) as ideals of \(R\).
+These identities persist under coefficient specialization,
+including nonreduced specializations. At a literal Type~II
+point the outer direct summand has the perfect symmetric
+pairing \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\).
+\end{lemma}
+
+
+\begin{proof}
+The source defines \(\theta(M)=JM^{-t}J\) and
+\(GG_3=\mathrm{GL}_3\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \{\pm1\}\). Normalization says
+\(r(c)=(1,-1)\). The semidirect-product multiplication gives
+the first equality in (AP.2); inversion gives the second.
+Both are identities over \(R\), and \(J^t=J\), \(J^2=1\).
+
+For the marked element \(g_1\in H\) the source proves
+\[z:=\rho(g_1)-\rho(g_1^*)
+       =\operatorname{diag}(\zeta,0,-\zeta),\qquad
+ \zeta\in R^\times.                                        \qquad(\text{AP.4})\]
+Its reduction is \(\Psi(g_1)-\Psi(g_1)^{-1}\); the marking
+requires \(\Psi(g_1)^2-1\) to be a unit. Thus
+\[e_1=\frac{z^2+\zeta z}{2\zeta^2},\qquad
+ e_2=1-\frac{z^2}{\zeta^2},\qquad
+ e_3=\frac{z^2-\zeta z}{2\zeta^2}                            \qquad(\text{AP.5})\]
+belong to \(\mathcal E\) and are precisely \(E_{11},E_{22},E_{33}\).
+Consequently (AP.3) is an actual matrix GMA, with ideals in
+\(R\), rather than a choice of fractional coordinates for a
+pseudorepresentation. Since
+\(\tau(E_{ij})=E_{4-j,4-i}\) and \(\tau\) fixes the coefficients,
+the assertions about its blocks follow immediately.
+
+Every coefficient map carries \(J\) to the same invertible
+symmetric matrix and preserves (AP.2)--(AP.5). For Type~II,
+the source's definition is exactly the outer corner plus the
+middle block. The middle line has pairing \(1\), its orthogonal
+complement is the outer free rank-two summand, and the
+restricted pairing has determinant \(-1\). Its perfectness
+therefore survives specialization. This proves the sign on
+that summand directly; it is not inferred from odd ambient
+dimension.
+\end{proof}
+
+\begin{lemma}[A Bernoulli unit excluding actual Type II points]
+\label{lemma-kt-auxiliary-unit-no-typeii}
+\(\eta\) is the quadratic character of the imaginary quadratic field and \(\omega\) the residual cyclotomic character. Good data are the local and global source conditions for the two-branch comparison; a Type I point is an irreducible rank-three specialization, and Type II is the rank-two branch. Retain the carried source convention and take actual
+source data \(\mathcal D\) for the imaginary quadratic
+field \(E\), with \(N=2\), \(\psi=1\), even \(e\ge2\), and
+GD. Let \(S\) be its normalized global source ring,
+let \(f:S.R\to\overline{\mathbf Q}_p\) be an actual
+\texttt{IsLocPt} specialization, and let
+\(r=\operatorname{push}_f(S.r)\).
+If
+\[B_{1,\eta\omega^{2e}}
+                              \in\mathbf Z_p^\times,     \qquad(\text{OR.6})\]
+then \(r\) is not of Type~II.
+This is an exclusion of actual source points;
+the bare \texttt{Adm2A} predicate alone is not
+being asserted to include residual Eisenstein
+data or the determinant \(\eta\).
+\end{lemma}
+
+
+\begin{proof}
+First the point has finite coefficients.
+The literal private theorem \texttt{fin\_quot}
+in \texttt{UnitaryThreeGroups/TanDet.lean:212-\/-216}
+proves that \(S.R/(\ker f)^2\) is finite over the
+base coefficient valuation ring. Its quotient
+\(S.R/\ker f\) is therefore finite as well. This
+quotient embeds in \(\overline{\mathbf Q}_p\), so
+its fraction field is a finite extension of the
+base coefficient field and contains every matrix
+entry of \(r\). The hypotheses are exactly
+\texttt{IsCO} and \texttt{IsLocPt}; no
+torsion-freeness of the entire source ring or
+automorphic descent is used.
+
+Suppose \(r\) has Type~II. The carried
+\texttt{typeII\_facts} theorem supplies a
+continuous absolutely irreducible representation
+\(W\) with \(\det W=\eta\) and matrices
+\[W(g)=
+ \begin{cases}
+  \operatorname{corner}(r(g).\mathrm{mat}),&\eta(g)=1,\\
+  \operatorname{corner}(r(g).\mathrm{mat})
+                   \operatorname{diag}(-1,1),&\eta(g)=-1.
+ \end{cases}                                               \qquad(\text{OR.7})\]
+These matrices belong to the same finite
+coefficient field. Enlarge it by the finitely
+many entries of a local flag matrix when needed.
+The exact source locators are
+\texttt{CoboundaryLemmaNoColumn.lean:135-\/-141}
+for the properties of \(W\) and
+\texttt{BaseRepGL3NormalisedOfPsiEqOne.lean:28-\/-34}
+for its matrix formula.
+
+The entrywise residual assertion
+\texttt{IsPtOf.isPt\_push:124-\/-145}, or the
+\texttt{red} field in
+\texttt{RhoKApply.lean:76-\/-83}, says that
+\(r(g).\mathrm{mat}\) reduces to
+\(\operatorname{diag}(\bar\chi^e,1,\bar\chi^{-e})\).
+Formula (OR.7) therefore gives the actual global
+residual matrix
+\[\bar W(g)=
+           \operatorname{diag}(\bar\eta\bar\chi^e,
+                                      \bar\chi^{-e}).     \qquad(\text{OR.8})\]
+Consequently \(R=W\otimes\chi^e\) has residual
+semisimplification \(\bar\eta\bar\chi^{2e}\oplus1\).
+For this canonical \(W\), no extra quadratic twist
+is required.
+
+The whole local argument in
+\texttt{AdmissibleOfTypeII.lean:142-\/-195}
+constructs a flag on the full decomposition group
+with ordered inertial characters
+\((\chi^e,\chi^{-e})\), since \(\psi=1\).
+Thus \(R\) has ordered inertia \((\chi^{2e},1)\)
+and an unramified quotient. This statement
+also holds at an inert prime; the proof uses
+the full rational decomposition group.
+
+Finally \texttt{PtInertiaAway.lean:54-\/-69}
+shows that on \(I_q\cap G_E\) the source point is
+conjugate to the base inertia representation.
+For \(q\ne p\) and \(\psi=1\) the latter is the
+identity. Hence \(W\), and also \(R\), is
+unramified away from \(p\) after restriction to
+\(E\). GD gives \((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\) and \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  D\).
+All hypotheses of
+KT-ORDINARY-RANK2-UNIT-EXCLUSION now hold for
+\(a=2e\), contradicting (OR.6).
+\end{proof}
+
+\begin{lemma}[Persistence of mixed roots on the local ordinary component]
+\label{lemma-kt-local-mixed-root-persistence}
+Let \(\ell>3\), let \(e\ge2\) be even, and assume
+\((\ell-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\). Let \(\eta\) be the trivial or
+unramified quadratic character of \(G_{\mathbf Q_\ell}\).
+Let \(O\) be a finite coefficient valuation ring,
+\(K=\operatorname{Frac}O\), \(k=O/(\varpi)\), and
+\(\chi=\varepsilon_\ell\). Then
+\[H^1_f(\mathbf Q_\ell,K(\eta\chi^e))
+     =H^1(\mathbf Q_\ell,K(\eta\chi^e)),\qquad
+ \dim_K H^1(\mathbf Q_\ell,K(\eta\chi^e))=1.             \qquad(\text{LM.1})\]
+Every class in \(H^1(\mathbf Q_\ell,k(\bar\eta\bar\chi^e))\)
+lifts to an integral cocycle with coefficients
+\(O(\eta\chi^e)\). After a finite coefficient extension
+if necessary, there is an explicit two-parameter
+local \(GG_3\) family on the actual ordered ordinary
+component whose tangent directions are the positive
+twisted root and any prescribed local coboundary
+in the negative rational root. Its characteristic-zero
+specializations are crystalline on \(\ker\eta\) and have
+ordered inertial characters \((\chi^e,1,\chi^{-e})\).
+\end{lemma}
+
+
+\begin{proof}
+Put \(V=K(\eta\chi^e)\). It is crystalline, since
+\(\eta\) is unramified. Its \(\operatorname{Fil}^0\)
+de Rham subspace is zero, and \(V^{G_{\mathbf Q_\ell}}=0\).
+The Bloch--Kato dimension formula gives
+\(\dim_KH^1_f(\mathbf Q_\ell,V)=1\).
+Local duality gives \(H^2(\mathbf Q_\ell,V)=0\), since
+\(V^*(1)=K(\eta^{-1}\chi^{1-e})\) has no invariants.
+The local Euler characteristic formula therefore
+gives \(\dim_KH^1(\mathbf Q_\ell,V)=1\), proving (LM.1).
+
+For integral lifting, finite local duality gives
+\[H^2(\mathbf Q_\ell,k(\bar\eta\bar\chi^e))=0.            \qquad(\text{LM.2})\]
+Indeed the dual coefficient has inertial character
+\(\bar\chi^{1-e}\); the exponent \(1-e\) is odd and
+cannot be zero modulo the even integer \(\ell-1\).
+Use the short exact sequences for successive
+\(O/(\varpi^n)\) coefficient modules. Formula (LM.2)
+makes the maps on \(H^1\) surjective. Choose compatible
+classes and then compatible cocycle representatives;
+the latter adjustment is by a lifted zero-cochain.
+Their inverse limit is a continuous integral cocycle
+\(u:G_{\mathbf Q_\ell}\to O(\eta\chi^e)\) lifting the
+given residual class.
+
+Let \(s\) be a formal parameter and define the exact
+two-dimensional representation
+\[\rho_s(g)=
+ \begin{pmatrix}
+  \eta(g)\chi(g)^e&s\,u(g)\\0&1
+ \end{pmatrix}.                                           \qquad(\text{LM.3})\]
+The cocycle identity proves multiplicativity over
+\(O[[s]]\). For every specialization \(s\mapsto s_0\)
+in the maximal ideal of a finite coefficient ring,
+its extension class lies in (LM.1); hence that
+specialized representation is crystalline.
+
+Enlarge coefficients to contain \(\lambda\) with
+\(\lambda^2=-1/2\) and use the ordered basis
+\((E,\lambda H,F)\) of \(\mathfrak{sl}_2\) from (HS.3).
+Write \(A_s=\operatorname{Ad}^0\rho_s\) in this basis,
+\(D=\operatorname{diag}(-1,1,-1)\), and
+\(\eta(g)=(-1)^{j(g)}\). The trace form and the
+normalization identities in (HS.13)--(HS.14) give
+\[r_s(g)=(A_s(g)D^{j(g)},\eta(g)).                          \qquad(\text{LM.4})\]
+This is an exact continuous homomorphism into \(GG_3\).
+It is upper triangular with diagonal
+\((\chi^e,1,\chi^{-e})\) at every \(g\), including the
+nonsplit unramified quadratic case. On \(\ker\eta\)
+it is the adjoint of (LM.3), so all its
+characteristic-zero specializations are crystalline.
+The first-order upper-root matrix is a coefficient
+unit times
+\[X_+=E_{12}+E_{23},\qquad
+ \operatorname{ad}(E)=-2\lambda X_+.                      \qquad(\text{LM.5})\]
+The semidirect adjoint action on this line is
+\(\eta\chi^e\), as required; its exact scalar
+normalization does not change which residual
+cohomology classes can occur.
+
+Now suppose that a global negative rational cocycle
+is strict at this place. Its finite-coefficient
+local class is zero by the local \(H^0\) argument in
+KT-ODD-CONORMAL-SELMER-EQUIVALENCE, so its local
+cocycle is a coboundary \(\operatorname{cob}(w)\)
+on the line \(Y_-=E_{21}-E_{32}\). Lift the scalar
+\(w\in k\) to \(\widetilde w\in O\); the same argument
+works for a prescribed finite \(O/(b)\) chunk.
+With a second formal parameter \(t\), put
+\[C_t=\exp(t\widetilde wY_-),\qquad
+ r_{s,t}(g)=(C_t,1)r_s(g)(C_t^{-1},1).                    \qquad(\text{LM.6})\]
+The exponential and its inverse are degree-two
+polynomials, because \(Y_-^3=0\). Formula (LM.6)
+uses conjugation in \(GG_3\), including its outer
+action when \(\eta(g)=-1\). Choose the sign of
+\(\widetilde w\) according to the chosen coboundary
+convention. Its \(t\)-tangent is then precisely the
+prescribed local negative rational coboundary.
+
+Since \(C_t\equiv1\) modulo the coefficient maximal
+ideal \((\varpi,s,t)\), this is a framed change of
+basis near the identity. It carries the standard
+ordered flag of (LM.4) to the ordered ordinary flag
+of (LM.6), with exactly the same inertial diagonal.
+Crystallinity is unchanged by conjugation. Thus all
+mixed \(s,t\) terms in this explicit family are
+compatible with the actual local condition, not
+only with its linearization. The integral
+identification \(U.R/I_t\) with the ordered ordinary
+functor in KT-ORDINARY-INTEGRAL-COMPONENT places
+(LM.6) on the source's chosen local component.
+At a split auxiliary prime the same construction
+applies at both conjugate places; at an inert prime
+the semidirect formula already includes the
+unramified quadratic descent.
+\end{proof}
+
+\begin{theorem}[A global ordinary quadratic family]
+\label{theorem-kt-global-quadratic-mixed-persistence}
+Let \(p>3\), let \(D<0\) be a fundamental discriminant prime to \(p\), \(E=\mathbb Q(\sqrt D)\), \(\eta=\chi_D\), \(S=\{\infty,p\}\cup\{q:q\mid D\}\). Let \(e\ge2\) be even with \((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\), put \(\psi=\omega^e\) for the residual cyclotomic character \(\omega\), and take finite coefficients \(k/\mathbb F_p\). Assume \(B_{1,\eta}\) is a \(p\)-adic unit. Retain the preceding hypotheses, let \(e\ge2\) be even with
+\((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\), and put
+\[\psi=\omega^e,\qquad
+        \alpha=\eta\psi,\qquad \beta=\psi^{-1}.
+                                                               \qquad(\text{MC.7})\]
+Let \(u\) be a continuous cocycle in
+\(Z^1(G_{\mathbf Q,S},k(\alpha))\).
+Let \(v\) be a continuous cocycle in \(Z^1(G_{\mathbf Q,S},k(\beta))\)
+whose cohomology class is zero at \(\mathbf Q_p\) and unramified
+on inertia at every finite prime other than \(p\).
+There is a continuous polarized residual deformation over
+\[B=k[s,t]/(s^2,t^2)             \qquad(\text{MC.8})\]
+of
+\[r_0(g)=(\operatorname{diag}(\psi(g),1,\psi(g)^{-1}),\eta(g))\]
+in \(\mathrm{GL}_3(B)\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \{\pm1\}\), with first-order
+terms
+\[s\,u(g)(E_{12}+E_{23})+
+                         t\,v(g)(E_{21}-E_{32}).          \qquad(\text{MC.9})\]
+Its restriction to \(G_E\) is unramified away from \(p\).
+At \(p\), it is conjugate by a matrix congruent to one to an
+upper-triangular family with the prescribed specialized
+inertial diagonal \((\psi,1,\psi^{-1})\).
+Thus the two directions are compatible through their mixed
+quadratic term, with the actual ordinary local condition.
+\end{theorem}
+
+
+\begin{proof}
+Set
+\[X=E_{12}+E_{23},\qquad Y=E_{21}-E_{32},\qquad
+ Z=[X,Y]=\operatorname{diag}(1,-2,1).                     \qquad(\text{MC.10})\]
+The unitary outer automorphism is
+\(\theta(g)=J(g^t)^{-1}J\), with \(J\) the antidiagonal identity.
+The adjoint action of \(r_0\) on \(X,Y,Z\) has characters
+\(\alpha,\beta,\eta\), respectively.
+As \((s,t)^3=0\), logarithms and exponentials terminate after
+degree two; division by two is permitted.
+For an unknown continuous cochain \(w:G_{\mathbf Q,S}\to k\),
+put
+\[L(g)=s u(g)X+t v(g)Y+st w(g)Z,
+ \qquad r(g)=\exp(L(g))r_0(g).                            \qquad(\text{MC.11})\]
+The Baker--Campbell--Hausdorff identity here is a finite
+polynomial identity, not a convergence assertion.
+It says that \(r\) is a homomorphism exactly when
+\[\begin{split}
+ w(gh)-w(g)-\eta(g)w(h)
+   =\tfrac12\bigl(&u(g)\beta(g)v(h)\\
+                 &-v(g)\alpha(g)u(h)\bigr).
+ \end{split}                                             \qquad(\text{MC.12})\]
+The right side is one half of the difference of the two
+cup-product cochains. It is a continuous \(2\)-cocycle in
+\(k(\eta)\) because \(\alpha\beta=\eta\).
+By (MC.2) a continuous \(w\) solving (MC.12) exists.
+This constructs the global semidirect-product homomorphism.
+All three matrices in (MC.10) have trace zero, so its left
+matrix has determinant one. The right component is exactly
+\(\eta\), preserving the stated polarization.
+
+\smallskip\noindent\textbf{The ordinary correction at \(p\).}\quad\ignorespaces
+Since \([v]|_{G_{\mathbf Q_p}}=0\), choose \(d\in k\) with
+\(v(g)=\beta(g)d-d\) on this decomposition group.
+Conjugate (MC.11) by \(\exp(tdY)\).
+The negative first-order term becomes zero, and the logarithm
+of the remaining deformation factor is
+\[s u(g)X+st w_p(g)Z,\qquad
+       w_p(g)=w(g)-\tfrac12d(1+\beta(g))u(g).             \qquad(\text{MC.13})\]
+There are no other terms because \(s^2=t^2=0\).
+The homomorphism property shows that \(w_p\) is now a
+\(k(\eta)\)-valued cocycle on \(G_{\mathbf Q_p}\).
+By (MC.3), a global cocycle \(h\) in \(k(\eta)\) can be chosen
+so that \([w_p+h]\) is unramified at \(p\).
+Replacing \(w\) by \(w+h\) preserves (MC.12).
+Because \(\eta\) is trivial on inertia at \(p\), coboundaries
+vanish on that inertia. Unramifiedness of the class therefore
+means that the actual cochain \(w_p+h\) is zero on inertia.
+Formula (MC.13) is upper triangular and its diagonal
+correction on inertia is now zero. This is precisely the
+claimed ordered ordinary family. Restriction to \(G_E\)
+and conjugation transport the flag to either place above \(p\).
+The argument also works when \(p\) is inert.
+
+\smallskip\noindent\textbf{Away-prime inertia.}\quad\ignorespaces
+There is no ramification outside \(S\) by construction.
+At \(q\mid D\), both \(\alpha\) and \(\eta\) are nontrivial on
+inertia, while the cyclotomic character is unramified.
+Local duality and local Euler characteristic give
+\[H^1(\mathbf Q_q,k(\alpha))=0,
+ \qquad H^1(\mathbf Q_q,k(\eta))=0.                     \qquad(\text{MC.14})\]
+First conjugate by a matrix \(\exp(saX)\) to remove the local
+\(X\)-cocycle. The remaining logarithm has the form
+\(t v(g)Y+st w_q(g)Z\), with \(w_q\) an \(\eta\)-cocycle.
+The second vanishing in (MC.14) lets a further conjugation
+by \(\exp(stbZ)\) remove that cocycle.
+The coefficient of \(Y\) is unramified by hypothesis on \(v\).
+On \(I_q\cap G_E\) the resulting representation is therefore
+the identity, as is \(r_0\). Conjugating back preserves this
+identity. This proves the asserted away-prime property.
+\end{proof}
+
+\begin{theorem}[The relative ordinary cubic Massey obstruction]
+\label{theorem-kt-ordinary-cubic-massey-condition}
+Let \(p>3\), let \(D<0\) be a fundamental discriminant prime to \(p\), \(E=\mathbb Q(\sqrt D)\), \(\eta=\chi_D\), \(S=\{\infty,p\}\cup\{q:q\mid D\}\). Let \(e\ge2\) be even with \((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\), put \(\psi=\omega^e\) for the residual cyclotomic character \(\omega\), and take finite coefficients \(k/\mathbb F_p\). Use the auxiliary units \(B_{1,\eta}\), \(B_{1,\eta\omega^e}\) and \(B_{1,\eta\omega^{2e}}\). The first-order classes \(u,v\) have coefficients \(k(\eta\psi)\) and \(k(\psi^{-1})\) respectively, with \(v\) locally trivial at \(p\) and unramified away from \(p\). The ordinary relative obstruction \(\mathcal O_\psi\) retains the specified ordinary local conditions and the unramified restriction to \(G_E\) away from \(p\). For the data (CM.1)--(CM.2), choose the ordinary quadratic
+defining cochain \(w\) supplied by
+KT-GLOBAL-QUADRATIC-MIXED-PERSISTENCE. There is a well-defined
+ordinary cubic obstruction
+\[\mathfrak o_3(u,v)\in\mathcal O_\psi.          \qquad(\text{CM.6})\]
+Here \(\mathcal O_\psi\) is the relative cochain obstruction space
+defined below. Put \(F=\mathbf Q(\mu_p)\),
+\(\Delta_0=\operatorname{Gal}(F/\mathbf Q)\),
+\(A_F=\operatorname{Cl}(F)\{p\}\), and \(\delta=\omega^{1-e}\).
+Then
+\[\dim_k\mathcal O_\psi
+   =\dim_k\operatorname{Hom}_{\Delta_0}
+                         (A_F/pA_F,k(\delta)).                 \qquad(\text{CM.7})\]
+The class (CM.6) is zero if and only if the given quadratic
+family lifts over \(A_3\) with the grading and involution
+(CM.4), the exact ordered ordinary condition at \(p\), and
+unramified restriction to \(G_E\) away from \(p\).
+
+Its image in raw global \(H^2(k(\psi))\) is
+\(-[\Omega_+]\), where \(\Omega_+\) is the explicit cochain
+(CM.10) below. It lies in the locally trivial subgroup.
+If \(b\in\{2,4,\ldots,p-3\}\) is congruent to \(e\) modulo \(p-1\)
+and \(B_b/b\) is a \(p\)-adic unit, then
+\(\mathcal O_\psi=0\): every such quadratic family lifts to
+this cubic order. This extra rational unit removes the cubic
+obstruction; it does not force \([v]=0\).
+\end{theorem}
+
+
+\begin{proof}
+\smallskip\noindent\textbf{The quadratic defining cochain has no ordinary indeterminacy.}\quad\ignorespaces
+The equation for \(w\) is
+\[w(gh)-w(g)-\eta(g)w(h)
+  =\tfrac12\{u(g)\beta(g)v(h)-v(g)\alpha(g)u(h)\}.         \qquad(\text{CM.8})\]
+For a fixed local primitive \(v(g)=\beta(g)d-d\) at \(p\),
+the ordinary condition requires the class of
+\(w_p=w-d(1+\beta)u/2\) to be unramified.
+Two choices of \(w\) satisfying these conditions differ by an
+\(\eta\)-cocycle whose localization is unramified. The
+isomorphism (MC.3) makes this cocycle a global coboundary.
+Conjugation by \(\exp(st aZ)\) realizes that coboundary and
+preserves all the indicated local conditions and equivariances.
+Consequently the quadratic family is unique up to this
+equivalence, once \(u,v\) are fixed. This is stronger than
+merely saying that an unrestricted Massey product is defined.
+
+\smallskip\noindent\textbf{The exact cubic equations.}\quad\ignorespaces
+For a pair \(g,h\), abbreviate
+\[\begin{array}{lll}
+ A=u(g),&B=v(g),&C=w(g),\\
+ a=\alpha(g)u(h),&b=\beta(g)v(h),&c=\eta(g)w(h),
+\end{array}
+\qquad F_{g,h}=Ab-Ba.                                   \qquad(\text{CM.9})\]
+Since
+\([X,Y]=Z\), \([X,Z]=-3U\) and \([Y,Z]=3V\), the degree-three
+Baker--Campbell--Hausdorff formula gives
+\[\begin{split}
+ \Omega_+(g,h)&=-\tfrac32(Ac-Ca)
+                         -\tfrac14(A-a)F_{g,h},\\
+ \Omega_-(g,h)&=\tfrac32(Bc-Cb)
+                         +\tfrac14(B-b)F_{g,h}.
+\end{split}                                                   \qquad(\text{CM.10})\]
+The equations for the two remaining cochains are exactly
+\[\begin{split}
+ m(gh)-m(g)-\psi(g)m(h)&=\Omega_+(g,h),\\
+ n(gh)-n(g)-\eta(g)\psi(g)^{-1}n(h)&=\Omega_-(g,h).
+\end{split}                                                   \qquad(\text{CM.11})\]
+The two right sides are continuous two-cocycles in the displayed
+characters. This follows either by substitution using (CM.8)
+or by associativity: the degree-three kernel is an abelian
+module, and the defect of a lift through a square-zero kernel
+is a two-cocycle. All exponential and BCH expressions here
+are finite polynomial identities; the denominators divide
+\(12\), which is invertible.
+
+\smallskip\noindent\textbf{The twisted cubic direction is removable.}\quad\ignorespaces
+KT-CUBIC-TWISTED-COHOMOLOGY gives
+\[\begin{gathered}
+ H^2(G_{\mathbf Q,S},k(\eta\psi^{-1}))=0,\\
+ H^1(G_{\mathbf Q,S},k(\eta\psi^{-1}))
+       \xrightarrow{\ \sim\ }H^1(\mathbf Q_p,k(\eta\psi^{-1})).
+\end{gathered}                                                 \qquad(\text{CM.12})\]
+It also gives zero local \(H^1\) in that character at every
+\(q\mid D\). Thus the equation for \(n\) has a global solution.
+After the same local negative-root conjugation used at degree
+two, its difference from an ordinary local lift at \(p\) is a
+cocycle in \(k(\eta\psi^{-1})\). Correct it by a global cocycle
+using (CM.12). At \(q\mid D\) any difference from an
+unramified-over-\(E\) local lift is a coboundary. Hence this
+direction imposes no further global or local condition.
+The two cubic directions are independent at this truncation,
+because their interactions have degree at least four.
+
+\smallskip\noindent\textbf{Local lifts of the rational direction exist.}\quad\ignorespaces
+At \(p\), \(H^2(\mathbf Q_p,k(\psi))=0\), since its Cartier
+dual has nontrivial inertia character \(\omega^{1-e}\).
+After removing the lower first-order term, the quadratic
+family is upper triangular with fixed inertial diagonal.
+Its cubic upper correction therefore exists, with arbitrary
+local \(H^1(k(\psi))\) difference between choices.
+
+At \(q\mid D\), local \(H^1\) in both \(\alpha\) and \(\eta\) is
+zero. The degree-two argument therefore conjugates the
+family to \(\exp(t v(g)Y)r_0(g)\), with \(v\) unramified.
+This last formula is itself a homomorphism to every
+truncation, because \(Y\) spans an abelian Lie line and \(v\)
+is a cocycle. Extending the finite conjugating exponentials
+gives an acceptable cubic local lift. The character \(\psi\)
+is unramified at \(q\), and the difference between two such
+local lifts, modulo local conjugation, is precisely an
+unramified \(H^1(k(\psi))\) class. Indeed after the inertia
+of \(E\) is killed, the remaining inertia quotient has order
+at most two; its positive-degree \(p\)-cohomology is zero.
+There is no ramification outside \(S\).
+
+\smallskip\noindent\textbf{The relative obstruction space.}\quad\ignorespaces
+Let \(M=k(\psi)\), and set
+\[L_p=H^1(\mathbf Q_p,M),\qquad
+ L_q=H^1_{\rm unr}(\mathbf Q_q,M)\quad(q\mid D),
+ \qquad L_\infty=0.                                    \qquad(\text{CM.13})\]
+Use the ordinary cochain differential
+\(df(g,h)=f(g)+g f(h)-f(gh)\).
+Define \(\mathcal O_\psi\) as the vector space of pairs
+\[(c,(z_v)_{v\in S}),\qquad
+ c\in Z^2(G_{\mathbf Q,S},M),\qquad dz_v=c|_{G_{\mathbf Q_v}},
+                                                               \qquad(\text{CM.14})\]
+modulo pairs
+\((df,(f|_{G_{\mathbf Q_v}}+\ell_v)_v)\), where \(f\) is a
+global continuous one-cochain and each \(\ell_v\) is a local
+one-cocycle with class in \(L_v\). Local coboundaries are
+included in this equivalence. Its defining exact sequence is
+\[\begin{split}
+0\longrightarrow&
+ \operatorname{coker}\!\left(
+ H^1(G_{\mathbf Q,S},M)\longrightarrow
+       \bigoplus_{v\in S}H^1(\mathbf Q_v,M)/L_v\right)\\
+\longrightarrow&\mathcal O_\psi
+\longrightarrow\operatorname{Sha}^2_S(\mathbf Q,M)\longrightarrow0 .
+\end{split}                                                   \qquad(\text{CM.15})\]
+This follows directly: forgetting the local primitives gives
+the last map; for an exact global cocycle, subtract a global
+primitive and retain the local one-cocycle classes.
+
+Take \(c=-\Omega_+\) and choose the local primitives supplied
+by the acceptable local cubic lifts. Their classes modulo
+the allowed local differences do not depend on the choices.
+The resulting pair defines \(\mathfrak o_3(u,v)\).
+It vanishes precisely when a global \(m\) solving (CM.11)
+can match all those local lifts modulo (CM.13).
+Together with the already removable \(n\) direction, this
+proves the asserted necessary and sufficient condition.
+Changing \(w\) by its permitted global coboundary conjugates
+the lifting problem and acts trivially on the central
+degree-three kernel, so does not change the obstruction.
+Changing cocycle representatives of \(u,v\) is likewise
+realized by the first-order conjugations and does not
+change its equivalence class.
+
+\smallskip\noindent\textbf{Its exact rational arithmetic dimension.}\quad\ignorespaces
+The Cartier dual is \(M^D=k(\delta)\).
+At \(q\mid D\), local unramified orthogonality gives
+\(L_q^\perp=H^1_{\rm unr}(\mathbf Q_q,M^D)\).
+At \(p\) it gives \(L_p^\perp=0\).
+Put
+\[Q=\ker\!\left(H^1(G_{\mathbf Q,S},M^D)
+       \longrightarrow\bigoplus_{v\in S}
+                   H^1(\mathbf Q_v,M^D)/L_v^\perp\right).
+                                                               \qquad(\text{CM.16})\]
+The Poitou--Tate exact sequence and the perfect local
+pairings give
+\[\dim\operatorname{coker}(\mathrm{loc}/L)
+       =\dim Q-\dim\operatorname{Sha}^1_S(\mathbf Q,M^D).
+                                                               \qquad(\text{CM.17})\]
+For clarity, the annihilator of the image of global
+\(H^1(M)\) in the local \(H^1(M)\) is the image of global
+\(H^1(M^D)\). Intersecting this image with \(L^\perp\)
+identifies the dual of the cokernel on the left with
+\(Q/\operatorname{Sha}^1_S(M^D)\). Also
+\(\dim\operatorname{Sha}^2_S(M)=\dim\operatorname{Sha}^1_S(M^D)\) by Poitou--Tate.
+Taking dimensions in (CM.15) therefore gives
+\(\dim\mathcal O_\psi=\dim Q\).
+
+The group \(Q\) is strict at \(p\) and unramified at every
+other finite prime. Restriction to \(G_F\) and class field
+theory identify it with
+\[Q=\operatorname{Hom}_{\Delta_0}
+                          (A_F/pA_F,k(\omega^{1-e})).           \qquad(\text{CM.18})\]
+Restriction and descent are exact because \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax |\Delta_0|\).
+Conversely, an everywhere-unramified class-group homomorphism
+is zero on the full decomposition group at the unique prime
+over \(p\): its Frobenius is the class of a principal prime.
+Local restriction is injective, so the descended class is
+strict at \(\mathbf Q_p\). No quotient by the prime classes
+over \(D\) occurs in (CM.18); only unramifiedness, rather
+than zero localization, is prescribed there.
+This proves (CM.7). We assert this exact dimension and the
+canonical cochain obstruction (CM.14); we do not obtain a
+canonical class-group-valued functional merely by comparing
+two short exact sequences.
+
+Finally the carried Herbrand implication, explicitly (AB.12)
+in KT-RATIONAL-POSITIVE-ROOT-UNIT, kills
+\(A_F^{\omega^{1-e}}\) when \(B_b/b\) is a unit.
+Thus (CM.7) makes \(\mathcal O_\psi\) zero, proving the last
+assertion.
+\end{proof}
+
+\begin{theorem}[The ordinary quartic obstruction]
+\label{theorem-kt-ordinary-quartic-condition}
+Let \(p>3\), let \(D<0\) be a fundamental discriminant prime to \(p\), \(E=\mathbb Q(\sqrt D)\), \(\eta=\chi_D\), \(S=\{\infty,p\}\cup\{q:q\mid D\}\). Let \(e\ge2\) be even with \((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\), put \(\psi=\omega^e\) for the residual cyclotomic character \(\omega\), and take finite coefficients \(k/\mathbb F_p\). Use the auxiliary units \(B_{1,\eta}\), \(B_{1,\eta\omega^e}\) and \(B_{1,\eta\omega^{2e}}\). The first-order classes \(u,v\) have coefficients \(k(\eta\psi)\) and \(k(\psi^{-1})\) respectively, with \(v\) locally trivial at \(p\) and unramified away from \(p\). The ordinary relative obstruction \(\mathcal O_\psi\) retains the specified ordinary local conditions and the unramified restriction to \(G_E\) away from \(p\). \(A_j=k[s,t]/(s,t)^{j+1}\) denotes the truncated two-parameter coefficient algebra. Fix an ordinary equivariant lift of the quadratic family to
+\(A_3\). It has a well-defined remaining quartic obstruction
+\[\mathfrak o_4^+\in H^2(G_{\mathbf Q,S},k(\eta\psi^2)).
+                                                        \qquad(\text{HQ.3})\]
+The cubic family lifts to \(A_4\), with the same ordinary
+and away-prime conditions, if and only if
+\(\mathfrak o_4^+=0\). The other two quartic directions
+have zero relative obstruction spaces.
+
+The target of (HQ.3) has the exact description
+\[H^2(G_{\mathbf Q,S},k(\eta\psi^2))
+ \simeq
+ \operatorname{Hom}_{\operatorname{Gal}(K/\mathbf Q)}
+       (A_K/pA_K,k(\eta\omega^{1-2e}))^\vee.
+                                                        \qquad(\text{HQ.4})\]
+Here the dual is over \(k\), using the trace pairing.
+The extra unit
+\[B_{1,\eta\omega^{-2e}}\in\mathbf Z_p^\times
+                                                        \qquad(\text{HQ.5})\]
+is sufficient to make this target zero. It is not one of
+the three assumed units in general. This does not claim
+that (HQ.5) is necessary for the specific class (HQ.3)
+to vanish.
+\end{theorem}
+
+
+\begin{proof}
+Use \(A,B,C,a,b,c\) as in (CM.9), and additionally put
+\[M=m(g),\quad N=n(g),\quad
+ m=\psi(g)m(h),\quad n=\eta(g)\psi(g)^{-1}n(h),
+ \qquad f=Ab-Ba.
+                                                        \qquad(\text{HQ.6})\]
+The repeated letters \(m,n\) on the right denote the
+transported values at \(h\), only within this calculation.
+The degree-four BCH defects, in the order \(P,H,Q\), are
+\[\begin{split}
+ \Omega_{4,+}
+   & =aM-Am+\tfrac12(A-a)(Ac-aC)-\tfrac14Aa f,\\
+ \Omega_{4,0}
+   & =\tfrac12(An-Bm+bM-aN)+\tfrac12(ABc+abC)\\
+   &\hspace{12mm}-\tfrac14(C+c)(Ab+Ba)-\tfrac18(Ab+Ba)f,\\
+ \Omega_{4,-}
+   & =bN-Bn-\tfrac12(B-b)(Bc-bC)+\tfrac14Bb f.
+\end{split}                                               \qquad(\text{HQ.7})\]
+If the new one-cochains are \(r_+,r_0,r_-\), their
+equations in the convention of (CM.14) are
+\(dr_i=-\Omega_{4,i}\).
+One obtains (HQ.7) from the terms of total degree four in
+\[A+B+\tfrac12[A,B]+\tfrac1{12}[A,[A,B]]
+ +\tfrac1{12}[B,[B,A]]-\tfrac1{24}[B,[A,[A,B]]],
+                                                        \qquad(\text{HQ.8})\]
+where in (HQ.8) the letters \(A,B\) denote the two
+entire logarithmic matrices. Alternatively the finite
+matrix exponential, product, and logarithm give the same
+three expressions directly. The independent program
+\texttt{quartic\_bch\_check.py} uses this latter computation
+and checks all five degree-four monomials.
+Associativity makes these defects two-cocycles: the
+degree-four kernel is an additive central layer over
+the fixed residual action.
+
+We justify the actual local spaces before using global
+cohomology. At \(p\), the checked formally smooth
+ordinary functor in KT-ORDINARY-INTEGRAL-COMPONENT gives
+local lifts. Its proof applies to these small extensions;
+the even residual exponent differences never equal the
+cyclotomic exponent one. Fixed determinant is obtained
+by removing the trace, since \(3\) is a unit.
+The permitted local differences are all \(H^1\) in
+an upper root, the unramified \(H^1\) in the diagonal
+direction, and zero \(H^1\) in a lower root. The last
+assertion retains flag conjugation: a lower-root
+difference can be produced by changing the ordinary
+flag precisely when it is a local coboundary.
+
+At \(q\mid D\), the quotient obtained by killing
+inertia over \(E\) has an inertia subgroup of order
+at most two and a procyclic unramified quotient.
+It has \(p\)-cohomological dimension one. Hence
+acceptable local lifts exist across the square-zero
+layer. Its tangent \(H^1\) is zero for an
+\(\eta\)-ramified coefficient and is ordinary
+unramified \(H^1\) for a rational coefficient.
+Projection to the required integer weight and
+involution sign preserves these linear lifting
+equations. This gives equivariant local lifts as
+well; it is not an inference from raw global
+\(H^2\) alone.
+
+For \(k(\eta\psi^{-2})\), the unit at \(2e\)
+annihilates the even mirror
+\(A_K^{\eta\omega^{2e+1}}\) and its strict
+negative group by KT-AUXILIARY-UNIT-SELMER-BRIDGE.
+Exactly the proof of (CC.1), using only
+\(2e\not\equiv0\pmod{p-1}\), gives
+\[H^2(G_{\mathbf Q,S},k(\eta\psi^{-2}))=0,
+ \quad H^1(G_{\mathbf Q,S},k(\eta\psi^{-2}))
+      \xrightarrow{\sim}H^1(\mathbf Q_p,k(\eta\psi^{-2})).
+                                                        \qquad(\text{HQ.9})\]
+At every \(q\mid D\) its local \(H^1\) is zero.
+Consequently a global solution can be corrected to
+match the required lower-root local coboundary at
+\(p\); the negative relative obstruction space is zero.
+
+For the trivial diagonal coefficient, unramified
+conditions away from \(p\) reduce the relative problem
+to \(G_{\mathbf Q,p}\) by the same excision as (CE.3).
+Ray class theory over \(\mathbf Q\), or Kronecker--Weber,
+gives
+\[\dim_k H^1(G_{\mathbf Q,p},k)=1,\qquad
+ H^1(G_{\mathbf Q,p},k)
+    \xrightarrow{\sim}
+ H^1(\mathbf Q_p,k)/H^1_{\rm unr}(\mathbf Q_p,k).
+                                                        \qquad(\text{HQ.10})\]
+The character of the degree-\(p\) subfield of
+\(\mathbf Q(\mu_{p^2})\) generates the first group
+and is ramified at \(p\). The target also has
+dimension one by local Euler characteristic.
+Global Euler characteristic for the trivial even
+module gives \(1-1+h^2=0\), so
+\(H^2(G_{\mathbf Q,p},k)=0\).
+The relative exact sequence and (HQ.10) show that
+the diagonal obstruction space is zero.
+
+For the positive coefficient \(M=k(\eta\psi^2)\),
+its Cartier dual is \(k(\eta\omega^{1-2e})\).
+Every local \(H^2\) in \(S\) is zero: the dual
+has nontrivial inertia at \(p\), and quadratic
+ramification at \(q\mid D\). The local \(H^1\)
+at such \(q\) is also zero. Since the positive
+local space at \(p\) is all \(H^1\), the relative
+obstruction is exactly raw global \(H^2\).
+Set \(\mathfrak o_4^+=-[\Omega_{4,+}]\).
+The independent central directions and the preceding
+two zero relative groups prove the lifting criterion.
+
+Poitou--Tate duality identifies this global \(H^2\)
+with the dual of strict \(H^1\) in the displayed
+Cartier-dual character. Restriction to \(K\),
+prime-to-\(p\) averaging, and class field theory
+identify that strict group with the Hom space in
+(HQ.4). There is no prime-class quotient: at a
+prime over \(p\) the cyclotomic inertia exponent
+\(1-2e\) is nontrivial, and at a prime over \(D\)
+the quadratic inertia character is nontrivial.
+The permutation modules of these primes therefore
+have no component in that character. These same
+facts show that every class-group homomorphism in
+(HQ.4) satisfies the required strict local conditions.
+Finally apply the auxiliary-unit bridge with the
+nonzero even residue \(a\equiv-2e\pmod{p-1}\).
+Its even mirror is \(\eta\omega^{1-2e}\), proving
+the sufficient condition (HQ.5).
+\end{proof}
+
+\begin{theorem}[Relative targets for the two quintic obstructions]
+\label{theorem-kt-quintic-relative-target}
+Let \(p>3\), let \(D<0\) be a fundamental discriminant prime to \(p\), \(E=\mathbb Q(\sqrt D)\), \(\eta=\chi_D\), \(S=\{\infty,p\}\cup\{q:q\mid D\}\). Let \(e\ge2\) be even with \((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\), put \(\psi=\omega^e\) for the residual cyclotomic character \(\omega\), and take finite coefficients \(k/\mathbb F_p\). Use the auxiliary units \(B_{1,\eta}\), \(B_{1,\eta\omega^e}\) and \(B_{1,\eta\omega^{2e}}\). The first-order classes \(u,v\) have coefficients \(k(\eta\psi)\) and \(k(\psi^{-1})\) respectively, with \(v\) locally trivial at \(p\) and unramified away from \(p\). The ordinary relative obstruction \(\mathcal O_\psi\) retains the specified ordinary local conditions and the unramified restriction to \(G_E\) away from \(p\). \(A_j=k[s,t]/(s,t)^{j+1}\) denotes the truncated two-parameter coefficient algebra. Suppose the fixed cubic family admits a quartic ordinary lift.
+For any such lift the two possible quintic obstructions have
+coefficients \(k(\eta\psi)\) and \(k(\psi^{-1})\).
+The upper relative obstruction space is
+\[H^2(G_{\mathbf Q,S},k(\eta\psi))
+ \simeq\operatorname{Hom}_{\operatorname{Gal}(K/\mathbf Q)}
+       (A_K/pA_K,k(\eta\omega^{1-e}))^\vee.
+                                                        \qquad(\text{HQ.11})\]
+The additional unit \(B_{1,\eta\omega^{-e}}\) is
+sufficient to kill (HQ.11).
+
+Let \(\mathcal O^-_5\) denote the rational lower
+relative obstruction space. Its local condition at
+\(p\) is zero, and its away-prime conditions are
+unramified. Put
+\[d=\dim_k\operatorname{Hom}_{\operatorname{Gal}(F/\mathbf Q)}
+                       (A_F/pA_F,k(\omega^{-e})).
+                                                        \qquad(\text{HQ.12})\]
+There is an exact sequence
+\[\begin{split}
+0\longrightarrow&
+ \operatorname{coker}\bigl(H^1(G_{\mathbf Q,p},k(\psi^{-1}))
+                  \to H^1(\mathbf Q_p,k(\psi^{-1}))\bigr)\\
+\longrightarrow&\mathcal O^-_5
+\longrightarrow H^2(G_{\mathbf Q,p},k(\psi^{-1}))
+\longrightarrow0,
+\end{split}                                               \qquad(\text{HQ.13})\]
+and precisely
+\[\dim_k\mathcal O^-_5=d+1.
+                                                        \qquad(\text{HQ.14})\]
+The dimension \(d\) is that of the original residual
+strict rational negative Selmer group. The raw last
+term in (HQ.13) has the odd mirror character
+\(\omega^{e+1}\); it cannot replace the full relative
+space.
+
+For the fixed cubic family, its rational lower
+quintic obstruction is independent of the choice
+of acceptable quartic lift. If the upper space
+(HQ.11) is zero, the quartic family lifts through
+degree five if and only if that rational relative
+class is zero. No nonzero value of this class is
+asserted.
+\end{theorem}
+
+
+\begin{proof}
+Table (HQ.2) lists the entire kernel of
+\(A_5\to A_4\) allowed by the grading and involution.
+It is an additive central layer, so the homomorphism
+defect of any set-theoretic lift gives the two
+two-cocycles, with the same relative construction
+as (CM.14). The local lifting and flag argument
+in the preceding proof applies without change.
+For the upper character the local space at \(p\)
+is full and the spaces at \(q\mid D\) vanish.
+The argument for (HQ.4), with \(2e\) replaced by
+\(e\), proves (HQ.11) and its sufficient opposite
+unit condition.
+
+For the lower rational character, a permitted
+local difference at \(p\) is a coboundary: it
+comes from changing the ordered ordinary flag.
+Thus \(L_p=0\), not full local \(H^1\).
+At \(q\mid D\), killing inertia over \(E\)
+gives exactly unramified \(H^1\) by the
+order-at-most-two averaging already proved.
+Apply etale excision at those primes while
+retaining the \(p\)-primitive. The result is
+the mapping-fibre degree-two group for
+\(R\Gamma(G_{\mathbf Q,p},k(\psi^{-1}))\to
+R\Gamma(\mathbf Q_p,k(\psi^{-1}))\).
+Local \(H^2\) is zero, because its dual inertia
+character \(\omega^{e+1}\) is nontrivial.
+The mapping-fibre sequence is exactly (HQ.13).
+
+Write \(r=\dim_k H^2(G_{\mathbf Q,p},k(\psi^{-1}))\).
+The Kummer and class-group argument in (CE.4)--(CE.5)
+identifies this group with the scalar extension of
+\((A_F/pA_F)^{\omega^{e+1}}\).
+Since \(\psi^{-1}\) is even and nontrivial,
+global Euler characteristic gives
+\(\dim H^1(G_{\mathbf Q,p},k(\psi^{-1}))=r\).
+Local \(H^1\) has dimension one: both its
+local \(H^0\) and \(H^2\) vanish.
+
+The kernel of that localization has dimension
+\(d\). To see the exact identification, restrict
+to \(F\). A strict class becomes an everywhere
+unramified homomorphism. Conversely an equivariant
+homomorphism from \(A_F/pA_F\) in character
+\(\omega^{-e}\) gives a global class unramified
+outside \(p\); its restriction at the prime above
+\(p\) is zero because that prime is principal.
+The local and global restriction maps are
+injective by averaging the degree \(p-1\).
+This proves the claimed equality with the
+original residual strict group. Hence the
+cokernel in (HQ.13) has dimension \(1-(r-d)\),
+and adding \(r\) proves (HQ.14).
+
+Finally compare two ordinary quartic lifts of
+the same cubic family. Their difference is
+a one-cocycle in the three lines of degree four.
+In the negative line its global strict class
+is zero by the unit at \(2e\); in the diagonal
+line its everywhere-unramified class is zero
+by the class group of \(\mathbf Q\).
+Modulo permitted global conjugations, only
+the positive \(s^3tP\) difference remains.
+Its brackets with the degree-one terms can
+affect only \(s^3t^2X\), since
+\([P,X]=0\) and \([Y,P]=X\).
+They cannot affect \(s^2t^3Y\).
+Thus the rational lower relative obstruction
+does not change. The two central degree-five
+directions are independent at this order;
+if (HQ.11) vanishes, solving the remaining
+relative equation is therefore necessary
+and sufficient for the degree-five lift.
+\end{proof}
+
+\begin{proposition}[A characteristic-zero point without a cubic jet]
+\label{proposition-kt-equivariant-point-not-cubic-jet}
+For every prime \(p>3\), the complete local algebra
+\[R=\mathbf Z_p[[x,y,z]]/(pz-x^2y)                         \qquad(\text{SJ.1})\]
+is a \(\mathbf Z_p\)-flat domain. It has a continuous formal
+\(\mathbf G_m\) action induced by weights \((1,-1,1)\) on \((x,y,z)\),
+algebraic on each quotient \(R/\mathfrak m^n\),
+an involution with signs \((+,-,-)\), and an augmentation to
+\(\mathbf Z_p\). There is a continuous local characteristic-zero
+specialization with \(x,y\) both nonzero.
+
+There is an equivariant quadratic jet
+\[R\longrightarrow \mathbf F_p[s,t]/(s,t)^3,\qquad
+             x\mapsto s,\quad y\mapsto t,\quad z\mapsto0.
+                                                               \qquad(\text{SJ.2})\]
+There is no lift to \(\mathbf F_p[s,t]/(s,t)^4\) with these
+first-order values of \(x,y\), even without requiring
+equivariance of the lift.
+\end{proposition}
+
+
+\begin{proof}
+The actions preserve the defining ideal: both terms of its
+generator have weight one and involution sign minus.
+The augmentation sets all three variables to zero.
+The characteristic-zero point is
+\[x=p,\qquad y=p,\qquad z=p^2.
+                                                               \qquad(\text{SJ.3})\]
+All three images are in the maximal ideal and satisfy (SJ.1),
+so substitution defines a continuous local map to \(\mathbf Z_p\).
+
+For the domain assertion, filter the regular ambient ring
+with positive weights
+\(\mathrm{wt}(p)=\mathrm{wt}(x)=\mathrm{wt}(y)=1\) and
+\(\mathrm{wt}(z)=2\).
+This filtration is separated and cofinal with the
+maximal-ideal filtration. Its associated graded ring is
+\(\mathbf F_p[P,X,Y,Z]\).
+Multiplicativity of initial forms gives
+\[\operatorname{gr}R
+      =\mathbf F_p[P,X,Y,Z]/(PZ-X^2Y).                  \qquad(\text{SJ.4})\]
+The polynomial on the right is primitive and degree one
+in \(Z\), hence irreducible by Gauss's lemma, since
+\(\gcd(P,X^2Y)=1\). The polynomial ring is a unique
+factorization domain, so this quotient is a domain.
+The separated filtration then makes \(R\) a domain.
+The element \(p\) survives, since its initial form \(P\)
+is nonzero in (SJ.4). Therefore \(R\) is torsion-free,
+and hence flat, over the discrete valuation ring
+\(\mathbf Z_p\).
+
+Equation (SJ.2) is valid because its only relation has
+degree three after reduction modulo \(p\).
+For a putative cubic lift, write
+\(x=s+O((s,t)^2)\) and \(y=t+O((s,t)^2)\).
+Its defining relation reduces to
+\[0=x^2y=s^2t\pmod{(s,t)^4},
+                                                               \qquad(\text{SJ.5})\]
+which is false. This proves the assertion.
+\end{proof}
+
+\begin{proposition}[Extracting a cubic jet from sparse valuations]
+\label{proposition-kt-sparse-valuative-cubic-extraction}
+Let \(p>3\), let \(D<0\) be a fundamental discriminant prime to \(p\), \(E=\mathbb Q(\sqrt D)\), \(\eta=\chi_D\), \(S=\{\infty,p\}\cup\{q:q\mid D\}\). Let \(e\ge2\) be even with \((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\), put \(\psi=\omega^e\) for the residual cyclotomic character \(\omega\), and take finite coefficients \(k/\mathbb F_p\). Use the auxiliary units \(B_{1,\eta}\), \(B_{1,\eta\omega^e}\) and \(B_{1,\eta\omega^{2e}}\). The first-order classes \(u,v\) have coefficients \(k(\eta\psi)\) and \(k(\psi^{-1})\) respectively, with \(v\) locally trivial at \(p\) and unramified away from \(p\). The ordinary relative obstruction \(\mathcal O_\psi\) retains the specified ordinary local conditions and the unramified restriction to \(G_E\) away from \(p\). Retain the field, exponent and auxiliary-unit hypotheses
+of KT-ORDINARY-CUBIC-MASSEY-CONDITION.
+Let \(\mathcal O\) be a finite coefficient DVR, with
+uniformizer \(\pi\), residue field \(k\), and
+\(r_\pi=v_\pi(p)\).
+Let \(r:G_{\mathbf Q}\to
+\mathrm{GL}_3(\mathcal O)\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \{\pm1\}\) be continuous,
+with right component \(\eta\), determinant-one left component,
+and residual representation \(r_0\).
+Assume its restriction to \(G_E\) is unramified away from
+\(p\) and that it has the full ordered ordinary flag at \(p\)
+with exact inertia characters \((\chi^e,1,\chi^{-e})\).
+Here the flag is in the semidirect Borel sense: after
+one local conjugation the left matrices for the full
+rational decomposition group are upper triangular.
+
+Suppose an integer \(d\ge1\) satisfies
+\[r_\pi>3d,                       \qquad(\text{SJ.6})\]
+Assume \(r(g)r_0(g)^{-1}\equiv1\pmod{\pi^d}\) for all \(g\),
+and, in the displayed global basis, the truncated logarithm of
+\(r(g)r_0(g)^{-1}\) modulo \(\pi^{3d+1}\) has the sparse form
+\[\begin{split}
+ L(g)={}&\pi^d\{u(g)X+v(g)Y\}
+             +\pi^{2d}w(g)Z+\pi^{3d}W(g),\\
+ &\hspace{30mm}W(g)\in\mathfrak{sl}_3(k).
+\end{split}                                                   \qquad(\text{SJ.7})\]
+Here \(r_0\) is lifted by the finite Teichmüller characters
+before reduction, and (SJ.7) means there are no intermediate
+coefficient powers below \(\pi^{3d}\).
+Then the cochains \(u,v\) satisfy (CM.2), including the strict
+and away-prime conditions on \(v\), and
+\[\mathfrak o_3(u,v)=0.             \qquad(\text{SJ.8})\]
+In particular a point satisfying these explicit hypotheses
+forces the graded, involutive two-parameter cubic jet, even
+though it initially supplies only a one-parameter specialization.
+\end{proposition}
+
+
+\begin{proof}
+The ring \(\mathcal O/\pi^{3d+1}\) has characteristic \(p\)
+by (SJ.6). It contains a coefficient field \(k\): the unique
+lifts of residue elements satisfying \(a^{|k|}=a\) form that
+field, since the derivative is a unit and Frobenius is
+additive in characteristic \(p\).
+Successive \(\pi\)-adic expansion therefore identifies it
+with \(k[\pi]/\pi^{3d+1}\).
+The subalgebra generated by \(\lambda=\pi^d\) is
+\(k[\lambda]/\lambda^4\).
+The finite residual Teichmüller representation lies in
+the constant coefficient field.
+The truncated logarithm is the finite polynomial
+\(N-N^2/2+N^3/3\) for \(N=r(g)r_0(g)^{-1}-1\).
+The hypothesis modulo \(\pi^d\) gives \(N^4=0\) in this
+quotient, so logarithms and exponentials terminate at
+degree three. No characteristic-zero analytic
+logarithm or its convergence range is used.
+
+Project the homomorphism identity first to the coefficient
+of \(\lambda\). It gives the cocycle laws for \(u\) and \(v\).
+Projection to \(\lambda^2Z\) gives (CM.8).
+At degree three put
+\[m(g)=\tfrac12\{W(g)_{12}-W(g)_{23}\},\qquad
+ n(g)=\tfrac12\{W(g)_{21}+W(g)_{32}\}.                  \qquad(\text{SJ.9})\]
+The \(U,V\) lines are separately preserved by the residual
+adjoint action. The BCH calculation therefore gives
+exactly (CM.11) for these \(m,n\).
+The other components of \(W\) enter only linearly at this
+order and can be discarded: none contributes to either
+projected equation. Substituting the independent monomials
+\(s,t,st,s^2t,st^2\) for the indicated five coefficient slots
+now gives the required global homomorphism over \(A_3\).
+Its determinant, grading and involution follow from
+the five trace-zero Lie vectors and (CM.3)--(CM.5).
+
+It remains to verify the local conditions after this
+separation of the parameters.
+At every away-prime inertia subgroup \(I_q\cap G_E\),
+both \(r\) and \(r_0\) are the identity. Every coefficient
+in (SJ.7), including the projections (SJ.9), is therefore
+zero there. The extracted family is unramified over \(E\).
+For \(v\), the larger rational inertia group has quotient
+of order at most two after intersecting \(G_E\), and its
+coefficient character \(\beta\) is unramified.
+A homomorphism from that quotient into the additive
+\(p\)-group \(k\) is zero. Hence \(v\) is unramified on
+the full rational inertia away from \(p\) as required.
+
+At \(p\), choose an inertia element \(\tau\) for which
+\(\psi(\tau),1,\psi(\tau)^{-1}\) are pairwise distinct.
+This is possible because \((p-1)\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2e\).
+The exact ordinary inertia characters reduce to these
+constant characters in our characteristic-\(p\) quotient.
+The ordered eigenflag of \(r(\tau)\) is therefore uniquely
+defined in the neighborhood of the standard flag.
+Its eigenprojectors are polynomials in \(r(\tau)\) with
+unit constant denominators. Because (SJ.7) is defined
+over \(k[\lambda]/\lambda^4\), its normalized lower-unipotent
+flag matrix is defined over the same subalgebra.
+It is the flag furnished by ordinarity, so is stable
+under the full decomposition group.
+
+At first order the only negative Lie vector in (SJ.7)
+is \(Y\). The flag equation consequently gives
+\(v(g)=\beta(g)a-a\) for one constant \(a\in k\) on the full
+decomposition group. Conjugating by \(\exp(\lambda aY)\)
+leaves
+\[\lambda u(g)X+\lambda^2
+       \{w(g)-\tfrac12a(1+\beta(g))u(g)\}Z
+                       +\lambda^3W'(g).                       \qquad(\text{SJ.10})\]
+There is no remaining negative term through degree two.
+Uniqueness of the normalized lower flag means that its
+remaining correction starts at degree three.
+The exact prescribed inertial diagonal implies that
+the coefficient of \(Z\) in (SJ.10) is zero on inertia;
+thus \(w\) has precisely the ordinary normalization used
+in (CM.8).
+
+The \(V\) projection of \(W'\) is a coboundary in
+\(k(\eta\psi^{-1})\): it is canceled by the degree-three
+\(V\) component of that lower flag matrix.
+This projection is exactly the \(st^2V\) coefficient of
+the separated two-parameter family after its conjugation
+by \(\exp(t aY)\), since other components of \(W\) cannot
+interact before degree four.
+A further degree-three \(V\) conjugation makes the
+extracted family upper triangular.
+Its degree-three \(U\) term is already upper triangular,
+and its only diagonal correction is the \(stZ\) term,
+which is zero on inertia. Thus its ordinary local
+condition is exact. This proves (SJ.8) by the cubic
+criterion.
+\end{proof}
+
+\section{primitive signs, special axes, and the 1964 programme}
+\label{section-primitive-signs-special-axes-and-the-196-3}
+
+\begin{proposition}[C44-A31b: a support-lifting shortcut is false]
+\label{proposition-c44-a31b}
+Let \(p\equiv3\pmod4\) and \(k=\overline{\mathbf F}_p\).
+There are a complete mixed-characteristic DVR \(R\) with residue
+field \(k\), a smooth projective abelian fourfold \(\mathcal A/R\),
+and a smooth surface \(S\subset A=\mathcal A_k\) such that:
+
+\begin{enumerate}
+\item
+  the rational algebraic cohomology class \([S]\) is the
+  specialization of an explicit rational algebraic cycle on
+  \(\mathcal A_{\operatorname{Frac}R}\);
+\item
+  the ordinary Bloch semiregularity map
+  \[H^1(S,N_{S/A})\longrightarrow H^3(A,\Omega_A^1)
+  \qquad(\text{A31b.1})\]
+  is injective;
+\item
+  \(S\) has no flat closed lift inside \(\mathcal A\), even
+  after a finite extension of complete DVRs.
+\end{enumerate}
+
+One may take \(R\) of absolute ramification \(p+1\). For this
+choice there is already no flat closed lift of \(S\) inside
+\(\mathcal A\otimes_RR/(\varpi^2)\).
+
+This is a counterexample to a support-lifting shortcut, not a
+nonliftable rational class. The fourfold \(A\) here is abelian,
+not a Lefschetz axis, and \(S\) is not asserted to represent a
+nonzero class in an axis kernel \(A_B\).
+\end{proposition}
+
+
+\begin{proof}
+Put \(W=W(k)\) and let
+\[\mathcal E_0/W:\quad y^2=x^3-x.\]
+Its discriminant is a unit for our odd \(p\). Fix a square root
+\(\eta\) of \(-1\) in \(W\), and let
+\(\iota(x,y)=(-x,\eta y)\). The special elliptic curve \(E/k\)
+is supersingular, as checked in A14b. Since \(p\equiv3\pmod4\),
+\(\mathbf Z_p[\iota]\) is the integer ring \(\mathcal O\)
+of the unramified quadratic extension of \(\mathbf Q_p\).
+
+Choose a cyclic subgroup \(H\) of order \(p\) in
+\(\mathcal E_{0,\overline{\operatorname{Frac}W}}[p]\).
+No such subgroup is \(\iota\)-stable: on the two-dimensional
+\(\mathbf F_p\)-space of \(p\)-torsion, \(\iota\) satisfies the
+irreducible polynomial \(T^2+1\), so it has no invariant line.
+After a finite extension of the complete DVR, \(H\) is defined
+over the fraction field. Its schematic closure \(\mathcal H\)
+in \(\mathcal E_0[p]\) is finite flat of rank \(p\): the closure
+is finite and its coordinate ring is torsion-free over the
+DVR. It remains a subgroup by schematic closure of the
+generic subgroup identities.
+
+Form the quotient elliptic scheme
+\[q:\mathcal E_0\longrightarrow
+             \mathcal E'=\mathcal E_0/\mathcal H.
+\qquad(\text{A31b.2})\]
+The quotient exists as a scheme and \(q\) is a finite locally
+free torsor of degree \(p\), by Stacks, Tag~07S7. The quotient
+is proper and flat. Its generic fibre is an elliptic curve,
+and its special fibre is \(E/\ker F\simeq E^{(p)}=E\):
+a supersingular elliptic curve has a unique subgroup scheme
+of rank \(p\), namely \(\ker F\simeq\alpha_p\).
+The smooth-fibre criterion therefore makes the quotient
+smooth over \(R\), and its zero section makes it an elliptic
+scheme; three times the zero section supplies a relative
+projective embedding. We use the displayed identification of its special
+fibre, under which \(q_k=F\).
+
+Let \(\widehat q\) be the dual isogeny, and define the actual
+endomorphism
+\[f=q\circ(-\iota)\circ\widehat q\in
+                    \operatorname{End}_R(\mathcal E').
+\qquad(\text{A31b.3})\]
+The relative Frobenius satisfies \(F\iota=-\iota F\), since
+\(\eta^p=-\eta\). As \(F\widehat F=[p]\), we obtain
+\[f_k=p\iota.
+\qquad(\text{A31b.4})\]
+On the generic fibre the rational endomorphism
+\[v=f/p=q\circ(-\iota)\circ q^{-1}
+\qquad(\text{A31b.5})\]
+is not an integral endomorphism even over the algebraic
+closure of the fraction field. Indeed, if it were, the
+identity \(vq=q(-\iota)\) would imply
+\(\iota(H)\subset H\), contrary to the invariant-line
+calculation. This argument survives every field extension.
+Equivalently, the multiplier ring of the lattice
+\(\mathcal O+p^{-1}\mathbf Z_p t\), for a generator \(t\) of
+the chosen torsion direction, is
+\(\mathbf Z_p+p\mathcal O\). This is the conductor-\(p\)
+order of the quasi-canonical lift.
+
+There is consequently no endomorphism of \(\mathcal E'\),
+even after finite extension of \(R\), whose special fibre is
+\(\iota\). If \(g\) were such an endomorphism, then
+\(pg-f\) would reduce to zero. Milne's rigidity
+Proposition~20.1 makes this morphism factor through the
+base; because it preserves the zero section, it is zero.
+Thus \(pg=f\) and \(g=v\) on the generic
+fibre, which has just been excluded. No surjectivity of a
+specialization map on homomorphisms has been used.
+
+We now construct the surface and the rational cycle lift.
+Set
+\[\mathcal A=(\mathcal E')^4,\qquad
+ S=\{(x,\iota x,z,0):x,z\in E\}\subset E^4=A.
+\qquad(\text{A31b.6})\]
+Thus \(S\simeq E^2\) is a smooth abelian surface. On the first
+two factors write \(D_1=\{0\}\times E\) and
+\(D_2=E\times\{0\}\). For an elliptic endomorphism \(u\) define
+its cross class by
+\[R(u)=[\Gamma_u]-\deg(u)D_1-D_2.
+\qquad(\text{A31b.7})\]
+It lies in \(H^1(E)\otimes H^1(E)\) and is additive in \(u\).
+For example, pull back the point class by
+\((x,y)\mapsto y-u(x)\); the two pure Kunneth terms are
+\(\deg(u)D_1\) and \(D_2\), while the mixed term is linear in
+the induced map on \(H^1\). This proof gives the same identity
+in etale and crystalline cohomology. Hence
+\[[\Gamma_\iota]=D_1+D_2+\frac1pR(p\iota).
+\qquad(\text{A31b.8})\]
+Use the actual relative endomorphism \(f\) of (A31b.3) to
+define the rational relative divisor cycle
+\[\mathcal Z=D_1+D_2+\frac1p
+       \bigl([\Gamma_f]-p^2D_1-D_2\bigr)
+   =\frac1p[\Gamma_f]-(p-1)D_1+
+                       \frac{p-1}{p}D_2.
+\qquad(\text{A31b.9})\]
+The notation \(D_1,D_2\) on the right denotes their relative
+versions on \((\mathcal E')^2\). By (A31b.4)--(A31b.8), the
+specialization of its cohomology class is \([\Gamma_\iota]\).
+Taking its exterior product with the whole third elliptic
+factor and the zero section of the fourth gives an explicit
+rational relative codimension-two cycle whose special
+cohomology class is \([S]\). Its generic class is algebraic;
+in particular the rational crystalline class of \(S\) lies
+in \(\operatorname{Fil}^2\) for this model.
+
+For semiregularity, both \(N_{S/A}\) and \(K_S\) are trivial.
+The conormal sequence is the constant split sequence of
+vector spaces attached to the inclusion of the abelian
+subvariety \(S\). The dual of (A31b.1), with the local
+generalized-fraction normalization used in A22/A27, is
+\[H^1(A,\Omega_A^3)\longrightarrow
+                  H^1(S,N_{S/A}^{\vee}\otimes K_S).
+\qquad(\text{A31b.10})\]
+It is the tensor product of restriction
+\(H^1(A,\mathcal O_A)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+H^1(S,\mathcal O_S)\) and the surjection of constant
+coefficient spaces
+\[\bigwedge^3 H^0(A,\Omega_A^1)
+       \mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+ H^0(S,N_{S/A}^{\vee})\otimes H^0(S,K_S).
+\qquad(\text{A31b.11})\]
+Restriction is split by projection to factors one and three.
+For (A31b.11), split the cotangent space into the two tangent
+and two conormal directions and project its third exterior
+power onto the summand with two tangent directions and one
+conormal direction. Thus (A31b.10) is surjective. Serre
+duality proves the required injectivity of (A31b.1).
+
+Suppose now that a flat closed lift \(\mathcal S\subset
+\mathcal A\) exists, after any finite extension of complete
+DVRs if necessary. It is smooth, since its special fibre is
+smooth and properness excludes a nonsmooth locus supported
+only on the generic fibre. Project it to factors one and
+three:
+\[t:\mathcal S\longrightarrow(\mathcal E')^2.
+\qquad(\text{A31b.12})\]
+The special map is an isomorphism. The non-quasi-finite
+locus of the proper map \(t\) is closed and misses the special
+fibre, so properness over the DVR makes it empty. Hence \(t\)
+is finite. The map
+\(\mathcal O_{(\mathcal E')^2}\to t_*\mathcal O_{\mathcal S}\)
+is an isomorphism modulo the uniformizer. Its coherent
+cokernel vanishes by Nakayama and properness. Flatness over
+the DVR then makes its kernel vanish modulo the uniformizer,
+and the same argument kills that kernel. Therefore \(t\) is
+an isomorphism.
+
+The second coordinate of this graph, restricted along the
+zero section of the third factor, is a morphism
+\(g:\mathcal E'\to\mathcal E'\) reducing to \(\iota\).
+Subtracting \(g(0)\) gives a zero-preserving morphism with the
+same reduction. By rigidity it is a homomorphism of elliptic
+schemes (Milne, Corollary~20.2(a)), contrary to the
+nonintegrality established above. This proves the asserted
+failure of a support lift, including after finite extension.
+
+Finally one can make the ramification and the first failure
+explicit. The formal group of \(\mathcal E_0\) is the canonical
+height-two formal \(\mathbf Z_p\)-module with its unramified
+quadratic action. Quotienting by the cyclic direction \(H\)
+is precisely a level-one quasi-canonical lift. Gross,
+Proposition~5.3(1)--(3), gives its field of definition over
+the maximal unramified base with ramification degree \(p+1\),
+and says that its formal modulus is a uniformizer. In
+particular it is not isomorphic to the canonical lift
+modulo \(\varpi^2\).
+
+If \(\iota\) lifted as an endomorphism modulo \(\varpi^2\),
+rigidity would preserve its relation \(\iota^2=-1\) and so
+give the full \(\mathcal O=\mathbf Z_p[\iota]\) action on
+the formal group. The height-one \(\mathcal O\)-module has
+trivial deformation space, as used in the proof of Gross,
+Proposition~2.1. It would therefore be the canonical lift
+modulo \(\varpi^2\), a contradiction. The projection and
+Nakayama argument (A31b.12) works equally over the Artin
+ring \(R/(\varpi^2)\): its flatness supplies the required
+vanishing of the Tor term. Thus a flat surface lift to that
+ring is already impossible.
+\end{proof}
+
+\begin{proposition}[C44-A14b: varying the residue characteristic]
+\label{proposition-c44-a14b}
+For every prime \(p\equiv3\pmod4\), over
+\(k=\overline{\mathbf F}_p\) the elliptic curve
+\(E:y^2=x^3-x\) has a smooth connected surface \(S\subset E^4\)
+with all the properties (A14.1)--(A14.2). In particular \(S\) is
+geometrically nonliftable to characteristic zero as an abstract
+smooth projective variety. It is defined over a finite subfield
+of \(k\).
+
+There are genuine Lefschetz axes \(B\subset E^6\) containing
+\(S\times\{0\}^2\) for which \(A_B=\mathbf Qw\) with \(w^2>0\).
+The nonzero primitive class \(w\) cannot lift algebraically on the
+geometric generic fibre of any abstract smooth projective model
+over a complete mixed-characteristic DVR of ramification index
+\(e<p-1\). For a larger ramification index, the precise additional
+initial-lift hypothesis of C44-A31 still gives the same exclusion.
+\end{proposition}
+
+
+\begin{proof}
+We give the actual replacement divisors, so that this extension
+does not silently reuse the characteristic-three graph formula.
+Choose \(\eta\in\mathbf F_{p^2}\) with \(\eta^2=-1\), and put
+\[\iota(x,y)=(-x,\eta y),\qquad
+ \pi(x,y)=(x^p,y^p).
+\qquad(\text{A14b.1})\]
+Then \(\iota^2=-1\) and \(\pi\iota=-\iota\pi\) because
+\(\eta^p=-\eta\). Let \(\chi\) be the quadratic character on
+\(\mathbf F_p\), extended by \(\chi(0)=0\). Since
+\[(-x)^3-(-x)=-(x^3-x),\qquad \chi(-1)=-1,\]
+pairing \(x\) and \(-x\) gives
+\(\sum_x\chi(x^3-x)=0\). Thus \(\#E(\mathbf F_p)=p+1\),
+the Frobenius polynomial is \(T^2+p\), and
+\(\pi^2=-p\) by Cayley--Hamilton and Tate-module faithfulness.
+Consequently \([p]=-\pi^2\) is purely inseparable, so \(E\) is
+supersingular. These are the same elementary endomorphism and
+point-count inputs used in A10, now with \(p\) retained.
+
+The auxiliary coefficient prime remains \(5\); it differs from
+every \(p\equiv3\pmod4\). On \(H^1(E,\mathbf F_5)\) choose a basis
+in which
+\[I=\iota^*=\begin{pmatrix}2&0\\0&3\end{pmatrix},\qquad
+ P=\pi^*=\begin{pmatrix}0&1\\-p&0\end{pmatrix}.
+\qquad(\text{A14b.2})\]
+Indeed \(I^2=-1\) and \(\det I=1\) force both distinct eigenvalues
+\(2,3\) to occur. The invertible \(P\) interchanges their eigenspaces;
+rescaling one eigenvector makes its upper-right entry one, and
+\(P^2=-p\) gives the other entry. As in A10, write
+\([0]=\lambda e_0e_1\) with \(\lambda\in\mathbf F_5^\times\);
+no symplectic normalization of the chosen basis is assumed.
+Use the same basis and the same \(\lambda\) on all four factors.
+
+For each pair \(i<j\), let \(D_i=\operatorname{pr}_i^*[0]\) and
+define the actual integral graph divisors
+\[R_{ij,u}=(\operatorname{pr}_i+u\operatorname{pr}_j)^*[0]
+                     -D_i-(\deg u)D_j,
+ \qquad u=1,\iota,\pi,\pi\circ\iota,
+\qquad(\text{A14b.3})\]
+where the four degrees are now \(1,1,p,p\). All these divisors
+are defined over \(\mathbf F_{p^2}\). Put
+\(a=2i-2,b=a+1,c=2j-2,d=c+1\). In the cross-coordinate order
+\((ac,ad,bc,bd)\), their normalized modulo-five classes are
+\[(0,1,4,0),\quad(0,3,3,0),\quad
+ (1,0,0,p),\quad(2,0,0,3p).
+\qquad(\text{A14b.4})\]
+For the last column the pullback matrix is \(IP\), since pullback
+reverses \(\pi\circ\iota\). Directly, the cross part for a matrix
+\(M\) is obtained from
+\[(e_a+M_{11}e_c+M_{21}e_d)
+ (e_b+M_{12}e_c+M_{22}e_d).\]
+The \(ac,bd\) coefficient matrix of the last two columns is
+\(\left(\begin{smallmatrix}1&2\\p&3p\end{smallmatrix}\right)\),
+whose determinant is \(p\ne0\) in \(\mathbf F_5\).
+
+For \(x\in\mathbf F_5\), denote its representative in
+\(\{0,1,2,3,4\}\) by \(\langle x\rangle_5\). The required integral
+divisors are
+\[\begin{aligned}
+ F_{ac}&=3R_{ij,\pi}+4R_{ij,\pi\circ\iota},\\
+ F_{ad}&=3R_{ij,1}+R_{ij,\iota},\\
+ F_{bc}&=2R_{ij,1}+R_{ij,\iota},\\
+ F_{bd}&=\langle-2p^{-1}\rangle_5 R_{ij,\pi}
+              +\langle p^{-1}\rangle_5 R_{ij,\pi\circ\iota},
+ \qquad F_{2i-2,2i-1}=D_i.
+ \end{aligned}
+\qquad(\text{A14b.5})\]
+Multiplying the columns in (A14b.4) verifies
+\(\operatorname{cl}_5(F_{ab})=\lambda e_ae_b\) for every pair
+\(a<b\). At \(p=3\) the last coefficients are \((1,2)\), exactly
+the original formula. Thus the only coefficient formula that
+changes with the residue of \(p\) modulo five is \(F_{bd}\).
+
+Use the \emph{same} seventy displayed integers \(c_{abcd}\) from
+A10 and set
+\[z_p=\sum_{a<b<c<d}c_{abcd}F_{ab}F_{cd}.
+\qquad(\text{A14b.6})\]
+Its class modulo five is the same \(\lambda^2u_0\). The exact
+derivative minor in the existing
+\texttt{supersingular\_class\_certificate.json} is therefore
+unchanged: it is
+\[26723729698312903479574054159209851065213568
+                         \equiv3\pmod5.
+\qquad(\text{A14b.7})\]
+For the actual integral tensor the minor reduces to
+\(\lambda^{128}\cdot3=3\). Consequently the actual
+\(\mathbf Q_5\) tensor has zero infinitesimal stabilizer. This
+is the fixed, independently verified certificate of A10, not
+a new random search or an assertion about unknown higher
+\(5\)-adic coordinates.
+
+Now perform the complete geometric construction of A14 with
+\(z_p\) in place of \(z\). The identity
+\(xy=3((x+y)^2-x^2-y^2)\) in modulo-five cohomology, the direct
+sums of inverse line-bundle pairs, and ample twists by fifth
+powers give a split ample bundle \(\mathcal E\) with
+\(c_2(\mathcal E)\equiv\operatorname{cl}_5(z_p)\).
+The independent first-jet incidence bounds are unchanged:
+the deeper matrix-rank stratum has codimension six in a
+fourfold, and failure of transversality to the codimension-two
+rank stratum has total codimension five. Thus a general
+maximal-minor locus is a smooth surface; nonvanishing of
+\(c_2(\mathcal E)\) proves it is nonempty. The incidence
+calculation gives \([S]=c_2(\mathcal E)\).
+
+The explicit Hilbert--Burch resolution in A14 consists of
+anti-ample line bundles on the abelian fourfold. Its
+cohomology gives connectedness and
+\(H^1(\mathcal O_S)=H^1(\mathcal O_{E^4})\) in every
+characteristic. The Kummer/Picard argument with coefficient
+prime five gives \(H^1(E^4,\mathbf Q_5)\simeq H^1(S,\mathbf Q_5)\).
+The dual top-cup tensor and its zero-stabilizer calculation
+use only this isomorphism and the same unit minor. A
+characteristic-zero lift would supply a nonzero real Hodge
+complex structure in that stabilizer, contradicting it.
+Every step and every invertibility used in this construction
+is exactly as checked in A14; none requires the residue
+characteristic to equal three. The nonempty parameter open
+and its chosen point descend to a finite field.
+
+Embed \(S\) into \(E^6\) by two zero coordinates. The prescribed
+centre existence and positivity of A06, the primitive
+semiregularity of A22 and the constrained moment construction
+of A18 apply for every odd \(p\). Taking the polarization high
+enough for all three conclusions and then a selected closed
+axis gives \(A_B=\mathbf Qw\), \(w^2>0\). If \(e<p-1\), A31 has
+\(n_0=1\), so its initial smooth embedded lift is simply \(S\).
+It excludes algebraic lifting of \(w\) for every such abstract
+model. For larger \(e\) its explicit hypothesis is retained.
+\end{proof}
+
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
+\label{section-degrees-theta-norms-and-semiregularity-i-4}
+
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{proposition}[A nonzero period with a semiregularity kernel]
+\label{proposition-prop-semireg-period-counterexample}
+There is a smooth surface in a CM abelian threefold with a nonzero
+product of two holomorphic and two antiholomorphic one-forms for
+which the Bloch semiregularity kernel has dimension at least eight. The product means a nonzero integral \(\int_Y(\alpha\wedge\beta)\wedge\overline{\alpha\wedge\beta}\) for two holomorphic one-forms pulled back from the ambient variety. The Bloch map is \(H^1(Y,N_{Y/A})\to H^2(A,\mathcal O_A)\) for this divisor surface in a threefold.
+\end{proposition}
+
+
+\begin{proof}
+Let \(E\) be a CM elliptic curve, \(B=E^2\), and
+\(L=\mathcal O_E(3[0])\boxtimes\mathcal O_E(3[0])\).
+A general \(C\in|L|\) is smooth and connected. Since \(L^2=18\) and
+\(K_B=\mathcal O_B\), adjunction gives \(g(C)=10\) and
+\(N_{C/B}=K_C\). Put \(A=B\times E\) and \(Y=C\times E\).
+Then \(N_{Y/A}=K_C\boxtimes\mathcal O_E\), so Künneth gives
+\(h^1(Y,N)=1+10=11\). The divisor semiregularity target
+\(H^2(A,\mathcal O_A)\) has dimension three.
+The curve \(C\) dominates the first elliptic factor: otherwise its
+ample divisor class would be a fibre class. Hence a nonzero one-form
+from that factor restricts to a nonzero form \(\alpha\) on \(C\).
+For a nonzero one-form \(\beta\) on the last \(E\), the integral
+\(\int_Y(\alpha\wedge\beta)\wedge\overline{\alpha\wedge\beta}\)
+is nonzero, by the product formula and positivity of the two
+one-dimensional integrals.
+\end{proof}
+
+\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
+\label{section-hodge-conjecture-weil-classes-mumford-s--5}
+
+\begin{proposition}[SF-CM05: the literal elliptic-chain boundary fails]
+\label{proposition-sf-cm05}
+\emph{In its source, before it:} The linear and descent results in this section are independent of a conjectural cycle construction.
+
+On \(A_3=E_1\times E_2\times E_3\), for \(b\in E_2\setminus\{0\}\),
+put
+\[C_b=(E_1\times\{0\}\times\{0\})
+ \cup(\{0\}\times E_2\times\{0\})
+ \cup(\{0\}\times\{b\}\times E_3).\]
+Its ideal sheaf is not semiregular. If a finite translation subgroup
+\(H\subset A_3\) gives pairwise disjoint translates of \(C_b\), the
+ideal of their union with its canonical \(H\)-linearization is not
+weakly \(H\)-semiregular. The defect persists for the natural product
+action on exterior products of two such orbit ideals, and under line
+bundle twists or derived equivalences.
+\end{proposition}
+
+
+\begin{proof}
+The curve is a connected genus-three chain with two ordinary nodes.
+At either node its ideal has local form \((z,xy)\) in the smooth
+threefold, so it is a local complete intersection. Its normal sheaf
+has at least four independent global sections: the three translations
+of \(A_3\), and the variation of \(b\). To verify independence, restrict
+to the smooth portions of the three components. A translation vector
+\((v_1,v_2,v_3)\) has normal components
+\[(v_2,v_3),\qquad(v_1,v_3),\qquad(v_1,v_2).\]
+The \(b\)-variation is zero on the first two components and nonzero
+only in the \(E_2\)-normal direction of the third. A translation
+matching its first two restrictions must be zero and cannot match
+the third. The same calculation shows that the three translation
+directions themselves are independent. These are Hilbert tangent
+vectors: \(C_b\) is a flat family locally in \(b\), with constant nodal
+local equations, component genera and incidence relations.
+
+Write \(I=\mathcal I_{C_b}\). In the exact sequence obtained by applying
+\(\operatorname{Hom}(I,-)\) to
+\(0\to I\to\mathcal O_{A_3}\to\mathcal O_{C_b}\to0\),
+the map \(\operatorname{Hom}(I,I)\to\operatorname{Hom}(I,\mathcal O_{A_3})\)
+is the isomorphism \(\mathbf C\to\mathbf C\). Consequently
+\[H^0(N_{C_b/A_3})=\operatorname{Hom}(I,\mathcal O_{C_b})
+ \hookrightarrow\operatorname{Ext}^1(I,I).\]
+Tensoring by \(\operatorname{Pic}^0(A_3)\) gives another
+three-dimensional subspace \(H^1(\mathcal O_{A_3})\). Its trace is
+the identity because \(I\) has rank one, whereas the embedded ideal
+deformations have trivial determinant. Thus the two subspaces are
+independent and \(\operatorname{ext}^1(I,I)\ge7\).
+Serre duality on the abelian threefold gives
+\(\operatorname{ext}^2(I,I)\ge7\). The full semiregularity target has
+dimension
+\[h^2(\mathcal O_{A_3})+h^3(\Omega^1_{A_3})=3+3=6,\]
+so the map is not injective.
+
+For the orbit union \(Z_b=\bigcup_{h\in H}(C_b+h)\), disjointness
+persists locally in \(b\). Its invariant normal directions contain the
+same four-dimensional diagonal subspace. The three trace directions
+from \(H^1(\mathcal O_{A_3})\) are invariant. Translation preserves
+the volume form, so equivariant Serre duality yields
+\(\dim\operatorname{Ext}^2(\mathcal I_{Z_b},\mathcal I_{Z_b})^H\ge7\).
+More decisively, descent identifies the invariant object with the
+ideal of the embedded image of \(C_b\) in the abelian threefold
+\(A_3/H\). That object's ordinary semiregularity target again has
+dimension six. It is therefore not semiregular in the invariant
+category, which is exactly failure of weak \(H\)-semiregularity.
+The automorphisms of the ideal are scalars; other linearizations
+only tensor its descent by a torsion line bundle and do not repair
+the kernel.
+
+On the exterior product, take a nonzero kernel element in one
+factor's \(\operatorname{Ext}^2\) and tensor it with the other
+factor's identity. The Kunneth summand is nonzero but its full trace
+is zero. Twisting by line bundles multiplies the trace by an
+invertible exponential; derived equivalence transports the
+categorical trace and its kernel. Thus the defect persists under
+the stated operations.
+\end{proof}
+
+\section{Grothendieck's Picard and Jacobian dossiers}
+\label{section-grothendieck-s-picard-and-jacobian-dossi-6}
+
+\begin{proposition}[R3/A3t: tangent calculation; Proved]
+\label{proposition-a-tangent}
+For \(\dim X\geq2\) and any smooth hyperplane \(Y\), the scheme-theoretic
+restriction kernel \(K\) satisfies
+\[\mathop{\mathrm{Lie}}K=\ker\bigl(H^1(X,\mathcal O_X)\to H^1(Y,\mathcal O_Y)\bigr)
+        =h\,H^1(X,L^{-1}).\]
+Multiplication by \(h\) on this last group is injective; therefore
+\(\dim_k\mathop{\mathrm{Lie}}K=h^1(X,L^{-1})\). If the kernel under consideration is
+finite and connected, it is trivial exactly when this group vanishes.
+\end{proposition}
+
+
+\begin{proof}
+First-order line-bundle deformations have transition units
+\(1+\epsilon a_{ij}\), giving tangent space \(H^1(\mathcal O)\); tangent spaces
+preserve kernels. Apply the long exact sequence of
+\(0\to L^{-1}\xrightarrow{h}\mathcal O_X\to\mathcal O_Y\to0\), observing that
+\(H^0(X,\mathcal O_X)\to H^0(Y,\mathcal O_Y)\) is the identity of \(k\).
+For a finite connected group scheme over \(k\), vanishing of the tangent
+space gives \(\mathfrak m/\mathfrak m^2=0\) in its local Artinian ring.
+Nakayama's lemma gives \(\mathfrak m=0\), so it is trivial.
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
+\label{section-cohomological-dimension-picard-group-sch-7}
+
+\begin{proposition}[Artinian rigidity and finite-jet framing of full RDP bundles]
+\label{proposition-d-rdp-artinian-full-bundle-framing}
+Let \(Y\) be the fixed minimal resolution of an algebraic henselian
+or complete rational double point over an algebraically closed field
+\(k\). Let \(\mathcal F,\mathcal G\) be full bundles of reflexive modules,
+of ranks \(r,s\). Let \(\Lambda\) be a local Artinian \(k\)-algebra with
+residue field \(k\), and write \(Y_\Lambda=Y\times_k\operatorname{Spec}\Lambda\).
+
+Every vector bundle \(\mathcal F_\Lambda\) on \(Y_\Lambda\) with
+identified closed fibre \(\mathcal F\) is isomorphic to
+\(\mathcal F\otimes_k\Lambda\), through an isomorphism inducing that
+identification. More generally, over a small extension
+\(\Lambda'\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \Lambda\) with kernel \(J\) annihilated
+by the maximal ideal, a specified isomorphism between two such
+bundles over \(\Lambda\) lifts to an isomorphism over \(\Lambda'\).
+
+Suppose in addition that \(Y\) resolves an \(A\)-chain, and fix
+the disjoint transverse branches \(B\) and the finite subscheme
+\(T\subset B\) from Proposition~[D:A-chain-finite-jet-framing].
+For any vector-bundle families \(\mathcal F_\Lambda,\mathcal G_\Lambda\)
+with the specified full closed fibres, the image
+\[H^0(Y_\Lambda,\mathcal Hom(\mathcal F_\Lambda,\mathcal G_\Lambda))
+ \longrightarrow
+ H^0(B_\Lambda,\mathcal Hom(\mathcal F_\Lambda,\mathcal G_\Lambda)|_{B_\Lambda})
+                                                        \qquad(\text{D.AF.1})\]
+contains all sections vanishing on \(T_\Lambda\).
+Its cokernel is a finite free \(\Lambda\)-module of rank at most
+\(rs\operatorname{length}_k(T)\); its identification with the
+scalar extension of the closed-fibre cokernel may depend on
+the chosen trivializations of the two families.
+
+For a small extension as above, a specified global map over
+\(\Lambda\) and a compatible boundary map over \(\Lambda'\)
+have a simultaneous global lift if and only if their difference
+class vanishes in
+\[\operatorname{coker}\!\left[
+ H^0(Y,\mathcal Hom(\mathcal F,\mathcal G))
+ \to H^0(B,\mathcal Hom(\mathcal F,\mathcal G)|_B)
+ \right]\otimes_k J.                                   \qquad(\text{D.AF.2})\]
+This class is determined by the fixed finite jets on \(T\).
+If the specified map over \(\Lambda\) is an isomorphism, any
+simultaneous lift is an isomorphism.
+
+These statements require actual vector bundles on the fixed
+\(Y_\Lambda\). They do not assert that a relative maximal
+Cohen--Macaulay module has a flat, locally free full pullback,
+and they do not allow the singularity or its resolution to vary.
+\end{proposition}
+
+
+\begin{proof}
+Lemma~[D:RDP-full-Hom-vanishing] gives
+\[H^1(Y,\mathcal End(\mathcal F))=0,\qquad
+ H^1(Y,\mathcal Hom(\mathcal F,\mathcal G))=0.             \qquad(\text{D.AF.3})\]
+We recall the elementary deformation calculation explicitly.
+Take a finite affine cover of the quasi-compact separated
+scheme \(Y\) on which the closed-fibre bundles are free.
+All finite intersections are affine. On each member of
+the cover, a basis over a nilpotent quotient lifts to a
+basis of a vector bundle: lift its vectors and use
+Nakayama; the resulting map between equal-rank finite
+projective modules is invertible modulo a nilpotent ideal
+and therefore invertible.
+
+Consider a small extension \(\Lambda'\to\Lambda\) and a
+specified isomorphism between the two reductions.
+Choose local lifts of its matrices. They are automatically
+invertible. Their differences on pairwise overlaps lie
+in the square-zero kernel and, after using the specified
+closed-fibre identifications, form an additive Cech
+\(1\)-cocycle in
+\(\mathcal Hom(\mathcal F,\mathcal F)\otimes_kJ\)
+(or in the corresponding Hom between the two identified
+full closed fibres). Equation (D.AF.3) makes this a
+coboundary. Subtracting a \(0\)-cochain corrects the local
+lifts so that they glue to a global isomorphism.
+Applying this successively along a composition series
+of \(\Lambda\) proves the asserted constancy, with any
+specified closed-fibre identification retained.
+The same argument for arbitrary local matrix lifts,
+without the invertibility requirement, lifts global maps
+between the two bundle families.
+No properness over \(k\) or finite-dimensionality of the
+global Hom space is needed for this Cech argument.
+
+Choose the resulting isomorphisms of \(\mathcal F_\Lambda\)
+and \(\mathcal G_\Lambda\) with their constant families.
+Because \(\Lambda\) is finite-dimensional and flat over \(k\),
+the groups of sections on \(Y_\Lambda\) and \(B_\Lambda\)
+of their Hom bundles are the corresponding closed-fibre
+groups tensored with \(\Lambda\). This follows directly
+from the same finite affine Cech complex; on the branches
+it is the equality
+\(k[[w]]\otimes_k\Lambda=\Lambda[[w]]\).
+Tensoring the image inclusion in
+Proposition~[D:A-chain-finite-jet-framing]
+therefore proves (D.AF.1).
+Tensoring its finite-dimensional cokernel identifies
+the relative cokernel with a finite free \(\Lambda\)-module
+of the asserted rank. These conclusions are invariant
+under the chosen trivializations.
+
+Finally, lift the given global map from \(\Lambda\) to
+\(\Lambda'\) without its boundary constraint, using the
+second vanishing in (D.AF.3). Its boundary restriction
+differs from the prescribed boundary lift by a section
+of \(\mathcal Hom(\mathcal F,\mathcal G)|_B\otimes_kJ\).
+A different global lift changes this section by the
+image of a global Hom section tensored with \(J\).
+This proves that the well-defined obstruction is exactly
+(D.AF.2), and that its vanishing is necessary and sufficient.
+The image inclusion from the finite-jet proposition
+makes its class depend only on restriction to \(T\).
+A global map reducing to an isomorphism modulo a
+nilpotent ideal is an isomorphism on every affine chart,
+which proves the last assertion.
+\end{proof}
+
+\bibliography{examples-defos-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

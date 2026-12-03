@@ -1,0 +1,332 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Local Cohomology}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{local-cohomology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 7 of them, from 3 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{cote 66: numerical, homological and rational equivalence}
+\label{section-cote-66-numerical-homological-and-ration-1}
+
+\begin{theorem}[Counterexample and known replacement; questions in SGA 1962]
+\label{theorem-thm-b3-sga2}
+The reference is to SGA~2, and its proposed finiteness statements
+cannot all be recorded as affirmative theorems. In particular
+SGA~2, Exposé XIII, Conjecture 1.1 is false: a local cohomology
+module of a finite module over a regular noetherian ring need not
+have finitely generated \(I\)-annihilator.
+A precise positive local Lefschetz conclusion is that every
+noetherian local complete-intersection ring of dimension at least
+four is parafactorial. Consequently a noetherian local
+complete-intersection ring that is factorial at every prime of
+height at most three is factorial.
+\end{theorem}
+
+
+\begin{proof}
+For the negative assertion let \(A=k[u,v,x,y]\),
+\(M=R=A/(ux-vy)\) and \(I=(u,v)\). The \v{C}ech complex computes
+\[H^2_I(M)=R_{uv}/(R_u+R_v).\]
+For every \(n\geq0\) let \(e_n\) be the class of
+\(x^n/(uv^{n+1})\). Multiplication by \(u\) is zero modulo \(R_v\);
+multiplication by \(v\) is zero modulo \(R_u\), since
+\(x^n/(uv^n)=y^n/u^{n+1}\). Likewise \(xe_n\) is represented by
+\(y^{n+1}/u^{n+2}\) and \(ye_n\) by \(x^{n+1}/v^{n+2}\), so every
+\(e_n\) is annihilated by \((u,v,x,y)\).
+
+To verify nonvanishing and independence, embed the toric domain
+\(R\) into \(k[a,b,c,d]\) by
+\(u=ac\), \(v=ad\), \(x=bd\), \(y=bc\).
+Its only defining relation is \(ux-vy\) (the kernel is a prime of
+height one containing this irreducible polynomial).
+In the resulting Laurent monomial algebra, \(e_n\) is
+\(a^{-n-2}b^nc^{-1}d^{-1}\). Every monomial in \(R_u\) has
+nonnegative \(d\) exponent and every monomial in \(R_v\) has
+nonnegative \(c\) exponent. Distinct displayed monomials are
+therefore linearly independent modulo \(R_u+R_v\).
+Thus \(\operatorname{Hom}_A(A/I,H^2_I(M))\) contains an infinite
+dimensional subspace annihilated by the maximal ideal
+\((u,v,x,y)\). If this Hom module were finitely generated, its
+maximal-ideal annihilator would be a finite submodule over the
+noetherian ring \(A\), hence finite dimensional over \(k\), a
+contradiction. This explicitly refutes the conjecture as stated
+in [BSGA2, Expos\'e XIII, Conjecture 1.1, pp.~173--174 of the original;
+editorial discussion and Hartshorne attribution].
+The original counterexample is
+[BHartshorne1970, Section 3, pp.~149--151], with
+\(A=k[x,y][[u,v]]\) and \(M=A/(xu+yv)\); those pages have been
+visually checked. The polynomial-ring variant above supplies
+its own proof without a completion comparison being assumed.
+
+For the positive assertion use
+[BSGA2, Expos\'e XI, Theorem 3.13(ii) and Corollary 3.14,
+original p.~132]. Parafactoriality here includes depth
+at least two and \(\operatorname{Pic}(\operatorname{Spec}A\setminus
+\{\mathfrak m\})=0\). To obtain factoriality, induct on dimension:
+the hypothesis and localization of a complete intersection make
+all punctured local rings factorial by induction, and
+parafactoriality removes the remaining divisor class at the
+closed point. This is the proof of Corollary 3.14. These statements
+address concrete questions within the SGA~2 programme; the
+undifferentiated heading is not a claim that every conjecture in
+that volume has a positive answer.
+\end{proof}
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 58}
+\label{section-from-grothendieck-s-manuscripts-montpell-2}
+
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Depth criteria for boundary comparison isomorphisms]
+\label{proposition-h0a2-1-67}
+The simultaneous Ext-support and depth conditions are equivalent to \ensuremath{\alpha}\ensuremath{_{i}} being bijective for all i\ensuremath{\leq}n and sufficiently large m; the stated lower-degree vanishing and boundary injectivity follow.
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{dualizing-theorem-local-duality}.
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/058.1–10 (first two chains) (stated; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+No additional reconstruction beyond the explicit standing conventions.
+
+Here \(X=\mathbb P^r_k\), \(Z=X-U\) is a finite set of closed points, \(F\) is coherent, and \(E^j=\mathcal Ext^j_X(F,\omega_X)\). Localization gives
+\[\cdots\to H^i_Z(X,F(-m))\xrightarrow{\alpha_i}H^i(X,F(-m))\to H^i(U,F(-m))\to H^{i+1}_Z(X,F(-m))\to\cdots.\]
+Serre duality, the local-to-global Ext spectral sequence and positive Serre vanishing identify the dual of the middle group, for \(m\gg0\), with \(\Gamma(X,E^{r-i}(m))\). Local duality identifies the continuous dual of the supported group with \(\prod_{z\in Z}\widehat E^{r-i}_z(m)\). The transpose of \(\alpha_i\) is the restriction/completion map between these two modules; these are the maps in the manuscript diagram. Local duality is SGA~2 V.2.1; the graded negative-twist criterion is XII.1.4. The completed stalk on the right is finite-dimensional precisely when \(z\) is isolated in \(\operatorname{Supp}E^{r-i}\cup\{z\}\). In that case positive twisting makes global sections onto those finite jets. Conversely a quotient of the finite-dimensional space of global sections is finite-dimensional. Therefore \(\alpha_i\) is injective for large \(m\) exactly under that isolation condition. It is bijective for large \(m\) exactly when \(\operatorname{Supp}E^{r-i}\subset Z\): once the stalks at \(Z\) are isolated, a nonzero residual coherent summand away from \(Z\) has nonzero globally generated sections after large twisting and gives a kernel to the transpose. This checks both arrow directions, without replacing the overwritten word on 58:56. The equivalence for all \(i\leq n\) with depth \(>n\) uses local duality at the closed points of the regular ambient \(\mathbb P^r\). The localization sequence then gives \(H^i(U,F(-m))=0\) for \(i<n\) and injectivity of \(H^n(U,F(-m))\to H^{n+1}_Z(X,F(-m))\). The latter is injectivity, as the inserted ink states; no surjectivity is asserted.
+
+SGA 2 XII.1.4 and the localization sequence.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[Negative-twist vanishing at a finite boundary]
+\label{proposition-h0a2-1-68}
+The simultaneous negative-vanishing, Ext-support and two depth conditions in B\ensuremath{_{n}} are equivalent.
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{dualizing-theorem-local-duality}.
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/058.11–21 (B\ensuremath{_{n}}) (stated; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+Closed points of U are understood in the depth conditions, as in the preceding chain; the separately problematic graded line has its own row.
+
+Use the localization sequence and the duality calculation of H0A2.1.65. Simultaneous vanishing \(H^i(U,F(-m))=0\) for \(i\leq n\), \(m\gg0\), is equivalent to \(\alpha_i\) bijective for \(i\leq n\) and \(\alpha_{n+1}\) injective. Via the Ext supports this is equivalent to closed-point depth \(>n\) throughout \(U\), and depth \(>n+1\) at the closed points of \(U\) in some neighbourhood of \(Z\). The existence of a common neighbourhood follows by removing the finitely many closed Ext supports away from \(Z\). This is the condition denoted \(B_n\) on the page. Its near-\(Z\) part also implies that the local cohomology groups \(H^{i+1}_z(F_z)\) have finite length for \(i\leq n\), hence all the \(H^i(U,F)\) in that range are finite-dimensional. Positive-degree graded finiteness follows from coherence of \(R^ij_*(F|U)\) and Serre vanishing, with \(j:U\hookrightarrow X\). To characterize \(B_n\) by a graded module one must use the whole \(\mathbb Z\)-graded module: finite generation over the nonnegatively graded polynomial ring forces its sufficiently negative pieces to vanish. Keeping only \(m\geq0\) loses this last requirement.
+
+SGA 2 XII.1.4 and XII.5.2--5.5 contain the corresponding depth and finiteness results.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[Finiteness in one cohomological degree at a finite boundary]
+\label{proposition-statement-72}
+The finite-dimensional, finite-length, isolated-Ext-support and eventual negative-restriction-surjectivity conditions are equivalent.
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{dualizing-theorem-local-duality}.
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), the cote recorded in RECORDS.jsonl (stated; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+The scan, rather than the expected map, decides the two minus signs.
+
+Here \(X=\mathbb P^r_k\), \(Z=X-U\) is a finite set of closed points, \(F\) is coherent, and \(E^j=\mathcal Ext^j_X(F,\omega_X)\). Localization gives
+\[\cdots\to H^i_Z(X,F(-m))\xrightarrow{\alpha_i}H^i(X,F(-m))\to H^i(U,F(-m))\to H^{i+1}_Z(X,F(-m))\to\cdots.\]
+Serre duality, the local-to-global Ext spectral sequence and positive Serre vanishing identify the dual of the middle group, for \(m\gg0\), with \(\Gamma(X,E^{r-i}(m))\). Local duality identifies the continuous dual of the supported group with \(\prod_{z\in Z}\widehat E^{r-i}_z(m)\). The transpose of \(\alpha_i\) is the restriction/completion map between these two modules; these are the maps in the manuscript diagram. Local duality is SGA~2 V.2.1; the graded negative-twist criterion is XII.1.4. The completed stalk on the right is finite-dimensional precisely when \(z\) is isolated in \(\operatorname{Supp}E^{r-i}\cup\{z\}\). In that case positive twisting makes global sections onto those finite jets. Conversely a quotient of the finite-dimensional space of global sections is finite-dimensional. Therefore \(\alpha_i\) is injective for large \(m\) exactly under that isolation condition. It is bijective for large \(m\) exactly when \(\operatorname{Supp}E^{r-i}\subset Z\): once the stalks at \(Z\) are isolated, a nonzero residual coherent summand away from \(Z\) has nonzero globally generated sections after large twisting and gives a kernel to the transpose. This checks both arrow directions, without replacing the overwritten word on 58:56. The two neighbouring cohomology groups on projective \(X\) are finite-dimensional. Thus localization shows that \(H^i(U,F)\) is finite-dimensional exactly when \(\bigoplus_{z\in Z}H^{i+1}_z(F_z)\) is. Local duality makes this equivalent to finite length of the completed \(E^{r-i-1}_z\), hence to isolation of \(z\) in its support. The preceding duality calculation makes this \(\alpha_{i+1}\) injective for large \(m\). Exactness finally gives surjectivity of \(H^i(X,F(-m))\to H^i(U,F(-m))\). Both twists are negative in the enlarged scan; the supplied first positive twist is recorded as a reading correction.
+
+SGA 2 V.2.1 and XII.5; the maps are the exact localization maps.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[Simultaneous cohomological finiteness and coherent direct images]
+\label{proposition-h0a2-1-73}
+The simultaneous finite-dimensional, punctured-neighbourhood depth, coherent direct-image and nonnegative graded-finiteness conditions in A\ensuremath{_{n}} agree.
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{local-cohomology-lemma-finiteness-Rjstar}.
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/060.1–end (A\ensuremath{_{n}} chain) (stated; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+No additional reconstruction beyond the explicit standing conventions.
+
+Apply H0A2.1.72 simultaneously for \(0\leq i\leq n\). SGA~2 VIII.2.1 translates finiteness of the supported local cohomology into the stated depth criterion near \(Z\). For \(i>0\), \(R^ij_*(F|U)=\mathcal H^{i+1}_Z(F)\); in degree zero use the exact sequence \(0\to\mathcal H^0_Z(F)\to F\to j_*(F|U)\to\mathcal H^1_Z(F)\to0\). Since \(Z\) is finite, coherence of these supported sheaves is finite length. For large positive \(m\), the Leray spectral sequence and Serre vanishing give \(H^i(U,F(m))=H^0(X,R^ij_*(F|U)(m))\) in the indicated finite range. The section modules of coherent sheaves are finitely generated. Conversely finite generation of those nonnegative graded modules implies finite-dimensional degree-zero terms and hence the preceding criterion. This verifies the circled restriction \(m\geq0\) on 58:60 and explains why that restriction cannot also characterize \(B_n\) in H0A2.1.69.
+
+SGA 2 VIII.2.1 and XII.5.2--5.5.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[Eventual positive vanishing and local cohomology]
+\label{proposition-h0a2-1-74}
+Positive-twist vanishing in a fixed positive degree is equivalent to vanishing of that supported local-cohomology sheaf. Simultaneous degrees 1\ensuremath{\ldots} n, together with F=j\_*F\textbar U, are equivalent to depth \textgreater n+1 along Z.
+\end{proposition}
+
+
+\noindent
+This is a special case of Lemma \ref{dualizing-lemma-depth}.
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 58/062.t1–28 (C\ensuremath{'}\ensuremath{_{i}}, C\ensuremath{_{n}}) (stated; Undated; cote 58 catalogue: from 1964). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+Transcription-only page: no scan supplied. The bracketed F=j\_*F\textbar U is retained.
+
+For \(m\gg0\), the projective groups \(H^i(X,F(m))\) and \(H^{i+1}(X,F(m))\) vanish. Localization then identifies \(H^i(U,F(m))\) with \(\bigoplus_{z\in Z}H^{i+1}_z(F_z)\otimes\mathcal O(m)_z\). Tensoring with an invertible module preserves vanishing. The local-to-sheaf identification gives \(R^ij_*(F|U)=\mathcal H^{i+1}_Z(F)\) for \(i>0\). The added hypothesis \(F=j_*(F|U)\) is equivalent to vanishing in local-cohomology degrees zero and one. Together with the preceding degrees \(2,\ldots,n+1\), the depth criterion SGA~2 III.3.3 gives depth at least \(n+2\). This checks the extra hypothesis actually written in brackets.
+
+SGA 2 III.3.3 and XII.5.5.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\section{primitive signs, special axes, and the 1964 programme}
+\label{section-primitive-signs-special-axes-and-the-196-3}
+
+\begin{proposition}[C44-A31v: a finite colimit under ample conormal]
+\label{proposition-c44-a31v}
+Let \(B\) be a smooth projective fourfold over an algebraically
+closed field \(k\) of characteristic \(p>0\), and let
+\(S\subset B\) be a smooth surface with ample conormal bundle
+\(N_{S/B}^*\).
+Use the supported sheaves
+\[M_a^b=\mathcal Ext_B^2(\mathcal O_B/I_S^a,\Omega_B^b),
+ \qquad
+ C_M=[M_{M-1}^0\xrightarrow d M_M^1],
+ \qquad Q_M=\operatorname{coker}d .
+\qquad(\text{A31v.1})\]
+Take filtered colimits over finite \(M\), and put
+\[C_\infty=[\mathcal H_S^2(\mathcal O_B)
+                 \xrightarrow d\mathcal H_S^2(\Omega_B^1)],
+ \quad Z_\infty=\ker d,\quad Q_\infty=\operatorname{coker}d.
+\qquad(\text{A31v.2})\]
+Then
+\[\mathcal E_B:=H^1(Q_\infty)
+                         =\operatorname*{colim}_M H^1(Q_M)
+\qquad(\text{A31v.3})\]
+is finite-dimensional.
+This assertion does not say that every \(H^1(Q_M)\) maps
+injectively into the colimit, or that the groups \(H^1(Q_M)\)
+have stabilized.
+\end{proposition}
+
+
+\noindent
+This is a special case of Lemma \ref{coherent-lemma-coherent-proper-ample}.
+
+\begin{proof}
+\leavevmode
+
+Write \(F:B\to B^{(1)}\) for relative Frobenius and put
+\[B_B^1=\operatorname{im}(d:F_*\mathcal O_B\to F_*\Omega_B^1),
+ \qquad E=F_*\Omega_B^1/B_B^1 .
+\qquad(\text{A31v.4})\]
+Both \(B_B^1\) and \(E\) are vector bundles on \(B^{(1)}\).
+In etale coordinates this follows from the tensor product
+of the one-variable Cartier complexes with basis
+\(1,z,\ldots,z^{p-1}\).
+The two exact sequences of locally free sheaves are
+\[0\to\mathcal O_{B^{(1)}}\to F_*\mathcal O_B\to B_B^1\to0,
+ \qquad
+ 0\to B_B^1\to F_*\Omega_B^1\to E\to0.
+\qquad(\text{A31v.5})\]
+
+Local cohomology with support in a smooth codimension-two
+immersion is concentrated in degree two on each locally free
+sheaf. Apply it to (A31v.5).
+The first sequence identifies the image of the supported
+differential with \(\mathcal H^2_{S^{(1)}}(B_B^1)\);
+the second identifies its cokernel. Thus, with Frobenius
+pushforward understood,
+\[Z_\infty=\mathcal H^2_{S^{(1)}}(\mathcal O_{B^{(1)}}),
+ \qquad
+ Q_\infty=\mathcal H^2_{S^{(1)}}(E).
+\qquad(\text{A31v.6})\]
+In particular
+\[H^1(Q_\infty)=H^3_{S^{(1)}}(B^{(1)},E).
+\qquad(\text{A31v.7})\]
+
+Here is a direct finite-duality proof that this group is finite.
+Let \(S_a\) be the \(a\)-th ordinary ideal-power thickening of
+\(S^{(1)}\) in \(B^{(1)}\).
+The definition of sections with support, applied to an
+injective resolution, gives
+\[H^3_{S^{(1)}}(B^{(1)},E)
+     =\operatorname*{colim}_a
+          \operatorname{Ext}^3_{B^{(1)}}(\mathcal O_{S_a},E).
+\qquad(\text{A31v.8})\]
+Filtered colimits are exact, so this uses no formal-algebraization
+claim.
+Finite Serre duality on the smooth projective fourfold gives
+compatible perfect pairings
+\[\operatorname{Ext}^3_{B^{(1)}}(\mathcal O_{S_a},E)^*
+        \simeq
+ H^1\!\left(S_a,(E^*\otimes\omega_{B^{(1)}})|S_a\right).
+\qquad(\text{A31v.9})\]
+For example one obtains this by applying Serre duality to
+\(\mathcal O_{S_a}\otimes E^*\otimes\omega_{B^{(1)}}\);
+all sheaves at this finite stage are coherent.
+
+Set \(G=(E^*\otimes\omega_{B^{(1)}})|S^{(1)}\) and
+\(P=N_{S^{(1)}/B^{(1)}}^*\).
+The graded layers of the right-hand side of (A31v.9) are
+\(G\otimes\operatorname{Sym}^aP\).
+Since \(P\) is ample, the tautological line bundle on
+\(\mathbf P(P)\) is ample.
+The projective-bundle formula and Serre vanishing give
+\[H^i(S^{(1)},G\otimes\operatorname{Sym}^aP)=0
+                      \qquad(i>0,\ a\gg0).
+\qquad(\text{A31v.10})\]
+No Kodaira vanishing or characteristic-zero lifting is used.
+The exact thickening sequence therefore makes
+\[H^1(S_{a+1},(E^*\omega)|S_{a+1})
+       \longrightarrow H^1(S_a,(E^*\omega)|S_a)
+\qquad(\text{A31v.11})\]
+an isomorphism for all sufficiently large \(a\): its adjacent
+terms are precisely the \(H^1\) and \(H^2\) in (A31v.10).
+Dualizing shows that the direct system in (A31v.8) is eventually
+constant and finite-dimensional.
+
+Finally, after Frobenius pushforward all finite-pole sheaves
+are quasi-coherent on finite thickenings of \(S^{(1)}\).
+Their union is the corresponding local-cohomology sheaf.
+Filtered colimits commute with cokernels, and cohomology on
+the quasi-compact separated scheme \(B^{(1)}\) commutes with
+these filtered colimits.
+This proves both the identity and the finiteness in (A31v.3).
+It proves stabilization of the particular Ext system in
+(A31v.8), not of the differently filtered groups \(H^1(Q_M)\).
+\end{proof}
+
+\bibliography{local-cohomology-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

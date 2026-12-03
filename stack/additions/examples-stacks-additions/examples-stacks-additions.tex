@@ -1,0 +1,84 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Examples of Stacks}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{examples-stacks-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 1 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
+\label{section-cohomological-dimension-picard-group-sch-1}
+
+\begin{proposition}[The root-stack interpretation of Example 2]
+\label{proposition-d-root-stacks}
+Let \(D_1,\ldots,D_m\) be effective Cartier divisors on \(S\), and let
+\(n_i\) be positive integers invertible on \(S\), as imposed in 29/200--201.
+The ramification datum of Example 2 has, over every étale \(T\to S\),
+the category of representable finite étale covers of the iterated
+root stack
+\[\mathcal X_T=
+ \sqrt[n_1]{(T,D_{1,T})}\times_T\cdots\times_T
+ \sqrt[n_m]{(T,D_{m,T})}.\]
+Its realization sends a cover to its coarse space over \(T\).
+The gerbe of roots of the line bundles \(\mathcal O(D_i)\) alone is
+not this root stack: the equations and the represented Kummer schemes
+in the manuscript retain the divisor sections, which are essential.
+\end{proposition}
+
+
+\begin{proof}
+On a base where \(D_i=(a_i)\), set
+\[W_a=\operatorname{Spec}_T
+ \mathcal O_T[t_1,\ldots,t_m]/(t_i^{n_i}-a_i),\qquad
+ H=\prod_i\mu_{n_i}.\]
+The root-stack definition as roots of a line bundle together with
+its section gives \(\mathcal X_T=[W_a/H]\); this is the explicit
+local chart of Cadman [Cadman2007, Definition 2.2.4, Example 2.4.1].
+The map \(W_a\to[W_a/H]\) is an étale surjective \(H\)-torsor
+on the stack. Effective descent of finite étale morphisms identifies
+finite étale covers of \([W_a/H]\) with \(H\)-equivariant finite
+étale covers of \(W_a\).
+
+A change of equations \(b_i=a_i\zeta_i^{n_i}\) acts by
+\(t_i\mapsto\zeta_i t_i\) on the Kummer charts. These are exactly
+the arrows used in the manuscript's groupoid \(C\) on 29/201.
+Changing trivializations and composing such arrows have exactly the
+same cocycle law in the two constructions. Their local equivalences
+therefore glue to the stated equivalence of stacks of categories.
+The colimit realization on 29/200 is locally the quotient of the
+covering scheme by \(H\), so is its coarse space. Such quotients exist
+as schemes: they are finite over \(T\), since the Kummer chart and the
+cover of it are finite over \(T\).
+
+For the distinction about gerbes, over \(S\setminus\bigcup_iD_i\)
+the root stack is \(S\) itself, whereas the gerbe of line-bundle roots
+has generic inertia \(H\) whenever some \(n_i>1\). Thus they cannot be
+identified as stacks. Example 2 uses that gerbe together with its
+Kummer realization, and the quotient of the realization is the
+root stack just described.
+\end{proof}
+
+\bibliography{examples-stacks-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

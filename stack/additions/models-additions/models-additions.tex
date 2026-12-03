@@ -1,0 +1,179 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Semistable Reduction}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{models-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Fermat’s theorem for Selmer sections of the punctured Fermat curve}
+\label{section-fermat-s-theorem-for-selmer-sections-of--1}
+
+\noindent
+Results library, Chapter 111. For odd exponents the all-plus Fermat curve has three rational cusps. Result 111.1 identifies their packets with all Selmer sections, using Stoll’s finite descent (2007, corrected 2017), Mazur’s rational torsion theorem (1977) and the refined form of Serre modularity. Extending this to all sections in 111.2 requires the proper local section hypothesis. The Stacks chapters Fundamental Groups of Schemes, Étale Cohomology, Algebraic Curves, Moduli of Curves and Semistable Reduction supply background for the finite-cover, Kummer and genus arguments. Chapter 112 distinguishes the classical and all-plus equations at even exponents.
+
+\begin{lemma}[Local ordinary points]
+\label{lemma-lem-local-points}
+\emph{In its source, before it:} Fix a prime \(\ell\geq5\), and let \(s\) be a Selmer section of \(U_\ell\).
+
+Write \(F_n\) for the projective Fermat curve \(X^n+Y^n+Z^n=0\) over \(\mathbb Q\) and \(U_n\) for its complement of \(XYZ=0\). For prime \(\ell\ge5\), take the Legendre elliptic curve \(y^2=x(x-1)(x-\lambda)\) with \(\lambda=-(X/Z)^\ell\) on \(U_\ell\); \(\overline\rho_s\) is the action on its \(\ell\)-torsion pulled back along a Selmer section \(s\). Let \((a,b)\in U_\ell(\mathbb Q_p)\), so \(a^\ell+b^\ell+1=0\), and set
+\(\lambda=-a^\ell\). At an odd prime \(p\), the Legendre curve has good
+reduction or is, after a quadratic twist, a Tate curve with
+\(\ell\mid v_p(q)\). At \(p=2\) it is potentially multiplicative and
+\[v_2(q)\equiv-8\pmod\ell.\]
+\end{lemma}
+
+
+\begin{proof}
+If \(v_p(a)>0\), then \(\lambda^2-\lambda+1\) and \(1-\lambda\) are units,
+so [eq:legendre] gives
+\[v_p(j)=8v_p(2)-2\ell v_p(a).\]
+If \(v_p(a)<0\), then
+\(v_p(1-\lambda)=v_p(\lambda)\) and
+\(v_p(\lambda^2-\lambda+1)=2v_p(\lambda)\); hence in both cases
+\begin{equation}
+ v_p(j)=8v_p(2)-2\ell|v_p(a)|.
+\end{equation}
+If \(a\) is a unit but \(\lambda\equiv1\pmod p\), use
+\(1-\lambda=-b^\ell\) instead. The remaining case at an odd prime has
+\(\lambda\) and \(1-\lambda\) both units, and the discriminant in
+[eq:legendre] is a unit, proving good reduction.
+
+At two the remaining case cannot occur: if \(a,b\) were both two-adic
+units, \(a^\ell+b^\ell+1\) would be odd. Thus
+\(v_2(j)=8-2\ell m\) for an integer \(m\geq1\), which is negative because
+\(\ell\geq5\). At an odd prime every non-good case in
+[eq:jvaluation] also has negative \(j\)-valuation. Tate
+uniformization after a quadratic twist gives
+\(v_p(q)=-v_p(j)\), proving all the divisibility and congruence claims.
+\end{proof}
+
+\section{Fermat’s theorem for Selmer sections in solvable quotients}
+\label{section-fermat-s-theorem-for-selmer-sections-in--2}
+
+\noindent
+Results library, Chapter 113. A point-or-cusp Selmer section is locally represented by a full point or cusp section at each place. The classification in 113.113 at odd exponents divisible by 3, 5 or a regular prime greater than 5 applies in every finite derived quotient and in the maximal prosolvable quotient. The compact localization theorem includes the degree-eleven Jacobian, of rank six. The arguments develop the Stacks Project chapters Fundamental Groups of Schemes, Étale Cohomology and Picard Schemes of Curves using Gross and Rohrlich (1978), McCallum (1994) and Stoll (2007). Chapters 111–112 treat finite descent and Chapter 119 gives the degree-eleven arithmetic separately. The local reductions also use the Stacks Project chapters Fields, Commutative Algebra, Varieties, Algebraic Curves and Semistable Reduction.
+
+\begin{lemma}[Existence of a wild cyclic quotient]
+\label{lemma-lem-irreg-wild-exists}
+Use \(F_p:X^p+Y^p=Z^p\) and its smooth cyclic quotient \(C_{a,b,c}:y^p=x^a(1-x)^b\), with \(a,b,c\) nonzero modulo \(p\) and \(a+b+c=0\) modulo \(p\). The points \(O_0,O_1,O_\infty\) are its branch points, and \(j\) is the Abel--Jacobi map based at \(O_0\). For every prime \(p\geq5\), at least one of the quotients
+\(C_{1,k,-k-1}\), \(1\leq k\leq p-2\), is wild.
+\end{lemma}
+
+
+\begin{proof}
+For \(u\in\mathbb Z_{(p)}^\times\), define its Fermat quotient by
+\[q_p(u)=\frac{u^{p-1}-1}{p}\pmod p.\]
+Multiplication modulo \(p^2\) shows that this is a homomorphism
+from \(\mathbb Z_{(p)}^\times\) to the additive group \(\mathbb F_p\).
+For \(\gamma_k=k^k(-k-1)^{-k-1}\), one has
+\[q_p(\gamma_k)=kq_p(k)-(k+1)q_p(k+1).\]
+Here \(q_p(-1)=0\). Also
+\((p-1)^{p-1}\equiv1+p\pmod{p^2}\), so \(q_p(p-1)=1\).
+The telescoping sum is therefore
+\[\sum_{k=1}^{p-2}q_p(\gamma_k)
+   =q_p(1)-(p-1)q_p(p-1)=1\quad\text{in }\mathbb F_p.\]
+At least one summand is nonzero, which is exactly
+[eq:irreg-wild].
+\end{proof}
+
+\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
+\label{section-inertia-characters-frobenius-ranks-good--3}
+
+\begin{theorem}[B-RD8: defect twelve with full rational $3$-torsion]
+\label{theorem-thm-b-rd8}
+The list \(2,3,4,6\) in B.2 is incomplete in residue characteristic three.
+Put
+\[K=\mathbf Q_3(i,\zeta),\qquad i^2=-1,\quad
+ \zeta^2+\zeta+1=0,\qquad \pi=\zeta-1,\quad t=1+i\pi.\]
+Then \(K\) has absolute ramification index \(2\) and residue field
+\(\mathbf F_9\). The elliptic curve
+\[E:\quad y^2=x^3-27t(t^3+8)x+54(t^6-20t^3-8)\]
+has full \(3\)-torsion over \(K\) and additive potentially supersingular
+reduction, with semistability defect exactly \(12\).
+\end{theorem}
+
+
+\begin{proof}
+Write \(a=-27t(t^3+8)\) and \(b=54(t^6-20t^3-8)\).
+Set \(\delta=1+2\zeta=3+2\pi\), so \(\delta^2=-3\).
+The eight nonzero \(3\)-torsion points are
+\[\left(-9t^2,\ \pm12\delta(t^3-1)\right)\]
+and, for \(\epsilon\in\{1,\zeta,\zeta^2\}\),
+\[\left(3t^2+12\epsilon t+12\epsilon^2,
+       \ \pm36(\epsilon t^2+\epsilon^2t+1)\right).\]
+Indeed their four \(x\)-coordinates give the factorization
+\[3x^4+6ax^2+12bx-a^2
+ =3(x+9t^2)\prod_{\epsilon^3=1}
+       (x-3t^2-12\epsilon t-12\epsilon^2).\]
+Substitution verifies their \(y\)-coordinates; the points are distinct
+and exhaust the eight nonzero geometric \(3\)-torsion points.
+The exact certificate \texttt{verify\_p3\_defect12.py} performs these
+calculations in
+\(\mathbf Q[i,\pi]/(i^2+1,\pi^2+3\pi+3)\), verifies the curve equation
+and the tripling identity for every point, and verifies independence
+of points with different \(x\)-coordinates. No numerical approximation
+is used.
+
+Normalize \(v_K(\pi)=1\). Direct calculation gives
+\[\Delta=2^{12}3^9(t^3-1)^3,\quad
+ v_K(t^3-1)=v_K(t^3+8)=3,\quad v_K(\Delta)=27.\]
+In particular \(E\) is not good over \(K\), since the valuation of a
+Weierstrass discriminant can change only by a multiple of \(12\).
+We next both construct good reduction and prove the required minimality.
+
+In the \(2\)-division polynomial \(x^3+ax+b\), substitute
+\(x=3\pi^2 Z\). Dividing by \((3\pi^2)^3\) gives
+\[Z^3+A Z+B,
+ \qquad A=4i\pi+3\pi+6,\quad B=-12i+20\pi+30.\]
+Both \(A\) and \(B\) have valuation one. The polynomial is Eisenstein,
+so a root \(z\) generates a totally ramified cubic extension \(K_1/K\),
+and \(v_K(z)=1/3\). Set \(x_0=3\pi^2 z\). Then
+\[v_K(x_0)=13/3,\qquad v_K(3x_0^2+a)=9.\]
+The second equality can also be read from the derivative
+\(3z^2+A\), whose valuation is one. Adjoin \(u\) satisfying
+\[u^4=3x_0^2+a.\]
+In the normalized valuation of \(K_1\), the right side has value \(27\),
+prime to four. Thus this is a totally ramified degree-four extension;
+for \(L=K_1(u)\) we have \(e(L/K)=12\) and \(v_K(u)=9/4\).
+The substitution \(x=x_0+u^2X\), \(y=u^3Y\) gives
+\[Y^2=X^3+\frac{3x_0}{u^2}X^2+X.\]
+The middle coefficient has valuation \(11/6>0\). The special fibre is
+\(Y^2=X^3+X\), smooth and supersingular in characteristic three.
+Therefore good reduction is obtained with ramification degree twelve.
+
+Conversely, let \(F/K\) be any finite extension over which \(E\) has good
+reduction. Its discriminant valuation implies
+\(12\mid27e(F/K)\), hence \(4\mid e(F/K)\). Since \(2\) is invertible,
+the \(2\)-torsion of a good elliptic scheme is finite etale; all its
+points are defined over the maximal unramified extension of \(F\).
+The Eisenstein \(2\)-division root has \(K\)-valuation \(1/3\) after the
+indicated scaling, so \(3\mid e(F/K)\). Consequently
+\(12\mid e(F/K)\). Together with the constructed extension, this proves
+that the semistability defect is exactly twelve.
+\end{proof}
+
+\bibliography{models-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

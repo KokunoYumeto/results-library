@@ -1,0 +1,543 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Topology and geometry}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter collects the results of this project's AI research runs in this area, 41 of them, from 5 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+
+\section{The torsion obstruction in Grothendieck’s local Hurewicz question, after Hamm and Lê}
+\label{section-the-torsion-obstruction-in-grothendieck--1}
+
+\noindent
+Results library, Chapter 185. The supplied chapter contains the transverse-link calculation 185.1, expressing local cohomology and homotopy groups through a finite order complex of simplices outside a subcomplex. Its proof uses the constant-sheaf versus singular-cohomology comparison attributed to Petersen, Theorem 1.2, whose year is not supplied. It complements the depth questions of chapter 178 and the pointwise homology constructions of chapter 186; no Stacks tag placement was supplied.
+
+\begin{lemma}[Local complements from a transverse link order complex]
+\label{lemma-lem-vsd-transverse}
+Let \(J\subseteq K\) be a simplicial pair, write \(X=|K|\) and \(Y=|J|\), and let \(x\) lie in the interior of a simplex \(\sigma\) of \(J\), with finitely many incident simplices in the local triangulation. Write \(A_x^i=(\mathcal H_Y^i(\mathbf Z_X))_x\) for the stalk of local cohomology with supports and \(P_x^i\) for the inverse system of the based groups \(\pi_{i-1}(U\setminus Y)\) over sufficiently small neighborhoods \(U\) of \(x\). The symbol \(\operatorname{lk}_K\sigma\) denotes the link of \(\sigma\) in \(K\), and similarly for \(J\). Form the finite poset of nonempty simplices of \(\operatorname{lk}_K\sigma\) that do not belong to \(\operatorname{lk}_J\sigma\). Let \(L_\sigma\) be its order complex, whose simplices are strictly increasing chains. The local complements at \(x\) have stable homotopy type \(|L_\sigma|\). If this space is empty, \(A_x^0=\mathbf Z\). Otherwise \(A_x^0=0\) and
+\[A_x^i\simeq\widetilde H^{i-1}(|L_\sigma|;\mathbf Z)\quad(i\ge1),
+ \qquad P_x^i\simeq\pi_{i-1}(|L_\sigma|)\quad(i\ge2).\] Stable homotopy type here means the homotopy type stabilizes on a cofinal system of shrinking neighborhoods; choose compatible base points for the displayed homotopy groups.
+\end{lemma}
+
+
+\begin{proof}
+In the open star of \(\sigma\), the barycentric coordinates on \(\sigma\) have positive sum \(1-r\). Normalize these coordinates to sum to one. The resulting point lies in the interior of \(\sigma\). For \(r>0\), normalize the remaining coordinates by \(r\). Their support lies in a simplex of \(K'=\operatorname{lk}_K\sigma\). These operations give product coordinates with a cone on \(|K'|\), with all directions identified at \(r=0\). They identify \(Y\) with the product using the subcone for \(J'=\operatorname{lk}_J\sigma\). The cone includes its vertex even when the link is empty. A small open ball in the simplex times \(0\le r<\epsilon\) gives a cofinal family of contractible neighbourhoods. This follows from the finitely many incident simplices. Their complements of \(Y\) have constant homotopy type \(|K'|\setminus|J'|\), with identity transition maps on this factor.
+
+In the barycentric subdivision of \(K'\), the vertices with positive coordinates at a point form a chain of faces. For a point outside \(|J'|\) the sum \(s\) of coordinates at faces outside \(J'\) is positive. Set the other coordinates to zero and divide the remaining ones by \(s\). Straight-line homotopy within the original simplex gives a strong deformation retraction onto \(|L_\sigma|\). In particular its homology is finitely generated in every degree.
+
+On these locally contractible spaces constant-sheaf cohomology agrees naturally with singular cohomology [Petersen, Theorem~1.2]. The long exact cohomology sequence with supports computes the asserted stalks on taking the direct limit. When the complement is empty, all constants on the contractible neighbourhood are supported on \(Y\). When it is nonempty, restriction of constants is injective and its cokernel is the reduced degree-zero cohomology. Higher degrees follow by the same exact sequence. The inverse system of based homotopy groups identifies with the group of the fixed link complement by the product coordinates.
+\end{proof}
+
+\section{Equality in sharp $L^1$ Poincaré–Wirtinger stability on the circle and the interval}
+\label{section-equality-in-sharp-l-1-poincar-wirtinger--2}
+
+\begin{remark}[Statement; no proof was located in the run's text: Sharp inequality and sharp stability]
+\label{theorem-thm-stability-main}
+For every real \(f\in BV(\mathbb T)\),
+\begin{equation}
+ D(f)\le\frac{V(f)}4,
+ \qquad
+ \delta(f)\le\frac{E(f)}4=\frac{V(f)}4-D(f).
+\end{equation}
+The infimum defining \(\delta(f)\) is attained. Equality in the first inequality holds exactly for the functions in \(\mathcal S\). The coefficient \(1/4\) in the second inequality cannot be decreased, even for indicators of single arcs.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: All stability equality cases on the circle]
+\label{theorem-thm-stability-equality}
+Equality \(\delta(f)=E(f)/4\) holds precisely for constants and the union of these two classes, up to equality almost everywhere:
+
+\begin{enumerate}
+\item
+  \(f\) is circularly unimodal and, writing \(a=\operatorname*{ess\,inf}f<b=\operatorname*{ess\,sup}f\),
+  \[|\{f=a\}|\ge\frac14,\qquad |\{f=b\}|\ge\frac14.\]
+\item
+  On four consecutive arcs \(J_0,J_1,J_2,J_3\) of length \(1/4\), the function takes constant values \(h_0,l_0,h_1,l_1\), respectively, where
+  \[\min(h_0,h_1)\ge\max(l_0,l_1).\]
+\end{enumerate}
+
+The two classes can overlap. The second class includes \(\mathbf 1_{J_0\cup J_2}\), which has two antipodal high quarters.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The interval]
+\label{theorem-thm-stability-interval}
+For every real \(f\in BV(0,1)\),
+\begin{equation}
+ D_J(f)\le\frac{V_J(f)}2,
+ \qquad \delta_J(f)\le\frac{V_J(f)}2-D_J(f).
+\end{equation}
+Both coefficients \(1/2\) are sharp, and the infima are attained. Equality in the first inequality holds exactly for the functions constant on each half. Equality in the second holds exactly for constants and the following functions:
+
+\begin{enumerate}
+\item
+  a monotone function whose minimum and maximum plateaux each have length at least \(1/4\);
+\item
+  a function taking values \(a,c,b\) on the first quarter, middle half and last quarter, with either \(c\ge\max(a,b)\) or \(c\le\min(a,b)\).
+\end{enumerate}
+
+The monotone functions may be increasing or decreasing.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: A sharper profile bound]
+\label{theorem-thm-stability-profile}
+With the preceding notation,
+\begin{equation}
+ \delta(f)\le
+ \int_{\{k=1\}}\min(s,\tfrac12-s)\,dt
+ +\int_{\{k\ge2\}}s\,dt
+ =\frac{E(f)}4-\mathcal R(f),
+\end{equation}
+where
+\begin{equation}
+ \mathcal R(f)=
+ \int_{\{k=1\}}(\tfrac12-2s)_+\,dt
+ +\int_{\{k\ge2\}}(\tfrac{k}2-2s)\,dt\ge0.
+\end{equation}
+The integrals are over nontrivial levels. In particular this proves the stability inequality in Theorem~\ref{theorem-thm-stability-main}.
+\end{remark}
+
+
+\section{Circle}
+\label{section-circle-3}
+
+\begin{example}
+\label{example-c012}
+{
+"certificate\_sha256": "0e607ac73c8e08561d8981b27de75798681753da529c485ffe6ce42f383d6f12",
+"circle\_cases": 15913,
+"circle\_equalities": 1228,
+"enumerated\_cases": 10913,
+"failures": 0,
+"interval\_equalities": 516,
+"random\_cases": 5000,
+"selection\_counterexample": {
+"D\_V\_delta": {[}
+"1/2",
+"6",
+"2/5"
+{]},
+"best\_common\_half\_circle": "4/5",
+"integral\_levelwise\_optima": "7/10"
+}
+}
+\end{example}
+
+
+\noindent
+\textit{Argument.} {
+"certificate\_sha256": "0e607ac73c8e08561d8981b27de75798681753da529c485ffe6ce42f383d6f12",
+"circle\_cases": 15913,
+"circle\_equalities": 1228,
+"enumerated\_cases": 10913,
+"failures": 0,
+"interval\_equalities": 516,
+"random\_cases": 5000,
+"selection\_counterexample": {
+"D\_V\_delta": {[}
+"1/2",
+"6",
+"2/5"
+{]},
+"best\_common\_half\_circle": "4/5",
+"integral\_levelwise\_optima": "7/10"
+}
+}
+
+\section{The sharp $L^1$ Poincaré–Wirtinger inequality on the circle and dForga's stability conjecture}
+\label{section-the-sharp-l-1-poincar-wirtinger-inequali-4}
+
+\begin{lemma}[Median and layer-cake identities]
+\label{lemma-lem-median}
+\emph{In its source, before it:} This section establishes the one-dimensional identities used throughout, including their validity for functions with jumps.
+
+Let \(A\) have finite positive measure \(L\) and let \(f\) be real and integrable on \(A\). Put \(q_A(t)=|A\cap\{f>t\}|\). Then
+\begin{equation}
+ D_A(f):=\inf_c\int_A|f-c|
+ =\int_{\mathbb R}\min(q_A(t),L-q_A(t))\,dt.
+\end{equation}
+A minimizer is any median: a number \(c\) for which both \(|A\cap\{f<c\}|\) and \(|A\cap\{f>c\}|\) are at most \(L/2\). For integrable real \(f,g\),
+\begin{equation}
+ \|f-g\|_{L^1(A)}=\int_{\mathbb R}|(A\cap\{f>t\})\mathbin\triangle(A\cap\{g>t\})|\,dt.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+For real numbers \(u,v\), the indicators \(\mathbf 1_{u>t}\) and \(\mathbf 1_{v>t}\) differ exactly on the interval between \(u\) and \(v\). Integrating its length and applying Tonelli proves [eq:layer]. With \(g=c\), the integrand is \(L-q_A(t)\) below \(c\) and \(q_A(t)\) above \(c\). It is at least their minimum. Since \(q_A\) decreases from \(L\) to \(0\), a median exists; for such a \(c\) the smaller term is used almost everywhere. This proves both attainment and [eq:median].
+\end{proof}
+
+\begin{lemma}[One-dimensional perimeter and coarea]
+\label{lemma-lem-coarea}
+\emph{In its source, before it:} This section establishes the one-dimensional identities used throughout, including their validity for functions with jumps.
+
+A proper nonnull finite-perimeter subset of \(\mathbb T\) is, modulo a null set, a finite union of \(k\ge1\) arcs with \(2k\) distinct endpoints, and its perimeter is \(2k\). On \((0,1)\) its perimeter is the number of its interior boundary points. For real \(f\in BV\) on either space,
+\begin{equation}
+ |Df|=\int_{\mathbb R}\operatorname{Per}(\{f>t\})\,dt.
+\end{equation}
+Here and below \(|Df|\) without an argument denotes its total mass on the space in question.
+\end{lemma}
+
+
+\begin{proof}
+On an interval a function with distributional derivative a finite signed measure \(\mu\) agrees almost everywhere with a constant plus the cumulative function of \(\mu\): the difference has zero distributional derivative and hence is constant. The cumulative representative has one-sided limits, and its variation is \(|\mu|\). Its nonzero jumps are precisely the atoms of \(\mu\). If the function is an indicator, each one-sided limit is \(0\) or \(1\). Every nonzero jump therefore has size \(1\), so only finitely many are possible. Between these jumps the representative is continuous and takes values in \(\{0,1\}\), hence is constant. This proves the interval assertion; on a circle the changes from \(0\) to \(1\) and back occur equally often, proving the \(2k\) assertion.
+
+For completeness, approximate the bounded regulated representative of \(f\) by step functions \(f_j\) obtained by sampling in successively finer interval partitions, with sample points chosen at continuity points. Their mesh tends to zero, so \(f_j\to f\) almost everywhere and in \(L^1\), while \(\operatorname{Var}(f_j)\le\operatorname{Var}(f)\). The same construction on a circle includes the closing increment. The variation is lower semicontinuous in \(L^1\), directly from its definition as the supremum of integrals against derivatives of smooth test functions of sup norm at most \(1\). Thus \(\operatorname{Var}(f_j)\to\operatorname{Var}(f)\).
+
+For a step function, applying \(|u-v|=\int|\mathbf 1_{u>t}-\mathbf 1_{v>t}|\,dt\) at every jump proves [eq:coarea]. Moreover, [eq:layer] gives
+\[\int_{\mathbb R}\|\mathbf 1_{f_j>t}-\mathbf 1_{f>t}\|_1\,dt=\|f_j-f\|_1\longrightarrow0.\]
+A subsequence therefore converges in \(L^1\) at almost every height. Lower semicontinuity of perimeter and Fatou give
+\(\int\operatorname{Per}(\{f>t\})\,dt\le\operatorname{Var}(f)\).
+For the reverse inequality, let \(a\le f\le b\) almost everywhere. The identity
+\(f=a+\int_a^b\mathbf 1_{f>t}\,dt\), tested against a smooth derivative and followed by Fubini, bounds every test integral defining \(\operatorname{Var}(f)\) by \(\int_a^b\operatorname{Per}(\{f>t\})\,dt\). Taking the supremum completes the proof.
+\end{proof}
+
+\begin{lemma}[Nested arcs]
+\label{lemma-lem-nested}
+Among the single-arc superlevel sets let \(U\) be the essential union of those with \(1/4<q(t)\le1/2\) and let \(V\) be the essential intersection of those with \(1/2\le q(t)<3/4\). An empty first family means \(U=\emptyset\); an empty second means \(V=\mathbb T\). There is a half-circle \(I\) with
+\begin{equation}
+ U\subset I\subset V\quad\text{modulo null sets}.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+The level sets form a nested family. An essential union in a finite measure space can be obtained from a sequence whose measures tend to the supremum; nestedness makes that sequence increasing after taking successive unions. The union here is therefore an arc of length at most \(1/2\). The corresponding decreasing construction makes \(V\) an arc of length at least \(1/2\), unless \(V=\mathbb T\). Every member contributing to \(U\) is contained in every member contributing to \(V\), so \(U\subset V\) modulo null sets. Choose closed arc representatives, ignoring endpoints. If both families are nonempty, lift the proper arc \(V\) to a real interval: the arc \(U\) inside it is an interval of length at most \(1/2\), and the enclosing interval has length at least \(1/2\). A length-\(1/2\) intermediate interval exists by moving its left endpoint between the two permitted endpoint bounds. If either family is empty, choose any half-circle containing \(U\) or contained in \(V\); if both are empty any half-circle works.
+\end{proof}
+
+\begin{lemma}[The four level cases]
+\label{lemma-lem-four}
+Always \(0\le H_I\le s\). If \(q\le1/4\) or \(q\ge3/4\), then \(H_I=s\) for every \(I\). If \(1/4\le q\le3/4\), then \(H_I\ge1/2-s\). For the half-circle from Lemma~\ref{lemma-lem-nested}, at a single-arc level one has
+\begin{equation}
+ H_I(t)=\min(s(t),\tfrac12-s(t)).
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+Taking complements leaves \(H_I\) and \(s\) unchanged, so assume \(q\le1/2\). With \(x+y=q\),
+\[H_I=q-2(x-\tfrac14)_+-2(y-\tfrac14)_+.\]
+At most one of the positive parts is nonzero. Hence \(H_I\le q=s\), equality holds whenever \(q\le1/4\), and for \(q\ge1/4\) the lower bound is \(q-2(q-1/4)=1/2-q\). This proves the general assertions. For the selected \(I\) the four cases are: \(q\le1/4\), where \(H_I=q\); \(1/4<q\le1/2\), where \(E_t\subset I\) and \(H_I=1/2-q\); \(1/2\le q<3/4\), where \(I\subset E_t\) and \(H_I=q-1/2\); and \(q\ge3/4\), where \(H_I=1-q\). These are [eq:four].
+\end{proof}
+
+\begin{theorem}[A sharper profile bound]
+\label{theorem-thm-profile}
+With the preceding notation,
+\begin{equation}
+ \delta(f)\le
+ \int_{\{k=1\}}\min(s,\tfrac12-s)\,dt
+ +\int_{\{k\ge2\}}s\,dt
+ =\frac{E(f)}4-\mathcal R(f),
+\end{equation}
+where
+\begin{equation}
+ \mathcal R(f)=
+ \int_{\{k=1\}}(\tfrac12-2s)_+\,dt
+ +\int_{\{k\ge2\}}(\tfrac{k}2-2s)\,dt\ge0.
+\end{equation}
+The integrals are over nontrivial levels. In particular this proves the stability inequality in Theorem~[thm:main].
+\end{theorem}
+
+
+\begin{proof}
+Use the half-circle in Lemma~\ref{lemma-lem-nested}. At its single-arc levels apply [eq:four]; at every other level apply \(H_I\le s\). Equation~[eq:split] gives the inequality. Subtracting from [eq:deficit] gives [eq:remainder]. For \(k\ge2\), \(k/2-2s\ge1-2s\ge0\).
+\end{proof}
+
+\begin{lemma}[Exact distances for two geometric classes]
+\label{lemma-cor-exact}
+If \(f\) is circularly unimodal, then
+\[\delta(f)=\int_a^b\min(s(t),\tfrac12-s(t))\,dt.\]
+If \(f(x+1/2)=f(x)\) almost everywhere, then \(\delta(f)=D(f)\).
+\end{lemma}
+
+
+\begin{proof}
+Lemma~\ref{lemma-lem-four} bounds every split cost from below by the displayed integrand, and the selected half-circle attains it at every single-arc level. In the second assertion every half-circle contains half the measure of every level set. Thus \(x=y=q/2\), so \(H_I=s\) for every cut, and [eq:split] applies.
+\end{proof}
+
+\begin{example}
+\label{example-c011}
+It is not valid to interchange \(\min_I\) and the integral of \(|E_t\triangle I|\). Take
+\[f=\mathbf 1_{[0,3/10)}+2\mathbf 1_{[11/20,13/20)}.\]
+The levels in \((0,1)\) have measure \(2/5\) and largest half-circle overlap \(3/10\), so their minimum mismatch is \(3/10\). The levels in \((1,2)\) form an arc of length \(1/10\), with minimum mismatch \(2/5\). The integral of these minima is therefore \(7/10\). For a fixed \(I\), the integrated mismatch is \(1+\int f-2\int_I f=3/2-2\int_I f\). A length-\(1/2\) window has \(\int_I f\le7/20\), with equality for \(I=[3/20,13/20)\); hence its minimum is \(4/5\). To verify the window bound, between an endpoint of either interval and a half-translate of an endpoint the integral is affine in the window's start; evaluation at these eight endpoints gives maximum \(7/20\). This is the exact obstruction to that selection principle. The nested-core argument constrains only the necessary levels and permits the others to be cut off.
+\end{example}
+
+
+\noindent
+\textit{Argument.} It is not valid to interchange \(\min_I\) and the integral of \(|E_t\triangle I|\). Take
+\[f=\mathbf 1_{[0,3/10)}+2\mathbf 1_{[11/20,13/20)}.\]
+The levels in \((0,1)\) have measure \(2/5\) and largest half-circle overlap \(3/10\), so their minimum mismatch is \(3/10\). The levels in \((1,2)\) form an arc of length \(1/10\), with minimum mismatch \(2/5\). The integral of these minima is therefore \(7/10\). For a fixed \(I\), the integrated mismatch is \(1+\int f-2\int_I f=3/2-2\int_I f\). A length-\(1/2\) window has \(\int_I f\le7/20\), with equality for \(I=[3/20,13/20)\); hence its minimum is \(4/5\). To verify the window bound, between an endpoint of either interval and a half-translate of an endpoint the integral is affine in the window's start; evaluation at these eight endpoints gives maximum \(7/20\). This is the exact obstruction to that selection principle. The nested-core argument constrains only the necessary levels and permits the others to be cut off.
+
+\begin{lemma}[Arbitrary length]
+\label{lemma-cor-scaling}
+On a circle of length \(L>0\), with unnormalized length measure, the distance to two-valued half-circle functions satisfies
+\[D(f)+\delta(f)\le\frac L4\operatorname{Var}(f).\]
+On an interval of length \(L\), with the approximation constant on its two halves,
+\[D(f)+\delta_J(f)\le\frac L2\operatorname{Var}(f).\]
+The constants and equality classes are sharp. In Theorems~[thm:equality] and~[thm:interval] replace all geometric fractions by those fractions of \(L\).
+\end{lemma}
+
+
+\begin{proof}
+Under \(x=Ly\), each \(L^1\) integral is multiplied by \(L\) while total variation is unchanged. The two approximation families and their equality descriptions are carried bijectively by this change of variable.
+\end{proof}
+
+\section{L01}
+\label{section-l01-5}
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-1-1}
+**Theorem 1.1.** Let \(\Gamma\) be a convergence group acting minimally on a compact connected metric space \(M\) with more than one point, and let \(T\) be a nonempty invariant set of cut points. Suppose that:
+
+- (a) \(\Gamma\) is finitely generated;
+- (b) every action of \(\Gamma\) on a tree, without inversions and with finite edge stabilizers, has a fixed vertex;
+- (d) for every \(t\in T\), the stabilizer \(\Gamma_t\) is finite or contains a loxodromic element.
+
+Then, for every ordinal \(\alpha\), no class of \(R^T_\alpha\) is mapped to itself by all of \(\Gamma\). Consequently \(\Gamma\) fixes no point of \(D_T(M)\), and \(D_T(M)\) has more than one point.
+
+In (b), the stabilizer of an edge \(\{x,y\}\) is \(\Gamma(x)\cap\Gamma(y)\); *without inversions* means that no element exchanges its endpoints. Thus (b) is Definition 1.1 of {[}Trees and classes of finite intervals{]}(trees-and-classes-of-finite-intervals.md). The proof of Theorem 1.1 is in Section 4. Its last assertions follow from the first because the stable classes are the points of \(D_T(M)\), and a one-point space has a fixed point.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-cor-1-2}
+**Corollary 1.2.** Let \(\Gamma\) satisfy (a) and (b), and act minimally as a convergence group on \(M\). If \(M\) has a cut point whose stabilizer is finite or contains a loxodromic element, then \(\Gamma\) fixes no point of the dendrite quotient formed with all cut points of \(M\); in particular that quotient has more than one point.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-1-3}
+**Theorem 1.3.** Let \(\Gamma\) be a convergence group on a compact connected metric space \(M\) with more than one point, and let \(T\) be an invariant set of cut points. Suppose that \(\Gamma\) satisfies (a), (b), and
+
+- (c) every infinite subgroup of \(\Gamma\) contains an element of infinite order.
+
+If, for some ordinal \(\alpha\), a class of \(R^T_\alpha\) is mapped to itself by all of \(\Gamma\), then \(\Gamma\) fixes a point of \(\Phi(T)\) or maps a class of \(R^T_1\) to itself. In particular this conclusion holds if \(\Gamma\) fixes a point of \(D_T(M)\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-1-4}
+**Theorem 1.4.** The conclusion of Theorem 1.3 holds under (a), (b), and the following condition in place of (c):
+
+- \((c_T)\) for every torsion subgroup \(H\le\Gamma\), there is an integer \(B_H\ge1\) such that \(|H\cap\Gamma_t|\le B_H\) for every \(t\in T\).
+
+More explicitly, for a convergence action on \(M\) and an invariant set \(T\) as in Theorem 1.3, these hypotheses imply that an invariant class at any ordinal stage yields an invariant class at stage \(0\) or \(1\).
+
+Condition (c) implies \((c_T)\): a torsion subgroup \(H\) is finite under (c), so \(B_H=|H|\) works. Lemma 3.5 will give \((c_T)\) for a single orbit satisfying (d), whether or not \(\Gamma\) has infinite torsion subgroups. The proofs of Theorems 1.3 and 1.4 are given together in Section 4. When \(T=\emptyset\), its only flow is the empty relation; thus \(\Phi(T)\) is a singleton and both conclusions already hold.
+
+**Definition 1.5.** A *parabolic fixed point*, in the sense used in Section 6 of {[}Bowditch{]}, is a point \(c\in M\) whose stabilizer \(\Gamma_c\) is infinite and contains no loxodromic element.
+
+This definition permits an infinite torsion stabilizer; it does not require an element of infinite order in that stabilizer. Its negation says exactly that \(\Gamma_c\) is finite or contains a loxodromic element: if the stabilizer is not infinite it is finite, and if it is infinite and the defining conjunction fails it contains a loxodromic element. Conversely either alternative makes the defining conjunction false. Thus, for cut points, being nonparabolic in this sense is exactly condition (d).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-cor-1-6}
+**Corollary 1.6.** (Bowditch's Theorem 6.1.) Let \(\Gamma\) be a one-ended finitely generated group acting minimally as a convergence group on a continuum \(M\), meaning a compact connected Hausdorff space. Here convergence means that the action by homeomorphisms is proper on the space of ordered distinct triples, as specified in Section 4. If \(M\) has a cut point that is not a parabolic fixed point, then the dendrite quotient \(D(M)\), formed with all cut points, has more than one point. In fact \(\Gamma\) fixes no point of \(D(M)\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-2-1}
+**Lemma 2.1.** Let \(p\) be an entry point of \(Y\) from \(X\).
+
+1. \([x,p]\cap Y=\{p\}\) for every \(x\in X\).
+2. For \(x\in X\) and \(y\in Y\), one has \(p\in[x,y]\) and \([x,y]\cap Y=[p,y]\).
+3. The point \(p\) is the only entry point of \(Y\) from \(X\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-2-2}
+**Lemma 2.2.** Let \(\Theta\) be a complete median pretree, and let \(X,Y\) be disjoint nonempty full subsets such that \(X\cup Y\) is full. Then \(Y\) has an entry point from \(X\), or \(X\) has an entry point from \(Y\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-3-1}
+**Lemma 3.1.** Let \(g\) be an automorphism of a pretree \(S\), and let \(R_\alpha\) be the relations defined on \(S\) as in Section 1. For every ordinal \(\alpha\) and every \(p,q\in S\),
+\[p\,R_\alpha\,q\quad\Longleftrightarrow\quad gp\,R_\alpha\,gq.\]
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-3-2}
+**Lemma 3.2.** Let \(\gamma\in\Gamma\) have infinite order and fix two points \(p,q\in\Phi\) such that \([p,q]_\Phi\) is infinite. Then \(\gamma\) is loxodromic, \(p,q\) are its only fixed points in \(\Phi\), and both lie between no two points of \(\Phi\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-3-3}
+**Lemma 3.3.** If \(p\ne q\) in \(\Phi\) have intersecting supports, then \(R(p)\cap R(q)=\{a\}\) for a point \(a\in T\). Each of \(p,q\) is \(\bar a\) or adjacent to \(\bar a\), and \([p,q]_\Phi\) has at most three points.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-3-4}
+**Lemma 3.4.** Let \(T\) be any pretree. For distinct \(p,q\in\Phi(T)\), the closed interval \([p,q]_\Phi\) meets \(\bar T\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-3-5}
+**Lemma 3.5.** Suppose that \(c\in M\) has stabilizer \(V=\Gamma_c\) that is finite or contains a loxodromic element. There is an integer \(B\ge1\) such that, for every \(t\in\Gamma c\), every torsion subgroup of \(\Gamma_t\) has at most \(B\) elements.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-3-6}
+**Lemma 3.6.** Let a group \(G\) act by automorphisms on a median pretree \(\Theta\), fix a point \(p\in\Theta\), and preserve a nonempty full set \(X\subseteq\Theta\) with \(p\notin X\). For every finite nonempty set \(E\subseteq G\) of finite-order elements there is a point \(q\in X\) such that each element of \(E\) fixes \([q,p]_\Theta\) pointwise.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{proposition-prop-3-7}
+**Proposition 3.7.** Let \(\Gamma\) act by automorphisms on a pretree \(T\), with its induced action on \(\Phi(T)\), and let \(\Gamma_t\) denote the stabilizer of \(t\in T\). Let \(H\le\Gamma\) be torsion, and suppose that an integer \(B\ge1\) satisfies
+\[|H\cap\Gamma_t|\le B\qquad(t\in T).\]
+If \(H\) fixes \(p\in\Phi(T)\) and preserves a nonempty full subset \(X\subseteq\Phi(T)\) with \(p\notin X\), then \(|H|\le B\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-cor-3-8}
+**Corollary 3.8.** Let \(\Gamma\) act by automorphisms on a pretree \(T\), with the induced action on its completion, and assume \((c_T)\) for the stabilizers of points of \(T\). Let \(X,Y\) be disjoint nonempty full subsets of \(\Phi(T)\) with full union, and suppose that \(Y\) has an entry point \(p\) from \(X\). If \(G=\Gamma(X)\cap\Gamma(Y)\) is infinite, it contains an element of infinite order. In the convergence-action setting of Lemma 3.5, if \(T=\Gamma c\) satisfies that lemma's stabilizer hypothesis, every torsion subgroup of \(G\) has at most the integer \(B\) of that lemma.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-3-9}
+**Lemma 3.9.** Let \(M\) be a nonempty compact connected Hausdorff space, and form \(\Phi(A),\varphi_A,\pi_A,f_A,D_A(M)\) by the quotient construction of Section 1 for any set \(A\) of cut points. For every \(x,y\in M\),
+\[f_A(x)=f_A(y)
+\quad\Longleftrightarrow\quad
+A\cap(x,y)_M\text{ contains no rational subset}.\qquad(\text{3.2})\]
+If \(\theta_A\) is any ordinal at which the relations on \(\Phi(A)\) stabilize, then this is also equivalent to
+\[\varphi_A(x)\,R^A_{\theta_A}\,\varphi_A(y).\qquad(\text{3.3})\]
+Such an ordinal exists, and \(R^A_\alpha\subseteq R^A_{\theta_A}\) for every ordinal \(\alpha\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{proposition-prop-3-10}
+**Proposition 3.10.** Let \(M\) be a nonempty compact connected Hausdorff space, let \(\Gamma\) act on \(M\) by homeomorphisms, and let \(A\subseteq U\) be invariant sets of cut points. There is a continuous surjective equivariant map
+\[\rho_{U,A}:D_U(M)\longrightarrow D_A(M),\qquad
+\rho_{U,A}(f_U(x))=f_A(x)\quad(x\in M).\qquad(\text{3.4})\]
+For every ordinal \(\alpha\) and every stabilizing ordinal \(\theta_A\), there is a surjective equivariant map of sets
+\[F_{\alpha,U,A}:\Phi(U)/R^U_\alpha
+\longrightarrow\Phi(A)/R^A_{\theta_A}.\qquad(\text{3.5})\]
+It sends the class of \(\varphi_U(x)\) to the class of \(\varphi_A(x)\). In particular, a \(\Gamma\)-invariant class at any stage for \(U\) gives a \(\Gamma\)-invariant stable class for \(A\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-1}
+**Lemma 4.1.** Every net in \(\Gamma\) escaping finite sets has a collapsing subnet.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-2}
+**Lemma 4.2.** If \((g_i)\) collapses with pair \((a,b)\), then:
+
+1. \((g_i^{-1})\) collapses with pair \((b,a)\);
+2. if \(x_i\to x\ne a\), then \(g_ix_i\to b\);
+3. for \(h\in\Gamma\), the nets \((hg_i)\) and \((g_ih)\) collapse with pairs \((a,hb)\) and \((h^{-1}a,b)\), respectively;
+4. the collapsing pair is unique.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-3}
+**Lemma 4.3.** Let \(\gamma\in\Gamma\) have infinite order.
+
+1. If a net of powers \((\gamma^{n_i})\) escapes finite sets and collapses with pair \((a,b)\), then
+\[\operatorname{Fix}_M(\gamma)=\{a,b\}.\]
+In particular \(\gamma\) has exactly one or two fixed points in \(M\).
+2. For every nonzero integer \(k\),
+\[\operatorname{Fix}_M(\gamma^k)=\operatorname{Fix}_M(\gamma).\]
+3. If the fixed point set is \(\{c\}\), then for every compact \(K\subseteq M\setminus\{c\}\) and every open neighbourhood \(U\) of \(c\),
+\[\gamma^nK\subseteq U\quad\text{for all sufficiently large }|n|.\]
+4. If the fixed point set has two points, they can be named \(a,b\) so that the sequence \((\gamma^n)_{n\ge1}\) collapses with pair \((a,b)\), and \((\gamma^{-n})_{n\ge1}\) collapses with pair \((b,a)\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-4}
+**Lemma 4.4.** Let \(F\subseteq M\) be a nonempty closed set with \(\gamma F=F\).
+
+1. If \(\gamma\) is parabolic with fixed point \(c\), then \(c\in F\).
+2. If \(\gamma\) is loxodromic with fixed points \(a,b\), then \(F\subseteq\{a,b\}\) or \(\{a,b\}\subseteq F\). If \(F\) is connected, then \(F=\{a\}\), or \(F=\{b\}\), or \(\{a,b\}\subseteq F\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-5}
+**Lemma 4.5.** Let \(\gamma\) be loxodromic with repelling point \(a\) and attracting point \(b\). Then:
+
+1. there are an integer \(m\ge1\) and a compact set \(K\subseteq M\setminus\{a,b\}\) such that
+\[M\setminus\{a,b\}=\bigcup_{k\in\mathbb Z}\gamma^{mk}K;\]
+2. any element of \(\Gamma\) fixing \(a\) or \(b\) fixes both;
+3. the two point stabilizers equal
+\[G_{a,b}=\{g\in\Gamma:ga=a,\ gb=b\},\]
+and the subgroup \(\langle\gamma\rangle\) has finite index in this group.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-6}
+**Lemma 4.6.** For \(p\notin\bar T\),
+\[R(p)=\varphi^{-1}(p)\cup
+\{a\in T:\bar a\text{ is adjacent to }p\}.
+\qquad(\text{4.1})\]
+For every \(g\in\Gamma\) and \(p\in\Phi\), one has \(gR(p)=R(gp)\). If \(p\ne q\) have intersecting supports, then their intersection is \(\{a\}\) for a point \(a\in T\); each of \(p,q\) equals \(\bar a\) or is adjacent to \(\bar a\); and \([p,q]_\Phi\) has at most three points.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-7}
+**Lemma 4.7.** Suppose that \(\gamma\in\Gamma\) has infinite order and fixes \(p,q\in\Phi(T)\), where \([p,q]_\Phi\) is infinite. Then \(\gamma\) is loxodromic; its complete fixed set in \(\Phi(T)\) is \(\{p,q\}\); and both points lie between no two points of \(\Phi(T)\). They lie outside \(\bar T\) and have no neighbours.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-8}
+**Lemma 4.8.** Suppose that the action on \(M\) is minimal and that \(T\ne\emptyset\). Then \(\Gamma\) fixes no point of \(\Phi(T)\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-4-9}
+**Lemma 4.9.** Suppose that the action on \(M\) is minimal, that \(T\ne\emptyset\), that \(\Gamma\) has the fixed-point property for trees with finite edge stabilizers, and that every \(\Gamma_t\), \(t\in T\), is finite or contains a loxodromic element. Then no class of the finite interval relation on \(\Phi(T)\) is \(\Gamma\)-invariant.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-4-10}
+**Theorem 4.10.** Let \(M\) be a compact connected Hausdorff space with more than one point, and let a finitely generated group \(\Gamma\) act minimally by homeomorphisms, properly on \(M^{(3)}\). Suppose that \(\Gamma\) has the fixed-point property for trees with finite edge stabilizers. Let \(T\) be a nonempty invariant set of cut points such that every \(\Gamma_t\), \(t\in T\), is finite or contains a loxodromic element. Then no class of any \(R^T_\alpha\) is \(\Gamma\)-invariant. The quotient \(D_T(M)\) is a dendrite, has no fixed point under \(\Gamma\), and has more than one point.
+\end{remark}
+
+
+\bibliography{results-topology}
+\bibliographystyle{amsalpha}
+
+\end{document}

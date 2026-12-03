@@ -1,0 +1,328 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to More on Flatness}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{flat-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 7 of them, from 5 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{section 4 of the primer: GCT (NN-G)}
+\label{section-section-4-of-the-primer-gct-nn-g-1}
+
+\begin{theorem}[NN-S002]
+\label{theorem-nn-s002}
+The fixed-point scheme of sign on \(\mathbb A^d_{\mathbb Z}\) is
+\[F_d=\operatorname{Spec}\mathbb Z[x_1,\ldots,x_d]/(2x_1,\ldots,2x_d).\]
+For \(d>0\) it is not flat over \(\mathbb Z\). Its characteristic-zero
+fibre is the origin, whereas its characteristic-two fibre is the
+whole affine space. Consequently the reduction of
+\(\operatorname{Fix}_{G(\mathbb Z)}(-1)=\{\tau,e\}\) is a proper subset
+of \(\operatorname{Fix}_{G(\mathbb F_2)}(-1)=G(\mathbb F_2)\).
+\end{theorem}
+
+
+\begin{proof}
+For every commutative ring \(T\), sign fixes a vector \((a_i)\) exactly
+when \(2a_i=0\) for all \(i\). The displayed coordinate algebra represents
+this functor. Tensoring it with \(\mathbb Q\) or \(\mathbb F_2\) gives
+the two claimed fibres. The nonzero element \(x_1\) in the integral
+coordinate algebra is killed by \(2\); a flat \(\mathbb Z\)-module has
+no such torsion, since tensoring \(0\to\mathbb Z\xrightarrow{2}\mathbb Z\)
+must preserve injectivity. Over \(\mathbb Z\) the scalar fixed equation
+has only amplitude zero, while over \(\mathbb F_2\) sign is identity.
+The external element \(\tau\) is fixed in both cases, proving the
+last assertion.
+\end{proof}
+
+\section{accessible categories and the relative classifying topos}
+\label{section-accessible-categories-and-the-relative-c-2}
+
+\begin{theorem}[Exact flatness classification]
+\label{theorem-sa23-g-1}
+Under these good conditions:
+\begin{align*}
+ B\text{ is flat over }A
+ &\quad\Longleftrightarrow\quad C\text{ is flat over }K,\\
+ B\text{ is flat over }K
+ &\quad\Longleftrightarrow\quad
+ A\text{ and }C\text{ are flat over }K,\\
+ C\text{ is flat over }B
+ &\quad\Longleftrightarrow\quad A=K.
+\end{align*}
+Moreover, all homogeneous components of \(B\) are projective over \(K\)
+if and only if all homogeneous components of both \(A\) and \(C\) are
+projective over \(K\).
+\end{theorem}
+
+
+\begin{proof}
+The map \(v\) identifies \(B\) with the induced \(A\)-module \(A\otimes_K C\).
+Flatness of \(C\) over \(K\) thus implies flatness of \(B\) over \(A\).
+Conversely, apply the base-change functor \(K\otimes_A-\), where
+\(A\to K=A/A_+\) is the augmentation. The resulting \(K\)-module is
+\(C\), and base change preserves flatness.
+
+If \(A\) and \(C\) are \(K\)-flat, their tensor product is \(K\)-flat.
+Conversely, \(A=A\otimes C_0\) and \(C=A_0\otimes C\) are direct
+summands of \(A\otimes C\) as \(K\)-modules, using the homogeneous
+decompositions. A direct summand of a flat module is flat. The same
+argument in degree \(n\), using
+\(B_n\simeq\bigoplus_{i+j=n}A_i\otimes_K C_j\), proves the projective
+version: the tensor product of two projective modules over a commutative
+ring is projective, and the displayed sum is finite.
+
+For the third equivalence put \(I=\ker\varphi\). It is a homogeneous
+ideal with \(I_0=0\). The exact sequence \(0\to I\to B\to C\to0\)
+gives \(\operatorname{Tor}_1^B(C,C)\simeq I/I^2\). Thus \(B\)-flatness
+of \(C\) implies \(I=I^2\). A positively graded ideal with this equality
+is zero: in degree one its square is zero, and induction on the degree
+then gives \(I_n=0\) for every \(n\). Consequently \(\varphi\) is an
+isomorphism and \(u=\varphi^{-1}\). For \(a\in A_n\), \(n>0\), put
+\(c=\varphi\psi(a)\in C_n\). The element
+\(a\otimes1-1\otimes c\) lies in the kernel of \(v\), so it is zero.
+Its two terms belong to the distinct direct summands \((n,0)\) and
+\((0,n)\) of \((A\otimes C)_n\). Therefore \(a=0\). We have proved
+\(A_+=0\). If \(A=K\), on the other hand, \(v=u\) is an isomorphism;
+\(\varphi=u^{-1}\), so \(C\) is free of rank one over \(B\).
+\end{proof}
+
+\begin{theorem}[Openness of the flat locus]
+\label{theorem-sa23-a-12}
+Let \(R\) be the explicit noetherian domain of
+Lemma~[SA23-A-10] over \(\mathbf F_p\). For its absolute
+Frobenius homomorphism
+\(F_R:R\to R\), \(a\mapsto a^p\), the flat locus in the target
+spectrum is exactly \(\{(0)\}\). It is not open and contains no
+nonempty open subset.
+\end{theorem}
+
+
+\noindent
+This is a special case of \ref{local-cohomology-lemma-frobenius-flat-regular}.
+
+\begin{proof}
+Frobenius has inverse image \(\mathfrak q\) on every prime
+\(\mathfrak q\), because \(a^p\in\mathfrak q\) if and only if
+\(a\in\mathfrak q\). At the generic point its source and target
+are fields, so its target is a vector space and therefore a flat
+module over the source.
+
+At \(\mathfrak m_i\) put
+\(T=L_i[z^2,z^3]_{(z^2,z^3)}\), \(x=z^2\), \(y=z^3\), and
+\(\mathfrak n=(x,y)\). Let
+\(N=\ker(T^2\to T)\) for the \(T\)-linear map \((a,b)\mapsto ax+by\).
+Because \(x,y\) form a basis of \(\mathfrak n/\mathfrak n^2\) over
+\(L_i\), every element of \(N\) has both entries in \(\mathfrak n\).
+If the \(T\)-module \(T\) defined by restriction along Frobenius were
+flat, tensoring this sequence would say that every relation
+between \(x^p,y^p\) comes from \(N\otimes_{T,F_T}T\).
+The image of this module in \(T^2\) has both coordinates in
+\(F_T(\mathfrak n)T\subset\mathfrak n\).
+But \(z^p\in T\) for every prime \(p\geq2\), because every integer
+at least \(2\) belongs to the semigroup generated by \(2,3\).
+The vector \((z^p,-1)\) is a relation:
+\[z^p x^p-y^p=z^{3p}-z^{3p}=0.\]
+Its second coordinate is a unit. It cannot belong to that image,
+which contradicts flatness. Hence Frobenius is nonflat at every
+maximal ideal, completing the exact determination of the locus.
+\end{proof}
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 100}
+\label{section-from-grothendieck-s-manuscripts-montpell-3}
+
+\noindent
+Results library, Chapter 180. This chapter collects mathematical assertions from the H037 historical dossier, with the original historical discussion retained in their proofs. The principal results are the curve tests for algebraization in 180.2 and 180.9, the extension theorem with finite normalization in 180.56, and its conditional finite-cover version in 180.67. Supporting results concern polarization loci, proper descent of homomorphisms, geometric quotients, and fixed-rank semiabelian reduction; 180.50–180.53 explain the finite-field and CM arithmetic links. The arguments cite EGA and SGA, Katz (1981), Raynaud (1967/68), de Jong (1998), Ferrand (2003), Rydh (2010), Brion (2015), and Laurent–Schröer (2024). Their Stacks homes include Algebraic and Formal Geometry, Cohomology of Schemes, Descent, Groupoid Schemes, More on Groupoid Schemes, Quotients of Groupoids, Divisors, Limits of Schemes, Morphisms of Schemes, More on Morphisms, More on Algebra, and Commutative Algebra. The chapter continues the descent and representability themes of chapters 177–179; its cited results and some numbered historical assertions are outside the supplied package. The specified-isomorphism conclusion of 180.60 has a recorded counterexample, and the named Hecke-function dependencies of 180.68–180.69 remain explicitly incomplete.
+
+\begin{proposition}[Lower semicontinuity of rectified fibre depth]
+\label{proposition-h037-103}
+For f lfp and F finitely presented and flat over the base, rectified fibre depth is lower semicontinuous; the relevant 12.1.1(iv) qualification is k\ensuremath{\geq}1.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 100/044.11–21; source-supported version; left stated. The run records the statement as known; the proof is the run's.
+
+\begin{proof}
+For \(f:X\to Y\) locally of finite presentation and
+\(\mathcal F\) finitely presented and flat over \(Y\),
+the rectified fibre-depth function is lower
+semicontinuous: the locus where it is at least a given
+integer is open. This is EGA IV 12.1.3, in the supplied
+edition, with rectified depth defined in 12.1.1.
+The correction to 12.1.1(iv) in errata list 3 requires
+\(k\ge1\). These are exact opened statements, and give a
+precise known version of the incomplete scan-44 proposal.
+The inequality comes from the published statement,
+not from a recovered manuscript glyph.
+\end{proof}
+
+\section{An effective one-prime criterion for Weil classes over the Gaussian and Eisenstein fields}
+\label{section-an-effective-one-prime-criterion-for-wei-4}
+
+\noindent
+Results library, Chapter 191. This chapter develops effective detectors for the two-dimensional Weil-class space in balanced Gaussian and Eisenstein abelian families. The one-prime and relative-flatness criteria in 191.4–191.5 propagate cycle data, while 191.1, 191.17 and 191.19–191.20 give theta, Chow and Baily–Borel degree certificates. Results 191.29–191.42 combine ordinary-reduction rigidity with explicit height and orbit bounds; the matching analytic premises are supplied by Alpöge (2026) and Axiom Math (2026), Theorem 1.4, with the precise field-scope calculations recorded in the units. The coordinate detector in 191.44 exhibits a concrete obstruction to the relative-flatness hypothesis. These constructions extend the Stacks chapters Relative Cycles, Chow Homology, Morphisms of Schemes, Étale Cohomology, Intersection Theory, Quot and Hilbert Spaces, and Deformation Problems through the stated specialization, parameter-space, and tangent-space arguments. The degree and detector questions continue the bounded-cycle program of Chapters 189–190 in the Weil-family setting.
+
+\begin{lemma}[A computable flatness denominator over a number ring]
+\label{lemma-lem-certificate}
+Let \(L\) be a number field, let \(\mathcal O_L\) be its ring of integers and choose \(0\ne b\in\mathcal O_L\).
+
+Let \(B=R[z_1,\ldots,z_m]/I\) be an explicitly presented algebra
+of finite type over \(R=\mathcal O_L[1/b]\). Its torsion ideal
+\(T=\ker(B\to B\otimes_RL)\) is killed by a nonzero element
+of \(\mathcal O_L\). A flat localization can be obtained by clearing denominators
+in a monic Gröbner basis over \(L\), together with certificates
+that this basis generates the original ideal and that all its
+\(S\)-polynomials reduce to zero. A power of that denominator
+annihilates \(T\).
+\end{lemma}
+
+
+\begin{proof}
+The ideal \(T\) is finitely generated because \(B\) is noetherian.
+Each generator is killed by some nonzero element of \(R\); a
+product kills all of \(T\). Clearing the powers of \(b\) makes that
+product an algebraic integer. After its inversion \(B\) is
+torsion-free over a Dedekind domain, and is therefore flat.
+
+For the computational form, compute a monic Gröbner basis
+\(g_1,\ldots,g_s\) for \(I_L\). Keep polynomial identities expressing
+each \(g_i\) in the original generators, each original generator
+in the \(g_i\), and the zero remainders of Buchberger reductions.
+There are finitely many coefficients in these identities. Invert
+one algebraic integer containing all their denominators, including
+the coefficients of the \(g_i\). The identities now hold over
+the localized ring, the leading coefficients remain one, and
+the usual division algorithm shows that the standard monomials
+span the quotient. If a linear combination of standard monomials
+were zero, extension to \(L\) and uniqueness of the normal form
+would make every coefficient zero. They are thus a free basis,
+possibly infinite. This proves flatness and the claimed effective
+construction of a flatness denominator. To obtain an annihilator
+of \(T\) itself, compute generators of the saturation ideal and
+raise that denominator to a power that kills all their images.
+Such a power exists by finite generation. The first power need
+not annihilate the torsion. No decision about algebraicity of a cohomology
+class is used in computing this certificate.
+\end{proof}
+
+\begin{proposition}[The finite set of vertical-component primes]
+\label{proposition-prop-exact-exceptional}
+Let \(L\) be a number field, \(R=\mathcal O_L[1/b]\) with \(b\ne0\), and let \(X/R\) be a fixed smooth projective model with an ample line bundle. Let \(\mathcal{H}_D/R\) be the projective parameter space for pairs of effective cycles of degree at most \(D\), with universal classes, and cover it by the explicitly presented affine charts \(\operatorname{Spec}B_j\). Here \(\operatorname{Min}(B_j)\) is the set of minimal prime ideals, and a vertical irreducible component has image a closed point of \(\operatorname{Spec}R\).
+
+For this fixed arithmetic parameter space, write
+\(\mathcal{H}_D=\bigcup_j\operatorname{Spec}B_j\) and set
+\[\mathcal E_D^{\rm vert}
+ =\left\{\mathfrak p\ne0:\ \mathfrak p=
+           \mathfrak q\cap R\text{ for some }
+           \mathfrak q\in\operatorname{Min}(B_j),
+           \ \mathfrak q\cap R\ne0\right\}.\]
+This is precisely the set of places supporting a vertical
+irreducible component of \(\mathcal{H}_D\).
+Together with the bad-model places it is the component
+exceptional set used in the fixed-fibre lifting criterion.
+It is finite and computable by primary decomposition of the
+chart ideals and contraction to the number ring.
+It is contained in the support of every valid flatness
+denominator in Lemma~\ref{lemma-lem-certificate}.
+\end{proposition}
+
+
+\begin{proof}
+Irreducible components of an affine noetherian scheme are the
+closed sets of its minimal prime ideals. A component is
+vertical over a Dedekind base exactly when the contraction of
+its generic prime is a nonzero prime of the base. Every global
+component meets at least one chart, and its intersection with
+that chart is a component there. This proves the formula
+and finiteness. Primary decomposition and elimination over
+the explicitly presented number ring compute these
+contractions. After inversion of a flatness denominator,
+flatness over the integral base excludes a vertical component:
+a nonzero base element is then a nonzerodivisor on every chart.
+This proves the containment.
+\end{proof}
+
+\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
+\label{section-hodge-conjecture-weil-classes-mumford-s--5}
+
+\begin{proposition}[R44: an explicit generic-flatness certificate]
+\label{proposition-prop-r44}
+Let \(R=\mathcal O_K[1/b_0]\), where \(K\) is an explicitly presented number
+field and \(b_0\) is a positive integer. Given a finite affine cover and
+equations for a finite-type \(R\)-scheme \(Y\), one can compute a positive
+integer \(b\) such that \(Y_{R[1/b]}\) is flat over \(R[1/b]\).
+
+In particular, apply this algorithm to the bounded cycle parameter space
+of B01, constructed effectively as in R42. The resulting \(b\), enlarged
+by \(b_0\) and the chosen coefficient characteristic, is a valid
+exceptional integer \(b_D\) in B04. It depends on the arithmetic model,
+polarization and degree bound \(D\), and not on the target class or its
+multiplier.
+\end{proposition}
+
+
+\begin{proof}
+For each affine chart, take a presentation
+\[R[x_1,\ldots,x_s]/I,\qquad I=(f_1,\ldots,f_a).\]
+Fix a monomial order. Compute a monic Gröbner basis
+\(G=\{g_1,\ldots,g_c\}\) of \(I_K\subset K[x_1,\ldots,x_s]\),
+recording polynomial expressions
+\[g_i=\sum_j u_{ij}f_j,\qquad
+ f_j=\sum_i v_{ji}g_i\]
+over \(K\). A standard basis algorithm tracks the first expressions,
+and polynomial division supplies the second. All lists are finite.
+This is the usual effective polynomial-ideal computation; the
+monic standard-basis formalism over coefficient rings is discussed
+in [HaimanSturmfels, \S3, Definitions 3.8--3.10 and Propositions 3.11--3.13,
+pp.~15--17; proof of Theorem 3.6, pp.~17--18].
+
+Use an integral basis of \(\mathcal O_K\) to clear the coefficients of
+the \(g_i,u_{ij},v_{ji}\) by a positive rational integer \(b_Y\).
+Over \(R'=R[1/b_Y]\) the two displayed identities remain valid and
+\(I_{R'}=(G)\). Division by the monic \(G\) expresses every polynomial
+over \(R'\) as an \(R'\)-linear combination of standard monomials,
+modulo \(I_{R'}\). Those monomials are independent over \(R'\):
+any relation would become a relation between the standard monomials
+over the fraction field \(K\), where they form a basis. Since
+\(R'\hookrightarrow K\) is injective, every coefficient in the relation
+is zero. Hence \(R'[x]/I_{R'}\) is a free, possibly infinite-rank,
+\(R'\)-module, and in particular is flat.
+
+The generic empty-chart case is included: if \(I_K=(1)\), the recorded
+expression for \(1\) makes the localized chart empty. If \(I_K=(0)\),
+the empty standard basis gives the polynomial algebra and no additional
+denominator is needed.
+
+Take the product of the finitely many integers \(b_Y\) obtained from the
+charts. Flatness is local on the source, so this product works for \(Y\).
+One may apply the construction either to the pair space
+\(\mathcal H_D\) or to its individual-cycle factor \(\mathcal Q_D\);
+in the latter case its self-product is flat as well, by base change
+and composition of flat morphisms. B04 then proves the asserted
+lifting property. The algorithm has made no reference to a class
+condition or a positive integer multiplier.
+\end{proof}
+
+\bibliography{flat-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

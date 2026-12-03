@@ -1,0 +1,117 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Divisors on Algebraic Spaces}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{spaces-divisors-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 1 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Picard schemes, very ample surfaces and metabelian local groups After Grothendieck, Raynaud and Suzuki}
+\label{section-picard-schemes-very-ample-surfaces-and-m-1}
+
+\begin{lemma}
+\label{lemma-lem-relative-surface-rank-one-defect}
+Let \(S\) be locally noetherian, and let \(Y\to S\) be a smooth algebraic space of relative
+dimension two with geometrically integral fibres. Let \(\mathcal F\) be
+a coherent \(\mathcal O_Y\)-module, flat over \(S\), whose restriction to every
+geometric fibre is torsion-free of rank one. There are an invertible
+sheaf \(\mathcal D\) and a closed subspace \(Z\subset Y\), flat over \(S\)
+with zero-dimensional fibres, fitting into an exact sequence
+\[0\longrightarrow\mathcal F\longrightarrow\mathcal D
+ \longrightarrow\mathcal D\otimes\mathcal O_Z\longrightarrow0.\]
+The first map remains injective on every fibre. If \(Y\to S\) is proper,
+then \(Z\to S\) is finite locally free.
+\end{lemma}
+
+
+\begin{proof}
+Let \(U\subset Y\) be the locus where \(\mathcal F\) is locally free of
+rank one. If \(\mathcal F_s\) is free at a point of \(Y_s\), the fibre
+criterion for flatness makes \(\mathcal F\) free at that point as well.
+A torsion-free rank-one module over a regular local ring of dimension
+zero or one is free. Hence every point of \(Y_s\setminus U_s\) has local
+dimension two in \(Y_s\).
+
+By Lemma~[lem:smooth-surface-flat-perfect], \(\mathcal F\) has finite
+locally free resolutions on {étale} charts. The alternating
+determinant of such a resolution is a line bundle with a canonical
+identification with \(\mathcal F\) on \(U\). We explain both its gluing
+and the required extension of \(\mathcal F\).
+
+At a point \(y\notin U\), choose a regular sequence of length two in
+the regular fibre local ring \(\mathcal O_{Y_s,y}\) and lift it to the local
+ring of an {étale} chart of \(Y\). Since \(Y\) is \(S\)-flat, the
+fibrewise regular-sequence criterion
+[EGA, IV$_3$, 11.3.8] makes the lifts a regular sequence in that
+local ring. Thus every invertible sheaf has depth at least two there.
+Similarly, choose a nonzero element of the maximal ideal of
+\(\mathcal O_{Y_s,y}\). It is a nonzerodivisor on the torsion-free module
+\((\mathcal F_s)_y\). Flatness of \(\mathcal F\) over \(S\) and the same
+criterion show that a lift is a nonzerodivisor on \(\mathcal F_y\).
+Consequently \(\mathcal F_y\) has depth at least one.
+
+Put \(j:U\hookrightarrow Y\). The depth-one assertion means that no
+associated point of \(\mathcal F\) lies outside \(U\), so
+\[\mathcal F\longrightarrow j_*(\mathcal F|_U)\]
+is injective. Indeed, a nonzero kernel would have an associated point
+of \(\mathcal F\) in the complement. The depth-two extension lemma
+Lemma \ref{divisors-lemma-depth-2-hartog} says that any invertible sheaf \(\mathcal L\)
+on a chart satisfies \(\mathcal L=j_*(\mathcal L|_U)\) there.
+This lemma requires no normality or reducedness.
+
+On a double overlap of two charts, the determinant lines have an
+isomorphism over \(U\) through their identifications with \(\mathcal F\).
+Their Hom sheaf is invertible. The depth-two extension lemma extends
+that isomorphism uniquely; it also extends its inverse. Restriction
+is injective, so the extended maps are inverse and satisfy the cocycle
+identity on triple overlaps. {Étale} descent therefore gives
+an invertible sheaf \(\mathcal D\) on \(Y\) with
+\(\mathcal D|_U=\mathcal F|_U\). This construction does not require a
+global locally free resolution on \(Y\). The same extension lemma gives
+\[\mathcal F\lhook\joinrel\longrightarrow
+ j_*(\mathcal F|_U)=j_*(\mathcal D|_U)=\mathcal D.\]
+
+For every geometric \(s\), this map restricts to an isomorphism on the
+dense open \(U_s\) of the integral surface \(Y_s\). Its fibre kernel has
+rank zero, so torsion-freeness of \(\mathcal F_s\) makes that kernel
+zero. Let \(\mathcal C\) be the cokernel on \(Y\). Since \(\mathcal D\) is
+\(S\)-flat, the fibrewise injectivity gives
+\[\operatorname{Tor}_1^{\mathcal O_{S,s}}
+       (\mathcal C_y,\kappa(s))=0
+ \quad\text{for every }y\text{ over }s.\]
+The local criterion for flatness Lemma \ref{algebra-lemma-local-criterion-flatness} applies to
+the finite module \(\mathcal C_y\) over the noetherian local ring at
+\(y\), and shows that \(\mathcal C\) is \(S\)-flat.
+
+Tensoring the inclusion by \(\mathcal D^{-1}\) gives an ideal
+\(\mathcal I\subset\mathcal O_Y\). Define \(Z\) by \(\mathcal I\). Then
+\(\mathcal C=\mathcal D\otimes\mathcal O_Z\), so \(Z\) is flat over \(S\).
+Its fibres are supported in \(Y_s\setminus U_s\), which has dimension
+zero. If \(Y/S\) is proper, \(Z/S\) is proper and quasi-finite, hence
+finite Lemma \ref{spaces-more-morphisms-lemma-characterize-finite}. It is then finite locally free.
+\end{proof}
+
+\bibliography{spaces-divisors-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

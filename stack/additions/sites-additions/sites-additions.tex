@@ -1,0 +1,217 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Sites and Sheaves}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{sites-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 4 of them, from 4 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
+\label{section-grothendieck-s-conformal-surgery-thesis--1}
+
+\begin{proposition}[Arbitrary nondegenerate topoi need not have points]
+\label{proposition-b-pointless}
+Let \(B\) be the complete Boolean algebra of regular open subsets of \(\mathbb R\), where \(U\) is regular open if \(U=\operatorname{int}\overline U\). Regard \(B\) as a site whose covers of \(U\) are families with join \(U\). The Grothendieck topos \(\operatorname{Sh}(B)\) is nondegenerate and has no geometric point \(\operatorname{Set}\to\operatorname{Sh}(B)\). In particular it has no set-valued fibre functor that preserves finite limits and all colimits.
+\end{proposition}
+
+
+\begin{proof}
+Barr [BBarr1974, Introduction, p.~265] gives the construction for every complete atomless Boolean algebra. We verify all features for this explicit \(B\). Meets and joins are
+\[\bigwedge_\alpha U_\alpha=\operatorname{int}\!\bigcap_\alpha U_\alpha,
+ \qquad
+ \bigvee_\alpha U_\alpha=\operatorname{int}\overline{\bigcup_\alpha U_\alpha},
+ \qquad \neg U=\operatorname{int}(\mathbb R\setminus U).\]
+These are regular open, and give the complete Boolean operations; finite meets distribute over arbitrary joins. Every nonempty regular open contains a nonempty bounded interval properly, so \(B\) has no atoms. It is a set and \(\emptyset\ne\mathbb R\), so its sheaf topos exists and is nondegenerate: its subterminal-object frame is \(B\).
+
+A geometric point's inverse-image functor would induce a frame homomorphism \(h:B\to\{0,1\}\), preserving arbitrary joins and finite meets. Boolean complements are consequently preserved. Put \(b=\bigvee\{U:h(U)=0\}\). Join preservation gives \(h(b)=0\), so \(a=\neg b\) is nonzero. If \(0<c<a\), either \(h(c)=0\), forcing \(c\le b\) and hence \(c=0\), or \(h(c)=1\). In the latter case \(h(\neg c)=0\), hence \(\neg c\le b\) and \(a\le c\), again a contradiction. Thus \(a\) would be an atom, which does not exist. This excludes a point. A finite-limit- and colimit-preserving functor from a Grothendieck topos to sets has the right adjoint required for a geometric point, and the same subterminal argument directly excludes it as well. The obstruction is infinite: no finite atomless Boolean algebra exists, so no finite enumeration is presented as a certificate for this example.
+\end{proof}
+
+\section{Projective semimodules over inverse semirings, after Faul, Goswami, Joubert and Manuell}
+\label{section-projective-semimodules-over-inverse-semi-2}
+
+\begin{proposition}[Internal zero adjunction]
+\label{proposition-prop-internalzero}
+For a commutative semiring object \(A\) in a topos, the coproduct \(A\amalg1\)
+carries zero adjunction, naturally in \(A\). It has amplitude map to \(A\) and
+support map to \(1\amalg1\), and it commutes with every geometric
+inverse-image functor. For a sheaf \(\mathcal A\) on a space,
+\[(\mathcal A\amalg1)(U)
+ \cong\coprod_{V\in\operatorname{Clop}(U)}\mathcal A(V).\]
+On nonempty connected \(U\) this is \(\mathcal A(U)_0\).
+\end{proposition}
+
+
+\begin{proof}
+A topos is extensive, so products distribute over the indicated
+coproducts. Define the operations on each summand: the old operations on
+old inputs, the new point as additive identity, and as multiplicative
+absorber. Every axiom follows on these summands. The two maps are
+specified by sending the new point to old zero or recording its summand.
+An inverse-image functor preserves finite limits and coproducts, so
+preserves this construction. A section of the coproduct sheaf chooses a
+locally constant summand, hence a clopen old-support subset \(V\), and a
+section on \(V\); this description is reversible. A nonempty connected open
+has just two such choices. On the empty open the sheaf has one section,
+so that qualification is necessary.
+\end{proof}
+
+\section{cote 66: algebraic cycles and the thesis subjects}
+\label{section-cote-66-algebraic-cycles-and-the-thesis--3}
+
+\begin{proposition}[Surjectivity after finite-surjective sheafification]
+\label{proposition-b-finite-cover-partition-obstruction}
+Let \(k\) be algebraically closed. On the category of reduced affine
+finite-type \(k\)-schemes, equip fibre products with their reduced scheme
+structures and take finite surjective morphisms as covers. For
+\(Y=\operatorname{Spec}B\) define the presheaves of additive abelian groups
+\[D(Y)=\varinjlim_P B_P[[t]],\qquad E(Y)=T(B)[[t]],\]
+where \(P\) runs over finite affine locally closed reduced partitions of
+\(Y\). The induced morphism of associated \emph{sheaves of abelian groups}
+\[D^\#\longrightarrow E^\#\]
+is not an epimorphism. The same is true for the associated sheaves of
+sets. In particular the series \(z\) of
+Proposition~[B:uniform-partition-obstruction] has no local lift from
+\(D^\#\) on this specified site. No conclusion about categorical
+epimorphisms of sheaves of rings is asserted.
+\end{proposition}
+
+
+\begin{proof}
+Finite surjective maps compose and remain finite surjective under base
+change and reduction, so these maps form a pretopology. A finite
+jointly surjective family can be replaced by its disjoint union.
+For a morphism between affine test schemes, inverse images of affine
+locally closed strata are affine locally closed; taking reductions
+therefore defines the indicated pullback homomorphisms and presheaves.
+The refinement maps are injective by the reducedness argument already
+given, so \(D\to E\) is injective.
+
+Moreover \(E\) is separated for this topology. If
+\(\operatorname{Spec}B\to\operatorname{Spec}A\) is finite surjective,
+then \(T(A)\to T(B)\) is injective. For each prime \(\mathfrak p\) of
+\(A\) choose a prime \(\mathfrak q\) of \(B\) above it. The map
+\(\kappa(\mathfrak p)\to\kappa(\mathfrak q)\) is injective, and these
+are also the corresponding residue fields of \(T(A)\) and \(T(B)\).
+An element in the kernel thus vanishes in every residue field of the
+reduced ring \(T(A)\), hence is zero. This argument applies coefficient
+by coefficient to \(E\), proving separatedness. Consequently
+\(E\to E^\#\) is injective. The same holds for \(D\), since \(D\subset E\).
+
+We claim that for every finite surjective
+\(f:Y\to\mathbb A^1_k\), the pullback \(f^*z\) lies outside \(D(Y)\).
+Choose a reduced irreducible component \(C\subset Y\) dominating
+\(\mathbb A^1_k\). It exists by surjectivity and finiteness. The
+restriction \(C\to\mathbb A^1_k\) is finite and dominant, hence
+surjective, and \(C\) is an integral affine curve.
+
+Suppose that \(f^*z\) is represented on a finite partition \(P\) of \(Y\).
+Let \(S\in P\) contain the generic point of \(C\). The reduced intersection
+\(U=C\cap S\) is a dense open in \(C\). Since \(C\) is a noetherian curve,
+\(C\setminus U\) is a finite set of closed points, and its image under
+\(f\) is finite. Choose \(a_n\) outside that image and a point \(y\in C\)
+over \(a_n\); then \(y\in U\). The coefficient of \(t^n\) on the stratum
+\(S\), restricted to \(U\), is regular. Its value at the generic point of
+\(C\) is zero, since that is the value of \(f^*e_n\). It therefore
+vanishes identically on the integral scheme \(U\). At \(y\), however,
+its residue equals \(1\), a contradiction. This proves the claim.
+
+For completeness we pass from this pointwise claim to the precise
+sheaf-theoretic conclusion. A section of an associated sheaf locally
+comes from the presheaf; this follows from the plus construction,
+[BStacks, Lemma~7.10.8 and Theorem~7.10.10]. If the image of \(z\)
+in \(E^\#(\mathbb A^1_k)\) had a local lift to \(D^\#\), refining that
+cover and composing covers would produce one finite surjective
+\(f:Y\to\mathbb A^1_k\) and \(d\in D(Y)\) whose image is \(f^*z\) in
+\(E^\#(Y)\). Injectivity of \(E(Y)\to E^\#(Y)\) would make the equality
+hold already in \(E(Y)\), contradicting the claim. Thus the morphism
+is not locally surjective. This is equivalent to failure of
+surjectivity for sheaves of sets, by
+[BStacks, Definition~7.11.1 and Lemma~7.11.2], and to failure of
+epimorphy for sheaves of abelian groups. The latter can also be seen
+from the nonzero associated-sheaf cokernel: the class of \(z\) cannot
+vanish locally, precisely by the same argument.
+\end{proof}
+
+\section{accessible categories and the relative classifying topos}
+\label{section-accessible-categories-and-the-relative-c-4}
+
+\begin{theorem}[Using the opened classifying-topos existence theorem]
+\label{theorem-cat-i6}
+Let \(T\) be a small geometric theory with classifying topos \(B\), and
+let \((b_i)_{i\in I}\) be specified sorts of its universal model.
+For a Grothendieck topos \(X\) and objects \(E_i\in X\) there is a
+Grothendieck topos \(X[T;E]\to X\) such that, for every
+\(g:Y\to X\), geometric morphisms \(Y\to X[T;E]\) over \(X\) classify
+\(T\)-models \(M\) in \(Y\) equipped with specified isomorphisms
+\(M_i\simeq g^*E_i\).
+With \(b:B\to\mathbf B_I\) and \(e:X\to\mathbf B_I\) the morphisms
+classifying the two families, we have a 2-pullback
+\[X[T;E]\simeq B\times_{\mathbf B_I}X.\]
+This includes small finite-limit theories, as requested on
+cote 161-2/112.
+\end{theorem}
+
+
+\begin{proof}
+Choose a small generating full subcategory \(C\) of \(X\), enlarge it to
+contain every \(E_i\), and close it under finite limits. This remains
+small. Equip \(C\) with the induced canonical topology \(J\); the
+comparison functor gives \(X\simeq\operatorname{Sh}(C,J)\).
+The geometric theory \(T_C\) has a sort for every object of \(C\), a
+function for every arrow, the equations for identities and composition,
+the finite-limit axioms, and the following axiom for each covering
+family \((c_a\to c)_a\):
+\[x=x\ \vdash_{x:c}\ \bigvee_a\exists y:c_a\ (f_a(y)=x).\]
+Its models in \(Y\) are exactly the left exact \(J\)-continuous functors
+\(C\to Y\), equivalently geometric morphisms \(Y\to X\).
+This identification, including morphisms, is the site-classification
+result in Makkai--Reyes~[catMakkaiReyes1977, Propositions 9.1.4--9.1.5].
+
+Form the disjoint union of the signatures and axioms of \(T_C\) and
+\(T\). For every \(i\), add two function symbols
+\(u_i:M_i\to F(E_i)\) and \(v_i:F(E_i)\to M_i\), with equations
+\(v_i u_i=1\) and \(u_i v_i=1\). These are geometric axioms, so the
+resulting small geometric theory \(T'\) has a classifying topos by
+[catMakkaiReyes1977, Theorem 9.1.1]. Define
+\(X[T;E]=\operatorname{Set}[T']\). Its universal \(T_C\)-model gives
+its morphism to \(X\).
+
+By construction, a model of \(T'\) in \(Y\) is exactly a triple
+\((g,M,(u_i)_i)\) as in the statement. Morphisms of models are
+exactly the compatible pairs of morphisms with the indicated
+identifications, because the inverse equations impose no extra choices.
+The equivalence is natural under inverse-image functors: those preserve
+finite limits, arbitrary unions, and images, hence all the displayed
+axioms. The hom-category of triples is the pseudopullback of
+\(\operatorname{Hom}(Y,B)\) and \(\operatorname{Hom}(Y,X)\) over
+\(\operatorname{Hom}(Y,\mathbf B_I)\). This is precisely the
+2-pullback universal property, and fixing \(g\) gives the relative
+universal property. A finite-limit theory is geometric by expressing
+its specified limits as existence-and-uniqueness axioms, so it is
+included.
+\end{proof}
+
+\bibliography{sites-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

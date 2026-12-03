@@ -1,0 +1,3276 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to de Rham Cohomology}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{derham-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 39 of them, from 11 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{accessible categories and the relative classifying topos}
+\label{section-accessible-categories-and-the-relative-c-1}
+
+\begin{proposition}[The finite-order and derived formal Poincare lemma]
+\label{proposition-cat-l7}
+Filter the relative de Rham complex of the source map by total order,
+where an augmentation-ideal factor and a one-form both have order one.
+Let \(K_n\) be its quotient by total order greater than \(n\).
+The augmentation \(K_n\to A\) is a quasi-isomorphism for every \(n\).
+The same statement holds for the linearized complex of any stratified
+coefficient module, with augmentation to that module.
+Consequently
+\[R\!\varprojlim_n K_n\simeq A\]
+in the derived category of sheaves, and likewise with coefficients.
+For modules over a ring the ordinary inverse-limit complex also
+computes this derived limit. For arbitrary sheaves that last assertion
+requires a derived-limit-acyclicity hypothesis on the degreewise
+towers and is not asserted without it.
+\end{proposition}
+
+
+\begin{proof}
+Translation in the groupoid identifies relative one-forms with the
+completed pullback of \(P\): restriction to the identity and translation
+back are inverse by the groupoid identities. On total order \(N\),
+Lemma~[cat:L3] therefore identifies the graded complex with
+\[\left(\operatorname{Sym}_A^{N-q}P\otimes_A\Lambda_A^qP\right)_{0\leq q\leq N},
+ \qquad d(u)=du,\quad d(du)=0.\]
+Let \(\iota\) be the degree-minus-one derivation on
+\(\operatorname{Sym}_AP\otimes_A\Lambda_AP\) that sends \(du\) to \(u\)
+and kills polynomial generators. The graded commutator satisfies
+\(d\iota+\iota d=N\) on total order \(N\): both sides are derivations
+and agree on the generators. For \(N>0\), division by \(N\) gives a
+canonical contracting homotopy, defined without a basis or any choice.
+Order zero is \(A\) in degree zero.
+The complex \(K_n\) has a finite filtration by these graded pieces.
+The long exact sequences of cohomology for its successive short exact
+sequences prove \(K_n\to A\) a quasi-isomorphism by finite induction.
+This argument is valid inside the topos and makes no infinite sequence
+of local choices.
+
+A stratification identifies the two pulled-back coefficient modules.
+Use that identification to trivialize the coefficient connection along
+the source. The graded homotopy above tensored with \(M\) remains a
+contracting homotopy; no flatness of \(M\) is needed. The same finite
+filtration argument proves the coefficient statement.
+The augmentations are compatible with the transition maps.
+Applying the derived inverse-limit functor to this levelwise
+quasi-isomorphism gives the claimed isomorphism with the derived limit
+of the constant system \(A\), which is \(A\).
+For ordinary modules, the degreewise transition maps are surjective.
+A countable surjective tower of modules has no higher derived limits:
+the standard difference map \(\prod M_n\to\prod M_n\) is surjective
+by recursively lifting its coordinates, and its kernel is \(\lim M_n\).
+Thus the ordinary complex computes the derived limit in that case.
+This recursive argument is not valid for arbitrary sheaf epimorphisms;
+we have expressly avoided using it there.
+\end{proof}
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 57}
+\label{section-from-grothendieck-s-manuscripts-montpell-2}
+
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[The additive Zariski Frobenius quotient sequence]
+\label{proposition-h0a2-1-28}
+On the Zariski site of an integral characteristic-p scheme, Frobenius is injective and its sheaf cokernel gives the displayed exact sequence of additive sheaves.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/100.3–5 (stated; Undated; cote 57 catalogue: 1962–c.1968). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+The topology and the quotient sheaf are made explicit.
+
+On every open, a\^{}p=0 implies a=0 because the structure sheaf is reduced. The quotient sheaf is defined as the cokernel, so exactness follows. This is the Zariski sequence used to realize locally trivial additive quotients. It is related to the fppf sequence 0-\textgreater alpha\_p-\textgreater Ga-\textgreater Ga-\textgreater0 by the natural change-of-site map and the pth-root equations, not by calling the two sequences identical.
+
+Cartier exact-differential description.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[The multiplicative Zariski Frobenius quotient sequence]
+\label{proposition-h0a2-1-29}
+The multiplicative Frobenius sequence with Zariski quotient sheaf on an integral characteristic-p scheme.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/100.6 (stated; Undated; cote 57 catalogue: 1962–c.1968). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+Topology is stated beside the formula.
+
+An integral ring has no nontrivial pth root of unity in characteristic p: (u-1)\^{}p=u\^{}p-1=0 forces u=1. Thus F is injective on the Zariski unit sheaf, and its sheaf quotient gives the exact sequence. The fppf Kummer sequence instead has kernel mu\_p and is onto locally in the fppf topology. Local pth-root equations give the relation of its torsors with this quotient.
+
+Kummer and Cartier descriptions.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[Differentials detect Frobenius quotient classes on a normal variety]
+\label{proposition-h0a2-1-32}
+The differential and logarithmic-differential maps from the two Zariski quotient sheaves inject into rational differentials on a normal variety over perfect k.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/100.10–12 (sketched; Undated; cote 57 catalogue: 1962–c.1968). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+The sheaf tilde-Omega is interpreted as rational differentials regular on the smooth locus; this is our explicit reconstruction.
+
+For the function field K of a normal variety over a perfect field, ker(d:K-\textgreater Omega1\_K/k)=K\^{}p, as is seen from a separating transcendence basis and the p-basis derivations. A local regular function a whose differential vanishes has a pth root b in K. Since b satisfies T\^{}p-a, normality makes b regular. If a is a unit, apply the same argument to b\^{}-1. Thus the local kernels are precisely O\^{}p and O*\^{}p. The induced quotient maps are injective and hence so are global sections. This spells out the divisor argument by valuations: a divisor with pD=0 has every integer coefficient zero.
+
+Cartier differential description; used in the generic torsor proof.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\begin{proposition}[Generic hyperplanes detect original-field rational one-forms]
+\label{proposition-h0a2-1-33}
+Original-field rational differential forms regular on the smooth locus are detected by the geometric generic hyperplane of a normal embedded projective variety of dimension \textgreater=2.
+\end{proposition}
+
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/100.14–16 (sketched; Undated; cote 57 catalogue: 1962–c.1968). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+The definition of \ensuremath{\tilde{\Omega}} is explicit; no assertion about all Omega-valued classes after scalar extension is substituted.
+
+Let \(\Omega=\overline{k(|L|)}\). Normality and Bertini give an integral geometric generic hyperplane. A fixed nonzero rational differential on \(X\) that is regular on \(X_{\rm sm}\) remains nonzero on that hyperplane. Indeed, on the integral smooth incidence variety of pairs \((x,H)\) the asserted vanishing on the geometric generic fibre would hold identically. At a smooth point where the form is nonzero, the tangent hyperplanes through that point range over all codimension-one subspaces of \(T_xX\), by the specified projective embedding. In dimension at least two some such subspace is not annihilated by the form, a contradiction.
+
+The incidence proof is the exact geometric step used in SA14 R3u.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\section{primitive signs, special axes, and the 1964 programme}
+\label{section-primitive-signs-special-axes-and-the-196-3}
+
+\begin{proposition}[C44-A22a: Hodge cohomology of every embedded lift]
+\label{proposition-c44-a22a}
+Let \(R\) be a mixed-characteristic discrete valuation ring, let
+\(\mathcal X/R\) be an abelian scheme of relative dimension \(g=d+2\),
+and let \(\mathcal L\) be a relatively ample line bundle. Suppose
+\(\mathcal B\subset\mathcal X\) is a smooth relative complete
+intersection of two sections of \(\mathcal L\), of relative dimension
+\(d\geq1\). Then all modules
+\[H^q(\mathcal B,\Omega^p_{\mathcal B/R})
+ \qquad(\text{A22a.1})\]
+are finite free over \(R\) and commute with arbitrary base change.
+The relative Hodge--de Rham spectral sequence degenerates at its
+first page, its abutment is finite free, and the Hodge filtration
+has finite free successive quotients. These statements hold without
+an unramifiedness assumption on \(R\) or a lower bound on its residue
+characteristic.
+
+More precisely, on either geometric fibre \(B\) of this family,
+\[h^q(B,\Omega_B^p)=
+ \begin{cases}
+ \binom gp\binom gq,&p+q<d,\\[2pt]
+ \binom g{d-p}\binom g{d-q},&p+q>d.
+ \end{cases}
+ \qquad(\text{A22a.2})\]
+For each \(p\), its only remaining Hodge number is determined by
+\(\chi(B,\Omega_B^p)\) and is therefore constant in the family.
+In particular every embedded lift used after C44-A22 satisfies
+the free-Hodge-terms and degeneration hypotheses appearing in
+integral crystalline obstruction comparisons such as Pan's
+Proposition~4.1. The proposition does not extend that graph-cycle
+comparison to general cycles and does not supply a cycle lift.
+\end{proposition}
+
+
+\begin{proof}
+We first calculate on a geometric fibre, in arbitrary
+characteristic, and write \(X,B,L\) for the corresponding objects.
+The canonical bundle of \(B\) is \(L^2|B\) by adjunction.
+For every integer \(a\geq3\), the twisted Koszul resolution
+\[0\longrightarrow L^{a-2}\longrightarrow
+        (L^{a-1})^{\oplus2}\longrightarrow L^a
+        \longrightarrow\kappa_*(L^a|B)\longrightarrow0
+ \qquad(\text{A22a.3})\]
+and the ample-line-bundle vanishing on an abelian variety give
+\(H^j(B,L^a|B)=0\) for \(j>0\). Serre duality consequently gives
+\[H^q(B,L^{-j}|B)=0
+                     \qquad(j\geq1,\ q<d).
+ \qquad(\text{A22a.4})\]
+The untwisted Koszul resolution on \(X\), using
+\(H^q(X,L^{-a})=0\) for \(a>0\) and \(q<g\), gives
+\[H^q(B,\mathcal O_B)=H^q(X,\mathcal O_X)
+                        \qquad(q<d).
+ \qquad(\text{A22a.5})\]
+
+The conormal sequence is
+\[0\longrightarrow E=(L^{-1}|B)^{\oplus2}
+   \longrightarrow F=\Omega_X^1|B\simeq\mathcal O_B^{\oplus g}
+   \longrightarrow\Omega_B^1\longrightarrow0.
+ \qquad(\text{A22a.6})\]
+The case \(p=0\) is already (A22a.5). For \(1\leq p\leq d\)
+the divided-power exterior resolution of (A22a.6) is
+\[0\longrightarrow\Gamma^pE\longrightarrow
+   \Gamma^{p-1}E\otimes F\longrightarrow\cdots\longrightarrow
+   E\otimes\bigwedge^{p-1}F\longrightarrow
+   \bigwedge^p F\longrightarrow\Omega_B^p\longrightarrow0.
+ \qquad(\text{A22a.7})\]
+Here divided powers, rather than an identification with symmetric
+powers involving factorials, make the resolution valid in every
+characteristic. For completeness, its exactness can be checked
+locally after splitting \(F=E\oplus\Omega_B^1\). Decomposition by
+the exterior degree in \(\Omega_B^1\) reduces it to the duals of
+the positive homogeneous pieces of the ordinary Koszul resolution
+of the zero section in the polynomial algebra on \(E^*\). Those
+pieces are finite split exact complexes of free modules, so their
+duals are exact over every base ring. The term of exterior degree
+\(p\) in the quotient supplies the last term in (A22a.7).
+
+For \(j\geq1\) the term
+\(\Gamma^j E\otimes\bigwedge^{p-j}F\) is a finite direct sum of
+\(L^{-j}|B\). It has no cohomology below degree \(d\) by (A22a.4).
+The hypercohomology spectral sequence of (A22a.7), putting its
+\(j\)th negative term in degree \(-j\), therefore yields
+\[H^q(B,\Omega_B^p)\simeq
+ H^q\bigl(B,\textstyle\bigwedge^p F\bigr)
+                    \qquad(p+q<d).
+ \qquad(\text{A22a.8})\]
+Indeed every negative-term contribution has total degree at least
+\(d-p\); its possible incoming or outgoing differentials cannot
+affect a total degree below \(d-p\). Combining (A22a.5) with
+\(\dim H^q(X,\mathcal O_X)=\binom gq\) proves the first line of
+(A22a.2). Serre duality identifies the dual of
+\(H^q(B,\Omega_B^p)\) with
+\(H^{d-q}(B,\Omega_B^{d-p})\) and proves its second line.
+
+Return to the relative family. Each
+\(\Omega^p_{\mathcal B/R}\) is a vector bundle, flat over \(R\).
+Its Euler characteristic is constant in the proper flat family.
+For fixed \(p\), all fibre cohomology dimensions except possibly
+\(q=d-p\) are already identical by (A22a.2). The Euler characteristic
+therefore forces that remaining dimension also to be identical.
+
+We spell out the integral base-change consequence. The derived
+global sections of this vector bundle are represented by a bounded
+complex \(C\) of finite free \(R\)-modules and commute with derived
+base change. For a finite \(R\)-module \(H^q(C)\), let \(t_q\) be the
+number of its nonzero torsion invariant factors. The universal
+coefficient sequence over the DVR gives
+\[\dim_k H^q(C\otimes_R k)
+  =\dim_{\operatorname{Frac}(R)}H^q(C\otimes_R\operatorname{Frac}(R))
+                       +t_q+t_{q+1}.
+ \qquad(\text{A22a.9})\]
+Constancy of every fibre dimension gives \(t_q=0\) for all \(q\).
+Thus all \(H^q(C)\) are finite free. A bounded finite free complex
+with free cohomology splits in the derived category over a DVR;
+alternatively, the universal coefficient sequence has no Tor
+term for any base change. This proves (A22a.1) and its asserted
+base-change property.
+
+The relative Hodge spectral sequence now has finite free first
+page. After tensoring with the fraction field, it degenerates at
+the first page by Deligne--Illusie, Corollary~2.7, printed p.~257,
+which applies to every smooth proper scheme over a characteristic-zero field.
+Its first differential is therefore zero, since its target is
+torsion free. The second page is consequently the same free
+module as the first, so the same argument kills the second
+differential; induction kills every differential. The finite
+filtration on each de Rham cohomology group has these free
+graded pieces and hence has a finite free abutment and finite
+free successive quotients, as claimed.
+\end{proof}
+
+\begin{proposition}[C44-A22b: a saturated lattice of primitive test forms]
+\label{proposition-c44-a22b}
+Let \(R\) be a mixed-characteristic discrete valuation ring with fraction
+field \(K\) and residue field \(k\). Let \(\mathcal X/R\) be an abelian
+sixfold scheme with relatively ample line bundle \(\mathcal L\).
+Suppose a smooth complete intersection \(\mathcal B\subset\mathcal X\)
+of two sections of \(\mathcal L\) factors as
+\[\mathcal B\subset\mathcal D\subset\mathcal X,
+ \qquad(\text{A22b.1})\]
+where \(\mathcal D/R\) is a smooth member of the same pencil.
+For an embedded lift of a genuine Lefschetz axis this can always be
+arranged after an allowed finite extension, by choosing a smooth
+special pencil member and lifting its two coefficients.
+
+Use the Hodge filtrations on relative de Rham cohomology and put
+\[\boldsymbol{\mathcal{T}}_R=
+ \ker\left(F^3H^4_{\mathrm{dR}}(\mathcal B/R)
+       \xrightarrow{\kappa_*}F^5H^8_{\mathrm{dR}}(\mathcal X/R)\right).
+ \qquad(\text{A22b.2})\]
+The Gysin map in (A22b.2) is integral. It is surjective onto the
+displayed target, its kernel \(\boldsymbol{\mathcal{T}}_R\) is finite free, and
+these statements commute with base change. Moreover, reduction
+followed by the Hodge graded projection gives a surjection
+\[\boldsymbol{\mathcal{T}}_R\otimes_R k\longrightarrow
+ \ker\left(H^1(B,\Omega_B^3)
+                  \xrightarrow{\kappa_*}H^3(X,\Omega_X^5)\right).
+ \qquad(\text{A22b.3})\]
+
+If \(\beta\in H^4_{\mathrm{dR}}(\mathcal B/R)\otimes_R K\) and
+\(a\in H^4_{\mathrm{dR}}(\mathcal X/R)\otimes_R K\) satisfy
+\[\beta-\kappa^*a\in F^2H^4_{\mathrm{dR}}(\mathcal B_K/K),
+ \qquad(\text{A22b.4})\]
+then \(\beta\) pairs to zero with every element of \(\boldsymbol{\mathcal{T}}_R\).
+If \(\beta\) is integral, this is an equality over \(R\), and therefore
+holds modulo every power of its maximal ideal. No integrality or
+reduction modulo \(p\) of an inverse Lefschetz projector is needed.
+\end{proposition}
+
+
+\begin{proof}
+For a smooth Cartier divisor, the logarithmic residue sequence
+\[0\longrightarrow\Omega^\bullet_{Y/R}
+   \longrightarrow\Omega^\bullet_{Y/R}(\log Z)
+   \longrightarrow\Omega^\bullet_{Z/R}[-1]\longrightarrow0
+ \qquad(\text{A22b.5})\]
+gives the integral Gysin map, with Hodge shift one. Apply it to
+each inclusion in (A22b.1) and compose. The resulting map has
+cohomological shift four and Hodge shift two. Its associated
+graded maps are the coherent Gysin maps; locally both are given
+by wedging with the two differentials and taking the double
+boundary, namely the local representative
+\(\omega\wedge df_0\wedge df_1/(f_0f_1)\). The construction and
+its projection formula commute with base change. Choices of
+the sign of each Cartier Gysin cause no issue: fix the signs
+to agree with the positive cycle class; the two-divisor
+composition has the usual codimension-two normalization.
+
+By C44-A22a, all Hodge pieces of \(\mathcal B\) are finite free
+with base change. The same facts hold for the abelian scheme
+\(\mathcal X\). We check surjectivity on the only two relevant
+graded pieces, entirely over \(R\).
+
+Choose an invariant volume form on \(\mathcal X\) to trivialize
+its canonical bundle. On the top graded piece the Gysin is
+\[H^0(\mathcal B,K_{\mathcal B/R})
+   =H^0(\mathcal B,\mathcal L^2|\mathcal B)
+       \longrightarrow H^2(\mathcal X,\mathcal O_{\mathcal X})
+       =H^2(\mathcal X,\Omega^6_{\mathcal X/R}).
+ \qquad(\text{A22b.6})\]
+It is the double boundary in
+\[0\to\mathcal O_{\mathcal X}\to\mathcal L^{\oplus2}
+   \to\mathcal L^2\to\kappa_*(\mathcal L^2|\mathcal B)\to0.
+ \qquad(\text{A22b.7})\]
+Relative ample vanishing on the abelian scheme shows that this
+boundary is surjective. The same computation after any base
+change proves the corresponding base-change assertion.
+
+On the other graded piece, the relative tangent sequence and
+adjunction give
+\[0\to\Omega^3_{\mathcal B/R}\to
+       (\mathcal L^2|\mathcal B)^{\oplus6}\to
+       (\mathcal L^3|\mathcal B)^{\oplus2}\to0.
+ \qquad(\text{A22b.8})\]
+The twisted Koszul computations used in C44-A22 give
+\[H^1(\mathcal B,\mathcal L^3|\mathcal B)=0,
+ \qquad
+ H^1(\mathcal B,\mathcal L^2|\mathcal B)
+          \simeq H^3(\mathcal X,\mathcal O_{\mathcal X}).
+ \qquad(\text{A22b.9})\]
+Consequently the map
+\[H^1(\mathcal B,\Omega^3_{\mathcal B/R})
+            \longrightarrow H^3(\mathcal X,\Omega^5_{\mathcal X/R})
+ \qquad(\text{A22b.10})\]
+is surjective. Its identification with the Gysin follows from
+the same local double-boundary formula as C44-A22. All the
+groups in (A22b.6) and (A22b.10) are finite free, and their
+formation and the surjections commute with base change.
+
+The filtration on the source of (A22b.2) has just its \(F^4\)
+piece and its degree-three quotient. On the target, \(F^7=0\)
+and the pieces are \(F^6\) and the degree-five quotient.
+Surjectivity of (A22b.6) and (A22b.10) therefore gives
+surjectivity in (A22b.2). Its kernel is finite free. More
+explicitly, if \(C_4\) and \(C_3\) denote the respective kernels
+of (A22b.6) and (A22b.10), there is an exact sequence
+\[0\longrightarrow C_4\longrightarrow
+                   \boldsymbol{\mathcal{T}}_R\longrightarrow C_3\longrightarrow0.
+ \qquad(\text{A22b.11})\]
+To lift an element of \(C_3\), first lift it to \(F^3\); its
+Gysin lies in \(F^6\) and can be cancelled using (A22b.6).
+All three modules in (A22b.11) are free. Tensoring by \(k\)
+and using the established base change gives (A22b.3), and
+the same proof works for every base change.
+
+Finally, write \(w=\beta-\kappa^*a\) and take
+\(\omega\in\boldsymbol{\mathcal{T}}_R\). The product of \(w\in F^2\) and
+\(\omega\in F^3\) is in \(F^5H^8_{\mathrm{dR}}(\mathcal B_K/K)=0\),
+because \(\mathcal B_K\) has dimension four. Projection formula
+also gives
+\[\int_{\mathcal B_K}\kappa^*a\,\omega
+             =\int_{\mathcal X_K}a\,\kappa_*\omega=0.
+ \qquad(\text{A22b.12})\]
+Thus \(\beta\) annihilates \(\boldsymbol{\mathcal{T}}_R\). If \(\beta\) is
+integral, its cup product and trace are in \(R\) and vanish
+in \(K\), so they vanish in \(R\). This proves the last assertion.
+\end{proof}
+
+\begin{lemma}[C44-A29a: Hodge flatness and the Albanese embedding]
+\label{lemma-c44-a29a}
+Let \(k=\overline{\mathbf F}_p\),
+let \(X/k\) be an abelian sixfold, and let \(B\subset X\) be a smooth
+axis of a genuine Lefschetz pencil of ample class \(h\).
+Let \(R\) be a complete mixed-characteristic discrete valuation ring
+with residue field \(k\), and let \(\mathcal B/R\) be any smooth
+projective lift of the abstract variety \(B\).
+
+All \(H^q(\mathcal B,\Omega^a_{\mathcal B/R})\) are finite free,
+commute with arbitrary base change, and the relative Hodge--de Rham
+spectral sequence degenerates at \(E_1\). There is an abelian scheme
+\(\mathcal X/R\) and a closed immersion
+\[a:\mathcal B\hookrightarrow\mathcal X
+\qquad(\text{A29.1})\]
+whose special fibre is the original immersion \(\kappa:B\hookrightarrow X\)
+up to a translation and an identified isomorphism of its target.
+\end{lemma}
+
+
+\begin{proof}
+First choose one embedded characteristic-zero lift of the polarized
+axis, which exists by C44-A05. It may use a different complete trait
+and may be ramified. C44-A22a applied to that lift proves the numerical
+identity
+\[\sum_{a+q=n}h^q(B,\Omega_B^a)=b_n(B)
+              \qquad\hbox{for every }n.
+\qquad(\text{A29.2})\]
+Indeed its free degenerate de Rham cohomology has generic dimension
+\(b_n(B)\) by characteristic-zero comparison and smooth proper
+\(\ell\)-adic base change. Thus (A29.2) is an identity concerning the
+fixed special fibre, independent of a new lift.
+
+For the given abstract lift, upper semicontinuity gives
+\(h^q(B,\Omega_B^a)\geq h^q(\mathcal B_K,\Omega_{\mathcal B_K}^a)\)
+for each pair. The sum of the generic numbers with \(a+q=n\) is again
+\(b_n(B)\), by characteristic-zero Hodge--de Rham degeneration and
+smooth proper base change. Equality of the sums in (A29.2) forces
+equality in every individual inequality. The perfect-complex
+base-change argument of C44-A22a now gives freeness and arbitrary
+base change for every Hodge group. Explicitly, for a fixed \(a\),
+if \(t_q\) counts the elementary torsion summands of
+\(H^q(\mathcal B,\Omega^a)\), the universal coefficient sequence gives
+\[h^q(B,\Omega_B^a)=h^q(\mathcal B_K,\Omega^a)+t_q+t_{q+1}.
+\qquad(\text{A29.3})\]
+Every \(t_q\) is consequently zero. All differentials on the free
+\(E_1\) page vanish because they vanish after inverting the uniformizer;
+the same argument applies successively to every page. The resulting
+filtration has free quotients and commutes with base change.
+
+We next check the Picard hypotheses integrally. For the two smooth
+ample inclusions \(B\subset D\subset X\), restriction gives
+\[\operatorname{Pic}(X)\simeq\operatorname{Pic}(B).
+\qquad(\text{A29.4})\]
+Here one may choose a smooth member \(D\) of the given pencil. Apply
+SGA~2, XII, Corollary~3.6 to each inclusion. The required
+\(H^1\) and \(H^2\) vanishing for every negative ample twist on \(D\)
+and \(B\) follows from the abelian negative-twist vanishing and their
+one-term and two-term Koszul resolutions. All schemes are regular
+and the dimensions are six, five and four, so the parafactorial
+and dimension hypotheses are satisfied.
+
+The same Koszul calculation gives
+\[H^i(X,\mathcal O_X)\simeq H^i(B,\mathcal O_B),\qquad i=1,2.
+\qquad(\text{A29.5})\]
+In particular \(h^1(\mathcal O_B)=6\). Weak Lefschetz gives \(b_1(B)=12\),
+so the reduced Picard variety has dimension six; its tangent space
+also has dimension six by (A29.5), hence \(\operatorname{Pic}^0_{B/k}\)
+is smooth. Restriction from \(X^\vee\) is an isomorphism: (A29.4)
+gives injectivity on geometric points, (A29.5) gives an isomorphism
+on tangent spaces, and its image has the full dimension of the
+connected proper target. The kernel is therefore a finite etale
+group scheme with only the identity geometric point, and is trivial.
+
+The relative Picard scheme of the smooth projective family
+\(\mathcal B/R\) exists and is separated. Its generic identity component
+is smooth of dimension six, by characteristic-zero Hodge theory and
+\(b_1=12\); its special identity component has just been identified with
+\(X^\vee\). Kleiman's Proposition~5.20 in \emph{The Picard scheme}
+applies over the reduced base \(\operatorname{Spec}R\): the identity
+components form a smooth proper group scheme \(\mathcal P/R\),
+and its formation has these prescribed fibres. Thus \(\mathcal P\)
+is an abelian scheme.
+
+Choose a point of \(B(k)\) and lift it to a section of \(\mathcal B/R\),
+using smoothness and completeness. The rigidified Poincare bundle
+on \(\mathcal B\times_R\mathcal P\) then gives the relative Albanese
+map to the dual abelian scheme \(\mathcal X=\mathcal P^\vee\).
+This construction commutes with passage to either fibre. On the
+special fibre its pullback on Picard varieties is the identity
+under (A29.4), so its universal property identifies it with the
+given \(\kappa\) after translating the chosen base point to zero.
+This is the usual Poincare construction of the Albanese, not an
+appeal to a characteristic-zero-only relative Albanese theorem.
+
+Finally this relative map is a closed immersion. It is proper, and
+its non-quasi-finite locus is closed in the proper \(R\)-scheme
+\(\mathcal B\) and misses the special fibre; hence that locus is empty.
+A proper quasi-finite map is finite. The cokernel of
+\(\mathcal O_{\mathcal X}\to a_*\mathcal O_{\mathcal B}\) is coherent;
+its reduction is zero because the special map is a closed immersion.
+Its support is proper over \(R\) and misses the special fibre, so is
+empty by Nakayama and properness. The finite map is therefore a
+closed immersion, as claimed. Since source and target are smooth
+over \(R\), it is a regular immersion of relative codimension two.
+\end{proof}
+
+\begin{lemma}[C44-A29b: primitive integral tests for the recovered embedding]
+\label{lemma-c44-a29b}
+For (A29.1), put
+\[\boldsymbol{\mathcal{T}}_R=\ker\left(F^3H^4_{\mathrm{dR}}(\mathcal B/R)
+       \xrightarrow{a_*}F^5H^8_{\mathrm{dR}}(\mathcal X/R)\right).
+\qquad(\text{A29.6})\]
+The map is integral and surjective, its kernel is finite free and
+commutes with base change, and reduction maps the kernel onto
+\[C_3=\ker\left(H^1(B,\Omega_B^3)
+                         \xrightarrow{\kappa_*}H^3(X,\Omega_X^5)\right).
+\qquad(\text{A29.7})\]
+An integral class \(\beta\) such that \(\beta-a^*c\in F^2\) rationally,
+for some rational ambient class \(c\), pairs to zero with every
+element of \(\boldsymbol{\mathcal{T}}_R\), integrally and at every truncation.
+\end{lemma}
+
+
+\begin{proof}
+There is no need for a global factorization into two Cartier
+divisors. For a smooth regular immersion of codimension two, the
+local Gysin map is the natural chain map already used in (A27.4a):
+\[\alpha\longmapsto
+       \frac{df_1\wedge df_2\wedge\widetilde\alpha}{f_1f_2}
+       \in\mathcal H^2_{\mathcal B}
+                    (\Omega^{a+2}_{\mathcal X/R})
+       \quad(\alpha\in\Omega^a_{\mathcal B/R}).
+\qquad(\text{A29.8})\]
+Changing the lifted form adds terms divisible by an equation or
+containing its differential, which vanish in the fraction. Changing
+regular generators gives the same fraction by the determinant
+transformation rule. These maps therefore glue, commute with the
+de Rham differentials, and give an integral Gysin with cohomological
+shift four and Hodge shift two. The localization-complex construction
+commutes with base change and its cup-product formula is the
+projection formula. Its associated graded maps reduce to the
+coherent Gysin maps of the original special embedding.
+
+All Hodge groups of both schemes are free with base change, by
+A29a and the corresponding abelian-scheme statement. Modulo the
+uniformizer, the two graded maps
+\[H^0(\mathcal B,\Omega^4)\longrightarrow H^2(\mathcal X,\Omega^6),
+ \qquad
+ H^1(\mathcal B,\Omega^3)\longrightarrow H^3(\mathcal X,\Omega^5)
+\qquad(\text{A29.9})\]
+are surjective by the special-fibre calculations (A22b.6)--(A22b.10).
+Nakayama therefore makes both maps surjective over \(R\). Their
+kernels are free and the surjections remain exact after every base
+change. The filtered two-step argument (A22b.11) now proves (A29.6)
+and (A29.7): lift a degree-three kernel element, and cancel its
+degree-six Gysin by an element of \(F^4\) using the first map in
+(A29.9). This uses only the special complete intersection, not a
+complete-intersection presentation of the deformation.
+
+For the last claim, \((\beta-a^*c)\omega=0\) for
+\(\omega\in\boldsymbol{\mathcal{T}}_R\) because \(F^2F^3\subset F^5H^8=0\) on a
+fourfold. Also \(\int a^*c\,\omega=\int c\,a_*\omega=0\).
+These are rational equalities; the left side for integral \(\beta\)
+lies in the torsion-free ring \(R\), so vanishes integrally.
+\end{proof}
+
+\begin{proposition}[A two-term primitive jet restriction in characteristic three]
+\label{proposition-proposition-612004f4}
+In the preceding geometric setting, suppose \(k=\overline{\mathbf F}_3\)
+and \(B\) is a genuine Lefschetz axis. For \(t\) sufficiently large,
+let
+\[\mathcal J_3=
+ \left[\Omega_B^3/I^3\Omega_B^3
+               \xrightarrow{d}\Omega_B^4/I^2\Omega_B^4\right],
+ \qquad(\text{A31e.13})\]
+in degrees three and four. This differential is well-defined
+because \(d(I^3)\subset I^2\Omega_B^1\). Then
+\[\ker\left(F^3H^4_{\mathrm{dR}}(B/k)
+                 \xrightarrow{\kappa_*}F^5H^8_{\mathrm{dR}}(X/k)\right)
+          \mathchar\numexpr"3000+\symAMSa*"100+"10\relax \mathbb H^4(B,\mathcal J_3).
+ \qquad(\text{A31e.14})\]
+This is a statement about finite jet complexes on the special
+fibre, not a comparison theorem for the canonical ramified period.
+\end{proposition}
+
+
+\begin{proof}
+An embedded lift exists by A05. A22a applied to that lift gives
+\(E_1\) degeneration for \(B\), as well as the usual degeneration
+for the abelian variety \(X\). In particular
+\(\mathbb H^4(B,\Omega_B^{\geq3})=F^3H^4_{\mathrm{dR}}(B/k)\)
+and every differential induced by \(d\) on coherent Hodge
+cohomology is zero.
+
+The kernel of restriction to (A31e.13) is
+\[\mathcal K_3=[I^3\Omega_B^3\xrightarrow{d}I^2\Omega_B^4]
+ \qquad(\text{A31e.15})\]
+in the same two degrees. From (A31e.5)--(A31e.7) one has
+\[\begin{split}
+ H^2(B,I^3\Omega_B^3)&\xrightarrow{\sim}H^2(B,\Omega_B^3),\\
+ H^j(B,I^2\Omega_B^4)&\xrightarrow{\sim}H^j(B,\Omega_B^4)
+                                                   \quad(j=1,2).
+ \end{split}
+ \qquad(\text{A31e.16})\]
+The second line uses \(\Omega_B^4=L^2|B\) and \(m=2\), whose
+leftmost term in (A31e.3) is \(\mathcal O_X\). The maps
+\(d:H^j(I^3\Omega_B^3)\to H^j(I^2\Omega_B^4)\) for \(j=1,2\)
+are zero: their composites with the injective maps in the
+second line of (A31e.16) are the zero global Hodge differentials.
+The two-term hypercohomology spectral sequence consequently
+gives a commutative diagram of short exact sequences
+\[\begin{array}{ccccccccc}
+ 0&\to&H^1(I^2\Omega_B^4)&\to&\mathbb H^5(\mathcal K_3)
+       &\to&H^2(I^3\Omega_B^3)&\to&0\\
+ &&\downarrow\wr&&\downarrow&&\downarrow\wr\\
+ 0&\to&H^1(\Omega_B^4)&\to&\mathbb H^5(\Omega_B^{\geq3})
+       &\to&H^2(\Omega_B^3)&\to&0.
+ \end{array}
+ \qquad(\text{A31e.17})\]
+Thus the middle vertical map is an isomorphism. The exact
+triangle of restriction proves surjectivity from the full
+\(F^3H^4_{\mathrm{dR}}(B/k)\) to \(\mathbb H^4(\mathcal J_3)\).
+
+We can kill its ambient Gysin while keeping this restriction
+unchanged. First, \(\mathbb H^4(\mathcal K_3)\) surjects onto
+\(H^1(I^3\Omega_B^3)\) because its next differential was just
+shown to be zero. By (A31e.5)--(A31e.7), the image of this last
+group in the lower graded Gysin target
+\(H^3(X,\Omega_X^5)\) is surjective. Second, the double-boundary
+map
+\[H^0(B,I^2\Omega_B^4)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  H^2(X,\Omega_X^6)
+ \qquad(\text{A31e.18})\]
+is surjective. Indeed use (A31e.3) with \(m=a=2\); its two positive
+terms have no higher cohomology, and its left term is
+\(\mathcal O_X\). The map to the ordinary Koszul resolution has
+identity on this left term, so its double boundary is precisely
+the restriction of the top graded Gysin. Passing through the
+cokernel of \(d:H^0(I^3\Omega_B^3)\to H^0(I^2\Omega_B^4)\)
+does not change (A31e.18), since an exact de Rham class has zero
+Gysin. These two graded surjections show
+\[\mathbb H^4(\mathcal K_3)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+                              F^5H^8_{\mathrm{dR}}(X/k).
+ \qquad(\text{A31e.19})\]
+Subtract such a class from any lift of a requested element of
+\(\mathbb H^4(\mathcal J_3)\). Its restriction is unchanged and
+its Gysin is zero. This proves (A31e.14).
+\end{proof}
+
+\begin{lemma}[The two obstruction summands in the finite-pole quotient]
+\label{lemma-lemma-eb026ac9}
+The differential in (A31f.2) is injective. Let \(Q\) be its cokernel,
+so that \(\mathbb H^2(C)=H^1(S^{(1)},Q)\). There are natural injections
+\[j:F_{S*}N\hookrightarrow Q,\qquad
+ c:N^{(1)}\hookrightarrow Q,
+ \qquad(\text{A31f.3})\]
+with disjoint images. The first is ordinary contraction with the
+fundamental fraction. The second is inverse Cartier on that
+contraction. The quotient by their direct sum has a finite
+filtration with successive factors among
+\[\begin{gathered}
+ F_{S*}\bigl(\det N\otimes\Gamma^{m-1}N\otimes\Omega_S^1\bigr)
+                                       \quad(m=1,2,3),\qquad
+ F_{S*}\operatorname{Sym}^2N,\\
+ F_{S*}(N\otimes\det N),\qquad
+ N^{(1)}\otimes B_S^1,\qquad
+ B_S^1=F_{S*}\mathcal O_S/\mathcal O_{S^{(1)}}.
+ \end{gathered}
+ \qquad(\text{A31f.4})\]
+Here the displayed factors may be joined by extensions; a splitting
+is neither asserted nor needed.
+\end{lemma}
+
+
+\begin{proof}
+Work locally in etale normal and tangent coordinates. The highest
+normal pole of a nonzero function in \(M_2^0\) has exponents \(a,b\geq1\)
+with \(a+b\leq3\). At least one, in fact both, is nonzero modulo three.
+Its normal derivative is nonzero and has one higher total pole;
+different fraction monomials cannot cancel that coefficient. Hence
+\(d\) is injective, and is strict for the pole filtration, shifted
+by one.
+
+Ordinary contraction identifies \(N\) with the conormal part of
+\(M_1^1\) by
+\[(a,b)\longmapsto\eta(a,b)
+          =\frac{a}{x}\,d\log y-\frac{b}{y}\,d\log x.
+ \qquad(\text{A31f.5})\]
+This is the natural coherent semiregularity map before taking
+cohomology. No image of \(dM_2^0\) can have pole one unless it is zero,
+so it gives the first injection in (A31f.3).
+
+The inverse-Cartier representative of (A31f.5) on the Frobenius
+twist is the closed form
+\[\xi(a,b)=\frac{a^3}{x^3}\,d\log y
+                         -\frac{b^3}{y^3}\,d\log x.
+ \qquad(\text{A31f.6})\]
+Changing a lift of \(a\) or \(b\) by an element of \(I\) changes this
+fraction by zero. Its coordinate independence in \(Q\) can be checked
+without assuming a split formal neighbourhood. Units multiplying
+one normal coordinate do not change its local cohomology class.
+For \(x'=x+t y\), \(y'=y\), the normal components are \(a'=a+t b\), \(b'=b\),
+and direct expansion gives
+\[\xi'-\xi=d\left(b^3\left(-\frac{t}{xy^2}
+                                  +\frac{t^2}{2x^2y}\right)\right).
+ \qquad(\text{A31f.7})\]
+The formula includes the terms in \(dt\). For \(x'=x+c_0y^2\), \(y'=y\)
+one obtains
+\[\xi'-\xi=d\left(-\frac{b^3c_0}{xy}\right),
+ \qquad(\text{A31f.8})\]
+including \(dc_0\). The opposite shears give the corresponding
+formulas with the coordinates interchanged. An invertible linear
+normal change is generated locally by elementary shears and units.
+After its removal, the quadratic terms are units times a coordinate
+or the pure quadratic shears just considered. Higher terms are
+invisible in (A31f.6): a pure \(y^r\) correction with \(r\geq3\) either
+loses the \(y\) pole after division by \(y^3\), or has derivative
+coefficient \(3=0\) at \(r=3\); mixed terms are absorbed into a unit.
+The same holds in the other coordinate. Changes of tangent
+coordinates only change coefficient lifts modulo \(I\).
+This proves the asserted coordinate independence. Equivalently it
+is the usual natural Cartier inverse on local cohomology, now with
+its exact homotopies explicitly bounded by \(M_2^0\).
+
+For clarity, the pole filtration also gives its complete module
+description. Its degree-\(m\) normal part before quotienting by \(d\) is
+\(\det N\otimes\Gamma^{m-1}N\otimes N^*\), and the leading
+normal differential comes from \(\det N\otimes\Gamma^{m-2}N\).
+For \(m=1,2,3\) its cokernel is \(\operatorname{Sym}^mN\).
+This follows by writing the two normal derivatives; at \(m=3\) the
+identification \(\Gamma^2N=\operatorname{Sym}^2N\) uses only
+\(2^{-1}\), which is available. The tangential quotient is
+\(\det N\otimes\Gamma^{m-1}N\otimes\Omega_S^1\). Thus
+\[0\to F_{S*}\operatorname{Sym}^mN\to\operatorname{gr}_mQ
+   \to F_{S*}(\det N\otimes\Gamma^{m-1}N\otimes\Omega_S^1)\to0.
+ \qquad(\text{A31f.9})\]
+The image of \(j\) is the normal term at pole one. The leading
+term of \(c\) is the pure-cube map
+\(N^{(1)}\to F_{S*}F_S^*N^{(1)}\to F_{S*}\operatorname{Sym}^3N\).
+It is injective, and has zero intersection with lower poles.
+For a rank-two bundle in characteristic three,
+\[0\to F_S^*N^{(1)}\to\operatorname{Sym}^3N
+                         \to N\otimes\det N\to0.
+ \qquad(\text{A31f.10})\]
+In a basis \(u,v\), the quotient has basis \(u^2v,-uv^2\), whose
+linear-change matrices are those of \(N\otimes\det N\); this verifies
+the last identification, including unipotent changes. Finally
+projection formula identifies
+\(F_{S*}F_S^*N^{(1)}/N^{(1)}\) with \(N^{(1)}\otimes B_S^1\).
+Equations (A31f.9)--(A31f.10) prove (A31f.4).
+\end{proof}
+
+\begin{lemma}[Generality gives noncancellation on cohomology]
+\label{lemma-lemma-00b71f70}
+For the fixed smooth \(S\subset X\), sufficiently high \(L=H^t\), and a
+nonempty open set of smooth axes \(B\) through \(S\), one has
+\[H^0\bigl(S^{(1)},Q/(jF_{S*}N+cN^{(1)})\bigr)=0.
+ \qquad(\text{A31f.11})\]
+For such axes the map
+\[H^1(S,N)\longrightarrow H^1(S^{(1)},Q),
+          o\longmapsto j(o)+\lambda c(o^{(1)})
+ \qquad(\text{A31f.12})\]
+is injective for every \(\lambda\in k\). Here \(o^{(1)}\) means base
+change of the class to the Frobenius twist.
+\end{lemma}
+
+
+\begin{proof}
+Let \(E=N_{S/X}\), a fixed rank-four bundle. The normal sequence and
+adjunction give
+\[0\to N\to E\to (L|S)^{\oplus2}\to0,
+                   \qquad \det N=K_S\otimes L^{-2}|S.
+ \qquad(\text{A31f.13})\]
+Every determinant-twisted factor in (A31f.4) embeds into a fixed
+bundle tensored with \(L^{-2}|S\): use \(N\subset E\) and its divided
+or symmetric powers. These have no global sections when \(t\) is
+sufficiently large. This argument is uniform in the smooth axis.
+
+It remains to arrange
+\[H^0(S,\operatorname{Sym}^2N)=0,\qquad
+ H^0(S^{(1)},N^{(1)}\otimes B_S^1)=0.
+ \qquad(\text{A31f.14})\]
+The bundle \(B_S^1\) is locally free, since relative Frobenius is
+finite flat on the smooth surface and the inclusion of constants
+is locally a direct summand of the Frobenius monomial basis.
+The section spaces in (A31f.14) lie respectively in the fixed
+finite-dimensional spaces
+\(H^0(S,\operatorname{Sym}^2E)\) and
+\(H^0(S^{(1)},E^{(1)}\otimes B_S^1)\).
+
+Finitely many normal two-planes can exclude every nonzero section
+of these spaces. Explicitly, start with either fixed vector space
+or a nonzero subspace left after earlier conditions. Choose a
+nonzero section and a point where its value is nonzero. There is
+a two-plane in the four-dimensional normal fibre for which this
+value does not lie in its symmetric square, respectively in its
+tensor product with the fibre of \(B_S^1\). Imposing that kernel
+plane cuts the remaining section subspace strictly. Repeat,
+choosing distinct points, until it is zero. For the second space
+the planes are Frobenius twists of normal planes; every such
+geometric plane is available because \(k\) is perfect.
+
+For large \(t\), sections of \(I_{S/X}L\) prescribe arbitrary first
+normal jets at this fixed finite set of points. This follows from
+Serre vanishing for the appropriate fixed ideal sheaves. Choose
+the two derivatives so that their common kernels are the chosen
+planes. General sections subject to these finite conditions are
+still smooth along \(S\): normal rank drop for a \(2\)-by-\(4\) matrix
+has codimension three, greater than \(\dim S=2\). They are smooth
+off \(S\) by the same imposed-centre jet argument as A06. The
+additional genuine-pencil conditions of A06 are open and can be
+met with these finite normal jets, since their higher-jet tests
+are away from this fixed finite set and all members are already
+smooth on \(S\). This constructs the required axes. The vanishings
+(A31f.14) are open by upper semicontinuity in the normal-bundle
+family.
+
+All factors in (A31f.4) now have zero \(H^0\), proving (A31f.11).
+The exact quotient sequence consequently injects
+\[H^1(S^{(1)},F_{S*}N\oplus N^{(1)})\hookrightarrow H^1(S^{(1)},Q).
+ \qquad(\text{A31f.15})\]
+The first component of the class in (A31f.12) is \(o\) itself,
+so (A31f.15) proves its injectivity. No injectivity of Frobenius
+on a coherent cohomology group is used.
+\end{proof}
+
+\begin{proposition}[C44-A31h: uniform primitive jet restriction]
+\label{proposition-c44-a31h}
+Let \(k=\overline{\mathbf F}_p\) with \(p>2\), let \(S\) be a fixed
+smooth projective surface in an abelian sixfold \(X\), and fix an ample bundle
+\(H\) on \(X\). Fix an integer
+\[3\leq M<4p.
+\qquad(\text{A31h.1})\]
+For all sufficiently large \(t\), every smooth genuine axis
+\(\kappa:B\hookrightarrow X\) cut out by two members of \(|L|\), \(L=H^t\),
+and containing \(S\), satisfies
+\[\ker\!\left(F^3H^4_{\mathrm{dR}}(B/k)
+                 \xrightarrow{\kappa_*}F^5H^8_{\mathrm{dR}}(X/k)\right)
+ \mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+ \mathbb H^4\!\left(B,
+       [\Omega_B^3/I^M\Omega_B^3
+                  \xrightarrow{d}\Omega_B^4/I^{M-1}\Omega_B^4]\right),
+\qquad(\text{A31h.2})\]
+where \(I=I_{S/B}\) and the two terms have degrees three and four.
+The lower bound on \(t\) is uniform in the smooth axis.
+\end{proposition}
+
+
+\begin{proof}
+Write \(J=I_{S/X}\) and \(s=M-3\). We first spell out the compatibility
+between the ideal-power Koszul maps and exterior differentiation.
+
+For \(m\geq2\) the exact ideal-power Koszul sequence of A31e, tensored
+by a locally free sheaf \(E\), is
+\[0\to J^{m-2}E\to(J^{m-1}EL)^{\oplus2}
+       \to J^mEL^2\to\kappa_*(I^mEL^2|B)\to0.
+\qquad(\text{A31h.3})\]
+Its double boundary, preceded by the natural adjunction map
+\(\Omega_B^a\to\Omega_X^{a+2}L^2|B\), defines the weighted coherent
+Gysin maps
+\[H^j(B,I^m\Omega_B^a)
+       \longrightarrow H^{j+2}(X,J^{m-2}\Omega_X^{a+2}),
+                         \qquad a=3,4.
+\qquad(\text{A31h.4})\]
+For \(a=4\) adjunction is an isomorphism. These maps, together with
+their Cech representatives, commute with the differentials which
+lower the ideal exponent by one.
+
+Here is an explicit verification of that last assertion, including
+the bundle frames. On a trivializing affine open let \(f_0,f_1\) be the
+two equations and let \(\widetilde\eta\) lift an \(I^m\)-valued form on \(B\).
+The actual chain Gysin is represented by the generalized fraction
+\[\left[\frac{df_0\wedge df_1\wedge\widetilde\eta}{f_0f_1}\right].
+\qquad(\text{A31h.5})\]
+The two divisions lower the \(J\)-order by two, exactly as in (A31h.3).
+The numerator may be chosen in \(J^m\). Changing its lift by an element
+of \((f_0,f_1)\) uses coefficients in \(J^{m-1}\), because
+\((f_0,f_1)\cap J^m=(f_0,f_1)J^{m-1}\). The cancelled-denominator
+terms are precisely the middle Cech/Koszul boundaries in (A31h.3).
+Differentiation of (A31h.5) gives
+\[d\left(\frac{df_0\wedge df_1\wedge\widetilde\eta}{f_0f_1}\right)
+       =\frac{df_0\wedge df_1\wedge d\widetilde\eta}{f_0f_1};
+\qquad(\text{A31h.6})\]
+the differentiated denominators repeat \(df_0\) or \(df_1\) and vanish.
+One can check the double boundary itself without choosing a connection.
+On a common trivializing intersection, a Cech lift of a cocycle satisfies
+\[\delta\widetilde\eta=f_0a_0+f_1a_1
+                         +df_0\wedge b_0+df_1\wedge b_1,
+\qquad(\text{A31h.6a})\]
+where \(a_i\) have \(J\)-order at least \(m-1\) and the normal-form terms
+can be taken of order at least \(m\). To see these orders, use
+\(f_0,f_1\) as two of the four regular normal parameters for \(J\) and
+separate tangent and normal differentials. After wedging by
+\(df_0\wedge df_1\), the last two terms disappear. Applying \(\delta\)
+once more and using the Koszul syzygy gives its leftmost cocycle
+of order \(m-2\). Differentiate these same two identities: terms
+obtained by differentiating \(f_i\) or a normal-form term disappear
+after the same wedge, while the other terms are precisely the
+derivatives of \(a_i\) and of that leftmost cocycle. The leftmost
+cocycle for \(d\eta\) is therefore the differential of the old one,
+up to its Cech coboundary, in \(J^{m-3}\Omega_X^{a+3}\).
+This is (A31h.6) on the actual iterated boundary, with all three
+ideal orders accounted for. If \(f_i\) is replaced by
+\(u_if_i\), the additional \(d\log u_i\) terms have at most one of the
+two denominators. They are the same Cech boundaries, with regular
+coefficients, and respect these ideal orders. Thus computing the two
+successive Cech boundaries before or after (A31h.6) gives the same
+map on cohomology. This constructs the compatible map of the two-term
+total Cech complexes, including its usual frame homotopies. In particular
+the leftmost, untwisted term has exactly the ordinary differential
+\(d:J^{m-2}\Omega_X^{a+2}\to J^{m-3}\Omega_X^{a+3}\); no connection
+on \(L\) or scalar multiple of \(d\) has been chosen.
+
+Put
+\[\begin{split}
+ K_M&=[I^M\Omega_B^3\longrightarrow I^{M-1}\Omega_B^4],\\
+ A_s&=[J^{s+1}\Omega_X^5\longrightarrow J^s\Omega_X^6],\\
+ P_s&=\Omega_X^{\geq5}/A_s.
+ \end{split}
+\qquad(\text{A31h.7})\]
+The degrees are \(3,4\) for \(K_M\) and \(5,6\) for the other complexes.
+The preceding construction gives Gysin on hypercohomology, raising
+total degree by four, compatible with the ordinary Gysin and both
+inclusions into the untruncated complexes.
+
+Serre vanishing in (A31h.3) is uniform in \(B\). Using
+\[0\to\Omega_B^3\to(\Omega_X^5L^2)|B
+                      \to(L^3|B)^{\oplus2}\to0
+\qquad(\text{A31h.8})\]
+after fixing the trivialization of \(\Omega_X^6\), it gives the following
+maps in the rows needed below:
+\[\begin{array}{rcll}
+ H^1(I^M\Omega_B^3)&\mathchar\numexpr"3000+\symAMSa*"100+"10\relax &H^3(J^{s+1}\Omega_X^5),&\\
+ H^2(I^M\Omega_B^3)&\xrightarrow{\sim}&H^4(J^{s+1}\Omega_X^5),&\\
+ H^j(I^{M-1}\Omega_B^4)&\xrightarrow{\sim}&H^{j+2}(J^s\Omega_X^6),
+                                                   &j=1,2,\\
+ H^0(I^{M-1}\Omega_B^4)&\mathchar\numexpr"3000+\symAMSa*"100+"10\relax &H^2(J^s\Omega_X^6).&
+ \end{array}
+\qquad(\text{A31h.9})\]
+For the first two rows tensor (A31h.8) by \(I^M\); the quotient remains
+locally free before tensoring, and its positive twists have no higher
+cohomology. The last row is the double boundary of (A31h.3).
+All these maps are the maps just checked in (A31h.4)--(A31h.6).
+The two-term hypercohomology sequences therefore give
+\[\mathbb H^5(K_M)\xrightarrow{\sim}\mathbb H^9(A_s),\qquad
+ \mathbb H^4(K_M)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \mathbb H^8(A_s).
+\qquad(\text{A31h.10})\]
+For precision, in degree five the right graded terms are the kernels
+of the degree-two coherent differentials, and both relevant maps in
+(A31h.9) are isomorphisms. The left graded terms are cokernels in
+degree one; surjectivity of the first row and bijectivity of the third
+row identify these cokernels. In degree four, a closed degree-one
+class on \(X\) has a closed preimage, since its differential maps to
+zero through the injective third row. The last row surjects on the
+remaining cokernel. This proves both assertions in (A31h.10) without
+assuming the differentials on the ideal-valued cohomology are zero.
+
+The decisive calculation is
+\[\mathbb H^8(P_s)=\mathbb H^9(P_s)=0.
+\qquad(\text{A31h.11})\]
+For \(s=0\), the degree-six quotient is zero and the assertion follows
+from the two-dimensional support of the other quotient. Suppose
+\(s>0\). Write \(S_{a,X}=\operatorname{Spec}_X(\mathcal O_X/J^a)\).
+Both terms of \(P_s\) are supported on a surface, so its degree-eight
+hypercohomology is precisely
+\[\operatorname{coker}\left(
+ H^2(\Omega_X^5|S_{s+1,X})
+         \xrightarrow{d}H^2(\Omega_X^6|S_{s,X})\right),
+\qquad(\text{A31h.12})\]
+and its degree-nine hypercohomology is zero. Powers of the regular
+four-generator ideal \(J\) have Cohen--Macaulay quotients of codimension
+four: their associated graded pieces are the locally free symmetric
+powers of \(J/J^2\) on the smooth surface, and the depth lemma applies
+to the finite filtration. Set
+\[M_{a,X}^b=\mathcal Ext_X^4(\mathcal O_X/J^a,\Omega_X^b)
+             =\operatorname{ann}_{J^a}\mathcal H_S^4(\Omega_X^b).
+\qquad(\text{A31h.13})\]
+Serre duality identifies the dual of the arrow in (A31h.12) with
+\[d:H^0(M_{s,X}^0)\longrightarrow H^0(M_{s+1,X}^1).
+\qquad(\text{A31h.14})\]
+This assertion for the \(k\)-linear differential follows by residue
+integration by parts: the residue of a differentiated generalized
+fraction is zero, since a coefficient of exponent \(-1\) would have
+to come from differentiating exponent zero. Applying this to a
+product gives the adjoint identity. It commutes with the Cech trace
+defining Serre duality. Alternatively push by Frobenius first, so
+that all differentials are coherent-linear, and use the same trace.
+
+The sheaf arrow underlying (A31h.14) is injective. Indeed, in four
+normal coordinates a fraction in \(M_{s,X}^0\) has four positive
+denominator exponents with sum at most \(s+3=M\). Take the highest
+total-pole part of a nonzero fraction. A zero normal derivative
+would require every one of its four exponents to be divisible by
+\(p\): for a fixed differential component the differentiated fraction
+has a unique monomial preimage, so its coefficient cannot cancel
+with another monomial. Four positive multiples of \(p\) have sum
+at least \(4p\), excluded by (A31h.1). Thus a highest normal derivative
+is nonzero. Tangential derivatives do not raise that pole order
+and cannot cancel it. This proves injectivity, hence (A31h.11).
+
+It follows that
+\[\mathbb H^8(A_s)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+                         \mathbb H^8(\Omega_X^{\geq5}),\qquad
+ \mathbb H^9(A_s)\xrightarrow{\sim}
+                         \mathbb H^9(\Omega_X^{\geq5}).
+\qquad(\text{A31h.15})\]
+The ordinary, unweighted versions of (A31h.8)--(A31h.9) also give
+\[\mathbb H^5(\Omega_B^{\geq3})
+                      \xrightarrow{\sim}\mathbb H^9(\Omega_X^{\geq5}).
+\qquad(\text{A31h.16})\]
+Consequently the map \(\mathbb H^5(K_M)\to
+\mathbb H^5(\Omega_B^{\geq3})\) is an isomorphism. The restriction
+triangle on \(B\) proves surjectivity onto the jet hypercohomology in
+(A31h.2). Moreover (A31h.10) and (A31h.15) show that the image of
+\(\mathbb H^4(K_M)\) in \(\mathbb H^4(\Omega_B^{\geq3})\) surjects,
+under Gysin, onto \(\mathbb H^8(\Omega_X^{\geq5})\). This image is
+the restriction kernel. Subtracting such a class kills
+the ambient Gysin without changing the prescribed jets. Finally
+the degeneration established in A22a, using an embedded lift of this
+smooth axis, identifies these truncated hypercohomology groups with
+\(F^3H^4(B)\) and \(F^5H^8(X)\). This proves (A31h.2).
+\end{proof}
+
+\begin{proposition}[The ordinary and Cartier summands for odd $p$]
+\label{proposition-proposition-64e3ef80}
+Let \(S\subset X\) be as above. For sufficiently high \(L\) there is a
+nonempty open set of smooth genuine axes containing \(S\) with the following
+property. Put \(N=N_{S/B}\) and, on \(B\),
+\[M_m^a=\mathcal Ext_B^2(\mathcal O_B/I^m,\Omega_B^a),\qquad
+ C_p=[M_{p-1}^0\xrightarrow{d}M_p^1],\qquad Q_p=\operatorname{coker}d.
+\qquad(\text{A31h.17})\]
+The terms have form degrees zero and one; local cohomology contributes
+the additional support shift two. After Frobenius pushforward these
+are coherent modules on \(S^{(1)}\): \(p\)-th powers from \(I\) annihilate
+both terms, and differentiation is linear for \(p\)-th powers.
+There are canonical disjoint injections
+\[j:F_{S*}N\hookrightarrow Q_p,\qquad c:N^{(1)}\hookrightarrow Q_p,
+\qquad(\text{A31h.18})\]
+and their sum induces an injection on \(H^1\). In particular
+\(o\mapsto j(o)+\lambda c(o^{(1)})\) is injective for every \(\lambda\in k\).
+The primitive \(F^3\) period tests detect all of \(\mathbb H^2(C_p)=H^1(Q_p)\).
+\end{proposition}
+
+
+\begin{proof}
+The normal fractions in \(M_{p-1}^0\) have two positive denominator
+exponents with sum at most \(p\). The leading normal derivative is
+injective, since a zero derivative would require sum at least \(2p\).
+It is strict for the pole filtration, shifted by one. The ordinary
+and inverse-Cartier representatives, for normal coordinates \(x,y\), are
+\[\eta(a,b)=\frac{a\,dy-b\,dx}{xy},\qquad
+ \xi(a,b)=\frac{a^p\,dy}{x^py}-\frac{b^p\,dx}{xy^p}.
+\qquad(\text{A31h.19})\]
+Here inverse Cartier is applied to the ordinary contraction on the
+Frobenius twist, so it does not assume that \(\eta\) is closed.
+The ordinary Cartier isomorphism is natural under localization.
+To pass to local cohomology, use the support Cech complex for the two
+regular generators of \(I\). Its local cohomology on each locally free
+\(\Omega_B^a\) is concentrated in degree two; the same holds for the
+locally free Cartier cohomology sheaves on the Frobenius twist.
+The two spectral sequences of this supported de Rham complex
+therefore both collapse to that row. They give the natural Cartier
+isomorphism on the cohomology of \(\mathcal H_S^2(\Omega_B^\bullet)\).
+It gives coordinate independence of \(\xi\) modulo exact local-cohomology
+forms. Its exact primitives can be chosen in \(M_{p-1}^0\).
+To verify the bound, take a primitive of an exact form of total pole
+at most \(p+1\). If its highest function pole has total order \(n>p\),
+its normal derivative must vanish. All its positive exponents are
+then divisible by \(p\), so \(n\geq2p>p+1\). Its tangential derivative
+must vanish as well. In etale tangent coordinates its coefficients
+are therefore \(p\)-th powers. Subtract these closed \(p\)-th-power fractions
+and repeat. This lowers the highest pole until the primitive lies
+in \(M_{p-1}^0\). The argument can be made after completion in normal
+coordinates; faithful flatness gives the same annihilator bound.
+Since \(d\) is injective on that bounded module, its exact homotopies
+are unique and satisfy the coordinate-transition coherence identities.
+This proves the second map in (A31h.18); the first is the natural
+coherent contraction. Their leading poles, one and \(p\), are distinct.
+
+The normal part of the degree-\(m\) pole quotient of \(Q_p\), for
+\(1\leq m\leq p\), is \(\operatorname{Sym}^mN\), and the tangential
+part is \(\det N\otimes\Gamma^{m-1}N\otimes\Omega_S^1\).
+Indeed the leading normal differential is
+\(\det N\otimes\Gamma^{m-2}N\to
+\det N\otimes\Gamma^{m-1}N\otimes N^*\).
+All factorials through \((p-1)!\) are units. In symmetric-power bases
+this is the ordinary two-variable Koszul map, whose cokernel is
+\(\operatorname{Sym}^mN\). At the top pole one has the exact sequence
+\[0\to F_S^*N^{(1)}\to\operatorname{Sym}^pN
+          \to\operatorname{Sym}^{p-2}N\otimes\det N\to0.
+\qquad(\text{A31h.20})\]
+In a basis \(u,v\), the final arrow sends \(u^{p-i}v^i\) to
+\(i\,u^{p-i-1}v^{i-1}(u\wedge v)\), for \(1\leq i\leq p-1\);
+it is equivalently the differential of a homogeneous degree-\(p\)
+polynomial, divided by \(u\,dv-v\,du\). This verifies its equivariance,
+kernel and surjectivity in every odd characteristic.
+
+It follows that \(Q_p/(jF_{S*}N+cN^{(1)})\) has a finite filtration
+with factors among
+\[\begin{gathered}
+ F_{S*}(\det N\otimes\Gamma^{m-1}N\otimes\Omega_S^1)
+                                                \quad(1\leq m\leq p),\\
+ F_{S*}\operatorname{Sym}^mN\quad(2\leq m\leq p-1),\qquad
+ F_{S*}(\operatorname{Sym}^{p-2}N\otimes\det N),\qquad
+ N^{(1)}\otimes B_S^1,
+ \quad B_S^1=F_{S*}\mathcal O_S/\mathcal O_{S^{(1)}}.
+ \end{gathered}
+\qquad(\text{A31h.21})\]
+The Frobenius sheaves are on \(S^{(1)}\); \(N^{(1)}\) denotes base change,
+not the absolute Frobenius endomorphism of a coherent cohomology group.
+
+Write \(E=N_{S/X}\). The normal sequence gives \(N\subset E\) and
+\(\det N=K_S L^{-2}|S\). Every determinant-twisted factor in
+(A31h.21) embeds into a fixed bundle tensored with \(L^{-2}|S\), and
+therefore has no global sections for large \(t\), uniformly in \(B\).
+The other factors embed into the finitely many fixed section spaces
+\(H^0(\operatorname{Sym}^mE)\), \(2\leq m\leq p-1\), and
+\(H^0(E^{(1)}\otimes B_S^1)\). Finitely many prescribed normal kernel
+two-planes exclude every nonzero section of these spaces. At a point
+where a section is nonzero, some two-plane excludes its value: the
+intersection of the corresponding symmetric-power subspaces over all
+two-planes is zero, as is the intersection of their tensor products
+with a fixed vector space. Iterating cuts the remaining finite-dimensional
+section space to zero. Perfectness of \(k\) makes every twisted plane
+available for the last factor.
+
+For large \(t\), two sections of \(JL\) prescribe these finitely many normal
+first jets. General sections subject to them remain smooth along \(S\):
+rank drop for their \(2\)-by-\(4\) normal matrix has codimension three,
+greater than \(\dim S=2\). The off-centre and genuine-pencil jet conditions
+of A06 remain nonempty with these fixed finite conditions. Upper
+semicontinuity makes the vanishing of all these section spaces an open
+condition. Thus the quotient in (A31h.21) has zero \(H^0\) on a nonempty
+open of genuine axes. Its exact sequence injects the \(H^1\) of the
+direct sum (A31h.18). The first coordinate of the stated obstruction
+pair is \(o\), proving noncancellation for every scalar.
+
+Serre duality and residue integration by parts give the perfect pairing
+\[\mathbb H^2(C_p)\times
+ \mathbb H^4[\Omega_B^3/I^p\Omega_B^3
+                    \to\Omega_B^4/I^{p-1}\Omega_B^4]\longrightarrow k.
+\qquad(\text{A31h.22})\]
+This is the same termwise Ext/Serre pairing as A31f; the residue of an
+exact fraction is zero in every characteristic. The first proposition,
+with \(M=p\), says that primitive \(F^3\) tests surject onto its second
+factor. This proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Uniform finite-pole quotient lemma]
+\label{lemma-lemma-69d21186}
+Let \(k=\overline{\mathbf F}_p\), \(p>2\), let \(S\) be a fixed smooth projective
+surface in an abelian sixfold \(X\), and fix an ample bundle \(H\) on \(X\).
+Fix an integer \(M\geq p\). For all sufficiently large \(t\), there is a
+nonempty open set of smooth genuine axes \(B\subset X\), cut out by two
+members of \(|L|\), \(L=H^t\), and containing \(S\), with the following
+property. Write
+\[I=I_{S/B},\quad N=N_{S/B},\quad E=N_{S/X},\qquad
+ M_m^a=\mathcal Ext_B^2(\mathcal O_B/I^m,\Omega_B^a),\]
+and put
+\[C_m=[M_{m-1}^0\xrightarrow d M_m^1],\qquad
+ Q_m=\operatorname{coker}(M_{m-1}^0\xrightarrow d M_m^1).
+\qquad(\text{Q9.1})\]
+The complex degrees are zero and one. Then \(Q_p\to Q_M\) is an
+injection of sheaves and
+\[H^0(Q_M/Q_p)=0.
+\qquad(\text{Q9.2})\]
+Consequently \(H^1(Q_p)\to H^1(Q_M)\) is injective. This open set can be
+intersected with the open set in the ordinary/Cartier proposition of
+A31h. In particular the map
+\[H^1(N^{(1)})\xrightarrow c H^1(Q_M)
+\qquad(\text{Q9.3})\]
+is injective there.
+
+For an additional statement which retains the closed function terms, set
+\[D=\{\theta\in M_{M-1}^0:d\theta\in M_p^1\},
+                \qquad C'=[D\xrightarrow d M_p^1].
+\qquad(\text{Q9.4})\]
+There is a canonical decomposition
+\(C'=C_p\oplus\ker(d|M_{M-1}^0)[0]\), and
+\[\mathbb H^2(C')\longrightarrow\mathbb H^2(C_M)
+                       \quad\hbox{is injective}.
+\qquad(\text{Q9.5})\]
+All sheaf and complex assertions involving \(d\) can equivalently be
+made after relative Frobenius pushforward. The resulting sheaves are
+coherent on a finite thickening of \(S^{(1)}\) in \(B^{(1)}\).
+For \(M>p\) they are not asserted to be annihilated by the reduced
+ideal of \(S^{(1)}\).
+\end{lemma}
+
+
+\begin{proof}
+\leavevmode
+
+The case \(M=p\) is immediate, so assume \(M>p\).
+
+\textit{A polynomial representation embedding.}
+
+If \(V\) has dimension two and \(R\) is a homogeneous polynomial
+\(\operatorname{GL}(V)\)-representation of degree \(d\), there is an
+equivariant injection
+\[R\hookrightarrow
+                 \bigl(\operatorname{Sym}^d(V\oplus V)\bigr)^{\oplus r},
+                        \qquad r=\dim R.
+\qquad(\text{Q9.6})\]
+Indeed its polynomial action extends to \(\operatorname{End}(V)\).
+Send \(v\) to the polynomial function \(A\mapsto R(A)v\), with values in
+the underlying vector space of \(R\), now given the trivial action.
+Evaluation at the identity proves injectivity. Right translation
+\(A\mapsto Ag\) intertwines this map with \(v\mapsto R(g)v\).
+The degree-\(d\) coordinate polynomials of the two rows of \(A\), under
+this action, form \(\operatorname{Sym}^d(V\oplus V)\). This proves
+(Q9.6), in arbitrary characteristic and without semisimplicity.
+A subrepresentation and a quotient of homogeneous polynomial
+representations are again homogeneous polynomial representations:
+stability under all matrices follows by polynomial continuation
+from the dense open invertible matrices.
+
+Applied to the subbundle \(N\subset E\), (Q9.6) embeds \(R(N)\) into
+the fixed bundle
+\(\bigl(\operatorname{Sym}^d(E\oplus E)\bigr)^{\oplus r}\).
+If \(d>0\), finitely many choices of normal kernel two-planes at
+distinct points of \(S\) force \(H^0(R(N))=0\). Here is the exact
+finite-dimensional argument. At a point let \(P,Q\subset E_x\) be
+complementary two-planes. The spaces
+\(\operatorname{Sym}^d(P\oplus P)^{\oplus r}\) and
+\(\operatorname{Sym}^d(Q\oplus Q)^{\oplus r}\) have zero intersection,
+by the direct-sum grading of the symmetric algebra. Thus some
+two-plane excludes any given nonzero value in the fixed ambient
+fiber. A nonzero section of the fixed ambient bundle is nonzero
+at some point not previously used. Requiring its value to lie in
+the chosen two-plane subspace cuts the remaining section space
+properly. Repetition terminates because that section space is
+finite dimensional.
+
+\textit{An intrinsic weight filtration.}
+
+In two regular normal parameters \(x,y\), a function fraction
+\(a/(x^\alpha y^\beta)\) has total normal pole
+\(n=\alpha+\beta\), where \(\alpha,\beta\geq1\). Its leading coefficient
+bundle at total pole \(n\) is
+\[D_n=\det N\otimes\Gamma^{n-2}N.
+\qquad(\text{Q9.7})\]
+Here \(\Gamma\) denotes divided powers. We filter functions by
+\(M_{n-1}^0\), so that \(n\) is their weight.
+On one-forms use the intrinsic filtration
+\[W_n=M_{n-1}^1+
+       \operatorname{image}\bigl(M_n^0\otimes_{\mathcal O_B}
+                    \langle dI\rangle_{\mathcal O_B}
+                    \longrightarrow\mathcal H_S^2(\Omega_B^1)\bigr).
+\qquad(\text{Q9.8})\]
+Locally its normal one-forms have total pole at most \(n+1\),
+and its tangent one-forms have total pole at most \(n\).
+Multiplication by \(I\) lowers this filtration by one.
+It is independent of the normal and tangent coordinates: under
+\(x'=A(z)x+O(I^2)\) the term \(dA\cdot x\) has the same weight as
+\(A\,dx\), while replacing a tangent coordinate by a function with
+a normal linear term only lowers the weight of that new normal
+one-form term. Formula (Q9.8) is also a coordinate-free description
+of these assertions.
+
+At weight \(n\) there is therefore an exact sequence of bundles
+\[0\longrightarrow T_n=D_n\otimes\Omega_S^1
+ \longrightarrow \operatorname{gr}_n W
+ \longrightarrow V_n=
+       \det N\otimes\Gamma^{n-1}N\otimes N^*
+                  \simeq N\otimes\Gamma^{n-1}N
+ \longrightarrow0.
+\qquad(\text{Q9.9})\]
+No splitting of this sequence is chosen. The leading normal part
+of differentiation is the equivariant polynomial map
+\[\delta_n:D_n\longrightarrow V_n,\qquad
+ \frac{a}{x^\alpha y^\beta}\longmapsto
+       -\frac{\alpha a\,dx}{x^{\alpha+1}y^\beta}
+       -\frac{\beta a\,dy}{x^\alpha y^{\beta+1}}.
+\qquad(\text{Q9.10})\]
+In particular
+\[G_n=\operatorname{coker}\delta_n
+\qquad(\text{Q9.11})\]
+is a homogeneous polynomial \(\operatorname{GL}_2\)-bundle of
+degree \(n\). Divided powers in (Q9.7)--(Q9.10) are essential;
+there is no use of a characteristic-zero symmetric-power
+identification in degrees at least \(p\).
+
+\textit{The exceptional kernels and their tangent differential.}
+
+The kernel \(K_n\) of (Q9.10) is zero unless \(n=pr\) with \(r\geq2\).
+Indeed the differentiated monomial in each normal component has
+a unique monomial preimage, so both positive denominator exponents
+must be divisible by \(p\). For \(n=pr\) there is canonically
+\[K_n=F_S^*K_n',\qquad
+              K_n'=\det N^{(1)}\otimes\Gamma^{r-2}N^{(1)}.
+\qquad(\text{Q9.12})\]
+This is the leading part of Frobenius on local cohomology:
+the fraction with denominator exponents \(\alpha',\beta'\) on the
+twist goes to the fraction with exponents \(p\alpha',p\beta'\).
+Thus the transition matrices for these local frames are \(p\)th
+powers. The tangent part of \(d\) on \(K_n\) is exactly the canonical
+Cartier connection
+\[K_n\longrightarrow K_n\otimes\Omega_S^1,
+\qquad(\text{Q9.13})\]
+which differentiates only its local coefficient in these frames.
+The Frobenius pushforward of its image is
+\(K_n'\otimes B_S^1\), where
+\(B_S^1=\operatorname{image}(F_{S*}\mathcal O_S
+                              \xrightarrow d F_{S*}\Omega_S^1)\).
+The sheaf \(F_{S*}\Omega_S^1/B_S^1\) is fixed by \(S\).
+It is locally free, as follows from etale coordinates and the
+usual Cartier complex.
+
+The bundle \(D_n/K_n\), when \(K_n\ne0\), still has a determinant factor.
+More explicitly, after factoring \(\det N\) out of (Q9.12), its kernel
+inside \(\Gamma^{n-2}N\) is
+\[(\det N)^{p-1}\otimes
+                       F_S^*\Gamma^{r-2}N^{(1)}.
+\qquad(\text{Q9.14})\]
+Both this representation and its quotient are polynomial, of
+degree \(n-2\). Consequently \(D_n/K_n\) is \(\det N\) tensored with
+a homogeneous polynomial representation of degree \(n-2\).
+This statement is also valid when \(K_n=0\).
+
+\textit{Strictness and the actual quotient.}
+
+First \(Q_p\to Q_M\) is injective. If a function of total pole at
+most \(M\) has derivative in \(M_p^1\), take its highest function pole
+\(n>p\). For \(n=p+1\) a zero leading normal derivative is impossible,
+since \(p+1<2p\). For \(n>p+1\) its leading normal derivative and its
+tangent derivative both vanish. Thus its normal exponents are
+multiples of \(p\) and its leading coefficients are Cartier-horizontal.
+They are locally \(p\)th powers. The leading part therefore lifts
+to an actually closed \(p\)th-power local-cohomology fraction of
+the same pole bound. Subtract it and decrease the pole.
+After finitely many steps the primitive lies in \(M_{p-1}^0\).
+Since \(d\) is injective on that latter module, this also proves the
+canonical decomposition asserted in (Q9.4).
+
+For completeness the same argument proves strictness of the image
+filtration used to compute
+\[\mathcal Q=Q_M/Q_p
+             =M_M^1/(M_p^1+dM_{M-1}^0).
+\qquad(\text{Q9.15})\]
+Use (Q9.8) on the target modulo \(M_p^1\) and the total-pole
+filtration on the source modulo \(M_{p-1}^0\).
+If a highest graded source term maps to zero, at weight \(p+1\)
+the normal map has zero kernel. At every higher weight its
+normal kernel is (Q9.12), and the kernel of the remaining
+Cartier connection consists of horizontal coefficients.
+As just proved, these lift locally to actually closed fractions,
+not merely to elements with zero graded derivative. Subtracting
+such a lift lowers the source weight without changing its
+derivative. This proves strictness sheaf-locally and rules out
+any later differential from a normal kernel to a lower pole.
+The Cartier assertion used here is the degree-zero Cartier
+isomorphism for a smooth scheme over the perfect field \(k\);
+the bounded local lifts may be obtained by lifting their
+coefficients from \(S^{(1)}\) to \(B^{(1)}\) and taking Frobenius.
+
+The quotient consequently has the following actual finite
+filtration, after Frobenius pushforward. The weight \(p+1\) factor
+is \(F_{S*}G_{p+1}\), because \(M_p^1\) already removes the tangent
+part at that weight. For \(p+2\leq n\leq M\), the weight-\(n\)
+factor has a filtration with factors
+\[\begin{split}
+ &F_{S*}G_n,\\
+ &F_{S*}\bigl((D_n/K_n)\otimes\Omega_S^1\bigr),\\
+ &K_n'\otimes(F_{S*}\Omega_S^1/B_S^1)
+                           \quad\hbox{if }K_n\ne0.
+ \end{split}
+\qquad(\text{Q9.16})\]
+Indeed projection in (Q9.9) gives the normal quotient \(G_n\);
+its kernel is \(T_n/dK_n\). Filtering that kernel by
+\((K_n\otimes\Omega_S^1)/dK_n\) gives exactly the last two
+terms of (Q9.16), by (Q9.13) and the projection formula.
+There is also the final tangent factor
+\[F_{S*}(D_{M+1}\otimes\Omega_S^1).
+\qquad(\text{Q9.17})\]
+If \(M=p\), the quotient is zero and these lists are empty.
+For \(M>p\), all the displayed factors are on the reduced
+\(S^{(1)}\), although their extensions can live on its finite
+thickening. Cohomology of this finite filtration is unaffected
+by that distinction.
+
+\textit{Vanishing of all factors.}
+
+The normal sequence and adjunction give
+\[\det N=K_S\otimes L^{-2}|S.
+\qquad(\text{Q9.18})\]
+By (Q9.6) and (Q9.14), each factor in the second line of
+(Q9.16), and the factor (Q9.17), embeds before Frobenius
+pushforward into a fixed bundle tensored with \(L^{-2}|S\).
+It has no \(H^0\) for all sufficiently large \(t\), uniformly in
+the axis. The third line has the same property on \(S^{(1)}\):
+use (Q9.12), the inclusion \(N^{(1)}\subset E^{(1)}\), (Q9.6),
+and \(\det N^{(1)}=K_{S^{(1)}}\otimes(L^{(1)})^{-2}|S^{(1)}\).
+The auxiliary factor \(F_{S*}\Omega_S^1/B_S^1\) is fixed.
+These vanishing assertions also follow for a fixed coherent
+auxiliary factor: all the representation injections are
+locally split as injections of bundles, and a fixed coherent
+sheaf tensored by a sufficiently negative ample power has
+zero \(H^0\) when it is torsion free. Here the auxiliary
+Cartier factor is locally free, so no torsion issue occurs.
+
+There remain only the finitely many \(F_{S*}G_n\),
+\(p+1\leq n\leq M\). Each \(G_n\) is polynomial of positive
+degree \(n\). The finite normal-plane construction following
+(Q9.6) makes every one of their section spaces zero
+simultaneously. The required finitely many normal first
+jets are realized by two global sections of \(I_{S/X}L\)
+for large \(t\). General sections with these jets have
+surjective normal matrix along \(S\): rank drop of a
+\(2\)-by-\(4\) matrix has codimension three, greater than
+\(\dim S=2\). The off-centre smoothness and genuine-pencil
+conditions remain the nonempty open conditions of A06.
+Upper semicontinuity of the finitely many bundle section
+spaces makes the resulting vanishing an open condition.
+This also permits simultaneous imposition of the finite
+normal-plane conditions already used in A31h.
+Every factor in (Q9.16)--(Q9.17) now has zero \(H^0\).
+The filtration proves (Q9.2), hence the asserted \(H^1\)
+injections.
+
+Finally the quotient complex \(C_M/C'\) has injective
+differential by the definition of \(D\), and is
+quasi-isomorphic to \(\mathcal Q[-1]\). Its degree-one
+hypercohomology is \(H^0(\mathcal Q)=0\). The long exact
+sequence of this quotient proves (Q9.5). In particular a
+closed degree-zero term in \(C'\) cannot cancel a nonzero
+\(H^1(Q_p)\) component after passing to \(C_M\).
+\end{proof}
+
+\begin{lemma}[Canonical closed lifts of the finite-pole function sheaf]
+\label{lemma-lemma-0832f686}
+Let \(R\) be a complete mixed-characteristic DVR with perfect residue field
+\(k\), uniformizer \(\pi\), and \(e=v_\pi(p)\). Let \(\mathcal B/R\) be smooth
+with special fibre \(B\), and let \(S\subset B\) be smooth of codimension two.
+For \(1\leq n\leq\min(p,e)\), write \(A_n=R/\pi^n\) and
+\(\mathcal B_n=\mathcal B\times_R A_n\).
+There is a canonical closed-function copy
+\[\mathcal Z_M\otimes_k A_n
+\qquad(\text{A31k.6})\]
+in the actual supported relative de Rham complex of \(\mathcal B_n\),
+for the values of \(M\) in (A31k.3). It is flat over \(A_n\).
+It lies in the function pole bound \(M\) measured using any local smooth
+graph lift of \(S\). It requires no global smooth \(S_n\).
+Every Cech cochain in \(\mathcal Z_M\) therefore lifts to a closed cochain
+modulo \(\pi^n\) with this same pole bound.
+\end{lemma}
+
+
+\begin{proof}
+Since \(n\leq e\), the ring \(A_n\) has characteristic \(p\); since \(n\leq p\),
+its maximal ideal has \(p\)th power zero. It has a canonical coefficient
+section \(s:k\to A_n\):
+\[s(a)=\widetilde{a^{1/p}}^{\,p}.
+\qquad(\text{A31k.7})\]
+Changing the lift changes the right side by an element of \((\pi^p)=0\).
+The characteristic-\(p\) binomial formula proves additivity and
+multiplicativity, and reduction gives \(a\). Moreover
+\(F_{A_n}=s\circ F_k\circ\operatorname{red}\).
+Consequently the relative Frobenius twist is canonically
+\[\mathcal B_n^{(1)}
+                    =B^{(1)}\times_{k,s}A_n.
+\qquad(\text{A31k.8})\]
+The subscheme \(S^{(1)}\times_k A_n\) thus exists in the twist independently
+of the existence of a smooth support lift inside \(\mathcal B_n\).
+
+For a smooth scheme over any characteristic-\(p\) base, relative
+Frobenius is finite flat, and degree-zero Cartier identifies the
+structure sheaf of the twist with the closed functions in the relative
+de Rham complex. These assertions hold over the nonreduced base \(A_n\).
+Here one can check them in etale coordinates: the polynomial algebra
+is free over its relative \(p\)th-power subalgebra on the monomials with
+exponents between zero and \(p-1\), and differentiation kills exactly
+the constant exponent class in each variable. The relative Frobenius
+square for an etale map is cartesian, so this calculation descends.
+
+The same identification holds with local support cohomology. Indeed
+the support in the twist is defined by a regular sequence of length
+two. Its flat Frobenius pullback is also such a sequence. Local
+cohomology of each locally free term, and of each Cartier cohomology
+sheaf, is concentrated in support degree two. The two spectral
+sequences for supported de Rham cohomology therefore identify
+\[\mathcal H^2_{S^{(1)}\times A_n}
+                    (\mathcal O_{\mathcal B_n^{(1)}})
+ \;\simeq\;
+ \ker\!\left(\mathcal H^2_S(\mathcal O_{\mathcal B_n})
+                    \xrightarrow d
+             \mathcal H^2_S(\Omega^1_{\mathcal B_n/A_n})\right).
+\qquad(\text{A31k.9})\]
+Here \(S\) on the right denotes the underlying closed support, not a
+chosen smooth lifting.
+
+Set \(s_M=M/p\), so \(s_M=2\) for \(M=2p\) and \(s_M=3\) for \((p,M)=(3,9)\).
+The submodule of the left side of (A31k.9) with total normal pole at
+most \(s_M\) is the constant base change of
+\[\mathcal Ext^2_{B^{(1)}}\!
+       \left(\mathcal O_{B^{(1)}}/(I^{(1)})^{s_M-1},
+                                  \mathcal O_{B^{(1)}}\right).
+\qquad(\text{A31k.10})\]
+Its Frobenius image is precisely (A31k.6). In normal coordinates it
+sends \(a/(x'^\alpha y'^\beta)\) to the relative Frobenius fraction with
+denominator \(x^{p\alpha}y^{p\beta}\). Conversely a closed fraction has
+normal denominator exponents divisible by \(p\) and Cartier-horizontal
+tangent coefficients. This proves both the stated pole bound and the
+identification with \(\mathcal Z_M\) on the special fibre.
+
+Every local graph lift has normal generators congruent modulo \(\pi\) to
+the same special generators. Their \(p\)th powers agree modulo \(\pi^n\):
+\((f+\pi a)^p=f^p\) in \(A_n\). The Frobenius support ideal and all the
+fractions from (A31k.10) therefore have the indicated bound in each
+local graph chart. This is also immediate from the canonical relative
+Frobenius map; it does not choose a splitting of the formal neighbourhood.
+The source (A31k.10) is a constant base change, hence is \(A_n\)-flat.
+This proves the lemma, including compatibility with restrictions,
+coordinate changes and Cech coboundaries.
+\end{proof}
+
+\begin{proposition}[C44-A31n: arbitrary-pole primitive testing modulo closed functions]
+\label{proposition-c44-a31n}
+Let \(k=\overline{\mathbf F}_p\), \(p>2\), let \(S\) be a fixed smooth projective
+surface in an abelian sixfold \(X\), and fix an ample bundle \(H\) and an
+integer \(M\geq3\). For all sufficiently large \(t\), let
+\(\kappa:B\hookrightarrow X\) be a smooth genuine axis containing \(S\) and
+cut out by two sections of \(L=H^t\). Put \(I=I_{S/B}\), \(J=I_{S/X}\) and
+\[\begin{split}
+ \mathcal J_M&=[\Omega_B^3/I^M\Omega_B^3
+                    \xrightarrow{d}\Omega_B^4/I^{M-1}\Omega_B^4],\\
+ C_M&=[M_{M-1,B}^0\xrightarrow{d}M_{M,B}^1],\\
+ M_{a,B}^b&=\mathcal Ext_B^2(\mathcal O_B/I^a,\Omega_B^b),\\
+ Z_M&=\ker(d:C_M^0\to C_M^1),\qquad Q_M=\operatorname{coker}(d:C_M^0\to C_M^1),\\
+ P_B&=\ker\bigl(F^3H^4_{\mathrm{dR}}(B)
+                         \xrightarrow{\kappa_*}F^5H^8_{\mathrm{dR}}(X)\bigr).
+ \end{split}
+\qquad(\text{A31n.1})\]
+The degrees of \(\mathcal J_M\) are \(3,4\) and those of \(C_M\) are \(0,1\).
+Under the finite-jet Serre/residue pairing
+\[\mathbb H^4(\mathcal J_M)^*
+                          \simeq\mathbb H^2(C_M),
+\qquad(\text{A31n.2})\]
+the annihilator of the restriction of \(P_B\) is contained in
+\[\operatorname{im}\bigl(H^2(Z_M)\longrightarrow\mathbb H^2(C_M)\bigr).
+\qquad(\text{A31n.3})\]
+In particular, if \(\gamma\in\mathbb H^2(C_M)\) has nonzero image under the
+edge map \(\mathbb H^2(C_M)\to H^1(Q_M)\), then some primitive \(F^3\) class
+has nonzero period against \(\gamma\).
+
+More precisely, write \(s=M-3\) and \(T=\lfloor M/p\rfloor\). If \(T<4\) the
+annihilator is zero. If \(T\geq4\), put \(q=T-3\). Its elements are obtained
+by the following composite:
+\[H^0(M_{q,X^{(1)}}^0)\xrightarrow{\rho_q}
+ H^2(M_{q+2,B^{(1)}}^0)\xrightarrow{F_B}
+ H^2(Z_M)\longrightarrow\mathbb H^2(C_M).
+\qquad(\text{A31n.4})\]
+Here \(M_{a,X}^b=\mathcal Ext_X^4(\mathcal O_X/J^a,\Omega_X^b)\),
+\(\rho_q\) is the double connecting map of the dual ideal-power Koszul
+sequence on the Frobenius twist, and \(F_B\) means the relative Frobenius
+map on local-cohomology fractions. Frobenius pushforward makes all
+maps linear on the twist; (A31n.4) is understood in that convention.
+\end{proposition}
+
+
+\begin{proof}
+\emph{1. The exact ambient defect for arbitrary \(M\).}
+Use the complexes of A31h,
+\[K_M=[I^M\Omega_B^3\to I^{M-1}\Omega_B^4],\quad
+ A_s=[J^{s+1}\Omega_X^5\to J^s\Omega_X^6],\quad
+ P_s=\Omega_X^{\geq5}/A_s.
+\qquad(\text{A31n.5})\]
+The weighted Koszul/Gysin proof of A31h.3--A31h.10 does not use
+\(M<4p\). For any fixed \(M\), its uniform Serre vanishings give
+\[\mathbb H^4(K_M)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \mathbb H^8(A_s),\qquad
+ \mathbb H^5(K_M)\xrightarrow{\sim}\mathbb H^9(A_s).
+\qquad(\text{A31n.6})\]
+The ordinary versions give a surjection in degree \(4\to8\) and an
+isomorphism in degree \(5\to9\). Since \(P_s\) is supported on a surface,
+\(\mathbb H^9(P_s)=0\), without a bound on \(M\). The compatible restriction
+triangles therefore give the exact sequence
+\[P_B\longrightarrow\mathbb H^4(\mathcal J_M)
+                    \longrightarrow\mathbb H^8(P_s)\longrightarrow0.
+\qquad(\text{A31n.7})\]
+Here is the diagram chase, including the primitive adjustment. Lift
+the connecting image of a class of \(\mathbb H^8(P_s)\) through the
+degree-five isomorphism in (A31n.6). Its image in ordinary degree-five
+cohomology vanishes, so it lifts to a jet class. The remaining difference
+comes from ordinary degree eight on \(X\), and the ordinary degree-four
+Gysin surjection supplies a correction. Conversely, a jet class mapping
+to zero has zero connecting image by the same isomorphism, and therefore
+comes from an ordinary degree-four class on \(B\). Its Gysin comes from
+\(\mathbb H^8(A_s)\). Subtract a preimage in \(\mathbb H^4(K_M)\) using
+(A31n.6). This changes no jets and makes the class primitive. A22a
+identifies the ordinary truncated groups with the displayed Hodge
+filtrations. This proves (A31n.7).
+
+As in A31h.12--A31h.14, residue integration by parts and Serre duality give
+\[\mathbb H^8(P_s)^*
+   =H^0\ker\bigl(d:M_{s,X}^0\longrightarrow M_{s+1,X}^1\bigr).
+\qquad(\text{A31n.8})\]
+For \(s=0\) this group is zero. Dualizing (A31n.7), its image in
+\(\mathbb H^2(C_M)\) is exactly the annihilator in the statement. The issue
+is the actual two-term transpose, not just its function-valued coherent
+double boundary. We now give a bounded complex that computes it.
+For \(M<4p\), A31h already proves that (A31n.8) is zero. We may therefore
+assume \(M\geq4p\) in the remaining construction; in particular \(s\geq1\).
+
+\emph{2. The finite Koszul--de Rham model of that transpose.}
+Let \(E=L^{-1}\oplus L^{-1}\). Locally trivialize \(L\) and write its two
+equations as \(f_0,f_1\). They are two of the four regular normal
+parameters for \(S\subset X\). For \(a\geq1\) set
+\[\mathcal R_a^{-j}=M_{a+j,X}^0\otimes\Lambda^jE,
+                  \qquad 0\leq j\leq2.
+\qquad(\text{A31n.9})\]
+The Koszul differential is multiplication by \(f_0,f_1\). This is the exact
+dual ideal-power Koszul sequence except for its leftmost kernel:
+\[0\to\kappa_*M_{a+2,B}^0\to M_{a+2,X}^0L^{-2}
+   \to(M_{a+1,X}^0L^{-1})^{\oplus2}\to M_{a,X}^0\to0.
+\qquad(\text{A31n.10})\]
+Thus \(\mathcal R_a\simeq\kappa_*M_{a+2,B}^0[2]\). Exactness can be checked
+in four normal coordinates: it is the dual of the truncated Koszul
+sequence for the quotients by \(J^a,J^{a+1},J^{a+2}\) and by \(I^{a+2}\).
+Their quotients are Cohen--Macaulay of codimension four, so no other Ext
+row intervenes. With generators \(\epsilon_i\) of degree \(-1\), write
+\(\partial\epsilon_i=f_i\). The kernel inclusion is the usual residue
+inclusion
+\[w\longmapsto \epsilon_0\epsilon_1\frac{w}{f_0f_1}.
+\qquad(\text{A31n.11})\]
+
+To include one-forms, retain the formal generators \(d\epsilon_i\) and set
+\(\partial(d\epsilon_i)=-df_i\). Their Koszul degree is \(-1\) and their
+form degree is \(1\). Ordinary \(\Omega_X^1\) terms in Koszul degree \(-j\)
+have coefficient module \(M_{s+1+j,X}^1\). A term with one \(d\epsilon_i\)
+and \(j\) ordinary \(\epsilon\)'s has coefficient module
+\(M_{s+1+j,X}^0\) and Koszul degree \(-j-1\); it has the indicated \(L^{-1}\)
+twists for all its generators. Call this one-form resolution
+\(\mathcal T_s\). Locally it is the cone of the conormal map from the
+Koszul resolution with coefficients \(E\) to the resolution with
+coefficients \(\Omega_X^1\), both with index \(s+1\).
+
+The only cohomology of \(\mathcal T_s\) is in Koszul degree \(-2\) and equals
+\(\kappa_*M_{s+3,B}^1\). Indeed its two possible cohomology groups are the
+kernel and cokernel of
+\[M_{s+3,B}^0\otimes E|B\xrightarrow{df_0,df_1}
+             M_{s+3,B}^0\otimes\Omega_X^1|B.
+\qquad(\text{A31n.12})\]
+The conormal sequence of the smooth embedding is locally split and has
+cokernel \(\Omega_B^1\); hence this map is injective and has the asserted
+cokernel. Exterior differentiation, including differentiation of the
+\(\epsilon_i\), defines a map \(\mathcal R_s\to\mathcal T_s\) which
+anticommutes with \(\partial\). It respects the displayed bounds: an
+ordinary derivative increases the permitted denominator order by one;
+replacing an \(\epsilon_i\) by \(d\epsilon_i\) uses exactly the same
+coefficient module in the conormal part. Its map on the degree-\(-2\)
+cohomology is ordinary \(d\) on \(B\). Explicitly, in the supported fraction
+module, where a cancelled \(f_i\) denominator is zero, one has
+\[\begin{split}
+ d\left(\epsilon_0\epsilon_1\frac{w}{f_0f_1}\right)
+       -\epsilon_0\epsilon_1\frac{dw}{f_0f_1}
+   =\partial\left(
+       \epsilon_0\epsilon_1d\epsilon_0\frac{w}{f_0^2f_1}
+       +\epsilon_0\epsilon_1d\epsilon_1\frac{w}{f_0f_1^2}\right).
+\end{split}
+\qquad(\text{A31n.12a})\]
+Both terms on the right have precisely the allowed extra one-form pole.
+The residue of \(dw\) is its restriction to \(\Omega_B^1\).
+Consequently the total complex
+\[\mathcal E_s=\operatorname{Tot}
+                [\mathcal R_s\xrightarrow{d}\mathcal T_s]
+                      \simeq\kappa_*C_M[2]
+\qquad(\text{A31n.13})\]
+is a finite model; form degrees are \(0,1\), and total differential is
+\(D=\partial+d\) with the indicated signs.
+
+This construction chooses no connection on \(L\). Under a local frame
+change the equations and generators both transform by a unit \(u\);
+the rule \(d(u\epsilon)=du\,\epsilon+u\,d\epsilon\) is part of the
+one-form resolution. Its extra term respects the same bound. Thus
+the local resolutions and their differentials glue. Equivalently,
+they are the form-degree-at-most-one part of the Koszul differential
+resolution, with the explicit ideal-power bounds above.
+
+There is a strict inclusion of complexes
+\[[M_{s,X}^0\to M_{s+1,X}^1]\longrightarrow\mathcal E_s
+\qquad(\text{A31n.14})\]
+into Koszul degree zero. It is the transpose used in (A31n.8).
+For completeness this identifies the actual differential as well as
+the two coherent boundary maps. Dualizing the two ideal-power
+Koszul sequences gives (A31n.10). Dualizing the adjunction sequence
+\(0\to\Omega_B^3\to\Omega_X^5L^2|B\to(L^3|B)^2\to0\)
+gives the conormal sequence (A31n.12), including its normal relations
+\(df_i\). The transpose of exterior differentiation is \(d\), by the
+residue integration-by-parts identity. On the Koszul relations its
+Leibniz rule is exactly \(\partial(d\epsilon_i)=-df_i\).
+These are all terms in (A31n.13). In a local supported Cech resolution
+the primal map is the actual fraction
+\(df_0\wedge df_1\wedge\widetilde\eta/(f_0f_1)\); its derivative is
+\(df_0\wedge df_1\wedge d\widetilde\eta/(f_0f_1)\).
+Pairing with these fractions gives (A31n.14) and the same signs.
+Under frame change the \(du\) terms are the displayed formal-generator
+terms, or, on the primal side, the cancelled-denominator boundaries.
+Thus (A31n.14) computes the full finite derived transpose of (A31n.7),
+including its frame homotopies. It is not an arbitrarily chosen lift
+of its function-only double boundary.
+
+\emph{3. A bounded inverse-Cartier map through the entire resolution.}
+Every closed section in (A31n.8) is uniquely the Frobenius of a section
+\(\psi\) of local cohomology on \(X^{(1)}\). This is degree-zero Cartier
+with support. One can check it directly in etale tangent and normal
+coordinates: a closed fraction has normal exponents divisible by \(p\)
+and coefficients in the Frobenius image. The assertion is intrinsic
+because ordinary Cartier commutes with localization. More formally,
+the supported Cech complex for the four-generator regular ideal has
+local cohomology only in degree four, both on the locally free form
+sheaves and on their Cartier cohomology sheaves. The two spectral
+sequences therefore give this degree-zero supported Cartier identity.
+The same coordinate check shows its bound: a function in \(M_{s,X}^0\)
+has total normal pole at most \(s+3=M\), so its Frobenius root has total
+pole at most \(T=\lfloor M/p\rfloor\). If \(T<4\) it is zero. Otherwise
+\(\psi\in H^0(M_{q,X^{(1)}}^0)\), \(q=T-3\).
+
+It remains essential to extend Frobenius through the \emph{whole}
+finite resolution. Mapping only its function terms does not suffice,
+since the factors \(f_i^{p-1}\) have nonzero derivatives. In the formal
+Koszul--de Rham algebra acting on the coefficient modules of
+\(\mathcal E_s\), modulo form degree two, put
+\[t_i=f_i^{p-1}\epsilon_i
+                         -f_i^{p-2}\epsilon_i\,d\epsilon_i.
+\qquad(\text{A31n.15})\]
+The total degree of each summand is \(-1\). Direct calculation gives
+\[\begin{split}
+ D(f_i^{p-1}\epsilon_i)
+   &=f_i^p+f_i^{p-1}d\epsilon_i
+                         -f_i^{p-2}df_i\,\epsilon_i,\\
+ D(f_i^{p-2}\epsilon_i d\epsilon_i)
+   &=f_i^{p-1}d\epsilon_i
+                         -f_i^{p-2}df_i\,\epsilon_i
+                                      \pmod{\text{form degree }2}.
+ \end{split}
+\qquad(\text{A31n.16})\]
+Hence \(Dt_i=f_i^p\). The odd elements \(t_0,t_1\) anticommute and have
+square zero. Sending coefficients to their \(p\)th powers and
+\(\epsilon_i^{(1)}\) to \(t_i\) consequently defines a chain map from
+the \emph{function-only} Koszul resolution on the twist:
+\[\widetilde F:\mathcal R_q^{(1)}
+                                  \longrightarrow F_*\mathcal E_s.
+\qquad(\text{A31n.17})\]
+This is a map of additive complexes linear on the Frobenius twist;
+no differentiation is imposed on its source coefficients.
+
+We verify every bound in (A31n.17). A coefficient of Koszul degree
+\(-j\) in the source has total pole at most \(T+j\). Its function-valued
+image multiplies its \(p\)th power by \(j\) factors \(f_i^{p-1}\) and thus
+has total pole at most
+\[p(T+j)-j(p-1)=pT+j\leq M+j.
+\qquad(\text{A31n.18})\]
+This is the target module \(M_{s+j,X}^0\). A one-form term uses exactly
+one correction in (A31n.15), replacing one exponent \(p-1\) by \(p-2\).
+Its pole bound is \(pT+j+1\leq M+j+1\). It has \(j\) ordinary \(\epsilon\)'s
+and one \(d\epsilon\), so its target coefficient module is precisely
+\(M_{s+1+j,X}^0\). There are no other terms in form degrees at most one.
+All multiplications use regular coefficients; there is no division by
+\(f_i\) on a local-cohomology module in this argument.
+
+The map also glues exactly in line-bundle frames. If
+\((f_i,\epsilon_i)\) is replaced by \((u f_i,u\epsilon_i)\), substitute
+\(d(u\epsilon_i)=du\,\epsilon_i+u\,d\epsilon_i\) in (A31n.15).
+The additional term contains \(\epsilon_i\,du\,\epsilon_i=0\), leaving
+exactly \(u^p t_i\). This is the transition on the Frobenius-twisted
+source. Coordinate changes for the other normal parameters are
+already respected by Frobenius on local cohomology. The construction
+therefore provides a global bounded chain map, including the normal
+correction missing from the function-only computation.
+
+On Koszul degree zero it sends \(\psi\) to \(\psi^p\) with no one-form
+term. It thus factors the actual map (A31n.14) on every closed
+ambient input through \(\mathcal R_q^{(1)}\). After the quasi-isomorphisms
+(A31n.10) and (A31n.13), this is a derived map
+\[M_{q+2,B^{(1)}}^0[2]\longrightarrow F_*C_M[2].
+\qquad(\text{A31n.19})\]
+After cancelling the shifts, the source is a sheaf in degree zero
+and the target is a complex in degrees zero and one. The standard
+truncation triangle shows that every such morphism factors uniquely
+through \(H^0(F_*C_M)=F_*Z_M\): the other cohomology sheaf is in degree
+one, and the required negative Ext groups vanish. Its map to \(Z_M\)
+is ordinary Frobenius. Indeed the function component of the residue
+kernel (A31n.11) maps to
+\[\epsilon_0\epsilon_1(f_0f_1)^{p-1}
+                 \left(\frac{w}{f_0f_1}\right)^p
+            =\epsilon_0\epsilon_1\frac{w^p}{f_0f_1}.
+\qquad(\text{A31n.20})\]
+The one-form corrections in (A31n.15) make this a chain map and cannot
+add a separate derived one-form component to (A31n.19), by the same
+truncation argument. This is the point that a coherent double-boundary
+calculation alone would not establish.
+
+Taking global hypercohomology in degree zero now proves exactly the
+factorization (A31n.4): the inclusion of the degree-zero source term
+into \(\mathcal R_q^{(1)}\) induces \(\rho_q\), and (A31n.19) induces
+Frobenius into \(H^2(Z_M)\). By (A31n.8) every element of the annihilator
+is obtained this way. This proves (A31n.3).
+
+Finally the truncation triangle
+\(Z_M\to C_M\to Q_M[-1]\) identifies the kernel of the edge map to
+\(H^1(Q_M)\) with the image of \(H^2(Z_M)\). Its next term is \(H^3(Z_M)=0\)
+because the support has dimension two. In particular a class with
+nonzero edge cannot belong to the annihilator, proving the assertion
+about primitive periods.
+\end{proof}
+
+\begin{lemma}[Finite-pole Cartier detection]
+\label{lemma-corollary-9fae36e2}
+Fix \(M\geq p\). On the sufficiently general high-degree axes of the
+finite-pole enlargement lemma in A31i, any class
+\(\gamma\in\mathbb H^2(C_M)\) whose edge is a nonzero image of
+\(c(o^{(1)})\in H^1(Q_p)\) has a nonzero primitive \(F^3\) period.
+The same conclusion holds for any nonzero ordinary-plus-Cartier edge
+covered by that lemma. Thus an actual integral canonical comparison
+with such an edge cannot vanish against all primitive periods,
+whatever its proved finite pole bound \(M\).
+\end{lemma}
+
+
+\begin{proof}
+For fixed \(M\), take the intersection of the sufficiently high-degree
+open conditions used here and in the enlargement lemma. That lemma
+injects the specified \(H^1(Q_p)\) summand into \(H^1(Q_M)\).
+Proposition A31n detects the resulting nonzero edge. No inference is
+made about a canonical comparison whose finite bound, integrality,
+or specified edge has not been established.
+\end{proof}
+
+\begin{theorem}[C44-A31p: one open for every finite pole bound]
+\label{theorem-c44-a31p}
+Let \(k=\overline{\mathbf F}_p\), \(p>2\), let \(S\) be a smooth integral
+projective surface in an abelian sixfold \(X\), and let \(H\) be ample
+on \(X\). Fix a very ample bundle \(A\) on \(S\).
+For every fixed \(c\geq1\) and every sufficiently large \(t\), there
+is a nonempty open of smooth genuine axes \(B\subset X\), containing
+\(S\) and cut out by two members of \(|H^t|\), on which
+\[N_{S/B}^*\otimes A^{-c}
+                         \quad\hbox{is ample}.
+\qquad(\text{A31p.12})\]
+After choosing \(c\) once depending on \(S\) and \(p\), there are
+\(t_0\) and, for each \(t\geq t_0\), one nonempty open \(\mathcal U_t\)
+of such axes with the following properties simultaneously for
+every finite integer \(M\geq p\).
+
+Use the notation of the A31i finite-pole quotient lemma:
+\[\begin{split}
+ I&=I_{S/B},\qquad N=N_{S/B},\\
+ M_m^a&=\mathcal Ext_B^2(\mathcal O_B/I^m,\Omega_B^a),\\
+ C_m&=[M_{m-1}^0\xrightarrow d M_m^1],\qquad
+ Q_m=\operatorname{coker}(d:M_{m-1}^0\to M_m^1).
+ \end{split}
+\qquad(\text{A31p.13})\]
+Then \(Q_p\to Q_M\) is injective and
+\[H^0(Q_M/Q_p)=0.
+\qquad(\text{A31p.14})\]
+The canonical ordinary and Cartier maps give an injection
+\[H^1(F_{S*}N)\oplus H^1(N^{(1)})
+                     \longrightarrow H^1(Q_M).
+\qquad(\text{A31p.15})\]
+Put
+\[\begin{split}
+ Z_M&=\ker(d:M_{M-1}^0\to M_M^1),\\
+ D_M&=\{\theta\in M_{M-1}^0:d\theta\in M_p^1\},\\
+ C'_M&=[D_M\xrightarrow d M_p^1].
+ \end{split}\]
+There is a canonical decomposition and injection
+\[C'_M=C_p\oplus Z_M[0],\qquad
+       \mathbb H^2(C'_M)\hookrightarrow\mathbb H^2(C_M).
+\qquad(\text{A31p.16})\]
+All maps involving \(d\) are maps of additive sheaves, or of coherent
+sheaves after relative Frobenius pushforward.
+The latter can live on a finite thickening of \(S^{(1)}\); they
+are not asserted to be bundles on the reduced surface.
+The open \(\mathcal U_t\) may be intersected with any previously
+specified nonempty open in the same axis parameter space.
+No intersection of infinitely many open sets is used.
+\end{theorem}
+
+
+\begin{proof}
+\leavevmode
+
+\textit{Realizing the ample cokernel as an axis conormal.}
+
+Write \(E=N_{S/X}\) and \(L=H^t\).
+The normal matrix of the two defining sections gives
+\[0\longrightarrow (L^{-1}|S)^{\oplus2}
+          \longrightarrow E^*
+          \longrightarrow N_{S/B}^*\longrightarrow0.
+\qquad(\text{A31p.17})\]
+Every map on the left occurs as a normal matrix for large \(t\):
+\[H^0(X,I_{S/X}L)\longrightarrow H^0(S,E^*\otimes L|S)
+\qquad(\text{A31p.18})\]
+is surjective by \(H^1(X,I_{S/X}^2L)=0\).
+Hence the axis parameter space surjects onto the affine space
+of normal matrices.
+
+There is no divisibility restriction on \(t\).
+Choose \(a>0\) with \(T=H^a|S\) very ample.
+For each residue class of \(t\) modulo \(a\), choose
+\(0\leq s<a\) with \(t+s\) divisible by \(a\).
+Choose \(b\) once so that
+\[H^s|S\otimes T^b\otimes A^{-c}\]
+is globally generated for every one of these finitely many \(s\).
+Apply the preceding lemma to
+\[(T^{-(t+s)/a-b})^{\oplus2}
+        \longrightarrow E^*\otimes H^{-s}|S\otimes T^{-b}.
+\qquad(\text{A31p.19})\]
+This is (A31p.17) tensored with the fixed bundle
+\(H^{-s}|S\otimes T^{-b}\), so its map parameter space is unchanged.
+It gives an ample cokernel
+\(N_{S/B}^*\otimes H^{-s}|S\otimes T^{-b}\).
+Tensoring with the displayed globally generated line bundle gives
+(A31p.12). This tensor product is ample because it is a quotient
+of a finite direct sum of copies of the original ample bundle.
+There are only finitely many \(s\), so one threshold works for all
+sufficiently large \(t\).
+
+Pull back the nonempty open of normal matrices through
+(A31p.18) and intersect it with the smoothness and genuine-pencil
+open of A06. Both are nonempty opens in the same irreducible
+parameter space.
+Rank drop along \(S\) has codimension three; off \(S\) the already
+established axis jet conditions apply.
+This proves the geometric assertion and the claimed compatibility
+with other nonempty open conditions.
+
+\textit{The fixed auxiliary bundles.}
+
+On \(S\) take the finite collection
+\[\mathcal O_S,\quad\Omega_S^1.\]
+On \(S^{(1)}\) take
+\[\mathcal O_{S^{(1)}},\quad B_S^1,\quad
+               F_{S*}\Omega_S^1/B_S^1,
+\qquad(\text{A31p.20})\]
+where \(B_S^1=\operatorname{im}(d:F_{S*}\mathcal O_S\to
+F_{S*}\Omega_S^1)\).
+These are vector bundles: in etale coordinates the Cartier
+complex is a tensor product of the one-variable complexes with
+basis \(1,z,\ldots,z^{p-1}\), whose kernels, images and cokernels
+split over the Frobenius-twisted coordinate ring.
+Choose \(c\) so that these bundles embed in sums of \(A^c\),
+respectively \((A^{(1)})^c\).
+The uniform twisted-vanishing lemma and its field-twisted version
+then apply on the single open (A31p.12).
+They kill every positive homogeneous polynomial bundle in \(N\),
+or in \(N^{(1)}\), tensored with the indicated fixed bundle.
+The integer \(c\) is independent of a representation or pole bound.
+
+\textit{Every finite-pole quotient on this one open.}
+
+The intrinsic filtration and strictness (Q9.7)--(Q9.17) of A31i
+are sheaf calculations valid for every fixed finite \(M\);
+they do not use genericity.
+Recall
+\[\begin{split}
+ D_n&=\det N\otimes\Gamma^{n-2}N,\\
+ G_n&=\operatorname{coker}\bigl(D_n\to N\otimes\Gamma^{n-1}N\bigr),\\
+ K_n&=\ker\bigl(D_n\to N\otimes\Gamma^{n-1}N\bigr).
+ \end{split}
+\qquad(\text{A31p.21})\]
+The bundles \(G_n\) and \(D_n/K_n\) are homogeneous polynomial
+constructions in \(N\) of degree \(n\).
+For the exceptional kernels, if \(n=pr\) with \(r\geq2\), then
+\[K_n=F_S^*K_n',\qquad
+       K_n'=\det N^{(1)}\otimes\Gamma^{r-2}N^{(1)},
+\qquad(\text{A31p.22})\]
+and (Q9.14) proves that the quotient remains polynomial.
+Otherwise \(K_n=0\).
+The bundle \(K_n'\) is polynomial of positive degree \(r\) on
+\(S^{(1)}\).
+
+After Frobenius pushforward the finite filtration of \(Q_M/Q_p\)
+has only the following types of factors:
+\[\begin{gathered}
+ F_{S*}G_n,\qquad
+ F_{S*}\bigl((D_n/K_n)\otimes\Omega_S^1\bigr),\\
+ K_n'\otimes(F_{S*}\Omega_S^1/B_S^1),\qquad
+ F_{S*}(D_{M+1}\otimes\Omega_S^1).
+ \end{gathered}
+\qquad(\text{A31p.23})\]
+Every one has zero \(H^0\) by (A31p.20).
+This holds for every relevant \(n\), however large.
+Therefore (A31p.14) follows for every finite \(M\) on the same open.
+The sheaf injection \(Q_p\to Q_M\) is the already proved bounded
+strictness statement, independent of these section vanishings.
+
+All factors in (A31h.21), the quotient of \(Q_p\) by its disjoint
+ordinary and Cartier subbundles, are also positive polynomial
+bundles tensored with members of the same finite collection.
+Its \(H^0\) is zero.
+This proves (A31p.15) for \(M=p\) and then for every \(M\)
+by (A31p.14).
+
+The same strictness calculation gives the decomposition in
+(A31p.16). The quotient complex \(C_M/C'_M\) is quasi-isomorphic
+to \((Q_M/Q_p)[-1]\); its degree-one hypercohomology is zero.
+The long exact sequence gives the degree-two injection.
+Thus the closed function summands are retained in full.
+The one ample-cokernel open implies all the vanishings; no
+infinite intersection of generic conditions is being taken.
+\end{proof}
+
+\begin{lemma}[One change of normal pole order]
+\label{lemma-lemma-9cf37d47}
+Suppose a smooth \(S_m\subset\mathcal B_{R/\pi^m}\) is supplied.
+Let
+\[1\leq n\leq\min(2pm,e).
+\qquad(\text{A31q.4})\]
+Every special Cech one-cochain \(b\) in \(\mathcal Z_{2p}\)
+has an actual convergent characteristic-zero cochain lift
+\(\widehat b\) with differential divisible by \(p\).
+In every common smooth graph chart for local extensions of \(S_m\),
+its reduction modulo \(\pi^n\) has the bound
+\[\widehat b\in
+             M_{2p-1}^0+\pi^{pm}M_{3p-1}^0
+                                              \pmod{\pi^n}.
+\qquad(\text{A31q.5})\]
+Here the modules on the right are the local relative pole modules
+in that chart. The same bound holds for its restrictions and
+Cech coboundary. No global smooth \(S_{m+1}\) or global flat closed
+module at this precision is assumed.
+\end{lemma}
+
+
+\begin{proof}
+Over the perfect field \(k\), absolute Frobenius gives an additive
+isomorphism from the simple supported function module \(M_1^0\)
+onto \(\mathcal Z_{2p}\), with its Frobenius scalar convention.
+Indeed the degree-zero Cartier description says that a closed
+fraction of total normal pole at most \(2p\) has the form
+\(a^p/(x^py^p)\); its unique root in the simple module is
+\(a/(xy)\). Equivalently one can use relative Cartier and the
+isomorphism on coefficients induced by the automorphism \(F_k\).
+Take the corresponding root Cech cochain \(\rho\) of \(b\).
+
+The actual given support supplies the coherent invertible module
+\[\mathcal E_m=
+       \mathcal Ext^2_{\mathcal B_m}
+                    (\mathcal O_{S_m},\mathcal O_{\mathcal B_m})
+\qquad(\text{A31q.6})\]
+on \(S_m\). On each affine adapted Cech intersection,
+sections of \(\mathcal E_m\) surject onto its special fibre
+\(M_1^0\): the coherent kernel has no affine \(H^1\).
+Lift \(\rho\) as a Cech cochain in this single sheaf.
+This choice need not be a cocycle.
+On local formal extensions of \(S_m\), choose actual meromorphic
+representatives \(\widehat\rho\) of its fractions, with one
+normal denominator in each direction, and set
+\(\widehat b=\widehat\rho^{\,p}\) locally.
+Finite sums can be treated term by term.
+They are actual cochains on a common tubular Cech refinement,
+and \(d\widehat b=p\widehat\rho^{p-1}d\widehat\rho\).
+The elementary binomial expansion converges on the strict
+neighbourhoods used in A31i.
+
+We verify (A31q.5), including changes of graphs and frames.
+In a common tangent chart, the normal graph generators for two
+extensions of \(S_m\) differ by \(\pi^m(a,b)\).
+To first order in this displacement,
+\[\frac1{(x+\pi^m a)(y+\pi^m b)}
+   =\frac1{xy}
+     -\pi^m\!\left(\frac a{x^2y}+\frac b{xy^2}\right)
+     +O(\pi^{2m}).
+\qquad(\text{A31q.7})\]
+Changes in the coefficient or tangent chart add a first-order
+term of pole at most three as well.
+The lifted root cochains are sections of the same \(\mathcal E_m\),
+so their discrepancy, after these graph changes, is zero modulo
+\(\pi^m\) as a local cohomology section.
+Consequently the full first discrepancy is \(\pi^m\) times a
+fraction of total pole at most three.
+Changes of generators preserving a local smooth pair preserve
+its simple Ext module exactly. Thus they do not add a new pole
+term; changing their lifts only contributes to the just described
+\(\pi^m\) discrepancy.
+Terms with only one support denominator are zero as local
+cohomology sections, before any contraction is taken.
+
+In \(R/\pi^n\) one has \(p=0\). Raising this calculation to the
+\(p\)th power retains only its \(p\)th powers.
+The first discrepancy has factor \(\pi^{pm}\) and pole at most
+\(3p\); every second-order discrepancy has factor
+\(\pi^{2pm}=0\). This proves (A31q.5).
+In explicit common normal coordinates the only new denominator
+terms are
+\[-\pi^{pm}\left(
+                \frac{a^p}{x^{2p}y^p}
+                +\frac{b^p}{x^py^{2p}}\right)
+\qquad(\text{A31q.8})\]
+times the lifted coefficient, together with coefficient terms
+of pole \(2p\).
+Mixed binomial terms are divisible by \(p\) and vanish at the
+precision (A31q.4). The same observation shows that changing
+representatives by a one-denominator section does not introduce
+a mixed supported term at this precision.
+Restrictions and Cech coboundaries are formed from the actual
+chosen cochains, so the estimate persists under them.
+This is a cochain estimate in each common chart, not a claim that
+the displayed weighted sum glues as a flat closed sheaf.
+\end{proof}
+
+\begin{proposition}[C44-A31r: ambient closed-layer removal]
+\label{proposition-c44-a31r}
+Let \(p>2\), \(k=\overline{\mathbf F}_p\), and let
+\(S\subset B\xrightarrow{\kappa}X\) be a smooth surface in a smooth
+genuine axis in an abelian sixfold, as in A31n. Fix \(M\geq p\).
+Assume the primitive-testing conclusion of A31n and the injection
+\[H^2(Z_M)\hookrightarrow\mathbb H^2(C_M)
+\qquad(\text{A31r.1})\]
+of A31i, or its uniform version A31p. These are hypotheses on the
+special axis at the fixed bound \(M\).
+
+Let \(\mathcal B/R\) be an abstract smooth projective lift of \(B\) over a
+complete mixed-characteristic DVR with uniformizer \(\pi\), fraction
+field \(K\), residue field \(k\), and \(e=v_\pi(p)\). Use the relative
+Albanese closed immersion
+\(\mathcal\kappa:\mathcal B\hookrightarrow\mathcal X\) of A29a.
+It is not assumed to be a complete intersection over \(R\).
+Put
+\[\begin{split}
+ A_n&=R/\pi^n,\qquad 2\leq n\leq\min(p,e),\\
+ \Lambda_R&=\mathbb H^4(\mathcal B,\Omega_{\mathcal B/R}^{<2})
+             =H^4_{\mathrm{dR}}(\mathcal B/R)/F^2,\\
+ \boldsymbol{\mathcal{T}}_R&=\ker\bigl(F^3H^4_{\mathrm{dR}}(\mathcal B/R)
+                     \xrightarrow{\mathcal\kappa_*}
+                                F^5H^8_{\mathrm{dR}}(\mathcal X/R)\bigr).
+ \end{split}
+\qquad(\text{A31r.2})\]
+The ordinary quotient \(\Lambda_R\) is finite free and commutes with base
+change. Here \(\Omega^{<2}\) is the quotient of the de Rham complex by
+form degrees at least two.
+
+Suppose \(a\in H^4_{\mathrm{dR}}(\mathcal B_K/K)\) has zero pairing with
+\(\boldsymbol{\mathcal{T}}_R\), and its image \(\beta\) in \(\Lambda_R\otimes_R K\) lies
+in \(\Lambda_R\). Suppose the reduction of \(\beta\) modulo \(\pi^n\) is
+the forgotten class of a cocycle \(\xi_n\) in the \emph{actual} supported
+relative complex
+\[R\Gamma_S(\mathcal B_n,
+                         \Omega_{\mathcal B_n/A_n}^{<2}).
+\qquad(\text{A31r.3})\]
+In the local-cohomology Cech model write its lower components as
+\((\eta_n,\kappa_n)\): one-forms in Cech degree one and functions in
+Cech degree two, with the support shift two. Assume that in every
+common local smooth graph chart these components have function pole
+at most \(M\) and one-form pole at most \(M+1\), and that
+\(\eta_n\equiv0\pmod\pi\).
+
+Then there is an actual class
+\(b\in H^4_{\mathrm{dR}}(\mathcal X/R)\) such that
+\[a'=\frac{a-\mathcal\kappa^*b}{\pi}
+\qquad(\text{A31r.4})\]
+again has zero primitive periods and has integral image in
+\(\Lambda_R\). This image modulo \(\pi^{n-1}\) has a supported cocycle
+\(\xi'_{n-1}\) with the same chartwise pole bounds. Its one-form
+component is the divided old component \(\eta_n/\pi\) at that precision.
+The change in the function component is a bounded closed ambient
+representative followed by the Cech boundary of a bounded closed
+one-cochain, before division.
+
+The coset of the actual full class modulo ambient cohomology is
+divided by \(\pi\). No smooth global \(S_n\) or actual rational supported
+lift of \(b\) is required.
+\end{proposition}
+
+
+\begin{proof}
+\emph{1. The ordinary lattice and the finite supported model.}
+Lemma A29a proves, for every abstract model in this statement, that
+all Hodge cohomology groups are finite free with arbitrary base change
+and that the relative Hodge--de Rham spectral sequence degenerates at
+\(E_1\). Its proof also states that the Hodge filtration has free
+quotients with base change. The truncation triangle therefore gives
+the equality and the assertions about \(\Lambda_R\) in (A31r.2), not just
+the corresponding equality over \(K\). The same facts hold for the
+abelian scheme \(\mathcal X\).
+
+The cup-product pairing with \(F^3\) factors through \(\Omega^{<2}\):
+on the fourfold, forms of degree at least two multiply forms of degree
+at least three to zero. Hence it is an integral pairing on the
+ordinary free lattice \(\Lambda_R\). Moreover
+\[\langle\mathcal\kappa^*b,\tau\rangle
+                       =\langle b,\mathcal\kappa_*\tau\rangle=0
+                   \qquad(\tau\in\boldsymbol{\mathcal{T}}_R).
+\qquad(\text{A31r.5})\]
+This is an equality for actual classes, independent of a support
+representative.
+
+There is also an exact criterion for the integrality hypothesis on
+\(\beta\). Serre duality on the Hodge graded pieces and A29a's free
+degeneration give a perfect integral pairing
+\(\Lambda_R\times F^3H^4_{\mathrm{dR}}(\mathcal B/R)\to R\).
+On the graded pieces it pairs form degrees \(0,1\) with \(4,3\),
+respectively; both filtrations have free quotients. Thus \(\beta\)
+is integral if its periods against \emph{all} integral \(F^3\) tests
+are integral. A canonical lower residue calculation may verify this
+criterion without proving integrality of the full degree-four class.
+Vanishing only against the primitive sublattice would not by itself
+be this integrality criterion.
+
+The support in (A31r.3) is the underlying closed set \(S\) of the
+special fibre. Locally on \(\mathcal B_n\) it can be defined by two
+normal generators of any smooth graph lift, because the base ideal
+is nilpotent. Local cohomology of each locally free relative form
+sheaf is concentrated in degree two. Thus the usual Cech complex
+of these local-cohomology sheaves computes (A31r.3). We use it only
+at finite precision. The local graph bounds are not asserted to
+define a global finite-pole sheaf on \(\mathcal B_n\) when a global
+smooth \(S_n\) does not exist.
+
+In a completed smooth graph chart, the bounded function modules have
+the negative-monomial basis
+\[x^{-a}y^{-b},\qquad a,b\geq1,\quad a+b\leq M,
+\qquad(\text{A31r.6})\]
+over the smooth tangent coefficient ring; the bounded one-form
+modules have the corresponding bases with relative differentials.
+They and their successive pole quotients are flat over \(A_n\).
+Consequently a bounded cochain whose reduction is zero is uniquely
+divisible by \(\pi\) as a cochain over \(A_{n-1}\) within the same bound.
+The calculation descends from completed etale coordinates. Applied
+in every common graph chart, uniqueness makes the divided cochains
+agree; the actual supported differential also commutes with division.
+This is local flatness and saturation, not flatness of supported
+hypercohomology.
+
+\emph{2. The closed layer is ambient modulo a genuine closed boundary.}
+The special fibre of \(\xi_n\) has only the function component
+\(\kappa_0\), which is a Cech two-cocycle in the global special-fibre
+sheaf \(Z_M\). Its image in \(\mathbb H^2(C_M)\) has zero primitive
+periods, since its forgotten ordinary class is the reduction of
+\(\beta\) and A29 supplies all the special primitive tests.
+By A31n, if \(T=\lfloor M/p\rfloor<4\) this image is zero. In that case
+put \(\psi=0\) and use no ambient correction. Otherwise, with \(q=T-3\),
+there exists
+\[\psi\in H^0(M_{q,X^{(1)}}^0)
+\qquad(\text{A31r.7})\]
+whose composite (A31n.4) equals this image. Injection (A31r.1)
+upgrades the equality to equality in \(H^2(Z_M)\) itself. In either
+case choose a Cech representative \(\zeta_0\) of the corresponding
+closed ambient class \(F_B\rho_q(\psi)\), with \(\zeta_0=0\) in the
+zero case. On an affine refinement there is
+\[v_0\in\check C^1(Z_M),\qquad
+                         \delta v_0=\kappa_0-\zeta_0.
+\qquad(\text{A31r.8})\]
+This is a boundary in the actual closed-function sheaf. It does not
+assert that \(\kappa_0\) itself is a boundary when \(M\geq4p\).
+
+\emph{3. Canonical closed representatives at the current precision.}
+Since \(n\leq\min(p,e)\), \(A_n\) has characteristic \(p\) and its maximal
+ideal has \(p\)th power zero. The coefficient section
+\[s:k\longrightarrow A_n,\qquad
+                    c\longmapsto\widetilde{c^{1/p}}^{\,p}
+\qquad(\text{A31r.9})\]
+is well-defined, and \(F_{A_n}=sF_k\operatorname{red}\).
+Therefore the relative Frobenius twist of the \emph{entire pair}
+\(\mathcal B_n\hookrightarrow\mathcal X_n\) is canonically the constant
+pair \(B^{(1)}\hookrightarrow X^{(1)}\) base-changed to \(A_n\).
+In particular the supports \(S^{(1)}\times A_n\) exist on both twists.
+This statement uses only the special complete-intersection equations;
+it does not lift them to a complete-intersection presentation of the
+given model.
+
+The bounded source local-cohomology modules on these twists are
+constant base changes. For example on \(B^{(1)}\) the source functions
+of total pole at most \(T\) are
+\(M_{T-1,B^{(1)}}^0\), and their relative Frobenius image is the global
+closed module
+\[Z_M\otimes_k A_n.
+\qquad(\text{A31r.10})\]
+If \(T<2\) this module is zero. The assertion for every \(T\) is the same
+local fraction calculation as in A31k: coefficients are Cartier
+horizontal, both positive denominator exponents are multiples of
+\(p\), and the source total pole is at most \(\lfloor M/p\rfloor\).
+Powers of the source regular ideal are Cohen--Macaulay, so the Ext
+description and its base change agree with these fractions.
+The supported Cartier identity follows from the two local-cohomology
+spectral sequences, exactly as in A31n.
+
+In every local graph chart, replacing a normal generator by a
+congruent generator modulo \(\pi\) leaves its \(p\)th power unchanged
+modulo \(\pi^n\). Thus (A31r.10) has the stated bound in every one of
+the charts in the hypothesis. Its Cech cochains and their boundaries
+are formed in one global sheaf even though the graph ideals need not
+glue.
+
+Lift \(v_0\) by (A31r.10) to a closed cochain \(v_n\).
+If \(\psi\ne0\), its constant extension on \(X^{(1)}\times A_n\) gives a
+global closed ambient support class \(\phi_n\) by relative Frobenius.
+Its ordinary de Rham degree is four (local support degree four and
+form degree zero). Apply the function-only dual Koszul double boundary
+to \(\psi\otimes1\) on the constant pair and then relative Frobenius.
+It gives a closed function two-cocycle \(\zeta_n\) on \(\mathcal B_n\),
+reducing to the chosen \(\zeta_0\), with function pole at most \(M\) and
+zero one-form component. The degrees and bounds are those in
+A31n.10 and A31n.18. If necessary change its Cech representative by
+the constant extension of a closed boundary to match \(\zeta_0\).
+
+Its forgotten ordinary class is
+\[[\zeta_n]_{\mathrm{ord}}
+                  =\mathcal\kappa_n^*[\phi_n]_{\mathrm{ord}}.
+\qquad(\text{A31r.11})\]
+This equality is natural supported restriction on the constant
+function complexes followed by the natural degree-zero relative
+Cartier map. It can equally be checked by the two ordinary Koszul
+boundaries on the twist: the residue inclusion is
+\(w\mapsto w/(f_0f_1)\), and Frobenius gives the same function boundary
+on the target. Forgetting supports commutes with these maps.
+The full finite transpose and its normal corrections were verified
+in A31n; (A31r.11) does not select a different lift of its one-form
+component. Here all the source cochains on the twist are functions,
+and their relative Frobenius images are actually closed.
+
+\emph{4. Lifting the ordinary ambient class and its representatives.}
+The group \(H^4_{\mathrm{dR}}(\mathcal X/R)\) is finite free with base
+change. Choose an actual class \(b\) whose reduction is
+\([\phi_n]_{\mathrm{ord}}\). If \(\psi=0\), choose \(b=0\).
+This lifts an ordinary ambient cohomology class; it makes no
+supported lifting claim.
+
+The representative adjustment can be performed integrally. Choose
+a common affine Cech refinement for the ordinary de Rham complex and
+the Cech localization complex defining the finite support. Forgetting
+supports is a map of these complexes. Every ordinary form term on
+an affine intersection is \(R\)-flat and surjects onto its reduction.
+Choose a closed ordinary cocycle representing \(b\). Its reduction
+and a forgotten cocycle representing \(\phi_n\) differ by the total
+differential of an ordinary degree-three cochain over \(A_n\), since
+their cohomology classes agree. Lift that cochain term by term and
+subtract its actual differential. The result is an actual closed
+ambient representative agreeing with the forgotten supported
+representative modulo \(\pi^n\). The same procedure after restriction
+to \(\mathcal B\) realizes (A31r.11) at the cochain level, if desired.
+It uses ordinary cochains; any intermediate comparison homotopy
+need not have a uniform support pole bound. The retained supported
+representative is the already constructed bounded \(\zeta_n\).
+Its bound, and not a bound on an arbitrary ordinary homotopy, is what
+will be preserved below.
+
+\emph{5. Subtraction, division, and the exact preserved invariant.}
+In the actual finite supported complex set
+\[\xi_n^{\mathrm{rem}}
+                         =\xi_n-\zeta_n-Dv_n,
+\qquad(\text{A31r.12})\]
+with the total sign for which the function component of \(Dv_n\) is
+\(\delta v_n\). Its one-form component is still \(\eta_n\), because
+\(v_n\) and \(\zeta_n\) are closed functions. Its function component
+reduces to zero by (A31r.8), and the one-form component reduces to
+zero by hypothesis. All retained cochains satisfy the original
+bounds in every graph chart. The flat saturation in (A31r.6)
+therefore gives a bounded cocycle
+\[\xi'_{n-1}=\xi_n^{\mathrm{rem}}/\pi
+\qquad(\text{A31r.13})\]
+over \(A_{n-1}\). The cocycle equations follow by dividing the actual
+equations modulo \(\pi^n\); uniqueness in the flat local modules
+ensures all restrictions and changes of charts agree.
+
+Let \(b_B\) denote the image of \(\mathcal\kappa^*b\) in \(\Lambda_R\).
+After forgetting supports, (A31r.11)--(A31r.13) give
+\[(\beta-b_B)\bmod\pi^n
+                      =\pi[\xi'_{n-1}]_{\mathrm{ord}}.
+\qquad(\text{A31r.14})\]
+In particular \(\beta-b_B\in\pi\Lambda_R\). Put
+\(\beta'=(\beta-b_B)/\pi\in\Lambda_R\).
+Because \(\Lambda_R\) is free, multiplication by \(\pi\) is injective
+from \(\Lambda_R/\pi^{n-1}\) to \(\Lambda_R/\pi^n\).
+Equation (A31r.14) proves
+\[\beta'\bmod\pi^{n-1}
+                              =[\xi'_{n-1}]_{\mathrm{ord}}.
+\qquad(\text{A31r.15})\]
+This proves the maintained representative invariant without any
+flatness assumption on supported hypercohomology. It also excludes
+an untracked ordinary closed-class correction after division.
+
+The actual full class \(a'\) is exactly (A31r.4), its lower image is
+\(\beta'\), and (A31r.5) proves that all its primitive periods still
+vanish. If a literal integral ordinary lower representative is
+needed, choose a closed Cech cocycle representing \(\beta'\); equality
+(A31r.15) permits the same integral representative adjustment as in
+step 4. It represents the lower image of the actual rational full
+class, not a substituted supported class. The one-form component
+of (A31r.13) is exactly \(\eta_n/\pi\) at the new precision.
+All assertions follow.
+\end{proof}
+
+\begin{lemma}[Initialization by the actual canonical lower cochains]
+\label{lemma-corollary-3035b890}
+Suppose an actual canonical comparison of C44-A31-SA1 and A31i,
+after a specified scalar multiplication, represents a rational class
+\(a\) whose lower one-form and function cochains are integral and
+whose coefficient valuations tend to infinity with displacement
+weight. Suppose their reduction at the fixed precision \(n\) is the
+bounded actual supported cocycle required in Proposition A31r.
+Then the image of \(a\) in \(\Lambda_R\otimes K\) is integral and reduces
+to the forgotten class of that cocycle. In particular the proposition
+applies if its primitive periods vanish; integrality does not follow
+merely from that vanishing assumption.
+\end{lemma}
+
+
+\begin{proof}
+Use any integral test in the \emph{full} lattice
+\(F^3H^4_{\mathrm{dR}}(\mathcal B/R)\), with integral Cech/de Rham
+representatives. The local degree-two Gysin component contributes
+zero: its product with a form of degree at least three has degree
+at least five on a fourfold. The remaining period is the actual
+residue expression in the lower cochains, by the source comparison
+and the chain-level trace identity checked in A31i. Each term is
+integral. Its test jets are ordinary integral Taylor coefficients,
+and residue extraction and the Cech trace introduce no inverse
+factorial. The coefficient valuations tend to infinity, so these
+residue sums converge in \(R\). This establishes integral periods
+against every integral \(F^3\) test without imposing primitivity.
+The perfect pairing in step 1 of A31r implies integrality of the
+lower ordinary image. At any fixed precision only the finitely
+many retained terms contribute. Forgetting their supported
+representative is the reduction of the same actual ordinary class,
+because the integral lower trace calculation gives equal pairings
+with every reduced \(F^3\) test. Perfectness after base change
+identifies the two classes in \(\Lambda_R/\pi^n\).
+This proves the asserted initialization. No integrality of the
+full crystalline or degree-four de Rham class has been deduced.
+\end{proof}
+
+\begin{proposition}[C44-A31u: higher Cartier detection]
+\label{proposition-c44-a31u}
+Let \(k=\overline{\mathbf F}_p\), \(p>2\), let \(S\) be a smooth integral
+projective surface in an abelian sixfold \(X\), and let \(H\) be ample.
+For every sufficiently large \(t\), there is a nonempty open of smooth
+genuine axes \(B\subset X\) containing \(S\), cut out by two members of
+\(|H^t|\), with the following properties. Put
+\[I=I_{S/B},\quad N=N_{S/B},\quad
+ M_m^i=\mathcal Ext_B^2(\mathcal O_B/I^m,\Omega_B^i),\quad
+ \boldsymbol{\mathcal{M}}^i=\mathcal H_S^2(\Omega_B^i)=\bigcup_mM_m^i.
+\qquad(\text{A31u.1})\]
+Write \(\nu=[dx\wedge dy/(xy)]\) for the canonical fundamental
+fraction of \(S\), and let
+\[j:N\longrightarrow M_1^1,\qquad
+ (a,b)\longmapsto
+       [a\,dy/(xy)-b\,dx/(xy)]
+\qquad(\text{A31u.2})\]
+be the ordinary contraction. The formulas are independent of the
+choice of the two regular normal parameters and their local lifts.
+
+\begin{enumerate}
+\item
+  For every \(m\geq1\),
+  \[H^0(B,M_m^2)=k\nu.
+  \qquad(\text{A31u.3})\]
+  Consequently every coherent subsheaf of \(\boldsymbol{\mathcal{M}}^2\) whose sections
+  are locally exact supported two-forms has no global sections.
+\item
+  For every \(m\geq1\), the map
+  \(H^1(S,N)\to H^1(B,M_m^1)\) induced by \(j\) is injective.
+  For every \(m\geq2\), the map
+  \[H^1(S,N)\xrightarrow{\ d j\ }H^1(B,M_m^2)
+  \qquad(\text{A31u.4})\]
+  is also injective. The second map is interpreted after Frobenius
+  pushforward, so that it is a morphism of coherent modules on the
+  Frobenius twist; its assertion on cohomology is equivalently an
+  assertion about the underlying additive groups.
+\item
+  Use the supported Cartier isomorphism to define
+  \(\boldsymbol{\mathcal{Z}}_a^1\subset\boldsymbol{\mathcal{M}}^1\) and \(\boldsymbol{\mathcal{B}}_a^1\subset
+  \boldsymbol{\mathcal{Z}}_a^1\) recursively, with
+  \(\boldsymbol{\mathcal{Z}}_0^1=\boldsymbol{\mathcal{M}}^1\), \(\boldsymbol{\mathcal{B}}_0^1=0\),
+  \(\boldsymbol{\mathcal{Z}}_1^1=\ker d\), \(\boldsymbol{\mathcal{B}}_1^1=\operatorname{im}d\), and
+  \[C^{-1}(\boldsymbol{\mathcal{Z}}_{a-1}^1)=\boldsymbol{\mathcal{Z}}_a^1/\boldsymbol{\mathcal{B}}_1^1,
+   \qquad
+   C^{-1}(\boldsymbol{\mathcal{B}}_{a-1}^1)=\boldsymbol{\mathcal{B}}_a^1/\boldsymbol{\mathcal{B}}_1^1.
+  \qquad(\text{A31u.5})\]
+  The sheaves on the right of a Cartier map are on the corresponding
+  field twist. Fix \(M\geq2\) and set
+  \[\begin{split}
+   Q_M&=M_M^1/dM_{M-1}^0,\\
+   K_{0,M}&=Q_M,\qquad
+   K_{a,M}=(\boldsymbol{\mathcal{Z}}_a^1\cap M_M^1)/dM_{M-1}^0
+                      \quad(a\geq1).
+   \end{split}
+  \qquad(\text{A31u.6})\]
+  For every \(a\geq1\), the inclusion gives an injection
+  \[H^1(B,K_{a,M})\hookrightarrow H^1(B,Q_M).
+  \qquad(\text{A31u.7})\]
+  It is important that the denominator in (A31u.6) is the indicated
+  bounded exact-form sheaf; it is not silently replaced by the
+  intersection with all unbounded exact forms.
+\end{enumerate}
+
+These assertions hold on one open simultaneously for every finite
+\(m,M,a\). Suppose, in addition, that an actual bounded one-form edge
+\(\eta\) is represented in \(K_{a,M}\) and that its image in \(H^1(Q_M)\)
+is zero. If, on the \(a\)-th field twist, its representative satisfies
+\[d C^a\eta=\lambda\,d j(o),
+                    \qquad \lambda\in k^*,\quad
+                    o\in H^1(S^{(a)},N^{(a)}),
+\qquad(\text{A31u.8})\]
+as a cohomology identity in some finite supported two-form module,
+then \(o=0\). In (A31u.8) an identity of actual Cech cocycles suffices.
+The hypothesis that the bounded edge really lies in \(K_{a,M}\),
+and the stated identity after Cartier, must be verified for an
+application; they are not inferred merely from a pole estimate.
+\end{proposition}
+
+
+\begin{proof}
+\emph{1. One ample-conormal open and the pole filtration.}
+Apply the uniform twisted-vanishing and geometric construction of
+A31p with the finite collection
+\[\mathcal O_S,\quad\Omega_S^1,
+                         \quad\Omega_S^2.
+\qquad(\text{A31u.9})\]
+Thus \(N^*\otimes A^{-c}\) is ample for a fixed sufficiently large
+\(c\), and
+\[H^0(S,R(N)\otimes\Omega_S^i)=0\quad(i=0,1,2)
+\qquad(\text{A31u.10})\]
+for every positive-degree homogeneous polynomial representation
+\(R\) of \(\operatorname{GL}_2\). All field twists have the same
+vanishing. Only this fixed collection is used, regardless of
+the subsequent pole bound or number of Cartier operations.
+
+The regular-ideal pole filtration has exact associated quotients
+\[M_m^i/M_{m-1}^i
+   =\det N\otimes\Gamma^{m-1}N\otimes\Omega_B^i|_S,
+                 \qquad M_0^i=0.
+\qquad(\text{A31u.11})\]
+This follows by dualizing the homogeneous normal ideal quotients:
+the dual of \(\operatorname{Sym}^{m-1}N^*\) is the divided power
+\(\Gamma^{m-1}N\), including when \(p\) divides a factorial.
+The conormal filtration of \(\Omega_B^2|_S\) has factors
+\(\Lambda^jN^*\otimes\Omega_S^{2-j}\), for \(j=0,1,2\).
+The corresponding factors in (A31u.11) are
+\[\begin{array}{c|c|c}
+ j&\text{factor}&\text{polynomial degree in }N\\ \hline
+ 0&\det N\otimes\Gamma^{m-1}N\otimes\Omega_S^2&m+1\\
+ 1&N\otimes\Gamma^{m-1}N\otimes\Omega_S^1&m\\
+ 2&\Gamma^{m-1}N&m-1.
+ \end{array}
+\qquad(\text{A31u.12})\]
+Here \(\det N\otimes N^*=N\) is the canonical rank-two
+identification. The only degree-zero factor is \(m=1,j=2\).
+It is an actual submodule \(\mathcal O_S\nu\subset M_1^2\),
+coming from \(\Lambda^2N^*\subset\Omega_B^2|_S\); it is not
+merely a factor in an abstract associated graded object.
+Every remaining factor has no global sections by (A31u.10).
+The finite filtration therefore proves
+\(H^0(M_m^2)=H^0(\mathcal O_S\nu)=k\nu\) for every \(m\).
+
+The supported Cartier operator sends \(\nu\) to the nonzero
+fundamental fraction on the twist. Thus no nonzero multiple of
+\(\nu\) is locally exact. A global section of a coherent locally
+exact two-form subsheaf lies in some finite \(M_m^2\), because its
+support is quasi-compact. By (A31u.3) it is a multiple of \(\nu\),
+and hence is zero. This proves the last assertion in part 1.
+
+\emph{2. The ordinary and differentiated normal contractions.}
+The conormal submodule of \(M_1^1=\det N\otimes\Omega_B^1|_S\)
+is exactly the image \(jN=\det N\otimes N^*\). Its quotient is
+\(\det N\otimes\Omega_S^1\). All higher pole factors for
+one-forms have positive polynomial degree. Consequently
+\[H^0(M_m^1/jN)=0
+\qquad(\text{A31u.13})\]
+by (A31u.10), which proves the first injection in part 2.
+
+For the differentiated assertion one must check the actual
+leading-pole cancellation. In normal coordinates, with local
+lifts of \(a,b\), differentiation of (A31u.2) gives
+\[d j(a,b)=
+ \left[\frac{da\wedge dy-db\wedge dx}{xy}
+       -\frac{a\,dx\wedge dy}{x^2y}
+       -\frac{b\,dx\wedge dy}{xy^2}\right].
+\qquad(\text{A31u.14})\]
+Changing a lift by a member of \(I\) does not change the original
+one-form in local cohomology, and therefore does not change its
+differential. Modulo \(M_1^2\), the last two fractions give
+minus the identity onto the conormal two-form submodule
+\[N=\det N\otimes N\otimes\Lambda^2N^*
+                           \subset M_2^2/M_1^2.
+\qquad(\text{A31u.15})\]
+The terms involving \(da,db\) have pole at most two after normal
+representatives are chosen, and (A31u.15) is intrinsic under a
+change of normal frame.
+
+Let \(J\) be the inverse image of the submodule (A31u.15) in
+\(M_2^2\). The exact sequence
+\[0\longrightarrow M_1^2
+                         \longrightarrow J
+                         \longrightarrow N\longrightarrow0
+\qquad(\text{A31u.16})\]
+splits as coherent modules after Frobenius pushforward: the
+section is \(-d j\), and its composition with the last arrow is
+the identity. Frobenius pushforward makes \(d j\) linear,
+since \(d(f^p\omega)=f^p d\omega\).
+This is an actual splitting of (A31u.16), not an inference from
+equal ranks in its associated graded.
+It follows that \(F_*M_2^2/dj(F_*N)\) has a filtration beginning
+with \(F_*M_1^2\), followed by the quotient of
+\(F_*(M_2^2/M_1^2)\) by the indicated \(F_*N\) submodule.
+All factors of that quotient have positive polynomial degree.
+The same holds for the additional factors at every \(m>2\).
+Within \(F_*M_1^2\) the sole degree-zero part remains \(F_*\mathcal
+O_S\nu\). Therefore
+\[H^0\bigl(F_*M_m^2/dj(F_*N)\bigr)=k\nu,
+\qquad(\text{A31u.17})\]
+and every one of these sections lifts to the global fraction
+\(\nu\) in \(F_*M_m^2\). The long exact cohomology sequence now
+gives the injection (A31u.4).
+
+\emph{3. Supported Cartier and finite bounds.}
+The ordinary Cartier isomorphism is natural under localization.
+For the regular two-generator support ideal, local cohomology
+of every locally free de Rham or Cartier-cohomology sheaf is
+concentrated in degree two. The two spectral sequences for
+the support Cech complex and the de Rham complex therefore
+give the supported Cartier isomorphism
+\[\mathcal H^i(\boldsymbol{\mathcal{M}}^\bullet)
+                  \simeq\boldsymbol{\mathcal{M}}^i_{B^{(1)}}.
+\qquad(\text{A31u.18})\]
+Iterating its cycles-and-boundaries definition gives (A31u.5)
+and \(C^a:\boldsymbol{\mathcal{Z}}_a^1/\boldsymbol{\mathcal{B}}_a^1\simeq
+\boldsymbol{\mathcal{M}}^1_{B^{(a)}}\). This is the supported version of
+the higher Cartier filtration; it does not identify
+\(\boldsymbol{\mathcal{Z}}_a^1/\boldsymbol{\mathcal{B}}_1^1\) with the final target.
+
+Cartier does not increase the finite normal pole bound.
+For example a surviving normal term
+\(x^{-i}y^{-j}dx\) has \(i\equiv1\pmod p\) and \(j\equiv0\pmod p\),
+and is sent to a term with denominator total
+\((i+j-1)/p+1\leq i+j\).
+A surviving tangent term has both normal exponents divisible
+by \(p\), and their total is divided by \(p\).
+These formulas are checked on the usual etale-coordinate
+de Rham decomposition and commute with passage to local
+cohomology. Differentiation raises total normal pole by at
+most one. Thus every image used below is contained in a
+finite supported two-form module, for example in \(M_{M+1}^2\)
+on the appropriate twist. No unbounded inverse is used.
+
+For \(a=1\), the quotient \(K_{0,M}/K_{1,M}\) is the image of
+\(d:M_M^1\to\boldsymbol{\mathcal{M}}^2\).
+For \(a>1\), the quotient \(K_{a-1,M}/K_{a,M}\) is the image of
+\[d C^{a-1}:K_{a-1,M}
+                          \longrightarrow\boldsymbol{\mathcal{M}}^2_{B^{(a-1)}}.
+\qquad(\text{A31u.19})\]
+This map is defined because the previous Cartier iterates are
+closed, and it kills the bounded exact denominator in
+(A31u.6). Its kernel is exactly \(K_{a,M}\) by definition.
+Each image consists of locally exact supported two-forms,
+so part 1, on the field twist, gives
+\[H^0(K_{a-1,M}/K_{a,M})=0.
+\qquad(\text{A31u.20})\]
+The long exact sequences give injections
+\(H^1(K_{a,M})\hookrightarrow H^1(K_{a-1,M})\).
+Their composite is (A31u.7).
+
+Finally a class satisfying the hypotheses of (A31u.8) is zero
+already in \(H^1(K_{a,M})\). Applying the defined sheaf map
+\(dC^a\) makes its image zero in supported two-form cohomology.
+The injection (A31u.4), on the \(a\)-th field twist, implies
+\(\lambda o=0\), hence \(o=0\). This completes the proof.
+\end{proof}
+
+\begin{lemma}[The finite-pole quotients need not inject]
+\label{lemma-lemma-c386b250}
+Even locally in smooth coordinates the maps
+\(Q_M\to Q_{M+1}\) need not be injective.
+\end{lemma}
+
+
+\begin{proof}
+Take etale tangent and normal coordinates \(t,z,x,y\), with
+\(S=(x,y)\), and put \(M=2p-1\).
+The function
+\[\theta=\frac{t}{x^py^p}\]
+has total pole \(2p\), one beyond the old function bound.
+Its differential is
+\[d\theta=\frac{dt}{x^py^p}.
+\qquad(\text{A31v.12})\]
+This lies in the old one-form bound \(M_M^1\).
+It is not the derivative of a function of total pole at most
+\(2p-1\): a tangent derivative preserves normal pole, and a
+normal derivative has a \(dx\) or \(dy\) component.
+In the negative-normal-monomial basis there can therefore be
+no \(dt\,x^{-p}y^{-p}\) term from such a function.
+Its class in \(Q_{2p-1}\) is nonzero.
+The same class is zero in \(Q_{2p}\), where \(\theta\) is allowed.
+This is a sheaf-level counterexample; it does not assert that
+every such local class gives a nonzero global \(H^1\) class.
+\end{proof}
+
+\begin{proposition}[A sufficient finite test for colimit edges]
+\label{proposition-proposition-17982a1f}
+Suppose now \(S\subset B\subset X\) is an axis as in A31n,
+and its conormal is ample.
+Let \(P_B\) denote its finite-dimensional primitive \(F^3\)
+test space.
+Let
+\[\Pi_M:\mathbb H^2(C_M)\longrightarrow P_B^*
+\qquad(\text{A31v.13})\]
+be the period map, and define
+\[W_M=\operatorname{im}\left(
+        H^2(Z_M)\to\mathbb H^2(C_M)\xrightarrow{\Pi_M}P_B^*
+                         \right).
+\qquad(\text{A31v.14})\]
+There is a finite integer \(M_0=M_0(B,S)\) such that
+\[W_M=W_\infty\quad(M\geq M_0),\qquad
+ H^1(Q_{M_0})\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  \mathcal E_B.
+\qquad(\text{A31v.15})\]
+If the annihilator conclusion of A31n holds for this fixed
+axis at this finite bound \(M_0\), then the induced colimit
+map
+\[\overline\Pi_\infty:
+                  \mathcal E_B\longrightarrow P_B^*/W_\infty
+\qquad(\text{A31v.16})\]
+is injective.
+
+If in addition the A31p injection of the ordinary and first
+Cartier normal summands holds for every finite \(M\geq p\), these
+summands inject into \(\mathcal E_B\).
+Under the stated finite-testing hypothesis, any finite
+supported class whose edge is a nonzero vector in one of
+these summands has a nonzero primitive period.
+\end{proposition}
+
+
+\begin{proof}
+The \(W_M\) form an increasing family of subspaces of the
+fixed finite-dimensional vector space \(P_B^*\); hence they
+eventually stabilize.
+By (A31v.3), choose finitely many representatives of a basis
+of \(\mathcal E_B\) in finite groups \(H^1(Q_M)\).
+A single larger \(M_0\geq p\) contains all of them and is past the
+stabilization index of \(W_M\).
+This proves (A31v.15) without assuming injectivity of any
+finite-pole transition map.
+
+All \(Z_M\), and their filtered union \(Z_\infty\), have
+cohomology in degrees at most two: the finite sheaves are
+supported on a surface and cohomology commutes with the
+filtered union.
+The truncation triangle for \(C_\infty\) thus gives the
+right-exact sequence
+\[H^2(Z_\infty)\longrightarrow\mathbb H^2(C_\infty)
+                       \longrightarrow\mathcal E_B\longrightarrow0.
+\qquad(\text{A31v.17})\]
+Period maps commute with the filtered union.
+Quotienting their target by \(W_\infty\) makes (A31v.16)
+well-defined.
+
+Let \(v\in\mathcal E_B\) have zero image in (A31v.16).
+Choose \(v_0\in H^1(Q_{M_0})\) mapping to \(v\).
+Since \(H^3(Z_{M_0})=0\), choose a lift
+\(\gamma_0\in\mathbb H^2(C_{M_0})\).
+Its period lies in \(W_\infty=W_{M_0}\).
+Subtract the image of a class of \(H^2(Z_{M_0})\) with
+that period.
+The resulting class has zero primitive periods at the same
+finite bound \(M_0\).
+The A31n annihilator assertion at that bound says that its
+edge in \(H^1(Q_{M_0})\) is zero.
+Subtracting a closed class did not change the edge, so
+\(v_0=0\), and hence \(v=0\).
+
+For the last assertion, A31p injects the original normal
+summands into every \(H^1(Q_M)\), compatibly with all transition
+maps. A nonzero vector cannot become zero in the filtered
+colimit, since that would mean that it was already zero at
+some finite stage.
+Injectivity of (A31v.16) then makes its period nonzero modulo
+\(W_\infty\), and in particular nonzero in \(P_B^*\).
+This argument concerns the original summands, not every
+possible nonzero edge at an arbitrary finite pole bound.
+\end{proof}
+
+\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
+\label{section-inertia-characters-frobenius-ranks-good--4}
+
+\begin{theorem}
+\label{theorem-thm-de-curves}
+Let \(C\) be a reduced affine complex curve with locally planar singularities. For its ordinary Kähler de Rham complex,
+\[\dim_{\mathbb C}H^1(\Omega_C^\bullet)
+       =b_1(C^{\mathrm{an}})+\sum_{x\in C_{\mathrm{sing}}}(\mu_x-\tau_x),
+ \qquad H^i(\Omega_C^\bullet)=0\quad(i\geq2).\]
+\(H^0\) is the space of locally constant functions, of dimension the number of connected components.
+\end{theorem}
+
+
+\begin{proof}
+Bonnet's [Bonnet2006, Theorem~1.2] gives
+\[\dim\bigl(\Gamma(C,\Omega_C^1)/d\Gamma(C,\mathcal O_C)\bigr)
+       =b_1(C^{\mathrm{an}})+\sum_x\mu_x\]
+for locally complete-intersection curve singularities; his local invariant is the usual Milnor number in this case. This local identification also follows from [DimcaGreuel2018, Theorem~2.2(1)].
+
+At a singular point with completed local equation \(f(x,y)=0\), one has
+\[\widehat{\Omega_C^2}_x\cong
+ \frac{\mathbb C[[x,y]]}{(f,f_x,f_y)}\,dx\wedge dy,\]
+so its length is \(\tau_x\). The coherent module \(\Omega_C^2\) is supported at the finitely many singular points, and \(\Omega_C^3=0\).
+
+We verify global surjectivity of \(d:\Gamma\Omega_C^1\to\Gamma\Omega_C^2\); surjectivity as a map of sheaves alone would not suffice, since \(d\) is not \(\mathcal O_C\)-linear. At every completed local singularity, a two-form represented by \(h\,dx\wedge dy\) has a formal primitive \((\int h\,dx)\,dy\), since the characteristic is zero. Choose \(N_x\) with \(\mathfrak m_x^{N_x}\Omega_{C,x}^2=0\). Chinese remainder for the finite module \(\Gamma(C,\Omega_C^1)\) allows simultaneous interpolation of the formal primitives modulo \(\mathfrak m_x^{N_x+1}\Omega_{C,x}^1\). An error in that power differentiates into \(\mathfrak m_x^{N_x}\Omega_{C,x}^2=0\). Thus the interpolated global one-form has exactly the prescribed differential at every singularity, hence globally. It follows that
+\[0\to H^1(\Omega_C^\bullet)\to
+ \Gamma\Omega_C^1/d\Gamma\mathcal O_C\xrightarrow{d}\Gamma\Omega_C^2\to0\]
+is exact and \(H^2=0\). Taking dimensions subtracts \(\sum\tau_x\) and gives the formula.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-de-lt}
+\emph{In its source, before it:} Throughout this subsection \(\Omega^\vee=\Hom_{\mathbb Z_p}(\Omega,\mathbb Z_p)\), with its induced \(A\)-module structure; it is not the \(A\)-linear dual.
+
+With the normalization of the crystalline comparison in the question,
+\[\alpha(A)=0\]
+for every \(A\). Nevertheless the integral de Rham Dieudonné lattice of the Lubin--Tate group need not equal the scalar extension of the special-fibre Dieudonné lattice. A counterexample, for every prime \(p\), is
+\[A=\mathbb Z_p[\pi],\qquad \pi^{p+1}=p.\]
+\end{proposition}
+
+
+\begin{proof}
+We give the integral calculation, including the convention change. By [Lau2014, Corollary~6.7], with the hypotheses verified by his Remark~6.3, Breuil windows over \(\mathfrak S\to A\) classify \(p\)-divisible groups, including when \(p=2\). Take the rank-one \(\Lambda\)-module \(Q=\Lambda\) and the window map
+\[\phi:Q\longrightarrow Q^{(\sigma)},\qquad
+ b=e_0(\pi-u)+(1-e_0).\]
+Here \(\pi\) in the first factor is the acting uniformizer. The quotient is \(A\), via \(u\mapsto\pi\) and the identity component, and \(E(u)\) kills it. Thus this is a Breuil window. Its associated group is a one-dimensional formal \(A\)-module of \(A\)-height one, with the specified action on its tangent space. Its special contravariant Frobenius, after one complete cycle of the \(f\) residue embeddings, is multiplication by \(\pi\). This is the special Lubin--Tate normalization on the sheet, independently of where the distinguished factor occurs after the covariant Frobenius twist. A choice of special-fibre identification fixes the lift comparison. Equivalently, uniqueness can be checked in the window description: the tangent quotient forces the ideal of \(\phi\) to be \((b)\), and a factor which is a unit and reduces to \(1\) at \(u=0\) is removed by the convergent \(\sigma\)-iteration. The special-fibre normalization fixes the remaining constant unit.
+
+Lau uses the covariant Dieudonné crystal. His Proposition~7.1 identifies its integral value on the divided-power envelope of \(E\) with the scalar extension of \(P=Q^{(\sigma)}\), its Hodge submodule with \(\phi(Q)\), and its Frobenius with
+\[F_P(x)=\sigma(E/b)\,\sigma(x).\]
+In particular its value at \(u=\pi\) is the actual integral de Rham lattice, and its tangent quotient is \(P/bQ\). At \(u=0\) its Frobenius is \(\sigma(p/b(0))\). Dualizing gives the contravariant convention of the question: one component has Frobenius factor \(\pi\), and the other components have factor \(1\), with the cyclic semilinear permutation and the twist in \(Q^{(\sigma)}\) understood. The coordinate-independent statements needed here are that the identity component is the tangent quotient and that the full-cycle contravariant Frobenius is \(\pi\). The scalar factor \(\sigma(E)/p\) must be kept in this convention change; omitting it changes the displayed comparison, though not the lattice conclusions below.
+
+The normalized Frobenius-equivariant comparison from the constant special-fibre isocrystal to \(P\) is multiplication by
+\[c(u)=\frac{h(u)}{g(u)},\qquad
+ h(u)=\prod_{n\geq1}\frac{\sigma^n E(u)}p,
+ \qquad
+ g(u)=\prod_{n\geq1}\sigma^n\left(\frac{b(u)}{b(0)}\right).\]
+Indeed \(c(0)=1\) and
+\[c(u)=\frac{\sigma(E)/p}{\sigma(b/b(0))}\,\sigma(c(u)),\]
+which is precisely Frobenius equivariance. Iteration proves uniqueness. The products converge on every closed disc of radius less than \(1\), after a finite extension containing the coefficients; the exponents \(p^n\) give convergence even after division by the fixed uniformizer. In particular they can be evaluated at the base uniformizer. The crystalline comparison is the normalized Frobenius-equivariant comparison, so this computation determines it. One may also check horizontality: the difference from the crystalline connection satisfies the homogeneous Frobenius equation on differentials, whose iterates tend to zero because \(d\sigma^n(u)=p^n u^{p^n-1}du\).
+
+Each factor \(\sigma^nE(\pi)/p\) is a unit of the base ring \(A\). To see this, the constant coefficient is \(1\); every nonleading nonconstant coefficient of \(E\) is divisible by \(p\), and the valuation of the leading term after division by \(p\) is \(e(p^n-1)>0\). Consequently \(h(\pi)\in A^\times\).
+
+On the component of the tangent quotient, only the integers \(n\) divisible by \(f\) contribute to \(g\). Its image under the multiplication map \(R\to A\) is therefore
+\[\prod_{m\geq1}(1-\pi^{q^m-1})\in A^\times.\]
+The inverse image of the actual lattice \(P|_{u=\pi}=R\) in the constant covariant isocrystal is \(c(\pi)^{-1}R\). Its tangent quotient differs from the quotient of the constant lattice by the preceding unit and the unit \(h(\pi)^{-1}\). Thus the two tangent lattices are equal. To compare with the notation of 8:48--50, choose an \(A\)-basis of the special covariant line \(\Omega^\vee\), thereby identifying it with the rank-one covariant module used above. Its contravariant dual is then \(\Omega\); if the chosen covariant line is \(A\), the contravariant line is \(A^\vee=\mathfrak D^{-1}\), not canonically \(A\). Replacing this basis tensors both comparison lattices and both tangent quotients by the same invertible \(A\)-line. The computed unit ratio is unchanged, so it proves \(t_G=\Omega^\vee\) and \(\alpha=0\) for the specified special lattice, without discarding the inverse different.
+
+For the full-lattice assertion take \(f=1\) and \(\pi^{p+1}=p\). In this case
+\[g(\pi)=\prod_{n\geq1}
+       \left(1-\frac{\pi_{\rm base}^{p^n}}{\pi_{\rm act}}\right)
+        \in R[1/p]^\times.\]
+The factors with \(n\geq2\) are units of \(R\): writing
+\(\pi_{\rm act}^{-1}=\pi_{\rm act}^{p}/p\), their nonconstant terms are integral and topologically nilpotent because \(p^n\geq p^2>p+1\). The first factor is not in \(R\). Otherwise \(\pi_{\rm base}^{p}\) would belong to \(\pi_{\rm act}R\), whereas
+\[R/\pi_{\rm act}R\cong\mathbb F_p[\pi_{\rm base}]/(\pi_{\rm base}^{p+1})\]
+and the image of \(\pi_{\rm base}^{p}\) is nonzero. Hence \(g(\pi)\notin R\), while all the remaining factors and \(h(\pi)\) are units of \(R\). It follows that \(c(\pi)^{-1}R\ne R\). Dualizing preserves inequality of the two full lattices, proving the assertion for the contravariant crystal \(D^*(G)\) as well.
+\end{proof}
+
+\begin{lemma}[Norm factorization and the actual ordinary differential]
+\label{lemma-lem-de-a3-positive-norm-pencil-candidate}
+With the same general pair, the norm of the \(\alpha_2\)-quotient
+\(\nu:C\to T\) gives a section
+\[\sigma\in H^0(D,R_sP)\]
+which is a nonzerodivisor on \(D\). If \(S_i\in H^0(T,L)\) is the
+Frobenius-twisted section corresponding to \(s_i\), then
+\[S_i|_D=\sigma a_i.             \qquad(\text{DE-TP2})\]
+There is a canonical isomorphism
+\[\frac{H^0(T,L)}{\langle S_0,S_1\rangle}
+ \simeq
+ \frac{H^0(D,\omega_DP)}{\sigma\langle a_0,a_1\rangle}.
+                                                        \qquad(\text{DE-TP3})\]
+The fixed trivialization of \(P^2\) also defines a nonzero invariant
+differential \(\eta_P\in H^0(T,\Omega_T^1)\) with
+\(C(\eta_P)=\eta_P\). Wherever \(a_0a_1\) is invertible on \(D\),
+\[d\log(a_1/a_0)=\eta_P|_D.         \qquad(\text{DE-TP4})\]
+This identity does not assert that its right side is nonzero on \(D\).
+\end{lemma}
+
+
+\begin{proof}
+Locally the finite flat \(\alpha_2\)-algebra is
+\(\mathcal O_T[z]/(z^2-h)\). In a trivialization of \(J\), its norm is
+\[n(a+bz)=a^2+h b^2.\]
+Determinants of the transition matrices identify its target with
+\(\det\nu_*J=L\); the determinant of \(\nu_*\mathcal O_C\) is trivial,
+as the torsor algebra is an extension of \(\mathcal O_T\) by itself.
+Thus this construction gives the intrinsic quadratic norm
+\(n:E_0\to L\). For \(E_1=E_0P\), the same norm is multiplied by the
+local unit \(u\) specifying \(P^2=\mathcal O_T\). This is precisely the
+descent of the square of the original section through relative
+Frobenius, so \(n(s_i)=S_i\).
+
+The restriction of the norm to the line \(R_0\) is a homomorphism
+\(A=R_0^2\to L|_D\). It is therefore a section of
+\(L|_D\otimes A^{-1}=R_sP\), using \(\omega_D=(LP)|_D\).
+This is \(\sigma\), and homogeneity gives (DE-TP2). For a general
+pair, the divisors of the sections of \(J\) and \(JQ\) on \(C\) have no
+common component: both line bundles are globally generated, and
+one may choose the second section to avoid the finitely many
+components of the first. Their norm divisors on \(T\) likewise have
+no common component, since \(\nu\) is a homeomorphism on underlying
+spaces. If \(\sigma\) belonged to a minimal prime of \(D\), (DE-TP2)
+would put both norm sections in the corresponding prime. This is
+impossible. The Cartier divisor \(D\) is Cohen--Macaulay and has no
+embedded associated primes, so \(\sigma\) is a nonzerodivisor.
+
+The restriction sequence is
+\[0\longrightarrow P\longrightarrow L
+                    \longrightarrow L|_D\longrightarrow0.\]
+Acyclicity of \(P\) identifies \(H^0(T,L)\) with \(H^0(D,L|_D)\).
+As \(L|_D=\omega_DP\), equation (DE-TP2) gives (DE-TP3).
+
+Finally, write \(e^2\mapsto u\) in any local frame of \(P\).
+On overlaps \(u\) changes by the square of a transition unit,
+so \(d\log u\) glues to a global differential \(\eta_P\).
+The usual Cartier identity gives \(C(d\log u)=d\log u\).
+If this differential were zero, the Cartier kernel calculation
+on the smooth perfect-base surface would make every \(u\) locally
+a square. The uniquely determined square roots then normalize
+all transition functions to one, trivializing \(P\), a contradiction.
+Every global differential on an abelian variety is invariant.
+In the determinant chart the pencil ratio is exactly \(u f^2\),
+so its logarithmic differential is \(d\log u\). This proves
+(DE-TP4), with no assumption that \(u\) itself has a local square root.
+\end{proof}
+
+\section{A counterexample and a dimension formula for Grothendieck's strong transcendence conjecture}
+\label{section-a-counterexample-and-a-dimension-formula-5}
+
+\begin{proposition}
+\label{proposition-prop-cm-horizontal-jets}
+In the Legendre family with unshifted basis \(\omega=dx/y\), \(\eta=x\,dx/y\), the Gauss--Manin matrix, whose columns give the derivatives of the basis, is
+\[C(t)=\begin{pmatrix}A&A\\B&-A\end{pmatrix},\qquad
+ A=\frac1{2(1-t)},\quad B=-\frac1{2t(1-t)}.\]
+At \(t=1/2\), the antiholomorphic class is \(\eta-\omega/2\). Put \(s=t-1/2\). Its horizontal extension \(F(s)\omega+G(s)\eta\) is
+\[G(s)=\sum_{m\ge0}\frac{\prod_{j=0}^{m-1}(4j+1)^2}{(2m)!}s^{2m},\qquad
+ F(s)=\left(\frac12-2s^2\right)G'(s)-\left(\frac12+s\right)G(s).\]
+For every prime \(p\equiv3\pmod4\), the coefficient of \(s^{p+1}\) in \(G\) has valuation \(-1\) at \(p\). Thus this algebraic CM initial vector has horizontal coefficients with infinitely many denominator primes; it also fails \(\omega(p)\)-integrality, meaning integrality of the first \(\omega(p)\) coefficients with \(\omega(p)/p\to\infty\).
+\end{proposition}
+
+
+\begin{proof}
+Put \(P=4x(x-1)(x-t)\). Differentiating at fixed \(x\) gives
+\(\partial_t\omega=\omega/(2(x-t))\) and
+\(\partial_t\eta=\omega/2+t\partial_t\omega\).
+The following two identities of rational differentials give an explicit reduction modulo exact forms:
+\[\begin{split}
+ \partial_t\omega-(A+Bx)\omega
+       &=d_x\left(\frac{x(x-1)}{t(1-t)y}\right),\\
+ \partial_t\eta-A(1-x)\omega
+       &=d_x\left(\frac{x(x-1)}{(1-t)y}\right).
+ \end{split}\]
+They follow by differentiating \(y^2=P\). This proves the matrix with its signs. At \(t=1/2\), the translation \(x=X+1/2\) gives \(y^2=4X^3-X\). Proposition~[prop:h-zero] gives \(h=0\) in this short basis, so the antiholomorphic class is \(X\,dX/y=\eta-\omega/2\).
+
+Horizontality is \((F,G)'=-C(F,G)\). Its second equation gives the asserted expression for \(F\). Substitution in the first gives
+\[(1-4s^2)G''-8sG'-G=0,\qquad G(0)=1,\quad G'(0)=0.\]
+The coefficient recurrence is
+\[[s^{2m+2}]G=\frac{(4m+1)^2}{(2m+2)(2m+1)}[s^{2m}]G,\]
+which proves the series. For \(m=(p+1)/2\), its numerator factors \(4j+1\) lie strictly below \(2p\) and none equals \(p\), because \(p\equiv3\pmod4\). The denominator \((p+1)!\) has valuation one. Hence the claimed coefficient has valuation \(-1\). There are infinitely many primes congruent to three modulo four: a prime factor congruent to three modulo four of four times any proposed finite product minus one is new. Finally \(p+1\le\omega(p)\) for all sufficiently large \(p\), so the same coefficients contradict \(\omega(p)\)-integrality.
+\end{proof}
+
+\section{Grothendieck's Frobenius-stable Lefschetz formula for every smooth ample divisor, after Ogus}
+\label{section-grothendieck-s-frobenius-stable-lefschet-6}
+
+\begin{lemma}
+\label{lemma-lem-edge}
+For every smooth proper \(k\)-scheme \(Z\), the natural edge map induces an isomorphism
+\[H^j_{\mathrm{dR}}(Z/k)_{\mathrm{s}}\xrightarrow{\sim}H^j(Z,\mathcal O_Z)_{\mathrm{s}}.\]
+The isomorphisms are natural for pullbacks and also apply to the cohomology of the cones of such pullbacks.
+\end{lemma}
+
+
+\begin{proof}
+As complexes of abelian sheaves, there are maps
+\[a:\Omega^\bullet_{Z/k}\longrightarrow\mathcal O_Z[0],
+ \qquad b:\mathcal O_Z[0]\longrightarrow\Omega^\bullet_{Z/k},
+ \quad f\longmapsto f^p.\]
+The first is the projection in degree zero and the second is semilinear. The second is a chain map because \(d(f^p)=0\). Absolute Frobenius acts as \(ba\) on the de Rham complex and as \(ab\) on functions. On stable cohomology the inverse of \(a\) is \(bF^{-1}\). Indeed these identities give both compositions equal to the identity, with the appropriate scalar twists. Both maps commute with restriction. They therefore give maps on the two restriction cones with the same two composition identities. Applying the identical argument proves the cone assertion. No degeneration of the Hodge-to-de Rham spectral sequence is used.
+\end{proof}
+
+\section{Grothendieck's Hasse and ordinary determinant duality}
+\label{section-grothendieck-s-hasse-and-ordinary-determ-7}
+
+\noindent
+Results library, Chapter 288. This chapter compares the Hasse invariants of dual abelian schemes and constructs a polarization-independent integral determinant isomorphism on their ordinary étale Tate lattices. Theorem 288.1 includes nonreduced characteristic-p bases, and theorem 288.2 determines the biduality and product signs, including p=2 and polarizations of p-divisible degree. Its trace calculation uses the source-cited work of Ogus (1979), with formal deformation, canonical-lift and Hasse-duality inputs cited by source keys whose full bibliographic years are not supplied. It complements the crystalline and polarization calculations of chapters 263 and 287 and lies alongside the Stacks chapters Crystalline Cohomology, de Rham Cohomology and Commutative Algebra. The proposed Stacks tag 00DP supplies an exterior-algebra presentation, not the explicit determinant identity of 288.10.
+
+\begin{lemma}[Mixed Chern class and its sign]
+\label{lemma-lem-chern}
+Let \(A/S\) be an abelian scheme of relative dimension \(g\) in characteristic \(p\), with dual \(A^*\) under positive Poincaré biduality. Put \(W_A=e^*\Omega^1_{A/S}\) and use the Hodge exact sequence \(0\to W_A\to H^1_{\mathrm{dR}}(A/S)\to W_{A^*}^{\vee}\to0\), with the Hodge factors ordered first. The top cup-product trace defines \(\beta_A:\det W_A\xrightarrow{\sim}\det W_{A^*}\). Write \(\sigma_A\in(\det W_A)^{\otimes(p-1)}\) for the determinant Hasse section of Verschiebung. When \(A\) is ordinary, let \(L_A=T_p(A)_{\mathrm{et}}\) be its rank-\(g\) étale Tate local system. For a polarization \(\lambda:A\to A^*\) put \(\delta_\lambda=\sqrt{\deg\lambda}>0\) and \(\alpha_{A,\lambda}=\delta_\lambda^{-1}\det T_p(\lambda)_{\mathrm{et}}\) on rational determinant lines. The ordinary \(d\log\) identifications are \(W_A\simeq L_{A^*}\otimes\mathcal O_S\) and \(W_{A^*}\simeq L_A\otimes\mathcal O_S\), and a bar denotes reduction modulo \(p\). At an algebraically closed ordinary point, use the canonical lift over \(W(k)\), with fraction field \(K\). Choose compatible étale Tate bases and their \(d\log\) Hodge bases \(w_1,\ldots,w_g\) and unit-root quotient bases \(q_1,\ldots,q_g\), in the order \((w_1,\ldots,w_g,q_1,\ldots,q_g)\). Let \(B\) be the matrix of \(T_p(\lambda)_{\mathrm{et}}\) in these bases. Let \(L\) induce \(\lambda\) on the canonical lift, locally if necessary. In the rational de Rham exterior algebra one has
+\begin{equation}
+ c_1(L)=-\sum_{i,j}B_{ij}w_i\wedge q_j,
+\end{equation}
+up to transposing \(B\) if the opposite row convention is chosen. In particular the determinant of its mixed coefficient matrix is \((-1)^g\det B\).
+\end{lemma}
+
+
+\begin{proof}
+We first identify the coherent Hodge component. Choose a cover trivializing \(L\), with transition cocycle \(g_{ab}\). For a tangent vector \(v\), translation by an infinitesimal point changes this cocycle by
+\[g_{ab}\longmapsto g_{ab}\bigl(1+\varepsilon\,\iota_v(d\log g_{ab})\bigr).\]
+Consequently the differential of \(x\mapsto t_x^*L\otimes L^{-1}\) is represented in \(H^1(\mathcal O_A)\) by \(\iota_v(d\log g_{ab})\). Thus the tensor in
+\[H^1(\Omega^1_{A/W})=W_A\otimes H^1(\mathcal O_A)\]
+representing the Hodge component of \(c_1(L)\) is exactly the tensor of \(d\lambda\). By the functoriality in [eq:pair-functor], its coefficient matrix in the chosen bases is \(B\), or its transpose. There is no sign in this coherent tensor calculation.
+
+The sign appears when this tensor is expressed as a cup product of degree-one de Rham classes. In the \v{C}ech--de Rham total complex we use
+\[D=\delta+(-1)^q d\]
+on \v{C}ech degree \(q\). The product of bidegrees \((a,q)\) and \((a',q')\), with \(a\) the form degree, has the factor \((-1)^{a q'}\). A global one-form has bidegree \((1,0)\) and a \v{C}ech class in \(H^1(\mathcal O_A)\) has bidegree \((0,1)\). Their de Rham product is therefore minus their coherent \v{C}ech product. This gives the minus sign in [eq:chern] for the mixed component.
+
+There are no other components over \(K=\operatorname{Frac}W\). The crystalline first Chern class has Frobenius slope one, since Frobenius pulls a line bundle back to its \(p\)th tensor power. In the canonical splitting, \(\bigwedge^2W_A\) has slope two and \(\bigwedge^2\) of the unit-root summand has slope zero. A slope-one class has zero projection to these two summands. The mixed tensor already computed is therefore the entire class. The needed polarization and its line bundle can be chosen on the canonical lift by [DworkOgus, Theorem~1.4 and following paragraph, p.~115]; making a local choice of the line does not affect its Chern class or the determinant identity.
+\end{proof}
+
+\begin{lemma}[Divided exterior power determinant sign]
+\label{lemma-lem-wedge}
+Let \(A/S\) be an abelian scheme of relative dimension \(g\) in characteristic \(p\), with dual \(A^*\) under positive Poincaré biduality. Put \(W_A=e^*\Omega^1_{A/S}\) and use the Hodge exact sequence \(0\to W_A\to H^1_{\mathrm{dR}}(A/S)\to W_{A^*}^{\vee}\to0\), with the Hodge factors ordered first. The top cup-product trace defines \(\beta_A:\det W_A\xrightarrow{\sim}\det W_{A^*}\). Write \(\sigma_A\in(\det W_A)^{\otimes(p-1)}\) for the determinant Hasse section of Verschiebung. When \(A\) is ordinary, let \(L_A=T_p(A)_{\mathrm{et}}\) be its rank-\(g\) étale Tate local system. For a polarization \(\lambda:A\to A^*\) put \(\delta_\lambda=\sqrt{\deg\lambda}>0\) and \(\alpha_{A,\lambda}=\delta_\lambda^{-1}\det T_p(\lambda)_{\mathrm{et}}\) on rational determinant lines. The ordinary \(d\log\) identifications are \(W_A\simeq L_{A^*}\otimes\mathcal O_S\) and \(W_{A^*}\simeq L_A\otimes\mathcal O_S\), and a bar denotes reduction modulo \(p\). At an algebraically closed ordinary point, use the canonical lift over \(W(k)\), with fraction field \(K\). Choose compatible étale Tate bases and their \(d\log\) Hodge bases \(w_1,\ldots,w_g\) and unit-root quotient bases \(q_1,\ldots,q_g\), in the order \((w_1,\ldots,w_g,q_1,\ldots,q_g)\). Let \(B\) be the matrix of \(T_p(\lambda)_{\mathrm{et}}\) in these bases. For the Hodge-first ordered basis and matrix \(B\) just specified,
+\begin{equation}
+ \frac{c_1(L)^g}{g!}
+ =\epsilon_g\det(B)\,
+ w_1\wedge\cdots\wedge w_g\wedge q_1\wedge\cdots\wedge q_g
+\end{equation}
+over \(K\), where \(\epsilon_g=(-1)^{g(g+1)/2}\).
+\end{lemma}
+
+
+\noindent
+This is a special case of Lemma \ref{algebra-lemma-present-sym-wedge}.
+
+\begin{proof}
+Expand the \(g\)th power of [eq:chern]. A nonzero term must use each \(w_i\) once and each \(q_j\) once, hence corresponds to a permutation \(\pi\in S_g\). The degree-two factors commute, so the \(g!\) orders of these factors have the same sign; this accounts for the denominator. Their coefficients contribute \((-1)^g\prod_iB_{i,\pi(i)}\). Starting from
+\[(w_1,q_{\pi(1)},w_2,q_{\pi(2)},\ldots,w_g,q_{\pi(g)}),\]
+moving each \(q\) past the later \(w\)'s contributes
+\((-1)^{(g-1)+(g-2)+\cdots+1}=(-1)^{g(g-1)/2}\).
+Ordering the remaining \(q\)'s contributes \(\operatorname{sgn}(\pi)\).
+Summing over \(\pi\) gives \(\det B\), and the two other signs multiply to \(\epsilon_g\). The calculation is in characteristic zero; it does not divide by \(g!\) in the residue field.
+\end{proof}
+
+\section{The two Lubin–Tate lattices and their elementary divisors}
+\label{section-the-two-lubin-tate-lattices-and-their-el-8}
+
+\noindent
+Results library, Chapter 293. This chapter separates the normalized tangent-lattice comparison from equality of the full de Rham and special-fibre lattices. Results 293.1–293.5 assert zero tangent exponent, the sharp full-lattice threshold e\ensuremath{\leq}p, and the complete symmetric elementary-divisor multiset; 293.13–293.14 provide the valuation algebra behind that multiset. The proofs use the source-cited Lubin–Tate formal-module criterion, Lau crystalline comparison and Macdonald tableau identities; complete publication years are not included in the package. This result-bearing chapter follows the empty companion 292 and is canonical for the duplicated results in chapter 294, whose final two algebra lemmas are additional. Its Stacks contexts are Crystalline Cohomology, de Rham Cohomology, Divided Power Algebra and More on Algebra; the missing defining window in 293.6 is explicitly flagged.
+
+\begin{theorem}[Complete elementary-divisor multiset]
+\label{theorem-thm-elementary-divisors}
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). For \(1\le i\le f\) and \(j\ge1\), put \(b_{i,j}=p^{i+(j-1)f}\), \(S_{i,j}=\sum_{h=1}^j b_{i,h}\), \(S_{i,0}=0\), and \(d_{i,j}=\max\{0,e-S_{i,j-1}-j b_{i,j}\}\). A relative elementary exponent is the valuation of a Smith diagonal factor for the lattice comparison. On the unramified factor whose comparison product has indices \(n\equiv i\pmod f\), with \(i=f\) representing the zero class, the nonzero relative elementary exponents of the two covariant lattices are
+\[-d_{i,j},\quad d_{i,j}\qquad(d_{i,j}>0),\]
+each with its displayed multiplicity. All other exponents are zero, making \(e\) exponents on that factor. The full comparison has the union of these multisets over \(i=1,\ldots,f\) and therefore \(ef\) exponents. The same multiset gives the contravariant comparison. The formula holds for every Eisenstein equation and every prime, including \(2\).
+\end{theorem}
+
+
+\begin{proof}
+The decomposition by the unramified idempotents writes \(R\) as \(f\) finite free factors of rank \(e\) over \(A_{\mathrm{base}}\). The acting uniformizer on each factor satisfies a Frobenius-twisted Eisenstein equation. Multiplying that equation by a unit makes it monic, and its constant coefficient is \(p\) times a unit, so it has the form required in Proposition~[prop:complete-component]. In the factor with indices \(n=i+(j-1)f\), the numerator \(N\) of the crystalline comparison is the product there with
+\[c_j=b^{p^{i+(j-1)f}},\qquad v(c_j)=b_{i,j}.\]
+These valuations are strictly increasing and at least \(2^j\). The scalar denominator \(\Delta\) in~[eq:C-b] is an integral unit and changes no elementary divisor. The proposition therefore computes the covariant comparison on every factor. Perfect base-ring duality negates the relative exponents for the contravariant comparison, and the computed multiset is invariant under negation. This proves the full statement.
+\end{proof}
+
+\begin{lemma}[Sharp mutual containment exponents]
+\label{lemma-cor-sharp-containments}
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). Put \(\delta=\max\{0,e-p\}\). For the two contravariant lattices defined here,
+\[\min\{a\geq0:b^aM_{\mathrm{dR}}\subseteq M_{\mathrm{const}}\}
+ =\min\{a\geq0:b^aM_{\mathrm{const}}\subseteq M_{\mathrm{dR}}\}
+ =\delta.\]
+The same equalities hold for their covariant duals. In particular each lattice contains \(p\) times the other, and they are equal exactly when \(e\leq p\).
+\end{lemma}
+
+
+\begin{proof}
+The largest positive and negative magnitudes are both \(d_{1,1}=\max\{0,e-p\}\), since every other \(S_{i,j-1}+j b_{i,j}\) is at least \(p\). A scalar multiplication by \(b^a\) adds \(a\) to each relative exponent; the two inclusions are therefore equivalent to \(a\geq\delta\). Finally \(\delta\leq e=v(p)\) gives the stated inclusions by \(p\).
+\end{proof}
+
+\begin{lemma}[Integral comparison numerator for e at most p]
+\label{lemma-lem-sufficiency}
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). Choose the normalized Eisenstein equation \(E(u)=p(1+c_1u+\cdots+c_{e-1}u^{e-1})+c_eu^e\) for \(b\), with \(c_e\) a unit, let \(S\) be the p-adically completed divided-power envelope of this equation in \(W[u]\), and put \(H(u)=E(u)/p\). Extend Witt Frobenius by \(\sigma(u)=u^p\) and let \(U(u)=1-e_0u/a\). Define \(C(u)=\prod_{n\ge1}\sigma^n(U(u))/\sigma^n(H(u))\), \(N=\prod_{n\ge1}(1-e_{-n}b^{p^n}/a)\) and \(\Delta=\prod_{n\ge1}\sigma^n(H)(b)\), so \(C(b)=N/\Delta\). If \(e\le p\), then \(N\in R^\times\).
+\end{lemma}
+
+
+\begin{proof}
+For every \(n\ge1\),
+\begin{equation}
+ \frac{b^{p^n}}a=\frac{b^{p^n}}p\frac pa.
+\end{equation}
+The second factor belongs to \(A_{\mathrm{act}}\). The first belongs to \(A_{\mathrm{base}}\) because \(p^n\ge p\ge e\). Thus the product is integral in \(R\).
+
+Both \(a\) and \(b\) belong to the Jacobson radical of \(R\). In fact, \(R\) is finite over the local ring \(A_{\mathrm{base}}\), so every maximal ideal lies over \((b)\). The relation \(a^e=p\) times an \(A_{\mathrm{act}}\)-unit makes \(a\) nilpotent modulo \(b\). If \(p^n>e\), the first factor in [eq:split-integral] lies in \(bA_{\mathrm{base}}\). If \(p^n=e\), the assumptions force \(n=1\) and \(e=p\ge2\), and then \(p/a\) lies in \(aA_{\mathrm{act}}\). Thus \(b^{p^n}/a\) belongs to the Jacobson radical in either case. Each factor of [eq:N] is consequently an \(R\)-unit.
+
+The valuations of \(b^{p^n}/p\) tend to infinity. The product of these units and its inverse converge in the finite, \(b\)-adically complete algebra \(R\). Therefore \(N\in R^\times\). This proves the endpoint \(e=p\) as well.
+\end{proof}
+
+\begin{lemma}[Noncancelling coefficient beyond the threshold]
+\label{lemma-lem-necessity}
+Let \(A=\mathcal O_K\) for a finite extension \(K/\mathbf Q_p\), let \(\pi\) be its chosen uniformizer, let \(e=v_K(p)\) with \(v_K(\pi)=1\), and let \(f\) be its residue degree; put \(W=W(\mathbf F_{p^f})\). Write \(A_{\mathrm{act}}\) and \(A_{\mathrm{base}}\) for the acting and scalar copies of \(A\), \(a=\pi\otimes1\), \(b=1\otimes\pi\), and \(R=A_{\mathrm{act}}\otimes_{\mathbf Z_p}A_{\mathrm{base}}\). The unramified idempotents \(e_j\), indexed cyclically modulo \(f\), are chosen so Frobenius sends \(e_j\) to \(e_{j-1}\). The normalized special contravariant Lubin--Tate coefficient lattice is denoted \(\Omega\), its integral tensor-dual by \(L=\Omega^\vee\), and its constant full lattice by \(M_{\mathrm{const}}=\Omega\otimes_{\mathbf Z_p}A\). The rational crystalline comparison is normalized to the identity on the special fibre; \(M_{\mathrm{dR}}\) denotes the transported full contravariant de Rham lattice and \(t_G\) the transported tangent lattice of the Lubin--Tate group \(G\). The tangent exponent is defined by \(t_G=b^{\alpha(A)}\Omega^\vee\). Choose the normalized Eisenstein equation \(E(u)=p(1+c_1u+\cdots+c_{e-1}u^{e-1})+c_eu^e\) for \(b\), with \(c_e\) a unit, let \(S\) be the p-adically completed divided-power envelope of this equation in \(W[u]\), and put \(H(u)=E(u)/p\). Extend Witt Frobenius by \(\sigma(u)=u^p\) and let \(U(u)=1-e_0u/a\). Define \(C(u)=\prod_{n\ge1}\sigma^n(U(u))/\sigma^n(H(u))\), \(N=\prod_{n\ge1}(1-e_{-n}b^{p^n}/a)\) and \(\Delta=\prod_{n\ge1}\sigma^n(H)(b)\), so \(C(b)=N/\Delta\). Let \(R_*\) be the unramified tensor factor containing the indices \(n\equiv1\pmod f\), put \(\mathcal S_f=\{1,1+f,1+2f,\ldots\}\) and \(N_*=\prod_{n\in\mathcal S_f}(1-b^{p^n}/a)\) in that factor. Let \(\ell\) take the coefficient of \(a^{e-1}\) in the acting power basis \(1,a,\ldots,a^{e-1}\); \(v_b(b)=1\). If \(e>p\), then
+\begin{equation}
+ v_b\bigl(\ell(N_*)\bigr)=p-e<0.
+\end{equation}
+In particular \(N_*\notin R_*\) and \(N\notin R\).
+\end{lemma}
+
+
+\begin{proof}
+Since \(e>p\ge2\), we have \(e\ge3\) and \(\ell(1)=0\). Dividing the Eisenstein equation for \(a\) by \(pa\) gives
+\begin{equation}
+ a^{-1}=-\sum_{j=1}^{e-1}\widetilde c_j a^{j-1}
+          -\frac{\widetilde c_e}{p}a^{e-1}.
+\end{equation}
+The contribution of the first nonconstant term in [eq:Nstar] is therefore
+\begin{equation}
+ \ell(-b^p/a)=\widetilde c_e b^p/p,
+ \qquad v_b\bigl(\ell(-b^p/a)\bigr)=p-e.
+\end{equation}
+It remains to bound all other terms; the first factor being nonintegral alone would not exclude cancellation by the tail.
+
+For an integer \(r\ge1\), put \(h=\lceil r/e\rceil\). The element \(p^ha^{-r}\) belongs to \(A_{\mathrm{act}}\), because its \(a\)-valuation is \(eh-r\ge0\). Expand it in the integral \(W\)-basis \(1,a,\ldots,a^{e-1}\) and then apply the chosen embedding of \(W\) into \(A_{\mathrm{base}}\). Its coefficients remain integral. Hence
+\begin{equation}
+ v_b\bigl(\ell(a^{-r})\bigr)\ge-e\lceil r/e\rceil.
+\end{equation}
+
+A nonempty finite subset \(I\subset\mathcal S_f\) contributes the term
+\[(-1)^r b^{s(I)}a^{-r},\qquad
+ r=|I|,\qquad s(I)=\sum_{n\in I}p^n.\]
+Its selected coefficient has valuation at least
+\begin{equation}
+ s(I)-e\lceil r/e\rceil.
+\end{equation}
+The subset \(I=\{1\}\) is the term in [eq:lead]. If \(r=1\) and \(I\ne\{1\}\), its index is at least two, so [eq:term-bound] is at least \(p^2-e>p-e\). If \(r\ge2\), use
+\[e\bigl(\lceil r/e\rceil-1\bigr)\le r-1\]
+to obtain
+\begin{align}
+ s(I)-e\lceil r/e\rceil-(p-e)
+ &\ge s(I)-p-(r-1)\notag\\
+ &\ge(p-1)(r-1)>0.
+\end{align}
+Here every summand in \(s(I)\) is at least \(p\). The estimate also applies to arbitrarily large \(r\) and does not require the lower Eisenstein coefficients to vanish.
+
+In each finite partial product containing the first factor, all other contributions to \(\ell\) thus lie in \(b^{p-e+1}A\). The partial products converge in \(R_*[1/p]\), and \(\ell\) is continuous. Since \(b^{p-e+1}A\) is closed in \(K\), we obtain
+\[\ell(N_*)=\widetilde c_e b^p/p+z,
+ \qquad v_b(z)\ge p-e+1.\]
+The leading coefficient is a unit times \(b^p/p\). The ultrametric inequality proves [eq:exact-valuation]. Membership in \(R_*\) would require every coefficient in [eq:acting-basis] to be integral, so \(N_*\notin R_*\). Projection of \(R\) lands in \(R_*\), giving \(N\notin R\).
+\end{proof}
+
+\section{Integral and rational cohomology of Grothendieck's weak-formal site}
+\label{section-integral-and-rational-cohomology-of-grot-9}
+
+\begin{lemma}
+\label{lemma-lem-nolift-horizontal}
+\emph{In its source, before it:} Throughout this section \(X\) is smooth, separated and of finite type over the perfect field \(k\).
+
+Let \(U=\mathop{\mathrm{Spec}}A_0\) be nonempty, smooth and integral, let \(l\) be the algebraic closure of \(k\) in \(k(U)\), and let \(D=A^\dagger\) for any smooth algebraic \(W\)-lift \(A\) of \(A_0\). Then \(l/k\) is finite separable, it is contained in \(A_0\), and its canonical finite étale lift \(R=W(l)\) embeds in \(D\). Moreover,
+\[\ker\bigl(d:D[1/p]\longrightarrow
+           \Omega^1_{D/W}[1/p]\bigr)=R[1/p].\]
+\end{lemma}
+
+
+\begin{proof}
+Choose a transcendence basis \(t\) of \(k(U)/k\) such that \(k(U)\) is finite over \(k(t)\). For any finite algebraic subextension \(l_0/k\) in \(k(U)\),
+\[[l_0:k]=[l_0(t):k(t)]\leq[k(U):k(t)].\]
+A finite subextension of maximal degree consequently contains every algebraic constant. Thus \(l/k\) is finite; it is separable because \(k\) is perfect. Every element of \(l\) is integral over \(k\), hence over \(A_0\), and belongs to \(A_0\) by normality.
+
+The weak-completion facts retained from the affine proof give that \(D\) is Noetherian, \(p\)-flat and separated, that \(D/p^rD=A/p^rA\), that \((D,pD)\) is Henselian, and that \(\Omega^1_{D/W}\) is finite projective. Finite étale lifting for this Henselian pair gives the canonical map \(R\to D\) lifting \(l\to A_0\). Explicitly, lift a separable defining polynomial of a primitive element of \(l/k\) to \(W\), and take its unique Hensel root with the prescribed residue. The resulting finite unramified \(W\)-algebra is canonically \(W(l)\). The map is injective: a nonzero element of \(R\) is a power of \(p\) times an element with nonzero residue, and flatness prevents its image from vanishing. Its image is horizontal because \(\Omega^1_{R/W}=0\).
+
+The ring \(D\) is a domain. Every nonzero element has finite \(p\)-adic order by separatedness. For nonzero elements of orders \(a,b\), divide by these powers of \(p\); their nonzero reductions have nonzero product in the domain \(A_0\). Their product therefore has order \(a+b\).
+
+Choose a closed point of \(U\), with residue field \(k'\), finite separable over \(k\), and let \(\mathfrak n\) be its inverse-image maximal ideal in \(D\). Localization is injective because \(D\) is a domain, and Krull intersection makes the map from \(D_{\mathfrak n}\) to its completion injective. The complete local ring is
+\begin{equation}
+ \widehat{D_{\mathfrak n}}\simeq W(k')[[t_1,\ldots,t_d]].
+\end{equation}
+To justify this identification, \(\mathfrak n^r\) contains \(p^rD\) and \(D/p^rD=A/p^rA\), so the local completions of \(D\) and \(A\) at the corresponding point agree. Smoothness of \(A/W\) supplies étale coordinates. Finite étale lifting of the separable residue field then identifies the completed étale coordinate ring with the right-hand side of [eq:nolift-completion]. The subring \(R\) maps into its coefficient ring \(W(k')\) by uniqueness of finite étale lifting of \(l\to k'\).
+
+Let \(f\in D[1/p]\) be horizontal and choose \(N\) with \(g=p^Nf\in D\). Since the differential module is \(p\)-torsion-free, \(dg=0\) integrally. In [eq:nolift-completion] every formal partial derivative of \(g\) vanishes. Characteristic zero and torsion-freeness of \(W(k')\) force every nonconstant monomial coefficient to be zero. Thus the image of \(g\) is a constant \(c\in W(k')\).
+
+Its residue \(c_0\in k'\) is algebraic over \(k\). The minimal polynomial \(P\) of \(c_0\) satisfies \(P(g\bmod p)=0\) in the completed local ring of \(A_0\). The map from the integral ring \(A_0\) to that local completion is injective, so the equality holds in \(A_0\). Hence \(g\bmod p\) belongs to \(l\).
+
+Subtract its Teichmüller lift \([a_0]\in R\) and write \(g-[a_0]=pg_1\). The element \(g_1\in D\) is again horizontal. Repeating gives \(a_i\in l\) and horizontal \(g_r\in D\) with
+\[g=\sum_{i=0}^{r-1}p^i[a_i]+p^r g_r \qquad(r\geq1).\]
+In the complete local ring, \(c\) is the sum \(\sum_{i\geq0}p^i[a_i]\). This sum belongs to the finite complete ring \(R\), already embedded in \(D\). Its image in the complete local ring equals \(g\); injectivity therefore gives \(g\in R\). Dividing by \(p^N\) proves the assertion. No arbitrary infinite series has been asserted to belong to a dagger ring.
+\end{proof}
+
+\section{The positive boundary in characteristic two An isolated statement-only reconstruction}
+\label{section-the-positive-boundary-in-characteristic--10}
+
+\begin{lemma}
+\label{lemma-lem-approx}
+After refining the covering, choose a local equation \(t_i\) of \(C\).
+There are a unit \(h_i\) and a regular function \(b_i\) such that
+\begin{equation}
+ u_i=h_i^2+t_i^{2a}b_i.
+\end{equation}
+On overlaps,
+\begin{equation}
+ h_i-g_{ij}^2h_j\in I^a.
+\end{equation}
+Moreover
+\begin{equation}
+ \alpha=t_i^{2a}\frac{db_i}{u_i}.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+Temporarily omit indices. Since \(du\in t^{2a}\Omega^1_U\), the
+restriction \(u|_C\) has zero differential and hence is the square of a
+unit of \(\mathcal O_C\). Lift its square root to a unit \(v_0\) on \(U\).
+Write \(u-v_0^2=t w\).
+Reducing \(du=w\,dt+t\,dw\) modulo \(t\) gives \(w|_C=0\), so
+\(u-v_0^2=t^2u_1\). Characteristic \(2\) gives
+\(du=t^2du_1\), and hence \(du_1\in t^{2a-2}\Omega^1_U\).
+Repeating this argument gives
+\[u=(v_0+t v_1+\cdots+t^{a-1}v_{a-1})^2+t^{2a}b.\]
+The parenthesized function is a unit and is the required \(h\).
+
+On an overlap, \((h_i-g_{ij}^2h_j)^2\in I^{2a}\).
+Since \(I\) locally is generated by a prime parameter, this implies
+\(h_i-g_{ij}^2h_j\in I^a\).
+Finally differentiating [eq:approx] proves [eq:alpha-b];
+both \(d(h_i^2)\) and \(d(t_i^{2a})\) vanish.
+\end{proof}
+
+\section{Two strict endpoint assertions A separate statement-only attack with declared prior input}
+\label{section-two-strict-endpoint-assertions-a-separat-11}
+
+\begin{lemma}
+\label{lemma-lem-approx-2}
+For local equations \(t_i\) of \(C\), after refining the covering one can
+write
+\begin{equation}
+ u_i=h_i^p+t_i^{pa}b_i,
+\end{equation}
+with \(h_i\) a unit and \(b_i\) regular.
+Moreover
+\begin{equation}
+ h_i-g_{ij}^{p}h_j\in I^a,\qquad
+ \alpha=t_i^{pa}\frac{db_i}{u_i}.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+The kernel of \(d:k(C)\to\Omega^1_{k(C)/k}\) is \(k(C)^p\).
+For example, take a separating element \(x\); the elements
+\(1,x,\ldots,x^{p-1}\) are a basis over \(k(C)^p\), and differentiation
+shows the assertion. A \(p\)-th root in the function field of a regular
+function on the smooth curve is regular, by valuations.
+
+Write \(t=t_i\), \(u=u_i\). Since \(du\in t^{pa}\Omega^1_U\),
+the restriction \(u|_C\) is a \(p\)-th power. Lift its root to a unit
+\(v_0\). The difference \(u-v_0^p\) is divisible by \(t\).
+If it is \(t^j w\) with \(1\le j<p\), reducing
+\[du=t^{j-1}(j w\,dt+t\,dw)\]
+at the required lowest order forces \(w|_C=0\), since \(j\ne0\) in
+\(k\). Hence \(u-v_0^p=t^p u_1\).
+Now \(du=t^pdu_1\), and the same argument applies to \(u_1\).
+After \(a\) repetitions,
+\[u=(v_0+t v_1+\cdots+t^{a-1}v_{a-1})^p+t^{pa}b.\]
+This is [eq:approx]. On overlaps the \(p\)-th power of
+\(h_i-g_{ij}^p h_j\) belongs to \(I^{pa}\), hence the difference
+belongs to \(I^a\). Differentiating [eq:approx] proves the
+last identity.
+\end{proof}
+
+\bibliography{derham-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

@@ -1,0 +1,461 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Derived Categories of Schemes}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{perfect-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 5 of them, from 4 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Grothendieck's question on symmetric-group lattices over local rings}
+\label{section-grothendieck-s-question-on-symmetric-gro-1}
+
+\begin{lemma}
+\label{lemma-lem-singular-monic-supported-length}
+Let \(T\) be a complete regular local ring of dimension two, let
+\(S=T[t]/(t^N)\), and let \(Z\) be its closed point. Put
+\[\mathcal Q_Z=
+ \left(D^b_Z(\operatorname{coh}S)/\operatorname{Perf}_Z(S)\right)^{\mathrm{ic}}.\]
+There is a homomorphism
+\[\lambda_N:K_0(\mathcal Q_Z)\longrightarrow\mathbb Z/N\]
+which sends a finite-length \(S\)-module \(L\) to
+\(\operatorname{length}_T(L)\bmod N\).
+Moreover \(\mathcal Q_Z\) is equivalent to the idempotent completion
+of the full subcategory of \(D_{\mathrm{sg}}(S)\) consisting of objects
+perfect outside \(Z\).
+\end{lemma}
+
+
+\begin{proof}
+Write
+\[\mathcal P_S=\operatorname{Perf}_Z(S),\quad
+ \mathcal C_S=D^b_Z(\operatorname{coh}S),\quad
+ \mathcal P_T=\operatorname{Perf}_Z(T),\]
+and let \(j:\mathcal P_S\to\mathcal C_S\) be the inclusion.
+Restriction of scalars gives an exact functor
+\(R:\mathcal C_S\to\mathcal P_T\): the restricted complex is bounded
+coherent with finite-length cohomology and is perfect because \(T\)
+is regular. There is also an exact functor
+\[G:\mathcal P_S\longrightarrow\mathcal P_T,
+       \qquad G(P)=P\otimes_S^{\mathbf L}T.\]
+This derived reduction is used only on perfect \(S\)-complexes.
+
+For \(0\le a\le N\), define exact functors
+\[L_a(P)=\operatorname{Res}_T(P\otimes_S^{\mathbf L}t^aS).\]
+They take values in \(\mathcal P_T\): in a bounded finite-projective
+model for \(P\), every term becomes finite projective over \(T\),
+since \(t^aS\) is \(T\)-free. Localization verifies the support
+condition. The exact sequences
+\(0\to t^{a+1}S\to t^aS\to T\to0\) give natural cofiber sequences
+\(L_{a+1}\to L_a\to G\). Their endpoints are \(L_0=Rj\) and
+\(L_N=0\). Additivity therefore supplies a homotopy of maps of
+nonconnective \(K\)-theory spectra
+\begin{equation}
+ \mathbf K(R)\mathbf K(j)\simeq N\mathbf K(G).
+\end{equation}
+This assertion is at the level of spectra, rather than only of Euler
+characteristics.
+
+Nonconnective localization and Morita invariance give a cofiber sequence
+\[\mathbf K(\mathcal P_S)\longrightarrow\mathbf K(\mathcal C_S)
+      \longrightarrow\mathbf K(\mathcal Q_Z).\]
+Use the homotopy in [eq:singular-monic-spectrum-filtration] in
+the square whose horizontal maps are \(\mathbf K(j)\) and
+\(N:\mathbf K(\mathcal P_T)\to\mathbf K(\mathcal P_T)\), and whose
+vertical maps are \(\mathbf K(G)\) and \(\mathbf K(R)\).
+Its map on cofibers is
+\begin{equation}
+ \mathbf K(\mathcal Q_Z)\longrightarrow
+ \operatorname{cofib}\bigl(N:\mathbf K(\mathcal P_T)
+                                  \to\mathbf K(\mathcal P_T)\bigr).
+\end{equation}
+The localization and additivity inputs, including the use of the
+idempotent-completed quotient, are
+[BlumbergGepnerTabuada2013, Theorem 9.8, p.~808; the localization consequence on p.~814;
+Remark 9.33 and Theorem 9.34, pp.~815--816].
+
+Regularity identifies \(\mathcal P_T\) with
+\(D^b_Z(\operatorname{coh}T)\). Its ordinary cohomological
+\(t\)-structure is bounded, with heart the finite-length \(T\)-modules.
+Truncation triangles and composition series identify
+\(K_0(\mathcal P_T)\) with \(\mathbb Z\) by Euler length, and
+[AntieauGepnerHeller2019, Theorem 1.1, author p.~2] gives
+\(K_{-1}(\mathcal P_T)=0\). The long exact sequence of the target
+cofiber in [eq:singular-monic-cofiber-map] therefore gives
+\(\pi_0=\mathbb Z/N\). The resulting map \(\lambda_N\) has the
+stated values because restriction sends a finite-length module to
+its underlying \(T\)-module. This construction is already defined
+on \(\mathbf K(\mathcal Q_Z)\); no vanishing of
+\(K_{-1}(\operatorname{Perf}_Z(S))\), and no extension from an
+uncompleted Grothendieck group, has been assumed.
+
+We verify the last assertion to identify the domain that will occur
+in the proof. Choose regular parameters \(u,v\) of \(T\); they form
+an \(S\)-regular sequence because \(S\) is \(T\)-free. A bounded
+coherent complex supported at \(Z\) has a bounded model of
+finite-length modules. Some common powers \(u^a,v^a\) kill all its
+terms. A map to it from a bounded projective complex \(P\) factors
+through \(P/(u^a,v^a)P\). The latter is represented by tensoring
+\(P\) with the Koszul complex on \(u^a,v^a\), so it is perfect and
+supported at \(Z\). The supported-derived model and the
+Verdier-quotient factorization criterion are
+[Orlov2011, Lemmas 2.1, 2.5, and 2.6, author pp.~3--5].
+They show that the supported quotient is fully faithful in
+\(D_{\mathrm{sg}}(S)\).
+
+For density, represent an object perfect outside \(Z\), up to shift,
+by a finite maximal Cohen--Macaulay module \(M\). The hypersurface
+description identifies singularity-category maps with stable module
+maps [BurkeWalker2012, equation (1.1), p.~2, and Appendix B,
+pp.~37--40]. The stable endomorphism module of
+\(M\) is the quotient of \(\operatorname{Hom}_S(M,M)\) by the image
+of \(\operatorname{Hom}_S(M,S)\otimes_SM\). It is finite, and this
+description commutes with localization. Its support is contained
+in \(Z\), so powers \(u^a,v^a\) kill the stable identity.
+The cone of multiplication by \(u^a\) on \(M\) is therefore
+\(M\oplus M[1]\) in the singularity category. Multiplication by
+\(v^a\) is zero on this cone there, since scalar multiplication is
+natural. Taking its cone produces an object containing \(M\) as
+a direct summand and represented by the Koszul complex of \(M\)
+on \(u^a,v^a\). That complex has finite-length cohomology.
+Thus the fully faithful functor has dense image, and becomes an
+equivalence after idempotent completion.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-lem-prime-to-p-formal-disc}
+Let \(S_0\) be a complete Noetherian local hypersurface, put
+\(B_0=S_0[[w]]\), and let \(\mathcal T_w\) be the full subcategory
+of \(D_{\mathrm{sg}}(B_0)\) consisting of objects perfect after
+inverting \(w\). There is a triangle functor
+\[\mathcal E:\mathcal T_w^{\mathrm{ic}}
+                 \longrightarrow D_{\mathrm{sg}}(S_0)^{\mathrm{ic}}\]
+which takes an \(S_0\)-module \(N\), regarded as a \(B_0\)-module
+killed by \(w\), to the class of that same module \(N\).
+\end{lemma}
+
+
+\begin{proof}
+Consider the supported quotient
+\[\mathcal C_w=
+ D^b_{V(w)}(\operatorname{coh}B_0)/
+                  \operatorname{Perf}_{V(w)}(B_0).\]
+Its natural functor to \(D_{\mathrm{sg}}(B_0)\) is fully faithful.
+Here is the required factorization check. A supported bounded coherent
+complex has a bounded model of coherent \(w\)-power-torsion modules;
+one power \(w^N\) kills every term. Any morphism to it from a bounded
+finite-projective complex \(P^\bullet\) is represented by a chain map
+and factors through \(P^\bullet/w^NP^\bullet\). The latter is
+represented by tensoring \(P^\bullet\) with the two-term Koszul
+complex on \(w^N\), since \(w\) is regular on \(B_0\). It is perfect
+and supported on \(V(w)\). The Verdier-quotient factorization
+criterion now gives full faithfulness. The supported derived model
+and this criterion are [Orlov2011, Lemmas 2.1, 2.5, and 2.6,
+preprint pp.~3--5];
+the argument just given is affine and requires no coefficient field.
+
+The image is dense in \(\mathcal T_w\). Over the local hypersurface
+\(B_0\), represent an object of \(\mathcal T_w\), up to shift, by a
+finite maximal Cohen--Macaulay module \(L\). The usual
+matrix-factorization description of the singularity category
+identifies its endomorphisms with stable module maps
+[BurkeWalker2012, equation (1.1), p.~2, and Appendix B, pp.~37--40].
+Its stable endomorphism module is finite over \(B_0\): it is the
+quotient of \(\operatorname{Hom}_{B_0}(L,L)\) by the image of
+\(\operatorname{Hom}_{B_0}(L,B_0)\otimes_{B_0}L\).
+This description commutes with localization. After inverting \(w\),
+the object is perfect, so its stable identity is zero. Therefore
+some \(w^N\) kills that identity already over \(B_0\).
+The cone of \(w^N:L\to L\) has \(w\)-power-torsion cohomology,
+and in the singularity category it is isomorphic to \(L\oplus L[1]\).
+This proves density, hence
+\[\mathcal C_w^{\mathrm{ic}}\simeq\mathcal T_w^{\mathrm{ic}}.\]
+
+Under restriction of scalars, every coherent \(w\)-power-torsion
+module is finite over \(S_0\). This gives a functor from the supported
+bounded coherent category to \(D^b(\operatorname{coh}S_0)\).
+A supported perfect \(B_0\)-complex has finite flat amplitude over
+\(S_0\), because \(B_0\) is \(S_0\)-flat. Its restricted cohomology
+is bounded and finite, so over the Noetherian ring \(S_0\) it is
+perfect. Restriction therefore induces a triangle functor
+\(\mathcal C_w\to D_{\mathrm{sg}}(S_0)\).
+Extend it to idempotent completions and use the displayed equivalence.
+On a module killed by \(w\) this functor is exactly the asserted
+restriction of scalars.
+\end{proof}
+
+\section{cote 66: algebraic cycles and the thesis subjects}
+\label{section-cote-66-algebraic-cycles-and-the-thesis--2}
+
+\begin{proposition}[The sharp affine criterion and Tor-independent repair]
+\label{proposition-c-determinant-basechange-repair}
+Let \(R\to S\) and \(R\to A\) be homomorphisms of commutative rings,
+and put \(B=A\otimes_R S\). For a perfect \(S\)-complex \(F\), consider
+the classical comparison in \(D(A)\)
+\[\beta_F:A\otimes_R^{\mathbf L}F
+       \longrightarrow B\otimes_S^{\mathbf L}F,\]
+where the target is restricted along \(A\to B\).
+Then \(\beta_F\) is a quasi-isomorphism for every perfect \(S\)-complex
+\(F\) if and only if \(\operatorname{Tor}_i^R(A,S)=0\) for all \(i>0\).
+
+More generally, let \(p:X\to Y\) be a quasi-compact, quasi-separated
+morphism of schemes, let \(g:Y'\to Y\) be any morphism, and form
+\(X'=X\times_Y Y'\) with projections \(g'\) and \(p'\). Suppose that
+\(X\) and \(Y'\) are Tor independent over \(Y\): on affine charts over
+an affine open of \(Y\), all higher Tor modules of their two coordinate
+algebras vanish. For every
+\(E\in D_{\mathrm{QCoh}}(\mathcal O_X)\) the canonical map
+\[Lg^*Rp_*E\longrightarrow Rp'_*Lg'^*E\]
+is an isomorphism. If \(Rp_*E\) is perfect, this gives an isomorphism
+of their graded determinants as well. In particular, flatness of
+either \(p\) or \(g\) supplies the Tor-independence hypothesis.
+When \(p\) is proper of finite Tor dimension, \(Y\) is noetherian and
+\(E\) is perfect, \(Rp_*E\) is perfect, so this is a corrected version
+of the printed determinant comparison.
+\end{proposition}
+
+
+\noindent
+This generalizes Lemma \ref{perfect-lemma-compare-base-change}.
+
+\begin{proof}
+For necessity in the affine assertion take \(F=S[0]\).
+The target is \(B[0]\), whereas the source has
+\(H^{-i}=\operatorname{Tor}_i^R(A,S)\) for \(i\geq0\).
+For sufficiency choose a free \(R\)-module resolution \(P^\bullet\to A\)
+in nonpositive degrees and represent \(F\) by a bounded complex
+\(G^\bullet\) of finite projective \(S\)-modules. After forgetting the
+\(A\)-action, the canonical comparison is represented by
+\[(P^\bullet\otimes_R S)\otimes_S G^\bullet
+       \longrightarrow B\otimes_S G^\bullet.\]
+The assumed Tor vanishing makes \(P^\bullet\otimes_R S\to B\)
+a quasi-isomorphism of \(S\)-complexes. Tensoring with a single
+projective \(S\)-module preserves an acyclic complex. The finite
+filtration of \(G^\bullet\) by its degrees therefore shows, successively,
+that tensoring with \(G^\bullet\) preserves this quasi-isomorphism.
+Forgetting from \(D(A)\) to \(D(R)\) detects quasi-isomorphisms, since
+it does not change the underlying cohomology groups. This proves
+sufficiency without incorrectly assigning an \(A\)-module structure
+to an arbitrary chosen \(R\)-free resolution.
+
+For the scheme assertion use the canonical base-change comparison
+and cover \(Y'\) by affine opens lying over affine opens of \(Y\).
+Restriction to these opens commutes with the sheaf-theoretic
+derived images in question. It suffices to take \(g\) between affine schemes.
+Then \(g\) and \(g'\) are affine, and \(Rg_*\) is conservative on complexes
+with quasi-coherent cohomology. Indeed, affine pushforward is exact
+and faithful on quasi-coherent modules, so it detects each cohomology
+module. Write \(K=g_*\mathcal O_{Y'}\). Pushing the comparison forward
+along \(g\) identifies it with
+\[Rp_*E\otimes_{\mathcal O_Y}^{\mathbf L}K
+       \longrightarrow
+ Rp_*\bigl(E\otimes_{\mathcal O_X}^{\mathbf L}
+                          g'_*\mathcal O_{X'}\bigr).\]
+The ordinary affine fibre-product calculation gives
+\(g'_*\mathcal O_{X'}=p^*K\). Tor independence gives
+\(Lp^*K\simeq p^*K\), as follows on an affine chart from the
+vanishing of the higher homology of the derived tensor product.
+The displayed map is thus the derived projection-formula
+isomorphism for the quasi-compact, quasi-separated map \(p\).
+This is the derivation in the opened Stacks proofs
+Lemma \ref{perfect-lemma-compare-base-change}, Lemma \ref{perfect-lemma-cohomology-base-change}.
+The latter projection formula can be checked after taking \(Y\)
+affine: its valid objects \(K\) are closed under shifts, triangles
+and arbitrary direct sums, since derived tensor and \(Rp_*\) on
+quasi-coherent complexes preserve those sums. Free resolutions
+and their truncation homotopy colimits generate \(D(R)\) from \(R\),
+where the formula is the identity. This proves it for the required
+\(K\) and completes the comparison.
+
+Derived pullback preserves a bounded locally free local model, so
+if \(Rp_*E\) is perfect then the left-hand object is perfect; the
+isomorphism makes the right-hand object perfect too. Their
+determinants may therefore be taken. If one side of the square
+is flat, its local algebra is flat over the base, so its higher
+Tor modules with the other algebra vanish.
+
+For the final proper case, work locally on the noetherian target.
+A perfect complex on the proper source has bounded coherent
+cohomology and finite Tor amplitude relative to the target:
+use its bounded locally free models and the finite Tor dimension
+of \(p\), with a finite cover over the chosen affine base.
+Proper coherent pushforward gives bounded coherent cohomology
+for \(Rp_*E\), hence pseudo-coherence. For every quasi-coherent
+module \(M\) on the base, the projection formula identifies
+\(Rp_*E\otimes^{\mathbf L}M\) with
+\(Rp_*(E\otimes_{p^{-1}\mathcal O_Y}^{\mathbf L}p^{-1}M)\).
+Relative Tor amplitude bounds the latter uniformly from below;
+the bounded-above complex \(Rp_*E\) supplies the upper bound.
+Thus \(Rp_*E\) has finite Tor amplitude. Pseudo-coherence and finite
+Tor amplitude imply perfection. These are precisely the steps
+in the opened perfect-pushforward proof
+Lemma \ref{more-morphisms-lemma-perfect-proper-perfect-direct-image}, Lemma \ref{perfect-lemma-perfect-direct-image}.
+\end{proof}
+
+\section{Degrees, theta norms, and semiregularity in cycle constructions}
+\label{section-degrees-theta-norms-and-semiregularity-i-3}
+
+\noindent
+Results library, Chapter 195. This chapter connects the degree and theta-norm calculations of Chapters 193–194 with semiregularity tests for cycle and derived-category constructions on abelian varieties. The early results describe full trace maps, their transport through Fourier–Mukai equivalences and finite actions, while 195.19–195.20 test the specified ideal-sheaf and partial-normalization seeds. Results 195.22–195.37 compute balanced real-multiplication characters, obstruction dimensions and integral rank restrictions; 195.38–195.42 give the center-cover, Azumaya and Morita constructions that extend those restrictions to coherent mixed finite actions. The proofs use the stated Buchweitz–Flenner, Markman and Hochschild–Kostant–Rosenberg inputs, and the Brauer-group calculation of Orr–Skorobogatov–Valloni–Zarhin identified by arXiv:2007.05473v3; unavailable bibliographic details remain explicitly recorded in the unit references. The chapter extends the Stacks treatments of Derived Categories of Varieties, Duality for Schemes, Descent, Étale Cohomology, Brauer groups, and Chow Homology and Chern Classes by applying their trace, duality, descent and module constructions to the specified cycle characters. Chapters 196–197 continue the Gaussian-eightfold construction questions.
+
+\begin{proposition}[Simple gluable cones of two sheaves]
+\label{proposition-prop-semireg-two-sheaf-cone}
+Let \(A,T\) be nonzero coherent sheaves on a smooth projective
+variety, with
+\[\operatorname{End}(A)=\operatorname{End}(T)=\mathbf C,
+ \qquad \operatorname{Ext}^i(T,A)=0\quad(0\le i\le2).
+ \qquad(\text{S27.1})\]
+For every nonzero \(e\in V:=\operatorname{Ext}^3(T,A)\),
+form the triangle
+\[A\longrightarrow E_e\longrightarrow T[-2]
+       \xrightarrow{e}A[1].
+ \qquad(\text{S27.2})\]
+Then \(E_e\) is simple and gluable, with
+\(H^0(E_e)=A\), \(H^2(E_e)=T\), and all other cohomology zero.
+Its character is \(\operatorname{ch}(A)+\operatorname{ch}(T)\),
+and
+\[V/\mathbf C e\hookrightarrow
+       \operatorname{Ext}^1(E_e,E_e).
+ \qquad(\text{S27.3})\]
+Consequently, in the nonequivariant principal balanced-RM
+case of S-26, such a cone with the required character is
+fully semiregular precisely when
+\(\operatorname{ext}^1(E_e,E_e)=8\); in particular it requires
+\(\dim V\le9\).
+Here a perfect object is simple when its endomorphism space is \(\mathbb C\), and gluable when its self-\(\operatorname{Ext}^j\) vanishes for \(j<0\). Its full semiregularity map is the Hochschild trace \(\sigma_E^2:\operatorname{Ext}^2(E,E)\to HH_{-2}(X)\); full semiregularity means that this map is injective. The notation \(e_j\) or \(\operatorname{ext}^j\) denotes the complex dimension of the corresponding self-Ext space, and \(e^B\operatorname{ch}(E)\) is the character normalized by the indicated rational algebraic divisor class \(B\).
+The balanced real-multiplication datum is a complex abelian fourfold \(X\) with a Rosati-invariant action of a real quadratic field \(F\), whose two complex tangent eigenspaces have dimension two, and an \(F\)-compatible polarization \(\theta=\theta_1+\theta_2\). Put \(D=\int_X\theta^4/24\) and \(v_q=(1-q\theta_1^2/2)(1-q\theta_2^2/2)\). The principal nonequivariant case used here has \(D=1\), \(q=1\), and \(G=1\). In the last assertion ``required character'' means \(e^B\operatorname{ch}(E_e)=v_1\) on that principal balanced real-multiplication fourfold.
+\end{proposition}
+
+
+\begin{proof}
+Put \(B=T[-2]\). There are no negative self-Ext groups of
+\(A\) or \(B\). Also
+\(\operatorname{Hom}(A,B[j])=\operatorname{Ext}^{j-2}(A,T)=0\)
+for \(j<0\), while
+\(\operatorname{Hom}(B,A[j])=\operatorname{Ext}^{j+2}(T,A)=0\)
+for \(j<0\) by (S27.1). Taking extensions preserves these
+negative-Hom vanishings, by the long exact Hom sequences
+in both variables. Thus \(E_e\) is gluable. The cohomology
+and character assertions follow directly from (S27.2).
+
+Moreover \(\operatorname{Hom}(A,B)=
+\operatorname{Hom}(A,B[-1])=0\), so
+\(\operatorname{Hom}(A,E_e)=\operatorname{End}(A)=\mathbf C\).
+Similarly \(\operatorname{Hom}(E_e,B)=\operatorname{End}(B)
+=\mathbf C\). Every endomorphism of \(E_e\) therefore induces
+scalar endomorphisms \(a,b\) on the two ends of the triangle.
+The obstruction to this morphism of triangles is
+\((a-b)e\), so \(a=b\). The kernel of the map to the two
+end endomorphisms is a quotient of
+\(\operatorname{Hom}(B,A)=\operatorname{Ext}^2(T,A)=0\).
+Hence \(\operatorname{End}(E_e)=\mathbf C\).
+
+For (S27.3), write \(i:A\to E_e\) and \(p:E_e\to B\)
+for the triangle maps. Define
+\[j(v)=i[1]\,v\,p\in\operatorname{Hom}(E_e,E_e[1]),
+ \qquad v\in V=\operatorname{Hom}(B,A[1]).\]
+The long exact sequence obtained by applying
+\(\operatorname{Hom}(E_e,-)\) to the shifted triangle
+contains
+\[\operatorname{Hom}(E_e,B)\xrightarrow{e\circ(-)}
+ \operatorname{Hom}(E_e,A[1])\xrightarrow{i[1]\circ(-)}
+ \operatorname{Hom}(E_e,E_e[1]).\]
+Its first map is zero, since \(\operatorname{Hom}(E_e,B)=
+\mathbf C p\) and \(ep=0\). Hence the second map is injective.
+Applying \(\operatorname{Hom}(-,A[1])\) to (S27.2) gives
+\[\operatorname{End}(A[1])\xrightarrow{(-)\circ e}
+ V\xrightarrow{(-)\circ p}\operatorname{Hom}(E_e,A[1]).\]
+The kernel of the latter map is exactly \(\mathbf C e\).
+Thus \(\ker j=\mathbf C e\), proving (S27.3) directly.
+The last assertion follows from S-26.
+\end{proof}
+
+\section{Obstructions to cycle constructions and criteria for Mumford's exceptional classes}
+\label{section-obstructions-to-cycle-constructions-and--4}
+
+\begin{lemma}[A partial-normalization complex]
+\label{lemma-lem-partial-normalization-gluable}
+Let \(X\) be a connected smooth projective fourfold and \(Z\subset X\)
+a union of smooth surfaces whose pairwise intersections are
+transverse finite sets, with no triple intersections. Normalize
+any chosen subset of these intersection points, obtaining
+\(\nu:\widetilde Z\to Z\). Then the complex
+\[F'=[\mathcal O_X\longrightarrow\nu_*\mathcal O_{\widetilde Z}]
+       \quad\hbox{in degrees $0,1$}\]
+is perfect, simple, of virtual rank one, is generically
+\(\mathcal O_X\), and has no negative self-Ext.
+\end{lemma}
+
+
+\begin{proof}
+Write \(I=I_Z\). Its two cohomology sheaves are \(I\) in degree zero
+and \(Q=\bigoplus_{p\in S}k_p\) in degree one, where \(S\) is the set
+of normalized intersection points. At such a point the completed
+local ring is a regular four-dimensional ring \(R\) with the two
+surface ideals \((x_1,x_2)\) and \((x_3,x_4)\). The local
+Mayer--Vietoris sequence is
+\[0\to\mathcal O_Z\to\mathcal O_{Z_1}\oplus\mathcal O_{Z_2}
+                                      \to k_p\to0.\]
+The middle term has depth two. Its degree-zero and degree-one
+Ext from \(k_p\) vanish. The boundary consequently identifies
+\(\operatorname{Ext}^1_R(k_p,\mathcal O_Z)\) with
+\(\operatorname{Hom}_R(k_p,k_p)=\mathbf C\), and identifies the displayed
+extension with its nonzero generator. Also
+\(\operatorname{Hom}_R(k_p,\mathcal O_Z)=0\).
+Applying \(\operatorname{Hom}_R(k_p,-)\) to
+\(0\to I\to R\to\mathcal O_Z\to0\) gives
+\[\operatorname{Hom}_R(k_p,I)=
+ \operatorname{Ext}^1_R(k_p,I)=0,
+ \qquad \operatorname{Ext}^2_R(k_p,I)=\mathbf C,\]
+because \(\operatorname{Ext}^j_R(k_p,R)=0\) for \(j<4\).
+The two-step extension defining \(F'\) is the image of the preceding
+nonzero generator, hence is nonzero at each chosen point.
+Completion is faithfully flat, so these calculations give the same
+vanishing and nonvanishing over the uncompleted local rings.
+
+Since \(Q\) has finite support, local-to-global Ext gives
+\(\operatorname{Hom}_X(Q,I)=\operatorname{Ext}^1_X(Q,I)=0\).
+The class of the canonical triangle
+\[I\longrightarrow F'\longrightarrow Q[-1]
+                                      \xrightarrow{e}I[1]\]
+has a nonzero component at every summand of \(Q\).
+The reflexive hull of \(I\) is \(\mathcal O_X\), so
+\(\operatorname{End}(I)=H^0(X,\mathcal O_X)=\mathbf C\).
+An endomorphism of \(F'\) induces a scalar \(a\) on \(I\) and scalars
+\(b_p\) on the summands of \(Q\). These must satisfy \(ae=eb\).
+The nonzero local components force \(b_p=a\) for every \(p\).
+Conversely these scalar maps lift, and the ambiguity of lifting
+lies in \(\operatorname{Ext}^1_X(Q,I)=0\). Hence
+\(\operatorname{End}(F')=\mathbf C\).
+
+The cohomological amplitude \([0,1]\) makes all self-Hom in degrees
+less than \(-1\) vanish by the standard truncation orthogonality.
+In degree \(-1\) the same truncation triangles identify self-Hom
+with \(\operatorname{Hom}(Q,I)=0\). Smoothness of \(X\) makes this
+bounded coherent complex perfect. Its rank and its restriction
+away from \(Z\) are immediate.
+\end{proof}
+
+\bibliography{perfect-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

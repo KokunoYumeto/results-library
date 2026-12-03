@@ -1,0 +1,411 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Functors and Morphisms}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{functors-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 9 of them, from 4 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
+\label{section-grothendieck-s-conformal-surgery-thesis--1}
+
+\begin{theorem}[The exact module version of scan~039]
+\label{theorem-c-module-actions}
+For any \(K\)-module \(M\), let \(\mathcal M(R)=M\otimes_K R\) and
+\(\widehat{\mathbb G}_a(R)=\operatorname{Nil}(R)\). Natural \(R\)-linear additive-group actions on \(\mathcal M\) satisfy
+\begin{align*}
+\operatorname{End}_K(M)&\simeq
+\operatorname{Hom}_{\mathrm{grp}}(\widehat{\mathbb G}_a,\operatorname{Aut}(\mathcal M)),\\
+\operatorname{LNil}(\operatorname{End}_K(M))&\simeq
+\operatorname{Hom}_{\mathrm{grp}}(\mathbb G_a,\operatorname{Aut}(\mathcal M)),
+\end{align*}
+by \(u\mapsto[\lambda\mapsto\exp(\lambda u_R)]\).
+Here \(\operatorname{LNil}\) means locally nilpotent endomorphisms. Restricting the second map to globally nilpotent endomorphisms is bijective exactly when every locally nilpotent endomorphism of \(M\) is globally nilpotent. Finite generation of \(M\) is sufficient, but is not necessary.
+\end{theorem}
+
+
+\begin{proof}
+For a formal action, evaluate at the universal parameter \(t\) over \(K[t]/(t^{r+1})\) and apply it to \(m\otimes1\). The unique expansion in the free \(K\)-basis \(1,t,\ldots,t^r\) gives \(K\)-linear coefficients \(u_j(m)\). Naturality in the truncation maps makes these coefficients independent of \(r\). Naturality under \(t\mapsto\lambda\) proves that they determine the action on all scalar extensions. The group law, evaluated over \(K[s,t]/(s,t)^{r+1}\), gives
+\[u_0=1,\qquad \binom{i+j}{i}u_{i+j}=u_i u_j.\]
+Thus \(u_j=u_1^j/j!\). Conversely these coefficients give the formal exponential for every \(u_1\), since \(\lambda\) is nilpotent.
+
+For an ordinary action the same evaluation over \(K[t]\) gives, for each \(m\), a polynomial with finitely many coefficients. The same group law implies \(u_1^j(m)=0\) for large \(j\), precisely local nilpotence. Conversely local nilpotence makes the expression a polynomial on every vector, and therefore defines a natural action. A finite generating set supplies a uniform nilpotence exponent if \(M\) is finitely generated.
+
+For nonnecessity, take \(K=\mathbb Q[x]\) and \(M=\bigoplus_{n\geq0}K/(x-n)\). Distinct summands have zero \(K\)-linear Hom, so every endomorphism is diagonal by scalars in \(\mathbb Q\). A locally nilpotent diagonal endomorphism is zero. This \(M\) is not finitely generated, but the stated restricted map is still bijective. In contrast, for \(K=\mathbb Q\), \(M=\mathbb Q[x]\), differentiation is locally nilpotent but not globally nilpotent, and its action is translation of polynomials. This verifies the needed correction without asserting finite generation to be necessary.
+\end{proof}
+
+\begin{theorem}[Exact images, fibers, and bijectivity criteria]
+\label{theorem-c-functor-criterion}
+For an arbitrary \(\mathcal O\)-module functor:
+
+\begin{enumerate}
+\item
+  The map \(u\mapsto\bar e_u\) from \(E\) to formal additive-group actions has fibers exactly the additive cosets of \(\ker\delta\). A formal action \(\rho\) belongs to its image if and only if all three following tests hold: each \(\rho_R(\lambda)\) is unipotent for nilpotent \(\lambda\); its finite logarithm is \(R\)-linear in the parameter \(\lambda\in\operatorname{Nil}(R)\); and the resulting morphism \(\ell_\rho\in H\) has zero class in \(\operatorname{coker}\delta\). In particular the formal exponential map is bijective if and only if \(\ker\delta=0\) and these three tests hold for every formal action.
+\item
+  The map from globally nilpotent elements of \(E\) to ordinary additive-group actions is always injective. Its image consists exactly of those actions for which there is one integer \(r\) with \((\rho_R(\lambda)-1)^r=0\) for all \(R,\lambda\), and whose logarithms satisfy
+  \[\log\rho_R(a\lambda)=a\log\rho_R(\lambda)
+  \quad(a,\lambda\in R).\]
+  It is bijective exactly when every ordinary action passes these two tests.
+\end{enumerate}
+
+These criteria distinguish failure of uniqueness, failure of unipotence, failure of scalar linearity, and failure to divide the formal parameter. They apply without representability, exactness, or finiteness assumptions on \(\mathcal M\).
+\end{theorem}
+
+
+\begin{proof}
+If \(\rho=\bar e_u\), then for \(\lambda^r=0\) the operator \(\lambda u_R\) has \(r\)th power zero. Lemma~[C:explog] gives \(\log\rho_R(\lambda)=\lambda u_R\), which passes the three tests. Conversely, assume the tests and choose \(u\in E\) with \(\delta(u)=\ell_\rho\). Then \(\log\rho_R(\lambda)=\lambda u_R\) for all \(R,\lambda\), and exponential--logarithm inversion gives \(\rho=\bar e_u\).
+
+To justify that the logarithms used here form an additive natural map, note that the operators \(\rho_R(\lambda)\) commute for different parameters, by the group law. Two commuting unipotent operators generate a commutative algebra whose ideal generated by their differences from \(1\) is nilpotent. The finite identity \(\log(UV)=\log U+\log V\) in that algebra therefore proves additivity. Naturality follows because every transition map intertwines the corresponding operators and their finite logarithms. The second test gives \(R\)-linearity in \(\lambda\), while linearity in \(m\) is automatic, so \(\ell_\rho\) is exactly an element of \(H\). Equality \(\bar e_u=\bar e_v\) is equivalent, after finite logarithms, to \(\delta(u-v)=0\), proving the fiber assertion.
+
+For an ordinary action in the image, \(u^r=0\) supplies the uniform exponent, and its logarithm is \(\lambda u_R\), so the tests are necessary. If they hold, put \(u_R=\log\rho_R(1)\). This defines a natural endomorphism \(u\in E\), and \(u^r=0\) because logarithm is a polynomial without constant term in \(\rho(1)-1\). Scalar linearity with parameter \(1\) gives \(\log\rho_R(\lambda)=\lambda u_R\), proving sufficiency. Finally evaluation at \(1\) followed by the logarithm recovers \(u\), proving injectivity.
+\end{proof}
+
+\begin{proposition}[Universal bijectivity in the question on scan~044]
+\label{proposition-c-functor-counterexamples}
+Both maps asked about on cote~68, scan~044, fail to be bijective for general module functors. The manuscript poses a question here, not an assertion of bijectivity.
+
+\begin{enumerate}
+\item
+  For \(K=\mathbb Q\) and \(\mathcal M(R)=R_{\mathrm{red}}\), the distinct endomorphisms \(0,1\in E\) have the same formal exponential.
+\item
+  For \(K=\mathbb Q\) and \(\mathcal M(R)=R\oplus\Omega_{R/\mathbb Q}\), the formula
+  \[\rho_R(\lambda)(a,\omega)=(a,\omega+a\,d\lambda)\]
+  defines an ordinary additive-group action, with \((\rho_R(\lambda)-1)^2=0\) for every \(R,\lambda\). Neither it nor its restriction to the formal additive group is an exponential of the required form.
+\end{enumerate}
+\end{proposition}
+
+
+\begin{proof}
+For (1), every nilpotent scalar acts by zero on \(R_{\mathrm{red}}\), so \(\exp(\lambda u_R)=1\) for every endomorphism \(u\) and nilpotent \(\lambda\). The endomorphisms \(0\) and \(1\) differ already at \(R=\mathbb Q\).
+
+For (2), the naturality of Kähler differentials makes \(\mathcal M\) an \(\mathcal O\)-module functor and makes the displayed maps natural. Each is \(R\)-linear in \((a,\omega)\); additivity of \(d\) proves the action law, and the inverse uses \(-\lambda\). The difference from the identity has square zero. If the ordinary action were \(e_u\) with globally nilpotent \(u\), evaluation at \(\lambda=1\) would give \(\exp u=1\), hence \(u=0\). But at \(R=\mathbb Q[t]\), \(\rho_R(t)(1,0)=(1,dt)\ne(1,0)\).
+
+For the formal restriction, use \(R=\mathbb Q[\varepsilon]/(\varepsilon^2)\). Here \(\Omega_{R/\mathbb Q}=\mathbb Q\,d\varepsilon\), with \(\varepsilon\,d\varepsilon=0\) and \(d\varepsilon\ne0\). If the action were \(\bar e_u\), then
+\(\rho_R(\varepsilon)-1=\varepsilon u_R\), since \(\varepsilon^2=0\). The second component of \(\varepsilon u_R(1,0)\) is zero, whereas that of \((\rho_R(\varepsilon)-1)(1,0)\) is \(d\varepsilon\). This contradiction proves the claim. The obstruction is the failure of the logarithmic parameter map to lie in the image of \(\delta\); its scalar linearity also fails, for example \(d(t\varepsilon)\ne t\,d\varepsilon\) over \(\mathbb Q[t,\varepsilon]/(\varepsilon^2)\).
+\end{proof}
+
+\begin{theorem}[A structural base-extension criterion, including internal Hom]
+\label{theorem-c-functor-basechange}
+Let \(\mathcal M\) be an arbitrary \(\mathcal O\)-module functor over the commutative \(\mathbb Q\)-algebra \(K\).
+
+\begin{enumerate}
+\item
+  Suppose that for every \(K\)-algebra \(R\) and every \(n\geq1\), the canonical map
+  \[\mathcal M(R)\otimes_R R[t]/(t^{n+1})
+         \longrightarrow\mathcal M(R[t]/(t^{n+1}))\]
+  is an isomorphism. Then \(u\mapsto\bar e_u\) is bijective.
+\item
+  Suppose instead that for every \(R\), the canonical map
+  \[\mathcal M(R)\otimes_R R[t]\longrightarrow\mathcal M(R[t])\]
+  is an isomorphism. Then ordinary additive-group actions correspond exactly to natural endomorphisms \(u\) for which each \(u_R\) is elementwise locally nilpotent. The map from the globally nilpotent elements of \(E\) is therefore bijective exactly when all these natural locally nilpotent endomorphisms are globally nilpotent in \(E\).
+\end{enumerate}
+
+The first hypothesis holds for
+\[\mathcal M(R)=\operatorname{Hom}_R(P\otimes_KR,Q\otimes_KR)\]
+with arbitrary \(K\)-modules \(P,Q\), without finite generation or projectivity, and for arbitrary product functors \(\mathcal M(R)=\prod_{j\in J}R\). Both hypotheses hold for every tensor-product functor \(M\otimes_KR\). For the internal Hom functor the second hypothesis also holds when \(P\) is finitely generated.
+\end{theorem}
+
+
+\begin{proof}
+Under the first hypothesis, evaluate a formal action at the universal parameter \(t\) over \(R[t]/(t^{n+1})\), on an element \(m\in\mathcal M(R)\). The assumed isomorphism gives a unique expression
+\[\rho_{R[t]/(t^{n+1})}(t)(m\otimes1)
+       =\sum_{j=0}^n u_{j,R}(m)t^j.\]
+Linearity of the action gives \(R\)-linear coefficients, naturality in \(R\) makes them natural endomorphisms, and the quotient maps between truncated polynomial algebras make them independent of \(n\). The group law can be compared coefficient by coefficient in
+\(R[s,t]/(s^{n+1},t^{n+1})\): the required direct-sum description of \(\mathcal M\) on that ring follows by applying the stated hypothesis twice. Naturality from \(R[z]/(z^{2n+1})\) under \(z\mapsto s+t\) makes the left side of the group law meaningful there and yields
+\[u_{0,R}=1,\qquad \binom{i+j}{i}u_{i+j,R}=u_{i,R}u_{j,R}
+ \quad(0\le i,j\le n).\]
+Thus \(u_{j,R}=u_{1,R}^j/j!\). Write \(u=u_1\in E\). For any nilpotent \(\lambda\in R\), choose \(n\) with \(\lambda^{n+1}=0\) and apply naturality to the \(R\)-algebra map \(R[t]/(t^{n+1})\to R\), \(t\mapsto\lambda\). It gives \(\rho_R(\lambda)=\exp(\lambda u_R)\). The coefficient of \(t\) over \(R[t]/(t^2)\) uniquely recovers \(u_R\) for every \(R\), proving both surjectivity and injectivity.
+
+Under the second hypothesis, use \(R[t]\) instead. The image of each \(m\otimes1\) has only finitely many nonzero polynomial coefficients. The same coefficient comparison over \(R[s,t]\) gives \(u_j=u_1^j/j!\), hence \(u_R^j(m)=0\) for all large \(j\), depending on \(R,m\). Conversely such pointwise local nilpotence makes every exponential series finite on its argument, gives natural \(R\)-linear maps, and verifies the action law and inverse by finite polynomial identities. The assertion about the globally nilpotent subdomain follows.
+
+Finally, if \(S=R[t]/(t^{n+1})\), then \(S\) is finite free over \(R\), and adjunction gives
+\begin{align*}
+ \operatorname{Hom}_S(P_R\otimes_RS,Q_R\otimes_RS)
+ &\simeq\operatorname{Hom}_R(P_R,Q_R\otimes_RS)\\
+ &\simeq\operatorname{Hom}_R(P_R,Q_R)\otimes_RS.
+\end{align*}
+The second equality only uses a finite direct sum, which Hom commutes with for every \(P_R\); it assumes no finite presentation. Finite direct sums also commute with arbitrary products, proving the product-functor assertion. Tensor-product functors satisfy both comparisons by associativity of tensor product. If \(P\) is finitely generated, each \(P_R\) is finitely generated and Hom from it commutes also with the direct sum \(Q_R\otimes_RR[t]=\bigoplus_{j\ge0}Q_Rt^j\): the images of finitely many generators occupy finitely many summands. This proves the last statement.
+\end{proof}
+
+\begin{proposition}[The formal unipotence and parameter-division obstructions occur]
+\label{proposition-c-functor-separate-obstructions}
+The distinct tests in Theorem~\ref{theorem-c-functor-criterion} cannot in general be omitted.
+
+\begin{enumerate}
+\item
+  There is a natural formal additive-group action whose value at a square-zero scalar is not even locally unipotent.
+\item
+  There is a natural formal action which is uniformly unipotent of exponent two and whose logarithm is \(R\)-linear in its nilpotent scalar parameter, but which is not a formal exponential because its logarithm has nonzero class in \(\operatorname{coker}\delta\).
+\end{enumerate}
+\end{proposition}
+
+
+\begin{proof}
+For (1), take \(K=\mathbb Q\) and the free \(R\)-module
+\[\mathcal M(R)=\bigoplus_{\mu\in\operatorname{Nil}(R)}R[\mu].\]
+A map \(\alpha:R\to S\) sends \(a[\mu]\) to \(\alpha(a)[\alpha(\mu)]\); this specifies its functorial semilinear transition. Translation of the basis,
+\(\rho_R(\lambda)[\mu]=[\mu+\lambda]\), is a natural \(R\)-linear formal additive-group action. At \(R=\mathbb Q[\varepsilon]/(\varepsilon^2)\), the elements \(j\varepsilon\) are pairwise distinct for distinct integers \(j\). Therefore
+\[(\rho_R(\varepsilon)-1)^m[0]
+   =\sum_{j=0}^m(-1)^{m-j}\binom mj[j\varepsilon]\ne0\]
+for every \(m\). In contrast, the formal exponential of any endomorphism at \(\varepsilon\) is \(1+\varepsilon u_R\) and has square-zero difference from the identity.
+
+For (2), take \(\mathcal M(R)=R\oplus\operatorname{Nil}(R)\), with its evident transitions, and define
+\[\rho_R(\lambda)(a,n)=(a,n+a\lambda),\qquad
+ \lambda\in\operatorname{Nil}(R).\]
+This is natural and \(R\)-linear in \((a,n)\). Its difference from the identity has square zero, its products add the parameter, and its logarithm is exactly \((a,n)\mapsto(0,a\lambda)\), which is \(R\)-linear in \(\lambda\). Thus it defines an element of \(H\) and passes the first two formal-image tests. But over the preceding dual-number ring, every element of \(\operatorname{Nil}(R)=\mathbb Q\varepsilon\) is annihilated by \(\varepsilon\). For any \(R\)-linear endomorphism \(u_R\) of \(R\oplus\operatorname{Nil}(R)\), the second component of \(\varepsilon u_R(1,0)\) is consequently zero. The second component of \(\log\rho_R(\varepsilon)(1,0)\) is \(\varepsilon\ne0\). Hence this logarithm is not in \(\delta(E)\). This proves the nonzero cokernel obstruction even after unipotence and scalar linearity have both been verified. The attached \texttt{code/C\_functor\_obstructions.py} records the exact three-dimensional dual-number matrices and the linear functional separating this logarithm from all products \(\varepsilon u_R\).
+\end{proof}
+
+\section{cote 66: numerical, homological and rational equivalence}
+\label{section-cote-66-numerical-homological-and-ration-2}
+
+\begin{proposition}[; universal functor bijectivity in 68/044]
+\label{proposition-c-functor-counter}
+The formal exponential need not be injective, and neither exponential
+map need be surjective, for arbitrary module functors.
+\end{proposition}
+
+
+\begin{proof}
+For \(K={\ensuremath{\mathbb{Q}}}\), take \(\mathcal M(R)=R_{\mathrm{red}}\) with its quotient
+\(R\)-module structure. Nilpotent scalars kill this functor, including
+after every base extension. Thus \(H(\mathcal M)=\mathcal{E}(K)\), which
+contains the nonzero identity. Every formal exponential is the identity
+action, so formal exponential is not injective.
+
+For failures of surjectivity, take
+\(\mathcal M(R)=R\oplus\Omega_{R/{\ensuremath{\mathbb{Q}}}}\) and define
+\[\rho_R(\lambda)(a,\omega)=(a,\omega+a\,d\lambda).\]
+These maps are \(R\)-linear, are natural in \(R\), and satisfy
+\(\rho(\lambda+\mu)=\rho(\lambda)\rho(\mu)\); their inverses are
+\(\rho(-\lambda)\). Moreover \((\rho(\lambda)-1)^2=0\).
+The ordinary action has \(\rho(1)=1\). If it were \(e_u\) for a nilpotent
+natural endomorphism \(u\), polynomial logarithm at \(1\) would give \(u=0\),
+whereas \(\rho_{{\ensuremath{\mathbb{Q}}}[t]}(t)(1,0)=(1,dt)\ne(1,0)\).
+
+The restricted formal action is not an exponential either. Let
+\(R={\ensuremath{\mathbb{Q}}}[\epsilon]/(\epsilon^2)\). Then
+\(\Omega_{R/{\ensuremath{\mathbb{Q}}}}={\ensuremath{\mathbb{Q}}}\,d\epsilon\) and
+\(\epsilon\Omega_{R/{\ensuremath{\mathbb{Q}}}}=0\). For any natural endomorphism \(u\),
+\(\exp(\epsilon u_R)=1+\epsilon u_R\), whose difference from the identity
+has zero \(\Omega\)-component. But
+\((\rho_R(\epsilon)-1)(1,0)=(0,d\epsilon)\ne0\).
+All algebraic hypotheses and naturality assertions are explicit in these
+constructions.
+\end{proof}
+
+\section{cote 66: algebraic cycles and the thesis subjects}
+\label{section-cote-66-algebraic-cycles-and-the-thesis--3}
+
+\begin{proposition}[Under stated hypotheses: finite Greenberg comparison]
+\label{proposition-b-finite-greenberg-piecewise}
+\emph{In its source, before it:} Throughout the following proposition \(k\) is algebraically closed, \(R_m=k[t]/(t^m)\), and \(m\geq1\).
+
+Let \(X\) be a separated finite-type \(R_m\)-scheme, not necessarily reduced.
+Its finite Greenberg realization \(\operatorname{Gr}_m(X)\) is a separated
+finite-type \(k\)-scheme characterized by
+\[\operatorname{Gr}_m(X)(A)=X(R_m\otimes_k A)\]
+for every \(k\)-algebra \(A\). Define the finite-partition presheaf by
+\[N_m(X)(Y)=\varinjlim_P\prod_{S\in P}
+ X\bigl(R_m\otimes_k\Gamma(S,\mathcal O_S)\bigr).\]
+There are natural bijections
+\[\begin{aligned}
+ N_m(X)(Y)
+ &\simeq\operatorname{Hom}_k\bigl(T(Y),\operatorname{Gr}_m(X)\bigr)\\
+ &\simeq\operatorname{Hom}_{\operatorname{Abs}_k}
+       \bigl(T(Y),T(\operatorname{Gr}_m(X))\bigr).
+\end{aligned}\]
+In particular this is a realization of the finite-partition construction
+in the absolutely flat category, using its internal products.
+The Greenberg functor preserves products and group objects.
+\end{proposition}
+
+
+\begin{proof}
+We first supply the elementary equal-characteristic construction.
+For an affine \(X\), its coordinate ring has a finite presentation
+\[R_m[z_1,\ldots,z_d]/(f_1,\ldots,f_r).\]
+Replace every \(z_i\) by \(\sum_{0\leq j<m}z_{ij}t^j\) and expand every
+\(f_\ell\) modulo \(t^m\). The \(m\) coefficient equations for each
+\(f_\ell\) are polynomial equations over \(k\). Their common zero scheme
+represents the required functor on \(k\)-algebras. The universal property
+makes the construction independent of the chosen presentation.
+
+It glues for a separated finite-type \(X\). Indeed, for every \(k\)-algebra
+\(A\), the nilpotent immersion
+\(\operatorname{Spec}A\to\operatorname{Spec}A[t]/(t^m)\) is a
+homeomorphism on underlying spaces. Consequently a morphism into \(X\)
+factors through an open \(U\subset X\) exactly when its reduction does.
+Thus the realization of \(U\) is the inverse image of \(U_k\) under the
+reduction morphism. Applying this to a finite affine cover and its
+intersections glues the affine realizations, with precisely the required
+functor of points. The same coefficient construction preserves closed
+immersions. Since the construction preserves products by its universal
+property, the realization of the diagonal is closed, proving separatedness.
+Finite type follows from the finite affine cover and the explicit finite
+polynomial presentations.
+
+This is the equal-characteristic Greenberg functor, equivalently Weil
+restriction along \(\operatorname{Spec}R_m\to\operatorname{Spec}k\).
+The general finite-artinian construction and this identification are
+recorded in Proposition--Definition~7.10 and Remarks~7.17(b)--(d) of the
+corrected version of Bertapelle--González-Avilés
+[BBertapelleGonzalezAviles2022, pp.~50--54, especially (7.19)].
+Its adjunction is
+\[\operatorname{Hom}_k(Z,\operatorname{Gr}_m(X))
+ \simeq\operatorname{Hom}_{R_m}(Z\times_k\operatorname{Spec}R_m,X).\]
+This proves preservation of products and transports group operations
+and their identities.
+
+We have already proved \(T(Y)=\varprojlim_PY_P\). The target
+\(\operatorname{Gr}_m(X)\) is of finite presentation over \(k\), so
+finite-presentation descent and equality after refinement give
+\[\operatorname{Hom}_k(T(Y),\operatorname{Gr}_m(X))
+ =\varinjlim_P\operatorname{Hom}_k(Y_P,\operatorname{Gr}_m(X))\]
+by Lemma \ref{limits-lemma-descend-finite-presentation}.
+The adjunction and the finite disjoint union defining \(Y_P\) identify
+this with \(N_m(X)(Y)\). The second bijection is the defining right
+adjunction for \(T\). Although \(\operatorname{Gr}_m(X)\) can be
+nonreduced, every map from \(T(Y)\) or \(Y_P\) factors through its
+reduction. No reducedness of the Greenberg realization has been
+silently assumed.
+\end{proof}
+
+\begin{theorem}[Comparison with finite piecewise morphisms]
+\label{theorem-c-absolute-flat-piecewise}
+Let \(k\) be algebraically closed, and let \(X,Y\) be separated reduced
+finite-type \(k\)-schemes. There are natural bijections
+\[\operatorname{Hom}_{\mathcal P_k}(X,Y)
+ \simeq \operatorname{Hom}_{\operatorname{Sch}_k}(T(X),Y)
+ \simeq \operatorname{Hom}_{\operatorname{Abs}_k}(T(X),T(Y)).\]
+Consequently \(T\) gives a fully faithful realization of \(\mathcal P_k\)
+as the full subcategory of \(\operatorname{Abs}_k\) with objects \(T(X)\)
+arising from separated finite-type reduced schemes (and their finite stratifications).
+Its categorical product is
+\[T(X)\mathbin{\times_{\operatorname{Abs}_k}}T(Y)
+   \simeq T(X\times_kY)
+   \simeq T\bigl(T(X)\times_kT(Y)\bigr).\]
+The product occurring inside the last \(T\) is the ordinary scheme product.
+It need not itself be absolutely flat.
+\end{theorem}
+
+
+\begin{proof}
+We give the finite-partition limit argument, including the reduction
+and finiteness points. Let \(\mathfrak P(X)\) be the directed system of
+finite partitions of \(X\) into affine locally closed reduced subschemes.
+Such partitions exist by noetherian induction. Common refinements
+exist: intersect two partitions and, if necessary, subdivide the
+intersections into finitely many affine locally closed reduced pieces.
+Write \(X_P=\coprod_{S\in P}S\). Each \(X_P\) is affine, of finite type,
+and reduced. For a refinement \(P'\) of \(P\) there is a natural morphism
+\(X_{P'}\to X_P\). These transition morphisms are affine: the inverse
+image of each affine component is a finite disjoint union of affine
+components. Let \(L=\varprojlim_P X_P\); it is an affine scheme.
+
+Its coordinate ring is absolutely flat. A function \(b\) in that ring
+comes from some \(\Gamma(X_P,\mathcal O)\), since the ring is a filtered
+colimit. Subdivide every component of \(P\) into \(D(b)\) and \(V(b)_{
+\mathrm{red}}\). These are affine locally closed reduced subschemes,
+so they form a refinement. On the resulting disjoint union define
+\(b^{[-1]}\) to be \(b^{-1}\) on \(D(b)\) and zero on \(V(b)_{
+\mathrm{red}}\). It satisfies
+\(b^2b^{[-1]}=b\) and \(b(b^{[-1]})^2=b^{[-1]}\). Thus every element of
+the limit ring has a pointwise inverse. Reduction of the closed
+strata is essential here: no nilpotent thickening has been retained.
+
+We next identify \(L\) with \(T(X)\) by the universal property. If \(Z\) is
+absolutely flat and \(f:Z\to X\) is a morphism, the inverse image of every
+constructible subset of \(X\) is clopen in \(Z\). This can be checked
+locally on affine opens: every principal open in the spectrum of an
+absolutely flat ring is clopen, and each constructible subset of the
+noetherian scheme \(X\) is a finite Boolean combination of such opens.
+Moreover, a morphism from a reduced scheme whose image is contained
+in a locally closed reduced subscheme factors through that subscheme;
+on a closed affine piece, its defining ideal maps into all primes and
+hence to zero. It follows that \(f\) factors uniquely through \(X_P\)
+for every \(P\), using the clopen inverse-image pieces of \(Z\). The
+factorizations are compatible with refinement. Hence \(f\) factors
+uniquely through \(L\). This proves \(L\simeq T(X)\).
+
+Since \(Y\) is of finite presentation over \(k\), the standard limit
+theorem gives
+\[\operatorname{Hom}_k(T(X),Y)
+ =\varinjlim_P\operatorname{Hom}_k(X_P,Y).\]
+Here all hypotheses are present: the stages are quasi-compact and
+quasi-separated, and the transition maps are affine. One may apply
+Stacks, Lemma 32.10.1, parts (2) and (3), tag 01ZMLemma \ref{limits-lemma-descend-finite-presentation}, to the section of
+\(Y\times_k T(X)\to T(X)\) corresponding to a morphism; both this
+product and the identity source descend to each stage. This proves
+both existence of a finite stage and equality after a common
+refinement. A morphism \(X_P\to Y\) is exactly a map regular on every
+piece of \(P\). Two such maps agree as maps of \(k\)-points exactly when
+their restrictions to a common refinement agree as scheme morphisms,
+because the pieces are reduced and of finite type over an algebraically
+closed field. The colimit is therefore
+\(\operatorname{Hom}_{\mathcal P_k}(X,Y)\). The second displayed
+bijection is the defining adjunction for \(T(Y)\).
+
+For products, test against an arbitrary \(Z\in\operatorname{Abs}_k\):
+\[\begin{aligned}
+ \operatorname{Hom}(Z,T(X\times_kY))
+  &\simeq\operatorname{Hom}(Z,X\times_kY)\\
+  &\simeq\operatorname{Hom}(Z,T(X))\times
+          \operatorname{Hom}(Z,T(Y)).
+\end{aligned}\]
+This proves the internal product formula. Applying the same argument
+to the ordinary product \(T(X)\times_kT(Y)\) proves the second formula.
+The terminal object is \(\operatorname{Spec}k\), so this fully faithful
+realization preserves the finite products used to define group objects.
+\end{proof}
+
+\section{Grothendieck's Picard and Jacobian dossiers}
+\label{section-grothendieck-s-picard-and-jacobian-dossi-4}
+
+\begin{proposition}[H3b: augmentation alone does not repair ordinary degree zero; Refuted claim]
+\label{proposition-h3b}
+On the perfect étale site, no source object \(P\) can give
+isomorphisms
+\[\mathop{\mathrm{Hom}}(P,G^{\mathrm{perf}})\simeq H^0(k(t),G)\]
+natural in all commutative algebraic \(k\)-groups \(G\), where the
+right side means ordinary rational points. This applies also to
+any proposed augmented \(J_{\mathrm{aug}}\).
+\end{proposition}
+
+
+\begin{proof}
+Take \(G=\mathbf G_a\) and its homomorphism \(F:x\mapsto x^p\).
+The induced endomorphism of \(G^{\mathrm{perf}}\) is an isomorphism,
+so it acts bijectively on \(\mathop{\mathrm{Hom}}(P,G^{\mathrm{perf}})\) for every
+\(P\). On \(H^0(k(t),\mathbf G_a)=k(t)\) it is not surjective: if
+\(h^p=t\), the valuation at \(t=0\) gives \(p\,v_0(h)=1\), a
+contradiction. Naturality would conjugate these two maps, which
+is impossible. Thus both the augmentation and the perfection of
+the geometric/coefficient argument must be specified before an
+all-degree comparison can be asserted. This does not affect
+higher Ext vanishing in the precisely stated categories.
+\end{proof}
+
+\bibliography{functors-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

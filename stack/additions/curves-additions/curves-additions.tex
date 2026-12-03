@@ -1,0 +1,3352 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Algebraic Curves}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{curves-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 55 of them, from 17 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
+\label{section-grothendieck-s-conformal-surgery-thesis--1}
+
+\begin{theorem}[Classification of the real elliptic groups]
+\label{theorem-a-real-elliptic}
+Every elliptic curve over \(\mathbb R\), with its origin, is isomorphic
+over \(\mathbb R\) to exactly one member of the following two disjoint
+families, with complex conjugation as real structure:
+\[E_a(\mathbb C)=\mathbb C/(\mathbb Z+i\sqrt a\,\mathbb Z),
+ \qquad
+ E'_a(\mathbb C)=\mathbb C/
+       \bigl(\mathbb Z+\tfrac{1+i\sqrt a}{2}\mathbb Z\bigr),
+ \qquad a>0.\]
+For a fixed complex elliptic curve admitting a real structure, there
+are two real forms. Except for the square lattice, they are either
+\(\{E_a,E_{1/a}\}\) or \(\{E'_a,E'_{1/a}\}\) with \(a>1\).
+For the square lattice they are \(E_1\) and \(E'_1\).
+For the hexagonal lattice they are \(E'_3\) and \(E'_{1/3}\).
+The corresponding modular functions are
+\[j(E_a)=j(i\sqrt a),\qquad
+ j(E'_a)=j\bigl((1+i\sqrt a)/2\bigr).\]
+In each family \(j(a)=j(1/a)\). In particular the guess
+\(j=c\log a\) on 67/097 is false for every constant \(c\).
+\end{theorem}
+
+
+\begin{proof}
+Uniformize a real elliptic curve by \(\mathbb C/\Lambda\). Its
+origin-preserving antiholomorphic involution lifts to
+\(z\mapsto u\overline z\) with \(u\overline u=1\). Choose \(c\ne0\) such
+that \(cu=\overline c\); multiplication by \(c\) makes the involution
+ordinary conjugation. Thus \(\Lambda\) is invariant under conjugation.
+Put \(P=\Lambda\cap\mathbb R\) and \(Q=\Lambda\cap i\mathbb R\).
+They have rank one: the real-linear involution has one-dimensional
+positive and negative eigenspaces and its integral matrix supplies
+rational eigenvectors. Moreover
+\[2\Lambda\subset P\oplus Q\subset\Lambda.\]
+The subgroup \(\Lambda/(P\oplus Q)\) of
+\(\tfrac12(P\oplus Q)/(P\oplus Q)\simeq\mathbb F_2^2\) meets neither
+coordinate axis, because \(P,Q\) already contain all lattice points on
+their respective axes. It is therefore either zero or the diagonal
+line. After a positive real rescaling, primitive generators are
+\(1\) and \(i\sqrt a\); the zero and diagonal cases give the two
+displayed lattices.
+
+An origin-preserving isomorphism between two such real elliptic
+curves lifts to \(z\mapsto dz\). Commutation with conjugation on the
+torus implies \(d=\overline d\): the continuous difference
+\((d-\overline d)\overline z\) takes values in a discrete lattice and
+vanishes at zero. Thus \(d\) is real and rescales both primitive
+eigenvectors by the same absolute factor. Their squared-length
+ratio and the index of their sum in the lattice are unchanged.
+This proves uniqueness, including disjointness of the families.
+
+For completeness we determine all forms of a fixed complex curve.
+The finite group of complex scalars preserving \(\Lambda\) is cyclic
+of order \(n=2,4,\) or \(6\). Indeed such a scalar has modulus~1,
+and its trace on the integral rank-two lattice is
+\(u+\overline u\in\mathbb Z\cap[-2,2]\); the possibilities give
+precisely these cyclic groups. Once one antiholomorphic involution
+\(\sigma\) is chosen, all the others are \(u\sigma\). Since
+\(\sigma u\sigma^{-1}=\overline u=u^{-1}\), all these maps square to
+one, and conjugation by a holomorphic scalar \(v\) replaces \(u\) by
+\(v^2u\). Hence there are exactly two conjugacy classes.
+For \(n=2\) or \(6\), \(\sigma\) and \(-\sigma\) represent the two classes.
+Their invariant and anti-invariant primitive vectors are exchanged,
+so \(a\) becomes \(1/a\) and the lattice index is unchanged. If \(a=1\)
+the lattice is square, so this case has already been excluded.
+For \(n=4\), \(\sigma\) and \(-\sigma\) are conjugate; taking
+\(\Lambda=\mathbb Z+i\mathbb Z\), conjugation is split and
+\(i\sigma\) has primitive eigenvectors \(1+i\) and \(1-i\), whose sum
+has index two. Their squared lengths are equal. The two forms are
+therefore \(E_1\) and \(E'_1\).
+
+For the hexagonal lattice choose unit vectors \(u,v\) with angle
+\(60\) degrees, and reflect in the line \(\mathbb Ru\). The primitive
+anti-invariant vector is \(2v-u\), the eigenlattice has index two,
+and
+\[|2v-u|^2=4|v|^2-4\operatorname{Re}(v\overline u)+|u|^2
+         =4-2+1=3.\]
+The parameter is \(3\), not \(\sqrt3\). The opposite reflection gives
+\(1/3\). This proves the correction at all three occurrences on
+67/098. The displayed \(j\) formulas follow from the period ratios.
+The two real forms of a given complex curve have the same \(j\), so
+\(j(a)=j(1/a)\). If \(j=c\log a\), this equality would give
+\(2c\log a=0\) for all \(a>0\), forcing \(c=0\). But \(j(1)=1728\) in
+both families, so the identically zero possibility also fails.
+\end{proof}
+
+\begin{theorem}[Topology and torsors, 67/099--101]
+\label{theorem-a-real-topology}
+For every \(a>0\),
+\[E_a(\mathbb R)\simeq (\mathbb R/\mathbb Z)\times\mathbb Z/2\mathbb Z,
+ \qquad E'_a(\mathbb R)\simeq\mathbb R/\mathbb Z,\]
+as compact real Lie groups. Moreover
+\[H^1(\mathbb R,E_a)\simeq\mathbb Z/2\mathbb Z,
+ \qquad H^1(\mathbb R,E'_a)=0.\]
+The quotient Klein surfaces of the two elliptic groups are
+respectively an annulus and a Möbius band. The unique nonzero
+torsor under \(E_a\) has no real points; its complex curve modulo
+its real structure is a Klein bottle, a surface without boundary.
+Thus the deletion of ``sans'' on 67/101 must be reversed.
+\end{theorem}
+
+
+\begin{proof}
+Write \(b=\sqrt a\). In the split lattice
+\(\Lambda=\mathbb Z+ib\mathbb Z\), a point \(z=x+iby\) is real
+modulo \(\Lambda\) exactly when \(2y\in\mathbb Z\). This gives the
+two circles \(y=0,1/2\) and the displayed direct product, with
+\((ib/2)\) as an order-two point on the second circle. In the
+nonsplit lattice put \(u=1,v=(1+ib)/2\). Conjugation sends
+\(u\) to \(u\) and \(v\) to \(u-v\). The point \(xu+yv\) is fixed modulo
+the lattice exactly when \(y\in\mathbb Z\), so every fixed class
+is represented on the real axis and there is one circle.
+
+Let \(\gamma=\operatorname{Gal}(\mathbb C/\mathbb R)\) and let
+\(\sigma\) be its nontrivial element. The exact sequence of
+\(\gamma\)-modules
+\(0\to\Lambda\to\mathbb C\to E(\mathbb C)\to0\) gives
+\[H^1(\gamma,E(\mathbb C))\simeq H^2(\gamma,\Lambda)
+ =\Lambda^\gamma/(1+\sigma)\Lambda.\]
+Here the higher cohomology of the real vector space \(\mathbb C\)
+vanishes by averaging over the two-element group; the last
+formula follows from its two-periodic resolution, whose
+differentials alternate \(1-\sigma\) and \(1+\sigma\). In the
+split case the denominator is \(2\mathbb Z\) inside
+\(\Lambda^\gamma=\mathbb Z\); in the nonsplit case
+\((1+\sigma)v=u\), so the denominator is all of
+\(\Lambda^\gamma\). This proves both cohomology assertions.
+The standard descent classification identifies this \(H^1\) with
+isomorphism classes of \(E\)-torsors: a cocycle \(c\) changes
+conjugation to \(z\mapsto\overline z+c\), and changing the
+complex trivialization by a translation changes \(c\) by a
+coboundary. This gives a direct verification of that
+classification in the present case.
+
+In the split case the nonzero class is represented by \(c=1/2\).
+The map \(z\mapsto\overline z+1/2\) squares to a lattice
+translation and has no fixed point modulo \(\Lambda\), since
+the real part of \(z-\overline z\) is zero whereas that of
+\(1/2+m+inb\) cannot be zero for an integer \(m\).
+Reflection of the rectangular torus in its real axis gives an
+annulus. The nonsplit reflection has one fixed circle and
+orientation-reversing quotient, yielding a Möbius band:
+one may use the band between adjacent lifts of that circle as
+a fundamental domain, whose two remaining sides are glued
+with a reversal. The free glide reflection in the split case
+identifies the ends of a cylinder with a reversal, giving a
+Klein bottle. These explicit fundamental polygons establish
+the asserted topologies and the absence of boundary in the
+torsor case.
+\end{proof}
+
+\section{cote 66: numerical, homological and rational equivalence}
+\label{section-cote-66-numerical-homological-and-ration-2}
+
+\begin{theorem}[In characteristic $5$; corrected proposition of 67/086]
+\label{theorem-a5-six-points}
+If \(\operatorname{char}k\ne2,5\), a six-point set projectively equivalent to
+\(S_0=\{0,\infty,\pm1,\pm i\}\) determines a unique Klein subgroup \(V\) with \(S(V)=S_0\), and its full projective stabilizer is \(N(V)\simeq\mathfrak S_4\).
+In characteristic \(5\), the same set is \(\mathbf P^1(\mathbf F_5)\), its stabilizer has order \(120\), and exactly five Klein subgroups have this fixed-point set. Retaining the antipodal pairing determined by \(V\) restores the correspondence in characteristic \(5\).
+\end{theorem}
+
+
+\begin{proof}
+Call an unordered quartet harmonic if one, hence every, ordering has cross-ratio in \(\{-1,2,1/2\}\). For each antipodal pair of \(S_0\), its complementary quartet is harmonic. All nonantipodal pairs are equivalent under the normalizer from Proposition~[A5-normalizer]: the corresponding assertion is transitivity on the twelve edges of the octahedron, or follows directly from the two displayed permutations. For the pair \(\{0,1\}\), the complementary quartet \(\{\infty,-1,i,-i\}\) has a cross-ratio equal to \(i\) or \(-i\), depending on the ordering. Such a value is harmonic only if \(i\) or \(-i\) is \(-1,2\), or \(1/2\). Squaring shows respectively \(2=0\), \(5=0\), or \(5/4=0\). Thus outside characteristics \(2,5\), precisely the three antipodal pairs have harmonic complements. In characteristic \(3\) the three harmonic values coincide, but the preceding distinction still holds.
+
+Any projective stabilizer of \(S_0\) must therefore preserve its three pairs. For a chosen pair there is a unique nonidentity projective involution fixing its two points and interchanging the points of each other pair: after sending that pair to \(0,\infty\), it is \(z\mapsto-z\). The three involutions reconstruct \(V_0\). Hence the stabilizer normalizes \(V_0\), proving that it is \(N(V_0)\) and proving uniqueness of \(V\).
+
+In characteristic \(5\) choose \(i=2\). Then \(S_0=\mathbf P^1(\mathbf F_5)\). Every projective map stabilizing this set is defined over \(\mathbf F_5\), because its images on the three points \(\infty,0,1\) determine it uniquely and those images are rational. Conversely every element of \(\operatorname{PGL}_2(\mathbf F_5)\) preserves the set. The order is
+\[|\operatorname{PGL}_2(\mathbf F_5)|=5(5^2-1)=120.\]
+All Klein subgroups over \(k\) are conjugate by Proposition~[A5-normalizer]. If two have the same fixed-point set, any conjugating projective map stabilizes that set. Hence the fibre over \(S_0\) is one orbit of its stabilizer, with isotropy \(N(V_0)\) of order \(24\), and has \(120/24=5\) elements. Finally, the reconstruction from the three distinguished pairs works in characteristic \(5\) as well, so retaining the pairing repairs the statement.
+
+The exact program \texttt{code/part\_a567\_checks.py} enumerates all \(6\cdot5\cdot4=120\) possible images of the projective triple for each odd prime below \(100\). It checks the full stabilizer and every Klein subgroup whose fixed-point union is the six-set; in characteristic \(5\) the outputs are respectively \(120\) and \(5\). This finite certificate supplements, and does not replace, the all-characteristic proof.
+\end{proof}
+
+\begin{theorem}[Real points, torsors, and the topology on 67/101]
+\label{theorem-a7-real-topology}
+The real locus and the first Galois cohomology group are
+\[\begin{array}{c|c|c}
+ E & E({\ensuremath{\mathbb{R}}}) & H^1({\ensuremath{\mathbb{R}}},E)\\\hline
+ E_a & ({\ensuremath{\mathbb{R}}}/{\ensuremath{\mathbb{Z}}})\times({\ensuremath{\mathbb{Z}}}/2{\ensuremath{\mathbb{Z}}}) & {\ensuremath{\mathbb{Z}}}/2{\ensuremath{\mathbb{Z}}}\\
+ E'_a & {\ensuremath{\mathbb{R}}}/{\ensuremath{\mathbb{Z}}} & 0.
+ \end{array}\]
+The quotients of the complex curves by their standard real structures are respectively an annulus and a Möbius band. The unique nontrivial \(E_a\)-torsor has no real point; its antiholomorphic involution is \([z]\mapsto[\bar{z}+1/2]\), and its quotient is a Klein bottle. These torsors together with the two pointed families classify all smooth projective geometrically connected genus-one curves over \({\ensuremath{\mathbb{R}}}\).
+\end{theorem}
+
+
+\begin{proof}
+In the split basis \(u=1,v=i\sqrt a\), conjugation sends \((x,y)\) to \((x,-y)\). Thus fixed points modulo the lattice satisfy \(2y\in{\ensuremath{\mathbb{Z}}}\), giving the two circles \(y=0\) and \(y=1/2\). In the nonsplit basis \(u=1,w=(1+i\sqrt a)/2\), it sends \((x,y)\) to \((x+y,-y)\). The fixed-point condition is \(y\in{\ensuremath{\mathbb{Z}}}\), leaving one circle.
+
+Let \(\Gamma=\operatorname{Gal}({\ensuremath{\mathbb{C}}}/{\ensuremath{\mathbb{R}}})\) and use the exact sequence of \(\Gamma\)-modules
+\[0\longrightarrow\Lambda\longrightarrow{\ensuremath{\mathbb{C}}}\longrightarrow E({\ensuremath{\mathbb{C}}})
+ \longrightarrow0.\]
+The higher cohomology of the real vector space \({\ensuremath{\mathbb{C}}}\) vanishes by averaging over the order-two group. The periodic resolution for a cyclic group therefore gives
+\[H^1(\Gamma,E({\ensuremath{\mathbb{C}}}))\simeq H^2(\Gamma,\Lambda)
+ =\Lambda^\sigma/(1+\sigma)\Lambda.\]
+In the split case the numerator is \({\ensuremath{\mathbb{Z}}} u\) and the denominator \(2{\ensuremath{\mathbb{Z}}} u\). In the nonsplit case \((1+\sigma)w=u\), so the quotient is zero. This is Galois cohomology of the elliptic curve, which classifies its torsors by [MilneEC2021A567, IV, Theorem 7.8]; alternatively the description follows directly by changing a chosen complex point on a torsor, changing the translation term of its real involution by a coboundary.
+
+For the nontrivial split cocycle, \(\tau[z]=[\bar{z}+1/2]\) satisfies \(\tau^2[z]=[z+1]=[z]\). A fixed point would satisfy \(z-\bar{z}=1/2+m+ni\sqrt a\) for integers \(m,n\), impossible upon taking real parts. Thus the torsor has no real points. Conversely any real point on a torsor trivializes it by translation, so this nontrivial class is the only pointless form with that Jacobian.
+
+The quotient by either reflection is a compact surface whose boundary is exactly its fixed locus: locally the quotient of complex conjugation is a half-disc. Its Euler characteristic is
+\[\chi(E({\ensuremath{\mathbb{C}}})/\sigma)=\tfrac12\bigl(\chi(E({\ensuremath{\mathbb{C}}}))+\chi(E({\ensuremath{\mathbb{R}}}))\bigr)=0,\]
+as follows from a triangulation compatible with the fixed circles. The classification of compact surfaces therefore gives an annulus when there are two boundary circles and a Möbius band when there is one. The free involution \(\tau\) reverses orientation; its quotient is closed, nonorientable, and has Euler characteristic zero, hence is a Klein bottle. In particular the struck word ``sans'' on 67/101 must be restored: a nontrivial torsor gives a surface without boundary. Every genus-one real curve is a torsor under its Jacobian by [MilneEC2021A567, IV, Theorem 7.19], and the preceding cohomology calculation exhausts all such torsors. Distinct parameters remain distinct because an isomorphism of real genus-one curves induces an isomorphism of their real Jacobians.
+\end{proof}
+
+\section{From Grothendieck's manuscripts (Montpellier archive), cote 57}
+\label{section-from-grothendieck-s-manuscripts-montpell-3}
+
+\noindent
+Results library, Chapter 181. This chapter organizes the connectedness, Picard restriction and formal comparison results extracted from Grothendieck’s Montpellier dossiers and subsequent work. The Picard results 181.12–181.27 distinguish geometric point groups, torsion Neron–Severi classes and infinitesimal information; 181.39–181.74 develop formal functions, local depth and neighborhood algebraization. The counterexamples explicitly delimit several historical formulations, while 181.75–181.90 give later geometric consequences and 181.91–181.92 record the separate abelian arithmetic bound and its source audit. The arguments rely principally on Grothendieck’s EGA III (1961–1963), SGA 2 (1968), SGA 6 (1971) and the cited later inputs, including Langer (2011), Deligne (1974) and Tate (1966). Relevant Stacks chapters are Cohomology of Schemes, Local Cohomology, Dualizing Complexes, Algebraic and Formal Geometry, Descent and Fundamental Groups of Schemes; verified tags below often serve as dependencies rather than complete homes. The chapter develops the parafactorial themes of chapter 178, uses the Picard-kernel results of chapter 326 and the surface results of chapter 381, and is complemented by the related dossier entries in chapter 388.
+
+\begin{proposition}[Frobenius and one minus Frobenius have different kernels]
+\label{proposition-h0a2-1-117}
+Over an algebraically closed field of characteristic two, E:y\ensuremath{^{2}}+y=x\ensuremath{^{3}} has one-dimensional H1(O\_E), Frobenius zero, and different kernels for F and 1\ensuremath{-}F.
+\end{proposition}
+
+
+\noindent
+This is a special case of Lemma \ref{coherent-lemma-cohomology-projective-space-over-ring}.
+
+\noindent\textit{Source.} Stated by Grothendieck in his manuscripts (Montpellier archive), cote 57/099.19–24; 57/100.8; explicit formula check (stated; 2026-11-26; explicit version, consequence, or audit in this run). The precise statement and the proof are this project's reconstruction.
+
+\begin{proof}
+The equation and smoothness computation are ours, not an alternative transcription.
+
+The projective cubic is \(y^2z+yz^2=x^3\) in characteristic two. Its partial derivatives are \(x^2,z^2,y^2\), which have no common projective zero, so it is smooth. Its genus is one and it has the point at infinity. The invariant differential on the affine equation is \(dx\), since the derivative with respect to \(y\) is one. The function \(x\) is a separating coordinate; Cartier kills \(dx=d(x)\), hence kills the global one-dimensional space of differentials. Serre duality identifies Frobenius on \(H^1(\mathcal O_E)\) with the semilinear dual of Cartier, so Frobenius is zero. Consequently \(\ker F\) is one-dimensional and \(\ker(1-F)=0\). The additive Frobenius and Artin--Schreier sequences yield the two different torsor groups. This supplies an explicit smooth proper example with every hypothesis for the formula slips H0A2.1.27 and .30.
+
+The Cartier--Frobenius duality is the standard smooth-curve form of the differential sequence used on 57:100.
+
+High: hypotheses and indicated proof or counterexample checked.
+\end{proof}
+
+\section{Fermat’s theorem for Selmer sections in solvable quotients}
+\label{section-fermat-s-theorem-for-selmer-sections-in--4}
+
+\noindent
+Results library, Chapter 113. A point-or-cusp Selmer section is locally represented by a full point or cusp section at each place. The classification in 113.113 at odd exponents divisible by 3, 5 or a regular prime greater than 5 applies in every finite derived quotient and in the maximal prosolvable quotient. The compact localization theorem includes the degree-eleven Jacobian, of rank six. The arguments develop the Stacks Project chapters Fundamental Groups of Schemes, Étale Cohomology and Picard Schemes of Curves using Gross and Rohrlich (1978), McCallum (1994) and Stoll (2007). Chapters 111–112 treat finite descent and Chapter 119 gives the degree-eleven arithmetic separately. The local reductions also use the Stacks Project chapters Fields, Commutative Algebra, Varieties, Algebraic Curves and Semistable Reduction.
+
+\begin{lemma}[Free cyclic action on the Fermat quotient]
+\label{lemma-lem-irreg-quotient-free}
+Use \(F_p:X^p+Y^p=Z^p\) and its smooth cyclic quotient \(C_{a,b,c}:y^p=x^a(1-x)^b\), with \(a,b,c\) nonzero modulo \(p\) and \(a+b+c=0\) modulo \(p\). The points \(O_0,O_1,O_\infty\) are its branch points, and \(j\) is the Abel--Jacobi map based at \(O_0\). The morphism \(f\) is the quotient by the free action
+\begin{equation}
+ \mu_p\times F_p\longrightarrow F_p,\qquad
+ \zeta\cdot(X:Y:Z)=(\zeta^bX:\zeta^{-a}Y:Z).
+\end{equation}
+In particular, \(f:F_p(\mathbb Q_p)\to C_{a,b,c}(\mathbb Q_p)\) is injective.
+Moreover \(j(O_0),j(O_1),j(O_\infty)\) are torsion points.
+\end{lemma}
+
+
+\begin{proof}
+The functions in [eq:irreg-quotient-map] are invariant under
+[eq:irreg-action]. Over the \(x\)-line, the function field of
+\(F_p\) has degree \(p^2\), whereas
+\(\mathbb Q(x,y)/\mathbb Q(x)\) has degree \(p\), since the valuation \(a\) at
+\(x=0\) is not divisible by \(p\). These invariants therefore give
+the quotient field, and hence the quotient curve.
+
+At a point with all coordinates nonzero, a projective stabilizer
+must have \(\zeta^b=\zeta^{-a}=1\), hence \(\zeta=1\).
+At \(X=0\) the stabilizer condition is \(\zeta^{-a}=1\);
+at \(Y=0\) it is \(\zeta^b=1\); and at \(Z=0\) it is
+\(\zeta^{a+b}=1\). Each again forces \(\zeta=1\), using
+\(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  abc\). Thus the action is free in every stratum and the
+proper quotient is a \(\mu_p\)-torsor.
+
+If two \(\mathbb Q_p\)-points have the same image, the unique geometric
+element carrying one to the other is Galois-fixed, hence lies in
+\(\mu_p(\mathbb Q_p)=\{1\}\). This proves injectivity, including at the
+boundary.
+
+Finally,
+\[\operatorname{div}(x)=p(O_0-O_\infty),\qquad
+ \operatorname{div}(1-x)=p(O_1-O_\infty).\]
+Their classes show that each of the three images under \(j\) is
+killed by \(p\).
+\end{proof}
+
+\begin{lemma}[The published canonical quartic]
+\label{lemma-lem-nineteen-canonical}
+For the smooth model \(C:y^{19}=x(1-x)^7\) let \(J=\operatorname{Jac}(C)\), \(c(x,y)=(1/(1-x),-y^7/(1-x)^3)\), and \(A=\operatorname{Jac}(C/\langle c\rangle)\). The genus-three quotient has the following plane-quartic
+model, already published as \(X_{15}\) by
+[KilicerEtAl2018, author pp.~2 and 22; Table~1, case~15, p.~5].
+Its identification with this Fermat quotient is the known isomorphism of
+[Tafazolian2026, Remark~7.2, p.~12]:
+\[\begin{split}
+0={}&a^4-a^3b+2a^3d+2a^2bd+2a^2d^2-2ab^2d\\
+ &+4abd^2-b^3d+3b^2d^2+2bd^3+d^4.
+\end{split}\]
+\end{lemma}
+
+
+\begin{proof}
+The holomorphic differentials on \(C\) are
+\[\omega_h=(1-x)^{\lfloor7h/19\rfloor}\frac{dx}{y^h},\qquad
+ h\in\{5,8,10,12,13,15,16,17,18\}.\]
+Their orders at the three branch points are respectively
+\(18-h\), \(19b+18-7h\), and \(8h-19b-20\), where \(b=\lfloor7h/19\rfloor\);
+all are nonnegative. Direct substitution gives
+\(c^*\omega_h=(-1)^{b-h}\omega_{7h\bmod19}\).
+The three orbit sums form the invariant basis. Thus the invariant
+holomorphic differentials have common
+factor \(dx/y^{18}\) and coefficient functions
+\[\begin{split}
+ a&=(1-x)y^{13}+(1-x)^5y^2-(1-x)^6y,\\
+ b&=(1-x)^2y^{10}+(1-x)^6+(1-x)^4y^6,\\
+ d&=(1-x)^3y^8-(1-x)^4y^5+(1-x)^5y^3.
+\end{split}\]
+Substitution and reduction by \(y^{19}=x(1-x)^7\) prove
+the quartic relation. The three differentials are linearly independent, as their coefficient
+functions have disjoint powers of \(y\) of degree less than nineteen.
+They form the full canonical system of the genus-three quotient.
+Its image lies in the displayed smooth quartic, whose smoothness
+is part of the cited published model. Since a plane quartic has degree
+four and the canonical divisor of a genus-three curve has degree
+four, the canonical map has degree one. This identifies the quotient
+with the published curve. Exact substitution and rational linear
+algebra also verify that its six quadratic canonical monomials are
+independent. Small-prime plane counts at seven and eleven are eighteen
+and eight, agreeing with traces \(-10\) and \(4\) from the CM formula.
+No general assertion about reduction of this particular integral
+quartic is required by the coefficient algorithm.
+\end{proof}
+
+\section{The arithmetic quotient of the profinite Grothendieck–Teichmüller group}
+\label{section-the-arithmetic-quotient-of-the-profinite-5}
+
+\noindent
+Results library, Chapter 152. This chapter compares full profinite GT with its arithmetic subgroup through radical fields, cyclotomic homology and the integral Magnus filtration. The relative abelian splitting in 152.169 and the explicit quadratic section in 152.35 distinguish the unresolved relative characters from the arithmetic classes that already lift. The dyadic free-product theorem 152.40 and the exceptional index-four calculation at 163 in 152.155 give different kinds of control over the full and arithmetic images. The constructions use Furusho (2003), the tangential unramifiedness of Hain and Matsumoto (2003), and the CM reciprocity comparison of Otsubo (2016). Read alongside chapters 101 and 150 and the pro-two presentation in chapter 155, the chapter extends the Stacks Project treatments in Fundamental Groups of Schemes, Étale Cohomology, Fields, Commutative Algebra, Algebraic Curves, Moduli of Curves and Brauer Groups.
+
+\begin{proposition}[Generic elliptic division norm]
+\label{proposition-prop-generic-elliptic-division-norm}
+Write \(\chi_{-4}(\ell)=(-1)^{(\ell-1)/2}\) for the quadratic character of the Gaussian field at the odd prime \(\ell\).
+
+Let
+\[E_{A,B}:y^2=x^3+Ax^2+Bx,\qquad B(A^2-4B)\ne0,\]
+over a field of characteristic zero. Thus \((0,0)\) is a
+specified nonzero two-torsion point. For an odd prime
+\(\ell\), put \(M=(\ell^2-1)/4\), which is even, and
+choose one point in each pair \(\{Q,-Q\}\) of nonzero
+\(\ell\)-torsion points. Define
+\[F_B(Q)=\frac{x(Q)^2-B}{2y(Q)},\qquad
+ D_\ell=B^{-M/2}\prod_{Q\bmod\{\pm1\}}F_B(Q).\]
+Then
+\begin{equation}
+                          D_\ell^2=\frac{\chi_{-4}(\ell)}{\ell}.
+\end{equation}
+Changing representatives changes \(D_\ell\) only by a sign.
+It is unchanged by the coordinate scaling
+\((x,y,A,B)\mapsto(u^2x,u^3y,u^2A,u^4B)\).
+
+For \(A=0,B=-1\), group the representatives in pairs
+\(Q,\iota Q\), one such pair for each order-four CM orbit,
+where \(\iota(x,y)=(-x,iy)\). Then the tensor
+\(C_\ell=\prod_{Q\bmod\langle\iota\rangle}F_{-1}(Q)\)
+satisfies, with those representative choices,
+\begin{equation}
+                                  D_\ell=C_\ell^2.
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+The addition law gives the duplication identity
+\[x(2Q)=\frac{(x(Q)^2-B)^2}{4y(Q)^2}.\]
+The denominator and numerator of \(F_B(Q)\) are nonzero
+for nonzero odd-order \(Q\): otherwise \(Q\) is
+two-torsion, or \(2Q=(0,0)\), respectively.
+
+The odd division polynomial has the form
+\[\psi_\ell(x)=\ell
+                      \prod_{Q\bmod\{\pm1\}}(x-x(Q)).\]
+We check its constant coefficient. The initial values at
+\((0,0)\) are \(\psi_1=1\), \(\psi_3=-B^2\), and
+every even division polynomial vanishes there. The usual
+addition-law recursion
+\[\psi_{2m+1}=\psi_{m+2}\psi_m^3
+                              -\psi_{m-1}\psi_{m+1}^3\]
+then gives, for every odd \(n\),
+\[\psi_n(0)=(-1)^{(n-1)/2}B^{(n^2-1)/4}.\]
+For clarity, when \(n=4k+1\), the only surviving term is
+\(-\psi_{2k-1}\psi_{2k+1}^3\). Its sign is positive
+and its exponent of \(B\) is
+\((k^2-k)+3(k^2+k)=4k^2+2k\).
+When \(n=4k+3\), the surviving term is
+\(\psi_{2k+3}\psi_{2k+1}^3\). Its sign is negative
+and its exponent is
+\((k^2+3k+2)+3(k^2+k)=4k^2+6k+2\).
+These are precisely the required exponents.
+
+The number of factors in the displayed product for
+\(\psi_\ell\) is \(2M\), which is even. Evaluation
+at zero therefore gives
+\[\prod_{Q\bmod\{\pm1\}}x(Q)
+                         =\frac{\chi_{-4}(\ell)B^M}{\ell}.\]
+Multiplication by two permutes the nonzero torsion pairs.
+Squaring the product defining \(D_\ell\), and applying
+the duplication identity, proves
+[eq:generic-elliptic-norm-square].
+The sign assertion follows from \(F_B(-Q)=-F_B(Q)\).
+Under the coordinate scaling, each factor of \(F_B\)
+is multiplied by \(u\); there are \(2M\) factors.
+The normalizing term \(B^{M/2}\) is also multiplied
+by \(u^{2M}\), proving invariance.
+
+At the CM point,
+\(F_{-1}(\iota Q)=-iF_{-1}(Q)\). Thus
+\[D_\ell=(-1)^{-M/2}(-i)^M C_\ell^2=C_\ell^2,\]
+because \(M\) is even. This proves
+[eq:quadratic-norm-is-square-of-cm-norm].
+\end{proof}
+
+\begin{lemma}[Gaussian norm v4 cover]
+\label{lemma-lem-gaussian-norm-v4-cover}
+\emph{In its source, before it:} Let \(E:y^2=x^3-x\), let \(T_0=(0,0)\), \(T_+=(1,0)\), \(T_-=(-1,0)\), and put \[F(Q)=\frac{x(Q)^2+1}{2y(Q)}.\] The notation \(\tau_T\) means translation by \(T\).
+
+On \(E:y^2=x^3-x\) put \(F(x,y)=(x^2+1)/(2y)\), with \(T_0=(0,0)\) and \(T_\pm=(\pm1,0)\). Write \(\tau_T\) for translation by \(T\). For odd \(\ell\), \(C_\ell\) is the product of \(F(Q)\) over representatives of the orbits of multiplication by \(i\) on nonzero \(\ell\)-torsion.
+
+The morphism \(F:E\to\mathbf P^1\) is a Galois cover
+of degree four with deck group
+\[\{1,\tau_{T_0},\tau_{T_+}[-1],\tau_{T_-}[-1]\}
+                              \simeq(\mathbf Z/2)^2.\]
+Its branch values are \(1,-1,i,-i\). It restricts to
+an unramified cover
+\[E\setminus E[4]\longrightarrow
+       \mathbf P^1\setminus\{0,\infty,1,-1,i,-i\}.\]
+For every odd prime \(\ell\), the values \(F(Q)^4\),
+with one \(Q\) in each order-four CM orbit on
+\(E[\ell]\setminus\{0\}\), form a configuration of
+\(M=(\ell^2-1)/4\) distinct points of
+\(\mathbf P^1\setminus\{0,1,\infty\}\).
+\end{lemma}
+
+
+\begin{proof}
+The addition formulas give
+\[\tau_{T_0}(x,y)=(-1/x,y/x^2),\qquad
+ \tau_{T_+}(x,y)=((x+1)/(x-1),-2y/(x-1)^2).\]
+Thus \(F\circ\tau_{T_0}=F\),
+\(F\circ\tau_{T_+}=-F\), and \(F\circ[-1]=-F\).
+The four displayed automorphisms preserve \(F\) and form
+a four-group. The poles of \(F\) are the four points
+of \(E[2]\), each simple, so its degree is four. This
+proves the deck-group assertion.
+
+The nontrivial translation has no fixed points. The fixed
+points of \(\tau_{T_+}[-1]\), respectively
+\(\tau_{T_-}[-1]\), satisfy \(2Q=T_+\), respectively
+\(2Q=T_-\). Since \(F(Q)^2=x(2Q)\), their images are
+respectively \(\{1,-1\}\) and \(\{i,-i\}\).
+The fibers over zero and infinity are respectively
+\([2]^{-1}(T_0)\) and \(E[2]\). Together with the four
+branch fibers, these are exactly \(E[4]\), proving the
+unramified assertion.
+
+The function \(F(Q)^4=x(2Q)^2\) is the order-four CM
+quotient of \(2Q\). Multiplication by two is a bijection
+on \(E[\ell]\), commuting with the CM automorphism.
+Thus distinct CM orbits give distinct values. None of
+these values is zero, one, or infinity, since the omitted
+fibers consist of four-torsion points.
+\end{proof}
+
+\begin{proposition}[Gaussian division norm]
+\label{proposition-prop-gaussian-division-norm}
+Write \(\chi=\chi_{-4}(\ell)=(-1)^{(\ell-1)/2}\) for the quadratic character of the Gaussian field at the odd prime \(\ell\). On \(E:y^2=x^3-x\) put \(F(x,y)=(x^2+1)/(2y)\), with \(T_0=(0,0)\) and \(T_\pm=(\pm1,0)\). Write \(\tau_T\) for translation by \(T\). For odd \(\ell\), \(C_\ell\) is the product of \(F(Q)\) over representatives of the orbits of multiplication by \(i\) on nonzero \(\ell\)-torsion.
+
+One has the exact identity
+\[C_\ell^4=\frac{\chi}{\ell}.\]
+For the action of the residue norm-one torus
+\[T_\ell=
+ \{a\in(\mathbf F_\ell[i])^\times:a\overline a=1\}\]
+on the \(\ell\)-torsion points, the multiplier of \(C_\ell\)
+is its quadratic character:
+\[\frac{a(C_\ell)}{C_\ell}
+                    =a^{(\ell-\chi)/2}\in\{1,-1\}.\]
+The notation on the left means the monomial action on the factors,
+using the second identity in
+the identity \(F(iQ)=-iF(Q)\); it does not presume an
+arithmetic realization of \(a\).
+\end{proposition}
+
+
+\begin{proof}
+We recall the division-polynomial computation, including its
+normalization. On \(y^2=x^3-x\), the standard addition-law
+recursions begin with
+\[\psi_0=0,\quad \psi_1=1,\quad \psi_2=2y,\quad
+ \psi_3=3x^4-6x^2-1,\quad
+ \psi_4=4y(x^6-5x^4-5x^2+1)\]
+and are
+\[\psi_{2m+1}=\psi_{m+2}\psi_m^3-\psi_{m-1}\psi_{m+1}^3,
+ \qquad
+ \psi_{2m}=\frac{\psi_m}{2y}
+       \bigl(\psi_{m+2}\psi_{m-1}^2
+                       -\psi_{m-2}\psi_{m+1}^2\bigr).\]
+The apparent denominator cancels in the even recursion.
+These are the recursions obtained from the chord-and-tangent
+addition formulas. In particular \(\psi_\ell\) has leading
+coefficient \(\ell\), degree \((\ell^2-1)/2\), and simple roots
+at the abscissae of nonzero \(\ell\)-torsion points, modulo sign.
+
+At \((0,0)\), every even division polynomial is zero.
+The odd recursion proves by induction that
+\[\psi_n(0)=(-1)^{(n-1)/2}\qquad(n\text{ odd}).\]
+Indeed for \(n=2m+1\) with \(m=2k\) the surviving term is
+\(-\psi_{2k-1}\psi_{2k+1}^3\), of sign \(+1\);
+with \(m=2k+1\) it is
+\(\psi_{2k+3}\psi_{2k+1}^3\), of sign \(-1\).
+Let \(M=(\ell^2-1)/4\), which is even.
+Pairing the abscissae under \(\iota\) gives
+\[\psi_\ell(x)=
+          \ell\prod_{Q\ {\rm representative}}
+                       (x^2-x(Q)^2).\]
+Evaluating at zero, and using that \(M\) is even, proves
+\[\prod_{Q\ {\rm representative}}x(Q)^2
+                         =\frac{\chi}{\ell}.\]
+Multiplication by two permutes the orbit set. Equation
+[eq:gaussian-norm-function] now gives the claimed fourth
+power of \(C_\ell\).
+
+For the second assertion, identify \(E[\ell]\) with the
+two-dimensional \(\mathbf F_\ell\)-space \(\mathbf F_\ell[i]\).
+The torus \(T_\ell\) is cyclic of order \(n=\ell-\chi\),
+and it acts freely on the nonzero vectors. In the nonsplit
+case this follows because every nonzero vector is a field unit.
+In the split case a nonidentity element is
+\((a,a^{-1})\) with \(a\ne1\); neither eigenvalue is one,
+so it also fixes no nonzero vector. The number of torus orbits
+is
+\[\frac{\ell^2-1}{\ell-\chi}=\ell+\chi,
+                                      \qquad \ell+\chi\equiv2\pmod4.\]
+Choose a generator \(b\) of \(T_\ell\) with \(b^{n/4}=\iota\).
+On each regular \(T_\ell\)-orbit, choose representatives
+\(v,bv,\ldots,b^{n/4-1}v\) for its \(\langle\iota\rangle\)-orbits.
+Multiplication by \(b\) permutes all these factors except the
+last, which acquires the multiplier \(-i\).
+Over all \(\ell+\chi\) torus orbits the multiplier is therefore
+\[(-i)^{\ell+\chi}=-1.\]
+For \(a=b^r\), it is \((-1)^r=a^{n/2}\), as asserted.
+Changing the chosen representatives does not affect the result,
+because \(T_\ell\) commutes with \(\iota\).
+\end{proof}
+
+\section{explicit equations, bounded excess, heights as counting problems}
+\label{section-explicit-equations-bounded-excess-height-6}
+
+\begin{theorem}
+\label{theorem-thm-ff-genus}
+\emph{In its source, before it:} Let \(C\) be the smooth projective completion.
+
+For the normalization of Theorem~[thm:ff-unit], \(C\) is geometrically integral and its genus and geometric \(p\)-rank are both
+\[g(C)=f_p(C)=(p-1)(N-1-K_*S).\]
+For the original binary construction the same formula holds with \(K\) in place of \(K_*\). In the unit normalization either invariant, even modulo \(p\), determines \(S\bmod p\) by
+\[S\equiv K_*^{-1}\bigl(g(C)+N-1\bigr)\pmod p.\]
+\end{theorem}
+
+
+\begin{proof}
+The rational function \(A/B\) has a simple pole at precisely those roots of \(B\) where \(A\) is nonzero. There are \(b=N-K_*S\) such poles. The other roots are removable, because \(B\) is squarefree. Since \(\deg A<N\), there is no pole at infinity; since \(A(1)=1\), at least the pole at \(1\) remains. A function \(h^p-h\) over \(\overline{\mathbb F}_p(X)\) has all pole orders divisible by \(p\). Thus \(A/B\) cannot be of that form. The Artin--Schreier polynomial is irreducible: its splitting field is obtained by adjoining any one root, and its Galois group is a subgroup of the additive group \(\mathbb F_p\); failure of irreducibility would make that group trivial and give a root in the rational-function field. Hence the extension has degree \(p\) even geometrically.
+
+Every pole has lower ramification jump one, and different exponent \(2(p-1)\). Riemann--Hurwitz gives
+\(2g-2=-2p+2b(p-1)\), so \(g=(p-1)(b-1)\). The Deuring--Shafarevich formula gives \(f_p=(p-1)(b-1)\). These are the specializations \(e_j=2\) of Pries and Zhu (2012, Lemma~2.6, p.~712) [ff-pries-zhu]. Reduction modulo \(p\) gives \(g\equiv K_*S-N+1\), proving the decoding formula.
+\end{proof}
+
+\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
+\label{section-hodge-conjecture-weil-classes-mumford-s--7}
+
+\begin{proposition}[C30: the commutator norm gap]
+\label{proposition-c30}
+Let \(E/\overline{\mathbb F}_p\) be supersingular with a specified embedding \(\mathcal O_K=\mathbb Z[\omega]\subset\operatorname{End}(E)\), where \(K=\mathbb Q(\omega)\) and \(\omega^2+\omega+1=0\). Let \(n\) be the reduced norm on \(D=\operatorname{End}^0(E)\), and let \(n_\perp(u)\) be the norm of the component perpendicular to \(K\). Then
+\[n([\omega,u])=3n_\perp(u).\]
+For every actual endomorphism \(u\notin K\), this is a positive integer divisible by \(p\). Consequently
+\[n(u)\geq n_\perp(u)\geq p/3,
+\qquad n(u)\geq\lceil p/3\rceil.\]
+In particular every endomorphism of norm at most three lies in \(\mathcal O_K\) if \(p\geq11\).
+\end{proposition}
+
+
+\begin{proof}
+The supersingular endomorphism algebra is the quaternion division algebra ramified at \(p\) and infinity, and the reduced norm of an endomorphism is its degree [MilneEC, II, Proposition 6.4, p.~71; Theorem 6.9, p.~73]. Write
+\[D=K\oplus Kj,\qquad jk=\bar k j,\qquad j^2=-c,\]
+where \(c>0\), and set \(s=\omega-\bar\omega\), so \(s^2=-3\). For \(u=\alpha+\beta j\) one has
+\[n(u)=\operatorname{Nm}(\alpha)+c\operatorname{Nm}(\beta),\quad
+n_\perp(u)=c\operatorname{Nm}(\beta),\quad
+[\omega,u]=s\beta j.\]
+Taking norms proves the displayed factor three.
+
+If \(u\) is an actual endomorphism, the commutator is an actual endomorphism. Its differential at the identity vanishes because the tangent space of \(E\) has dimension one, so the two induced scalar maps commute. Translation then shows that its differential vanishes everywhere. If \(u\notin K\), the formula above shows that the commutator is nonzero. It is therefore an inseparable isogeny of elliptic curves, whose degree is divisible by \(p\); see the function-field description in [MilneEC, V, \S7, p.~216]. This proves the divisibility and the inequalities. Finally an element of \(K\cap\operatorname{End}(E)\) is an algebraic integer, and \(\mathcal O_K\) is the full ring of integers of \(K\).
+\end{proof}
+
+\begin{proposition}[C32: an actual characteristic-five order]
+\label{proposition-c32}
+Let
+\[E/\mathbb F_5:\ y^2=x^3+1,\qquad
+\omega(x,y)=(\zeta x,y),\quad \zeta^2+\zeta+1=0.\]
+Let \(F\) be the \(5\)-power Frobenius, put \(\pi=-F\) and \(s=\omega-\bar\omega\). There is an actual endomorphism
+\[q=(1+\pi)s^{-1},\qquad qs=1+\pi,\]
+where division is on the right. It satisfies
+\[q^2=-2,\qquad q\omega=\bar\omega q+1,
+\qquad \operatorname{End}(E)=\mathcal O_K\oplus\mathcal O_Kq.\]
+For \(\alpha,\beta\in\mathcal O_K\),
+\begin{align*}
+\operatorname{pr}_K(\alpha+\beta q)&=\alpha+\beta/s,\\
+n_\perp(\alpha+\beta q)&=\frac53\operatorname{Nm}(\beta),\\
+n(\alpha+\beta q)&=\operatorname{Nm}(\alpha+\beta/s)+\frac53\operatorname{Nm}(\beta).
+\end{align*}
+\end{proposition}
+
+
+\begin{proof}
+The five affine \(\mathbb F_5\)-points are \((0,1),(0,4),(2,2),(2,3),(4,0)\). With the point at infinity this gives \(\#E(\mathbb F_5)=6\), hence Frobenius trace zero and \(\pi^2=-5\). Also \(\zeta^5=\zeta^2\), so \(\pi\omega=\bar\omega\pi\). The algebra is noncommutative and thus is the supersingular quaternion algebra of discriminant five by [MilneEC, II, Theorem 6.9].
+
+Since \(s=\omega(1-\omega)\), its kernel is
+\[E[s]=\{O,(0,1),(0,-1)\}.\]
+It is etale of order three, and \(F\) fixes it pointwise. Therefore \(1+\pi=1-F\) kills this group scheme. Descent along the quotient isogeny \(s:E\to E/E[s]\simeq E\) gives an actual endomorphism \(q\) with \(qs=1+\pi\). This proves the inclusion in the geometric endomorphism ring before any maximal-order argument is used.
+
+The relation \(\pi s=-s\pi\) gives \(q=s^{-1}-s^{-1}\pi\). Direct multiplication now yields
+\[q^2=-2,\qquad q\omega-\bar\omega q=s^{-1}(\omega-\bar\omega)=1.\]
+Its reduced trace is zero and its norm is two. The lattice \(\mathcal O=\mathcal O_K\oplus\mathcal O_Kq\) is closed under multiplication by these relations and lies inside \(\operatorname{End}(E)\). In the ordered basis \((1,\omega,q,\omega q)\), the reduced-trace pairing \(\operatorname{trd}(xy)\) has matrix
+\[\begin{pmatrix}
+2&-1&0&1\\
+-1&-1&1&-1\\
+0&1&-4&2\\
+1&-1&2&-3
+\end{pmatrix},
+\qquad \det=-25.\]
+Thus \(\mathcal O\) has reduced discriminant five. By [Voight, Theorem 15.5.5, p.~241] it is maximal, since its reduced discriminant equals that of the quaternion algebra. The already proved inclusion into the order \(\operatorname{End}(E)\) must therefore be equality. No class-number computation or uniqueness assertion about conjugacy classes of maximal orders is required.
+
+Finally the \(K\) component of \(q=s^{-1}-s^{-1}\pi\) is \(s^{-1}\), while the perpendicular component has norm \(5/3\). Orthogonality gives the three asserted formulas. All geometric \(j=0\) curves in characteristic five are isomorphic to this model; transporting the marking replaces \(\omega\) by \(\omega\) or \(\bar\omega\), so the formula holds after this explicit choice of marking. It does not assert descent of the entire endomorphism ring to \(\mathbb F_5\).
+\end{proof}
+
+\section{JAC1964: primitive incidence polarizations, pencil heights, and the arithmetic complement}
+\label{section-jac1964-primitive-incidence-polarization-8}
+
+\begin{lemma}[AR-27a]
+\label{lemma-ar-27a}
+Let \(C/K\) be a smooth projective geometrically integral curve of genus
+\(g\ge1\) over a number field, with \(e\in C(K)\). For every integer
+\(n\ge3g-1\) there is a finite flat double cover
+\(\rho:C'\to C\), with \(C'\) smooth projective and geometrically
+integral, and a point \(e'\in C'(K)\), such that
+\[\rho^*e=2e',\qquad g(C')=n+1,\qquad
+ \omega_{C'}\simeq\mathcal O_{C'}(2ne').                 \qquad(\text{AR.27a})\]
+Thus \(e'\) itself is a canonical degree-one base point:
+\((2g(C')-2)e'\sim K_{C'}\). No extension of \(K\) is needed for
+this construction.
+\end{lemma}
+
+
+\noindent
+This is a special case of Lemma \ref{curves-lemma-degree-at-least-2g+1}.
+
+\begin{proof}
+Put \(B=\mathcal O_C(ne)\otimes\omega_C^{-1}\). Then
+\[\deg(B^2(-e))=2n-4g+3\ge2g+1.\]
+Hence \(B^2(-e)\) is very ample. Choose a section of this line
+bundle with geometrically reduced zero divisor avoiding \(e\).
+Such sections form a nonempty open subset by Bertini on the smooth
+curve and by generation at \(e\). This open is defined over \(K\)
+and has a \(K\)-point because \(K\) is infinite. Multiplication by
+the canonical section of \(\mathcal O_C(e)\) gives a section
+\(s\in H^0(C,B^2)\) with a simple zero at \(e\) and simple zeros
+elsewhere.
+
+Define \(C'\) as the double cover with algebra
+\(\mathcal O_C\oplus B^{-1}\), whose multiplication on
+\(B^{-1}\otimes B^{-1}\) is given by \(s\). It is finite flat of
+degree two. Locally its equation is \(y^2=s(t)\), so it is smooth:
+away from the branch divisor it is etale, and at a simple zero the
+derivative in \(t\) is a unit. The simple zero at \(e\) also proves
+geometric integrality. Indeed a square in the function field of
+\(C_{\overline K}\) has even valuation at every point, whereas the
+local defining rational function of this cover has odd valuation
+at \(e\). The quadratic extension remains a field after base change
+to \(\overline K\). The unique ramified point above \(e\) has residue
+field \(K\), and \(\rho^*e=2e'\).
+
+The tautological section \(y\) of \(\rho^*B\) vanishes exactly on the
+ramification divisor \(R\) with multiplicity one. Thus
+\(\mathcal O(R)=\rho^*B\). Riemann--Hurwitz, or directly the local
+identity \(dt=2y\,dy\) up to a unit at a branch point, gives
+\[\omega_{C'}=\rho^*\omega_C\otimes\mathcal O(R)
+            =\rho^*(\omega_C\otimes B)
+            =\rho^*\mathcal O_C(ne)
+            =\mathcal O_{C'}(2ne').\]
+Taking degrees gives \(2g(C')-2=2n\), completing the proof.
+\end{proof}
+
+\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
+\label{section-inertia-characters-frobenius-ranks-good--9}
+
+\begin{lemma}[A direct bound on torsion points of a theta curve]
+\label{lemma-lem-root-theta-torsion-delta-bound}
+\emph{In its source, before it:} Let \(\ell\ge3\) be a prime different from \(\operatorname{char}k\).
+
+Put \(t=\#(\Theta(k)\cap A[\ell](k))\). Then
+\[t(t-1)\le2\ell^4-2,\qquad
+ t\le T_\ell:={\left\lfloor
+             \frac{1+\sqrt{8\ell^4-7}}2\right\rfloor}
+       <2\ell^2-1.\]
+\end{lemma}
+
+
+\begin{proof}
+Let \(D\subset A\) be the reduced image of \(\Theta\)
+under the multiplication morphism \([\ell]:A\to A\).
+No nonzero translation stabilizes \(\Theta\): such a
+translation would stabilize \(\mathcal O_A(\Theta)\),
+whereas its polarization homomorphism has trivial kernel.
+For each nonzero \(h\in A[\ell](k)\), the two distinct
+irreducible curves \(\Theta\) and \(\Theta+h\) therefore
+have finite intersection. Outside the union of these finitely
+many finite intersections, \([\ell]|_\Theta\) is injective.
+It is finite and separable, since \([\ell]\) is etale.
+It is consequently birational onto \(D\), and the smooth
+curve \(\Theta\) is the normalization of \(D\).
+
+In numerical divisor classes, \([\ell]^*\Theta=\ell^2\Theta\)
+and \([\ell]_*[\ell]^*\Theta=\ell^4\Theta\). The
+generic degree just proved is one, so
+\(D\equiv[\ell]_*\Theta=\ell^2\Theta\).
+Adjunction on the abelian surface, with trivial canonical
+bundle and \(\Theta^2=2\), gives
+\[p_a(D)=\ell^4+1,\qquad
+ \sum_{x\in D}\delta_x(D)=p_a(D)-g(\Theta)=\ell^4-1.\]
+At the origin the \(t\) torsion preimages give exactly
+\(t\) distinct smooth formal branches: the ambient
+multiplication morphism is etale at every preimage.
+For completeness, a reduced plane-curve germ with smooth
+branches \(f_1,\ldots,f_t\) has
+\(\delta=\sum_{i<j}I(f_i,f_j)\).
+This follows by induction from the exact sequence
+\[0\longrightarrow R/(fg)\longrightarrow
+ R/(f)\oplus R/(g)\longrightarrow R/(f,g)\longrightarrow0,
+ \qquad R=k[[u,v]],\]
+and comparison with the direct sum of the branch
+normalizations. Every pair of distinct branches through
+the origin has intersection multiplicity at least one.
+Hence \(\delta_0(D)\ge\binom t2\), proving the first
+inequality and its quadratic solution. Finally
+\[(2\ell^2-1)(2\ell^2-2)-(2\ell^4-2)
+ =2(\ell^2-1)(\ell^2-2)>0.\]
+Thus the integer \(t\) is strictly smaller than
+\(2\ell^2-1\), as asserted. The argument also allows
+\(t=0\), when the origin is not on \(D\).
+\end{proof}
+
+\begin{lemma}[An explicit Tango curve with a generated root]
+\label{lemma-lem-oc-generated-tango-root}
+For every prime \(p\), put
+\[h=\begin{cases}8,&p=2,\\p^2-2,&p\geq3,\end{cases}
+ \qquad m=hp-1,\qquad d=(p-1)h-2,\qquad \ell=p+1.\]
+Let \(C\) be the smooth projective model of
+\[y^p-y=x^m.\]
+There is a unique point \(P_\infty\) above infinity, and
+\[(dx)=pdP_\infty,\qquad 2g(C)-2=pd.\]
+The positive divisor \(D=dP_\infty\) is a Tango divisor. It has the root
+\[N=\mathcal O_C\bigl((d/\ell)P_\infty\bigr),\qquad
+ N^\ell=\mathcal O_C(D)=:T,\]
+and \(N\) is generated by global sections. For \(p=2\) one has
+\(g=7\) and \(N=\mathcal O_C(2P_\infty)\); for odd \(p\) one has
+\(d=p(p+1)(p-2)\) and \(N=\mathcal O_C(p(p-2)P_\infty)\).
+\end{lemma}
+
+
+\begin{proof}
+The Artin--Schreier polynomial is irreducible over \(k(x)\): a rational function \(a\) with \(a^p-a=x^m\) would have no finite pole and would have a pole at infinity whose order, after applying \(a^p-a\), is divisible by \(p\), whereas \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  m\). For an Artin--Schreier polynomial of prime degree, its Galois group is a subgroup of the translation group \(\mathbf F_p\), so absence of a root makes it irreducible and proves the asserted extension degree. The affine curve is smooth and étale over the affine \(x\)-line, since the derivative with respect to \(y\) is \(-1\).
+
+At a place over infinity the relation forces \(p\,v(y)=m\,v(x)\), so its ramification index is divisible by \(p\). Thus it is \(p\), there is one such place, and
+\(v(x)=-p\), \(v(y)=-m\). Put
+\[w=y/x^h,\qquad v=1/x,\qquad c=h(p-1).\]
+Then \(w\) has valuation one, and the local equation is
+\[v+w v^c=w^p.\]
+Its derivative with respect to \(v\) is a unit at \((w,v)=(0,0)\), so this is the smooth local model with parameter \(w\), and \(v\) has valuation \(p\). Differentiating gives
+\[dx=\frac{v^{c-2}}{1+cw v^{c-1}}\,dw.\]
+The denominator is a unit. Since \(dx\) has no zero or pole on the affine curve, its full divisor is \(p(c-2)P_\infty=pdP_\infty\). This also computes the genus and proves that \(D\) is a Tango divisor in the sense of [Zheng2017Kodaira, Definition~2.1], equivalently [Mukai2011Kodaira, Theorem~1.2].
+
+The displayed choices give \(d/\ell=2\) at \(p=2\), and \(d/\ell=p(p-2)\) for odd \(p\). The functions \(1,x\) in the first case, and \(1,x^{p-2}\) in the second, generate \(N\): the first section is nonzero off \(P_\infty\) and the second has exactly the pole order prescribed by \(N\), so is nonzero there after trivialization.
+\end{proof}
+
+\begin{lemma}[A clean common three-theta boundary]
+\label{lemma-lem-root-nonordinary-three-theta-clean-boundary-candidate}
+Let \((B,\Theta)\) be a nonproduct nonordinary principally polarized
+abelian surface in characteristic two, and let \(K\subset B[3]\)
+have order nine. Put \(q:B\to B/K\). There are theta translates
+\(C_i=\Theta+a_i\), \(1\le i\le3\), with \(a_1+a_2+a_3=0\), such that:
+each \(q(C_i)\) is integral with eight ordinary nodes; the three
+images meet pairwise transversely; and all self-nodes and mutual
+intersections are distinct. For every \(r_i\in K\) with
+\(r_1+r_2+r_3=0\), the source union
+\[C_r=\bigcup_{i=1}^3(C_i+r_i)\]
+belongs to the same complete system \(|3\Theta|\), has six ordinary
+intersection nodes, and has the same target image \(Y\).
+All these finitely many source unions lie in a connected coefficient
+open in \(|3\Theta|\) on which the additional identifications under
+\(q\) form finite etale node schemes, with eighteen nodes per
+unordered nonzero type. Thus the first geometric hypothesis of
+Theorem~[thm:three-theta-conditional-full-image-candidate]
+holds for this kernel.
+\end{lemma}
+
+
+\begin{proof}
+Individual theta norms have the asserted eight nodes by
+Corollary~\ref{lemma-cor-nonordinary-theta-three-torsion-nodal-norm-candidate}.
+This also excludes triple identifications within one theta curve.
+We choose the translates in the irreducible four-dimensional
+parameter space \(B^2\), with \(a_3=-a_1-a_2\).
+
+The locus of differences giving a tangency between two distinct
+theta translates is contained in the image of the one-dimensional
+theta curve under multiplication by two, together with the zero
+difference. To see this, identify the theta curve with its
+Abel--Jacobi image based at a Weierstrass point. Equality of tangent
+lines is equality of canonical images, so the two points coincide
+or are hyperelliptic conjugates. Their differences are respectively
+zero or \(2(P-W)\). Each pair-difference map from \(B^2\) to \(B\) is
+surjective, including pairs involving \(a_3\); one of its two
+coefficients is \(1\) or \(-1\). Avoiding the finitely many translates
+of this proper locus by \(K\) makes all cross intersections transverse
+and keeps distinct components distinct.
+
+For three distinct components, a triple intersection after any
+specified kernel translations is parametrized by the inverse image
+of \(\Theta^3\) under the affine translate of the homomorphism
+\[B^3\longrightarrow B^3,\qquad
+ (P,a_1,a_2)\longmapsto(P-a_1,P-a_2,P+a_1+a_2).\]
+Its integral coefficient matrix has determinant three, so it is
+a finite etale isogeny in characteristic two. This incidence has
+dimension three, and its image in the four-dimensional parameter
+space is proper, since the projection is proper. There are only
+finitely many kernel choices. For a triple involving two branches
+from one component and one from another, the first two branches
+come from one of finitely many fixed self-identifications on the
+theta curve. Requiring a translate of another theta curve to contain
+that point is again a proper condition: its pair difference lies
+on a fixed translate of a curve. These exclusions also keep every
+self-node off the other components and prevent coincidences among
+the different mutual intersections. A finite union of proper closed
+subsets cannot cover \(B^2\). Choose a point in the remaining open.
+
+The theorem of the square and \(\sum a_i=\sum r_i=0\) give the actual
+line-bundle identity \(\mathcal O_B(C_r)\simeq\mathcal O_B(3\Theta)\).
+The selected three pairs of theta translates each meet transversely
+in two points, and no triples remain, so \(C_r\) has exactly six nodes.
+Translations in \(K\) do not change its image under \(q\).
+
+Here is the required family statement near these reducible sources.
+For fixed \(g\in K\setminus\{0\}\), the two equations defining a
+point of \(C_s\cap(C_s+g)\) have independent differentials at every
+point of each chosen \(C_r\): both source branches are smooth there,
+and their translated tangent lines are transverse. A source
+intersection node cannot occur in such a pair, since it would give
+at least three target branches, already excluded. The incidence
+over the coefficient space is therefore etale at these points;
+properness and quasi-finiteness make it finite etale after shrinking
+to an open containing the finitely many chosen sources. Each fibre
+has eighteen points, since \((3\Theta)^2=18\).
+
+Impose the same open conditions for all nonzero \(g\), exclude triple
+identifications and component stabilizers, and identify \(g\) with
+\(-g\). A node of unordered type \(\{g,-g\}\) is represented exactly
+once in the incidence for one chosen representative \(g\); exponent
+three and absence of triples ensure this assertion. The resulting
+node scheme for each type has degree eighteen. The intersection of
+these opens contains every chosen \(C_r\) and is a nonempty open of
+the irreducible coefficient space, hence connected. The usual
+partial-normalization exact sequence applies there: the finite map
+\(C_s\to q(C_s)\) is a local isomorphism away from these pairs, and
+at each pair it identifies two smooth transverse branches. This
+gives the finite etale graph subgroups even when \(C_s\) itself is
+nodal. It proves precisely the stated geometric hypothesis.
+\end{proof}
+
+\begin{lemma}[No theta triples under a group killed by three]
+\label{lemma-cor-root-nonordinary-theta-no-three-triples-candidate}
+Let \((B,\Theta)\) be a nonproduct nonordinary principally polarized
+abelian surface over \(k\) as above, and let \(K\subset B[3](k)\) be
+any subgroup. No three distinct points of its smooth principal
+theta curve have the same image in \(B/K\). No isotropy assumption
+on \(K\) is needed for this assertion.
+\end{lemma}
+
+
+\begin{proof}
+Identify \(B\) with the Jacobian of its genus-two theta curve \(C\),
+using the already proved principal-surface dichotomy. Three such
+points \(P,Q,R\) would satisfy
+\(3P\sim3Q\sim3R\) as divisors on \(C\). A rational function with
+divisor \(3P-3Q\) gives a degree-three map totally ramified at
+\(P,Q\). Since \(h^0(3Q)=2\), the function with divisor \(3R-3Q\)
+is an affine linear combination of that function and the constant
+function. The same map is therefore totally ramified at \(R\).
+This contradicts the lemma.
+\end{proof}
+
+\begin{lemma}[The conductor inclusion for an even contact]
+\label{lemma-lem-contact-conductor}
+Let \(C\) be a smooth plane curve of degree \(d\) over an algebraically
+closed field of characteristic two, and let \(Q\) be a reduced plane
+curve of degree \(s<d\) with \(Q\cap C=2D\) as divisors on \(C\).
+Write \(\nu:\widetilde Q=\coprod Q_i\to Q\) for the normalization,
+and write
+\[\operatorname{div}(f|_{Q_i})=2A_i+\epsilon_i,
+ \qquad M_i=\mathcal O_{Q_i}(A_i),\]
+where \(f\) defines \(C\) and \(\epsilon_i\) is the reduced odd-order
+divisor. It is supported above the singular points of \(Q\).
+Set
+\[J=\mathcal I_{D/Q}(s),\qquad
+ L_C=\mathcal O_C(D),\qquad
+ b=d-s.\]
+Then
+\begin{equation}
+ h^0(C,L_C)=1+h^0(Q,J),
+\end{equation}
+and there is an inclusion
+\begin{equation}
+ \nu_*\left(\bigoplus_i
+       \omega_{Q_i}\otimes M_i^{-1}(3)\right)\hookrightarrow J.
+\end{equation}
+In particular, with \(t=\sum_i h^1(Q_i,M_i)\),
+\begin{equation}
+ h^0(Q,J)\ge t,
+ \qquad t>0\Longrightarrow h^0(Q,J)\ge t+1.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+The same subscheme \(D\subset\mathbf P^2\) is used on both curves.
+Its ideal-sheaf sequences, twisted by \(s\), are
+\[0\to\mathcal O_{\mathbf P^2}(s-d)
+  \to\mathcal I_D(s)\to L_C\to0,
+ \qquad
+ 0\to\mathcal O_{\mathbf P^2}
+  \to\mathcal I_D(s)\to J\to0.\]
+Here \(\mathcal O_C(s)(-D)\simeq\mathcal O_C(D)\) because
+\(2D=Q|C\). Since \(s<d\) and the first cohomology of every line
+bundle on \(\mathbf P^2\) vanishes, these sequences prove
+[eq:general-contact-reciprocity].
+
+We prove the inclusion locally and then express it globally.
+At a point of \(D\), complete the local ring of the plane. Since
+\(C\) is smooth, choose its equation \(f\) as one parameter and let
+\(b_0\) cut out the half divisor on \(C\). After multiplying the local
+equation of \(Q\) by a unit, that equation is
+\(b_0^2-fa_0\). In the reduced one-dimensional ring
+\(A=\widehat{\mathcal O}_{Q,P}\), the ideal of \(D\) is
+\(I=(f,b_0)\) and \(f\) is a non-zero-divisor.
+Reduction modulo \(f\) gives
+\(A/(f)\simeq k[[x]]/(b_0^2)\), where the annihilator of \(b_0\) is
+\((b_0)\). Hence
+\[I^*:=\operatorname{Hom}_A(I,A)
+ =\{z:zI\subset A\}=f^{-1}I,
+ \qquad I^{**}=I.\]
+These equalities can be read directly in the total quotient ring:
+\(zf\in A\) and \(zb_0\in A\) say that \(zf\) belongs to
+\((f):(b_0)=I\).
+
+Let \(v_i\) be the valuation on a normalization branch. Put
+\[r_i=v_i(f),\qquad j_i=\min\{v_i(f),v_i(b_0)\},
+ \qquad\gamma_i=2j_i-r_i.\]
+The relation \(b_0^2=fa_0\) gives \(\gamma_i\ge0\); moreover
+\(\gamma_i\equiv r_i\pmod2\). Thus
+\(\gamma_i=\epsilon_i(P_i)+2k_i\) for an integer \(k_i\ge0\).
+Write \(c_i\) for the conductor exponent on this branch, so that
+the conductor ideal on the normalization is generated there by
+a parameter to the power \(c_i\).
+If a tuple \(z\) of branch functions satisfies
+\[v_i(z)\ge c_i+r_i-j_i\quad\hbox{for every branch},\]
+then its product with every member of \(I^*=I/f\) lies in the
+conductor, hence in \(A\). It follows that \(z\in I^{**}=I\).
+No separate assumption on a tame singularity, on its number of
+branches, or on its analytic type is used here.
+
+Let \(\Delta\) be the conductor divisor on \(\widetilde Q\), let
+\(\Gamma=\sum\gamma_iP_i\), and let \(K_0=\sum k_iP_i\).
+If \(N=\nu^*J/\text{torsion}\), the valuation calculation gives
+\[N|_{Q_i}\simeq M_i(-b)(-K_0|_{Q_i}),\qquad
+ \nu_*N(\Gamma-\Delta)\subset J.\]
+Indeed the normalized ideal has vanishing order \(j_i\), and
+\(\gamma_i=2j_i-r_i\) is precisely the adjustment from its square
+to the divisor of \(f\).
+
+For a reduced plane curve, finite duality (Stacks Project,
+Remark~48.20.12, Tag~0AX4, opened and checked) and adjunction give
+\[\omega_{\widetilde Q}
+ \simeq\nu^*\omega_Q(-\Delta)
+ =\mathcal O_{\widetilde Q}(s-3)(-\Delta).\]
+For completeness, the conductor occurs because
+\(\operatorname{Hom}_{\mathcal O_Q}
+(\nu_*\mathcal O_{\widetilde Q},\mathcal O_Q)\) is the conductor
+ideal; finite duality identifies its tensor product with
+\(\omega_Q\) with \(\nu_*\omega_{\widetilde Q}\).
+Using \(M_i^2\simeq\mathcal O_{Q_i}(d)(-\epsilon_i)\) now yields
+\[\omega_{Q_i}\otimes M_i^{-1}(3)
+ \simeq M_i(-b)(\epsilon_i-\Delta_i)
+ =N|_{Q_i}(K_{0,i}+\epsilon_i-\Delta_i).\]
+Since \(\Gamma=\epsilon+2K_0\), this line bundle is a subsheaf
+of \(N(\Gamma-\Delta)\), proving
+[eq:conductor-section-inclusion].
+
+By Serre duality, \(h^1(M_i)=h^0(\omega_{Q_i}M_i^{-1})\).
+Twisting by the positive line bundle \(\mathcal O_{Q_i}(3)\)
+does not decrease this dimension. If the initial space is nonzero,
+the increase is strict: choose a point where some section does not
+vanish, and choose a plane cubic through its image whose pullback
+is a nonzero divisor. Multiplication by that cubic has image
+consisting of sections vanishing there, whereas multiplying the
+chosen initial section by a cubic not through the point gives a
+section outside the image. Summing over the components proves
+[eq:contact-h1-cancellation].
+\end{proof}
+
+\begin{lemma}[No lower-degree reduced contact for a generic curve]
+\label{lemma-lem-no-low-degree-contact}
+Fix \(d\ge4\) and \(0<s<d-3\) in characteristic two.
+A generic smooth plane curve \(C\) of degree \(d\) has no reduced
+plane curve \(Q\) of degree \(s\) with \(Q|C\) even.
+\end{lemma}
+
+
+\begin{proof}
+Let \(N_d=\binom{d+2}{2}-1\).
+For fixed normalization genera, component degrees, and odd-parity
+divisors \(\epsilon_i\), the line bundles
+\(M_i^2=\mathcal O_{Q_i}(d)(-\epsilon_i)\) have finite choices.
+They can be parameterized after a finite base change of the
+singularity stratum; inseparable base changes do not affect
+dimension. The normalized restrictions of \(f\) are squares of
+sections of these \(M_i\), times the fixed odd-parity factors.
+Ignoring descent conditions only increases the dimension.
+Riemann--Roch gives
+\[\sum_i h^0(M_i)
+ =\frac{ds}{2}-\frac{|\epsilon|}{2}
+   +c-\sum_i h_i+t,
+ \qquad t=\sum_i h^1(M_i).\]
+The kernel of restricting degree-\(d\) forms to \(Q\) has dimension
+\(\binom{d-s+2}{2}\). Combining this with
+[eq:contact-severi-bound], and projectivizing, gives the
+incidence bound
+\begin{equation}
+ \dim\mathcal I_{d,s}
+ \le N_d-\frac{s(d-s-3)}2-\frac{|\epsilon|}2+t
+\end{equation}
+on each stratum with fixed \(t\).
+
+Here is the precise fibre argument used with this bound.
+Suppose a component of the even-contact incidence dominates the
+ordinary smooth degree-\(d\) parameter space. Over its generic
+curve, roots \(L_C^2=\mathcal O_C(s)\) form a finite scheme.
+For each geometric root the contact forms are the projective
+space of its nonzero sections, followed by squaring.
+Restriction of degree-\(s\) plane forms to \(C\) is an isomorphism,
+so no further choices of \(Q\) occur. The reduced-contact condition
+is open in this projective section space. The generic fibre of
+our component therefore has dimension
+\(h^0(L_C)-1=h^0(J)\).
+Its generic point belongs to a single stratum of the finite
+stratification by the data above, and an open subset of the same
+generic fibre remains in that stratum. Thus the fibre dimension
+may be subtracted in [eq:general-contact-dimension]; we are
+not subtracting a family of contact curves from a special stratum
+that it need not preserve.
+
+The conductor lemma gives \(h^0(J)\ge t\). Dominance would imply
+\[N_d\le N_d-\frac{s(d-s-3)}2-\frac{|\epsilon|}2<N_d,\]
+a contradiction. There are finitely many relevant component
+degrees, genera, parity choices in finite covers, and cohomology
+dimensions. Thus their images have proper closure, proving the
+claim for a generic curve.
+\end{proof}
+
+\begin{lemma}[Ordinary nodal images under odd product isogenies]
+\label{lemma-lem-ordinary-product-isogeny-nodal-images}
+Let \(\phi_i:E_i'\to E_i\) be odd-degree isogenies of ordinary
+elliptic curves in characteristic two, of degrees \(m_i\), and
+put \(\phi=\phi_1\times\phi_2\).
+For a general smooth ordinary
+\(C'\in|\mathcal O_{E_1'}(3O)\boxtimes\mathcal O_{E_2'}(3O)|\),
+its image \(C=\phi(C')\) is an ordinary nodal integral curve,
+\(C'\to C\) is its normalization, and
+\[\mathcal O_X(C)=
+ \mathcal O_{E_1}(3m_2O)\boxtimes\mathcal O_{E_2}(3m_1O).\]
+Over a suitable dense open of the \(C'\) parameter space, the
+permutation image on the nodes of \(C\) is a subquotient of a
+product of copies of \(S_{18}\).
+\end{lemma}
+
+
+\begin{proof}
+Work over an algebraic closure, so the odd finite etale kernel
+of \(\phi\) is a constant group. Its translations act freely.
+A general \(C'\) is not preserved by any nonzero kernel
+translation. If such a translation preserves the linear system,
+its projective action on it is nontrivial: a scalar action
+would act identically on the very ample embedding of the
+surface, contradicting that the translation is nonzero.
+Its fixed locus is therefore proper. If it does not preserve
+the line bundle, it cannot preserve a member.
+Thus \(\phi|_{C'}\) is generically one-to-one.
+
+For a nonzero kernel point \(g\), the possible double points
+are parametrized by \(P\in C'\cap(C'-g)\), and this intersection
+has degree \(L'^2=18\). We show it is transverse for a general
+\(C'\). The two conditions \(C'(P)=C'(P+g)=0\) are independent.
+If both coordinates of \(g\) are nonzero, the two first jets
+have rank six except at finitely many \(P\): the crossed tangent
+conditions reduce to equations \(3P_i=\text{constant}\).
+On the rank-six locus, proportionality of the two nonzero
+gradients is one further independent equation. The bad
+incidence has codimension three with \(P\) varying in dimension
+two, and hence has proper image in \(\mathbf P^8\).
+The finitely many exceptional \(P\) already impose two independent
+value conditions, so their image is proper as well.
+
+If exactly one coordinate of \(g\) is zero, the joint first-jet
+rank is five everywhere. Its sole relation involves only the
+values and the two derivatives along the factor on which
+\(g\) translates; the transverse derivatives remain independent.
+After the two values are set to zero, the relation on the two
+parallel derivatives is nonzero, since two distinct evaluation
+directions are independent. Thus the determinant of the two
+gradients is not identically zero on their three-dimensional
+allowed derivative space: one may choose a nonzero parallel
+derivative and then an independent transverse derivative.
+Tangency is again one extra equation. The same codimension
+three, two-dimensional-point count excludes it generically.
+
+Triple points are excluded by three-point values.
+Three distinct Segre rank-one tensors are collinear only when
+one factor is constant on all three and their other factor
+points are collinear. For \(P,P+g,P+h\) with distinct kernel
+translations, this exceptional case requires both translations
+to occur in the same elliptic factor, and then collinearity is
+\(3P_i+g_i+h_i=0\). Its locus in the surface has dimension one.
+Outside it the three evaluations have rank three, while on it
+they have rank two. The corresponding incidences have dimensions
+at most \(8-3+2=7\) and \(8-2+1=7\), respectively.
+Only finitely many kernel pairs are involved, so a general
+\(C'\) has no triple identifications. Etaleness of \(\phi\) and
+transversality now show that its image has only ordinary nodes.
+
+The image class is the norm of \(L'\).
+Pushing the divisor \(3(\{O\}\times E_2')+
+3(E_1'\times\{O\})\) multiplies the first component by \(m_2\)
+and the second by \(m_1\), which gives the displayed exact
+line bundle, with no unspecified degree-zero twist.
+Ordinarity follows from the normalization exact sequence:
+its graph term is Frobenius-bijective and \(C'\) is ordinary.
+Finally each \(g\) gives an etale intersection cover of degree
+\(18\). The unordered nodes are quotients of the union of these
+covers, with the constant identification of \(g\) and \(-g\).
+Therefore the node permutation image is a subquotient of a
+product of \(S_{18}\)'s, as claimed.
+\end{proof}
+
+\begin{lemma}[The doubled image of a smooth principal theta curve]
+\label{lemma-lem-all-theta-double-image-candidate}
+Let \((A,\Theta)\) be a principally polarized abelian surface
+over an algebraically closed field of characteristic two,
+with smooth theta divisor. Then the finite map
+\[[2]|_\Theta:\Theta\longrightarrow[2]\Theta\]
+has inseparable degree two and separable degree one. In
+particular its reduced image is numerically equivalent to
+\(2\Theta\).
+\end{lemma}
+
+
+\begin{proof}
+The smooth theta curve has genus two and identifies \(A\)
+with its Jacobian by Lemma~[lem:ppav-surface-dichotomy].
+Write \([2]=V\circ F_{A/k}\), with
+\(V:A^{(2)}\to A\) the Verschiebung.
+The differential \(dV\) has the rank of the Cartier operator
+on the two-dimensional space of canonical forms of \(\Theta\).
+Here is the relevant type identification: on the Jacobian,
+\(V\) is pullback of line bundles by the relative Frobenius
+of the curve; its tangent map is the linearized Frobenius
+on \(H^1(\mathcal O_\Theta)\). Serre duality identifies its
+dual with relative Cartier on \(H^0(\omega_\Theta)\).
+This is the same Picard/Frobenius and finite-duality
+identification used in the preceding rank and covector
+proofs.
+
+This rank cannot be zero. Choose a separating rational
+parameter \(x\) on the smooth curve. In characteristic two
+every rational differential killed by Cartier has the
+form \(b^2\,dx\): write its coefficient in the two-basis
+\(1,x\) over the field of squares and apply Cartier.
+If both independent canonical forms were killed, their
+ratio would be a square, say \(z^2\). But their ratio
+defines the canonical degree-two map to \(\mathbf P^1\).
+The equality
+\[[k(\Theta):k(z^2)]
+       =[k(\Theta):k(z)]\,[k(z):k(z^2)]=2\]
+would give \(k(\Theta)=k(z)\), making the genus-two curve
+rational. This is impossible. Thus \(dV\) has rank one or
+two.
+
+If its rank is two, the restriction of \(V\) to
+\(\Theta^{(2)}\) is separable. Suppose instead its rank is
+one and that this curve restriction has zero differential.
+The invariant line \(\ker(dV)\) is then tangent to
+\(\Theta^{(2)}\) everywhere. Choose a nonzero invariant
+vector field \(\delta\) spanning it. Locally, if \(f=0\)
+defines that smooth Cartier divisor, tangency says
+\(\delta(f)\in(f)\). First-order translation by
+\(\varepsilon\delta\), over \(k[\varepsilon]/(\varepsilon^2)\),
+therefore preserves the divisor: it sends its equation to
+\(f+\varepsilon\delta(f)=f(1+\varepsilon a)\).
+It consequently preserves its line bundle. This places
+the nonzero tangent vector \(\delta\) in the scheme kernel
+of the principal polarization
+\(\lambda_{\mathcal O(\Theta^{(2)})}\), which is an
+isomorphism. The contradiction proves that
+\(V|_{\Theta^{(2)}}\) is separable also in rank one.
+No integration of a vector field or reducedness assumption
+on the kernel of \(V\) is used here.
+
+Its separable degree is one. Otherwise a generic fibre
+would contain two distinct points differing by a nonzero
+element of the finite set \(\ker(V)(k)\). One such difference
+would occur on a dense subset of the irreducible curve,
+forcing a nonzero translation to preserve
+\(\Theta^{(2)}\). Its translation stabilizer is contained
+scheme-theoretically in the kernel of its principal
+polarization and is trivial. This is again impossible.
+
+Relative Frobenius restricts on the smooth theta curve
+with degree two. Thus \([2]|_\Theta\) has the asserted
+degrees. By the projection formula,
+\([2]_*\Theta\equiv4\Theta\) on the surface, since
+\([2]^*\) multiplies divisor classes numerically by four.
+Its generic curve degree is two, so the reduced image
+satisfies \([2]\Theta\equiv2\Theta\).
+\end{proof}
+
+\begin{lemma}[Odd polarized norms preserve the curve defect]
+\label{lemma-lem-de-a3-ppav-odd-norm}
+For any principally polarized abelian surface \((A,\Theta)\) in
+characteristic two and every odd \(d\ge1\), the system \(|3d\Theta|\)
+contains an integral nodal curve whose normalization is a smooth
+degree-one theta-section of a principally polarized surface odd-isogenous
+to \(A\). It can be chosen to have arithmetic-genus-minus-\(2\)-rank
+defect exactly \(2-f_A\).
+\end{lemma}
+
+
+\begin{proof}
+Work geometrically. Choose a maximal isotropic direct summand
+in \(A[d]\simeq(\mathbf Z/d\mathbf Z)^4\). The quotient
+\(\psi:A\to A'\) has degree \(d^2\), and \(d\Theta\) descends to a
+principal polarization \(\Theta'\) on \(A'\).
+For the precise descent and principal-degree assertions see
+[EdixhovenVanDerGeerMoonenAV, Corollary~8.11, p.~117, and Proposition~8.19,
+p.~119].
+The polarized dual
+\[\phi=\lambda_\Theta^{-1}\psi^\vee\lambda_{\Theta'}:A'\to A\]
+satisfies \(\phi\psi=[d]\), \(\psi\phi=[d]\),
+\(\deg\phi=d^2\) and \(\phi^*\lambda_\Theta=d\lambda_{\Theta'}\).
+It is finite étale since \(d\) is odd. Both surfaces have the
+same \(2\)-rank \(f_A\).
+
+Let \(L'=\mathcal O_{A'}(3\Theta')\). Proposition~[prop:DE-A3-ppav-degree-one]
+gives a nonempty open of smooth \(C'\in|L'|\) with genus ten and
+\(2\)-rank \(8+f_A\). We verify that a general such curve has nodal image
+under \(\phi\) without an ordinarity hypothesis on either surface.
+A nonzero kernel translation preserving \(L'\) acts nontrivially on
+its projective space of sections, because \(L'\) is very ample.
+Its fixed locus is proper. A translation not preserving \(L'\) cannot
+preserve a member. Thus a general \(C'\) has no nontrivial kernel
+stabilizer, and \(C'\to\phi(C')\) is generically one-to-one.
+
+If \(\Theta'\) is smooth, for a fixed nonzero kernel point \(g\) the
+rank-six failure of the two first jets at \(P,P+g\) is contained in
+\[3P+g\in\Theta',\qquad
+                   3P+2g\in\Theta'.\]
+The two theta translates are distinct, so their intersection is finite;
+the map \([3]\) is finite. Consequently only finitely many \(P\) are
+exceptional. At every other \(P\), two values and proportionality of
+two nonzero gradients impose three independent conditions on sections,
+while \(P\) varies in dimension two. At each exceptional point, the two
+independent value conditions already give a proper locus. This excludes
+tangential double identifications for a general member. The three-value
+Lemma~[lem:ppav-three-distinct-values] excludes triple
+identifications: three distinct points \(P,P+g,P+h\) impose three
+conditions, with \(P\) varying in dimension two. There are finitely
+many kernel elements and pairs.
+
+For a product of elliptic curves the same assertions follow directly
+from the cubic Segre embedding. When both coordinates of \(g\) are
+nonzero, the crossed tangent exceptions are finite, by the cubic chord
+law and finiteness of \([3]\). When one coordinate is zero, the two first
+jets have rank five. Their only relation involves the two values and
+the two derivatives in that factor; the transverse derivatives are
+independent. After setting both values to zero, at least one parallel
+derivative can be nonzero: otherwise a nonzero section of a degree-three
+elliptic bundle would vanish twice at two distinct points. Proportionality
+of the gradients is therefore one further independent equation.
+Three distinct rank-one Segre tensors are collinear only if one factor
+is constant and the other three points are collinear. For three kernel
+translates the latter condition is \(3P_i+g_i+h_i=0\), a
+one-dimensional locus on the surface. Its value rank is two, and
+elsewhere the rank is three. The corresponding incidences are both
+proper: their dimensions in the projective eight-space are at most
+\(8-2+1=7\) and \(8-3+2=7\). These arguments use only degree-three elliptic
+bundles and the chord law, and so include supersingular factors.
+
+Thus \(Z=\phi(C')\) is integral nodal, with normalization \(C'\).
+For each nonzero kernel element the intersection
+\(C'\cap(C'-g)\) has degree \(L'^2=18\). No triple identifications
+occur, so the number of nodes is \(9(d^2-1)\).
+
+The norm line bundle has Neron--Severi class \(3d\Theta\):
+push forward \(\phi^*\Theta\equiv d\Theta'\) and use
+\(\deg\phi=d^2\) and torsion-freeness of the Neron--Severi group.
+Choose symmetric representatives. Both
+\(\operatorname{Nm}_\phi(L')\) and \(\mathcal O_A(3d\Theta)\) are symmetric,
+so their quotient is a degree-zero two-torsion line bundle.
+The homomorphism \(3d\lambda_\Theta\) is an isomorphism on the geometric
+two-torsion points. Translation by one constant two-torsion point
+therefore makes the image lie in the exact linear system \(|3d\Theta|\).
+This translation changes neither the curve nor its Frobenius cohomology.
+
+The normalization sequence of an integral nodal curve adds a
+Frobenius-bijective graph term of dimension its number of nodes.
+It therefore preserves genus-minus-stable-rank defect. The chosen
+normalization has defect \(10-(8+f_A)=2-f_A\), which proves the lemma.
+For \(d=1\) the isogeny is the identity and there are no nodes.
+\end{proof}
+
+\begin{lemma}[Nodal images for an axis kernel]
+\label{lemma-lem-de-a3-axis-nodal-norm}
+Let \(B=E_1\times E_2\) over an algebraically closed field of
+characteristic two, and put
+\[N=\mathcal O_{E_1}(6O)\boxtimes\mathcal O_{E_2}(3O).\]
+Let \(\phi:B\to A\) be a finite etale isogeny of degree \(n\) whose
+kernel is contained in one of the two factors.
+A general member \(C\in|N|\) is smooth and maps birationally to
+an integral curve \(Z=\phi(C)\) with exactly \(18(n-1)\) ordinary
+nodes and no other singularities. Thus its normalization is \(C\).
+Every nonempty open condition on smooth members of \(|N|\) can
+be imposed at the same time.
+
+If \(\phi=\phi_1\times1\), then the norm class is \((6,3n)\).
+If \(\phi=1\times\phi_2\), then the norm class is \((6n,3)\).
+These two formulae do not interchange the two factors.
+\end{lemma}
+
+
+\begin{proof}
+The complete system has dimension \(6\cdot3-1=17\) and is very
+ample. Its smooth-member locus is therefore a nonempty open.
+Write \(V=H^0(E_1,\mathcal O(6O))\) and
+\(W=H^0(E_2,\mathcal O(3O))\).
+Fix a nonzero kernel translation \(j\).
+We verify directly that the condition that \(C\) and \(C-j\) have
+a nontransverse intersection has incidence dimension at most
+sixteen in \(B\times|N|\).
+
+First suppose that \(j\) acts on \(E_2\).
+At a point \((u,v)\) the two value conditions are independent,
+because degree three separates the distinct points \(v,v+j\).
+Their common coefficient fibre is a projective space of
+dimension fifteen.
+The value and first derivative at \(u\) on the degree-six factor
+can be prescribed independently. A section, to first order
+in the first-factor coordinate at \(u\), can consequently be
+written
+\[w_0+t w_1,
+                    \qquad w_0,w_1\in W\]
+with \(w_0,w_1\) independently arbitrary.
+The two value conditions require \(w_0(v)=w_0(v+j)=0\).
+The resulting space of \(w_0\) has dimension one, generated by
+the line section through these two points in the plane-cubic
+embedding. Let \(b_0,b_1\) be its derivatives at the two points.
+They cannot both vanish: a nonzero line section of degree three
+cannot have zeros of order at least two at two distinct points.
+Meanwhile the two values \(a_0=w_1(v)\) and \(a_1=w_1(v+j)\) are
+independently arbitrary.
+The intersection determinant is a nonzero scalar multiple of
+\[a_0b_1-a_1b_0\]
+times the free coefficient of \(w_0\).
+It is therefore a genuine nonzero polynomial on every coefficient
+fibre. Its vanishing cuts that fibre in dimension at most fourteen.
+Adding the two-dimensional point base gives the required bound.
+This argument includes a chord tangent at either of its two points.
+
+If \(j\) acts on \(E_1\), evaluation of degree-six sections on the
+two first jets at \(u,u+j\) is surjective: the kernel bundle has
+degree \(6-4=2>0\) and hence has vanishing \(H^1\).
+Evaluation of the degree-three factor on its first jet at \(v\)
+is likewise surjective. Tensoring these evaluations shows that
+the two values and all four first partial derivatives can be
+prescribed independently. After imposing the values, the
+tangent determinant is again a nonzero polynomial on every
+coefficient fibre. The same dimension bound follows.
+Since the incidence is proper, a general section has only
+transverse intersections with each of its nontrivial translates.
+
+We also exclude three preimages of a quotient point.
+For distinct \(0,j,k\) in the kernel, when the kernel acts on
+\(E_1\), the three values of a degree-six section are independent
+at every three distinct points. Thus the three-value incidence
+has dimension \(2+(17-3)=16\).
+When the kernel acts on \(E_2\), degree-three evaluation at the
+three distinct points \(v,v+j,v+k\) has rank three except when
+\[3v+j+k=0.\]
+This is a finite locus in \(E_2\), since multiplication by three
+is finite etale in characteristic two. On that locus the
+evaluation rank is exactly two, and otherwise it is three.
+The exceptional incidence dimension is therefore
+\(1+(17-2)=16\), and the generic one is again sixteen.
+All these proper incidences miss a nonempty open of \(|N|\).
+There are only finitely many differences and triples, so their
+opens can be intersected.
+
+Choose a smooth member in the resulting open.
+No nontrivial translation stabilizes it, since its intersection
+with every translate is finite. Hence the restriction of the
+quotient is generically injective. It is an immersion at every
+point because \(\phi\) is etale. There are at most two preimages
+of every image point, and when there are two their tangent
+directions are distinct. This proves the asserted nodal
+description and birationality.
+The source has genus \(19\) and the image has arithmetic genus
+\(18n+1\), so the number of nodes is \(18(n-1)\).
+Equivalently, summing the intersection number
+\(N^2=36\) over the \(n-1\) nonzero kernel elements counts each
+unordered pair twice. This counting is valid also when the
+etale kernel has even order; it is an equality of integers.
+
+For completeness, norm of divisors gives the stated classes.
+For \(\phi_1\times1\), pullback multiplies the first class
+coordinate by \(n\), whereas
+\[\phi^*\operatorname{Nm}_{\phi}(N)
+           \simeq\bigotimes_{j\in\ker\phi}t_j^*N\]
+has class \((6n,3n)\).
+Thus the norm class is \((6,3n)\).
+For \(1\times\phi_2\) the same calculation gives \((6n,3)\).
+The image divisor is the norm divisor because its generic
+degree is one. Finally all conditions used are nonempty opens
+in the irreducible projective space \(|N|\), which proves the
+last assertion about imposing further open conditions.
+\end{proof}
+
+\begin{proposition}[A smooth determinant curve and a separable pencil]
+\label{proposition-prop-de-a3-positive-smooth-separable-pencil}
+Under the preceding hypotheses, a general pair \((s_0,s_1)\) has
+reduced disjoint zero schemes and a smooth integral determinant
+curve \(D=(s_0\wedge s_1=0)\). The logarithmic differential
+\(\eta_P|_D\) is nonzero. Hence the base-point-free pencil
+\(\langle a_0,a_1\rangle\) on \(A=R_0^2\) is separable.
+
+If a sharp-source open is nonempty for these bundles, the general
+pair may also be chosen in that open. At such a pair the ordinary
+curve multiplication map
+\[H^0(D,A)\otimes H^0(D,\omega_D A^{-1})
+       \longrightarrow H^0(D,\omega_D)
+                                                        \qquad(\text{DE-SJ2})\]
+has rank at least three, and has rank four unless
+\(\omega_D A^{-2}\) is trivial.
+\end{proposition}
+
+
+\begin{proof}
+First-jet separation implies that the value and its first
+derivatives of each vector-bundle section can be chosen
+independently at every point. The incidence where a rank-two
+section vanishes and its derivative has rank less than two has
+codimension at least three in the section space, over a surface
+of dimension two. A general zero scheme is therefore finite and
+reduced. Simultaneous vanishing of both sections imposes four
+independent value conditions, so the two zero schemes are disjoint.
+
+On this disjoint-zero open, a point of the determinant divisor has
+matrix rank exactly one. Normalize one nonzero section value to
+the first coordinate vector. The determinant and its two first
+derivatives are then three independent conditions on the first
+jet of the other section. Their incidence has codimension three
+over the two-dimensional base. Thus a general determinant divisor
+is smooth. Its line bundle \(LP\) is ample, so it is nonempty and
+connected: the restriction sequence and ample vanishing give
+\(H^0(D,\mathcal O_D)=k\). A smooth connected curve over the
+algebraically closed field is integral.
+
+Suppose \(\eta_P\) restricted to \(\Omega_D^1\) were zero. The conormal
+sequence would lift its restriction as a section of
+\(\mathcal O_D(-D)\). This line bundle has negative degree, so has
+no nonzero section. But the nonzero invariant differential
+\(\eta_P\) is nowhere zero as a section of \(\Omega_T^1\), and hence
+its restriction to \(\Omega_T^1|_D\) is nonzero, a contradiction.
+The already proved identity
+\(d\log(a_1/a_0)=\eta_P|_D\) now proves that the pencil is separable.
+
+All conditions just established are nonempty opens in the
+irreducible space of section pairs; they meet any nonempty
+sharp-source open. There \(h^0(A)=h^0(\omega_D A^{-1})=2\) by the
+proved contraction theorem, and the two pencil sections form a
+basis of \(H^0(A)\). The base-point-free pencil sequence, tensored
+by \(\omega_D A^{-1}\), identifies the kernel of (DE-SJ2) with
+\[H^0(D,\omega_D A^{-2}).\]
+This line bundle has degree zero on the smooth integral curve.
+Its section space has dimension zero unless it is trivial, in
+which case the dimension is one. The domain of (DE-SJ2) has
+dimension four, proving both assertions.
+\end{proof}
+
+\begin{lemma}[The moving two-point covers are generically separable]
+\label{lemma-lem-ss-contact-pair-covers}
+For a geometric generic section of \(\mathcal Q\), the intersections
+of its divisor with all its nontrivial \(K\)-translates are finite.
+For \(j\ne\pm g\), every intersection with its \(j\)-translate is
+transverse. For \(j=g\), there is the prescribed intersection at \(P\);
+its length is two if \(3g\ne0\) and three if \(3g=0\). All other
+intersections with the \(g\)-translate are transverse. The assertion
+for \(-g\) is the translated version of this one.
+\end{lemma}
+
+
+\begin{proof}
+Consider the proper incidence
+\[I_j=\{(R,s)\in X\times\mathcal Q:s(R)=s(R+j)=0\}.\]
+On its generic rank-two value locus over \(X\), the coefficient fibre
+is a plane cubic, never the whole plane by the preceding lemma.
+We first prove that this generic plane cubic is smooth.
+
+Suppose \(j\ne\pm g\). At \(R=P\) the first value is zero and the
+second is a nonzero functional \(l_j\). Since \(j\ne\pm g\),
+\(X_j=x(j_1)+a\ne0\). Put
+\[r=\ell(j)/X_j,\qquad p=P_1(j)/X_j,\qquad Z_j=x(j_2)+c.\]
+The equation \(l_j=0\) is
+\(v=rT+\ell(j)h+pF+Z_jU\).
+In the two \(Y=1\) coordinates at \(P\), approach \(P\) along
+\((t_1,t_2)=(\kappa t^3,t)\). The first value, divided by \(t^3\),
+tends to \(F+\kappa h\). Hence the limiting coefficient plane is
+defined by \(l_j=F+\kappa h=0\). Substitution into \(q\) shows that
+its Frobenius-form coefficient matrix, in variables \((T,U,h)\),
+has determinant
+\begin{equation}
+                        (\kappa+r^2)(\kappa^2+r).
+\end{equation}
+Choose \(\kappa\) outside the finite zero set of this expression.
+The limiting plane cubic is smooth, so the geometric generic
+plane cubic is smooth and integral.
+
+For \(j=g\), instead approach \(P\) along \((t,0)\). The two values,
+divided by \(t\), tend to \(h,v\). The limiting plane cubic is
+\[U^3+F^2T+FT^2=0,\]
+again smooth. This proves the generic integrality in this case too.
+
+Consequently each \(I_j\) has exactly one three-dimensional component
+dominating \(X\), which is generically reduced. All rank-one strata
+are finite over \(X\) and have two-dimensional coefficient fibres.
+For \(j\ne\pm g\) there is no rank-zero stratum, hence no other
+component can dominate \(\mathcal Q\). For \(j=g\) the only additional
+three-dimensional support is the constant section \(R=P\).
+
+For \(j\ne\pm g\) we exhibit an etale point of \(I_j\to\mathcal Q\).
+Choose \(s\) in the integral cubic surface \(\mathcal Q\cap(l_j=0)\)
+such that \(h\ne0\) and \(\partial_2s(j)\ne0\).
+Both are genuine nonzero linear conditions on \(\ker l_j\):
+\(l_j\) has nonzero \(v\) coefficient \(X_j\), whereas
+\[\partial_2s(j)=(T+hX_j)\bigl(x(j_2)^2+c^2\bigr)+UX_j\]
+has no \(v\) coefficient and has nonzero \(U\) coefficient.
+The Jacobian of the two value equations with respect to \(R\) at
+\(R=P\) has determinant \(h\partial_2s(j)\ne0\).
+This point therefore belongs to the unique main component, whose
+projection is dominant and generically etale. After removing a
+proper closed subset of \(\mathcal Q\), its entire finite cover is
+etale; all lower-dimensional components have also disappeared.
+
+For \(j=g\) and \(3g\ne0\), the same argument at \(R=Q\) applies to
+the other value at \(2g\). Here \(2g\ne\pm g\) and
+\(x(2g_2)+c\ne0\). The integral surface
+\(\mathcal Q\cap(s(2g)=0)\) is not contained in \(v=0\) or in
+\(\partial_2s(2g)=0\). The Jacobian determinant is
+\(v\partial_2s(2g)\), so the main component is again generically
+etale. The constant intersection at \(P\) has length two by
+Lemma~[lem:ss-uniform-local-contact]; its leading coefficient
+is \(T(c^4+c)\).
+
+If \(3g=0\), the constant intersection has length exactly three.
+Indeed the branch through \(P\) has first coordinate
+\((F/h)t^3+O(t^4)\), and translation on the second elliptic factor
+gives \(\ell(g_2+T(t))=t^3+O(t^4)\). The other value on that branch
+therefore has leading coefficient
+\begin{equation}
+                             T+vF/h.
+\end{equation}
+It is generically nonzero on the integral cubic \(\mathcal Q\).
+Every component of \(I_g\) has dimension at most three, so its
+generic fibre over \(\mathcal Q\) is finite: a positive-dimensional
+fibre over the generic point would require a component of dimension
+at least four. Intersection theory then gives its total length
+\(L^2=18\). Subtracting the length-three constant component leaves
+degree \(15\) on the unique integral main component. Its inseparable
+degree is a power of two dividing \(15\), so it is separable.
+After shrinking \(\mathcal Q\) this moving cover is etale.
+The same dimension argument and intersection number apply in the
+preceding cases. This proves every assertion.
+\end{proof}
+
+\begin{lemma}[There are generically no three kernel translates]
+\label{lemma-lem-ss-contact-no-triples}
+A geometric generic section of \(\mathcal Q\) contains no three
+distinct points of a \(K\)-orbit.
+\end{lemma}
+
+
+\begin{proof}
+For distinct nonzero \(j,k\in K\), consider the three-value incidence
+over \(X\). We first show that its generic three value functionals
+are independent and that \(q\) does not vanish identically on their
+common vector kernel of dimension two.
+
+One may reorder and translate the unordered triple. Unless it is
+a coset of \(\{0,g,-g\}\) with \(3g=0\), choose its initial point so
+that neither \(j\) nor \(k\) equals \(g\). This is possible because a
+three-element set in which every point has its \(g\)-successor in the
+set is a three-element orbit of translation by \(g\).
+At \(R=P\), the other two value rows \(l_j,l_k\) are independent modulo
+\(F,h\). For \(j\ne\pm g\) their rows in \((T,v,U)\) are
+\[(\ell(j),X_j,X_jZ_j).\]
+Different second-factor \(x\)-coordinates give different normalized
+last entries. Equal second-factor \(x\)-coordinates imply \(k=-j\),
+by injectivity of the second projection of \(K\); then \(X_k=X_j\)
+and \(\ell(k)=\ell(j)+1\), so the rows are still independent.
+The exceptional allowed index \(j=-g\) has row \((1,0,0)\), also
+independent from every other permitted row. Thus
+\(l_j,l_k,F,h\) have rank four.
+
+Approach \(P\) along \((\kappa t^3,t)\) as before. The limiting three
+rows are \(F+\kappa h,l_j,l_k\), of rank three. If the cubic vanished
+on the generic common kernel, it would vanish on every limiting
+kernel
+\[\ker(l_j,l_k,F+\kappa h).\]
+As \(\kappa\) varies, these two-dimensional vector spaces have dense
+union in the three-dimensional space \(\ker(l_j,l_k)\), because
+\(F,h\) are independent on that space. This would put a projective
+plane inside \(\mathcal Q\), contrary to
+Lemma~[lem:ss-contact-cubic-evaluation].
+
+For the exceptional triple take \((j,k)=(g,-g)\) and \(3g=0\).
+Then \(a^4+a=c^4+c=0\). Along the same path, after division of the
+first two rows by \(t^3\), the limiting rows are
+\[F+\kappa h,\quad T+\kappa v,\quad F+T.\]
+The coefficient one in the middle row is the actual elliptic
+translation coefficient
+\(\ell(g_2+T(t))=t^3+O(t^4)\).
+For \(\kappa\ne0\) the three rows have rank three, and their kernel
+has \(F=T=\kappa h\), \(v=h\). The cubic restricts to \(U^3\), which
+is not zero. This proves the required generic assertion in all cases.
+
+The incidence dimension now proves the lemma. On the generic
+rank-three stratum the cubic cuts the coefficient line in finitely
+many points. Where it contains that line, the base has dimension at
+most one, so this stratum still has total dimension at most two.
+The rank-two locus has dimension at most one, and its coefficient
+plane is never contained in \(\mathcal Q\), again giving total
+dimension at most two. The rank-one locus is finite by the pair
+calculation, with coefficient fibres of dimension two. There is
+no rank-zero triple. Thus the full proper three-value incidence
+has dimension at most two. Its image cannot fill the
+three-dimensional cubic \(\mathcal Q\). There are only finitely many
+ordered pairs \(j,k\), so they can all be excluded simultaneously.
+\end{proof}
+
+\begin{proposition}[A mixed contact with no other collisions for every graph kernel]
+\label{proposition-prop-ss-uniform-graph-mixed-contact}
+For every finite odd subgroup \(K\subset E^2(k)\) with injective
+coordinate projections, and every \(0\ne g\in K\), there is a smooth
+source \(C\in|L|\) on the source cubic \(Q_H=0\) and outside \(\det S=0\)
+whose image in \(X/K\) has exactly one simple self-tacnode, with
+preimages differing by \(g\), and otherwise only ordinary nodes.
+The extra source Cartier-kernel differential has unequal values on
+the two identified tangent vectors. In particular the local
+mixed-contact criterion applies to this norm image.
+\end{proposition}
+
+
+\begin{proof}
+We first record the irreducibility needed to combine separate open
+conditions. Let \(\mathcal J_g\) parametrize triples \((R,\tau,s)\),
+where \(\tau\) is a common translated tangent direction at \(R,R+g\),
+and the section vanishes at both points and has derivative zero
+along \(\tau\) at both points. The base \((R,\tau)\) has dimension
+three. Off finitely many \(R\), the six first jets at \(R,R+g\) are
+independent: the tensor tangent-space calculation reduces a failure
+to the crossed conditions
+\(3R_i+g_i=0\) or \(3R_i+2g_i=0\) on both elliptic factors.
+Thus on this open base the four contact conditions are independent,
+and its coefficient spaces form a rank-five vector bundle.
+The full source cubic \(Q_H\) is a nondegenerate Frobenius form in
+nine variables. It contains no vector space of dimension five,
+by the same polarization argument as above. Consequently every
+coefficient fibre is a genuine cubic threefold.
+At \((R,\tau)=(P,\text{second-factor tangent})\) the fibre is the
+smooth cubic \(\mathcal Q\). The six jets here are indeed independent:
+the origin rows select coefficients \(S_{22},S_{12},S_{21}\), and
+the three translated rows have a unit triangular minor on
+\(S_{00},S_{10},S_{01}\).
+The relative cubic is nonzero in every fibre, so it is a flat
+relative hypersurface in the projective bundle. Its constant fibre
+dimension three excludes vertical components. The smooth integral
+fibre just exhibited therefore gives a geometrically integral
+generic fibre, and the total family on the good base is integral.
+There is a unique six-dimensional component of
+\(\mathcal J_g\cap(Q_H=0)\).
+
+There is no further component of that dimension over the finitely
+many exceptional \(R\). Indeed the two values and the derivative in
+any nonzero tangent direction at the first point have rank at
+least three. To see this, the Segre point representing \(R+g\)
+does not lie in the embedded tangent space at \(R\): both its factor
+coordinates differ from those of \(R\), and its image in the tensor
+product of the two one-dimensional-point quotients is nonzero.
+Thus the contact rank is at least three. The coefficient vector
+space then has dimension at most six; intersecting with \(Q_H\)
+reduces its projective dimension to at most four. Together with
+the one-dimensional choice of tangent, this gives dimension at
+most five. We work on the unique main component from now on.
+
+The preceding two lemmas give, on its particular vertical slice,
+a section with no triple and with no unwanted nontransverse
+identification. All pair intersections are finite. These conditions
+give a nonempty open on the main contact component. The only
+openness point needing care is \(3g=0\), when the prescribed
+intersection in the slice has length three, not two. Near a chosen
+point the proper intersection family is finite flat of degree
+\(18\): the two Cartier equations form a regular sequence in every
+fibre of the smooth relative surface, so their zero-dimensional
+complete intersection is flat over the base. Its length-three cluster at the marked point
+contains the prescribed intersection of length at least two.
+A further tangency in that cluster would contribute another
+length at least two, requiring total length at least four.
+It is therefore impossible. The finite-cluster decomposition is
+made etale locally on the coefficient base; the resulting open
+condition descends to the base. The other clusters are etale and
+remain so after shrinking. This proves the stated nonempty open also in
+the flex case. The triple-avoidance conditions are open directly
+by their proper incidences. For \(j\ne\pm g\), transversality is
+likewise an open condition by the proper two-value incidence.
+
+There is also a nonempty open of this same main component on
+which the source is globally smooth, the prescribed contact is
+simple, \(\det S\ne0\), and the two Cartier values are unequal.
+If \(3g\ne0\), these assertions follow from
+Lemmas~[lem:ss-uniform-local-contact] and
+[lem:ss-uniform-source-smoothness]; injectivity of the two
+projections makes both coordinates have the same non-three order.
+If \(3g=0\), product automorphisms of \(E\) preserving \(O\) take the
+already certified contact of Lemma~[lem:ss-global-contact03]
+to the prescribed nonzero pair of three-torsion coordinates.
+These automorphisms preserve the linear system and the two source
+Hasse factors. All asserted conditions are open on the main
+incidence. At the actual two points of contact03 the six jets have
+rank six, as independently certified by
+\texttt{agents/monodromy/code/verify\_ss\_collision\_main\_incidence.py},
+with the six rows and their row reduction retained in its output.
+Thus this witness, as well as the entire vertical slice at \(P\),
+belongs to the unique main incidence.
+
+The two nonempty opens intersect by irreducibility. For a section
+in their intersection, all translates meet in finitely many
+points, so the map of its smooth source to \(X/K\) is birational
+onto its image. The absence of triples and the transverse
+intersection conclusions give precisely ordinary nodes away from
+the one simple tacnode. The unequal-value assertion is exactly
+the hypothesis of the already proved local mixed-contact Cartier
+criterion. This completes the proof.
+\end{proof}
+
+\begin{lemma}[Every third-value hyperplane has smooth sharp sources]
+\label{lemma-cor-de-a4-third-value-smooth}
+Let \(K\subset E^2(k)\) be a finite odd subgroup with both coordinate
+projections injective, fix \(0\ne g\in K\), and construct \(\Lambda\)
+using \(g_1,g_2\) as above.
+For every \(k\in K\setminus\{0,g\}\), the hyperplane
+\[H_k=\{s(k)=0\}\subset\Lambda\]
+has a nonempty open of globally smooth source curves with
+\(\det S\ne0\) and \(Q_H(S)\ne0\).
+Every such curve contains the three distinct points \(P,Q,k\).
+The assertion concerns smoothness and the source Hasse factors;
+it does not claim that the three tangent directions have the
+required tangent-triple type or that other norm collisions are absent.
+\end{lemma}
+
+
+\begin{proof}
+In the contact coordinates the value functional at an affine point is
+\[l_k=P_1(k)F+\ell(k)T+X(k)Z(k)U
+                     +X(k)v+X(k)\ell(k)h,
+      \qquad P_1=Y+a^2X.\]
+If \(k=-g\), this is \(F+T\).
+Otherwise injectivity of both coordinate projections gives
+\(X(k)\ne0\) and \(Z(k)\ne0\): equality of either corresponding
+\(x\)-coordinate would force \(k=g\) or \(k=-g\).
+Thus both the \(U\) and \(v\) coefficients of \(l_k\) are nonzero.
+In either case \(H_k\) is distinct from the four forced hyperplanes
+in Lemma~[lem:DE-A4-contact-discriminant-span], and from \(U=0\).
+That lemma gives a dense open of smooth sources in \(H_k\).
+
+The homogeneous determinant on the contact slice is
+\(\det S=FTU\), so its nonvanishing is another nonempty open on \(H_k\).
+The restricted source cubic \(q=Q_H|_\Lambda\) is a nondegenerate
+Frobenius cubic in five variables. Its coefficient matrix has
+determinant one, as in
+Lemma~[lem:ss-contact-cubic-evaluation].
+Polarization of this cubic excludes a projective plane in it,
+and in particular excludes the hyperplane \(H_k\).
+Hence \(q\ne0\) is also a nonempty open on \(H_k\).
+The irreducibility of \(H_k\simeq\mathbf P^3\) lets these three opens
+intersect. The stated point containments are the defining contact
+and third-value equations.
+\end{proof}
+
+\begin{lemma}[A uniform local type on the main triple-contact incidence]
+\label{lemma-lem-de-a4-uniform-triple-local-type}
+Let \(E:y^2+y=x^3\) over an algebraically closed field of
+characteristic two, \(X=E^2\), and
+\(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\).
+Let \(K\subset X(k)\) be a finite odd subgroup with injective
+coordinate projections. Fix \(0\ne g\in K\) and
+\(\eta\in K\setminus\{0,g\}\).
+Consider sections containing \(R,R+g,R+\eta\), with a common translated
+tangent at the first two points.
+
+The locus where these five linear conditions are independent is
+an irreducible nonempty open in the base of marked points and
+tangent directions. Over that open the coefficient incidence is
+a \(\mathbf P^3\)-bundle. It contains a nonempty open of sections
+whose source curve is globally smooth, satisfies
+\(\det S\ne0\) and \(Q_H(S)\ne0\), has simple contact of order exactly
+two at the first two translated branches, and has a transverse
+third branch.
+There is no exception when \(g\) has order three or when
+\(\{0,g,\eta\}\) is a cyclic three-element subgroup.
+\end{lemma}
+
+
+\begin{proof}
+Write \(h_0=0,h_1=g,h_2=\eta\), and let
+\[p_i=R_1+(h_i)_1,\qquad
+                    q_i=R_2+(h_i)_2
+                    \quad(0\le i\le2).\]
+All three \(p_i\) are distinct, as are all three \(q_i\).
+Choose \(R\) in a dense open where each triple of value vectors
+in the plane-cubic embedding is a basis.
+Such a choice is possible: three points on this cubic are
+collinear exactly when their sum is zero, so the failures are
+the finite conditions \(3R_j+g_j+\eta_j=0\) on each elliptic factor.
+Normalize the value vectors to \(e_0,e_1,e_2\) separately in the two
+factors. A section is then represented by a matrix \(S\).
+Its containment of the three points says
+\[S_{00}=S_{11}=S_{22}=0.\]
+
+Use the invariant formal-group parameters on both factors.
+They identify the tangent directions at all translated points.
+Write the first-factor tangent vectors in the normalized frames as
+\(a_i=(a_{i0},a_{i1},a_{i2})\), and the second-factor tangent vectors
+as \(b_i=(b_{i0},b_{i1},b_{i2})\).
+We may also require
+\[a_{02}a_{12}b_{02}b_{12}b_{20}b_{21}\ne0,
+             \qquad q_0,q_1\notin E[3].\]
+Every excluded condition is finite in the corresponding \(R_j\).
+For example, \(a_{02}=0\) says that the tangent at \(p_0\) contains
+\(p_1\), equivalently \(3R_1+g_1=0\).
+The condition \(a_{12}=0\) is \(3R_1+2g_1=0\).
+The analogous conditions for \(b_{02},b_{12}\) use the second
+factor, and those for \(b_{20},b_{21}\) are
+\(3R_2+2\eta_2+g_2=0\) and \(3R_2+2\eta_2=0\).
+The nonflex conditions are again finite. Multiplication by three
+is etale and finite in characteristic two, so these exclusions
+cannot exhaust either elliptic curve.
+
+Take the common tangent direction to be the second-factor direction.
+After the three value conditions, the two tangent conditions
+are independent equations on rows zero and one.
+All sections satisfying these five conditions therefore have the
+form
+\[S=
+ \begin{pmatrix}
+       0&\alpha b_{02}&\alpha b_{01}\\
+       \beta b_{12}&0&\beta b_{10}\\
+       r&s&0
+ \end{pmatrix}.\]
+Here \(\alpha,\beta,r,s\) are free. Fix \(\alpha\beta\ne0\).
+The row-zero and row-one sections on the second cubic are
+nonzero multiples of its tangent-line sections at \(q_0,q_1\).
+Because these points are not flexes, their local expansions have
+nonzero quadratic coefficients \(\alpha\kappa_0\) and
+\(\beta\kappa_1\), with \(\kappa_0\kappa_1\ne0\).
+
+The first-factor derivatives of the full source equation at the
+first two points are
+\[l_0=a_{01}\beta b_{12}+a_{02}r,\qquad
+        l_1=a_{10}\alpha b_{02}+a_{12}s.\]
+They are independent affine functions of \(r,s\).
+Choose them nonzero, so the source is smooth at both points and
+has the indicated common tangent.
+In the common invariant formal parameters \((u,t)\), the two
+branches then have expansions
+\[u=\frac{\alpha\kappa_0}{l_0}t^2+O(t^3),
+       \qquad
+       u=\frac{\beta\kappa_1}{l_1}t^2+O(t^3).\]
+The displayed parameters are identified by translation, so this is
+the actual contact comparison. It has order exactly two provided
+\[\alpha\kappa_0l_1+\beta\kappa_1l_0\ne0.\]
+This excludes one genuine affine linear equation in \(r,s\):
+its \(r\) and \(s\) coefficients are nonzero.
+At the third point the derivative in the second-factor direction is
+\[rb_{20}+sb_{21}.\]
+Its nonvanishing excludes one more genuine linear equation and
+ensures both smoothness at the third point and transversality to
+the common tangent. Since \(k\) is infinite, all these finitely
+many proper affine lines in the \((r,s)\)-plane can be avoided.
+This proves the existence of the required local type with five
+independent linear conditions for every fixed \(g,\eta\).
+
+It remains to combine this local type with global smoothness and
+the two nonvanishing source Hasse factors. Let
+\(B=X\times\mathbf P^1\) parametrize \((R,\tau)\), where \(\tau\) is
+a common translated tangent direction. The two value conditions
+at \(R,R+g\), their two directional-derivative conditions, and the
+value condition at \(R+\eta\) are algebraic linear conditions on
+\(H^0(X,L)\). Their rank-five locus \(\Omega\subset B\) is nonempty
+by the construction above. It is open and irreducible, since
+\(B\) is irreducible. Their vector kernels form a rank-four bundle
+on \(\Omega\), whose projectivization \(\mathcal T_{g,\eta}\) is therefore
+an irreducible \(\mathbf P^3\)-bundle.
+
+The point \((R,\tau)=((O,O),\text{second-factor tangent})\) also
+belongs to \(\Omega\): the first four conditions define the contact
+\(\mathbf P^4\) considered earlier, and the third-value functional
+\(l_\eta\) is nonzero there by
+Corollary~\ref{lemma-cor-de-a4-third-value-smooth}.
+That corollary gives a point of this fibre whose source is globally
+smooth and satisfies \(\det S\,Q_H(S)\ne0\).
+These conditions define a nonempty open of \(\mathcal T_{g,\eta}\).
+The local type constructed above likewise defines a nonempty open:
+it is specified by nonvanishing first derivatives, a nonzero
+contact-order-two coefficient, and a nonzero third derivative
+in the marked tangent direction.
+The two opens meet because \(\mathcal T_{g,\eta}\) is irreducible.
+Their intersection proves the lemma in full.
+\end{proof}
+
+\begin{lemma}[No unwanted collisions on the third-value slice]
+\label{lemma-lem-ss-third-value-other-collisions}
+Suppose first that \(\eta\ne-g\). A geometric generic section of
+\(H_\eta\) has exactly its prescribed three-point orbit and no
+other triple identifications under \(K\). All pair identifications
+are transverse except the pair \(P,Q\). Its contact length is two
+if \(3g\ne0\) and three if \(3g=0\).
+
+If \(3g=0\) and \(\eta=-g\), a generic section of \(H_\eta\) has no
+nontransverse pair of difference outside \(\langle g\rangle\),
+and no triple with at least one pairwise difference outside that subgroup.
+No assertion about its prescribed three tangent directions is
+made in this second case.
+\end{lemma}
+
+
+\begin{proof}
+For each \(j\ne0\) use the proper two-value incidence over \(H_\eta\).
+Its generic coefficient fibre over the moving point \(R\) is a
+projective line. The projected-value lemma shows that there is
+one integral three-dimensional main component, and that all other
+components dominating \(H_\eta\) are the constant base-point pairs.
+In the cyclic case the additional curve strata lie over \(F=0\),
+which we remove. The intersection family is generically finite,
+and its total length is \(L^2=18\).
+
+First assume \(\eta\ne-g\) and \(j\ne\pm g\).
+If \(j\ne\eta\), set \(R=P\) and impose \(l_j=0\) as well as
+\(l_\eta=0\). By the linear tests choose \(h\partial_2s(j)\ne0\).
+The two value equations have invertible Jacobian in \(R\), so this
+is an etale point of the main component. If \(j=\eta\), instead
+take \(R=-\eta\), impose \(l_{-\eta}=0\), and use the same test
+with the constant second point \(P\). In both cases the moving
+component is dominant and generically etale.
+
+For \(j=g\) with \(3g\ne0\) and \(\eta\ne2g\), take \(R=Q\).
+The two value equations are the prescribed zero at \(Q\) and the
+additional condition \(l_{2g}=0\); the last linear test permits
+\(v\partial_2s(2g)\ne0\). This again gives an etale point of the
+main component. If instead \(\eta=2g\), the constant pairs have
+lengths two at \(P\) and one at \(Q\): the third branch has nonzero
+second-factor derivative, as its derivative functional has nonzero \(U\)
+coefficient whereas \(l_\eta\) has nonzero \(v\) coefficient.
+The moving component therefore has degree \(18-3=15\), which is
+odd and hence separable in characteristic two.
+If \(3g=0\) (still \(\eta\ne-g\)), the sole constant \(g\)-pair is
+\(P,Q\) with length three. Its coefficient \(T+vF/h\) is not identically
+zero on \(H_\eta\). Indeed its homogeneous numerator \(hT+vF\) is an
+irreducible quadratic in the independent variables \(F,T,v,h\),
+so no hyperplane divides it. The moving degree is again \(15\).
+The contact length is two in the nonflex case by
+Lemma~[lem:ss-uniform-local-contact]. The assertion for \(-g\)
+is its translate. All other constant pairs involve the third point
+and are transverse on a dense open, by the nonzero second-factor derivative
+there and the nonzero first derivatives \(h,v\) at \(P,Q\).
+Thus after shrinking the coefficient base all moving intersections
+are etale and the only nontransverse prescribed pair is \(P,Q\).
+
+In the cyclic case \(H_{-g}\) has \(T=F\).
+For every \(j\notin\{0,g,-g\}\), take \(R=P\) and impose \(l_j=0\).
+The linear tests give \(h\partial_2s(j)\ne0\), proving that the
+unique moving component is generically etale. There is no constant
+base pair of such a difference.
+
+For triples, the projected-value lemma gives generic rank three;
+the coefficient fibre is then a point. The rank-two stratum has
+base dimension at most one and coefficient fibres of dimension
+one. Rank-one strata are finite with coefficient fibres of dimension
+two; in the cyclic exceptional case their curve parts require
+\(F=0\) and have been removed. Thus every nonconstant triple
+incidence has dimension at most two, and cannot dominate
+\(H_\eta\simeq\mathbf P^3\). The only rank-zero triples are the
+prescribed three base points. This proves precisely the assertions
+about triples in both cases. There are finitely many differences
+and triples, so all stated open restrictions can be imposed at once.
+\end{proof}
+
+\begin{proposition}[A tangent-triple bridge for every kernel triple]
+\label{proposition-prop-ss-uniform-tangent-triple}
+Let \(K\subset E^2(k)\) be a finite odd subgroup with injective
+coordinate projections. For every triple of distinct elements of
+\(K\), there exists a smooth sharp source \(C\in|L|\) whose image
+in \(X/K\) has one singularity with those three preimages: two
+branches have simple contact and the third is transverse.
+Every other singularity is an ordinary node.
+Thus the already proved local tangent-triple Cartier criterion
+applies to every triple-collision incidence.
+\end{proposition}
+
+
+\begin{proof}
+Use the ordering \(\{0,g,\eta\}\) fixed above.
+Lemma~\ref{lemma-lem-de-a4-uniform-triple-local-type} constructs the
+irreducible main rank-five triple-contact incidence, a
+\(\mathbf P^3\)-bundle over an open of the moving point and tangent
+base. It contains our vertical slice \(H_\eta\).
+That lemma and Corollary~\ref{lemma-cor-de-a4-third-value-smooth} give
+a nonempty open of globally smooth sharp sources with two simply
+tangent branches and a transverse third branch.
+
+If \(\eta\ne-g\), the preceding lemma supplies another nonempty
+open, excluding every unwanted collision. We justify openness
+at its prescribed points. The third branch is transverse already
+on the vertical slice, so the three-value incidence is reduced
+at the prescribed triple: two of its value derivatives are
+independent. Thus an extra triple cannot specialize into it.
+All constant transverse pairs are likewise etale. The only remaining
+cluster is the prescribed tangent pair, of length two or three.
+In the full contact incidence it always has length at least two;
+a second tangency in that cluster would require length at least
+four. The finite flat intersection argument of
+Proposition~\ref{proposition-prop-ss-uniform-graph-mixed-contact} therefore
+gives the required open even when \(3g=0\).
+Intersect the two nonempty opens in the irreducible main incidence.
+
+For \(3g=0\) and \(\eta=-g\), apply the preceding lemma only to
+differences outside \(\langle g\rangle\) and triple patterns with at least
+one pairwise difference outside \(\langle g\rangle\).
+They have no prescribed base pairs or triples, so their avoidance
+is open directly by the proper incidence maps.
+For the collisions inside \(\langle g\rangle\), use the already
+certified collinear tangent-triple witness of
+Lemma~[lem:ss-global-tangent-triples].
+Product automorphisms preserving \(O\) carry its nonzero three-torsion
+generator to \(g\) in both coordinates. The resulting witness has
+exactly one transverse-third tangent triple and no other
+\(\langle g\rangle\)-collision. This supplies a nonempty open of
+the same main incidence. Its four contact rows and its third value
+have rank five, as checked at the actual witness in the retained
+program
+\texttt{agents/monodromy/code/verify\_ss\_tangent\_incidence\_rank.py}.
+All source, contact and internal-collision conditions are open at
+this witness; the transverse third makes the prescribed triple
+reduced. Irreducibility lets this open intersect all of the
+outside-collision opens obtained from the vertical slice.
+
+In either case translated intersections are finite, so the smooth
+source maps birationally to its image. The collision conditions
+give exactly the asserted singularities. Sharpness is
+\(\det S\,Q_H(S)\ne0\), equivalently the only Cartier-killed source
+forms are the two invariant ambient forms. The local conclusion
+is Lemma~[lem:ss-tangent-triple-bridge]. No classification of
+the resulting full monodromy group is included in this proposition.
+\end{proof}
+
+\begin{lemma}[A cubic source with separated translated branch sets]
+\label{lemma-lem-mixed-d3-cubic-norm-source-candidate}
+\emph{In its source, before it:} Picard twists with trivial norm are permitted throughout.
+
+A general smooth sharp source curve \(C_1\) of type \((3,3)\) has
+the following properties. Its norm \(D\) has exactly eighteen
+ordinary nodes and no other singularities. Its degree-three
+projection \(f:C_1\to E'_0\) has only double-plus-simple ramified
+fibres, and its branch divisor and its two translates by \(g\)
+and \(-g\) have disjoint supports.
+\end{lemma}
+
+
+\begin{proof}
+The double-plus-simple assertion is
+Lemma~[lem:mixed-strip-lifted-triple-candidate].
+The simultaneous ramification conditions at \((P,Q)\) and
+\((R,Q+g)\) are four independent linear conditions on the
+\((3,3)\) section: its value and its first-factor derivative
+vanish at each point. Independence follows by first using the
+two independent evaluations at \(Q,Q+g\) on the second cubic,
+and then the two first jets on the first cubic at \(P\) and \(R\)
+separately. The three parameters \(P,R,Q\) therefore give a locus
+of dimension at most seven in the eight-dimensional section
+space. The same holds with \(-g\). Thus the three translated
+branch supports are disjoint for general \(C_1\).
+
+Here is a direct check of norm nodality in this small system.
+In the plane cubic model of \(E'_0\), send \(Q\) to the chord
+joining \(Q\) and \(Q+g\). This defines a morphism to the dual plane,
+with pullback of its line bundle of degree six: its coordinates
+are the cross products of the two degree-three coordinate vectors,
+and they have no common zero because \(g\ne0\).
+The chord morphism is generically injective. If a line gave two
+different pairs of this kind, its three intersections with the
+cubic would be the complete orbit \(Q+K\). Such an orbit is
+collinear exactly when \(3Q=0\), so these exceptional chords are
+finite. Separability requires a separate check in characteristic
+two. If the differential of the chord map vanished at a general
+\(Q\), differentiate both incidences \(\ell(Q)(Q)=0\) and
+\(\ell(Q)(Q+g)=0\). The derivative of its line coefficients is
+proportional to those coefficients, so the two equations force
+the chord to contain both tangent directions. Translation by
+\(g\) has invertible differential. The same line would therefore
+be tangent at the two distinct cubic points, giving total
+intersection multiplicity at least four, which is impossible
+for a line and a cubic. Thus the chord map is separable.
+Together with generic injectivity this gives degree one onto
+its image. That image is consequently an integral sextic.
+
+An invertible coefficient matrix for \(C_1\) moves the first
+elliptic cubic by an arbitrary projective transformation in
+this same dual plane. A general transform meets the sextic
+transversely in eighteen distinct smooth points and avoids its
+finitely many exceptional chords. This transversality uses only
+the separable transitive action of \(\mathrm{PGL}_3\) on the plane:
+the incidence of a smooth intersection point and coincident
+tangent lines imposes one extra condition on a projective
+transformation. No separability of a Gauss map is asserted.
+The resulting intersections are precisely the pairs identified
+by \(\phi\), and transversality says that their image branches
+have distinct tangents. Full three-point orbits were excluded.
+The source is smooth on a dense open, and \(\phi\) is etale, so
+there are no other singularities. Intersecting these dense
+opens with the sharp open proves all assertions simultaneously.
+\end{proof}
+
+\begin{lemma}[A small source with all translated pairs separated]
+\label{lemma-lem-mixed-odd-all-translated-small-source-candidate}
+A general smooth sharp curve \(C_1\) of type \((3,3)\) has the following
+properties. Its norm \(D\) has eighteen ordinary nodes of each type
+\([h]\in\mathcal H\), with no triple points or other singularities.
+Its degree-three projection to \(E'_0\) has double-plus-simple ramified
+fibres, and the branch supports of all its translates by \(K\) are
+pairwise disjoint.
+\end{lemma}
+
+
+\begin{proof}
+The double-plus-simple assertion is
+Lemma~[lem:mixed-strip-lifted-triple-candidate].
+For any nonzero \(h\in K\), simultaneous ramification at
+\((P,Q)\) and \((R,Q+h)\) imposes four independent linear conditions
+on a \((3,3)\) section: its value and its first-factor derivative
+vanish at both points. Separate the two second-factor values and
+then the two first jets at the respective first-factor points.
+There are only three point parameters. The simultaneous-ramification
+locus therefore has dimension at most seven in the section space
+\(\mathbf P^8\). Applying this to the finitely many nonzero differences
+in \(K\) proves the branch-support assertion on a dense open.
+
+For each nonzero \(h\), the chord map
+\[Q\longmapsto \overline{Q\,(Q+h)}\]
+from the plane cubic \(E'_0\) to its dual plane has line-bundle degree
+six. Its cross-product coordinates have no common zero, since
+\(Q\ne Q+h\). Two distinct translated pairs on the same line must
+share a point; otherwise that line meets a cubic in four distinct
+points. The overlapping pairs have three consecutive points
+\(Q,Q+h,Q+2h\), and their collinearity requires \(3(Q+h)=0\).
+There are only finitely many such points. This also treats order-three
+\(h\), when the three points form an entire orbit. Thus the chord map
+is generically injective. It is separable: a vanishing differential
+would, by differentiating both incidence equations, make the chord
+tangent at both distinct endpoints, giving line-intersection
+multiplicity at least four. Its image is consequently an integral
+sextic, and it has degree one onto that image.
+
+An invertible coefficient matrix for \(C_1\) moves the first elliptic
+cubic by an arbitrary projective transformation in this dual plane.
+A general transform meets each of the finitely many chord sextics
+transversely in eighteen distinct smooth points, avoiding their
+finitely many exceptional chords. For completeness, transversality
+here follows from the separable transitive action of
+\(\mathrm{PGL}_3\): matching two smooth points is a codimension-two
+condition, and matching their tangent lines imposes one further
+condition. Varying the two points leaves a proper tangency locus.
+No Gauss-map separability is used.
+
+A triple of distinct points \(Q,Q+h,Q+k\) on the second cubic can
+lie on one line only if \(3Q+h+k=0\). There are finitely many such
+triples as \(h,k\) vary in \(K\). The same general projective transform
+avoids their lines. Hence no norm point has three source preimages.
+The transverse chord intersections give precisely the eighteen
+ordinary double points of each type. The source is smooth on a
+dense open and \(\phi\) is etale, so there are no other singularities.
+Intersecting the finitely many dense opens with the nonempty sharp
+open completes the proof.
+\end{proof}
+
+\begin{lemma}[Sharp pure norms in every odd principal degree]
+\label{lemma-lem-nonordinary-ppav-odd-sharp-norm-candidate}
+Let \((A,\Theta)\) be a principally polarized abelian surface over an
+algebraically closed field of characteristic two, with two-rank \(f<2\).
+For every odd positive integer \(d\), there is an odd polarized isogeny
+\(\phi:(B,\Theta_B)\to(A,\Theta)\) of degree \(d^2\) and multiplier \(d\).
+After one constant target translation, the norms of a nonempty open
+of smooth maximal-rank curves \(C\in|3\Theta_B|\) form integral nodal
+curves \(D\in|3d\Theta|\) with normalization \(C\) and
+\[\delta(D)=9(d^2-1),\qquad
+             f(D)-f=9d^2-1.\]
+Thus this entire open norm family lies in the maximal-relative-unit-rank
+locus on the target. Its graph representation has image a subgroup
+of a product of symmetric groups \(S_{18}\).
+\end{lemma}
+
+
+\begin{proof}
+Choose a maximal isotropic subgroup of \(A[d]\), take its principal
+polarized quotient, and use the polarized dual isogeny. The standard
+finite theta-group descent gives the stated \(B,\phi\) and
+\(\phi^*\lambda_\Theta=d\lambda_{\Theta_B}\); this is the same
+odd principal-isogeny construction used in
+Theorem~[thm:DE-A3-ppav-ranks]. Its degree is \(d^2\) and it is
+\'etale . In particular \(B\) has the same two-rank \(f\) as \(A\).
+Put \(K=\ker\phi\), a constant group of odd order, and \(L_B=3\Theta_B\).
+The smooth maximal-rank open in \(|L_B|\) is nonempty and, by
+Theorem~[thm:every-nonordinary-ppav-degree-one-full-candidate],
+has relative image \(\operatorname{GL}_8(\mathbf F_2)\).
+
+We detail the nodality input, which uses no ordinarity of the ambient
+surface. A general member is invariant under no nonzero \(g\in K\):
+if \(g\) does not preserve \(L_B\), invariance is impossible; otherwise
+it acts nontrivially on the complete very ample projective system,
+so its invariant members lie in a proper union of eigenspaces.
+On a nonproduct source, for each fixed \(g\ne0\) the two first jets
+at \(P,P+g\) have rank six except at finitely many \(P\), by
+Corollary~[cor:all-theta-fixed-point-jets-candidate].
+Indeed its exceptional set is contained in
+\[3P+g\in\Theta_B,\qquad
+                     3P+2g\in\Theta_B.\]
+The two theta translates are distinct and intersect finitely, and
+\([3]\) is finite. On the rank-six open, the two value equations and
+proportionality of the nonzero gradients impose three conditions;
+\(P\) varies in dimension two, so tangency is absent for a general
+member. The finite exceptional set already imposes two independent
+value conditions and is avoided. Three distinct points impose three
+independent values on \(3\Theta_B\), by the theta-product separation
+argument in Lemma~[lem:ordinary-ppav-isogeny-block]. Applying this
+to \(P,P+g,P+h\) excludes triple identifications, since their point
+parameter has dimension two.
+
+For completeness the product case uses only the cubic-product jet
+calculation, not ordinary factors. If the two translated points differ
+in both coordinates, Lemma~[lem:product-small-degree-jets] says
+that failure of rank six requires the cross-tangency equations
+\(3P_1+2g_1=0\), \(3P_2+g_2=0\), or the equations with \(g\) and \(2g\)
+interchanged. This gives only finitely many points, since \([3]\)
+is finite, and two independent values avoid them. If one coordinate
+agrees, the joint jets have rank exactly five everywhere: two
+distinct points of a smooth plane cubic have distinct tangent lines,
+as otherwise their line would have intersection multiplicity at least
+four with the cubic. In the tensor first-jet calculation the two
+three-dimensional jet spaces therefore meet in exactly one dimension.
+After imposing the two values, the remaining three-dimensional space
+of pairs of gradients cannot consist entirely of proportional pairs:
+a linear subspace of rank-at-most-one \(2\)-by-\(2\) matrices has dimension
+at most two. Thus tangency again adds one condition, with no additional
+axis exception. These statements hold for both ordinary and
+supersingular plane cubics. Three value vectors of the Segre cubic
+product are independent unless one coordinate is shared and the
+three vectors in the other plane cubic are collinear. For a fixed
+triple of odd translations this collinearity requires
+\(3P_1+g_1+h_1=0\) (or its second-factor version), so that exceptional
+point locus has dimension one; two independent values still exclude
+it generically. This proves the same nodality statement on a product.
+
+There are finitely many kernel elements and pairs, so all these
+nonempty conditions hold simultaneously. Thus \(C\to D=\phi(C)\) is
+birational, \(C\) is the normalization, and \(D\) is integral nodal.
+For each unordered type \(\{g,-g\}\), the intersections
+\(C\cap(C+g)\) give 18 distinct nodes, since \(L_B^2=18\) and triple
+identifications are excluded. Hence the number of nodes is
+\(18(|K|-1)/2=9(d^2-1)\). Their permutation image is a subgroup of
+\(\prod_{\{g,-g\}}S_{18}\).
+
+Choose symmetric representatives of the two principal polarizations.
+The norm of \(L_B\) has Néron--Severi class \(3d\Theta\) and is symmetric;
+its difference from that precise target bundle is geometric
+\(2\)-torsion in \(\Pic^0(A)\). Since \(3d\) is odd, translation by a
+constant geometric \(2\)-torsion point corrects this difference,
+as in Lemma~[lem:ordinary-ppav-isogeny-block].
+This identifies the norm family with a family in the exact system
+\(|3d\Theta|\).
+
+The normalization has genus ten and two-rank \(8+f\).
+Graph cohomology of an integral nodal curve adds one unit direction
+per node, so
+\[f(D)=8+f+9(d^2-1),\qquad
+             f(D)-f=9d^2-1.\]
+This equals the full relative coherent dimension in the odd target
+degree, and therefore proves maximal rank there. Notice that no
+additional ample component has been attached to the norm.
+\end{proof}
+
+\begin{lemma}[Three totally ramified fibres of a trigonal map]
+\label{lemma-lem-char2-genus-two-three-total-ramifications-candidate}
+Let \(C\) be a smooth projective curve of genus two over an algebraically
+closed field of characteristic two. If a degree-three morphism
+\(C\to\mathbf P^1\) has at least three distinct totally ramified
+points, then \(C\) is ordinary.
+\end{lemma}
+
+
+\begin{proof}
+The morphism is separable, since its degree is odd. The different has
+degree eight by Riemann--Hurwitz. Each of the stated tame ramification
+points has different exponent two. The remaining different degree is
+two. Consequently there are exactly two possibilities: a fourth tame
+point of ramification index three, or one point of ramification index
+two and different exponent two. A wild quadratic point has different
+exponent at least two, so there are no other possibilities.
+These different formulas are the characteristic-independent statements
+in [Stacks0C1B, Section~53.12, especially Lemmas~53.12.2 and~53.12.4].
+
+Let \(Y\) be the smooth Galois closure. Its transitive permutation group
+is either \(C_3\) or \(S_3\). If all four ramification points are tame of
+index three, the sign quotient has no ramification. A nontrivial
+unramified double cover of \(\mathbf P^1\) is impossible by
+Riemann--Hurwitz. Thus the group is \(C_3\) in this case.
+Choose infinity away from the four branch points. Kummer theory
+Lemma \ref{fields-lemma-Kummer}, which applies because
+three is prime to the characteristic, gives
+\[y^3=F(z)/G(z),\]
+where \(F\) and \(G\) are monic separable quadratics with no common root.
+Indeed the four nonzero branch exponents are two \(+1\) and two \(-1\)
+modulo three, since their sum is zero. Put
+\(\eta=yG\), so that \(\eta^3=FG^2\).
+The two forms
+\[\omega=dz/\eta,\qquad \omega'=G\,dz/\eta^2\]
+are regular and independent. At a branch point their orders are zero
+or one; at infinity both have order zero. They therefore form a
+basis of the genus-two space of regular differentials.
+Write \(F=z^2+f_1z+f_0\) and \(G=z^2+g_1z+g_0\).
+The Cartier rules in characteristic two give
+\[C\omega=\sqrt{f_1}\,\omega',\qquad
+              C\omega'=\sqrt{g_1}\,\omega.\]
+For example \(C(dz/\eta)=\eta^{-2}C(FG^2\,dz)
+=\eta^{-2}G C(F\,dz)\). Both \(f_1\) and \(g_1\) are nonzero,
+because the respective quadratics are separable. Cartier is
+therefore bijective, proving ordinarity in the cyclic case.
+
+In the remaining case the Galois group is \(S_3\). Let
+\(Z=Y/C_3\) be its quadratic sign quotient. It is unramified above the
+three tame branch values. At the remaining branch value its completed
+extension is exactly the wild quadratic extension of different
+exponent two: the third sheet of the original trigonal cover is
+unramified, and the ramified local degree-two extension is already
+Galois. Thus \(Z\to\mathbf P^1\) has total different degree two,
+and \(Z\) is rational. Choose a coordinate \(z\) on \(Z\) in which the
+nontrivial involution is \(z\mapsto z+1\), whose only fixed point is
+infinity.
+
+The cyclic cubic cover \(Y\to Z\) is unramified above infinity and
+ramified at six distinct finite points, in three pairs interchanged
+by \(z\mapsto z+1\). The two exponents in each pair are opposite,
+since this involution acts on \(C_3\) by inversion. Choosing the
+positive exponent in each pair gives a monic separable cubic
+\[F(z)=z^3+a z^2+b z+c,\qquad
+ F^\sigma(z)=F(z+1),\qquad
+                    y^3=F(z)/F^\sigma(z).\]
+Here \(F\) and \(F^\sigma\) have disjoint roots. Multiplying a Kummer
+coordinate by a cube root of unity makes the chosen involution of
+\(Y\) exactly
+\[\sigma(z,y)=(z+1,y^{-1}).\]
+The quotient \(Y/\langle\sigma\rangle\) is the original curve \(C\),
+up to the choice of a conjugate order-two subgroup of \(S_3\).
+
+The curve \(Y\) has genus four. A basis of its regular differentials is
+\[\omega_i=\frac{z^i\,dz}{yF^\sigma},\qquad
+ \omega'_i=\frac{z^i\,dz}{y^2F^\sigma},\qquad i=0,1.\]
+To verify regularity directly, at a root of \(F\) the respective orders
+are one and zero, and at a root of \(F^\sigma\) they are zero and one.
+At each of the three points over infinity the orders are \(1-i\).
+The four forms are independent by their two distinct \(C_3\)
+characters and the independence of \(1,z\).
+The involution sends
+\[\omega_0\longleftrightarrow\omega'_0,\qquad
+ \sigma\omega_1=\omega'_1+\omega'_0,\qquad
+ \sigma\omega'_1=\omega_1+\omega_0.\]
+Its invariant subspace is thus two-dimensional, with basis
+\[\Omega_0=\omega_0+\omega'_0,\qquad
+       \Omega_1=\omega_1+\omega'_1+\omega'_0.\]
+Pullback along the separable map \(Y\to C\) injects the two-dimensional
+space \(H^0(C,\omega_C)\) into this invariant subspace, hence identifies
+it with the whole subspace. Cartier commutes with this pullback.
+This also follows directly from its defining square-semilinearity
+and the identities \(C(dh)=0\) and \(C(h\,dh)=dh\): a separating
+parameter on \(C\) remains a separating parameter in the separable
+function-field extension.
+
+Set \(d=a+b+1\). Then
+\[F^\sigma=z^3+(a+1)z^2+(b+1)z+(c+d).\]
+The four Cartier computations are
+\begin{align*}
+ C\omega_0&=\sqrt b\,\omega'_0+\omega'_1,&
+ C\omega_1&=\sqrt c\,\omega'_0+\sqrt a\,\omega'_1,\\
+ C\omega'_0&=\sqrt{b+1}\,\omega_0+\omega_1,&
+ C\omega'_1&=\sqrt{c+d}\,\omega_0+\sqrt{a+1}\,\omega_1.
+\end{align*}
+In the invariant basis \((\Omega_0,\Omega_1)\) the Cartier matrix is
+\[H=\begin{pmatrix}
+                \sqrt{b+1}&\sqrt{a+c}\\
+                1&\sqrt a
+              \end{pmatrix},\qquad
+                         (\det H)^2=ab+c.\]
+The last scalar is nonzero. Indeed \(F'(z)=z^2+b\) has its unique
+geometric root \(\sqrt b\), and \(F(\sqrt b)=ab+c\); its vanishing
+would contradict separability of \(F\). Thus Cartier on \(C\) is
+bijective in the \(S_3\) case as well.
+\end{proof}
+
+\begin{lemma}[No triple three-torsion packet on a nonordinary theta curve]
+\label{lemma-cor-nonordinary-genus-two-no-three-torsion-triple-candidate}
+Let \(C\) be nonordinary of genus two in characteristic two. There
+are no three distinct points \(P,Q,R\in C\) for which
+\[3P\sim3Q\sim3R.\]
+Consequently, for any subgroup \(K\subset\operatorname{Jac}(C)[3]\),
+each coset of \(K\) meets an Abel--Jacobi theta curve in at most two
+geometric points. This conclusion does not require isotropy of \(K\).
+\end{lemma}
+
+
+\begin{proof}
+Riemann--Roch gives \(h^0(C,\mathcal O_C(3Q))=2\). The three stated
+effective divisors define three distinct members of this pencil.
+It is basepoint-free because two of these divisors have disjoint
+supports. It therefore gives a degree-three map totally ramified
+at all three points, contradicting the lemma. Points in a common
+\(K\)-coset have differences annihilated by three, which gives the
+same linear equivalences.
+\end{proof}
+
+\begin{lemma}[Every three-torsion theta norm is nodal]
+\label{lemma-cor-nonordinary-theta-three-torsion-nodal-norm-candidate}
+Let \(B\) be a nonordinary indecomposable principally polarized
+abelian surface in characteristic two, with a smooth symmetric
+theta curve \(C\), and let \(K\subset B[3]\). The norm of \(C\) under
+\(B\to B/K\) is integral and nodal, its normalization is \(C\),
+and it has exactly \(|K|-1\) nodes. For each unordered nonzero type
+\(\{g,-g\}\) there are exactly two nodes.
+\end{lemma}
+
+
+\begin{proof}
+Fix a Weierstrass point \(W\) to identify \(C\) with its Abel--Jacobi
+image. The restriction of invariant differentials on \(B\) to \(C\)
+is an isomorphism onto \(H^0(C,\omega_C)\), so equality of its
+translated tangent lines is equivalent to equality of canonical
+images. Thus a tangency between \(C\) and \(C+g\), with \(g\ne0\),
+would give \(g=2(P-W)\) for a point \(P\) with \(P\ne\iota P\).
+Since \(3g=0\), the class \(3(P-W)\) is geometric two-torsion.
+
+If the two-rank is zero, this class is zero, so \(3P\sim3W\).
+But \(|3W|=W+|K_C|\) by Riemann--Roch and \(2W\sim K_C\);
+thus \(P=W\), a contradiction. If the two-rank is one, the
+characteristic-two normal form in
+Lemma~[lem:p-rank-one-genus-two-polar-stable-candidate]
+has exactly two Weierstrass points \(W,W'\). Their nonzero
+two-torsion difference generates the geometric two-torsion.
+The remaining possibility is \(3(P-W)=W'-W\), hence
+\(3P\sim K_C+W'\). Again \(|K_C+W'|=W'+|K_C|\) by
+Riemann--Roch, so \(P=W'\), which is fixed by \(\iota\) and gives
+\(g=0\). Thus every nonzero kernel translate intersects \(C\)
+transversely, in exactly two points since \(C^2=2\).
+
+The preceding corollary excludes all three-point fibres of the
+norm map. It is generically one-to-one: a nonzero translation
+cannot stabilize the principal divisor, since the kernel of its
+polarization is trivial. The quotient is \'etale , so the local
+image of the smooth curve has precisely ordinary nodes, each
+arising from one pair of transverse branches. The two points of
+\(C\cap(C+g)\) give two such nodes for each type \(\{g,-g\}\);
+no identifications among these nodes remain because a fibre has
+at most two points. The total is therefore \(|K|-1\).
+\end{proof}
+
+\begin{lemma}[A complete geometric theta-packet census]
+\label{lemma-lem-five-theta-geometric-census-candidate}
+Among the \(156\) maximal isotropic subgroups \(K\subset J[5]\), exactly
+twenty give a geometrically integral nodal image of \(C\) in \(J/K\).
+Each such image has twenty-four ordinary nodes. For the other
+subgroups, the largest rational packet has size four for eighty
+subgroups and size five for fifty-six subgroups.
+\end{lemma}
+
+
+\begin{proof}
+For a nonzero \(g\in J(k)\), \(C\cap(C-g)\) has length two: theta has
+self-intersection two and no nontrivial translation stabilizer.
+If \(P,P+g\in C\), symmetry also gives \(-P-g,-P\in C\).
+These describe the two intersection points, with their possible
+coincidence. Suppose a geometric packet contains three distinct
+points \(P,P+g,P+h\), where \(g,h\in J[5]\) are distinct and nonzero.
+Both intersection schemes are defined over \(\mathbf F_{16}\).
+If \(P\) were not rational, its Frobenius image would have to be
+the other point of each length-two scheme. Thus
+\[\operatorname{Frob}_{16}(P)=-P-g=-P-h,\]
+which contradicts \(g\ne h\). Consequently every geometric packet
+of size at least three is already in the rational point list.
+
+The tangent directions of this theta embedding are the fibres of
+the canonical degree-two map of \(C\). Hence distinct identified
+points can have equal tangents only when they are \(P\) and \(-P\).
+If \(2P\in K\subset J[5]\), then \([5]P\in J[2](k)=0\); therefore
+\(P\in J[5](\mathbf F_{16})\). Moreover multiplication by two is
+invertible on \(K\), so \(P\in K\). The packet containing \(W\) then
+contains the three distinct points \(W,P,-P\). Thus a rational
+census with every packet of size at most two also excludes every
+geometric tangency.
+
+The program enumerates the \(156\) projective lines in
+\(\mathbf F_5^4\), and the \(156=(5+1)(5^2+1)\) isotropic planes by
+spanning every pair of independent orthogonal lines. For each
+plane it partitions the thirty-three curve vectors into cosets.
+It retains every plane basis and every packet, and finds
+\[\begin{array}{c|ccc}
+ \text{largest packet}&2&4&5\\ \hline
+ \text{number of planes}&20&80&56.
+ \end{array}\]
+The preceding geometric argument proves that the twenty first
+planes have only transverse double identifications, and that the
+other planes cannot have nodal images.
+
+The quotient is etale. Its restriction to \(C\) is birational onto
+its image: a positive-degree generic identification would make
+\(C\) invariant under a nonzero element of \(K\), contrary to its
+principal polarization. Thus the image is integral with
+normalization \(C\), and the identified transverse pairs give exactly
+ordinary nodes. Its numerical class on the principally polarized
+quotient is \(5\Theta'\), so its arithmetic genus is \(26\) and the
+node number is \(26-2=24\).
+\end{proof}
+
+\begin{lemma}[A cyclic order-four presentation of every supersingular genus-two curve]
+\label{lemma-lem-uniform-f0-order-four-presentation-candidate}
+Over an algebraically closed field of characteristic two, every genus-two
+curve of two-rank zero is isomorphic to
+\[C_z:\quad y^2+y=a x^5+b x^3,\qquad
+ a=z^2\ne0,\quad b=z^2+z+1.\]
+Choose \(\beta\) with \(\beta^2+\beta=z+1\). The formula
+\[g(x,y)=(x+1,\ y+z x^2+(z+1)x+\beta)\]
+defines an automorphism fixing the unique point \(W\) at infinity,
+and \(g^2=\iota\) is the hyperelliptic involution.
+\end{lemma}
+
+
+\begin{proof}
+The two-rank-zero hyperelliptic normal form has one branch point;
+after placing it at infinity, Artin--Schreier reduction gives
+\(y^2+y=x^5+\mu x^3+\nu x\) after scaling and removing the constant.
+This is also the normal-form input in
+Lemma~[lem:p-rank-zero-genus-two-polar-stable-candidate].
+For clarity the linear term can be removed directly. Choose a root
+\(t\) of
+\[t^{16}+\mu^4t^8+\mu^2t^2+t+\nu^4=0.\]
+After \(x\mapsto x+t\), remove the fourth and second powers by the
+Artin--Schreier shift \(y\mapsto y+A x^2+B x\), where
+\(A^2=t\) and \(B^2=\mu t+A\). The chosen equation for \(t\) implies
+\(B=t^4+\mu t^2+\nu\), by injectivity of squaring, so the remaining
+linear coefficient is zero. Remove the new constant by a constant
+Artin--Schreier shift, possible over the algebraically closed field.
+Thus the model is
+\(y^2+y=x^5+\mu x^3\); the same normal form is explicitly recorded in
+[BoxallGrantLeprevost2001, pp.~30--31].
+
+Choose a nonzero root \(z\) of
+\[(z^2+z+1)^5=\mu^5z^6.\]
+This polynomial has degree ten and constant coefficient one, so such
+a root exists. If \(\mu=0\), both cubic coefficients are zero and any
+fifth-root scaling with \(\rho^5=z^2\) gives the required model.
+If \(\mu\ne0\), choose \(\rho^5=z^2\) and adjust it by a fifth root of
+unity so that \(\mu\rho^3=z^2+z+1\). The displayed fifth-power
+identity permits this adjustment, since cubing permutes the fifth
+roots of unity. Replacing \(x\) by \(\rho x\) gives \(C_z\).
+
+Put \(q(x)=z x^2+(z+1)x+\beta\) and \(F(x)=a x^5+b x^3\).
+Directly
+\[q(x)^2+q(x)=F(x+1)+F(x),\qquad q(x+1)+q(x)=1.\]
+These identities prove that \(g\) is an automorphism and its square
+adds one to \(y\). Its polynomial formula extends over the unique
+point at infinity, which it fixes.
+\end{proof}
+
+\begin{lemma}[Odd theta norms in two-rank zero or one]
+\label{lemma-lem-root-nonordinary-odd-theta-nodality}
+Let \(C\) be a smooth projective genus-two curve over an algebraically
+closed field \(k\) of characteristic two, with two-rank \(f\leq1\).
+Choose a Weierstrass point \(W\) and identify
+\(C=\Theta\subset B=\operatorname{Jac}(C)\) by \(P\mapsto[P-W]\).
+Let \(K\subset B(k)\) be a finite subgroup of odd order, and let
+\(\phi:B\to A=B/K\) be the quotient isogeny.
+Then \(\phi|_C\) is birational onto its integral image and is
+unramified, with injective tangent map at every point. Its image
+is nodal if and only if every
+geometric fibre of \(\phi|_C\) has at most two points. In that case
+the image has exactly \(|K|-1\) nodes.
+\end{lemma}
+
+
+\begin{proof}
+The isogeny is etale, so the restriction of its differential to
+each tangent line of \(C\) is injective. A nonzero translation cannot
+stabilize \(\Theta\): it would belong to the kernel of the principal
+polarization. For each nonzero \(h\in K\), the distinct curves
+\(\Theta\) and \(\Theta+h\) meet in finitely many points. Away from
+the union of these finitely many intersections, the restriction
+of \(\phi\) is one-to-one. Thus it is birational, and the smooth
+curve \(C\) is the normalization of its integral image.
+
+We prove that any nontransverse pair of distinct branches forces
+a third point in the same fibre. Restriction of invariant
+differentials identifies
+\(H^0(B,\Omega_B^1)\) with \(H^0(C,\omega_C)\). Hence equality of
+two translated tangent lines is equality of their images under
+the canonical map of \(C\). Its degree-two fibres are hyperelliptic
+pairs. A nontransverse pair therefore comes from \(P\) and
+\(\iota P\), with \(P\ne\iota P\).
+Under the chosen Abel--Jacobi embedding these have classes \(x\)
+and \(-x\), so their common image \(y=\phi(x)\) satisfies \(2y=0\).
+
+The map \(\phi:B[2](k)\to A[2](k)\) is bijective. For example,
+if \(2\phi(x)=0\), then \(2x\in K\); multiplication by two is
+bijective on \(K\), so subtracting its unique half gives a
+two-torsion preimage of \(\phi(x)\). Its uniqueness follows from
+\(K\cap B[2](k)=0\).
+For \(f=0\), \(B[2](k)=\{0\}\), represented on \(C\) by \(W\).
+For \(f=1\), the two Weierstrass points \(W,W'\) give exactly
+\(B[2](k)=\{0,[W'-W]\}\), as in the previously proved
+two-rank-one normal form in Lemma~[lem:p-rank-one-genus-two-polar-stable-candidate]; here \(2W\sim2W'\sim K_C\).
+Consequently the two-torsion preimage of \(y\) is represented
+by a Weierstrass point \(Q\) of \(C\). It is distinct from both
+\(P\) and \(\iota P\), because those are not fixed by \(\iota\).
+The fibre over \(y\) thus has at least three points.
+
+It follows that a fibre with two points has transverse tangent
+lines. The etale local nature of \(\phi\) makes a one-point fibre
+smooth and a transverse two-point fibre an ordinary node.
+Conversely, a node has exactly two points in its normalization,
+so a fibre with at least three points is not nodal.
+
+Finally, putting \(D=\phi(C)\), we have the divisor identity
+\(\phi^*D=\sum_{h\in K}(\Theta+h)\), with distinct components
+and multiplicity one. Projection formula gives
+\(|K|D^2=2|K|^2\), hence \(D^2=2|K|\).
+Adjunction on the abelian surface gives \(p_a(D)=|K|+1\).
+Its normalization has genus two, so when all singularities
+are nodes their number is \(p_a(D)-2=|K|-1\).
+\end{proof}
+
+\begin{proposition}[Not every five-quotient is nodal]
+\label{proposition-prop-root-f1-bad-five-kernel}
+Over \(k=\overline{\mathbf F}_2\), let \(C\) be the smooth projective
+model of
+\[y^2+xy=x^5+x^3+x.\]
+Its genus is two and its two-rank is one. Put \(Q=(0,0)\) and
+\(P=(1,\omega)\), where \(\omega^2+\omega+1=0\), and identify
+\(C\subset B=\operatorname{Jac}(C)\) by \(R\mapsto[R-Q]\).
+The class \(D=[P-Q]\) has exact order five. Every maximal isotropic
+subgroup \(K\subset B[5](k)\) containing \(\langle D\rangle\)
+has at least three points in a fibre of its theta restriction.
+There are exactly six such \(K\). In particular these polarized
+five-quotients have nonnodal theta image.
+\end{proposition}
+
+
+\begin{proof}
+The degree-five hyperelliptic model is smooth: the only possible
+affine singularity has \(x=0\), hence \(y=0\), where the derivative
+of the defining equation with respect to \(x\) is one. The smooth
+degree-five completion has one point at infinity and genus two.
+With the basis \(dx/x,dx\) of regular differentials, the Cartier
+operator has matrix \(\operatorname{diag}(1,0)\), by the previously
+proved genus-two formula. Thus its stable rank is one.
+
+Set \(z=1/x\), \(v=y/x^3\). Then
+\[v^2+z^2v=z^5+z^3+z.\]
+The point \(Q\) is now infinity, where \(z\) has pole order two and
+\(v\) has pole order five. Consider
+\[f=v+\omega z^2+z+1.\]
+The hyperelliptic involution sends \(v\) to \(v+z^2\). Direct expansion
+using \(\omega^2+\omega=1\) gives
+\[f\,\iota(f)=(z+1)^5.\]
+At \(P\), \(z=1,v=\omega\), so \(f(P)=0\) and \(\iota(f)(P)=1\).
+The \(z\)-map is etale at \(P\), since its defining derivative in
+\(v\) is \(z^2=1\). Therefore \(f\) has a zero of order five at \(P\).
+Its sole pole is \(Q\), of order five, because the term \(v\) has
+strictly larger pole order than the other terms. Consequently
+\[\operatorname{div}(f)=5P-5Q.\]
+The Abel--Jacobi embedding is injective and \(P\ne Q\), so \(D\) is
+nonzero and has exact order five.
+
+The point \(Q\) is Weierstrass. For \(P'=(1,\omega+1)=\iota(P)\),
+the canonical-fibre relation gives \([P'-Q]=-D\).
+Every quotient with kernel containing \(D\) therefore identifies
+the three distinct points \(Q,P,P'\). The symplectic space \(B[5](k)\)
+has dimension four over \(\mathbf F_5\). Every line is isotropic,
+and maximal isotropic planes containing \(\langle D\rangle\)
+correspond to the lines of the symplectic plane
+\(\langle D\rangle^\perp/\langle D\rangle\). Their number is
+\(|\mathbf P^1(\mathbf F_5)|=6\). Five times the source principal polarization descends through
+each such kernel to a principal polarization on the quotient.
+The proved odd-kernel lemma makes each theta image integral with
+normalization \(C\); a fibre with three normalization points cannot
+be nodal.
+\end{proof}
+
+\begin{lemma}[Clean contacts between cubic components]
+\label{lemma-lem-nine-theta-clean-cubic-contacts-candidate}
+Three general members \(C_i\in|3\Theta|\) are smooth, sharp, and
+have integral nodal norms. Their norms have distinct self-nodes,
+meet transversely, and have no triple identifications. These open
+conditions can be imposed simultaneously after all independent
+translations \(C_i+r_i\), with \(r_i\in K\) and \(\sum r_i=0\).
+
+For any \(h\in K\), there is also a boundary with precisely one
+ordinary tangency between \(C_1\) and \(C_2+h\), all other shifted
+intersections and all individual norm identifications remaining
+distinct ordinary nodes. If \(h=0\) it is an internal source
+tangency; if \(h\ne0\) it is precisely one additional norm tangency.
+The chosen contact image has no further branch. All components
+remain smooth and sharp.
+\end{lemma}
+
+
+\begin{proof}
+The generic nodality of a cubic norm for arbitrary odd \(K\) is the
+incidence calculation of
+Lemma~\ref{lemma-lem-nonordinary-ppav-odd-sharp-norm-candidate}.
+It uses two independent values, full joint first jets away from
+finitely many translated pairs, and independence of three values.
+Smoothness and sharpness are dense opens by the proved degree-one
+rank and full-image theorems.
+
+We give the simultaneous contact counts, since those are the new
+point. Fix a translation \(h\). The incidence consisting of a point
+\(P\), a tangent direction \(\ell\) at \(P\), and cubic sections with
+\(C_1(P)=C_2(P-h)=0\) and both tangent to \(\ell\) (after translation)
+is a \(\mathbf P^6\times\mathbf P^6\) bundle over the projective
+tangent bundle of \(B\). It is irreducible of dimension \(15\).
+Both projections to the coefficient \(\mathbf P^8\) are dominant:
+on a given smooth component choose a point and impose its two
+linear value/direction conditions on the other component.
+The single-point second-jet theorem supplies nonzero first
+derivatives and exact order-two contact. Thus smoothness, sharpness, and individual norm nodality hold on a dense open of
+this incidence, and ordinary simple contact is a nonempty open.
+
+Recall the precise cubic jet bounds already proved. Joint first
+jets at two distinct points have rank six off a locus \(R\) of
+dimension at most two, rank at least five off a locus of dimension
+at most one, and rank at least four everywhere. Each fixed-point
+exceptional fibre is finite. After imposing the two independent
+values, the gradient image has dimension at least two, and its
+projection to each of the two cotangent spaces is nonzero: one
+additional value condition cannot kill both gradients at the other
+point. For direction pairs in \(\mathbf P^1\times\mathbf P^1\),
+let \(s\in\{0,1,2\}\) be the rank of the two derivative rows on this
+gradient image. The locus with rank at most \(s\) has dimension at
+most \(s\). For \(s=0\), each direction must annihilate its nonzero
+gradient projection, so at most one direction pair works. For
+\(s=1\), the determinant is not identically zero: the two nonzero
+spaces of derivative functionals together span a space of dimension
+at least two. The assertion for \(s=2\) is immediate.
+
+For two distinct contacts, with shifts \(h,h'\), the base consists
+of two contact points and two directions. Off both joint-jet
+exceptional sets, eight independent equations against six
+parameters give dimension \(14\). If one joint-jet pair is
+exceptional, its point-pair base has dimension at most two.
+If both are exceptional and the derivative ranks are \(s_1,s_2\),
+the dimension is at most
+\[16-4-s_1-s_2+2+\min(s_1,s_2)\le14.        \qquad(\text{N9.1})\]
+If only one is exceptional, the full pair has derivative rank two
+and the same bound is stronger. A coincidence of contact points
+on a smooth component forces the two directions to agree.
+The other component has two distinct points unless the contacts
+are identical. Away from its finite translated-pair exceptions
+the count is \(16-6+3=13\); at those exceptions the point parameter
+is finite and the count is still at most \(13\).
+Thus no second contact, of any prescribed kernel shift, is forced
+on the irreducible contact incidence.
+
+We also exclude triple packets, rather than merely checking
+tangencies. A packet split between the two components has one
+point on one component and two prescribed kernel translates on
+the other. Away from the marked contact image, the generic count
+is seven value/direction equations against five parameters, so
+has dimension \(14\). Here is an exhaustive exceptional-rank check. Denote by \(r_1\)
+the dimension of the marked derivative image after the two values
+on the first component, and by \(r_2\) its dimension after the three
+values on the second. One extra value kills at most one of the
+two marked gradients, so \(r_1\ge1\). If \(r_1=1\), the extra value
+vector lies in the three-dimensional marked first-jet span:
+indeed adding that value to the first-jet span has dimension three,
+not four. The pair therefore lies in \(R\), and the four-dimensional
+\((P,Q)\) point base has dimension at most two. Even if both
+derivative rows are then lost, this saves the required two
+parameters.
+
+Suppose next that \(r_1=2\). If \(r_2=2\), neither derivative row can
+be lost. If \(r_2=1\), losing the second row forces the common
+\(\mathbf P^1\) direction to its unique annihilator; this one
+parameter saving exactly compensates for the one equation lost.
+Finally, if \(r_2=0\), the span of the three independent value
+vectors is the full marked first-jet span: both spaces have
+dimension three, contain the marked value, and all marked
+derivatives lie in the value span. Each extra value consequently
+lies in that first-jet span. The marked point and either extra
+point form a pair in \(R\), again reducing the point base to
+dimension at most two. These alternatives exhaust all possibilities
+and give dimension at most \(14\) throughout.
+
+Coincidences among the packet and marked points put the packet
+over the marked contact image. An extra branch there is a value
+at a nonzero \(K\)-translate of one marked point. For a generic
+marked point, full joint first jets at that translated pair make
+this value independent of the two marked contact conditions,
+so it cuts the \(15\)-dimensional contact incidence. The exceptional
+translated point-pairs form a finite set; over them the point
+parameter drops from dimension two to zero, so even a dependent
+extra value cannot dominate. There are only finitely many such
+translates. Individual norm triples were already excluded by the
+dense component-nodality opens.
+
+Choose the third cubic afterward. It avoids the finite singular
+and pair-intersection sets of the first two norms. A two-point
+norm packet of the third cubic meeting a fixed component is a
+proper incidence: its point parameter lies on a curve, while
+its two values impose two independent conditions. All shifted
+pair tangencies with it are proper by the same jet calculation.
+There are only finitely many shifts and component choices.
+This proves the clean boundary assertions. With no marked contact
+the same open conditions give the general clean three-component
+boundary. Translating the three components by \(r_i\in K\) does
+not change their target union; the theorem of the square and
+\(\sum r_i=0\) keep every source union in \(|9\Theta|\).
+\end{proof}
+
+\begin{lemma}[Exact interpolation and the finite theta kernel]
+\label{lemma-lem-uniform-eleven-interpolation-candidate}
+Put
+\[\gamma=\frac{\xi^{10}+\xi^7+\xi^5+\xi^3+1}{(\xi+1)^4},
+ \qquad \alpha=\frac{t}{D}=\frac1{(\xi+1)^2},\quad
+ \beta_0=\alpha+1.\]
+Suppose \(\gamma\ne0\). For \(P=(p,y_0)\) finite, define
+\[\begin{gathered}
+ d_1=ap^4+bp^2,\quad d_2=d_1^2+bp,\quad
+ Y=H(p)+t^2G(p)+Dd_1,\\
+ Z=Y+tD\bigl(G(p)+d_1+d_2\bigr),\quad C=tY,\\
+ A_1=Cd_1,\quad A_2=Zd_1+Cd_2,\quad
+ A_3=Z(G(p)+d_1)+C(G(p)+d_1+d_2).
+\end{gathered}\]
+Then, with \(X=x+p\),
+\[f_P=(ZX+C)(y+y_0)+A_1X+A_2X^2+A_3X^3\]
+has divisor \(3P+gP+hP+E_P-7W\), where \(E_P\) is an effective
+nonspecial divisor of degree two. Moreover
+\(\ker\psi\cap\Theta=\{W\}\), and
+\[Z=\alpha Y^2+\beta_0Y+\gamma.                   \qquad(\text{E11.3})\]
+Its norm is
+\[f_P\iota(f_P)=X^3(X+1)(X+t)
+       \bigl(aZ^2X^2+R_bX+R_c\bigr),            \qquad(\text{E11.4})\]
+where
+\[\begin{split}
+ R_b&=A_3^2+a(p+t+1)Z^2,\\
+ R_c&=\bigl(b+a((t+1)p+(t+1)^2+t)\bigr)Z^2
+            +aC^2+(t+1)A_3^2.
+\end{split}\]
+\end{lemma}
+
+
+\begin{proof}
+The quaternion assertions are the previously proved parameter identities;
+Rosati sends \(g,h\) to their negatives, so (E11.2) follows by multiplication.
+For interpolation use the basis \(1,x,x^2,x^3,y,xy\) of \(H^0(7W)\).
+An arbitrary section with order at least three at \(P\) is
+\[(lX+c)(y+y_0)+cd_1X+(ld_1+cd_2)X^2+kX^3.\]
+Its value at \(gP\) determines
+\(k=(l+c)(G(p)+d_1)+cd_2\). The remaining value at \(hP\) is exactly
+\[tYl+Zc=0.                    \qquad(\text{E11.5})\]
+These row operations are reversible. Identity (E11.3), obtained by
+substitution using the three Artin--Schreier parameter relations, shows
+that \(Y,Z\) cannot both vanish. Since \(t\ne0\), the solution space is
+one-dimensional, spanned by \((l,c)=(Z,tY)\) and the displayed \(f_P\).
+Thus \(h^0(7W-3P-gP-hP)=1\). Its effective residual divisor is nonspecial.
+If \(\psi(P-W)=0\), that space instead has dimension
+\(h^0(2W)=2\), a contradiction. Expansion gives (E11.4).
+All these row and coefficient identities are checked universally in the
+retained interpolation program, including the arbitrary-section row
+(E11.5), not merely the one proposed section.
+\end{proof}
+
+\begin{lemma}[A smooth member from principal descent]
+\label{lemma-lem-de-primitive-one-three-smooth-member}
+Every ample globally generated line bundle of type \((1,3)\)
+on an abelian surface in characteristic two has a nonempty open
+of smooth connected members in its complete linear system.
+\end{lemma}
+
+
+\begin{proof}
+Choose an isotropic cyclic subgroup of order three in \(K(L)\).
+The theta extension splits over this subgroup, giving an actual
+linearization and descent along an etale isogeny
+\(\eta:A\to B\) of degree three. The descended ample line
+\(M\) has \(\chi(M)=\chi(L)/3=1\), so it is principal.
+We use the same odd maximal-isotropic descent as in the earlier
+polarization constructions, with an actual splitting of the theta
+extension, not just invariance of the line-bundle class.
+
+Here is the complete theta-divisor alternative used in this step.
+Let \(\Theta\) be the effective divisor of the unique nonzero
+section of \(M\); thus \(\Theta^2=2\). If its support is one
+irreducible curve \(C\), write \(\Theta=nC\). Adjunction makes
+\(C^2\) an even integer, and \(2=n^2C^2\) forces \(n=1\).
+Then \(p_a(C)=2\). If \(C\) were singular, its normalization
+would have genus at most one, and cannot have genus zero because
+an abelian variety has no rational curves. A map from a genus-one
+curve to an abelian variety is, after translation, a homomorphism.
+Its image is a smooth elliptic translate. This contradicts both
+singularity and \(p_a(C)=2\). Hence \(C\) is smooth of genus two.
+
+If there are at least two components, write
+\(\Theta=\sum n_i C_i\). Ampleness gives positive integers
+\(\Theta\cdot C_i\), and
+\[2=\sum n_i(\Theta\cdot C_i).\]
+Therefore there are exactly two components, each of multiplicity
+one, and \(\Theta\cdot C_1=\Theta\cdot C_2=1\).
+All effective curves are nef, as above. Since each \(C_i^2\)
+is a nonnegative even integer, these equalities force
+\(C_1^2=C_2^2=0\) and \(C_1\cdot C_2=1\).
+The preceding elliptic-curve argument makes both components
+smooth elliptic translates. Intersection length one means that
+they meet at exactly one point and transversely. This excludes
+both additional components and hidden multiplicities. Translating
+the meeting point to the origin, their addition map has degree
+one and identifies this principal surface with their product,
+although only the nodal assertion is needed here.
+Thus in every case the etale pullback gives a member
+\(C_0\in|L|\) that is smooth or reduced nodal. No nonproduct
+principal-quotient existence assertion is required.
+
+If \(C_0\) is smooth, openness already proves the assertion.
+Otherwise choose \(s_1\in H^0(L)\) nonzero at every node of
+\(C_0=(s_0=0)\). Global generation and the infinitude of \(k\)
+allow this simultaneous avoidance of finitely many hyperplanes.
+The pencil \(s_0+z s_1\) has a smooth generic fibre. To check
+this without a separability version of Bertini, complete at a node.
+Its equation is \(xy+z u(x,y,z)=0\), with \(u\) a unit.
+On its relative singular scheme the partial derivatives imply
+\(x,y\in(z)\). Substituting in the equation gives \(z\) times
+a unit, so that singular scheme has no component dominating the
+parameter trait. Away from the nodes the central fibre is already
+smooth. Properness therefore excludes every generic singular point.
+Finally every effective ample divisor here is connected: the
+hypersurface sequence and \(H^1(A,L^{-1})=0\) give
+\(H^0(C,\mathcal O_C)=k\). A smooth member is consequently
+connected, and has genus \(1+L^2/2=4\).
+\end{proof}
+
+\section{Grothendieck's generic Frobenius ranks for primitive odd polarizations, after Cartier, Sun, and Karpenko}
+\label{section-grothendieck-s-generic-frobenius-ranks-f-10}
+
+\begin{lemma}[Odd globally generated systems have smooth members]
+\label{lemma-lem-smooth}
+Every ample globally generated line \(L\) on an abelian surface with odd \(N=h^0(L)>1\) has a nonempty open of smooth connected members in \(|L|\), each of genus \(N+1\).
+\end{lemma}
+
+
+\begin{proof}
+Choose a maximal isotropic subgroup \(K_0\subset K(L)\) of order \(N\). Splitting its theta extension gives a linearization and descent along the étale quotient \(\eta:A\to A/K_0\). The descended ample line \(M\) has \(\chi(M)=\chi(L)/N=1\), so is principal. The precise descent statement is [EGM, Theorem~8.10 and Corollary~8.11, pp.~116--117].
+
+We give the theta-divisor alternative needed here. A principal theta divisor \(\Theta\) has \(\Theta^2=2\). If it has a single integral component, say \(\Theta=nD\), adjunction makes \(D^2\) an even integer and \(n^2D^2=2\) forces \(n=1\). The arithmetic genus is two. If \(D\) were singular, its normalization would have genus at most one. Genus zero is impossible in an abelian variety. A map from an elliptic curve to an abelian variety, after translation, is a homomorphism and has smooth elliptic image; this also contradicts singularity and arithmetic genus two. Thus \(D\) is smooth of genus two.
+
+If \(\Theta=\sum n_iD_i\) has more than one component, ampleness gives positive integers \(\Theta\cdot D_i\) whose weighted sum is two. There are exactly two components, each of multiplicity one and each meeting \(\Theta\) once. Nefness and even self-intersection imply
+\[D_1^2=D_2^2=0,\qquad D_1\cdot D_2=1.\]
+The argument of Lemma~[lem:divisor] makes both smooth elliptic translates. Intersection length one means one transverse intersection. Thus \(\Theta\) is reduced nodal. Its étale inverse image is a smooth or reduced nodal member \(C_0=(s_0=0)\) of \(|L|\).
+
+If there are nodes, global generation permits a section \(s_1\) nonzero at all of them: avoid finitely many proper hyperplanes in \(H^0(L)\). Consider the pencil \(s_0+z s_1\). At a node its completed local equation is \(xy+z u(x,y,z)=0\) with \(u\) a unit. On the relative singular subscheme its two partial derivatives give \(x,y\in(z)\). The equation then gives \(z\) times a unit in the same ideal, so this singular subscheme has no component dominating the parameter trait. Away from the nodes the central fibre is smooth. Properness forces any putative generic singularity to specialize to the central fibre, which the preceding analysis excludes. The generic member is therefore smooth. If \(C_0\) is smooth, the same conclusion follows from openness. Connectedness and the genus formula follow from Lemma~[lem:cohomology].
+\end{proof}
+
+\section{Grothendieck's generic Frobenius ranks on products of elliptic curves, after Cartier and Tate}
+\label{section-grothendieck-s-generic-frobenius-ranks-o-11}
+
+\begin{lemma}[One-factor nodal image]
+\label{lemma-lem-axis}
+Let \(m,n\) be positive multiples of three, let \(E_1',E_2\) be elliptic curves, and let \(\phi:E_1'\to E_1\) be a finite étale isogeny of degree \(e\). For a general smooth curve \(C'\in|N(m,n)|\) on \(E_1'\times E_2\), the map \(\phi\times1\) sends \(C'\) birationally onto an integral nodal curve. Its numerical bidegree is \((m,en)\) and it has exactly \(mn(e-1)\) nodes. Translation places the image in the exact system \(|N(m,en)|\). The same statement with the factors exchanged sends bidegree \((m,n)\) to \((em,n)\).
+\end{lemma}
+
+
+\begin{proof}
+Over \(k\), the kernel is a finite constant group. Fix a nonzero kernel translation \(g\), and a point \(P=(p,q)\), so the pair is \((p,q),(p+g,q)\). The two value conditions are independent, because degree at least three on an elliptic curve separates two points. If \(m\ge6\), the degree-\(m\) bundle separates the first jets at \(p,p+g\): after subtracting \(2p+2(p+g)\) its degree is positive, so \(H^1\) vanishes. Tensor with a section nonzero at \(q\) to obtain arbitrary values and first-direction derivatives at both points. A section on the second factor vanishing at \(q\) with nonzero first derivative, tensored with arbitrary first-factor values, gives the other two derivatives independently. Thus all six surface jet coordinates are available.
+
+If \(m=3\), the four first-factor jet coordinates have rank three. The kernel of their evaluation is zero, since a degree-three section cannot vanish to order at least two at each of two points. The two values are independent; after setting them to zero, the pair of first-direction derivatives spans a nonzero line, say \((a,b)\) with \((a,b)\ne(0,0)\). The two second-direction derivatives remain independent through tensor products as above. Writing the first-direction derivatives as \(t(a,b)\), tangency after the two values are imposed is the nonzero equation \(t(av+bu)=0\). In both cases the two vanishing values and tangency impose codimension three in the section space. Allowing \(P\) to range over the two-dimensional surface gives a proper closed bad locus in the projective system.
+
+For distinct nonzero kernel elements \(g,h\), consider the three points with first coordinates \(p,p+g,p+h\) and common second coordinate \(q\). If \(m\ge6\), their values are independent, since the residual degree after subtracting the three points is positive. If \(m=3\), their value rank is three except when
+\[3p+g+h=0\]
+in the elliptic group, when it is two. The exceptional first coordinates form a finite set because \([3]\) is finite; the corresponding surface locus has dimension one. Thus the ordinary triple incidence has three conditions over dimension two, and the exceptional incidence has two conditions over dimension one. Both give proper bad loci. There are finitely many pairs and triples of kernel elements. A general smooth source curve consequently has no tangential pair and no triple identification.
+
+A smooth ample source curve is connected, by Lemma~[lem:cohom], and therefore integral. If a nonzero kernel translation preserved it, all its pairs would be tangential, which has been excluded. Its image is thus birational, and because the ambient map is étale, the only remaining identifications are transverse pairs. The image is integral and nodal.
+
+Pushforward of a vertical fibre has degree one onto its image, whereas pushforward of a horizontal fibre has degree \(e\). This gives bidegree \((m,en)\). The image has arithmetic genus \(emn+1\) and normalization genus \(mn+1\), so the number of nodes is \(mn(e-1)\). Its line bundle differs from \(N(m,en)\) by an element of \(\operatorname{Pic}^0(E_1\times E_2)\). The polarization map of an ample line bundle is an isogeny and hence is surjective on geometric points; see [EGM, Theorem~6.18, p.~96]. A target translation therefore gives the exact line bundle. Translation preserves the singularities and the stable ranks. The proof with factors exchanged is identical.
+\end{proof}
+
+\section{Grothendieck's generic Frobenius ranks on mixed abelian surfaces}
+\label{section-grothendieck-s-generic-frobenius-ranks-o-12}
+
+\noindent
+Results library, Chapter 287. This chapter determines exact and eventual stable Frobenius ranks for ample curves on abelian surfaces of 2-rank one. Results 287.1–287.7 give sharp ranges, integral polarization roots, a specialization bound and an obstruction to the existence of an ordinary-index-zero ample class; 287.20–287.36 describe the remaining determinant-direction problem without claiming its uniform solution. The integral block arguments use the Dieudonné theory cited as Oda (1969), while the supplied proofs cite abelian-variety, genus-two monodromy and Artin–Schreier results without a complete bibliography in the package. It develops the mixed-surface part of chapter 268 and the principal-cubic constructions associated with chapters 282–286, with this specific-paper chapter retained as the canonical location for repeated statements. Its Stacks context is Crystalline Cohomology, Cohomology of Schemes, More on Groupoid Schemes and Algebraic Curves; the explicit mixed-surface ranks and variation criteria are additional results.
+
+\begin{lemma}[Defect additivity for nodal curves]
+\label{lemma-lem-nodal}
+All surfaces and curves in this statement are over an algebraically closed field of characteristic two. For an abelian surface \(A\), \(f_A\) is its \(2\)-rank; for an ample curve \(C\), its relative Frobenius space is \(H^1(C,\mathcal O_C)/H^1(A,\mathcal O_A)\). For a smooth component \(C_i\), write \(g(C_i)\) for its genus and \(f_{C_i}\) for its \(2\)-rank; the stable part is the eventual Frobenius image. Let \(C\) be a connected reduced projective nodal curve with smooth normalization components \(C_1,\ldots,C_v\). If its dual graph has first Betti number \(b_1\), then
+\[h^1(C,\mathcal O_C)=\sum_i g(C_i)+b_1,\qquad
+ \dim H^1(C,\mathcal O_C)_{\mathrm{st}}=\sum_i f_{C_i}+b_1.\]
+Thus its defect is the sum \(\sum_i(g(C_i)-f_{C_i})\).
+\end{lemma}
+
+
+\begin{proof}
+The normalization sequence is
+\[0\to\mathcal O_C\to\bigoplus_i\nu_*\mathcal O_{C_i}\to\bigoplus_{x\text{ node}}k_x\to0,\]
+where the last map is the difference of the two branch values. The induced map on constants is the graph coboundary. Its cokernel is \(k^{b_1}\) and gives an exact sequence
+\(0\to k^{b_1}\to H^1(C,\mathcal O_C)\to\bigoplus_iH^1(C_i,\mathcal O_{C_i})\to0\).
+Frobenius is coordinatewise squaring on the graph term and hence is bijective. Apply Lemma~[lem:stable].
+\end{proof}
+
+\begin{lemma}[Nodal norms under an étale isogeny]
+\label{lemma-lem-norm-nodes}
+All surfaces and curves in this statement are over an algebraically closed field of characteristic two. For an abelian surface \(A\), \(f_A\) is its \(2\)-rank; for an ample curve \(C\), its relative Frobenius space is \(H^1(C,\mathcal O_C)/H^1(A,\mathcal O_A)\). Let \(\phi:B\to A\) be a finite étale isogeny, where \((B,\Theta)\) is principally polarized. For every \(n\ge3\), a general smooth \(C\in|n\Theta|\) maps birationally to an integral nodal curve, with exactly \(n^2(\deg\phi-1)\) nodes. This assertion allows even \(\deg\phi\).
+\end{lemma}
+
+
+\begin{proof}
+Let \(K=\ker\phi(k)\), a finite constant group. We exclude tangencies and triple identifications for the finitely many nonzero translations in \(K\).
+
+Suppose first that \(\Theta\) is smooth. For \(n=3\), Lemma~[lem:theta-jets] shows that the six first-jet coordinates at \(P,P+g\) are independent outside a finite set of \(P\). For \(n\ge4\) they are independent everywhere. At such a pair, requiring the two values to vanish gives two independent equations, and requiring proportional gradients gives a further nonzero determinant equation. Thus the tangency incidence has codimension three in the section space while \(P\) varies in dimension two. At the finite exceptional set for \(n=3\), the two independent value equations suffice to avoid the pair altogether. For distinct \(0,g,h\in K\), three-value separation imposes three conditions at \(P,P+g,P+h\) while \(P\) varies in dimension two. Hence triple identifications are avoided on a nonempty open.
+
+We spell out the product case, where cubic elliptic factors have a smaller jet space. A degree-\(n\) line bundle on an elliptic curve separates two values and separates a first jet at a single point for \(n\ge3\). For \(n=3\), the evaluation on the two first jets at distinct \(x,y\) has rank three; after their two values are prescribed to be zero, the two derivatives form a line. Both derivative coefficients on this line are nonzero unless the unique residual zero equals \(x\) or \(y\). For \(y=x+g\), these exceptions are the finite equations \(3x+g=0\) or \(3x+2g=0\), after the chosen origin is incorporated in the line bundle class.
+
+When \(g=(g_1,g_2)\) has both coordinates nonzero, at points avoiding those finite exceptions in both factors the tensor-product section space supplies the full six surface first jets. To see this, split each three-dimensional factor space into its two value coordinates and its one-dimensional common derivative direction. The tensor of the two value spaces supplies both surface values; derivative-direction times value-space supplies independent derivatives at the two points in one direction, and value-space times derivative-direction does the same in the other direction. It also suffices that just one factor have both derivative coefficients nonzero. To verify this, use value bases \(u_1,u_2\) and \(v_1,v_2\) and residual derivative directions \(u_3,v_3\). Suppose the second factor has both coefficients nonzero. Modulo the two surface values, the two first-direction derivatives involve respectively the disjoint pairs of coordinates \((u_3v_1,u_2v_1)\) and \((u_3v_2,u_1v_2)\), with each pair having a nonzero coefficient because each individual elliptic first jet is onto. The second-direction derivatives can then be adjusted independently by \(u_1v_3\) and \(u_2v_3\). All four derivatives are therefore independent. The locus where both factors fail is finite and is avoided by the two independent value conditions.
+
+If precisely one \(g_i\) is nonzero, the cubic tensor evaluation has rank five. After the two values vanish, the two derivatives in the varying coordinate lie on a nonzero line, and the two transverse derivatives are independent. Their tangency determinant is a nonzero polynomial in these three parameters. This again gives three conditions. The possible further derivative exceptions occur on a one-dimensional locus of \(P\); there the same nonzero derivative line and independent transverse derivatives still give the third condition. Thus its incidence is proper as well.
+
+For triples in a cubic product, three Segre value tensors are dependent only if one coordinate is constant and the three value vectors in the other plane cubic are collinear. Indeed, if two vectors in each factor are independent, their two simple tensors span no third simple tensor except on the two ruling lines; this follows immediately in the resulting two-by-two tensor matrix. A plane cubic triple \(x,x+g,x+h\) is collinear only when \(3x+g+h=0\). Hence the rank-two exceptional locus has dimension at most one and the two value conditions exclude it generically. Elsewhere the triple values have rank three and the point parameter has dimension two.
+
+For \(n\ge4\) on a product, three distinct elliptic values are independent. For \(n\ge5\), two elliptic first jets are independent as well. For \(n=4\), their rank can drop from four to three only if the line bundle is \(\mathcal O(2x+2y)\); for \(y=x+g\) this is a finite condition \(4x+2g=0\). Tensor products therefore give six surface first jets away from a finite set when both \(g_i\) are nonzero. When one \(g_i\) vanishes, the exceptional locus has dimension one and rank five, with the same nonzero tangency determinant described above. Three distinct surface values are independent: separate the first-coordinate classes and then the at most three second-coordinate values within each class. These assertions follow in each elliptic factor from Riemann--Roch applied to the evaluation kernel.
+
+All the undesirable incidences are thus proper. A general section also has no nontrivial kernel stabilizer. If translation by \(g\) does not preserve the line bundle it preserves no member; if it does, its projective action in the very ample embedding is nontrivial, and its invariant members form a proper closed subset. Therefore \(C\to\phi(C)\) has generic degree one. Since \(\phi\) is étale, the only singularities of the image are the transverse pairs just obtained, so they are nodes. For each nonzero \(g\), the curves \(C\) and \(C+g\) meet in \(2n^2\) points. These are ordered branch pairs; every node contributes two. Consequently the number of nodes is \(n^2(|K|-1)\). This is a count of finite sets and does not divide by two in the coefficient field.
+\end{proof}
+
+\section{Local families and formal extension of abelian schemes, after Grothendieck and Moret–Bailly}
+\label{section-local-families-and-formal-extension-of-a-13}
+
+\begin{lemma}
+\label{lemma-lem-nodal-local}
+The local ring \(R_{\mathfrak m_i}\) is
+\[B_i=\{f\in L_i(x_i):f\text{ is regular at }0,1, f(0)=f(1)\}.\]
+It has the presentation
+\begin{equation}
+ B_i\simeq
+ \left(L_i[t,u]/(u^2-tu-t^3)\right)_{(t,u)},
+ \qquad t=x_i(x_i-1),\quad u=x_i t.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+The inclusion \(R_{\mathfrak m_i}\subset B_i\) is immediate. For the reverse inclusion, a rational function \(f\in B_i\) has poles at only finitely many of the other coordinate primes and violates only finitely many other equal-residue conditions. Multiplication by a sufficiently high power of each \(t_j\) for those finitely many \(j\ne i\) removes the poles and makes both residues zero there. The multiplier \(h\) belongs to \(R\setminus\mathfrak m_i\), and \(hf\in R\). Hence \(f\in R_{\mathfrak m_i}\).
+
+Write \(x=x_i\). Every polynomial in \(x\) is uniquely \(a(t)+xb(t)\) because \(x^2=x+t\). Equality at \(0,1\) says \(b(0)=0\), so such polynomials form \(L_i[t,xt]\). If a rational function is regular at \(0,1\), multiply its denominator \(q(x)\) by \(q(1-x)\). The resulting invariant polynomial is in \(L_i[t]\) and is a unit at \(t=0\). When the rational function has equal residues, its new numerator lies in \(L_i[t,xt]\). The only relation is \(u^2-tu-t^3=0\): both sides define a free rank-two module over \(L_i[t]\) with basis \(1,u\). This proves [eq:node].
+\end{proof}
+
+\section{Primitive monodromy in Grothendieck's crystalline programme, after Cartier and Sun}
+\label{section-primitive-monodromy-in-grothendieck-s-cr-14}
+
+\begin{lemma}[Smooth members for odd primitive type]
+\label{lemma-lem-smooth-2}
+If \(L\) is ample and globally generated of type \((1,n)\) with \(n\) odd, then \(|L|\) has a nonempty open of smooth connected members.
+\end{lemma}
+
+
+\begin{proof}
+Choose a cyclic maximal isotropic subgroup \(K\subset\ker\lambda_L\) of order \(n\). Its theta extension splits: a lift of a generator has \(n\)th power in \(k^*\), and rescaling by an \(n\)th root makes that power one. This is a genuine linearization, so \(L\) descends along the étale isogeny \(A\to B=A/K\) to an ample line \(M\). The exact descent theorem is [EGM, Theorem~8.10 and Corollary~8.11, pp.~116--117]. We have \(\chi(M)=\chi(L)/n=1\), hence \(M\) is principal.
+
+Let \(\Theta\) be its unique effective divisor. Its square is two. Effective curves on an abelian surface are nef: a translate avoiding any chosen curve computes a nonnegative intersection. An abelian variety has no rational curves, and a map from an elliptic curve to it is a homomorphism after translation. If \(\Theta\) has one irreducible component, write \(\Theta=aD\). Adjunction makes \(D^2\) even; \(a^2D^2=2\) forces \(a=1\). The arithmetic genus is two. Singularity would make its normalization have genus at most one, whose image would be a smooth elliptic translate, a contradiction. Thus \(\Theta\) is smooth of genus two.
+
+If \(\Theta=\sum a_iD_i\) has at least two components, positivity of \(\Theta\cdot D_i\) and
+\[2=\sum a_i(\Theta\cdot D_i)\]
+force precisely two components, each of multiplicity one and of \(\Theta\)-degree one. Their nonnegative even self-intersections are zero and their mutual intersection is one. Adjunction and the absence of rational curves make them smooth elliptic translates. They meet transversely at one point. Therefore \(\Theta\) is reduced nodal. Its étale inverse image is a smooth or reduced nodal member \(C_0=(s_0=0)\) of \(|L|\).
+
+If there are nodes, global generation permits choosing \(s_1\) nonzero at every one of them. In the pencil \(s_0+zs_1\), a completed node has equation \(xy+z u(x,y,z)=0\) with \(u\) a unit. Its relative singular equations give \(x,y\in(z)\); substitution then gives \(z\) times a unit. No component of this singular scheme dominates the parameter trait. Away from the nodes the central member is already smooth. Properness excludes a generic singular point elsewhere. The generic member is therefore smooth, and Lemma~[lem:euler-bundle] makes it connected. This proof uses no unqualified positive-characteristic Bertini assertion.
+\end{proof}
+
+\begin{proposition}[Frobenius descent of the branch series]
+\label{proposition-prop-series}
+Fix \(m\ge1\), put \(n=2m+1\) and \(W=H^0(A,L_m)\). There is a degree-\(n\) line \(N\) on an elliptic curve \(R^{(2)}\) and a projective linear identification
+\begin{equation}
+                             |L_m|\simeq|N|
+\end{equation}
+with the following property. If a smooth member \(C_s\) corresponds to a divisor \(D_s\in|N|\), its degree-two map to the first factor \(E\) has branch points naturally identified with the geometric support of \(D_s\). The identification is equivariant for coefficient-field automorphisms. Consequently
+\begin{equation}
+                       f(C_s)=|\operatorname{Supp}D_s|-1.
+\end{equation}
+The finite étale permutation system on the open of reduced divisors in \(|N|\) supplies these branch labels.
+\end{proposition}
+
+
+\begin{proof}
+Let \(q:A\to E\) be the first projection and \(\varphi:A\to\mathbf P(W^*)\) the complete-system morphism. On \(q^{-1}(a)\) the line restricts to \(\mathcal O_E(O+(-a))\), of degree two. The restriction of \(W\) is its full two-dimensional section space: it is basepoint free by global generation, and a one-dimensional space cannot generate a positive-degree line. Thus \(\varphi\) on each fibre is its complete degree-two elliptic map followed by a linear embedding of \(\mathbf P^1\).
+
+That map is separable. A purely inseparable degree-two map from an elliptic curve to \(\mathbf P^1\) would factor through relative Frobenius and a degree-one map, contradicting genus; see [StacksFrob, Lemmas~53.13.3--53.13.5, with proofs]. Its involution is \(b\mapsto-a-b\), since a divisor in \(|O+(-a)|\) has elliptic group sum \(-a\). Its ramification support consists exactly of the fixed points \(a+2b=0\): away from them the two points in a fibre are distinct, whereas a fixed point is a double point of that fibre. This is valid in wild characteristic two; on smooth curves ramification is detected by the differential [StacksRam, Lemma~53.12.1].
+
+The map \([2]:E\to E\) is radicial of degree four because \(E\) is supersingular. The reduced fixed-point curve is the smooth graph
+\begin{equation}
+                    i:R=E\hookrightarrow A,\qquad
+                    b\longmapsto(-[2]b,b).
+\end{equation}
+Its tangent is vertical for \(q\), since \(d[2]=0\). The differential of the complete fibre map kills that tangent at every point of \(R\). Thus \(d(\varphi\circ i)=0\).
+
+We spell out the resulting scheme-theoretic factorization. For a smooth curve over perfect \(k\), the kernel of \(d:k(R)\to\Omega^1_{k(R)/k}\) is \(k(R)^2\). Hence the coordinate ratios of a zero-differential morphism to projective space belong to the relative-Frobenius subfield. Their roots are regular where required, by the valuations in the smooth curve's local discrete valuation rings. They define a morphism on \(R^{(2)}\); the unique local factorizations glue. Equivalently, extend the generic factorization to the smooth proper curve by properness of projective space. This is precisely the factorization mechanism in [StacksFrob, Lemma~53.13.8, full proof]. We obtain
+\[R\xrightarrow{F_R}R^{(2)}\xrightarrow{\psi}\mathbf P(W^*),
+ \qquad \varphi\circ i=\psi\circ F_R.\]
+Set \(N=\psi^*\mathcal O(1)\). Then \(F_R^*N\simeq i^*L_m\). The degrees of the restrictions of \(V,H,\Gamma\) to [eq:R] are \(4,1,1\), respectively. Therefore
+\begin{equation}
+                         \deg i^*L_m=4m+2=2n,
+                         \qquad\deg N=n.
+\end{equation}
+
+Restriction \(W\to H^0(R,i^*L_m)\) is injective. Indeed
+\[(L_m-R)\cdot L_m=L_m^2-L_m\cdot R=2n-2n=0.\]
+A nonzero effective divisor has positive intersection with the ample \(L_m\). The line \(L_m(-R)\) is not trivial, since \(R\), a fibre of the smooth homomorphism \((a,b)\mapsto a+2b\), has \(R^2=0\), and \((L_m-R)^2=-2n\). It therefore has no nonzero section. The \(n\) projective coordinate sections of \(N\) pull back to the independent restrictions of \(W\), so they are independent. Elliptic Riemann--Roch gives \(h^0(N)=n\); they consequently form the complete section space. This proves the actual linear-series identification [eq:series-isom], not just equality of its dimensions. For corresponding sections,
+\begin{equation}
+                             C_s|_R=F_R^*D_s.
+\end{equation}
+
+A smooth connected \(C_s\) maps finitely to \(E\) under \(q\), with degree \(L_m\cdot V=2\). It cannot be a fibre, whose genus would be one. Its genus is \(n+1\) by Lemma~[lem:euler-bundle]; a purely inseparable degree-two map would preserve genus, so the map is separable.
+
+Its ramification support is exactly \(C_s\cap R\). At a point of \(C_s\), ramification means that the tangent of \(C_s\) is vertical, or equivalently that its defining equation restricted to the vertical fibre has a multiple zero. That restricted section is a nonzero degree-two section, because a smooth connected ample member cannot contain a vertical fibre. Its zeros coincide exactly at a fixed point of \(b\mapsto-a-b\), namely on \(R\). There are no other ramification points.
+
+The radicial map \(q\circ i=[-2]\) factors as
+\[[-2]=h\circ F_R,
+                         \qquad h:R^{(2)}\to E,\]
+where \(h\) is a radicial isogeny of degree two. Its existence follows from the same zero-differential factorization; its degree and radiciality follow from those of \([-2]\) and \(F_R\). Equations [eq:restriction-divisor] and this factorization identify the branch set with \(h(\operatorname{Supp}D_s)\). A radicial map is universally injective and induces a bijection on geometric points onto its image. This identification commutes with coefficient-field automorphisms.
+
+Let \(V_N\subset|N|\) be the open of reduced divisors. It is nonempty: choose \(n-1\) general distinct elliptic points and take the last one to make their sum equal the class of \(N\); coincidences impose proper closed conditions. The universal divisor over \(V_N\) is finite étale of degree \(n\). Its geometric points provide the branch labels on the corresponding smooth-member open. No assertion that the scheme-theoretic image under the inseparable map \(h\) is itself finite étale is needed. The label system is the universal reduced divisor, and its geometric-point identification is the one used in Lemma~[lem:branch]. That lemma proves [eq:every-rank].
+\end{proof}
+
+\section{Grothendieck's Picard and Jacobian dossiers}
+\label{section-grothendieck-s-picard-and-jacobian-dossi-15}
+
+\begin{lemma}[Connection bound; Proved]
+\label{lemma-a-connection-bound}
+Let \(C\) be a smooth projective connected curve over an algebraically closed
+field of characteristic \(p>0\). Let \(L\) have positive degree, and let
+\(0\to\mathcal O_C\to E\to L\to0\) be nonsplit with split Frobenius pullback.
+For \(0\leq n<p\) and any line bundle \(M\) with
+\(\deg M<n\deg L\), we have \(\mathop{\mathrm{Hom}}_C(\operatorname{Sym}^n E,M)=0\).
+\end{lemma}
+
+
+\begin{proof}
+The splitting \(F^*E=\mathcal O_C\oplus L^p\) is unique since
+\(\mathop{\mathrm{Hom}}(L^p,\mathcal O_C)=0\). Its canonical connection preserves \(\mathcal O_C\).
+The second fundamental map \(\beta:L^p\to\Omega_C^1\) is nonzero:
+otherwise the splitting is horizontal and Cartier descent splits the
+original extension. The precise descent source is Katz, \emph{Nilpotent
+connections and the monodromy theorem}, Theorem~5.1, printed pp.~190--191 (opened in this run).
+For a homomorphism \(\varphi:\operatorname{Sym}^nE\to M\), its Frobenius
+pullback is horizontal for the canonical connections. Its component on
+\(L^{pn}\) is zero by the degree inequality. On the symmetric power, the
+connection carries the summand of exponent \(j\) to the summand of exponent
+\(j-1\) with coefficient \(j\beta\), in addition to terms of the same exponent.
+If its components of exponents at least \(j\) are zero, horizontality forces
+\(j\beta\) times its component of exponent \(j-1\) to vanish. Since
+\(1\leq j\leq n<p\) and \(\beta\) is nonzero, that component vanishes too.
+Induction gives \(F^*\varphi=0\), hence \(\varphi=0\) by faithful flatness of
+Frobenius on the smooth curve. For \(n=0\) the assertion is simply that a
+negative-degree line bundle has no sections.
+\end{proof}
+
+\section{The positive boundary in characteristic two An isolated statement-only reconstruction}
+\label{section-the-positive-boundary-in-characteristic--16}
+
+\begin{lemma}
+\label{lemma-lem-even}
+The divisor of \(s\) is \(D=2E\), for an effective integral divisor \(E\)
+on \(C\). Moreover
+\begin{equation}
+ \mathcal O_C(D)\simeq\omega_C\otimes N^{-2a},
+ \qquad \deg D=d,\qquad \deg E=d/2,
+ \qquad T\simeq N^{-1}(D).
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+At a point with uniformizer \(x\), write the completed local expansion
+of a regular function as
+\(q(x)^2+x r(x)^2\). Its differential is \(r(x)^2dx\).
+Thus a nonzero exact regular differential has even vanishing order.
+Dividing by a square unit does not change this parity. The local
+representatives of \(s\) differ by the transition functions of the
+line bundle in [eq:s], so their zero orders define a global even
+effective divisor \(D=2E\).
+The first isomorphism in [eq:D] follows from the section \(s\).
+Its degree is
+\[2g(C)-2-2ad=\delta=d.\]
+The remaining assertions follow immediately.
+\end{proof}
+
+\section{Two strict endpoint assertions A separate statement-only attack with declared prior input}
+\label{section-two-strict-endpoint-assertions-a-separat-17}
+
+\begin{proposition}
+\label{proposition-prop-xi}
+Assume [eq:Jcondition]. Then \(\beta\) gives a nonzero section
+\[\xi\in H^0(\widetilde C,L^{-a}).\]
+At every \(P\in\operatorname{Supp}D\), its order of vanishing satisfies
+\begin{equation}
+ \operatorname{ord}_{\widetilde P}(\xi)\ge a s_P-p n_P.
+\end{equation}
+In particular \(\deg L\le0\).
+\end{proposition}
+
+
+\begin{proof}
+Choose coordinates \(x,t\) at \(P\), as above, and write
+\[db\wedge dh=J\,dx\wedge dt,\qquad
+ J=b_xh_t-b_th_x=t^{a-1}j.\]
+Condition [eq:Jcondition] says that \(j\) is regular in the
+local ring, including at \(P\).
+At the generic point of \(C\), \(b_x\) is a unit.
+On the cover \(y^p=b\), the relation \(db=0\) gives
+\[dh=t^{a-1}(j/b_x)\,dt.\]
+Consequently
+\begin{equation}
+ \beta=
+ \frac{t^{a-1}(j/b_x+a y)\,dt+t^a\,dy}{h+t^a y}.
+\end{equation}
+Let \(E_0=k(C)\), \(E_1=k(\widetilde C)=E_0^{1/p}\),
+and put
+\[q=(j/b_x)|_C\in E_0,\qquad h_0=h|_C\in E_0^\times,\qquad
+ y_0=y|_{\widetilde C}\in E_1\setminus E_0.\]
+The leading normal coefficient is
+\begin{equation}
+ f=\frac{q+a y_0}{h_0}\ne0,
+\end{equation}
+because \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  a\).
+Thus \(\beta\) has generic order \(a-1\) along \(\widetilde C\),
+and its leading tangential component is zero.
+
+The pullback of \(\beta\) is regular everywhere on \(S\).
+Since \(S\) and \(\widetilde C\) are smooth, generic divisibility
+by the \((a-1)\)-st power of the curve's ideal extends along the
+whole curve. The leading section has zero tangential projection
+generically and hence everywhere.
+Its conormal component is therefore a nonzero global section
+of \(L^{-a}\), as asserted.
+A nonzero section of \(L^{-a}\) implies \(-a\deg L\ge0\).
+
+We now retain the pole order that the earlier, weaker endpoint
+argument did not use.
+Since \(j|_C\) is regular and \(b_x|_C\) has order \(n_P\),
+the function \(q\) has pole order at most \(n_P\) on \(C\).
+After pullback by \(F\), its pole order is at most \(p n_P\).
+The functions \(h_0\) and \(y_0\) are respectively a unit and a
+regular function at \(\widetilde P\). Hence
+\[\operatorname{ord}_{\widetilde P}(f)\ge-p n_P.\]
+If a \(p\)-th power was subtracted from \(b\) in forming the local
+branch model, the replacement \(h\mapsto h+t^a q_1\) changes \(j\)
+only by a regular function times \(b_x\), modulo \(t\).
+Thus the same pole bound holds after that change.
+
+Use the local transverse parameter in [eq:transverse].
+Reducing the normal component of [eq:betageneric] on
+\(\widetilde C\) shows that the coefficient of \(\xi\), in the
+frame supplied by \(\tau\), is
+\[(R|_{\widetilde C})^a f.\]
+Indeed \(dt=R\,d\tau+\tau\,dR\), and the latter term and the
+\(t^a dy\) term have zero leading tangential restriction.
+Its order is at least \(a s_P-p n_P\), proving
+[eq:xibound].
+\end{proof}
+
+\bibliography{curves-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

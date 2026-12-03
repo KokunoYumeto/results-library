@@ -1,0 +1,4523 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Derived Categories}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{derived-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 31 of them, from 11 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Grothendieck's tensor divided-power categories and cellwise dessins after Mulase and Penkava}
+\label{section-grothendieck-s-tensor-divided-power-cate-1}
+
+\begin{theorem}[Uniform rank bounds and derived fibres]
+\label{theorem-thm-rank-perfect}
+\begin{enumerate}
+\item
+  Suppose every \(L_n\) is finitely generated, and fix \(D\ge0\).
+  Then \(N_i=0\) for all \(i>D\) if and only if, for every prime
+  \(\mathfrak p\), the function
+  \(n\mapsto\dim_{\kappa(\mathfrak p)}(L_n\otimes_R\kappa(\mathfrak p))\)
+  is eventually a polynomial of degree at most \(D\). The threshold may
+  depend on \(\mathfrak p\), but \(D\) is common. Maximal ideals suffice.
+  When the condition holds the exact formula, valid for every \(n\), is
+  \[\dim_{\kappa(\mathfrak p)}(L_n\otimes_R\kappa(\mathfrak p))
+   =\sum_{i=0}^D
+   \dim_{\kappa(\mathfrak p)}(N_i\otimes_R\kappa(\mathfrak p))\binom ni.\]
+\item
+  Suppose \(R\) is noetherian and \(N\) is pseudo-coherent.
+  Then \(N\) is perfect if and only if there is a common \(D\ge0\) with
+  \[H_i(N\otimes_R^{\mathbf L}\kappa(\mathfrak p))=0
+   \quad\text{for every prime }\mathfrak p\text{ and every }i>D.\]
+  Again maximal ideals suffice. This assertion uses derived fibres;
+  it does not assert a bound on the terms of the given \(N\).
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+If \(N_i=0\) for \(i>D\), the displayed formula is a polynomial in \(n\)
+of degree at most \(D\) for every prime, valid from \(n=0\). Conversely,
+suppose the fibre ranks are eventually polynomials of degree at most
+\(D\), with the threshold and coefficients allowed to depend on the
+prime. If \(a_j(\mathfrak p)>0\) for some \(j>D\), nonnegativity gives
+\(r_{\mathfrak p}(n)\ge\binom nj\) for every \(n\ge j\), contradicting
+that polynomial bound as \(n\) tends to infinity. Thus all fibres of
+\(N_j\) vanish for \(j>D\). Each \(N_j\) is finitely generated, so
+Nakayama's lemma at the maximal ideals implies \(N_j=0\). Maximal
+ideals therefore suffice for the test. For a nonzero fibre the degree
+of its polynomial is the largest \(i\) with \(a_i(\mathfrak p)>0\),
+since its leading coefficient is positive. The zero polynomial has
+all coefficients zero. The statement also covers the zero ring.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-regular-perfect}
+Let \(R\) be a regular noetherian ring, without a bound on its Krull
+dimension. Then \(N(L)\) is perfect if and only if every \(H_i(N(L))\)
+is finitely generated and these groups vanish in sufficiently high
+degree. In particular, finite simplicial terms and the common degree
+bound in Theorem~\ref{theorem-thm-rank-perfect} imply perfection.
+\end{proposition}
+
+
+\noindent
+This is a special case of \ref{more-algebra-lemma-regular-perfect}.
+
+\begin{proof}
+This is the regular-ring perfectness criterion
+Lemma \ref{more-algebra-lemma-regular-perfect}. Its finite-global-
+bound point can be seen directly. For a finitely generated module
+\(M\), choose a resolution with finite free terms; noetherianity keeps
+its syzygies finite. The loci where successive syzygies are locally
+free are increasing open sets. Each prime belongs to one of them,
+since its regular local ring has finite global dimension. Quasi-
+compactness of \(\operatorname{Spec}R\) gives a single syzygy that is locally free
+everywhere, and hence finite projective. Thus this particular \(M\)
+has a finite projective resolution, even when there is no uniform
+bound valid for all finite modules.
+
+A complex with only finitely many nonzero finite homology modules
+is built in the derived category from their shifts by its finite
+truncation triangles. Each of these modules has just been shown
+perfect; taking a finite number of mapping cones preserves perfectness.
+Conversely, a bounded complex of finite projectives has bounded
+finitely generated homology over a noetherian ring. Finally, finite
+simplicial terms and a common rank degree bound make \(N\) bounded
+with finite terms by [eq:dold-kan-sum] and the rank assertion;
+its homology has the required finiteness.
+\end{proof}
+
+\begin{example}[Two different failures of a rank test]
+\label{example-ex-rank-tests}
+Over \(\mathbb Z\), fibrewise eventual polynomial ranks with no common degree
+bound do not imply perfection. Perfection does not imply eventual
+polynomial ranks of a particular termwise finite simplicial model.
+\end{example}
+
+
+\noindent
+\textit{Argument.} For the first assertion choose distinct primes \(p_i\), \(i\ge1\), and
+take the zero-differential complex \(N_i=\mathbb Z/p_i\), \(N_0=0\).
+Denormalize it. Every simplicial degree is a finite abelian group.
+At the prime \(p_j\) its rank function is \(\binom nj\), and at the
+generic point it is zero. Thus every fibre is eventually polynomial,
+but the degrees are unbounded. Its homology is nonzero in infinitely
+many degrees, so it cannot be perfect.
+
+For the second take the locally finite direct sum of the disks with
+\(\mathbb Z\) in degrees \(i+1,i\), for all \(i\ge0\). Then \(N_0\) has rank one
+and every \(N_i\) for \(i>0\) has rank two. The disk contractions sum
+degreewise, giving a contracting homotopy. Hence \(N\) represents zero
+and is perfect. Its simplicial rank in degree \(n\) is nevertheless
+\[1+2\sum_{i=1}^n\binom ni=2^{n+1}-1,\]
+which is not eventually polynomial. Each simplicial term is still
+finite free. The same example works over every nonzero ring.
+
+\begin{proposition}
+\label{proposition-prop-constructible-pid}
+If \(R\) is noetherian and each \(L_n\) is finite, every function
+\(\mathfrak p\mapsto a_i(\mathfrak p)\) in
+[eq:fibre-rank] is constructible. If \(R\) is a principal ideal
+domain and every normalized term is finite free, write \(\mu_i\) for
+the number of unit differential blocks in degrees \(i,i-1\), write
+\(\beta_{i,a}\) for the number of blocks \(R\xrightarrow{a}R\) there,
+with \(a\) a nonzero nonunit up to associates, and write \(\nu_i\) for
+the number of stalks in degree \(i\). Put
+\(\beta_i=\sum_a\beta_{i,a}\) and \(\mu_0=\beta_0=0\). Then
+\begin{equation}
+ \operatorname{rank}_R N_i
+ =\mu_i+\mu_{i+1}+\beta_i+\beta_{i+1}+\nu_i.
+\end{equation}
+The actual normalized complex is strictly perfect exactly when the
+three families \(\mu,\beta,\nu\) have finite support. It is perfect
+exactly when \(\beta,\nu\) have finite support; no finite-support
+condition on the contractible family \(\mu\) is needed.
+\end{proposition}
+
+
+\begin{proof}
+The module \(N_i\) is finite by [eq:dold-kan-sum], hence finitely
+presented over the noetherian ring. In a presentation
+\(R^s\xrightarrow{A}R^r\to N_i\to0\), its fibre dimension is
+\(r-\operatorname{rank}A(\mathfrak p)\). The minors of \(A\) describe
+each rank stratum as a locally closed set. There are finitely many
+possible ranks, proving constructibility.
+
+Over a PID, the cycles and boundaries of a degreewise finite-free
+complex are free. Split each surjection \(N_i\to B_{i-1}\) and
+apply Smith normal form to each inclusion \(B_i\subset Z_i\).
+As in Proposition~[prop:pid], this decomposes the complex into
+the stated two-term blocks and stalks. It works in unbounded
+nonnegative degrees as a locally finite sum: every term contains
+only finitely many blocks. A block with upper degree \(i\) contributes
+to both degrees \(i,i-1\), giving [eq:pid-ranks]; in particular
+the term \(\mu_i\) cannot be omitted.
+
+Boundedness of the actual terms is exactly finite support of all
+three families. Unit blocks are contractible. A nonunit block with
+upper degree \(i\) contributes \(R/(a)\) to homology in degree \(i-1\),
+and a stalk contributes \(R\) in its own degree. There is no
+cancellation between these direct summands. Thus bounded homology is
+exactly finite support of \(\beta,\nu\), which is equivalent to
+perfection over the regular noetherian PID by
+Proposition~\ref{proposition-prop-regular-perfect}. This proves both criteria.
+The block assertion requires free terms; it is not a classification
+of arbitrary complexes with torsion terms over a PID.
+\end{proof}
+
+\section{Research on Grothendieck's Descentes Cotes 126–133}
+\label{section-research-on-grothendieck-s-descentes-cot-2}
+
+\begin{lemma}[The exact relative matrix-factorization model for dyadic Swan lattices]
+\label{lemma-c-relative-swan-mf-bridge}
+Let \(R\) be a commutative noetherian local ring of finite
+Krull dimension with \(2\) in its maximal ideal.
+Put
+\[B=R[t]/(t^2-1),\qquad Q=R[U],\qquad q=U(U+2),
+ \qquad B=Q/(q)\quad(t=U+1).\]
+Let \(\mathcal E\) be the exact category of finitely
+generated \(B\)-modules that are free over \(R\), with
+all short exact sequences between such modules.
+It is Frobenius, with projective-injective objects
+the finite free \(B\)-modules.
+There are equivalences of triangulated categories
+\[\underline{\mathcal E}
+ \simeq
+ \ker\bigl(D_{\rm sg}(B)\longrightarrow D_{\rm sg}(R)\bigr)
+ \simeq
+ D_{\rm sg}^{\rm rel}(Q\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  B)
+ \simeq [\operatorname{MF}(Q,q)].                    \qquad(\text{C.1.RM1})\]
+The kernel in (C.1.RM1) is the full subcategory of
+objects whose restriction to \(R\) is zero in
+\(D_{\rm sg}(R)\).
+The relative category is the quotient of the bounded
+derived category objects that are perfect over \(Q\)
+by \(\operatorname{Perf}(B)\), as in
+[C-BurkeWalker2012, Definition 2.6].
+No idempotent completion of these categories is
+silently inserted.
+In particular,
+\[R_R(C_2)/\mathbb Z[B]
+            \simeq K_0([\operatorname{MF}(R[U],U(U+2))]).
+                                                               \qquad(\text{C.1.RM2})\]
+For a lattice with involution matrix \(T\), its
+matrix factorization in this model is
+\[((U+1)I-T,\ (U+1)I+T).                    \qquad(\text{C.1.RM3})\]
+These are identifications with a relative category;
+they do not identify its Grothendieck group with
+the group of the ambient singularity category.
+Here matrix factorizations use finite projective
+\(Q\)-modules, which are not assumed free.
+\end{lemma}
+
+
+\begin{proof}
+Because \(R\) is local, every finite projective
+\(R\)-module is free. Every exact sequence in
+\(\mathcal E\) therefore splits over \(R\).
+For \(M\in\mathcal E\), its induced module
+\(B\otimes_R M\) is finite free over \(B\).
+The action map onto \(M\) is an admissible
+surjection, and its kernel is the sign twist
+\(sM\):
+\[0\longrightarrow sM\longrightarrow B\otimes_R M
+       \longrightarrow M\longrightarrow0.           \qquad(\text{C.1.RM4})\]
+In coordinates \(B\otimes_R M=M\oplus tM\), the
+surjection sends \((a,b)\) to \(a+Tb\) and the
+kernel is parametrized by \(b\mapsto(-Tb,b)\).
+The action of \(t\) on that parameter is \(-T\).
+Applying the same sequence to \(sM\) supplies
+an admissible injection of \(M\) into an induced
+module with cokernel \(sM\).
+
+The algebra \(B\) is a symmetric Frobenius
+\(R\)-algebra: the coefficient of \(1\) in a
+product gives a perfect \(R\)-bilinear pairing
+\(B\times B\to R\) and hence
+\(B\simeq\operatorname{Hom}_R(B,R)\) as
+\(B\)-bimodules.
+Consequently induced and coinduced modules
+agree. By their adjunctions they are both
+projective and injective for \(R\)-split
+sequences. Any projective or injective
+object in \(\mathcal E\) is a direct summand
+of an induced object, by the preceding
+surjection or injection.
+It is therefore projective over \(B\).
+Conversely every finite projective \(B\)-module
+has both relative properties.
+The finite algebra \(B\) is local: its
+quotient by the maximal ideal of \(R\) is
+\(\kappa[t]/((t-1)^2)\), which has one maximal
+ideal, and every maximal ideal of \(B\)
+lies over the maximal ideal of \(R\).
+Thus its finite projectives are free.
+This proves the Frobenius assertion.
+It also shows that suspension and syzygy
+on \(\underline{\mathcal E}\) both identify
+with sign twist.
+
+The inclusion into \(D_{\rm sg}(B)\) is fully
+faithful. Here this can be checked using
+the explicit complete resolution
+\[\cdots\xrightarrow{tI+T}B^d
+ \xrightarrow{tI-T}B^d
+ \xrightarrow{tI+T}B^d
+ \xrightarrow{tI-T}B^d\longrightarrow M\longrightarrow0.
+                                                               \qquad(\text{C.1.RM5})\]
+For instance, writing an element of \(B^d\)
+as \(a+tb\), the equation \((tI-T)(a+tb)=0\)
+is \(b=Ta\). These elements are exactly
+the image of \(tI+T\).
+The other parity follows in the same way.
+The \(B\)-dual complex is exact by the same
+calculation for \(T^{\mathsf t}\).
+Thus (C.1.RM5) is totally acyclic.
+The complete-resolution computation of
+singularity-category morphisms
+[C-BurkeWalker2012, Lemma B.6]
+identifies its degree-zero Hom cohomology
+with the \(B\)-linear maps modulo those
+factoring through finite projective
+\(B\)-modules. This is precisely the Hom
+group in \(\underline{\mathcal E}\).
+The usual stable triangles come from
+the admissible exact sequences, so
+the inclusion is triangulated.
+
+Restriction sends a perfect \(B\)-complex
+to a perfect \(R\)-complex because \(B\)
+is finite free over \(R\).
+It therefore defines the functor in
+(C.1.RM1), and every object of
+\(\underline{\mathcal E}\) belongs to
+its kernel.
+Conversely let \(X\in D^b(B)\) become
+perfect over \(R\).
+Truncate a bounded-above resolution
+of \(X\) by finite free \(B\)-modules
+sufficiently far below its cohomology.
+In \(D_{\rm sg}(B)\) this replaces \(X\)
+by a shift of a finite module \(N\).
+Restriction of the truncation triangle
+shows that \(N\) has finite projective
+dimension over \(R\).
+Taking further \(B\)-syzygies gives an
+\(R\)-projective module: each term of the
+\(B\)-free resolution is \(R\)-free, so
+dimension shifting lowers the finite
+\(R\)-projective dimension to zero.
+This syzygy is in \(\mathcal E\).
+Its shift is again in the image of
+\(\underline{\mathcal E}\), since sign
+twist realizes every suspension.
+Thus the essential image is exactly
+the displayed kernel, without adding
+direct summands to obtain density.
+
+It remains to identify the relative
+category correctly. For a complex
+of \(B\)-modules with bounded finite
+cohomology, being perfect over \(Q\)
+is equivalent to being perfect over
+\(R\).
+One implication follows because \(Q\)
+is free over \(R\): a finite perfect
+\(Q\)-resolution gives finite \(R\)-Tor
+amplitude, and bounded finite
+\(R\)-cohomology then gives an
+\(R\)-perfect complex.
+For the converse use the exact
+polynomial-action sequence
+\[0\longrightarrow Q\otimes_R X
+  \xrightarrow{U\otimes1-1\otimes U}
+  Q\otimes_R X\longrightarrow X\longrightarrow0.
+                                                               \qquad(\text{C.1.RM6})\]
+It is termwise exact for complexes;
+injectivity follows by comparing the
+highest power of the polynomial
+variable, and the final map evaluates
+that variable at the given action.
+If \(X\) is perfect over \(R\), the first
+two terms are perfect over \(Q\),
+so its cone \(X\) is perfect over \(Q\).
+This proves the equivalence.
+
+Since the monic polynomial \(q\) is a
+nonzerodivisor on \(Q\), the immersion
+\(\operatorname{Spec}B\hookrightarrow
+\operatorname{Spec}Q\) has finite flat
+dimension. Definition 2.6 of
+[C-BurkeWalker2012] therefore
+identifies its relative singularity
+category with precisely the full
+kernel just established.
+Their Theorem 2.7 applies to
+\(\operatorname{Spec}Q\), projective
+over itself with the trivial very
+ample line bundle, and regular
+section \(q\).
+The assumptions that \(Q\) is
+noetherian and finite dimensional
+hold; regularity of \(Q\) or a
+coefficient field is not required.
+It gives the final equivalence
+with the homotopy category of
+finite-projective matrix
+factorizations.
+On this affine scheme the source's
+quotient by locally contractible
+factorizations is the ordinary
+homotopy category: a locally
+null-homotopic identity is globally
+null-homotopic, since global sections
+are exact on the quasi-coherent
+mapping complex.
+Formula (C.1.RM3) follows by direct
+multiplication, and its cokernel
+is exactly the original lattice.
+
+Finally the Grothendieck group
+of a Frobenius stable category
+is the Grothendieck group of
+its exact category modulo the
+classes of projective-injectives.
+Indeed those objects become zero,
+and the defining triangles are
+exactly the triangles obtained
+from admissible short exact
+sequences and their isomorphs.
+Here \(K_0(\mathcal E)=R_R(C_2)\)
+and every projective-injective
+is finite free over the local
+ring \(B\).
+This proves (C.1.RM2).
+\end{proof}
+
+\section{Obstructions to cycle constructions and criteria for Mumford's exceptional classes}
+\label{section-obstructions-to-cycle-constructions-and--3}
+
+\begin{lemma}[An exact-triangle obstruction bound]
+\label{lemma-lem-postnikov-ext-bound}
+Let \(P,N\) be coherent sheaves on a smooth projective variety, with
+\(\operatorname{Hom}(P,N)=\operatorname{Hom}(N,P)=0\).
+For \(e\in\operatorname{Ext}^2(P,N)\), let \(\mathcal E_e\) be defined by
+\begin{equation}
+ N[1]\xrightarrow{b}\mathcal E_e\xrightarrow{a}P
+                  \xrightarrow{e}N[2].
+\end{equation}
+Then \(\mathcal E_e\) is gluable, with cohomology \(N\) in degree \(-1\)
+and \(P\) in degree zero, and
+\begin{equation}
+ \dim\operatorname{Ext}^2(\mathcal E_e,\mathcal E_e)
+ \geq\dim\operatorname{Ext}^3(P,N)
+      -\dim\operatorname{Ext}^1(P,P)
+      -\dim\operatorname{Ext}^1(N,N).
+\end{equation}
+If a finite group acts coherently by exact functors preserving the
+triangle, the same inequality holds with invariants on all four
+Ext spaces.
+\end{lemma}
+
+
+\begin{proof}
+The cohomology assertion follows from the triangle. The standard
+\(t\)-structure gives
+\(\operatorname{Hom}(\mathcal E_e,\mathcal E_e[k])=0\) for \(k\leq-2\);
+a map in degree \(-1\) factors through a map \(P\to N\), so it also
+vanishes. Thus the object is gluable.
+
+Consider the map
+\[\operatorname{Ext}^3(P,N)\longrightarrow
+ \operatorname{Ext}^2(\mathcal E_e,\mathcal E_e),
+ \qquad f\longmapsto b[2]fa.\]
+Factor it through \(\operatorname{Hom}(P,\mathcal E_e[2])\).
+The exact sequence obtained by applying \(\operatorname{Hom}(P,-)\)
+to the shifted triangle shows that the first kernel is the image
+of \(\operatorname{Ext}^1(P,P)\). Applying
+\(\operatorname{Hom}(-,\mathcal E_e[2])\) shows that the second kernel
+is the image of
+\(\operatorname{Hom}(N[2],\mathcal E_e[2])
+=\operatorname{Hom}(N,\mathcal E_e)\).
+The original triangle and \(\operatorname{Hom}(N,P)=0\) identify
+this last space with \(\operatorname{Ext}^1(N,N)\).
+Bounding the two kernel dimensions proves
+[eq:postnikov-ext-lower]. All maps are equivariant when the
+triangle is, and invariants of finite groups are exact in
+characteristic zero. This proves the final assertion.
+No formality or spectral-sequence degeneration is being assumed.
+\end{proof}
+
+\section{FINMON: proof investigations for classifying spaces of finite monoids and finite categories}
+\label{section-finmon-proof-investigations-for-classify-4}
+
+\begin{lemma}[A two-term complex over a local algebra]
+\label{lemma-c-local-two-term-derived-tensor}
+Let \(A\) be a finite-dimensional local rational algebra with
+radical \(J\) and residue field \(A/J=\mathbb Q\). Let \(D\) be a
+complex of finite-dimensional right \(A\)-modules concentrated in
+homological degrees zero and one. If
+\(H_i(D\otimes_A^{\mathbb L}\mathbb Q)\) vanishes for all
+sufficiently large \(i\), then it vanishes for every \(i\geq2\).
+\end{lemma}
+
+
+\begin{proof}
+Choose a bounded-below minimal resolution of \(D\) by finitely
+generated free right \(A\)-modules, in nonnegative degrees.
+One construction starts with a bounded-below free resolution
+and successively splits off each invertible matrix entry as a
+contractible two-term free summand. Over a local algebra the
+remaining differentials have all entries in \(J\); each degree
+requires only finitely many cancellations. This is the usual
+minimal projective-complex construction, applied to the given
+two-term complex.
+
+Tensoring that minimal complex with the left residue module
+\(\mathbb Q\) makes all differentials zero. The stated eventual
+vanishing and Nakayama's lemma therefore make the free resolution
+bounded. Let \(N\) be its largest nonzero degree. If \(N>1\), the
+vanishing of \(H_N(D)\) forces the top differential to be injective.
+This is impossible. A matrix of a right-module map has entries
+acting on the left of the input coefficients. Since \(J\) is
+nilpotent, there is a nonzero \(a\in A\) with \(Ja=0\); take a
+nonzero element of the last nonzero radical power, or \(a=1\) if
+\(J=0\). The vector which is \(a\) in one top free coordinate and
+zero elsewhere is killed by every matrix entry of that minimal
+differential. It is a nonzero kernel vector. Thus \(N\leq1\),
+which proves the asserted tensor-homology vanishing.
+\end{proof}
+
+\begin{lemma}[The required diagram-localization sphere test]
+\label{lemma-f-diagram-sphere}
+Let \(\mathcal M\) be bounded finite-dimensional rational chain complexes,
+marked at quasi-isomorphisms, and let \(P\) be a finite poset. For constant
+diagrams \(A=\mathbb Q[0]\), \(B=\mathbb Q[2]\), there is a specified isomorphism
+\[\mathop{\mathrm{Hom}}_{\mathcal M^P[\Sigma_P^{-1}]}(A_P,B_P)
+       \cong H^2(BP;\mathbb Q).\]
+In particular the values for a finite face poset of \(S^2\) and for a
+point are \(\mathbb Q\) and the zero group, respectively.
+\end{lemma}
+
+
+\begin{proof}
+Use the diagram of chain complexes
+\(Q_P(x)=C_*(N(P\downarrow x);\mathbb Q)\). Its augmentation to \(A_P\) is an
+objectwise quasi-isomorphism because each slice has terminal object
+\(x\). In degree \(r\) it is a finite sum of projective representable
+diagrams, one for each strict chain \(x_0<\cdots<x_r\), with summand
+\(\mathbb Q[P(x_r,-)]\). Thus \(Q_P\) is a bounded complex of finite projective
+diagrams. The category of diagrams of bounded finite-dimensional
+complexes on finite \(P\) is exactly the category of bounded complexes
+of finite-dimensional rational diagrams on \(P\): finiteness supplies
+a common bound on their degrees.
+
+For completeness, a bounded projective complex has acyclic Hom complex
+into every acyclic diagram complex. This follows by induction on its
+number of nonzero terms, starting with a shifted projective and using
+the short exact sequence separating its top term. Consequently it
+computes morphisms in localization by quasi-isomorphisms: the cone of
+each inverted map is acyclic, so applying Hom gives a bijection on
+chain-homotopy classes; roofs then have unique such representatives.
+The desired morphisms are therefore chain-homotopy classes of maps
+\(Q_P\to B_P\).
+
+The colimit of each representable summand is one copy of \(\mathbb Q\), and
+its boundary maps are exactly deletion of chain vertices. Hence
+\(\mathop{\mathrm{colim}}_P Q_P=C_*(NP;\mathbb Q)\), with its actual augmentation. The
+colimit--constant-diagram adjunction, on chain maps and on chain
+homotopies, now identifies the preceding classes with
+\(H^2(\operatorname{Hom}(C_*(NP;\mathbb Q),\mathbb Q))=H^2(BP;\mathbb Q)\).
+This is a calculation in the strict diagram localization itself;
+it assumes no general comparison with a path-space model.
+\end{proof}
+
+\begin{proposition}[C.26: the loop formulas do not imply global invariance]
+\label{proposition-f-c26-complexes}
+The countable category of bounded finite-dimensional rational chain
+complexes, marked at quasi-isomorphisms, satisfies both pointed loop and
+suspension formulas but fails the global invariance condition of IX.
+\end{proposition}
+
+
+\begin{proof}
+\textbf{The precise model hypotheses.} Use finite rational matrices to
+choose a countable small model, with degreewise injections as
+cofibrations and degreewise surjections as fibrations. It has all finite
+limits and colimits, the exact hypothesis M0 of Dwyer--Kan
+[dwyerkan1980function, Section~1.4(iv)]; arbitrary coproducts are
+not required by that source. An acyclic vector-space complex is
+contractible by splitting its cycles. In a lifting square, a graded lift
+has a differential defect in the Hom complex from the cokernel of the
+injection to the kernel of the surjection. If either given map is a
+quasi-isomorphism, that Hom complex is contractible, and subtracting a
+boundary corrects the defect. This proves the lifting axiom.
+
+\textbf{Factorizations and base change.} Write \(C(A)=\operatorname{Cone}(1_A)\).
+The maps \(A\to B\oplus C(A)\to B\), the first \((f,j)\) and the second
+projection, are a cofibration followed by a trivial fibration. The maps
+\(A\to A\oplus C(B)[-1]\to B\), the first inclusion and the second \((f,q)\),
+are a trivial cofibration followed by a fibration. Kernels, cokernels,
+and exactness of vector spaces verify all pullback and pushout axioms;
+homology gives two-out-of-three. Every object is cofibrant and fibrant.
+
+\textbf{The mapping spaces.} The cosimplicial complex
+\(A\otimes N\mathbb Q\Delta^\bullet\) augments by quasi-isomorphisms, and its
+latching inclusions are the boundary inclusions, hence degreewise
+injections. Dwyer--Kan Proposition~4.4 applies, with fibrant target \(B\),
+and identifies the derived mapping space with the simplicial abelian
+group \(r\mapsto\mathop{\mathrm{Hom}}_{\mathrm{Ch}}(A\otimes N\mathbb Q\Delta^r,B)\).
+Its normalized complex is the good truncation
+\(\tau_{\geq0}\operatorname{Hom}_*(A,B)\): the value on the top simplex is
+the normalized generator and its boundary is the alternating face sum;
+in degree zero one takes cycles. Thus its \(i\)th homotopy group is
+\(H_i\operatorname{Hom}_*(A,B)\). This verifies the actual comparison used
+in C.26, including its finite-limit hypothesis.
+
+\textbf{The formulas and their failure to imply invariance.} Shifts
+\(\Sigma A=A[1]\) and \(\Omega B=B[-1]\) give the based loops of these
+mapping spaces. Equivalently the displayed cone factorizations compute
+\(0\amalg_A^h0\) and \(0\times_B^h0\); mapping-space universal properties
+supply their coherent group laws. For \(A=\mathbb Q[0]\) and \(B=\mathbb Q[2]\) the mapping
+space is \(K(\mathbb Q,2)\). Proposition~[F:C20-paths] represents the actual
+constant-endpoint diagram-localization functor by the indicated
+ind-path object, on all small tests. If it were globally invariant,
+Theorem~[F:global-ind-groupoids] would force its value on a face
+poset of \(S^2\) to equal its value on a point, since both have terminal
+fundamental groupoid. Lemma~\ref{lemma-f-diagram-sphere} computes those
+actual values as \(\mathbb Q\) and a singleton. This is impossible. This repairs
+the dependency on the unavailable C.3/C.7 path-space proof in the
+supplied final paragraph, while confirming the claimed counterexample
+and every model-category calculation that precedes it.
+\end{proof}
+
+\begin{lemma}[A3.6: the cohomology action on induced modules]
+\label{lemma-a-action-induction}
+Let \(x\in H^d(M;k)=\operatorname{Ext}_{kM}^d(k,k)\), and suppose its
+restriction to \(H^d(G_e;k)\) is zero. Then \(x\) acts as zero on every
+\(\operatorname{Ind}_eW\) in the bounded derived category of \(kM\)-modules:
+\[x\otimes\operatorname{id}_{\operatorname{Ind}_eW}:
+ \operatorname{Ind}_eW\longrightarrow\operatorname{Ind}_eW[d]
+ \quad\hbox{is zero}.\]
+The restriction meant here is the one induced by the local-group map
+\(BG_e\to B\operatorname{Kar}(M)\simeq BM\).
+\end{lemma}
+
+
+\begin{proof}
+A \(kM\)-module \(V\) extends canonically to the Karoubi envelope by assigning
+\(eV\) to \(e\). This is an exact equivalence on module categories. Restriction
+to \(G_e\) is consequently the exact functor \(V\mapsto eV\), and it carries
+the constant module to the trivial \(kG_e\)-module. The standard bar resolution
+identifies its map on Ext with the stated topological restriction.
+
+Consider the two exact functors in the variable \(V\),
+\[T(V)=\operatorname{Ind}_e(W\otimes_k eV),\qquad
+ U(V)=\operatorname{Ind}_eW\otimes_k V,\]
+with diagonal actions. There is a natural transformation
+\[\Phi_V:T(V)\longrightarrow U(V),\qquad
+ l\otimes(w\otimes v)\longmapsto(l\otimes w)\otimes lv.       \qquad(\text{A.2})\]
+It respects the \(G_e\)-balancing relation. It is \(M\)-linear: if \(ml\) remains
+in \(L_e\), this is associativity; if \(ml\) leaves \(L_e\), both sides are zero
+because the induced-module factor is zero. At \(V=k\), (A.2) is the canonical
+isomorphism. These facts do not claim that (A.2) is an isomorphism for
+arbitrary \(V\).
+
+The exact functors and natural transformation pass to derived categories.
+The morphism \(T(x)\) is zero because \(e(x)=\operatorname{res}_{G_e}(x)=0\).
+Naturality and the isomorphism \(\Phi_k\) then make \(U(x)\) zero. Equivalently,
+apply (A.2) to an extension representing \(x\): it gives a morphism of
+extensions which is an isomorphism at the two ends, so the Yoneda classes
+agree, and the induced restricted extension has zero class.
+\end{proof}
+
+\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 1}
+\label{section-les-derivateurs-categories-localizers-as-5}
+
+\begin{lemma}[A triangular loop algebra on a two-term complex]
+\label{lemma-cp2-a-triangular-loop-two-term-amplitude}
+Let \(A\) be the four-dimensional rational algebra with basis
+\(1,h,x,z\), with identity \(1\), and with products
+\[h^2=h,\qquad hz=z,\]
+all other products of two elements of \(\{h,x,z\}\) being zero.
+Let \(k\) be the one-dimensional left module on which \(1\) acts as
+the identity and \(h,x,z\) act as zero. If \(D\) is a complex of
+finite-dimensional right \(A\) modules in degrees zero and one,
+and \(D\otimes_A^{\mathbf L}k\) has bounded homology, then
+\[H_j(D\otimes_A^{\mathbf L}k)=0\qquad(j\ge2).\]
+\end{lemma}
+
+
+\begin{proof}
+Put \(p=1-h\). The projective left modules \(Ap\) and \(Ah\) have
+bases \(p,x,z\) and \(h\), respectively. In particular \(x,z\in Ap\),
+\(px=x\), \(hz=z\), \(xh=zh=0\) and \(pz=0\).
+The augmentation \(Ap\to k\) takes \(p\) to \(1\) and kills \(x,z\).
+Its kernel is the span of \(x,z\).
+
+The following is an exact projective resolution of \(k\):
+\[P_0=Ap,\qquad P_j=Ap\oplus Ah\quad(j\ge1),\]
+\[d_1(u,v)=ux+vz,\qquad
+ d_j(u,v)=(ux+vz,0)\quad(j\ge2).\]
+Right multiplication by \(x\) maps \(Ap\) onto \(\mathbb Qx\) and
+has kernel \(\mathbb Q\{x,z\}\). Right multiplication by \(z\)
+maps \(Ah\) isomorphically onto \(\mathbb Qz\). Thus \(d_1\) has
+image \(\mathbb Q\{x,z\}\) and kernel
+\(\mathbb Q\{(x,0),(z,0)\}\). Every later differential has
+the same kernel and has that kernel as its image in the preceding
+term. These statements prove exactness in every degree.
+
+Write \(\partial:D_1\to D_0\). For \(i=0,1\), put
+\[E_i=D_i p\oplus D_i h,\qquad
+ \psi_i:E_i\longrightarrow D_i p,\qquad
+ \psi_i(u,v)=ux+vz,\]
+and let \(\phi_i:E_i\to E_i\) be \(\phi_i(u,v)=(\psi_i(u,v),0)\).
+The target of \(\psi_i\) is correct because \(xp=x\) and \(zp=z\).
+Write \(\partial_E:E_1\to E_0\) for the direct sum of the two
+restrictions of \(\partial\); they are defined because \(\partial\)
+is \(A\) linear.
+
+The total tensor complex \(C=D\otimes_A P\) has
+\[C_0=D_0p,\qquad C_1=E_0\oplus D_1p,\qquad
+ C_j=E_0\oplus E_1\quad(j\ge2).\]
+With the usual sign \((-1)^i\) on the resolution differential
+in the row \(D_i\), all differentials \(d_j\) for \(j\ge3\) are the
+same map
+\[T:E_0\oplus E_1\longrightarrow E_0\oplus E_1,
+ \qquad T(u,v)=(\phi_0u+\partial_Ev,-\phi_1v).\]
+At the degree-two transition one instead has
+\[d_2(u,v)=(\phi_0u+\partial_Ev,-\psi_1v)
+       \in E_0\oplus D_1p.\]
+Let \(\iota:C_1\hookrightarrow E_0\oplus E_1\) insert zero in
+the \(D_1h\) coordinate. This is an injection and satisfies
+\(\iota d_2=T\). The omitted coordinate is therefore identically
+zero, rather than an additional constraint. Consequently
+\[\ker d_2=\ker T,\qquad \operatorname{im}d_3=\operatorname{im}T,\]
+and, for every \(j\ge2\),
+\[H_j(C)=\ker T/\operatorname{im}T.\]
+The displayed projective resolution computes the derived tensor
+for the finite complex \(D\). If its homology is bounded, this
+repeated vector space must be zero. This proves the lemma,
+including the degree-two endpoint.
+\end{proof}
+
+\begin{lemma}[A stable returning syzygy on a two-term complex]
+\label{lemma-cp2-a-stable-syzygy-two-term-amplitude}
+Let \(A\) be a finite-dimensional rational algebra and \(V\) a
+finite-dimensional left \(A\) module. Suppose that, for some
+\(d\ge1\) and \(r\ge1\), there is an exact sequence
+\[0\longrightarrow V^{\oplus r}\oplus P
+ \longrightarrow P_{d-1}\longrightarrow\cdots
+ \longrightarrow P_0\longrightarrow V\longrightarrow0,\]
+where \(P\) and all \(P_i\) are projective left \(A\) modules.
+Let \(D\) be a finite-dimensional right \(A\) complex in degrees
+zero and one. If \(D\otimes_A^{\mathbf L}V\) has bounded
+homology, then
+\[H_j(D\otimes_A^{\mathbf L}V)=0\qquad(j\ge2).\]
+\end{lemma}
+
+
+\begin{proof}
+Put \(K_0=V\), let \(K_i\) be the successive kernels in the
+displayed exact sequence, and identify
+\(K_d=V^{\oplus r}\oplus P\). For each \(0\le i<d\) there
+is a short exact sequence
+\[0\longrightarrow K_{i+1}\longrightarrow P_i
+                  \longrightarrow K_i\longrightarrow0.\]
+Since \(P_i\) is projective, \(D\otimes_A^{\mathbf L}P_i\)
+is represented by the ordinary two-term complex
+\(D\otimes_A P_i\). Its homology vanishes in degrees at
+least two. The derived-tensor long exact sequence therefore
+gives, for every \(j\ge2\),
+\[H_{j+1}(D\otimes_A^{\mathbf L}K_i)
+       \cong H_j(D\otimes_A^{\mathbf L}K_{i+1}).\]
+Iterating, with all intermediate indices still at least two,
+and then using the projectivity of \(P\), gives
+\[H_{j+d}(D\otimes_A^{\mathbf L}V)
+   \cong H_j(D\otimes_A^{\mathbf L}K_d)
+   \cong H_j(D\otimes_A^{\mathbf L}V)^{\oplus r}
+                 \qquad(j\ge2).\]
+If one group on the right were nonzero, repeated use of this
+isomorphism would produce nonzero groups in arbitrarily high
+degrees. Boundedness excludes this, proving the result.
+The hypothesis returns to \(V\) itself up to projective summands;
+no assertion about arbitrary periodic but different syzygies is
+being used.
+\end{proof}
+
+\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 2}
+\label{section-les-derivateurs-categories-localizers-as-6}
+
+\begin{lemma}[Two-dimensional coefficients for a bounded two-term complex]
+\label{lemma-cp2-a-two-dimensional-two-term-coefficients}
+Let \(A\) be a nonzero unital rational algebra of dimension at most two,
+let \(V\) be any finite-dimensional left \(A\)-module, and let \(D\) be a
+complex of finite-dimensional right \(A\)-modules in degrees zero and one.
+If \(D\otimes_A^{\mathbf L}V\) has bounded homology, then
+\[H_j(D\otimes_A^{\mathbf L}V)=0\qquad(j\ge2).\]
+\end{lemma}
+
+
+\begin{proof}
+If \(A\) is semisimple, \(V\) is projective and the conclusion is immediate.
+Otherwise \(\dim A=2\). Choosing a basis \(1,a\) shows that \(A\) is
+\(\mathbb Q[t]/(f)\) for a monic quadratic \(f\).
+In characteristic zero a square-free \(f\) gives a product of fields,
+so the nonsemisimple case has \(f=(t-c)^2\), with \(c\in\mathbb Q\).
+Consequently \(A=\mathbb Q[\epsilon]/(\epsilon^2)\).
+
+The square-zero linear operator \(\epsilon\) on \(V\) has Jordan blocks
+of sizes one and two. A size-two block is the regular module \(A\),
+and a size-one block is \(k=A/(\epsilon)\). Thus
+\[V\cong A^{\oplus a}\oplus k^{\oplus b}.\]
+The regular summands contribute only degrees zero and one.
+If \(b>0\), boundedness of the whole derived tensor implies boundedness
+of \(D\otimes_A^{\mathbf L}k\), because this is a direct summand.
+Lemma~[CP2:A-local-two-term-derived-amplitude] applies to the
+character with nilpotent kernel \((\epsilon)\) and kills its homology
+in every degree at least two. This proves the result for any \(V\),
+without a one-dimensional coefficient hypothesis.
+\end{proof}
+
+\begin{lemma}[Two-dimensional coefficients over a local algebra of dimension at most three]
+\label{lemma-cp2-a-local-three-small-coefficient-complex}
+Let \(A\) be a rational algebra of dimension at most three with a unital
+character \(\chi:A\to\mathbb Q\) whose kernel \(J\) is nilpotent.
+Let \(V\) be a left \(A\)-module of dimension at most two, and let \(D\)
+be a complex of finite-dimensional right \(A\)-modules in degrees
+zero and one. If \(D\otimes_A^{\mathbf L}V\) has bounded homology,
+then its homology vanishes in every degree at least two.
+\end{lemma}
+
+
+\begin{proof}
+The algebra is local with residue module \(k={}_\chi\mathbb Q\).
+The cases \(V=0\) and \(V\) projective are immediate.
+If \(JV=0\), then \(V\) is a nonempty direct sum of copies of \(k\),
+so boundedness gives boundedness of \(D\otimes_A^{\mathbf L}k\).
+Otherwise \(\dim V=2\), the radical \(JV\) has dimension one,
+and \(V/JV\) has dimension one. Nakayama's lemma supplies
+a generator of \(V\) and hence an exact sequence
+\[0\longrightarrow U\longrightarrow A\longrightarrow V
+ \longrightarrow0.\]
+Since \(V\) is not projective, \(\dim A\) cannot be two in this case:
+the surjection would be an isomorphism. Therefore \(\dim A=3\)
+and \(\dim U=1\). Every one-dimensional module over this local
+algebra is its residue module, so \(U\cong k\).
+Tensoring the sequence with \(D\) gives
+\[H_j(D\otimes_A^{\mathbf L}V)
+   \cong H_{j-1}(D\otimes_A^{\mathbf L}k)
+ \qquad(j\ge3),\]
+because \(D\otimes_A^{\mathbf L}A\simeq D\) is two-term.
+Thus boundedness again implies boundedness of the tensor with \(k\).
+
+In both remaining cases, take the minimal bounded-below free
+resolution \(P\to D\) constructed in the proof of
+Lemma~[CP2:A-local-two-term-derived-amplitude].
+All its differential entries lie in \(J\), so \(P\otimes_A k\)
+has zero differentials. That lemma gives
+\(H_j(D\otimes_A^{\mathbf L}k)=0\) for \(j\ge2\).
+It follows that \(P_j\otimes_A k=0\), hence \(P_j=0\), for
+\(j\ge2\). Consequently \(D\) itself has a free resolution
+in degrees zero and one. Tensoring this resolution with
+the original \(V\) proves the assertion. This last step is
+needed at degree two; the displayed dimension shift alone
+would only settle degrees at least three.
+\end{proof}
+
+\begin{lemma}[A semisimple syzygy detects a bounded two-term complex]
+\label{lemma-cp2-a-local-semisimple-syzygy-two-term}
+Let \(A\) be a finite-dimensional rational algebra with a unital character
+\(\chi:A\to\mathbb Q\) whose kernel \(J\) is nilpotent, and put
+\(k={}_\chi\mathbb Q\).
+Let \(V\) be a finite-dimensional left \(A\)-module. Suppose either \(V\) is
+projective, or there is an exact sequence
+\[0\longrightarrow k^{\oplus s}\longrightarrow P_{d-1}
+ \longrightarrow\cdots\longrightarrow P_0\longrightarrow V
+ \longrightarrow0,
+ \qquad s\ge1,\quad d\ge1,\]
+in which every \(P_i\) is finitely generated projective. The conclusion
+also holds when \(V\) itself is semisimple.
+If \(D\) is a complex of finite-dimensional right \(A\)-modules in degrees
+zero and one, and \(D\otimes_A^{\mathbf L}V\) has bounded homology, then
+\[H_j(D\otimes_A^{\mathbf L}V)=0\qquad(j\ge2).\]
+\end{lemma}
+
+
+\begin{proof}
+The projective case and \(V=0\) are immediate. In the semisimple case,
+\(V=k^{\oplus s}\) for some \(s\ge1\), and boundedness already implies
+boundedness of \(D\otimes_A^{\mathbf L}k\).
+In the displayed exact-sequence case, tensor each short syzygy sequence
+with \(D\). For a projective coefficient \(P_i\), the tensor is represented
+by an ordinary complex in degrees zero and one. Its homology therefore
+vanishes above degree one. The resulting long exact sequences give
+\[H_j(D\otimes_A^{\mathbf L}V)
+ \cong H_{j-d}(D\otimes_A^{\mathbf L}k)^{\oplus s}
+ \qquad(j\ge d+2).\]
+Thus \(D\otimes_A^{\mathbf L}k\) has bounded homology in this case too.
+
+For completeness, the minimal-complex argument gives more than a
+dimension shift. Take a bounded-below finite-rank minimal free
+resolution \(P\to D\). Its differential matrices lie in \(J\).
+Consequently \(P\otimes_A k\) has zero differentials, and boundedness
+implies that \(P\) has a highest nonzero term. If its degree were
+\(t\ge2\), then \(H_t(P)=H_t(D)=0\), so the top differential would be
+injective. Choose a nonzero \(x\in A\) with \(Jx=0\), using the last
+nonzero radical power (or \(x=1\) when \(J=0\)). Multiplying a free basis
+vector of \(P_t\) on the right by \(x\) gives a nonzero vector killed by
+that differential, a contradiction. Hence \(P_j=0\) for every \(j\ge2\).
+Tensoring this same two-term free resolution with \(V\) proves the
+assertion, including the degree-two endpoint.
+This is the minimal-resolution construction of
+Lemma~[CP2:A-local-two-term-derived-amplitude].
+\end{proof}
+
+\begin{lemma}[Arbitrary coefficients for a local square-zero radical]
+\label{lemma-cp2-a-local-square-zero-two-term}
+Under the algebra hypotheses of the preceding lemma, suppose \(J^2=0\).
+For every finite-dimensional left \(A\)-module \(V\) and every two-term
+right complex \(D\), boundedness of \(D\otimes_A^{\mathbf L}V\) forces
+its homology to vanish in degrees at least two.
+\end{lemma}
+
+
+\begin{proof}
+Take a minimal projective cover \(A^{\oplus t}\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  V\).
+Its kernel \(U\) lies in \(J^{\oplus t}\), so \(JU=0\).
+If \(U=0\), then \(V\) is projective. Otherwise \(U\) is a nonzero
+direct sum of copies of the residue module \(k\), and the preceding
+lemma applies with \(d=1\).
+\end{proof}
+
+\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 3}
+\label{section-les-derivateurs-categories-localizers-as-7}
+
+\begin{lemma}[A bounded local two-term complex]
+\label{lemma-cp2-a-local-two-term-derived-amplitude}
+Let \(A\) be a finite-dimensional rational algebra with a unital character
+\(\chi:A\to\mathbb Q\) whose kernel \(J\) is nilpotent. Put
+\(k={}_\chi\mathbb Q\). If \(D\) is a complex of finite-dimensional right
+\(A\)-modules concentrated in degrees zero and one, and
+\(D\otimes_A^{\mathbf L}k\) has bounded homology, then
+\[H_j(D\otimes_A^{\mathbf L}k)=0\qquad(j\ge2).\]
+\end{lemma}
+
+
+\begin{proof}
+The nilpotence of \(J\) implies that every element outside \(J\) is a unit:
+write it as a nonzero scalar times \(1+z\) and invert \(1+z\) by its finite
+geometric series. Hence \(A\) is local, with radical \(J\) and residue field
+\(\mathbb Q\). A bounded-below free resolution of the finite complex \(D\)
+can be chosen with finite free rank in each degree. Cancel a pair of
+adjacent rank-one free summands whenever a differential matrix has a
+unit entry, using elementary changes of free bases. Starting in the
+lowest degree and proceeding upwards gives a minimal free resolution
+\(P\to D\): each differential matrix has entries in \(J\).
+There are only finitely many cancellations involving each fixed degree.
+
+The complex \(P\otimes_A k\) has zero differentials. Boundedness of its
+homology therefore says that \(P_j\otimes_A k=0\) in all sufficiently
+large degrees. Since each \(P_j\) is finite free, \(P_j=0\) there.
+Suppose its highest nonzero degree is \(t\ge2\). Then \(H_t(P)=H_t(D)=0\),
+so \(d_t\) is injective. Choose a nonzero \(x\in A\) annihilated on the
+left by \(J\): if \(J\ne0\), take \(x\) in its last nonzero power, and if
+\(J=0\), take \(x=1\). For a free basis element \(e_i\) of \(P_t\), write
+\[d_t(e_i)=\sum_j e_j a_{ji},\qquad a_{ji}\in J.\]
+Right-module linearity gives
+\(d_t(e_i x)=\sum_j e_j a_{ji}x=0\), while \(e_i x\ne0\).
+This contradicts injectivity. Thus \(P\) is concentrated in degrees at
+most one, proving the claim. No self-injectivity assumption on \(A\) is
+used.
+\end{proof}
+
+\section{Named}
+\label{section-named-8}
+
+\begin{lemma}[An actual bar comparison with a right-annihilated kernel]
+\label{lemma-cp2-a-right-annihilated-algebra-kernel-low-bar-comparison}
+Let \(\pi:R\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  R'\) be an onto map of
+augmented unital rational algebras, preserving the augmentations.
+Put \(D=\ker\pi\), and suppose some \(k\in R\) satisfies
+\[Dk=0,\qquad \epsilon(k)=1.\]
+Let \(F\) be a nonnegative complex of right \(R'\)-modules.
+The actual coefficient-bar comparison induces an isomorphism
+\[H_1(F\otimes_R^{\mathbf L}\mathbb Q)
+      \xrightarrow{\ \cong\ }
+ H_1(F\otimes_{R'}^{\mathbf L}\mathbb Q).\]
+It is natural in \(F\) and in the displayed algebra map.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{A projective original row coefficient with arbitrary columns.}
+
+\begin{lemma}[An actual bar comparison with a right-annihilated kernel]
+Let \(\pi:R\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  R'\) be an onto map of
+augmented unital rational algebras, preserving the augmentations.
+Put \(D=\ker\pi\), and suppose some \(k\in R\) satisfies
+\[
+                              Dk=0,\qquad \epsilon(k)=1.
+\]
+Let \(F\) be a nonnegative complex of right \(R'\)-modules.
+The actual coefficient-bar comparison induces an isomorphism
+\[
+ H_1(F\otimes_R^{\mathbf L}\mathbb Q)
+      \xrightarrow{\ \cong\ }
+ H_1(F\otimes_{R'}^{\mathbf L}\mathbb Q).
+\]
+It is natural in \(F\) and in the displayed algebra map.
+\end{lemma}
+
+Use the unnormalized two-sided bar over \(\mathbb Q\).
+The total degree \(n\) is the direct sum of
+\(F_i\otimes_{\mathbb Q}R^{\otimes p}\), for \(i+p=n\);
+the left coefficient is the augmentation module \(\mathbb Q\).
+The map to the bar for \(R'\) is degreewise onto.
+Let \(L\) be its total kernel.
+Then
+\[L_0=0,\qquad L_1=F_0\otimes_{\mathbb Q}D.\]
+There is no negative coefficient degree.
+For \(l\in F_0\) and \(d\in D\), the chain
+\(l\otimes d\) is a cycle, since \(Fd=0\) and
+\(\epsilon(d)=0\).
+The degree-two chain \(l\otimes d\otimes k\) belongs
+to the kernel and has boundary
+\[ld\otimes k-l\otimes dk+l\otimes d\,\epsilon(k)
+                                     =l\otimes d.\]
+Its coefficient differential is zero because \(l\) has
+degree zero.
+Thus every degree-one kernel chain is a boundary.
+We have \(H_0(L)=H_1(L)=0\).
+The exact sequence of the degreewise onto bar map
+gives the asserted isomorphism.
+All maps in this argument are the actual coefficient
+and algebra bar maps; no replacement by an abstract
+isomorphism of homology groups is made.~\ensuremath{\square}
+
+\par\noindent\textit{Corollary (The actual source-quotient comparison on second homology).} 
+Let \(\pi:M\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  M'\) be an onto homomorphism
+of finite monoids and let \(N\) be finite.
+Let \(S\ne\emptyset\) be a finite \(N\)--\(M\) biset
+whose right action factors through \(M'\).
+Suppose the kernel \(D\) of \(\mathbb QM\to\mathbb QM'\)
+satisfies \(Dk=0\) for some \(k\in M\).
+Then the actual collage functor
+\[
+             \mathcal C(M,N,S)\longrightarrow\mathcal C(M',N,S)
+\]
+is an isomorphism on rational second homology.
+No connectedness, opposite-acyclicity or higher-homology
+comparison is asserted or required.
+\par 
+
+The augmentation of the monoid basis element \(k\) is one.
+Use the actual relative leaf coefficient
+\[F=\ker\bigl(C_*(B(N,S);\mathbb Q)\longrightarrow C_*(BN;\mathbb Q)\bigr).\]
+It is nonnegative and its full right action factors
+through \(M'\), since that action retains every original
+\(N\)-arrow label.
+Apply the preceding bar lemma.
+The natural degree-two comparison
+[CP2:A-finite-corners-relative-leaf-low-comparison]
+identifies its two first-homology groups with the second
+homology groups of the actual collages, and identifies
+their map with the stated functor.
+This proves the assertion for arbitrary finite \(N\).~\ensuremath{\square}
+
+\begin{lemma}[Principal core orbits and a projective row coefficient]
+Let \(M\) be a finite monoid with proper trivial minimal
+band \(K\) of shape \(r\times c\), where \(r,c\ge2\).
+Put \(R=\mathbb QM\), \(I=\mathbb QK\), \(A=R/I\),
+choose a minimal idempotent \(e\), and put
+\(V=\ker(Re\to\mathbb Q)\).
+Suppose \(V\) is projective as a left \(A\)-module.
+Let \(S\ne\emptyset\) be any finite \(R_3\)--\(M\) biset.
+If every individual minimal right-core orbit has
+exactly \(c\) states, then
+\[
+                            H_4(B\mathcal C(M,R_3,S);\mathbb Q)=0.
+\]
+No boundedness or connectedness hypothesis is needed.
+\end{lemma}
+
+Every individual core orbit is an equivariant quotient
+of the original \(c\)-element principal act \(eM\).
+Its stated cardinality makes it a principal act.
+All such orbits are disjoint or equal.
+The original ideal has the literal bimodule description
+\[I=Re\otimes_{\mathbb Q}eR,\]
+with both factors principal projective.
+The module \(V\) has dimension \(r-1\) and is
+annihilated by \(I\).
+
+Let \(U=P_0S=P_1S\) be the common left fixed set.
+The actual reduced \(R_3\)-leaf complex is
+\[F=(E\longrightarrow U_0),\qquad
+ E=\mathbb Q(S/U),\quad U_0=\ker(\mathbb QU\to\mathbb Q),
+ \qquad [s]\longmapsto P_1s-P_0s ,
+ \qquad(\text{1})\]
+in degrees one and zero.
+The pointed-state identification is \([s]\mapsto s-P_0s\),
+so this model and its augmentation are equivariant for
+every original right actor.
+It follows either from the original right-zero projective
+augmentation resolution or from the actual equivariant graph.
+
+The ideal multiplication \(Fe\otimes_{\mathbb Q}eR\to F\)
+is injective in both degrees.
+In degree one, each outside principal core orbit
+contributes its \(c\) distinct state basis vectors,
+with disjoint supports for different orbits.
+In degree zero, suppose \(h\) core orbits lie in \(U\).
+Here \(h\ge1\) because \(UK\ne\emptyset\).
+Choose one reference orbit and the column of \(e\).
+The \(h-1\) differences of selected-column points
+from that reference form a basis of \(U_0e\).
+Their products with the \(c\) original columns have
+independent nonreference state coefficients.
+This proves injectivity, including \(h=1\).
+
+Consequently the original ideal resolution gives the
+actual two-term quotient
+\[C_A=F\otimes_R^{\mathbf L}A\simeq F/FI .
+ \qquad(\text{2})\]
+The original left augmentation sequence
+\(0\to V\to Re\to\mathbb Q\to0\) and the same ideal
+resolution give
+\(A\otimes_R^{\mathbf L}\mathbb Q=V[1]\).
+The actual ideal triangle is therefore
+\[Fe\longrightarrow F\otimes_R^{\mathbf L}\mathbb Q
+       \longrightarrow(C_A\otimes_A^{\mathbf L}V)[1]
+       \longrightarrow Fe[1].\]
+Both \(Fe\) and \(C_A\) have degrees zero and one.
+Since \(V\) is projective on the left, its tensor
+functor is exact, so \(H_2(C_A\otimes_A^{\mathbf L}V)=0\).
+The actual cofiber with contractible \(BR_3\) now gives,
+including the degree-four endpoint,
+\[H_4(B\mathcal C)=H_3(F\otimes_R^{\mathbf L}\mathbb Q)
+                      =H_2(C_A\otimes_A^{\mathbf L}V)=0.\]
+Only this actual target calculation is being used.~\ensuremath{\square}
+
+\begin{theorem}[A projective original row coefficient forces zero second products]
+Let \(M\) be a finite monoid whose proper original minimal
+ideal \(K\) is a trivial rectangular band with \(r,c\ge2\).
+Put
+\[
+ R=\mathbb QM,\qquad I=\mathbb QK,\qquad A=R/I,
+ \qquad V=\ker(Re\longrightarrow\mathbb Q)
+\]
+for a minimal idempotent \(e\in K\).
+Suppose the actual original left row-augmentation module
+\(V\) is projective over \(A\).
+Then for every nonempty finite \(R_3\)--\(M\) biset \(S\),
+all products of two rational degree-two cohomology classes
+of \(\mathcal C(M,R_3,S)\) vanish.
+There is no bound on the orders or state count, and no
+hypothesis on the second Betti number, source detection,
+leaf connectedness or bounded higher homology.
+\end{theorem}
+
+Write \(\mathcal C=\mathcal C(M,R_3,S)\), and work over
+\(\mathbb Q\).
+It suffices to prove that every \(a\in H^2(B\mathcal C;\mathbb Q)\)
+has zero square: applying this also to \(a+b\) gives
+\(2ab=0\).
+
+If \(a\) restricts to zero on \(BM\), it restricts to
+zero on both original corners, since \(BR_3\) is contractible.
+The actual relative-cup kernel lemma
+[CP2:A-two-corner-relative-cup-square-detector]
+then gives \(a^2=0\).
+We may therefore assume that its restriction to \(BM\)
+is nonzero.
+This excludes every globally right-fixed state:
+such a state gives an actual terminal-object subcollage
+\(\mathcal C(M,1,\{s\})\to\mathcal C\) retaining \(M\),
+which would make every positive source restriction zero.
+
+Choose original band coordinates
+\[K=\{e_{ij}:0\le i<r,\ 0\le j<c\},\qquad
+ e_{ij}e_{hl}=e_{il},\qquad e=e_{00}.\]
+The principal right ideal \(eM\) consists of the \(c\)
+original column elements \(e_{0j}\), and the principal
+left ideal \(Me\) consists of the \(r\) original rows.
+Put
+\[W=\ker(eR\longrightarrow\mathbb Q).\]
+Both \(WI=0\) and \(IV=0\), so \(W,V\) are actual
+right and left \(A\)-modules.
+Every individual right-core orbit \(O\) is an equivariant
+quotient of \(eM\).
+Name its column values \(o_j\), allowing repetitions.
+Every minimal right actor is constant on \(O\), with
+value \(o_j\) for column \(j\).
+Every full actor \(m\) acts on those labels through the
+same original column map \(\alpha_m\), defined by
+\(e_{0j}m=e_{0,\alpha_m(j)}\).
+
+\textit{The actual original source class and ordinary-act maps.}
+
+The two original principal augmentation sequences give
+the natural identification
+\[H_2(BM;\mathbb Q)=W\otimes_A V.
+ \qquad(\text{3})\]
+Indeed the right sequence
+\(0\to W\to eR\to\mathbb Q\to0\), with \(eR\) projective,
+first identifies this group with
+\(\operatorname{Tor}_1^R(W,\mathbb Q)\).
+The left sequence
+\(0\to V\to Re\to\mathbb Q\to0\), with \(Re\) projective
+and \(We=0\), identifies the latter with \(W\otimes_A V\).
+
+For an individual core orbit \(O\), put
+\(U_O=\ker(\mathbb QO\to\mathbb Q)\).
+This module too is annihilated by \(I\).
+Its actual ordinary-act collage
+\(X(M,O)=\mathcal C(M,1,O)\) has
+\[H_2(X(M,O);\mathbb Q)=U_O\otimes_A V.
+ \qquad(\text{4})\]
+This follows from its reduced coefficient \(U_O\) in
+degree zero and the same left augmentation sequence.
+
+Under (3)--(4), the actual corner map from \(BM\) to
+\(X(M,O)\) is
+\[W\otimes_A V\longrightarrow U_O\otimes_A V,\qquad
+ (e_{0j}-e_{0k})\otimes v\longmapsto(o_j-o_k)\otimes v.
+ \qquad(\text{5})\]
+To verify the map, use evaluation \(eR\to\mathbb QO\)
+in the commutative diagram of the two right augmentation
+sequences ending in the identity of \(\mathbb Q\).
+Naturality of their connecting maps gives (5).
+Thus (5) is an actual map of the relevant cofibers,
+not an identification chosen only by dimension.
+There is also an actual functor \(X(M,O)\to\mathcal C\)
+retaining \(M\) and including \(O\).
+It exists even when \(O\) is not invariant under the
+opposite action, because its domain opposite is the identity.
+
+Let
+\[\ell:W\otimes_A V\longrightarrow\mathbb Q
+ \qquad(\text{6})\]
+be evaluation against the original restriction of \(a\)
+to \(BM\).
+It is nonzero.
+If \(o_j=o_k\) in any core orbit, (5) and this actual
+subcollage show that
+\[\ell((e_{0j}-e_{0k})\otimes v)=0
+                                           \quad(v\in V).
+ \qquad(\text{7})\]
+
+\textit{The original-column partition determined by the class.}
+
+For each original column define a functional
+\[f_j\in V^*,\qquad
+ f_j(v)=\ell((e_{0j}-e_{00})\otimes v).\]
+Let \(j\sim k\) precisely when \(f_j=f_k\), and let
+\(J'\) be the set of these column classes.
+There are \(c'=|J'|\ge2\) classes, because otherwise
+all the \(f_j\) would be zero and (6) would vanish.
+Equation (7) says that the column partition of every
+individual core orbit refines this partition.
+
+The partition is preserved by every full original
+column actor.
+Indeed balancedness of (6) gives, for every \(m\in M\),
+\[\begin{split}
+ (f_{\alpha_m(j)}-f_{\alpha_m(k)})(v)
+ &=\ell(((e_{0j}-e_{0k})m)\otimes v)\\
+ &=\ell((e_{0j}-e_{0k})\otimes mv).
+ \end{split}                                                   \qquad(\text{8})\]
+If \(f_j=f_k\), the last expression is zero for every \(v\).
+This proves the required invariance under all original
+outside actors as well as the minimal band.
+
+There is therefore a literal monoid quotient
+\[\pi:M\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  M'
+ \qquad(\text{9})\]
+that retains every element outside \(K\) and identifies
+\(e_{ij}\) with \(e_{ik}\) exactly when \(j\sim k\).
+Left multiplication changes only the row of a band
+element; right multiplication preserves the partition
+by (8).
+Thus this is a congruence on the original monoid.
+Its minimal ideal is the trivial \(r\times c'\) band,
+and its contracted algebra is canonically the same \(A\).
+The original row module \(V\) is unchanged, with the
+same full original row actors.
+
+\textit{The actual state quotient and descent of the selected class.}
+
+In each individual core orbit, identify column values
+with the same class in \(J'\).
+Do not identify different orbits, and leave noncore
+states distinct.
+This is well defined because of (7).
+Call the resulting state quotient \(q:S\to S'\).
+
+Every full right actor preserves this relation by (8).
+Each of the left projections maps a core orbit onto
+an inside core orbit and retains its original column
+labels, by equivariance.
+It therefore preserves this relation too.
+Consequently \(q\) is an actual biset quotient retaining
+both original corners.
+
+Write \(U=P_0S=P_1S\).
+Since \(U\) is right invariant, a core orbit lies wholly
+inside it or wholly outside it.
+Thus no equivalence class crosses \(U\), and the fixed
+set of the quotient is \(U'=q(U)\).
+All right-core orbits of \(S'\) have exactly \(c'\) states.
+For any original row \(i\), the states \(se_{ij}\)
+range through one core orbit with the original column
+labels.
+Hence their quotient values depend only on \([j]\in J'\).
+The entire right action on \(S'\) factors through (9).
+We obtain actual functors
+\[\mathcal C(M,R_3,S)
+      \xrightarrow{\mathcal Q}\mathcal C(M,R_3,S')
+      \xrightarrow{\mathcal P}\mathcal C(M',R_3,S').
+ \qquad(\text{10})\]
+
+We first show that the selected class \(a\) descends
+along \(\mathcal Q\).
+Use the actual reduced leaf complexes (1) for \(S,S'\).
+Their degreewise onto map has kernel \(L\), in degrees
+one and zero.
+In degree one it is generated by differences of
+identified states in outside core orbits.
+In degree zero it is generated by the corresponding
+differences in inside core orbits.
+Every minimal right actor kills these differences.
+Thus \(L\) is a complex of right \(A\)-modules.
+
+The original ideal resolution gives
+\(A\otimes_R^{\mathbf L}\mathbb Q=V[1]\).
+Derived associativity, and then projectivity of \(V\),
+give
+\[L\otimes_R^{\mathbf L}\mathbb Q
+     \simeq(L\otimes_A^{\mathbf L}V)[1]
+     \simeq(L\otimes_A V)[1].
+ \qquad(\text{11})\]
+Tensoring \(0\to L\to F\to F'\to0\) and using the
+actual contractible-\(BR_3\) cofiber gives the exact sequence
+\[H_0(L\otimes_A V)\longrightarrow H_2(B\mathcal C)
+       \xrightarrow{H_2(\mathcal Q)}
+                H_2(B\mathcal C(M,R_3,S'))\longrightarrow0.
+ \qquad(\text{12})\]
+The last zero uses nonnegativity in (11).
+
+Every class in the first term of (12) is generated by
+elements \((o_j-o_k)\otimes v\), for an inside core orbit
+\(O\subset U\), with \(j\sim k\).
+The actual ordinary-act inclusion \(X(M,O)\to\mathcal C\)
+has reduced coefficient map \(U_O[0]\to F\) equal to
+the literal inclusion into \(U_0\).
+The two left projections fix that orbit.
+Naturality of (11) therefore identifies the image of
+this generator under (12) with the image of the class
+in (4) represented by the same tensor.
+By (5), it is the image of
+\((e_{0j}-e_{0k})\otimes v\) from the original source.
+Its pairing with \(a\) is
+\[(f_j-f_k)(v)=0.\]
+Thus \(a\) annihilates the entire kernel of the onto
+map \(H_2(\mathcal Q)\).
+Over \(\mathbb Q\), exact duality and the universal
+coefficient identification give a class
+\[a'\in H^2(B\mathcal C(M,R_3,S');\mathbb Q),
+                         \qquad \mathcal Q^*a'=a .
+ \qquad(\text{13})\]
+This proves descent of the selected class.
+No isomorphism on all second homology is asserted
+for this state quotient.
+
+\textit{The source quotient and the principal-core target.}
+
+The kernel \(D\) of \(\mathbb QM\to\mathbb QM'\) is
+spanned by the original differences \(e_{ij}-e_{ik}\)
+with \(j\sim k\).
+Right multiplication by every original minimal band
+element kills each such difference.
+Thus \(De=0\), with \(\epsilon(e)=1\).
+The actual source-quotient comparison
+[CP2:A-right-annihilated-source-kernel-collage-H2]
+applies to the second map in (10).
+It is an isomorphism on second homology and hence on
+second cohomology.
+Consequently \(a'\) is the pullback of a class \(a''\)
+on \(\mathcal C(M',R_3,S')\).
+
+The target has original minimal band \(r\times c'\).
+All its individual right-core orbits have exactly
+\(c'\) states and are therefore principal acts.
+Its contracted algebra and original left row module
+are the unchanged \(A,V\).
+The principal-core lemma proves directly that
+\[H_4(B\mathcal C(M',R_3,S');\mathbb Q)=0.\]
+No boundedness hypothesis has been transferred to this target.
+Its fourth cohomology is zero.
+Cup naturality along the two actual functors in (10)
+therefore gives \(a^2=0\).
+This proves the square assertion for every class,
+and polarization proves the theorem.~\ensuremath{\square}
+
+\par\noindent\textit{Corollary (Semisimple contractions and pure original bands).} 
+Let \(M\) have a proper original trivial rectangular
+minimal band with at least two rows and columns.
+If \(\mathbb QM/\mathbb QK_M\) is semisimple, then
+every finite nonempty \(R_3\)--\(M\) biset has zero
+products of rational degree-two classes.
+In particular this holds for every pure trivial
+rectangular band with an identity adjoined, with no
+bound on its row count, column count or state count.
+None of these collages has projective-plane homotopy type.
+\par 
+
+Over a semisimple algebra the actual left row module
+is projective, so the theorem applies.
+For a pure band with identity the contracted algebra
+is \(\mathbb Q\).
+A projective plane has a rational second class with
+nonzero square, which the theorem excludes.
+An empty connecting set is disconnected and gives no
+projective-plane exception.~\ensuremath{\square}
+
+\textit{Scope.}
+
+The theorem uses the actual projectivity of the original
+left row-augmentation module over the original contracted
+algebra. It does not require that algebra to be semisimple;
+semisimplicity is a sufficient corollary.
+The source column partition is determined by one selected
+cohomology class and is proved invariant under every
+original actor. The actual state quotient is onto on
+second homology and the selected class descends; no general
+second-homology isomorphism is claimed for that map.
+The subsequent source quotient is an actual second-homology
+isomorphism by the explicit degree-one bar contraction.
+The final fourth-homology calculation is unconditional.
+No nonprojective triangular row coefficient or general
+local row coefficient is included, and the whole
+\((7,3,9)\) budget is not closed here.
+The earlier pure two-by-three source remains a separate
+unchanged proof. No finite census, physical inventory or
+unrestricted lower bound is changed.
+\end{proof}
+
+\begin{lemma}[The finite Euler identity for a two-term dual-number complex]
+\label{lemma-cp2-a-dual-two-term-minimal-tail-euler}
+Let \(A=\mathbb Q[\epsilon]/(\epsilon^2)\), and let
+\(C\) be a finite-dimensional right \(A\)-complex
+in degrees zero and one.
+Put
+\[\beta_i=\dim H_i(C\otimes_A^{\mathbf L}\mathbb Q).\]
+There is a nonnegative integer \(\tau\) such that
+\[\beta_i=\tau\quad(i\ge2),\qquad
+ \tau\le\beta_1,\qquad
+ \chi(C)=2\beta_0-2\beta_1+\tau.
+ \qquad(\text{1})\]
+No boundedness of the derived residue tensor is assumed.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{A low-degree obstruction for the nilpotent six-element source.}
+
+\begin{lemma}[The finite Euler identity for a two-term dual-number complex]
+Let \(A=\mathbb Q[\epsilon]/(\epsilon^2)\), and let
+\(C\) be a finite-dimensional right \(A\)-complex
+in degrees zero and one.
+Put
+\[
+        \beta_i=\dim H_i(C\otimes_A^{\mathbf L}\mathbb Q).
+\]
+There is a nonnegative integer \(\tau\) such that
+\[
+ \beta_i=\tau\quad(i\ge2),\qquad
+ \tau\le\beta_1,\qquad
+ \chi(C)=2\beta_0-2\beta_1+\tau.
+ \qquad(\text{1})
+\]
+No boundedness of the derived residue tensor is assumed.
+\end{lemma}
+
+Choose a connective minimal free representative \(P\)
+of \(C\), with finite free terms.
+Write \(P_i=A^{\beta_i}\).
+Minimality means \(d_i=\epsilon B_i\) for a rational
+matrix \(B_i\); reduction modulo \(\epsilon\) kills
+every differential, proving the indicated rank formula
+for \(\beta_i\).
+
+For \(i\ge2\), the homology of \(P\) is zero.
+Minimality and \(\epsilon^2=0\) give
+\[P_i\epsilon\subseteq\ker d_i
+                  =\operatorname{im}d_{i+1}\subseteq P_i\epsilon.\]
+Thus \(B_i\) is injective and \(B_{i+1}\) is onto.
+For \(i\ge3\), \(B_i\) is both injective and onto.
+Consequently all free ranks from degree two onward
+are the same \(\tau\), and injectivity of \(B_2\)
+gives \(\tau\le\beta_1\).
+
+Put \(a=\operatorname{rank}B_1\).
+The first two homology dimensions are
+\[\dim H_0(C)=2\beta_0-a,\qquad
+ \dim H_1(C)=2\beta_1-a-\tau.\]
+The first equality is the cokernel dimension of \(d_1\);
+the second subtracts the rank of \(d_2\) from the
+kernel dimension of \(d_1\).
+Their difference is (1).
+Only these finite-dimensional groups were used;
+there is no infinite alternating sum.~\ensuremath{\square}
+
+\begin{lemma}[The actual nilpotent-opposite quotient in low degrees]
+Let
+\[
+ N_{\rm nil}=\{1,b,p_0,p_1\},\qquad
+ np_i=p_i,\quad p_i b=p_0,\quad b^2=p_0,
+\]
+and let \(S\ne\emptyset\) be any finite
+\(N_{\rm nil}\)--\(M\) biset with \(M\) finite.
+Put \(U=p_0S=p_1S\) and \(Y=bS\setminus U\).
+Identify each \(y\in Y\) with \(p_0y\), making
+no other identifications, and call the quotient \(S'\).
+Then \(S'\) is an actual \(R_3\)--\(M\) biset,
+where \(N_{\rm nil}\to R_3\) sends \(b\) to \(p_0\).
+The resulting collage functor
+\[
+ \mathcal C(M,N_{\rm nil},S)
+                   \longrightarrow\mathcal C(M,R_3,S')
+ \qquad(\text{2})
+\]
+is an isomorphism on rational \(H_1,H_2\) and is
+onto on rational \(H_3\).
+It retains the original source, and \(|S'|\le|S|\).
+No higher comparison or boundedness transfer is asserted.
+\end{lemma}
+
+The common fixed set \(U\) and the image \(bS\)
+are right \(M\)-invariant.
+For \(y\in Y\), the state \(ym\) either lies in
+\(Y\), or lies in \(U\) and equals \(p_0(ym)\).
+Since \(p_0(ym)=(p_0y)m\), the equivalence relation
+is right invariant.
+
+For \(y=bs\in Y\), the original equations give
+\[p_iy=p_0y,\qquad by=p_0y .\]
+Every left actor fixes \(p_0y\).
+This proves the left congruence as well.
+The fixed states in \(U\) remain distinct, and every
+other state outside \(Y\) remains a singleton class.
+Moreover \(q(bs)=q(p_0s)\) for the quotient map \(q\):
+if \(bs\in U\), fixedness gives \(bs=b^2s=p_0s\);
+otherwise this is exactly the imposed relation.
+Thus the entire left action factors through the
+displayed original monoid quotient.
+
+We identify the actual chain comparison.
+Put \(T=\mathbb QN_{\rm nil}\), \(e=p_0\),
+\(f=1-p_0\), \(w=p_1-p_0\), and \(u=b-p_0\).
+The principal right ideals have bases
+\[eT=(p_0,p_1),\qquad fT=(f,u).\]
+Here \(u^2=0\), and the original right augmentation
+has the exact projective resolution
+\[\cdots\longrightarrow fT\xrightarrow{f\mapsto u} fT
+ \xrightarrow{f\mapsto u} fT
+ \xrightarrow{f\mapsto w}eT\longrightarrow\mathbb Q\longrightarrow0.
+ \qquad(\text{3})\]
+The kernel of every displayed map from \(fT\) is
+the line \(\mathbb Qu\), which is the image of
+the preceding map.
+This verifies exactness over the entire original monoid.
+
+After tensoring the actual state module, identify
+\(f\mathbb QS\) with \(E=\mathbb Q(S/U)\) by
+\([s]\mapsto s-p_0s\).
+The original reduced leaf has the model
+\[F_0=\ker(\mathbb QU\to\mathbb Q),\quad F_j=E\ (j\ge1),
+ \qquad d_1=p_1-p_0,\quad d_j=\bar b\ (j\ge2).
+ \qquad(\text{4})\]
+The map \(\bar b\) is the actual pointed transformation:
+it sends \([s]\) to \([bs]\) if \(bs\notin U\),
+and to zero otherwise.
+Its image is exactly \(\mathbb QY\).
+Every state in \(Y\) has equal left endpoints.
+
+The right-zero augmentation resolution is the
+length-one truncation with \(b\) removed.
+The actual monoid quotient gives a semilinear chain
+comparison that is the algebra quotient in degrees
+zero and one and zero in higher degrees.
+Indeed \(u\) maps to zero and \(w\) maps to the
+right-zero augmentation generator.
+Comparison with the original bars identifies it
+with the actual quotient functor.
+With the state quotient, (4) therefore maps onto
+the actual reduced \(R_3\)-leaf complex
+\[F'=[\,E/\mathbb QY\longrightarrow
+                                      \ker(\mathbb QU\to\mathbb Q)\,].\]
+All these maps commute with the full original
+right \(M\)-action.
+
+The kernel complex \(L\) has \(L_0=0\),
+\(L_1=\mathbb QY\), and \(L_j=E\) for \(j\ge2\).
+Its differential \(L_2\to L_1\) is onto.
+Consequently \(H_0(L)=H_1(L)=0\).
+A connective derived tensor with the source trivial
+module preserves this lower homology vanishing.
+The actual short exact coefficient sequence thus
+makes
+\[F\otimes_{\mathbb QM}^{\mathbf L}\mathbb Q
+       \longrightarrow F'\otimes_{\mathbb QM}^{\mathbf L}\mathbb Q\]
+an isomorphism on \(H_0,H_1\) and onto on \(H_2\).
+
+Both original opposite corners are rationally acyclic,
+by their actual right-zero minimal elements.
+The natural reduced-leaf collage cofiber identifies
+these groups with reduced collage homology one
+degree higher.
+This proves precisely the assertions about (2).~\ensuremath{\square}
+
+\begin{theorem}[Low-degree cup obstruction for the nilpotent source]
+Let the entire original source be
+\[
+ \begin{gathered}
+ M_{\rm nil}=\{1,a\}\sqcup\{k_{ri}:r,i=0,1\},\\
+ k_{ri}k_{hj}=k_{rj},\qquad
+ a^2=k_{00},\quad a k_{ri}=k_{0i},\quad k_{ri}a=k_{r0}.
+ \end{gathered}                                                \qquad(\text{5})
+\]
+Let \(S\) be a nonempty \(R_3\)--\(M_{\rm nil}\) biset
+with \(|S|\le9\).
+Suppose its actual collage satisfies
+\[
+ b_1=b_3=0,\qquad b_2=1,
+\]
+and has nonzero rational second-cohomology restriction
+to the original \(BM_{\rm nil}\).
+Then all products of two rational degree-two classes
+on that collage vanish.
+No boundedness of its higher homology is assumed.
+\end{theorem}
+
+Put \(\mathcal D=\mathcal C(M_{\rm nil},R_3,S)\).
+All groups and coefficients below are rational.
+Since \(b_2=1\), a nonzero product in degree four
+would be the nonzero square of a degree-two generator.
+Suppose such a square exists.
+The given source restriction is then nonzero for
+this generator.
+
+A globally right-fixed state gives an actual
+terminal-object ordinary subcollage retaining the
+entire original source.
+It would make that restriction zero.
+Every individual minimal right-core orbit is a
+quotient of the binary original principal act and
+therefore is binary and principal.
+The orbits are individually invariant and disjoint
+or equal.
+
+Write \(K=\{k_{ri}\}\), \(R=\mathbb QM_{\rm nil}\),
+\(I=\mathbb QK\), \(A=R/I=\mathbb Q[\epsilon]/(\epsilon^2)\),
+and choose \(p=k_{00}\).
+The original row-augmentation line is the residue
+\(V=\mathbb Q\) of \(A\).
+Let \(U=P_0S=P_1S\).
+Write \(h\ge1\) for the number of individual core
+orbits inside \(U\), \(q\ge0\) for the number outside,
+and \(t=|U\setminus SK|\).
+With \(s=|S|\) and \(n=|S\setminus(U\cup SK)|\),
+\[n=s-2(h+q)-t,\qquad n,t\ge0.
+ \qquad(\text{6})\]
+
+\textit{The actual coefficient maps and their low endpoint.}
+
+The reduced original \(R_3\)-leaf has the model
+\[F=[\,E\longrightarrow U_0\,],\quad
+ E=\mathbb Q(S/U),\quad U_0=\ker(\mathbb QU\to\mathbb Q),
+ \qquad d[s]=P_1s-P_0s.
+ \qquad(\text{7})\]
+Its pointed coefficient is identified with the
+augmentation-resolution coefficient by
+\([s]\mapsto s-P_0s\), equivariantly for the entire
+original right action.
+
+The binary-principal-core ideal injection
+\ref{lemma-cp2-a-binary-principal-core-submodule-ideal-injection}
+applies to both actual terms in (7).
+It gives
+\[C=F\otimes_R^{\mathbf L}A\simeq F/FI,\qquad
+                       \dim C_1=n,\quad\dim C_0=t+1.
+ \qquad(\text{8})\]
+In degree zero the ideal image has basis the
+same-column differences between the \(h\) inside
+orbits and one reference inside orbit.
+In degree one it has the two state vectors from
+each outside core orbit.
+This also proves the term dimensions in (8).
+
+Put
+\[G=F\otimes_R^{\mathbf L}\mathbb Q,\qquad
+                  T_C=C\otimes_A^{\mathbf L}V.\]
+The original principal augmentation and ideal give
+the natural triangle
+\[Fp\longrightarrow G\longrightarrow
+                                  T_C[1]\longrightarrow Fp[1].
+ \qquad(\text{9})\]
+The original \(BR_3\) is contractible.
+The actual collage cofiber therefore gives
+\[H_0(G)=0,\qquad H_1(G)=\mathbb Q,\qquad H_2(G)=0,
+ \qquad H_3(G)=H_4(B\mathcal D).
+ \qquad(\text{10})\]
+Only the stated low homology of \(\mathcal D\)
+has been used.
+
+Let \(\rho\) be the rank of the actual differential
+in \(Fp\).
+Its degree-one and degree-zero dimensions are \(q,h-1\).
+Hence
+\[\dim H_1(Fp)=q-\rho,\qquad
+                 \dim H_0(Fp)=h-1-\rho.
+ \qquad(\text{11})\]
+We next identify the image of its first group,
+rather than assume a favorable rank.
+
+Let \(H=H_1(F)\) and \(J=H_0(F)\), the original
+leaf cycle and reduced component modules.
+The actual component functor has the low sequence
+\[\operatorname{Tor}_2^R(J,\mathbb Q)\longrightarrow H_M
+ \longrightarrow H_2(B\mathcal D)
+ \longrightarrow\operatorname{Tor}_1^R(J,\mathbb Q)
+ \longrightarrow0.
+ \qquad(\text{12})\]
+The last map is the actual second-homology map to
+the ordinary-act collage on the component set.
+Its source monoid still has order six.
+If the target were nonzero, \(b_2=1\) would make
+this surjection an isomorphism on \(H_2\).
+The unconditional ordinary-act product theorem and
+cup naturality would then kill the assumed square.
+Thus that target is zero, and \(H_M\to H_1(G)\)
+is onto.
+
+Multiplication by \(p\) acts as the identity on
+coinvariants.
+Every class of \(H_M\) consequently has a representative
+in \(Hp=H_1(Fp)\).
+The map from this group to \(G\) in (9) is the
+same cycle map as in (12): a selected-column cycle
+is represented in coefficient degree one and bar
+degree zero in both constructions.
+Therefore the actual map
+\[H_1(Fp)\longrightarrow H_1(G)\]
+is onto.
+In particular \(q\ge1\).
+
+Write \(\beta_i=\dim H_i(T_C)\).
+The low exact sequence of (9), using (10),(11)
+and this surjectivity, gives
+\[\beta_0=h-1-\rho,\qquad
+                    \beta_1=q-\rho-1.
+ \qquad(\text{13})\]
+The degree-three endpoint of (9) also gives
+\[H_4(B\mathcal D)\cong H_2(T_C),
+ \qquad(\text{14})\]
+since both neighboring homology groups of \(Fp\)
+vanish.
+No higher boundedness is needed for either endpoint.
+
+\textit{The finite dual-number identity forces a single count.}
+
+Apply the first lemma to the actual two-term \(C\)
+in (8).
+Let \(\tau=\beta_2\).
+Its conclusions and (13) give
+\[\begin{split}
+ \tau&=\chi(C)-2\beta_0+2\beta_1\\
+     &=(t+1-n)-2(h-1-\rho)+2(q-\rho-1)\\
+     &=2t+4q+1-s,\qquad
+                         0\le\tau\le q-\rho-1 .
+ \end{split}                                                   \qquad(\text{15})\]
+The assumed nonzero square and (14) force \(\tau>0\).
+
+The original state count now leaves one possibility.
+For \(q=1\), the upper bound in (15) is at most zero.
+For \(q\ge3\), (6), \(h\ge1\) and \(s\le9\)
+allow only \(q=3\); then
+\(\tau=2t+13-s\ge4>2\ge q-\rho-1\).
+For \(q=2\), the positive integer \(\tau\) is at
+most one, so \(\rho=0\), \(\tau=1\), and
+\(s=8+2t\).
+Since \(s\le9\), this gives
+\[s=8,\quad t=0,\quad q=2,\quad
+                           \rho=0,\quad h=1\ \hbox{or}\ 2.
+ \qquad(\text{16})\]
+These are finite integer consequences of (6),(15).
+
+If \(h=2\), all eight states belong to the four
+binary core orbits.
+Rank \(\rho=0\) says that the two projections on
+each outside orbit land in the same inside orbit:
+different inside chosen-column points would give
+a nonzero differential in \(Fp\).
+Thus the graph of core-orbit labels has two fixed
+vertices and two loop edges, and is disconnected.
+Every original right actor preserves each individual
+core orbit, so it cannot join those two label components.
+The actual bridge is disconnected.
+The original Mayer--Vietoris sequence, with connected
+corners, then makes \(H_1(B\mathcal D)\ne0\), contrary
+to the hypothesis.
+
+Hence \(h=1\).
+Name the sole inside orbit \(W=\{u_0,u_1\}\),
+the two outside orbits \(B=\{b_0,b_1\}\) and
+\(D=\{d_0,d_1\}\), and the two noncore states \(x,y\).
+The fixed set is precisely \(U=W\).
+Both projections send every core state of column
+\(i\) to \(u_i\).
+
+\textit{A zero actual boundary already gives an ordinary-cone comparison.}
+
+In this layout the degree-zero ideal image is zero,
+so the contracted differential equals the actual
+difference of the two left endpoints.
+If it were zero, \(P_0=P_1\) on all states.
+The map \(s\mapsto P_0s\), with \(R_3\) sent to
+the identity monoid and the original source retained,
+would give an actual collage functor
+\[\mathcal D\longrightarrow X(M_{\rm nil},W).
+ \qquad(\text{17})\]
+It is right equivariant by commutation, and is
+left invariant because the two state projections agree.
+
+The right module \(\mathbb QW\) is the original
+principal projective \(pR\).
+Its action bar has no positive homology, so the
+ordinary cofiber makes
+\[H_2(BM_{\rm nil})\longrightarrow H_2(X(M_{\rm nil},W))\]
+an isomorphism.
+The original two principal augmentation sequences
+give \(H_2(BM_{\rm nil})=\mathbb Q\), since both
+augmentation lines are the same residue of \(A\).
+The detected source map to \(H_2(B\mathcal D)=\mathbb Q\)
+is therefore also an isomorphism.
+Its factorization through (17) makes (17) an actual
+\(H_2\)-isomorphism.
+The ordinary-act product theorem then contradicts
+the nonzero square.
+Thus the differential \(C_1\to C_0\) is onto.
+
+\textit{The two actual pointed states.}
+
+The pointed module \(C_1=\mathbb Q\{x,y\}\) has
+dimension two over the dual numbers.
+It is either two residue summands or the regular
+module.
+
+In the residue case, the original actor \(a\)
+acts as zero on that pointed module.
+Since \(U\) consists entirely of core states, the
+full state transformation of \(a\) is core-valued.
+For every state \(s\), its orbit is determined by
+\[(sa)k_{ri}=s k_{0i}.\]
+Its column is zero, because
+\(P_0(sa)=(P_0s)a=u_0\).
+Thus the actual transformation of \(a\) equals that
+of \(k_{00}\) on every state.
+
+The state action therefore factors through the
+literal original quotient
+\[M_{\rm nil}\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  P_5,\qquad a\mapsto k_{00}.\]
+Its algebra kernel is \(\mathbb Q(a-k_{00})\),
+killed on the right by every original minimal actor.
+The accepted actual source-kernel comparison
+[CP2:A-right-annihilated-source-kernel-collage-H2]
+makes the resulting collage functor an \(H_2\)-isomorphism.
+The actual pure-\(P_5\), \(R_3\) target has zero
+degree-two products by the unconditional original
+projective-row theorem.
+Cup naturality gives a contradiction.
+
+In the regular case, the pointed transformation
+induced by \(a\) has rank one and square zero.
+On two actual states, after relabeling, it is
+\[xa=y,\qquad ya\in SK.
+ \qquad(\text{18})\]
+Indeed a nonzero partial transformation of two
+points with square zero has exactly one nonzero
+image and cannot fix it.
+The differential is \(A\)-linear and \(a\) kills
+its one-dimensional target.
+Consequently \(dy=0\); its surjectivity gives
+\(dx\ne0\).
+There is exactly one active leaf edge, \(x\),
+joining the two vertices in \(U\).
+
+The two original row colors of \(y\) agree.
+For both rows and every column,
+\[yk_{ri}=(xa)k_{ri}=xk_{0i}.
+ \qquad(\text{19})\]
+Write their common core orbit as \(O\in\{W,B,D\}\).
+Commutation with the left maps also gives
+\(P_0y=P_1y=u_0\), since \(y=xa\).
+The state \(ya\) belongs to the same orbit \(O\)
+and has column zero, again by \(P_0(ya)=u_0\).
+
+The actual reduced leaf is connected and its cycle
+space has the basis
+\[b_0,b_1,d_0,d_1,y .\]
+The active edge \(x\) does not occur in a cycle,
+since it is the sole edge with nonzero boundary.
+On this cycle space, the original minimal actors
+identify the two columns of \(B\), identify the
+two columns of \(D\), and identify \(y\) with zero
+if \(O=W\), with the \(B\)-loop class if \(O=B\),
+or with the \(D\)-loop class if \(O=D\).
+Equation (19) shows that its two rows impose the
+same latter relation.
+The extra actor \(a\) imposes no further relation:
+it sends both core columns to column zero in their
+own orbit and sends \(y\) to that same \(O\)-value.
+These are every original actor of (5).
+Hence the actual coinvariants of the leaf's first
+homology have dimension exactly two, freely generated
+by the two outside-orbit loop classes.
+
+Since this leaf is connected, its reduced complex
+is its cycle module in degree one.
+The actual cofiber consequently identifies its
+first-homology coinvariants with \(H_2(B\mathcal D)\).
+This contradicts \(b_2=1\).
+Both two-state module cases are impossible, proving
+the theorem.~\ensuremath{\square}
+
+\begin{theorem}[The complete \(6,4,9\) arrow budget]
+Let \(\mathcal C=\mathcal C(M,N,S)\) be a finite
+two-object collage with original orders
+\[
+                         |M|=6,\qquad |N|=4,\qquad |S|=9.
+\]
+Then \(B\mathcal C\) does not have the homotopy type
+of \(\mathbb{CP}^2\).
+The same assertion holds after reversing every arrow.
+No source-detector, local-group, faithful-action,
+or leaf-connectedness assumption is imposed.
+\end{theorem}
+
+Suppose such a projective-plane model exists.
+The accepted original-pair reduction
+[CP2:A-original-six-by-four-only-dual-dual-remainder]
+forces precisely the entire original \(M_{\rm nil}\)
+in (5) and the entire original \(N_{\rm nil}\) in
+the low-comparison lemma.
+That reduction also proves that the original \(BM\)
+detects the degree-two class: the opposite is
+rationally acyclic, and the actual relative-cup
+detector forces the nonzero-square class to be
+detected on a corner.
+No transformation image is substituted in this step.
+
+Apply the actual quotient (2).
+Its state set has at most nine states and is nonempty.
+The proved homology comparison makes its target
+satisfy \(b_1=b_3=0\) and \(b_2=1\).
+The source corner is unchanged.
+Its second-cohomology pullback is an isomorphism,
+so the class pulling back to the original generator
+has nonzero restriction to the original \(BM_{\rm nil}\).
+It also has nonzero square: a zero target square
+would pull back to zero.
+
+The preceding theorem applies to exactly this
+actual \(M_{\rm nil},R_3\) target and these low groups.
+It makes that square zero, a contradiction.
+No bounded higher homology of the target or of
+the original bridge has been used.
+
+Reversing nerve simplices preserves the classifying
+space and its corner restriction maps.
+This gives the reversed orientation as well.~\ensuremath{\square}
+
+\textit{Scope.}
+
+The new local identity is a finite calculation on
+the first two homology groups of a minimal free
+representative; it does not assume a bounded
+derived residue tensor.
+The actual nilpotent-opposite comparison controls
+only the indicated first three homology degrees.
+Its target is treated by the separate low-degree
+cup theorem, which is explicitly independent of
+higher boundedness.
+
+Together with the previously adopted original-pair
+reduction, this source closes the whole original
+nineteen-arrow \(6,4,9\) profile and its reverse.
+The intermediate right-zero target is never assigned
+projective-plane homotopy type merely from its
+second-homology comparison.
+No finite action census, multiplication-table search,
+physical inventory or unrestricted global lower
+bound is changed.
+\end{proof}
+
+\begin{lemma}[A character on a radical cycle detects upper degree]
+\label{lemma-cp2-a-square-zero-radical-cycle-character-upper-degree}
+Let \(A\) be a finite-dimensional rational algebra with
+radical \(J\), with \(J^2=0\) and
+\(A/J\cong\mathbb Q^m\).
+Choose orthogonal primitive idempotents \(e_1,\ldots,e_m\)
+lifting its vertices, and draw
+\(\dim_{\mathbb Q}e_vJe_w\) arrows from \(v\) to \(w\).
+Let \(T_t\) be the one-dimensional left character at a
+vertex \(t\) lying on a directed cycle, including a loop.
+
+Let \(C\) be a bounded complex of finite-dimensional
+right \(A\)-modules, with \(H_i(C)=0\) for \(i>h\).
+If \(C\otimes_A^{\mathbf L}T_t\) has bounded homology,
+then
+\[H_i(C\otimes_A^{\mathbf L}T_t)=0
+                                               \qquad(i>h).\]
+The conclusion concerns this selected character only.
+There is no bound on the dimension of \(A\) or the
+length of the directed cycle.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{A radical cycle and the remaining four-dimensional row algebras.}
+
+\begin{lemma}[A character on a radical cycle detects upper degree]
+Let \(A\) be a finite-dimensional rational algebra with
+radical \(J\), with \(J^2=0\) and
+\(A/J\cong\mathbb Q^m\).
+Choose orthogonal primitive idempotents \(e_1,\ldots,e_m\)
+lifting its vertices, and draw
+\(\dim_{\mathbb Q}e_vJe_w\) arrows from \(v\) to \(w\).
+Let \(T_t\) be the one-dimensional left character at a
+vertex \(t\) lying on a directed cycle, including a loop.
+
+Let \(C\) be a bounded complex of finite-dimensional
+right \(A\)-modules, with \(H_i(C)=0\) for \(i>h\).
+If \(C\otimes_A^{\mathbf L}T_t\) has bounded homology,
+then
+\[
+                      H_i(C\otimes_A^{\mathbf L}T_t)=0
+                                               \qquad(i>h).
+\]
+The conclusion concerns this selected character only.
+There is no bound on the dimension of \(A\) or the
+length of the directed cycle.
+\end{lemma}
+
+Choose a bounded-below minimal projective representative
+\(P\) for \(C\), with finite-dimensional terms.
+It can be obtained from a finite-type projective
+resolution by cancelling contractible unit blocks.
+Minimality means
+\[d_i(P_i)\subseteq P_{i-1}J.\]
+Write its indecomposable decomposition as
+\[P_i=\bigoplus_v(e_vA)^{\beta_{i,v}}.\]
+Tensoring with \(T_t\) kills every differential and
+every summand except the \(t\)-summands.
+Thus
+\[H_i(C\otimes_A^{\mathbf L}T_t)
+                                      \cong\mathbb Q^{\beta_{i,t}}.
+ \qquad(\text{1})\]
+The boundedness hypothesis gives \(\beta_{i,t}=0\)
+for all sufficiently large \(i\).
+
+For \(i>h\), exactness at \(P_i\) and \(J^2=0\) imply
+\[P_iJ=\ker d_i=\operatorname{im}d_{i+1}.
+ \qquad(\text{2})\]
+Indeed \(d_i(P_iJ)\subseteq P_{i-1}J^2=0\), and
+minimality puts the image of \(d_{i+1}\) in \(P_iJ\).
+The map \(d_{i+1}\) therefore induces a surjection
+from the semisimple top of \(P_{i+1}\) onto \(P_iJ\).
+If \(a_{vw}=\dim e_vJe_w\), its vertex multiplicities give
+\[\beta_{i+1,w}\ge\sum_v\beta_{i,v}a_{vw}
+                                                  \qquad(i>h).
+ \qquad(\text{3})\]
+
+Choose a directed cycle
+\(t=v_0\to v_1\to\cdots\to v_\ell=t\).
+Each of its arrow multiplicities is at least one.
+If \(\beta_{i,t}>0\) for any \(i>h\), repeated use of
+(3) gives
+\[\beta_{i+n\ell,t}\ge\beta_{i,t}>0
+                                                   \qquad(n\ge1).\]
+This contradicts the eventual zero multiplicities from
+(1).
+Consequently every \(\beta_{i,t}\) with \(i>h\) is zero.
+Equation (1) proves the lemma.~\ensuremath{\square}
+
+\begin{theorem}[A cyclic row character for an original two-by-two band]
+Let \(M\) be a finite monoid with proper original
+minimal ideal a trivial \(2\times2\) band \(K\).
+Put \(R=\mathbb QM\), \(I=\mathbb QK\), \(A=R/I\).
+Suppose \(A\) is split basic with radical square zero,
+and the original left row-augmentation character
+\(V=\ker(Re\to\mathbb Q)\) lies on a directed radical
+cycle as in the lemma.
+
+Let \(S\ne\emptyset\) be any finite \(R_3\)--\(M\) biset
+with no globally right-fixed state.
+If its actual collage has rational homology vanishing
+in all sufficiently large degrees, then
+\[
+                            H_4(B\mathcal C;\mathbb Q)=0.
+\]
+In particular no such source and opposite give a
+projective-plane collage detected on \(BM\), with any
+finite state count.
+\end{theorem}
+
+Use the original two-column comparison established in
+[CP2:A-right-zero-two-column-projective-or-local-factor-H4].
+Its construction of the contracted complex and original
+ideal triangle does not require either algebra alternative
+in that theorem.
+We recall those actual maps to make this distinction explicit.
+
+The original principal right act has two elements.
+Every individual minimal right-core orbit is its quotient
+and cannot be a singleton, by the absence of globally
+right-fixed states.
+Thus every such orbit is a binary principal act.
+For the common fixed set \(U=P_0S=P_1S\), the actual
+reduced leaf complex is
+\[F=(\mathbb Q(S/U)\longrightarrow
+                              \ker(\mathbb QU\to\mathbb Q))\]
+in degrees one and zero, with differential \(P_1-P_0\).
+Multiplication identifies \(I=Re\otimes_{\mathbb Q}eR\).
+
+The termwise ideal map \(Fe\otimes eR\to F\) is injective.
+In degree one it gives the distinct two-column states
+of each outside core orbit.
+In degree zero, choose one inside core orbit as reference;
+differences of selected-column states from this reference,
+multiplied by the two columns, are independent differences
+in their disjoint column supports.
+There is an inside orbit because \(U\) and \(UK\)
+are nonempty.
+Consequently
+\[C_A=F\otimes_R^{\mathbf L}A\simeq F/FI
+ \qquad(\text{4})\]
+is an actual finite-dimensional right \(A\)-complex
+in degrees zero and one.
+
+The original row augmentation gives
+\(A\otimes_R^{\mathbf L}\mathbb Q=V[1]\).
+The ideal triangle is
+\[Fe\longrightarrow F\otimes_R^{\mathbf L}\mathbb Q
+       \longrightarrow(C_A\otimes_A^{\mathbf L}V)[1]
+       \longrightarrow Fe[1].
+ \qquad(\text{5})\]
+Both terms of \(Fe\) still have degrees zero and one.
+Since \(BR_3\) is contractible, the actual collage
+cofiber gives, including its degree-four endpoint,
+\[H_n(B\mathcal C;\mathbb Q)
+          \cong H_{n-2}(C_A\otimes_A^{\mathbf L}V)
+                                      \qquad(n\ge4).
+ \qquad(\text{6})\]
+Original boundedness therefore makes this specific
+character tensor bounded.
+Apply the preceding lemma to (4), with \(h=1\).
+It makes the right side of (6) zero at \(n=4\).
+
+For the final assertion, source detection excludes a
+globally right-fixed state through the actual one-state
+terminal-object subcollage retaining \(M\).
+An empty state set is disconnected.
+A projective plane has bounded homology and nonzero
+fourth homology, contradicting the proved statement.~\ensuremath{\square}
+
+\begin{lemma}[The possible four-dimensional algebras with surviving second tensor degree]
+Let \(A\) be a four-dimensional unital rational algebra,
+and let \(V\) be a one-dimensional unital left module.
+Suppose there is a bounded finite-dimensional right
+\(A\)-complex \(C\) such that
+\[
+ H_i(C)=0\ (i>1),\qquad
+ C\otimes_A^{\mathbf L}V\text{ is bounded},\qquad
+ H_2(C\otimes_A^{\mathbf L}V)\ne0.
+ \qquad(\text{7})
+\]
+Then, up to isomorphism respecting the selected character,
+exactly one of the following necessary possibilities remains:
+\[
+ \begin{array}{c|l}
+ A&\text{position of the selected left character}\\ \hline
+ T_2(\mathbb Q)\times\mathbb Q&
+ \text{the nonprojective left vertex of the triangular factor};\\
+ \mathbb Q\{e,f,v,w\}&
+ f,\quad v,w\in eAf,\quad(\operatorname{rad}A)^2=0;\\
+ \mathbb Q\{e,f,s,v\}&
+ f,\quad s\in eAe,\ v\in eAf,\quad(\operatorname{rad}A)^2=0 .
+ \end{array}
+\]
+In the last two rows \(e,f\) are complementary orthogonal
+idempotents, and the two displayed radical elements
+form a basis of the radical.
+No occurrence or nonvanishing assertion is made for
+these remaining possibilities.
+\end{lemma}
+
+Write \(J=\operatorname{rad}A\) and \(S_A=A/J\).
+The character of \(V\) kills \(J\).
+If \(V\) is projective, exact tensor contradicts (7).
+If its character is supported on a local central direct
+factor, the residue field of that factor is \(\mathbb Q\):
+its residue division algebra embeds unitally into
+\(\mathbb Q\).
+Projecting \(C\) to that central factor and applying
+the accepted local upper-degree lemma with \(h=1\)
+again contradicts (7).
+These two alternatives are therefore excluded.
+
+We now give the remaining radical classification explicitly.
+If \(J=0\), every module is projective.
+If \(\dim S_A=1\), the character identifies \(S_A\)
+with \(\mathbb Q\), and \(A\) is local.
+Both cases have already been excluded.
+
+Suppose \(\dim S_A=2\).
+The rational character excludes a quadratic field,
+so \(S_A=\mathbb Qe\oplus\mathbb Qf\), and \(\dim J=2\).
+If \(J^2\ne0\), it has dimension one and \(J^3=0\).
+The one-dimensional space \(J/J^2\) has a single
+Peirce support.
+A nonzero square requires that support to be a loop.
+Both its generator and its nonzero square therefore
+belong to the same vertex, while the other vertex is
+an isolated field factor.
+The algebra is \(\mathbb Q[t]/(t^3)\times\mathbb Q\).
+Every character is supported on a local central factor,
+already excluded.
+
+It remains in this case that \(J^2=0\).
+Choose the two radical arrows by Peirce support.
+The selected vertex cannot lie on a directed cycle,
+by the first lemma and (7).
+It cannot have no incoming arrow, because its principal
+left ideal would then be the one-dimensional character
+module and be projective.
+Thus one arrow must go from the other vertex to the
+selected vertex.
+Call these vertices \(e,f\), with \(f\) selected.
+There is exactly one further arrow.
+An arrow from \(f\) to \(e\) creates a two-cycle;
+a loop at \(f\) creates a cycle at \(f\).
+Both are excluded.
+The only possibilities are a second arrow from \(e\)
+to \(f\), or a loop at \(e\).
+These are the last two rows of the statement.
+
+Finally suppose \(\dim S_A=3\).
+Then \(\dim J=1\) and \(J^2=0\).
+A semisimple rational algebra of this dimension with
+a rational character is \(\mathbb Q^3\) or
+\(\mathbb Q\times F\), where \(F\) is a quadratic field.
+The left and right actions on the one-dimensional
+radical are rational characters.
+In the field case both therefore select the rational
+factor, giving an isolated dual-number factor and \(F\).
+Every rational character is supported on that local
+central factor, so this case is excluded.
+
+For \(S_A=\mathbb Q^3\), lift the three primitive
+idempotents.
+The single radical Peirce piece is a loop or an arrow.
+A loop gives a dual-number factor and two field factors,
+again excluded.
+An arrow gives \(T_2(\mathbb Q)\times\mathbb Q\).
+The isolated field character and the projective left
+triangular character were already excluded.
+Only the indicated nonprojective left character remains.
+
+These possibilities exhaust \(\dim A=4\), proving the lemma.~\ensuremath{\square}
+
+\par\noindent\textit{Corollary (Three algebra possibilities for the original order-eight four-band source).} 
+Let \(M\) be an original eight-element monoid with
+proper trivial \(2\times2\) minimal band \(K\), let
+\(|N|\le3\), and let \(S\) be any finite \(N\)--\(M\) biset.
+If its collage has projective-plane homotopy type, then
+the entire original opposite is \(R_3\), and its
+four-dimensional contracted algebra, with its original
+left row character, is one of the three possibilities
+in the preceding lemma.
+
+Consequently those same three selected algebra types
+are the only original source possibilities left in
+the nineteen-arrow \((8,3,8)\) budget.
+This is a necessary reduction and does not exclude
+any of those three possibilities.
+\par 
+
+The relative-cup corner detector and rational acyclicity
+of original monoids of order at most three force source
+detection.
+The accepted arbitrary-state small-opposite comparison
+then leaves the entire original \(N=R_3\).
+Source detection excludes globally right-fixed states.
+
+The original two-column ideal calculation (4)--(6)
+applies before imposing any algebra alternative.
+The actual complex \(C_A\) has degrees zero and one.
+Original projective-plane homology gives bounded
+\(C_A\otimes_A^{\mathbf L}V\), with
+\[H_2(C_A\otimes_A^{\mathbf L}V)=\mathbb Q.\]
+Since \(\dim A=8-4=4\), the preceding lemma applies.
+
+For the final statement use the separate original
+eight-state completion
+[CP2:A-order-eight-three-opposite-eight-states-only-four-band].
+It has already reduced that budget to the original
+four-element-band source and \(N=R_3\), with no detector
+or group hypothesis omitted.
+The present corollary gives the stated algebra refinement.~\ensuremath{\square}
+
+\textit{Scope.}
+
+The radical-cycle lemma controls the selected character's
+derived tensor above the original complex's upper homology.
+Its collage application uses original two-column ideal
+injections and original boundedness only.
+The four-dimensional classification and order-eight
+corollary are necessary remainders, not exclusions of
+their three selected algebra types.
+No source-action quotient is assumed to preserve higher
+homology, and no finite monoid or state enumeration is used.
+\end{proof}
+
+\begin{lemma}[A first-degree gap over a local algebra]
+\label{lemma-cp2-a-local-two-term-residue-first-gap}
+Let \(L\) be a finite-dimensional rational local algebra
+with residue field \(k=\mathbb Q\).
+Let \(C=[C_1\to C_0]\) be a finite-dimensional complex
+of right \(L\)-modules in degrees one and zero.
+If
+\[H_1(C\otimes_L^{\mathbf L}k)=0,\]
+then \(C\) is quasi-isomorphic to a projective module
+in degree zero.
+In particular \(H_2(C\otimes_L^{\mathbf L}k)=0\).
+No eventual boundedness of the residue tensor is assumed.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{A weak seven-state obstruction for the original seven-element source.}
+
+\begin{lemma}[A first-degree gap over a local algebra]
+Let \(L\) be a finite-dimensional rational local algebra
+with residue field \(k=\mathbb Q\).
+Let \(C=[C_1\to C_0]\) be a finite-dimensional complex
+of right \(L\)-modules in degrees one and zero.
+If
+\[
+                       H_1(C\otimes_L^{\mathbf L}k)=0,
+\]
+then \(C\) is quasi-isomorphic to a projective module
+in degree zero.
+In particular \(H_2(C\otimes_L^{\mathbf L}k)=0\).
+No eventual boundedness of the residue tensor is assumed.
+\end{lemma}
+
+Put \(T_i=H_i(C)\).
+The natural homology truncation triangle, after tensoring,
+gives a surjection
+\[H_1(C\otimes_L^{\mathbf L}k)
+                    \mathchar\numexpr"3000+\symAMSa*"100+"10\relax \operatorname{Tor}_1^L(T_0,k).\]
+Thus the latter group is zero.
+Take a minimal finite free cover \(L^d\to T_0\) of
+the right module \(T_0\), with kernel \(Q\).
+The induced map after residue tensor is an isomorphism,
+and the original Tor sequence therefore gives
+\(Q\otimes_L k=0\).
+Nakayama's lemma makes \(Q=0\), so \(T_0\) is free.
+
+The actual quotient \(C_0\to T_0\) now splits.
+The complex consequently splits as \(T_0[0]\) and
+a complex quasi-isomorphic to \(T_1[1]\).
+Its first residue-tensor homology is \(T_1\otimes_L k\).
+It is zero by hypothesis, and Nakayama gives \(T_1=0\).
+This proves the assertion.~\ensuremath{\square}
+
+\begin{lemma}[Semisimple transient states over the triangular seven-element source]
+Let \(M\) be an original seven-element monoid with
+proper trivial \(2\times2\) minimal band \(K\).
+Put \(R=\mathbb QM\), \(I=\mathbb QK\), and
+\(A=R/I\cong T_2(\mathbb Q)\).
+Suppose the original left row-augmentation line
+is its nonprojective left character \(\chi\).
+Let \(S\ne\emptyset\) be a finite \(R_3\)--\(M\) biset
+whose common left fixed set \(U=P_0S=P_1S\) is one
+binary right-core orbit \(W=\{u_0,u_1\}\).
+Suppose the actual right \(A\)-module
+\[
+                            L=\mathbb Q(S/SK)
+\]
+is semisimple.
+If the collage has rational second Betti number one
+and nonzero second-cohomology restriction to \(BM\),
+all products of its rational degree-two classes are zero.
+No higher homology or state-count hypothesis is imposed.
+\end{lemma}
+
+Use rational coefficients.
+Source detection excludes a globally right-fixed state,
+through the terminal-object ordinary subcollage retaining
+\(M\).
+Every individual minimal right-core orbit is therefore
+a binary principal act: it is a quotient of the
+original binary principal act, and a singleton would
+be globally fixed.
+Write \(K=\{k_{ri}:r,i=0,1\}\), with
+\(k_{ri}k_{hj}=k_{rj}\), and choose \(p=k_{00}\).
+Every core orbit has the same original column labels.
+Each \(P_j\) identifies it with \(W\) by those labels.
+
+The two original principal augmentation sequences give
+\[H_2(BM)=\ker(pR\to\mathbb Q)
+                     \otimes_A\ker(Rp\to\mathbb Q)\ne0.\]
+Both factors are character lines.
+Their characters therefore agree on every original
+actor, so the original binary column character is
+also \(\chi\).
+Let \(J_A=\operatorname{rad}A\).
+It annihilates \(L\) by semisimplicity.
+
+Name the outside elements \(M\setminus K=\{1,a,b\}\).
+Their contracted images span the noncommutative algebra
+\(A\), so \(\bar a\bar b\ne\bar b\bar a\).
+Neither original product can be the identity alone:
+in a finite monoid \(ab=1\) implies \(ba=1\).
+If both products are in \(K\), their contracted
+commutator would vanish.
+There are consequently two alternatives.
+Either one product is in \(K\) and the other is an
+outside element \(z\), with
+\[J_A=\mathbb Q\bar z,
+ \qquad(\text{1})\]
+or the two products are \(a,b\) in opposite orders,
+with
+\[J_A=\mathbb Q(\bar a-\bar b).
+ \qquad(\text{2})\]
+The latter pair is literally left-zero or right-zero;
+associativity gives \(a^2=a,b^2=b\).
+
+We record how an actual core-valued map is recognized.
+If an actor \(m\) has constant original row \(r\),
+constant original column \(i\), and sends every state
+into the core, then
+\[(sm)k_{hj}=s(mk_{hj})=sk_{rj}.\]
+This determines the core orbit of \(sm\).
+Its column is determined by
+\(P_0(sm)=(P_0s)m=u_i\).
+It follows that
+\[sm=sk_{ri}\qquad(s\in S).
+ \qquad(\text{3})\]
+Here \(P_0s\in U=W\), and all core identifications
+preserve the original columns.
+
+In (1), every character kills \(\bar z\).
+Thus \(\chi(z)=0\), so its original rows and columns
+are constant.
+Also \(Lz=0\).
+Since \(U\subseteq SK\), this means that every noncore
+state enters the core, while the core is already
+invariant.
+Equation (3) makes the full state map of \(z\)
+a minimal band map.
+
+For (2), right multiplication on the radical line
+is the nonprojective left character \(\chi\).
+Indeed for radical in \(eAf\), that character is at
+\(f\), and it is the right action on \(eAf\).
+If \(ab=a,ba=b\), this gives \(\chi(a)=\chi(b)=1\).
+Both original row and column maps are identities.
+The pointed actions on \(L\) agree because \(LJ_A=0\).
+A nonzero pointed image is the same actual noncore
+state.
+For zero pointed images, both values are core states.
+The equal row maps determine their same core orbit,
+and their equal \(P_0\) values determine the same column.
+Thus their full state maps agree.
+
+If \(ab=b,ba=a\), the same radical calculation gives
+\(\chi(a)=\chi(b)=0\).
+The original row maps are constants.
+The relation \(ab=b\) says that their composite on
+rows is the second row map, forcing their constants
+equal.
+Their column constants may be \(i,j\).
+If \(i=j\), the preceding full-state comparison again
+identifies the two maps.
+
+If \(i\ne j\), their common pointed action on \(L\)
+is an idempotent.
+Were it nonzero, an actual noncore image state \(s\)
+would be fixed by both \(a,b\).
+Then \(P_0s\in W\) would be fixed by both different
+constant column maps, a contradiction.
+The common pointed action is therefore zero.
+Both full actors are core-valued and (3) makes them
+the two minimal maps \(k_{ri},k_{rj}\).
+They need not agree; their contracted difference
+vanishes in the actual state image.
+
+Let \(\Gamma\) be the entire original right state image.
+Its minimal ideal is the image of \(K\).
+Both columns survive because their actions on \(W\)
+are distinct.
+If its two rows merge, the accepted one-row image
+theorem [CP2:A-one-row-right-image-disconnected-leaf]
+gives zero degree-two products directly.
+Its hypotheses here are exactly second Betti number
+one, source detection, source order at most nine,
+and a left-fixed state in \(U\); no connectedness
+or higher homology is required.
+
+Otherwise \(K\to K_\Gamma\) is bijective.
+All full-state calculations above kill \(J_A\) in
+\[A_\Gamma=\mathbb Q\Gamma/\mathbb QK_\Gamma,\]
+so this contracted algebra is semisimple.
+For the algebra kernel \(D\) of \(R\to\mathbb Q\Gamma\),
+every generator \(m-n\) has the same state image.
+For \(k\in K\), its products \(mk,nk\) lie in \(K\)
+and have the same image, hence are equal.
+Thus \(Dk=0\).
+The actual comparison
+[CP2:A-right-annihilated-source-kernel-collage-H2]
+makes the source-image collage functor an \(H_2\)
+isomorphism, retaining \(R_3\) and every state.
+
+The target has a proper original trivial \(2\times2\)
+band and semisimple contraction.
+The unconditional theorem
+[CP2:A-trivial-band-semisimple-contracted-right-zero-products]
+gives zero second products there.
+Pullback along the actual \(H_2\) isomorphism proves
+the required zero products on the original collage.~\ensuremath{\square}
+
+\begin{theorem}[Low homology suffices on at most seven right-zero states]
+Let \(M\) be an original monoid of order seven, and let
+\(S\) be a nonempty \(R_3\)--\(M\) biset with \(|S|\le7\).
+Suppose its actual collage \(\mathcal C\) satisfies
+\[
+ b_1(B\mathcal C;\mathbb Q)=b_3(B\mathcal C;\mathbb Q)=0,
+ \qquad b_2(B\mathcal C;\mathbb Q)=1,
+\]
+and its second cohomology restricts nontrivially to
+the original \(BM\).
+Then every product of two rational degree-two classes
+is zero.
+No projective-plane homotopy type or bounded higher
+homology is assumed.
+\end{theorem}
+
+Choose a nonzero class \(\alpha\in H^2(B\mathcal C;\mathbb Q)\).
+If its square is zero, all second products vanish
+because this cohomology space is one-dimensional.
+Suppose instead that \(\alpha^2\ne0\).
+Its restriction to \(BM\) is nonzero by the hypotheses.
+
+A globally right-fixed state is excluded by its actual
+terminal-object ordinary subcollage retaining \(M\).
+The original source satisfies \(H_2(BM)\ne0\).
+Its minimal ideal is therefore proper and has at least
+two rows and columns: a finite group is rationally
+acyclic, and local-group averaging makes the trivial
+module projective on one side for a one-row or
+one-column minimal ideal.
+The original size bound \(rc|H|\le6\) leaves precisely
+the trivial bands
+\[2\times2,\quad2\times3,\quad3\times2.\]
+The last two have contracted algebra \(\mathbb Q\).
+They are excluded by the unconditional projective-row
+product theorem
+[CP2:A-trivial-band-projective-row-right-zero-products].
+
+We may assume \(K\) is the original trivial \(2\times2\)
+band.
+Put \(R=\mathbb QM\), \(I=\mathbb QK\), \(A=R/I\),
+and choose \(p=k_{00}\).
+The algebra \(A\) has dimension three.
+Its original row augmentation \(V=\ker(Rp\to\mathbb Q)\)
+is a rational character line.
+The accepted classification
+[CP2:A-three-dimensional-contracted-character-classification]
+makes \(A\) semisimple, local with rational residue,
+the dual numbers times \(\mathbb Q\), or \(T_2(\mathbb Q)\).
+A projective \(V\) is already excluded by the same
+unconditional product theorem.
+The remaining possibilities are:
+\[\begin{array}{c|l}
+ {\rm local\ factor}&
+ V\text{ is the residue of a local central direct factor};\\
+ {\rm triangular}&
+ A=T_2(\mathbb Q),\quad V\text{ is its nonprojective left character}.
+ \end{array}                                                   \qquad(\text{4})\]
+The direct-product case in the classification is covered
+by its selected local central factor.
+No boundedness is imposed in either line of (4).
+
+\textit{The actual original coefficient and its core graph.}
+
+Every individual minimal right-core orbit is binary
+and principal, as in the preceding lemma.
+Put \(U=P_0S=P_1S\), let \(h\) count the core orbits
+inside \(U\), let \(q\) count those outside, and let
+\(t\) count noncore states in \(U\).
+Write \(s=|S|\).
+Then
+\[h\ge1,\qquad 2(h+q)\le s\le7,\qquad |U|=2h+t.\]
+The actual reduced left-leaf coefficient is
+\[F=[E\xrightarrow{P_1-P_0}U_0],\qquad
+ E=\mathbb Q(S/U),\quad U_0=\ker(\mathbb QU\to\mathbb Q),
+                                                               \qquad(\text{5})\]
+in degrees one and zero.
+The identification \([s]\mapsto s-P_0s\) retains
+the entire original right action.
+
+The original ideal is \(I=Rp\otimes_{\mathbb Q}pR\).
+The multiplication \(Fp\otimes pR\to F\) is injective
+in both degrees.
+The outside principal orbits give independent two-column
+state pairs in degree one.
+In degree zero, selected-column differences from one
+inside reference orbit give independent differences
+in each column.
+Consequently the actual derived quotient is
+\[C_A=F\otimes_R^{\mathbf L}A=F/FI,\qquad
+ \dim(C_A)_1=s-2(h+q)-t,\quad \dim(C_A)_0=t+1.
+                                                               \qquad(\text{6})\]
+Put
+\[G=F\otimes_R^{\mathbf L}\mathbb Q,\qquad
+ K_A=C_A\otimes_A^{\mathbf L}V .\]
+The original augmentation and ideal sequences give
+\[Fp\longrightarrow G\longrightarrow
+                    K_A[1]\longrightarrow Fp[1].
+                                                               \qquad(\text{7})\]
+The actual \(BR_3\) cofiber identifies positive reduced
+collage chains with \(G[1]\).
+The given low homology and nonzero square imply
+\[H_0(G)=0,\quad H_1(G)=\mathbb Q,\quad H_2(G)=0,
+                    \qquad H_2(K_A)=H_3(G)\ne0 .
+                                                               \qquad(\text{8})\]
+The last identity uses both vanishing adjacent groups
+of the two-term complex \(Fp\).
+No higher boundedness has been inferred.
+
+The complex \(Fp\) is the reduced graph complex on
+the \(h\) selected-column inside vertices and the
+\(q\) selected-column outside edges.
+Each edge joins the inside orbits reached by \(P_0,P_1\).
+If this graph has \(c\) components and first Betti
+number \(\beta\), then
+\[\dim H_0(Fp)=c-1,\qquad
+                  \beta=\dim H_1(Fp)=q-h+c\le q.
+                                                               \qquad(\text{9})\]
+
+\textit{The actual component map controls the low ideal triangle.}
+
+Let \(Z=B(R_3,S)\), let \(J=H_0(F)\) be its component
+augmentation, and put \(H=H_1(F)\).
+The actual component functor is onto on second homology:
+\[H_2(B\mathcal C)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax 
+             H_2(X(M,\pi_0Z))=\operatorname{Tor}_1^R(J,\mathbb Q).\]
+If its target were nonzero, it would be an isomorphism.
+The unconditional ordinary-act product theorem for
+source order at most nine would then kill \(\alpha^2\)
+by actual pullback.
+Thus its target is zero.
+
+The natural reduced-leaf edge sequence now makes
+\(H_M\to H_1(G)\) onto.
+The map \(H_1(Fp)\to H_M\) is onto as well.
+For every actual leaf cycle \(z\), its coinvariant
+class equals the class of \(zp\), and \(zp\) is an
+actual cycle in \(Fp\).
+The composite is precisely the map in (7):
+the selected-column cycle is included in coefficient
+degree one and source-bar degree zero.
+This identifies the map rather than merely its rank.
+Therefore
+\[H_1(Fp)\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  H_1(G)=\mathbb Q.\]
+The low exact sequence of (7), together with (8), gives
+\[\dim H_1(K_A)=\beta-1,\qquad
+                 \dim H_0(K_A)=c-1 .
+                                                               \qquad(\text{10})\]
+In particular \(\beta\ge1\) and \(q\ge1\).
+
+Since \(h+q\le3\), the possible positive pairs are
+\((1,1),(1,2),(2,1)\).
+In the last pair, a core edge joining the two inside
+orbits would have \(\beta=0\), which is impossible.
+All surviving core edges are thus loops.
+The graph has \(c=h,\beta=q\), so (10) becomes
+\[\dim H_1(K_A)=q-1,\qquad
+                 \dim H_0(K_A)=h-1 .
+                                                               \qquad(\text{11})\]
+
+\textit{A zero contracted differential gives an ordinary-cone exit.}
+
+Suppose the differential in (6) is zero.
+For \(h=1\), the degree-zero ideal image is zero,
+so every outside edge has equal actual endpoints.
+If \(h=2,q=1\), name the inside orbits
+\(\{u_0,u_1\},\{v_0,v_1\}\).
+The degree-zero ideal image is
+\[\mathbb Q\{v_0-u_0,\ v_1-u_1\}.\]
+A nonzero difference of actual vertices in this space
+must join the two different inside orbits in the same
+column.
+Every minimal right actor leaves such a difference
+nonzero, because individual core orbits are invariant.
+But every translated edge is a core loop or is
+collapsed inside \(U\), so its boundary is zero.
+Commutation of the actions rules out that difference.
+Thus a zero contracted edge also has equal actual
+endpoints in this case.
+
+The two original left transformations would therefore
+agree on every state: \(P_0=P_1=P\).
+There are actual functors
+\[\mathcal C(M,R_3,S)\longrightarrow X(M,U)
+                         \longrightarrow\mathcal C(M,R_3,S),\]
+given by \(s\mapsto Ps\) and inclusion of \(U\);
+the first collapses the opposite to the identity.
+Both retain \(M\).
+The actual map \(BM\to X(M,U)\) is nonzero in degree
+two, since its composite into the original collage is.
+The first functor is therefore nonzero on \(H_2\)
+and its cohomology pullback is onto the original
+one-dimensional \(H^2\).
+Ordinary-act products vanish there, contradicting
+\(\alpha^2\ne0\).
+We conclude that the differential in (6) is nonzero.
+This exit uses no homotopy-recognition or size theorem.
+
+\textit{The selected local central factor.}
+
+Take the first line of (4), and let \(z\) be its
+central identity, \(L=zA\), and \(k\) its residue.
+Then
+\[K_A=(C_Az)\otimes_L^{\mathbf L}k .\]
+The two-term gap lemma shows that \(H_2(K_A)\ne0\)
+requires \(H_1(K_A)\ne0\).
+Equation (11) forces \(q\ge2\), hence \(h=1,q=2\).
+It also gives \(H_0(K_A)=0\).
+
+For a connective complex,
+\(H_0(K_A)=H_0(C_Az)\otimes_L k\).
+Nakayama makes \(H_0(C_Az)=0\), so its differential
+is onto.
+The degree-zero term has dimension at least one:
+for \(h=1\) it is \(U_0z\), and it contains the original
+binary difference line.
+The latter is the character of \(V\), because the
+original row and column character tensor is nonzero.
+The degree-one term has dimension at most
+\[s-6-t\le1.\]
+Surjectivity therefore forces an isomorphism between
+one-dimensional terms, or is impossible if the domain
+is zero.
+In the former case the whole selected complex is
+acyclic, contradicting \(H_2(K_A)\ne0\).
+This excludes the local-central alternative without
+any eventual vanishing assumption.
+
+\textit{The triangular coefficient.}
+
+Take the second line of (4), write \(\chi\) for the
+selected character, \(\sigma\) for the other vertex,
+and \(P=eA\) for the two-dimensional right projective
+when the radical is in \(eAf\).
+The left \(\chi\) has projective dimension one.
+For \(T_i=H_i(C_A)\), the actual two-row homology-to-Tor
+sequence gives
+\[\begin{split}
+ H_0(K_A)&=T_0\otimes_A V,\\
+ 0\longrightarrow T_1\otimes_A V
+     &\longrightarrow H_1(K_A)
+          \longrightarrow\operatorname{Tor}_1^A(T_0,V)
+          \longrightarrow0,\\
+ H_2(K_A)&=\operatorname{Tor}_1^A(T_1,V).
+ \end{split}                                                   \qquad(\text{12})\]
+No complex is replaced by a split homology model.
+
+If \(h+q=3\), the entire degree-one term in (6)
+has dimension at most one.
+The last line of (12) and (8) make its kernel nonzero,
+forcing its differential to be zero.
+This was just excluded.
+Thus \(h=q=1\).
+Equation (11) gives \(H_0(K_A)=H_1(K_A)=0\).
+
+A right triangular module is one linear map from
+its \(e\)-space to its \(f\)-space.
+Tensor with \(V\) is that map's cokernel, and first
+Tor is its kernel.
+Equation (12) consequently gives
+\[T_0=P^a,\qquad
+                          T_1=\mathbb Q_\sigma^b\oplus P^d,
+                                     \qquad b\ge1 .
+                                                               \qquad(\text{13})\]
+These are homology modules only.
+
+We now use the actual degree-zero term.
+With one inside orbit, \(U_0I=0\).
+The ordinary-act subcollage \(X(M,U)\to\mathcal C\)
+retains the source.
+Its \(H_2\) is \(U_0\otimes_A V\), and the actual
+source map sends the original column difference to
+\((u_1-u_0)\otimes1\).
+This follows by evaluation of the principal right
+augmentation on \(u_0\), and naturality of the two
+augmentation sequences.
+Source detection makes that vector nonzero.
+A normalized functional therefore splits the actual
+binary character line:
+\[U_0=\mathbb Q_\chi\oplus D',
+                                      \qquad\dim D'=t .
+                                                               \qquad(\text{14})\]
+
+If \(t\ge2\), the degree-one term has dimension
+\(s-4-t\le1\).
+A nonzero \(T_1\), required in (13), would again force
+zero differential.
+If \(t=1\), (14) makes \(U_0\) semisimple of dimension
+two.
+Its quotient \(T_0=P^a\) must then be zero, since
+every nonzero \(P^a\) is nonsemisimple.
+The differential is onto this two-dimensional target,
+while its domain has dimension \(s-5\le2\).
+It has zero kernel, contrary to (13).
+
+Only \(t=0\) remains.
+Here \(U=W\), \(U_0=\mathbb Q_\chi\), and the nonzero
+differential is onto.
+The right \(\chi=fA\) is projective, so the actual
+pointed term splits as
+\[(C_A)_1=\mathbb Q_\chi\oplus T_1.\]
+Its kernel has dimension \(s-5\le2\).
+Since \(b\ge1\), (13) forces \(d=0\).
+Thus both the actual fixed augmentation and the actual
+pointed transient module are semisimple.
+The preceding seven-element semisimple-transient lemma
+gives zero second products, the final contradiction.
+This proves the theorem.~\ensuremath{\square}
+
+\par\noindent\textit{Corollary (The nilpotent four-element opposite is excluded for seven by eight).} 
+Let \(M\) be an original monoid of order seven, and let
+\[
+ N_{\rm nil}=\{1,b,p_0,p_1\},\qquad
+ np_i=p_i,\quad p_i b=p_0,\quad b^2=p_0 .
+\]
+For every nonempty \(N_{\rm nil}\)--\(M\) biset with
+at most eight states, the collage does not have
+projective-plane homotopy type.
+In particular this excludes the nilpotent-opposite
+slice of the original nineteen-arrow \((7,4,8)\) budget.
+\par 
+
+Suppose such a model exists.
+The original opposite is rationally acyclic: its
+trivial left module is the projective principal
+module \(\mathbb QN_{\rm nil}p_0\).
+The actual relative-cup detector therefore makes its
+second class restrict nontrivially to \(BM\).
+Write \(P_i,B\) for the actual left transformations
+of \(p_i,b\), and put
+\[U=P_0S=P_1S,\qquad Y=BS\setminus U .\]
+
+Apply the actual low-degree comparison
+[CP2:A-nil-four-opposite-to-right-zero-low-comparison].
+It identifies each \(y\in Y\) with \(P_0y\) and gives
+an actual collage functor
+\[\mathcal C(M,N_{\rm nil},S)
+                \longrightarrow\mathcal C(M,R_3,S')
+                                                               \qquad(\text{15})\]
+retaining the entire original source.
+Its maps on \(H_1,H_2\) are isomorphisms and its
+map on \(H_3\) is onto.
+The target therefore has \(b_1=b_3=0,b_2=1\).
+The original degree-two class is a pullback of a
+target class, whose restriction to \(BM\) and square
+are both nonzero by naturality.
+No target higher boundedness or homotopy type is
+being asserted.
+
+If \(Y\ne\emptyset\), at least one original state
+is removed, since every such state lies outside \(U\)
+and is identified with a state of \(U\).
+Hence \(1\le |S'|\le7\).
+The preceding weak seven-state theorem applies to
+the actual target of (15), a contradiction.
+
+It remains that \(Y=\emptyset\), so \(BS\subseteq U\).
+The actor \(B\) fixes \(U\) pointwise, because
+\(bp_i=p_i\).
+Thus \(B^2=B\) on the full state set.
+Its original relation \(B^2=P_0\) gives \(B=P_0\).
+The entire state action consequently factors through
+the original monoid quotient
+\[N_{\rm nil}\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  R_3,
+                                \qquad b\longmapsto p_0.\]
+The literal submonoid \(\{1,p_0,p_1\}\subset N_{\rm nil}\)
+is a section.
+With \(M\) and \(S\) retained, these maps give an
+actual collage retraction onto \(\mathcal C(M,R_3,S)\).
+
+For completeness, this retraction preserves the
+projective-plane homotopy type for a precise integral
+reason.
+Its idempotent self-map of the original classifying
+space retains the source \(BM\), so it is nonzero
+on rational \(H_2\).
+Its action on integral \(H_2=\mathbb Z\) is an
+idempotent integer, hence one.
+Cup naturality makes its action on integral \(H_4\)
+one as well.
+The retract is simply connected, since its fundamental
+group is a retract of the trivial group.
+The retraction induces an isomorphism on all integral
+homology and is a homotopy equivalence by the
+simply connected homology Whitehead theorem.
+This uses the actual retraction, not the rational
+comparison in (15).
+
+The retract has at most \(7+3+8=18\) arrows.
+It contradicts the established unrestricted
+eighteen-arrow obstruction.
+Both cases have been excluded.~\ensuremath{\square}
+
+\textit{Scope and parent boundary.}
+
+The main theorem is a low-homology product obstruction
+for the original seven-element source, original \(R_3\),
+and at most seven states.
+Its local first-gap argument does not require eventual
+boundedness, and its triangular argument retains the
+actual original state coefficients.
+The nilpotent-opposite corollary uses the separately
+proved uniform low-degree comparison at its exact
+finite-source, finite-state scope.
+That comparison's complete source, independent peer
+and root adoption remain an explicit parent gate for
+adopting this corollary.
+
+Only the final case with an actual monoid section
+uses the eighteen-arrow homotopy obstruction.
+The smaller rational comparison target is handled
+solely by the weak theorem.
+This source excludes neither the whole \((7,4,8)\)
+profile nor the other original four-element opposites.
+No numerical census, physical inventory, or unrestricted
+global lower bound is changed.
+\end{proof}
+
+\begin{lemma}[Bounded tensors over a radical-square-zero local algebra]
+\label{lemma-cp2-a-local-square-zero-bounded-complex-tensor}
+Let \(A=\mathbb Q\oplus J\) be a finite-dimensional algebra with
+\(0\ne J\), \(J^2=0\), and residue field \(\mathbb Q\).
+Let \(C,D\) be bounded complexes of finite-dimensional right
+and left \(A\)-modules, respectively. If
+\(C\otimes_A^{\mathbf L}D\) has bounded homology, at least one
+of \(C,D\) is perfect.
+A finite-dimensional \(A\)-module of finite projective dimension
+is free.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{A square-zero outside complement in the middle.}
+
+\begin{lemma}[Bounded tensors over a radical-square-zero local algebra]
+Let \(A=\mathbb Q\oplus J\) be a finite-dimensional algebra with
+\(0\ne J\), \(J^2=0\), and residue field \(\mathbb Q\).
+Let \(C,D\) be bounded complexes of finite-dimensional right
+and left \(A\)-modules, respectively. If
+\(C\otimes_A^{\mathbf L}D\) has bounded homology, at least one
+of \(C,D\) is perfect.
+A finite-dimensional \(A\)-module of finite projective dimension
+is free.
+\end{lemma}
+
+A shift permits the use of nonnegative minimal free resolutions,
+with finite free terms and all differential entries in \(J\).
+Suppose \(C\) is not perfect, and choose such a resolution \(P\).
+For \(n\) above its homology range, exactness gives
+\[S=\operatorname{im}(P_n\longrightarrow P_{n-1})
+      \subseteq P_{n-1}J.\]
+It is annihilated by \(J\), hence is a sum of copies of the
+residue module. It is nonzero: if an image vanished at a
+sufficiently high nonzero free term, exactness and minimality
+would make that free term equal to its radical, contrary to
+Nakayama's elementary finite-dimensional assertion.
+Nonperfection therefore supplies such an \(n\) with \(S\ne0\).
+
+Let \(P_{\le n-1}\) be the subcomplex consisting of the terms
+in degrees at most \(n-1\). It is perfect.
+The quotient \(P/P_{\le n-1}\) has its only homology in
+degree \(n\), where it is isomorphic to \(S\).
+The resulting triangle is
+\[P_{\le n-1}\longrightarrow C\longrightarrow S[n]
+       \longrightarrow P_{\le n-1}[1].\]
+The tensor of the first term with \(D\) is bounded, and by
+hypothesis so is the tensor of the second term.
+Hence \(S\otimes_A^{\mathbf L}D\) is bounded.
+Since \(S\) is a nonzero finite sum of residue modules,
+\(\mathbb Q\otimes_A^{\mathbf L}D\) is bounded.
+Tensor a minimal free left resolution of \(D\) with
+\(\mathbb Q\). All its differentials become zero, so
+bounded homology means that the resolution has only finitely
+many nonzero terms. Thus \(D\) is perfect.
+This proves the first assertion, including the dual case.
+
+For the second assertion, take a finite minimal free resolution
+of the module. If its last nonzero term \(F_d\) had \(d>0\),
+the last differential would be injective. But its image is
+in \(JF_{d-1}\), so it kills \(JF_d\), which is nonzero
+because \(J\ne0\) and \(F_d\ne0\). This contradiction forces
+\(d=0\), proving freeness.
+The same argument also shows that the residue module is not
+perfect; equivalently its first syzygy is
+\(J\cong\mathbb Q^{\dim J}\) and its minimal resolution
+never terminates.~\ensuremath{\square}
+
+\begin{theorem}[A square-zero outside complement]
+Let \(B\) have a trivial \(2\times2\) minimal band
+\(K=\{e_{ij}:i,j\in\{0,1\}\}\), and suppose
+\[
+ B=K\sqcup\{1,a_1,\ldots,a_h\},\qquad h\ge1,\qquad
+                       a_i a_j\in K\quad\hbox{for all }i,j.
+\]
+Let \(\mathcal C\) be any finite forward three-object category
+with middle corner \(B\), identity-only extreme corners, and
+arbitrary connecting sets and balanced composition.
+If \(B\mathcal C\) has bounded rational homology, then
+\[
+                         H_n(B\mathcal C;\mathbb Q)=0
+                         \qquad(n\ge4).
+\]
+In particular it cannot have projective-plane homotopy type.
+\end{theorem}
+
+Put \(R=\mathbb QB\), \(e=e_{00}\), \(f=1-e\), and
+\[u=e_{01}-e,\qquad v=e_{10}-e,\qquad w=vu.\]
+Each \(a_i\) acts on the band by a binary row map and a
+binary column map. Since \(a_i^2\in K\), their squares
+are constant. Every nonconstant binary map is a permutation,
+whose square cannot be constant. Thus both maps themselves
+are constant, with values denoted \(r_i,c_i\).
+The band actors determine
+\[a_i a_j=e_{r_i,c_j}=a_i e a_j.\]
+Consequently the elements \(t_i=f a_i f\) satisfy
+\[t_i t_j=0,\qquad u t_i=t_i v=0,\qquad
+ t_i w=w t_i=0.                                             \qquad(\text{1})\]
+Their images modulo \(\mathbb QK\), together with the image
+of \(f\), are a basis. Hence
+\[A=\mathbb Qf\oplus\bigoplus_{i=1}^h\mathbb Qt_i
+       \subseteq fRf                                      \qquad(\text{2})\]
+is an actual algebra section of \(R\to R/\mathbb QK\).
+It is the local algebra of the preceding lemma, with
+identity \(f\), radical \(J=\sum_i\mathbb Qt_i\), and
+residue character \(\chi(f)=1,\ \chi(t_i)=0\).
+The coefficient modules \(U=eRf=\mathbb Qu\) and
+\(V=fRe=\mathbb Qv\) are residue modules over \(A\).
+
+\textit{The derived quotient comparison.}
+
+Let \(I=\mathbb QK\).
+Multiplication is an isomorphism
+\[Re\otimes_{\mathbb Q}eR\longrightarrow I.\]
+Indeed its four products are exactly the four band basis
+elements. Thus \(I\) is projective as an \(R\)-bimodule.
+The exact sequence \(0\to I\to R\to A\to0\) gives, for
+right and left coefficient modules \(L,T\), a natural triangle
+\[Le\otimes_{\mathbb Q}eT
+ \longrightarrow L\otimes_R^{\mathbf L}T
+ \longrightarrow
+ (L\otimes_R^{\mathbf L}A)
+       \otimes_A^{\mathbf L}(A\otimes_R^{\mathbf L}T).
+                                                               \qquad(\text{3})\]
+The cone of the second displayed map is
+\((Le\otimes eT)[1]\). The direction is from the original
+\(R\)-coefficient bar to the derived \(A\)-coefficient model.
+
+Using the section (2), the two short bimodule resolutions
+\[\begin{split}
+ 0\to Re\otimes U&\longrightarrow Rf\longrightarrow A\to0,\\
+ 0\to V\otimes eR&\longrightarrow fR\longrightarrow A\to0
+ \end{split}                                                 \qquad(\text{4})\]
+are projective on their \(R\)-sides.
+Their multiplication maps have images with basis \(u,w\)
+or \(v,w\), respectively, so they are injective and exact.
+They represent the two derived coefficients in (3) by
+\[P_L=(Le\xrightarrow{\cdot u}Lf),\qquad
+ Q_T=(eT\xrightarrow{v\cdot}fT),                              \qquad(\text{5})\]
+in degrees \(1,0\), with their natural \(A\)-actions.
+For the trivial \(R\)-module \(\mathbb Q\), both complexes
+are precisely \(\mathbb Q_\chi[1]\).
+
+These comparisons can be chosen as fixed \(R\)-bimodule
+chain maps, and hence commute with both coefficient
+augmentations. One concrete construction uses the tensor
+product of the two resolutions (4) with the normalized
+\(A\)-bar between them. It resolves \(A\) as an
+\(R\)-bimodule. Lift \(R\to A\) from the projective
+\(R\)-bar; in degree zero send
+\(x\otimes y\) to \(xf\otimes fy\).
+The cone is a projective resolution of \(I[1]\), so the
+comparison and its cone equivalence survive arbitrary
+left and right coefficient tensors.
+This justifies (3) at the actual multibar chain level,
+rather than only as a dimension formula for Tor.
+
+\textit{Removal of the arbitrary composition in low degrees.}
+
+Write \(X,Y,Z\) for the initial short, terminal short,
+and long connecting sets of \(\mathcal C\).
+In its normalized nerve chains, the extreme vertices
+and the long arrows form the subcomplex
+\[\mathbb QZ\longrightarrow
+                \mathbb Q\{\text{source},\text{sink}\},\]
+concentrated in degrees one and zero.
+Quotient by this subcomplex.
+The quotient has the same homology in every degree at
+least three. In it the composition face into \(Z\)
+vanishes, so the remaining strict-object-change total
+complex has the three columns
+\[\begin{array}{c|c}
+ 0&\operatorname{Bar}_R(\mathbb Q,\mathbb Q)\\
+ 1&\operatorname{Bar}_R(\mathbb Q,\mathbb QX)
+                  \ \oplus\ \operatorname{Bar}_R(\mathbb QY,\mathbb Q)\\
+ 2&\operatorname{Bar}_R(\mathbb QY,\mathbb QX).
+ \end{array}                                                 \qquad(\text{6})\]
+A column number contributes that amount to total degree.
+The horizontal maps are the coefficient augmentations,
+with the actual nerve endpoint signs.
+No assumption on the original balanced composition was made.
+
+Apply (3) compatibly in these three columns.
+The comparison cone has a finite column filtration whose
+subquotients are \(Le\otimes eT[1]\), placed in columns
+zero, one, and two.
+Its homology therefore vanishes above degree three.
+Thus the original category and the resulting \(A\)-model
+have naturally isomorphic rational homology in degrees
+at least four.
+
+For \(L=\mathbb QY\) and \(T=\mathbb QX\), define
+\[\begin{split}
+ E_Y&=\left(\mathbb QYe
+   \xrightarrow{(\epsilon,\,-\cdot u)}
+                  \mathbb Q_\chi\oplus(\mathbb QY)f\right),\\
+ E_X&=\left(\mathbb QeX
+   \xrightarrow{(\epsilon,\,-v\cdot)}
+                  \mathbb Q_\chi\oplus f(\mathbb QX)\right)
+ \end{split}                                                 \qquad(\text{7})\]
+in degrees \(1,0\).
+These signs use the homological cone convention
+\(d(y,x)=(d y+g x,-d x)\).
+The first complex is isomorphic to
+\(\operatorname{Cone}(P_{\mathbb QY}\to\mathbb Q_\chi[1])[-1]\);
+the isomorphism is minus the identity in degree one and the
+identity in degree zero, accounting for the differential sign
+of the shift \([-1]\). The second complex has the same
+left-handed sign isomorphism.
+The tensor-of-cones identity, with the usual tensor signs,
+identifies the \(A\)-model of (6) with
+\((E_Y\otimes_A^{\mathbf L}E_X)[2]\).
+Consequently the comparison just constructed gives
+\[H_n(B\mathcal C;\mathbb Q)
+       \cong H_{n-2}(E_Y\otimes_A^{\mathbf L}E_X)
+                         \qquad(n\ge4).                    \qquad(\text{8})\]
+This is the only high-degree comparison required below.
+
+\textit{Fixed states and perfect coefficient complexes.}
+
+Let \(F_Y\) be the actual globally fixed states in \(Y\).
+On the state basis \(Ye\), multiplication by \(u\) is
+\(y\mapsto ye_{01}-y\).
+The map \(Ye\to Ye_{01}\) is bijective with inverse
+multiplication by \(e\); any image in \(Ye\) equals
+its source, and all other images are distinct outside states.
+Its kernel is therefore \(\mathbb QF_Y\), including
+all transient states of the original act.
+The band-fixed and globally \(B\)-fixed states coincide.
+Equation (7) gives
+\[H_1(E_Y)=\ker(\mathbb QF_Y\xrightarrow{\epsilon}\mathbb Q).
+                                                               \qquad(\text{9})\]
+The left-handed statement holds for \(E_X\).
+
+Moreover, if \(|F_Y|\ge2\), the right side of (9) is a
+literal direct summand of the complex \(E_Y\), concentrated
+in degree one. Choose one fixed state \(y_0\).
+The differences \(y-y_0\) for the other fixed states have
+zero differential. Complete them to a basis of
+\(\mathbb QYe\); every vector in this degree is a residue
+\(A\)-module vector. The remaining differential has its
+image in the unchanged degree-zero module, while the
+displayed summand has zero degree zero.
+This is an \(A\)-linear splitting of complexes.
+In particular a perfect \(E_Y\) cannot have
+\(|F_Y|\ge2\), because the residue module is not perfect.
+If \(|F_Y|\le1\), (9) is zero, so \(E_Y\) is quasi-isomorphic
+to its degree-zero homology module.
+If \(E_Y\) is perfect, that module has finite projective
+dimension and is free by the preceding lemma.
+The same conclusions hold for \(E_X\), including zero
+or empty coefficient modules.
+
+Boundedness of the original category, together with (8),
+makes \(E_Y\otimes_A^{\mathbf L}E_X\) bounded.
+The local tensor lemma forces at least one coefficient
+complex to be perfect, and the preceding paragraph makes
+it quasi-isomorphic to a finite free \(A\)-module in degree zero.
+Tensoring it with the other two-term complex has homology
+only in degrees zero and one.
+Equation (8) now gives the asserted vanishing for all
+\(n\ge4\).~\ensuremath{\square}
+
+\textit{Scope.}
+
+The parameter \(h\) is arbitrary and positive.
+The theorem concerns an actual square-zero outside
+multiplication pattern, not every local contracted algebra.
+It includes the four local square-zero two-extra patterns
+without using a larger monoid census; the truncated-cubic
+pattern is governed by its separately proved periodic theorem.
+The conclusion also holds for the accepted projective extreme
+augmentations after the actual rational orbit equivalence,
+which preserves boundedness.
+No finite-profile selection or physical scope change is made here.
+\end{proof}
+
+\begin{lemma}[Ideal injection for actual state submodules]
+\label{lemma-cp2-a-binary-principal-core-submodule-ideal-injection}
+Let \(M\) have a proper original trivial \(2\times2\)
+minimal band \(K\), put \(R=\mathbb QM\), \(I=\mathbb QK\),
+and choose \(p\in K\).
+Let \(S\) be a finite right \(M\)-act with no globally
+right-fixed state.
+For every right \(R\)-submodule \(X\subseteq(\mathbb QS)^d\),
+multiplication is injective:
+\[Xp\otimes_{\mathbb Q}pR\longrightarrow X.
+ \qquad(\text{4})\]
+Consequently
+\[X\otimes_R^{\mathbf L}(R/I)\simeq X/XI.
+ \qquad(\text{5})\]
+For a complex whose terms are such submodules, the
+same assertion holds termwise, with the actual quotient
+complex on the right.
+All maps are natural for commuting state actions.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{The original nilpotent pair at corner orders six and four.}
+
+\begin{lemma}[The right augmentation at original order at most four]
+Let \(N\) be a finite monoid with \(|N|\le4\), and put
+\(T=\mathbb QN\).
+Then \(BN\) is rationally acyclic.
+Its trivial right module has a resolution of length
+at most one by finite projective right \(T\)-modules,
+except possibly for the entire original monoid
+\[
+ N_{\rm nil}=\{1,b,p_0,p_1\},\qquad
+ np_i=p_i,\qquad p_i b=p_0,\qquad b^2=p_0.
+ \qquad(\text{1})
+\]
+In (1), \(p_0,p_1\) are a right-zero ideal.
+For this exception, put \(e=p_0\) and \(f=1-e\).
+The actual unital corner
+\[
+ B=fT=fTf\cong T/\mathbb Q\{p_0,p_1\}
+                    \cong\mathbb Q[u]/(u^2)
+ \qquad(\text{2})
+\]
+is projective as a right \(T\)-module.
+The original right augmentation has the exact sequence
+\[
+ 0\longrightarrow W\longrightarrow eT
+             \longrightarrow\mathbb Q\longrightarrow0,
+ \qquad W=\mathbb Q(p_1-p_0),
+ \qquad(\text{3})
+\]
+where \(W\) is the right residue module of \(B\).
+\end{lemma}
+
+Let \(K_N\) have Rees parameters \(r,c,H\).
+If \(K_N=N\), the monoid is a finite group and the
+trivial rational module is projective on both sides.
+Otherwise the global identity is outside \(K_N\).
+
+When \(c=1\), averaging a minimal local group gives
+an idempotent \(p\) of augmentation one for which
+\(pT=\mathbb Qp\) is the trivial projective right
+module.
+Indeed the original minimal right ideal has one
+column, and multiplication by any original actor
+permutes its averaged local group.
+This proves the asserted right projectivity and
+rational acyclicity in this case.
+
+Suppose \(c\ge2\).
+The bound \(rc|H|\le3\) forces \(r=1\), \(H=1\),
+and \(c=2\) or \(3\).
+Thus the original ideal is a right-zero set
+\(\{p_0,\ldots,p_{c-1}\}\).
+For every original \(n\) and every \(p_j\),
+\[np_j=n(p_i p_j)=(np_i)p_j=p_j.\]
+Consequently \(Tp_0=\mathbb Qp_0\) is the trivial
+projective left module, proving rational acyclicity.
+
+Write \(I_N=\mathbb QK_N\), \(e=p_0\), and \(f=1-e\).
+One has \(I_N=eT\), \(fI_N=0\), and \(fTe=0\).
+Therefore \(fT=fTf\) is a unital algebra with identity
+\(f\), and the quotient \(T\to T/I_N\) restricts to
+an algebra isomorphism \(fT\to T/I_N\).
+As a right \(T\)-module it is principal projective.
+The augmentation kernel of \(eT\to\mathbb Q\) has
+dimension \(c-1\) and is killed by \(I_N\).
+
+If the only outside element is the identity, the
+contracted algebra is \(\mathbb Q\).
+The augmentation kernel is then a sum of copies
+of \(fT\), so it is projective over the original
+\(T\), giving the asserted length-one resolution.
+
+Otherwise \(c=2\), \(|N|=4\), and the outside elements
+are \(1,b\).
+The square of \(b\) is \(1\), \(b\), or an original
+minimal element.
+In the first two cases the contracted algebra is
+respectively \(\mathbb Q[C_2]\) or
+\(\mathbb Q[t]/(t^2-t)\), both semisimple.
+The one-dimensional augmentation kernel is projective
+over that algebra and hence over \(T\): its projective
+summands come from the actual right-projective corner
+\(fT\).
+Again the original right trivial module has projective
+dimension at most one.
+
+In the last case, write \(b^2=p_j\).
+The right action \(p_i\mapsto p_i b\) on the original
+binary column set has square the constant map \(j\).
+A binary map with constant square is itself constant;
+its constant value must be \(j\).
+Relabeling gives \(j=0\) and exactly (1).
+In this case \(fT\) has basis \(f,b-p_0\), with
+\((b-p_0)^2=0\).
+The vector \(p_1-p_0\) is killed by \(b\) and by
+the minimal ideal, so it is the residue module
+in (3).
+This proves every assertion without a monoid census.~\ensuremath{\square}
+
+\begin{lemma}[Ideal injection for actual state submodules]
+Let \(M\) have a proper original trivial \(2\times2\)
+minimal band \(K\), put \(R=\mathbb QM\), \(I=\mathbb QK\),
+and choose \(p\in K\).
+Let \(S\) be a finite right \(M\)-act with no globally
+right-fixed state.
+For every right \(R\)-submodule \(X\subseteq(\mathbb QS)^d\),
+multiplication is injective:
+\[
+                         Xp\otimes_{\mathbb Q}pR\longrightarrow X.
+ \qquad(\text{4})
+\]
+Consequently
+\[
+                    X\otimes_R^{\mathbf L}(R/I)\simeq X/XI.
+ \qquad(\text{5})
+\]
+For a complex whose terms are such submodules, the
+same assertion holds termwise, with the actual quotient
+complex on the right.
+All maps are natural for commuting state actions.
+\end{lemma}
+
+Every individual minimal right-core orbit is a quotient
+of the binary principal act \(pM\).
+A one-state quotient would be globally right fixed.
+Hence every such orbit is the principal binary act
+itself.
+The orbits are individually invariant and disjoint
+or equal.
+
+For \(L=\mathbb QS\), the space \(Lp\) has one
+selected-column state basis vector per core orbit.
+Multiplying those vectors by the two original columns
+gives the distinct basis states of all the core orbits.
+Thus \(Lp\otimes pR\to L\) is injective.
+The same is true for \(L^d\).
+The inclusion \(Xp\subseteq L^dp\), followed by tensor
+over the field \(\mathbb Q\), embeds the domain of (4)
+in the domain of that injective multiplication.
+Its image is in \(X\), proving (4).
+
+The original ideal is the bimodule
+\[I=Rp\otimes_{\mathbb Q}pR,\]
+with projective factors.
+The exact bimodule sequence \(0\to I\to R\to R/I\to0\)
+therefore computes the derived quotient as the cone
+of (4).
+Its injectivity gives (5).
+For a complex, the termwise exact sequence gives
+the actual quotient complex.
+A commuting action preserves all maps and submodules
+in this construction, establishing the stated naturality.~\ensuremath{\square}
+
+\begin{theorem}[Only the original nilpotent pair remains]
+Let \(M,N\) be finite monoids with
+\[
+                              |M|=6,\qquad |N|\le4,
+\]
+and let \(S\) be any finite \(N\)--\(M\) biset.
+If \(\mathcal C(M,N,S)\) has projective-plane homotopy
+type, then the entire original opposite is (1),
+and the entire original source, after choosing rows
+and columns, is
+\[
+ \begin{gathered}
+ M_{\rm nil}=\{1,a\}\sqcup\{k_{ri}:r,i=0,1\},\\
+ k_{ri}k_{hj}=k_{rj},\qquad
+ a^2=k_{00},\qquad a k_{ri}=k_{0i},\qquad
+ k_{ri}a=k_{r0}.
+ \end{gathered}                                                \qquad(\text{6})
+\]
+In particular both original contracted algebras are
+dual-number algebras.
+There is no state-count bound and no original action
+faithfulness or local-group assumption.
+This is a necessary reduction; the pair (1),(6)
+is not excluded by the theorem.
+\end{theorem}
+
+The empty state set gives a disconnected space.
+Assume \(S\ne\emptyset\) and such a model exists.
+All homology and coefficients below are rational.
+
+The first lemma makes \(BN\) rationally acyclic.
+The actual two-corner relative-cup detector
+[CP2:A-two-corner-relative-cup-square-detector]
+therefore forces the nonzero-square degree-two
+class to restrict nontrivially to \(BM\).
+Thus \(H_2(BM)\ne0\).
+A globally right-fixed state would give an actual
+terminal-object subcollage retaining \(M\), making
+that source restriction zero.
+No such state exists.
+
+Let the original minimal ideal of \(M\) have Rees
+parameters \(r,c,H\).
+It is proper, since a finite group has no positive
+rational homology.
+A one-row or one-column ideal would make the trivial
+module projective on the corresponding side after
+averaging the original minimal local group.
+Hence \(r,c\ge2\), and \(rc|H|\le5\).
+This forces \(H=1\) and \(r=c=2\).
+Write \(K=K_M\), \(R=\mathbb QM\), \(I=\mathbb QK\),
+\(A=R/I\), and choose \(p=k_{00}\).
+
+There is exactly one original outside actor besides
+the identity; call it \(a\).
+If \(a^2=1\) or \(a^2=a\), the algebra \(A\) is
+semisimple.
+If \(a^2\in K\), it is the dual-number algebra.
+The original left row augmentation has the sequence
+\[0\to V\to Rp\to\mathbb Q\to0,
+                            \qquad\dim V=1 .
+ \qquad(\text{7})\]
+It is a left \(A\)-character.
+In the semisimple case it is projective over \(A\);
+in the dual case it is the unique residue module.
+
+Every original right-core orbit of \(S\) is binary
+and principal, by the preceding lemma.
+Its submodule ideal-injection conclusion will be
+used for actual state coefficients only.
+
+\textit{An original right opposite resolution of length at most one.}
+
+First suppose that the original trivial right \(T=\mathbb QN\)
+module has projective dimension at most one.
+Take an exact finite projective resolution
+\[0\to P_1\to P_0\to\mathbb Q\to0.
+ \qquad(\text{8})\]
+A zero \(P_1\) is allowed.
+Tensoring with the actual left state module
+\(L=\mathbb QS\) gives the actual leaf model
+\[Z_*=P_\bullet\otimes_T L.\]
+The comparison with the original normalized \(N\)-bar
+is natural in \(L\), so it retains the entire commuting
+right \(M\)-action and the state augmentation.
+Each \(P_j\) is a direct summand of a finite free
+right \(T\)-module.
+Thus \(Z_j\) embeds, right \(M\)-equivariantly, into
+a finite direct sum of copies of \(\mathbb QS\).
+
+The augmentation \(Z_0\to\mathbb Q\) is onto.
+An augmentation-one element of \(P_0\), tensored with
+any state, maps to one.
+Let
+\[F_1=Z_1,\qquad F_0=\ker(Z_0\to\mathbb Q).
+ \qquad(\text{9})\]
+This is the actual reduced-leaf coefficient model.
+Indeed the projective-to-bar comparison commutes with
+the state augmentation, and \(BN\) is rationally
+acyclic by the first lemma.
+The original projection to \(BN\), followed by its
+augmentation, therefore has this kernel model as a
+complex with the full right \(M\)-action.
+
+Put \(G=F\otimes_R^{\mathbf L}\mathbb Q\).
+The actual two-sided bar and collage cofiber give
+\[H_n(B\mathcal C)\cong H_{n-1}(G)
+                                                    \quad(n\ge2).
+ \qquad(\text{10})\]
+For clarity, the augmentation of the original opposite
+bar replaces \(BN\) by \(\mathbb Q\) by a quasi-isomorphism.
+Applying the source bar to the coefficient kernel
+identifies the cone of the actual bridge projection
+to \(BM\) with \(G[1]\).
+The other corner contributes only its degree-zero
+constant to the collage cofiber.
+This proves (10) using the original bridge maps,
+without a state-action quotient or an equivariant
+choice of a leaf homology splitting.
+
+The terms in (9) satisfy the preceding submodule lemma.
+Consequently the original contracted complex is
+\[C_A=F\otimes_R^{\mathbf L}A\simeq F/FI
+ \qquad(\text{11})\]
+in degrees zero and one.
+The original ideal triangle, using (7), is
+\[Fp\longrightarrow G\longrightarrow
+                  (C_A\otimes_A^{\mathbf L}V)[1]
+                  \longrightarrow Fp[1].
+ \qquad(\text{12})\]
+One may derive it directly from \(I=Rp\otimes pR\)
+and \(0\to I\to R\to A\to0\).
+The identity \(A\otimes_R^{\mathbf L}\mathbb Q=V[1]\)
+follows by applying \(A\otimes_R^{\mathbf L}-\) to (7);
+the principal term vanishes and the ideal kills \(V\).
+All these constructions are natural in the actual
+coefficient complex.
+
+The complex \(Fp\) still has degrees zero and one.
+Equations (10),(12) therefore give the endpoint
+\[H_4(B\mathcal C)
+                 \cong H_2(C_A\otimes_A^{\mathbf L}V).
+ \qquad(\text{13})\]
+The original collage has bounded homology.
+Equation (10) makes \(G\) bounded in homology, and
+(12) makes this particular selected tensor bounded.
+Every homology group involved is finite-dimensional.
+
+If \(A\) is semisimple, \(V\) is projective and the
+right side of (13) is zero by the two-term amplitude
+of (11).
+If \(A\) is the dual-number algebra, \(V\) is its
+residue module.
+Apply the accepted local upper-degree lemma
+\ref{lemma-cp2-a-local-residue-bounded-complex-upper-degree}
+to the actual finite complex (11), with upper degree
+one and with the original bounded tensor just proved.
+It again makes the right side of (13) zero.
+Both conclusions contradict the fourth homology of
+the projective plane.
+
+Thus the finite-resolution alternatives of the first
+lemma have all been excluded.
+The entire original \(N\) is necessarily (1).
+It remains to show that the original source contraction
+cannot be semisimple in this last opposite case.
+
+\textit{A semisimple source gives an actual two-term right leaf.}
+
+Suppose \(A\) is semisimple.
+Apply the submodule lemma first to \(L=\mathbb QS\).
+It gives the natural identification
+\[L\otimes_R^{\mathbf L}A\cong L/LI.\]
+Here \(LI=\mathbb QSK\), so the quotient is the
+actual pointed module on the noncore states.
+Since \(V\) is projective over \(A\), derived
+associativity gives
+\[L\otimes_R^{\mathbf L}V
+    \cong (L/LI)\otimes_A V,
+ \qquad(\text{14})\]
+concentrated in degree zero and natural in the
+commuting left \(N\)-action.
+
+Tensoring the original sequence (7) with \(L\) now
+gives the following actual model for the entire
+right-action leaf \(B(S,M)\):
+\[X=\left[(L/LI)\otimes_A V
+                  \xrightarrow{\delta_M}Lp\right]
+ \qquad(\text{15})\]
+in degrees one and zero.
+The differential is literal multiplication
+\[\delta_M(\bar l\otimes v)=lv .\]
+It is well defined because \(IV=0\) and the tensor
+is balanced over the original contracted algebra.
+This identifies the actual map in the augmentation
+triangle, not merely the dimensions of its terms.
+Both (14) and the original bar comparison commute
+with every original left actor.
+Thus (15) is an equivariant chain model for the
+original leaf and can be used in the opposite bar.
+
+The source corner has no rational homology above
+degree two in this semisimple case.
+Indeed \(I\) is projective as a left \(R\)-module,
+so \(A\) has left \(R\)-projective dimension at most one.
+The left \(A\)-projective module \(V\) is a direct
+summand of a finite sum of copies of \(A\).
+It also has left \(R\)-projective dimension at most one.
+Sequence (7) gives
+\[\operatorname{pd}_R\mathbb Q\le2.
+ \qquad(\text{16})\]
+This is an original-source assertion.
+
+\textit{The nilpotent opposite residue triangle.}
+
+Keep the entire original opposite (1), and retain
+the notation \(T,e,f,B,W\) from (2),(3).
+The algebra \(B\) is the actual right-projective
+\(T\)-module \(fT\), not an arbitrary action quotient.
+Consequently
+\[C_B=B\otimes_T X\]
+is an ordinary finite two-term complex of left
+\(B\)-modules and also computes \(B\otimes_T^{\mathbf L}X\).
+Derived associativity identifies
+\[W\otimes_T^{\mathbf L}X
+                  \cong W\otimes_B^{\mathbf L}C_B=:K_B.\]
+Applying the original right augmentation sequence (3)
+to the actual complex (15) gives the triangle
+\[K_B\longrightarrow eX\longrightarrow
+                       \mathbb Q\otimes_T^{\mathbf L}X
+                       \longrightarrow K_B[1].
+ \qquad(\text{17})\]
+The middle derived bar in (17) computes the original
+bridge \(E=B(N,S,M)\), by the natural coefficient
+comparison just proved.
+The complex \(eX\) has degrees zero and one.
+
+The original \(BM\) has homology only through degree
+two by (16), the original \(BN\) is rationally acyclic,
+and the original collage has projective-plane homology.
+The actual Mayer--Vietoris sequence therefore makes
+the homology of \(E\) bounded and gives
+\[H_4(B\mathcal C)\cong H_3(E).
+ \qquad(\text{18})\]
+No quotient collage has been assigned this boundedness.
+Triangle (17) now makes \(K_B\) bounded as well.
+
+The algebra \(B\) is the dual numbers and \(W\)
+is its right residue module.
+Apply the local upper-degree lemma over \(B^{\rm op}\)
+to the actual left \(B\)-complex \(C_B\) in degrees
+zero and one.
+The bounded residue tensor is exactly \(K_B\).
+Thus \(H_2(K_B)=0\).
+Since both \(H_3(eX)\) and \(H_2(eX)\) vanish,
+(17) identifies \(H_3(E)\) with \(H_2(K_B)\).
+Equation (18) therefore makes \(H_4(B\mathcal C)=0\),
+the required contradiction.
+
+\textit{The exact remaining original source.}
+
+The semisimple source has now been excluded for
+every original opposite allowed by the size bound.
+Hence the original square \(a^2\) belongs to \(K\).
+Write it as \(k_{r_0i_0}\).
+
+Left multiplication by \(a\) acts on the original
+two row indices, and right multiplication by \(a\)
+acts on the original two column indices.
+Their squares are respectively constant at \(r_0\)
+and \(i_0\), since \(a^2=k_{r_0i_0}\).
+A binary map with constant square is constant.
+Its constant value is also the value of its square.
+Thus these two original index maps are constant
+at \(r_0\) and \(i_0\).
+Rename those indices zero.
+The original Rees products give exactly (6).
+
+The first lemma has already given the entire original
+opposite table (1).
+The cardinalities leave no additional original
+actors in either corner.
+This proves the necessary reduction.~\ensuremath{\square}
+
+\par\noindent\textit{Corollary (The explicit pair left in the six-four-nine budget).} 
+In a hypothetical projective-plane collage with
+\[
+                         |M|=6,\qquad |N|=4,\qquad |S|=9,
+\]
+the original corners must be exactly \(M_{\rm nil}\)
+and \(N_{\rm nil}\) in (6),(1), up to their displayed
+row and column renamings.
+The corresponding opposite pair is the only possible
+pair after reversing every arrow.
+No detector or faithful-action hypothesis is needed
+in this necessary statement.
+The bisets for this explicit pair remain open.
+\par 
+
+Apply the theorem to the nine original states.
+The source detector was proved there from the actual
+relative-cup theorem and rational acyclicity of the
+small opposite, rather than assumed.
+Reversal of nerve simplices preserves the classifying
+space and the original corner restrictions, giving
+the reversed assertion.~\ensuremath{\square}
+
+\textit{Scope.}
+
+This source removes all original six-by-at-most-four
+corner pairs except the explicit nilpotent pair, for
+arbitrary finite state counts.
+The finite opposite resolution is over the original
+monoid algebra.
+The source ideal injection is proved on every actual
+state submodule used in its reduced-leaf model.
+The semisimple-source comparison uses the original
+augmentation triangle and the literal multiplication
+map (15).
+All local boundedness statements are obtained from
+the original collage and its proved original corner
+bounds.
+
+In the remaining dual-number source case, (16) is
+not available.
+In particular, this proof does not infer bounded
+homology of the individual bridge or of a tensor
+over the two contracted algebras in that case.
+A double quotient of the state module alone would
+not justify that inference.
+No action-image boundedness, finite multiplication-table
+enumeration, whole six-four-nine exclusion, physical
+inventory or unrestricted lower bound is asserted.
+\end{proof}
+
+\begin{lemma}[A local residue detects the upper homological degree]
+\label{lemma-cp2-a-local-residue-bounded-complex-upper-degree}
+Let \(A\) be a finite-dimensional local rational algebra
+with residue field \(k=\mathbb Q\).
+Let \(C\) be a bounded complex of finite-dimensional
+right \(A\)-modules, and suppose \(H_i(C)=0\) for \(i>h\).
+If \(C\otimes_A^{\mathbf L}k\) has bounded homology,
+then \(C\) is perfect and, for every finite-dimensional
+left \(A\)-module \(T\),
+\[H_i(C\otimes_A^{\mathbf L}T)=0
+                                      \qquad(i>h).\]
+There is no dimension bound on \(A\) in this lemma.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{One character and bounded derived tensors.}
+
+\begin{lemma}[A single character suffices in dimension at most four]
+Let \(A\) be a finite-dimensional unital rational algebra
+with \(\dim_{\mathbb Q}A\le4\).
+Let \(L\) be a finite-dimensional right \(A\)-module
+and \(T\) a one-dimensional unital left \(A\)-module.
+If \(\operatorname{Tor}_n^A(L,T)=0\) for all sufficiently
+large \(n\), then
+\[
+                         \operatorname{Tor}_2^A(L,T)=0.
+\]
+The dual statement holds when the right module is
+one-dimensional and the left module is arbitrary finite-dimensional.
+\end{lemma}
+
+Put \(J_A=\operatorname{rad}A\) and \(S_A=A/J_A\).
+The character on \(T\) annihilates the radical and
+supplies a rational character of \(S_A\).
+The radical classification used in
+Lemma~[CP2:A-four-dimensional-character-bounded-Tor]
+requires only the existence of this one character.
+For clarity its nonsemisimple alternatives are:
+a local algebra with residue field \(\mathbb Q\);
+a square-zero radical of dimension at most two with
+quotient \(\mathbb Q\times\mathbb Q\);
+the algebra \(\mathbb Q[t]/(t^3)\times\mathbb Q\);
+or a dual-number or \(T_2(\mathbb Q)\) factor together
+with semisimple factors.
+
+Indeed if \(\dim S_A=1\) the first alternative applies.
+If \(\dim S_A=2\), a quadratic field is excluded by
+the character. Its radical has dimension at most two.
+A nonzero radical square then has dimension one and
+cube zero; its unique top generator must lie on a
+diagonal Peirce piece, giving the cubic product.
+Otherwise its radical square is zero.
+If \(\dim S_A\ge3\) and the radical is nonzero, the
+radical is one-dimensional, its square is zero, and
+its two actions are rational characters.
+Its unique Peirce support is a loop or a single arrow
+between rational vertices, giving the stated dual-number
+or triangular factor. The other factors are semisimple.
+
+In the local case, \(T\) is the unique residue module \(k\).
+Take a minimal free right resolution \(P\) of \(L\).
+Its terms are finite free and every differential entry
+lies in \(J_A\).
+Tensoring with \(k\) makes the differentials zero,
+so eventual Tor vanishing makes the resolution finite.
+A finite minimal free resolution of a module over this
+local algebra must have length zero.
+To see this, suppose its last nonzero term is \(P_d\)
+with \(d>0\).
+Choose \(0\ne z\in J_A^{h-1}\), where \(J_A^h=0\)
+and \(J_A^{h-1}\ne0\).
+Every differential entry annihilates \(z\) on the left.
+Multiplying one free basis vector of \(P_d\) on the
+right by \(z\) therefore gives a nonzero vector in
+the kernel of the last differential.
+This contradicts exactness at \(P_d\).
+If \(J_A=0\), the algebra is already a field.
+Thus \(L\) is free in the local case, and all positive
+Tor groups vanish.
+
+Consider the square-zero case with quotient
+\(\mathbb Qp\oplus\mathbb Qq\).
+The lifted orthogonal idempotents split \(J_A\) into
+Peirce pieces.
+Use a basis of \(p_iJ_Ap_j\) as arrows \(i\to j\),
+where \(p_0=p,p_1=q\).
+For a right vertex simple \(S_i\) and a left vertex
+simple \(T_j\), the relative bar has zero differential,
+and
+\[\operatorname{Tor}_n^A(S_i,T_j)\]
+has a basis consisting of the length-\(n\) directed
+paths from \(i\) to \(j\).
+Radical actions at the endpoints and interior radical
+products all vanish.
+
+Let \(P_0\to L\) be a minimal projective cover, with
+kernel \(\Omega L\subseteq P_0J_A\).
+The kernel is semisimple because \(J_A^2=0\).
+If \(\operatorname{Tor}_2^A(L,T)\ne0\), dimension shifting
+shows that \(\Omega L\) contains a right vertex simple
+\(S_s\) for which
+\(\operatorname{Tor}_1^A(S_s,T_t)\ne0\), where \(T=T_t\).
+There is therefore an arrow \(s\to t\).
+Since \(S_s\) occurs inside the radical of the projective
+cover, there is also an arrow \(r\to s\) from a vertex
+occurring in that cover.
+
+On two vertices, the path \(r\to s\to t\) forces
+arbitrarily long paths from \(s\) to \(t\).
+If \(r=s\), repeat the loop at \(s\) before taking the
+arrow to \(t\).
+If \(s=t\), repeat that loop.
+Otherwise \(r=t\), and the two arrows form a two-cycle,
+which can be repeated starting at \(s\).
+The path formula now gives nonzero Tor between \(S_s\)
+and \(T_t\) in arbitrarily large degrees.
+The semisimple direct sum \(\Omega L\) and dimension
+shifting give the same conclusion for \(L,T\).
+This contradicts eventual vanishing.
+Hence second Tor is zero in this case.
+
+For the cubic factor, decompose the corresponding block
+of \(L\) into the modules \(\mathbb Q[t]/(t^a)\),
+\(1\le a\le3\).
+If \(T\) is its residue, any nonfree block gives nonzero
+Tor in every positive degree by the alternating
+\(t^a,t^{3-a}\) resolution.
+Eventual vanishing therefore leaves only free blocks.
+If \(T\) belongs to the field factor, its positive Tor
+groups are zero from the start.
+The same argument with \(t,t\) handles the dual-number
+factor. The triangular algebra has global dimension
+one, and semisimple factors have zero positive Tor.
+Derived tensor over a direct product is computed in
+the separate factors, so these exhaust all cases.
+The dual assertion follows by applying the result
+to \(A^{\mathrm{op}}\).~\ensuremath{\square}
+
+\begin{lemma}[A local residue detects the upper homological degree]
+Let \(A\) be a finite-dimensional local rational algebra
+with residue field \(k=\mathbb Q\).
+Let \(C\) be a bounded complex of finite-dimensional
+right \(A\)-modules, and suppose \(H_i(C)=0\) for \(i>h\).
+If \(C\otimes_A^{\mathbf L}k\) has bounded homology,
+then \(C\) is perfect and, for every finite-dimensional
+left \(A\)-module \(T\),
+\[
+                    H_i(C\otimes_A^{\mathbf L}T)=0
+                                      \qquad(i>h).
+\]
+There is no dimension bound on \(A\) in this lemma.
+\end{lemma}
+
+Choose a bounded-below minimal free resolution \(P\)
+of the bounded complex, with finite free terms.
+It can be obtained from a free resolution by cancelling
+contractible unit blocks.
+All its differential entries are in the radical.
+The differentials of \(P\otimes_A k\) are therefore zero.
+Bounded tensor homology means that only finitely many
+terms of \(P\) are nonzero, so \(C\) is perfect.
+
+If \(P\) is nonzero, let \(d\) be its largest nonzero
+degree. Its top differential has a nonzero kernel.
+When the radical is nonzero, the vector obtained by
+multiplying a free basis vector by a nonzero element
+of the last nonzero radical power lies in that kernel,
+as in the preceding proof.
+When the radical is zero, minimality makes the
+differential zero.
+There is no incoming term in degree \(d+1\), so
+\(H_d(P)\ne0\).
+The hypothesis \(H_i(C)=0\) for \(i>h\) consequently
+forces \(d\le h\).
+Tensoring this finite free representative with any
+ordinary left module has no terms in degrees above
+\(h\), proving the displayed vanishing.
+The acyclic case is immediate.~\ensuremath{\square}
+
+\textit{Scope.}
+
+The first lemma extends the earlier two-character statement
+only to one arbitrary finite-dimensional module and one
+character. It does not assert the same result for two
+arbitrary modules over a four-dimensional algebra.
+The second lemma is a separate assertion for bounded
+complexes over a local algebra, with tensor by the actual
+residue field as its test.
+No seven-state layout, numerical profile, finite action
+census, or physical inventory is changed here.
+\end{proof}
+
+\begin{lemma}[The possible four-dimensional algebras with surviving second tensor degree]
+\label{lemma-cp2-a-four-dimensional-character-complex-second-degree-remai}
+Let \(A\) be a four-dimensional unital rational algebra,
+and let \(V\) be a one-dimensional unital left module.
+Suppose there is a bounded finite-dimensional right
+\(A\)-complex \(C\) such that
+\[H_i(C)=0\ (i>1),\qquad
+ C\otimes_A^{\mathbf L}V\text{ is bounded},\qquad
+ H_2(C\otimes_A^{\mathbf L}V)\ne0.
+ \qquad(\text{7})\]
+Then, up to isomorphism respecting the selected character,
+exactly one of the following necessary possibilities remains:
+\[\begin{array}{c|l}
+ A&\text{position of the selected left character}\\ \hline
+ T_2(\mathbb Q)\times\mathbb Q&
+ \text{the nonprojective left vertex of the triangular factor};\\
+ \mathbb Q\{e,f,v,w\}&
+ f,\quad v,w\in eAf,\quad(\operatorname{rad}A)^2=0;\\
+ \mathbb Q\{e,f,s,v\}&
+ f,\quad s\in eAe,\ v\in eAf,\quad(\operatorname{rad}A)^2=0 .
+ \end{array}\]
+In the last two rows \(e,f\) are complementary orthogonal
+idempotents, and the two displayed radical elements
+form a basis of the radical.
+No occurrence or nonvanishing assertion is made for
+these remaining possibilities.
+\end{lemma}
+
+
+\begin{proof}
+\par\noindent\textit{A radical cycle and the remaining four-dimensional row algebras.}
+
+\begin{lemma}[A character on a radical cycle detects upper degree]
+Let \(A\) be a finite-dimensional rational algebra with
+radical \(J\), with \(J^2=0\) and
+\(A/J\cong\mathbb Q^m\).
+Choose orthogonal primitive idempotents \(e_1,\ldots,e_m\)
+lifting its vertices, and draw
+\(\dim_{\mathbb Q}e_vJe_w\) arrows from \(v\) to \(w\).
+Let \(T_t\) be the one-dimensional left character at a
+vertex \(t\) lying on a directed cycle, including a loop.
+
+Let \(C\) be a bounded complex of finite-dimensional
+right \(A\)-modules, with \(H_i(C)=0\) for \(i>h\).
+If \(C\otimes_A^{\mathbf L}T_t\) has bounded homology,
+then
+\[
+                      H_i(C\otimes_A^{\mathbf L}T_t)=0
+                                               \qquad(i>h).
+\]
+The conclusion concerns this selected character only.
+There is no bound on the dimension of \(A\) or the
+length of the directed cycle.
+\end{lemma}
+
+Choose a bounded-below minimal projective representative
+\(P\) for \(C\), with finite-dimensional terms.
+It can be obtained from a finite-type projective
+resolution by cancelling contractible unit blocks.
+Minimality means
+\[d_i(P_i)\subseteq P_{i-1}J.\]
+Write its indecomposable decomposition as
+\[P_i=\bigoplus_v(e_vA)^{\beta_{i,v}}.\]
+Tensoring with \(T_t\) kills every differential and
+every summand except the \(t\)-summands.
+Thus
+\[H_i(C\otimes_A^{\mathbf L}T_t)
+                                      \cong\mathbb Q^{\beta_{i,t}}.
+ \qquad(\text{1})\]
+The boundedness hypothesis gives \(\beta_{i,t}=0\)
+for all sufficiently large \(i\).
+
+For \(i>h\), exactness at \(P_i\) and \(J^2=0\) imply
+\[P_iJ=\ker d_i=\operatorname{im}d_{i+1}.
+ \qquad(\text{2})\]
+Indeed \(d_i(P_iJ)\subseteq P_{i-1}J^2=0\), and
+minimality puts the image of \(d_{i+1}\) in \(P_iJ\).
+The map \(d_{i+1}\) therefore induces a surjection
+from the semisimple top of \(P_{i+1}\) onto \(P_iJ\).
+If \(a_{vw}=\dim e_vJe_w\), its vertex multiplicities give
+\[\beta_{i+1,w}\ge\sum_v\beta_{i,v}a_{vw}
+                                                  \qquad(i>h).
+ \qquad(\text{3})\]
+
+Choose a directed cycle
+\(t=v_0\to v_1\to\cdots\to v_\ell=t\).
+Each of its arrow multiplicities is at least one.
+If \(\beta_{i,t}>0\) for any \(i>h\), repeated use of
+(3) gives
+\[\beta_{i+n\ell,t}\ge\beta_{i,t}>0
+                                                   \qquad(n\ge1).\]
+This contradicts the eventual zero multiplicities from
+(1).
+Consequently every \(\beta_{i,t}\) with \(i>h\) is zero.
+Equation (1) proves the lemma.~\ensuremath{\square}
+
+\begin{theorem}[A cyclic row character for an original two-by-two band]
+Let \(M\) be a finite monoid with proper original
+minimal ideal a trivial \(2\times2\) band \(K\).
+Put \(R=\mathbb QM\), \(I=\mathbb QK\), \(A=R/I\).
+Suppose \(A\) is split basic with radical square zero,
+and the original left row-augmentation character
+\(V=\ker(Re\to\mathbb Q)\) lies on a directed radical
+cycle as in the lemma.
+
+Let \(S\ne\emptyset\) be any finite \(R_3\)--\(M\) biset
+with no globally right-fixed state.
+If its actual collage has rational homology vanishing
+in all sufficiently large degrees, then
+\[
+                            H_4(B\mathcal C;\mathbb Q)=0.
+\]
+In particular no such source and opposite give a
+projective-plane collage detected on \(BM\), with any
+finite state count.
+\end{theorem}
+
+Use the original two-column comparison established in
+[CP2:A-right-zero-two-column-projective-or-local-factor-H4].
+Its construction of the contracted complex and original
+ideal triangle does not require either algebra alternative
+in that theorem.
+We recall those actual maps to make this distinction explicit.
+
+The original principal right act has two elements.
+Every individual minimal right-core orbit is its quotient
+and cannot be a singleton, by the absence of globally
+right-fixed states.
+Thus every such orbit is a binary principal act.
+For the common fixed set \(U=P_0S=P_1S\), the actual
+reduced leaf complex is
+\[F=(\mathbb Q(S/U)\longrightarrow
+                              \ker(\mathbb QU\to\mathbb Q))\]
+in degrees one and zero, with differential \(P_1-P_0\).
+Multiplication identifies \(I=Re\otimes_{\mathbb Q}eR\).
+
+The termwise ideal map \(Fe\otimes eR\to F\) is injective.
+In degree one it gives the distinct two-column states
+of each outside core orbit.
+In degree zero, choose one inside core orbit as reference;
+differences of selected-column states from this reference,
+multiplied by the two columns, are independent differences
+in their disjoint column supports.
+There is an inside orbit because \(U\) and \(UK\)
+are nonempty.
+Consequently
+\[C_A=F\otimes_R^{\mathbf L}A\simeq F/FI
+ \qquad(\text{4})\]
+is an actual finite-dimensional right \(A\)-complex
+in degrees zero and one.
+
+The original row augmentation gives
+\(A\otimes_R^{\mathbf L}\mathbb Q=V[1]\).
+The ideal triangle is
+\[Fe\longrightarrow F\otimes_R^{\mathbf L}\mathbb Q
+       \longrightarrow(C_A\otimes_A^{\mathbf L}V)[1]
+       \longrightarrow Fe[1].
+ \qquad(\text{5})\]
+Both terms of \(Fe\) still have degrees zero and one.
+Since \(BR_3\) is contractible, the actual collage
+cofiber gives, including its degree-four endpoint,
+\[H_n(B\mathcal C;\mathbb Q)
+          \cong H_{n-2}(C_A\otimes_A^{\mathbf L}V)
+                                      \qquad(n\ge4).
+ \qquad(\text{6})\]
+Original boundedness therefore makes this specific
+character tensor bounded.
+Apply the preceding lemma to (4), with \(h=1\).
+It makes the right side of (6) zero at \(n=4\).
+
+For the final assertion, source detection excludes a
+globally right-fixed state through the actual one-state
+terminal-object subcollage retaining \(M\).
+An empty state set is disconnected.
+A projective plane has bounded homology and nonzero
+fourth homology, contradicting the proved statement.~\ensuremath{\square}
+
+\begin{lemma}[The possible four-dimensional algebras with surviving second tensor degree]
+Let \(A\) be a four-dimensional unital rational algebra,
+and let \(V\) be a one-dimensional unital left module.
+Suppose there is a bounded finite-dimensional right
+\(A\)-complex \(C\) such that
+\[
+ H_i(C)=0\ (i>1),\qquad
+ C\otimes_A^{\mathbf L}V\text{ is bounded},\qquad
+ H_2(C\otimes_A^{\mathbf L}V)\ne0.
+ \qquad(\text{7})
+\]
+Then, up to isomorphism respecting the selected character,
+exactly one of the following necessary possibilities remains:
+\[
+ \begin{array}{c|l}
+ A&\text{position of the selected left character}\\ \hline
+ T_2(\mathbb Q)\times\mathbb Q&
+ \text{the nonprojective left vertex of the triangular factor};\\
+ \mathbb Q\{e,f,v,w\}&
+ f,\quad v,w\in eAf,\quad(\operatorname{rad}A)^2=0;\\
+ \mathbb Q\{e,f,s,v\}&
+ f,\quad s\in eAe,\ v\in eAf,\quad(\operatorname{rad}A)^2=0 .
+ \end{array}
+\]
+In the last two rows \(e,f\) are complementary orthogonal
+idempotents, and the two displayed radical elements
+form a basis of the radical.
+No occurrence or nonvanishing assertion is made for
+these remaining possibilities.
+\end{lemma}
+
+Write \(J=\operatorname{rad}A\) and \(S_A=A/J\).
+The character of \(V\) kills \(J\).
+If \(V\) is projective, exact tensor contradicts (7).
+If its character is supported on a local central direct
+factor, the residue field of that factor is \(\mathbb Q\):
+its residue division algebra embeds unitally into
+\(\mathbb Q\).
+Projecting \(C\) to that central factor and applying
+the accepted local upper-degree lemma with \(h=1\)
+again contradicts (7).
+These two alternatives are therefore excluded.
+
+We now give the remaining radical classification explicitly.
+If \(J=0\), every module is projective.
+If \(\dim S_A=1\), the character identifies \(S_A\)
+with \(\mathbb Q\), and \(A\) is local.
+Both cases have already been excluded.
+
+Suppose \(\dim S_A=2\).
+The rational character excludes a quadratic field,
+so \(S_A=\mathbb Qe\oplus\mathbb Qf\), and \(\dim J=2\).
+If \(J^2\ne0\), it has dimension one and \(J^3=0\).
+The one-dimensional space \(J/J^2\) has a single
+Peirce support.
+A nonzero square requires that support to be a loop.
+Both its generator and its nonzero square therefore
+belong to the same vertex, while the other vertex is
+an isolated field factor.
+The algebra is \(\mathbb Q[t]/(t^3)\times\mathbb Q\).
+Every character is supported on a local central factor,
+already excluded.
+
+It remains in this case that \(J^2=0\).
+Choose the two radical arrows by Peirce support.
+The selected vertex cannot lie on a directed cycle,
+by the first lemma and (7).
+It cannot have no incoming arrow, because its principal
+left ideal would then be the one-dimensional character
+module and be projective.
+Thus one arrow must go from the other vertex to the
+selected vertex.
+Call these vertices \(e,f\), with \(f\) selected.
+There is exactly one further arrow.
+An arrow from \(f\) to \(e\) creates a two-cycle;
+a loop at \(f\) creates a cycle at \(f\).
+Both are excluded.
+The only possibilities are a second arrow from \(e\)
+to \(f\), or a loop at \(e\).
+These are the last two rows of the statement.
+
+Finally suppose \(\dim S_A=3\).
+Then \(\dim J=1\) and \(J^2=0\).
+A semisimple rational algebra of this dimension with
+a rational character is \(\mathbb Q^3\) or
+\(\mathbb Q\times F\), where \(F\) is a quadratic field.
+The left and right actions on the one-dimensional
+radical are rational characters.
+In the field case both therefore select the rational
+factor, giving an isolated dual-number factor and \(F\).
+Every rational character is supported on that local
+central factor, so this case is excluded.
+
+For \(S_A=\mathbb Q^3\), lift the three primitive
+idempotents.
+The single radical Peirce piece is a loop or an arrow.
+A loop gives a dual-number factor and two field factors,
+again excluded.
+An arrow gives \(T_2(\mathbb Q)\times\mathbb Q\).
+The isolated field character and the projective left
+triangular character were already excluded.
+Only the indicated nonprojective left character remains.
+
+These possibilities exhaust \(\dim A=4\), proving the lemma.~\ensuremath{\square}
+
+\par\noindent\textit{Corollary (Three algebra possibilities for the original order-eight four-band source).} 
+Let \(M\) be an original eight-element monoid with
+proper trivial \(2\times2\) minimal band \(K\), let
+\(|N|\le3\), and let \(S\) be any finite \(N\)--\(M\) biset.
+If its collage has projective-plane homotopy type, then
+the entire original opposite is \(R_3\), and its
+four-dimensional contracted algebra, with its original
+left row character, is one of the three possibilities
+in the preceding lemma.
+
+Consequently those same three selected algebra types
+are the only original source possibilities left in
+the nineteen-arrow \((8,3,8)\) budget.
+This is a necessary reduction and does not exclude
+any of those three possibilities.
+\par 
+
+The relative-cup corner detector and rational acyclicity
+of original monoids of order at most three force source
+detection.
+The accepted arbitrary-state small-opposite comparison
+then leaves the entire original \(N=R_3\).
+Source detection excludes globally right-fixed states.
+
+The original two-column ideal calculation (4)--(6)
+applies before imposing any algebra alternative.
+The actual complex \(C_A\) has degrees zero and one.
+Original projective-plane homology gives bounded
+\(C_A\otimes_A^{\mathbf L}V\), with
+\[H_2(C_A\otimes_A^{\mathbf L}V)=\mathbb Q.\]
+Since \(\dim A=8-4=4\), the preceding lemma applies.
+
+For the final statement use the separate original
+eight-state completion
+[CP2:A-order-eight-three-opposite-eight-states-only-four-band].
+It has already reduced that budget to the original
+four-element-band source and \(N=R_3\), with no detector
+or group hypothesis omitted.
+The present corollary gives the stated algebra refinement.~\ensuremath{\square}
+
+\textit{Scope.}
+
+The radical-cycle lemma controls the selected character's
+derived tensor above the original complex's upper homology.
+Its collage application uses original two-column ideal
+injections and original boundedness only.
+The four-dimensional classification and order-eight
+corollary are necessary remainders, not exclusions of
+their three selected algebra types.
+No source-action quotient is assumed to preserve higher
+homology, and no finite monoid or state enumeration is used.
+\end{proof}
+
+\section{Total asphericity and exact abelian colimits Proof audit, obstruction calculations, and truncation tests}
+\label{section-total-asphericity-and-exact-abelian-coli-9}
+
+\begin{theorem}[The reflection formula requested in D.5]
+\label{theorem-main-reflection}
+\emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution. We use homological grading throughout, so \(\pi_i\) corresponds to \(H_i\).
+
+Let \(A\) be totally \(W_\infty\)-aspherical and \(F:A\to\mathrm{Ab}\) be
+covariant. Define the set-valued presheaf
+\[G_F(P)=\operatorname{colim}^{\mathrm{Set}}_{a\in A}
+       \operatorname{Hom}_{\mathrm{Ab}}(P,F(a)),\qquad P\in\mathcal C.\]
+Then, naturally in \(F\),
+\[LG_F\simeq \operatorname{colim}^{D(\mathbb Z)_{\geq0}}_{a\in A}F(a),
+ \qquad
+ \pi_i(LG_F)\cong L_i\operatorname{colim}_A F\quad(i\geq0).\]
+In particular \(G_F(\mathbb Z^n)=\operatorname{colim}^{\mathrm{Set}}_A(UF)^n\)
+with the variance specified in the question.
+\end{theorem}
+
+
+\begin{proof}
+For an abelian group \(V\), put \(jV(P)=\operatorname{Hom}(P,V)\), considered
+as a discrete-space-valued presheaf. This presheaf is product-preserving
+and represents \(V[0]\) under the above equivalence. Colimits in
+\(\mathcal P(\mathcal C)\) are pointwise, so the value at \(P\) of
+\(\operatorname{colim}^{\mathcal P(\mathcal C)}_A jF\) is
+\[\operatorname{hocolim}_{a\in A}\operatorname{Hom}(P,F(a)).\]
+This is weakly equivalent, by the specified comparison map of R1 applied
+to the set functor \(a\mapsto\operatorname{Hom}(P,F(a))\), to \(G_F(P)\).
+The comparisons are natural in \(P\) and \(F\), giving an equivalence
+\(\operatorname{colim}^{\mathcal P(\mathcal C)}_A jF\simeq G_F\).
+As a left adjoint, \(L\) preserves colimits. Moreover \(LjF(a)=jF(a)\).
+Applying \(L\) therefore proves the first equivalence. The bar computation
+of Proposition~[main:stable] proves the homotopy-group formula.
+\end{proof}
+
+\begin{example}[A set-valued presheaf need not reflect discretely]
+\label{example-main-sign}
+\emph{In its source, before it:} An assertion is labelled open when the arguments and computations in this paper do not settle it; this label is not a claim that the published literature contains no solution. We use homological grading throughout, so \(\pi_i\) corresponds to \(H_i\).
+
+Let
+\[G(P)=\operatorname{Hom}(P,\mathbb Z)/\{\pm1\},\]
+where \(-1\) acts by postcomposition with \(-\operatorname{id}_{\mathbb Z}\).
+This formula specifies the presheaf on every object and arrow. Then
+\[\pi_{2j}(LG)\cong\mathbb Z/2\quad(j\geq0),\qquad
+ \pi_{2j+1}(LG)=0\quad(j\geq0).\]
+Thus even the quotient of one representable by this two-element
+automorphism action can have a nondiscrete reflection.
+\end{example}
+
+
+\noindent
+\textit{Argument.} Set \(C_2=\{1,\sigma\}\). It acts on \(y\mathbb Z\) by sign and trivially
+on the zero subpresheaf \(y0\). At every finite free \(P\) the action on
+\(\operatorname{Hom}(P,\mathbb Z)\setminus\{0\}\) is free, because this
+hom group is torsion-free. Therefore the following square is a homotopy
+pushout, as can be checked pointwise:
+\[\begin{array}{ccc}
+ (y0)_{hC_2}&\longrightarrow&(y\mathbb Z)_{hC_2}\\
+ \downarrow&&\downarrow\\
+ y0&\longrightarrow&G.
+\end{array}\]
+On evaluation, the upper-right space is the disjoint union of \(BC_2\)
+(the zero orbit) and contractible components indexed by the nonzero
+sign orbits. The pushout replaces exactly the \(BC_2\) component by one
+point, leaving the discrete sign-orbit set up to weak equivalence.
+This construction is natural in \(P\).
+
+The reflection preserves the pushout and the homotopy-orbit colimits.
+Since \(L(y0)=0\) and \(L(y\mathbb Z)=\mathbb Z[0]\), it follows that
+\[LG\simeq (\mathbb Z[0]_{\mathrm{sign}})_{hC_2}.\]
+The standard free two-periodic \(\mathbb Z[C_2]\)-resolution of the trivial
+right module has maps alternating \(\sigma-1\) and \(1+\sigma\).
+Its exactness follows directly in the basis \(1,\sigma\):
+the kernel of multiplication by \(\sigma-1\) is generated by \(1+\sigma\),
+and the kernel of multiplication by \(1+\sigma\) is generated by
+\(\sigma-1\). Tensoring with the left sign module \(\mathbb Z\) produces
+\[\cdots\xrightarrow{-2}\mathbb Z\xrightarrow{0}\mathbb Z
+ \xrightarrow{-2}\mathbb Z\xrightarrow{0}\mathbb Z
+ \xrightarrow{-2}\mathbb Z,\]
+with the rightmost term in degree zero. Its homology is the displayed
+sequence. The attached program checks the resolution matrices, the sign
+action, and the homology through degree ten; the periodic argument
+proves all degrees.
+
+\section{Strict divided-power cochains and their homotopy obstructions}
+\label{section-strict-divided-power-cochains-and-their--10}
+
+\noindent
+Results library, Chapter 296. This chapter studies strict divided-power cochain theories, numerical filtrations, homotopy operations and their integral obstructions. The enhanced recovery theorem 296.3 reconstructs ordinary E-infinity cochains after a precisely defined weight quotient, while 296.5 and 296.28 obstruct stronger numerical lifts. Results 296.11–296.19 and 296.58 develop finite bar repairs, and 296.47 and 296.76 prove arithmetic uniqueness under their stated coefficient hypotheses. The convolution classification 296.32 and the counterexamples 296.55 and 296.65 distinguish flat existence and uniqueness from the nonflat situation. The source invokes Melançon and Reutenauer (1989), Richter (2009), Lundkvist (2008), Breen, Berger and Fresse, Christensen and Holm, and Mandell; complete publication years for the last four references are absent from the extracted package. It belongs with the Stacks chapters Divided Power Algebra, Differential Graded Algebra, Simplicial Methods and Derived Categories, and is continued by chapter 297 rather than by the neighboring arithmetic-geometry chapter 295.
+
+\begin{theorem}[The derived unit for a finite weight tail]
+\label{theorem-sa08-d003}
+Put \(S=\Gamma_k(T)=\bigoplus_{n\ge0}k e_n\), with \(e_n=T^{[n]}\), and let \(\mathcal G=\operatorname{Gr}_{\ge0}(S)\) be the category of nonnegatively weight-graded \(S\)-modules. Write \(F(M)=M\otimes_kS\), \(\kappa(P)=P_0\), and \(\tau_N\) for removal of weights below \(N\); \(S[-i]\) places its generator in weight \(i\). The exact left adjoint \(L\) of \(F\) is the quotient of \(\bigoplus_nP_n\) by \([e_ax]_{n+a}=\binom{n+a}{n}[x]_n\) for \(x\in P_n\). Let \(\mathcal G_N\) be the modules supported in weights at least \(N\).
+The exact truncation \(\tau_N:\mathcal G\to\mathcal G_N\) has right
+adjoint
+\[(\rho_NP)_i
+ =\operatorname{Hom}_{\mathcal G_N}(\tau_NS[-i],P),\quad i\geq0.\]
+Put \(\sigma_N=\tau_NF\) and \(\psi_N=\kappa\rho_N\). Then
+\(\sigma_N\dashv\psi_N\), and the derived unit
+\[K\longrightarrow\mathbf R\psi_N(\sigma_NK)\]
+is an isomorphism for every \(K\in D^+(k)\).
+\end{theorem}
+
+
+\begin{proof}
+The exact inclusion \(j_N:\mathcal G_N\to\mathcal G\) is left
+adjoint to \(\tau_N\), so truncation preserves injectives. D001 shows
+that \(F\) does too. The underived unit is the Hom isomorphism of
+D002 at \(i=0\). Apply it termwise to a bounded-below injective
+resolution: \(\sigma_N\) takes that resolution to injectives, and
+\(\psi_N\sigma_NI^\bullet=I^\bullet\). Derived adjunction therefore
+also gives full faithfulness of \(\sigma_N\) on \(D^+(k)\).
+\end{proof}
+
+\begin{theorem}[Exact recovery from the localizing weight quotient]
+\label{theorem-sa08-d005}
+Put \(S=\Gamma_k(T)=\bigoplus_{n\ge0}k e_n\), with \(e_n=T^{[n]}\), and let \(\mathcal G=\operatorname{Gr}_{\ge0}(S)\) be the category of nonnegatively weight-graded \(S\)-modules. Write \(F(M)=M\otimes_kS\), \(\kappa(P)=P_0\), and \(\tau_N\) for removal of weights below \(N\); \(S[-i]\) places its generator in weight \(i\). The exact left adjoint \(L\) of \(F\) is the quotient of \(\bigoplus_nP_n\) by \([e_ax]_{n+a}=\binom{n+a}{n}[x]_n\) for \(x\in P_n\). Let \(\mathcal T\) be the localizing Serre closure of bounded-weight
+modules in \(\mathcal G\), and let \(Q:\mathcal G\to\mathcal H=
+\mathcal G/\mathcal T\) have fully faithful section functor \(R\).
+The functor \(L\) factors through an exact \(\overline L:\mathcal H
+\to\operatorname{Mod}(k)\). For
+\[\sigma=QF,\qquad\psi=\kappa R\]
+one has \(\overline L\dashv\sigma\dashv\psi\), and
+\[RQF(M)=F(M),\qquad R^qR(QF(M))=0\quad(q>0),\qquad
+ K\simeq\mathbf R\psi\sigma K\quad(K\in D^+(k)).\]
+Thus the repaired infinite-shadow derived unit is an isomorphism.
+\end{theorem}
+
+
+\begin{proof}
+The category \(\mathcal G\) is a Grothendieck category of modules over
+a small graded ring category, so its localizing Serre quotient and
+section exist. Exactness and preservation of colimits show that
+\(\ker L\) is localizing Serre. D001 shows that it contains every
+bounded-weight module, hence \(\mathcal T\). The exact quotient
+universal property gives \(\overline L\).
+
+For \(V\in\mathcal T\), derived exact adjunction gives
+\[\operatorname{Ext}^q_{\mathcal G}(V,F(M))
+ =\operatorname{Ext}^q_k(LV,M)=0\quad(q\geq0).\]
+This implies saturation. More explicitly, the unit
+\(F(M)\to RQF(M)\) has torsion kernel and cokernel. Its kernel is
+zero by the Hom vanishing. The extension by its cokernel splits by
+\(\operatorname{Ext}^1\) vanishing. A section object has no torsion
+subobject, so the splitting forces the cokernel to vanish as well.
+Consequently
+\[\operatorname{Hom}_{\mathcal H}(QP,QF(M))
+ =\operatorname{Hom}_{\mathcal G}(P,F(M))
+ =\operatorname{Hom}_k(LP,M),\]
+proving \(\overline L\dashv\sigma\). The other adjunction follows
+from \(Q\dashv R\) and \(F\dashv\kappa\). Since \(\overline L\) is exact,
+\(\sigma\) preserves injectives. For a \(k\)-injective resolution,
+\(R\sigma I^\bullet=F(I^\bullet)\). The exactness of \(F\) proves the
+higher vanishing for \(R\); applying \(\kappa\) proves the derived unit.
+The same argument works for bounded-below complexes.
+\end{proof}
+
+\section{Integral divided-power repairs and strict lifting obstructions}
+\label{section-integral-divided-power-repairs-and-stric-11}
+
+\noindent
+Results library, Chapter 297. This chapter continues chapter 296 with explicit strict divided-power cochain attachments, coefficient-module obstructions and reductions of the integral common-source and localization questions. Results 297.5–297.12 and 297.32 construct finite quadratic repairs with actual target maps, while 297.24–297.30 exhibit low-degree torsion and coefficient nonflatness that can persist through saturation. The common-source reductions 297.39 and 297.48 and localization comparison 297.40 concern fixed finite form ranges; the two general integral questions remain open. Results 297.62 and 297.67–297.74 separate free graded PD algebra constructions from valid chain-lifting and Tate-resolution comparisons. The proofs invoke Dold–Kan, Nagpal and Snowden, Fu and Nuiten (2026), and Caradot and Lin (arXiv:2511.22614v4); the extracted source does not supply complete dates for every cited work. Its natural Stacks neighbors are Simplicial Methods, Divided Power Algebra, Homological Algebra, Differential Graded Algebra and Derived Categories; chapter 299 returns to geometric crystal restrictions.
+
+\begin{theorem}[Exact hypotheses for universal chain lifting]
+\label{theorem-b004}
+For termwise-free \(X\), \(F_k(X)\) is the free PD cochain algebra \(\Gamma_k(X^{\mathrm{even}})\otimes_k\Lambda_k(X^{\mathrm{odd}})\) with differential extending that of \(X\). Fix a cochain complex \(X\) of projective \(k\)-modules.
+
+\begin{enumerate}
+\item
+  Every chain map from \(X\) lifts through every degreewise
+  surjection of complexes precisely when \(X\) is contractible.
+\item
+  Every chain map from \(X\) lifts through every degreewise
+  surjective quasi-isomorphism precisely when \(X\) is K-projective,
+  meaning that \(\operatorname{Hom}_k(X,K)\) is acyclic for every acyclic \(K\).
+\end{enumerate}
+
+For termwise-free \(X\), the same two characterizations hold with chain
+maps replaced by PD dg maps out of \(F_k(X)\) and with the tested
+morphisms required to be surjective, respectively surjective
+quasi-isomorphisms, on their PD ideals. Every bounded-above complex of
+projectives meets the hypothesis in the second assertion.
+\end{theorem}
+
+
+\begin{proof}
+For every complex \(Y\), form
+\[C(Y)^n=Y^n\oplus Y^{n-1},\quad
+d_C(a,b)=(d_Ya,a-d_Yb),\quad p(a,b)=a.                           \qquad(\text{B.8})\]
+This is a complex, \(p:C(Y)\to Y\) is a degreewise-surjective chain map,
+and \(h_C(a,b)=(b,0)\) has degree \(-1\) with \(d_Ch_C+h_Cd_C=1\).
+Universal lifting applied to \(p:C(X)\to X\) and \(1_X\) gives a chain
+section \(s\). Then \(ph_Cs\) contracts \(X\).
+Conversely, for a contraction \(h\) of \(X\), a graded lift \(g:X\to E\)
+through \(q:E\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  Y\) produces
+\[\ell=d_Egh+ghd_X:X\longrightarrow E.\]
+The map \(\ell=\partial(gh)\) is a cocycle, and
+\(q\ell=\rho(d_Xh+hd_X)=\rho\). This proves the first assertion,
+including its necessity.
+
+For the second assertion, the kernel \(K\) of a surjective
+quasi-isomorphism is acyclic, by the long exact cohomology sequence.
+K-projectivity therefore kills the obstruction in {(B.7)}.
+Conversely let \(Y\) be acyclic. Both \(C(Y)\) and \(Y\) are acyclic,
+so {(B.8)} is a surjective quasi-isomorphism. Every chain map
+\(f:X\to Y\) consequently factors as \(p\ell\) for a chain map
+\(\ell:X\to C(Y)\) and is null-homotopic via \(ph_C\ell\).
+Apply this also to each shift of \(Y\). The cycles of degree \(r\) in
+{(B.6)} identify, with the stated shift signs, with chain maps
+\(X\to Y[r]\), and their boundaries identify with null-homotopic maps.
+Thus every \(H^r\operatorname{Hom}_k(X,Y)\) is zero.
+
+For the PD assertions, sufficiency follows from {(B.4)}.
+Necessity uses the square-zero functor
+\(S:\mathrm{Cplx}(k)\to\mathrm{PDdgAlg}(k)\),
+\(S(Y)=(k\oplus Y,Y,\gamma_{>1}=0)\), whose identities were checked
+in the proof of B-001. Every map \(q:E\to Y\) gives \(S(q)\) with exactly
+the same map on ideals. A PD lift restricts to a chain lift, so testing
+these actual triples already forces both necessary conditions.
+
+For the final assertion we use the known null-homotopy result
+[B\_StacksProjective, Lemma 13.19.4]: a map from a bounded-above
+projective complex to an acyclic complex is null-homotopic. Applied
+to each shift of the acyclic complex, with {(B.6)}, it states
+exactly that its Hom complex is acyclic. Equivalently, the descending
+construction lifts at degree \(n\) the closed remainder
+\(a^n-(-1)^r h^{n+1}d_X^n\) through
+\(d:K^{n+r-1}\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  Z^{n+r}K\).
+The construction begins above the bound and uses projectivity at every
+degree; it imposes no lower bound and no finite-rank assumption.
+\end{proof}
+
+\begin{proposition}[An unbounded free complex can fail quasi-isomorphic lifting]
+\label{proposition-b005}
+Termwise freeness alone remains insufficient for lifting through a
+surjective quasi-isomorphism for unbounded complexes. Explicitly, over \(k=\mathbf Z/4\mathbf Z\), take \(X^n=k\) in every integer degree with differential multiplication by two. This complex is acyclic and termwise free but not contractible. The surjective quasi-isomorphism from its contractible mapping-cone complex onto \(X\) has no chain section; the associated square-zero PD algebras yield the same failure for maps from the free PD algebra on \(X\).
+\end{proposition}
+
+
+\begin{proof}
+The standard example in [B\_Spaltenstein1988, p.~124, example (1) and the following
+definition] has \(k=\mathbb Z/4\),
+\(X^n=k\) for every \(n\in\mathbb Z\), and \(d_X^n=2\).
+It is acyclic, since both the kernel and image of multiplication by two
+are \(2k\). A contraction would require
+\(2h^n+2h^{n+1}=1\) in \(k\) in every degree, which is impossible.
+The map \(p:C(X)\to X\) in {(B.8)} is a surjective
+quasi-isomorphism with no chain section, because a section would give
+the contraction \(ph_Cs\).
+Applying \(S\) gives a morphism of actual square-zero PD dg triples,
+surjective and a quasi-isomorphism on ideals, for which the map
+\(F_k(X)\to S(X)\) induced by \(1_X\) has no PD dg lift.
+The program checks \(\ker(2)=\operatorname{im}(2)\) and all sixteen
+possible scalar pairs in the local contraction equation over \(k\).
+The complex is unbounded; this finite calculation certifies the
+degreewise contradiction, not a finite truncation replacement.
+\end{proof}
+
+\bibliography{derived-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

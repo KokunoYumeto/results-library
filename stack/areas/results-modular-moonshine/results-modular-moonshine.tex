@@ -1,0 +1,2924 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Modular forms, moonshine and theta series}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter collects the results of this project's AI research runs in this area, 77 of them, from 2 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+
+\section{Moonshine after Alpöge's theorem Dirichlet shadows, off-line Epstein zeros, and CM reductions}
+\label{section-moonshine-after-alp-ge-s-theorem-dirichl-1}
+
+\begin{remark}[Statement; no proof was located in the run's text: All scalar umbral shadows]
+\label{proposition-prop-all-scalar-shadows}
+Among the \(303\) components \(S^X_r\), with \(X\) running through the twenty-three
+Niemeier root systems and \(1\leq r<m(X)\), exactly \(92\) vanish identically,
+\(39\) have one primitive Dirichlet character in
+[eq:primitive-shadow-expansion], and \(172\) have at least two.
+Every one of those \(172\) components has the unconditional off-line zeros
+of Theorem~\ref{theorem-thm-shadow-zero-classification}.
+The single-character and zero components are specified in the table below;
+all components not listed in either category are mixed.
+
+Of the \(39\) single-character components, \(21\) have a monomial
+\(P_\psi(z)\), ten have a monomial times \(1+p^{-z}\), and eight have a monomial
+times \(1+p^{1-z}\), with \(p=2\) or \(3\).
+For these last eight, the additional zeros are
+\begin{equation}
+ s=1+\frac{(2j+1)\pi i}{2\log p},\qquad j\in\mathbb Z.
+\end{equation}
+They are present unconditionally and cannot be cancelled by a Dirichlet
+\(L\)-function, which is nonvanishing at \(\Re(2s-1)=1\).
+The eight cases are
+\[\begin{array}{c|c|c}
+ X&r&p\\\hline
+ A_{11}D_7E_6&4,8&2\\
+ E_6^4&4,8&2\\
+ A_{17}E_7&9&3\\
+ D_{10}E_7^2&3,9,15&3.
+ \end{array}\]
+Consequently, under the Dirichlet Riemann hypothesis, every zero of any of
+the \(39\) single-character components with \(\Re s>1/2\) lies on
+\(\Re s=3/4\) or on the explicitly described line \(\Re s=1\).
+\end{remark}
+
+
+\begin{theorem}
+\label{theorem-thm-niemeier-absolute-zeros}
+Let \(A,B\) be nonzero complex numbers and put
+\[Z(s)=A\zeta(s)\zeta(s-11)+B L(\Delta,s).\]
+There is a number \(\delta>0\), depending on \(A,B\), such that, for every
+\(12<\alpha<\beta<12+\delta\), the function \(Z\) has
+\(\gg_{\alpha,\beta,A,B}T\) distinct zeros in
+\[\alpha<\Re s<\beta,\qquad 0<\Im s<T.\]
+In particular every rank-24 even unimodular lattice has infinitely
+many Epstein-series zeros in \(\Re s>12\), where its defining Dirichlet
+series converges absolutely. Such zeros occur arbitrarily close to
+the line \(\Re s=12\) from the right. Simplicity is not asserted here.
+\end{theorem}
+
+
+\begin{proof}
+For a collection of phases \(z=(z_p)_p\), \(|z_p|=1\), extend \(z\)
+completely multiplicatively to positive integers. For an absolutely
+convergent Dirichlet series, a subscript \(z\) will mean multiplication
+of its coefficient at \(n\) by \(z(n)\). In \(\Re s>12\), all the Euler
+products used below converge absolutely and are nonzero. Put
+\[R_z(s)=\frac{L(\Delta,s)_z}
+                  {\zeta(s)_z\zeta(s-11)_z}.\]
+The local factor at a prime \(p\) is
+\[R_{p,z}(s)=
+ \frac{(1-z_pp^{-s})(1-z_pp^{11-s})}
+ {1-\tau(p)z_pp^{-s}+p^{11}z_p^2p^{-2s}}.\]
+Let \(\alpha_p,\beta_p\) be the two roots with
+\(\alpha_p+\beta_p=\tau(p)\) and \(\alpha_p\beta_p=p^{11}\).
+Only the elementary bounds \(|\alpha_p|,|\beta_p|\le p^6\) are
+needed. Indeed the boundedness of
+\(y^6|\Delta(x+iy)|\) on the upper half-plane, followed by the
+Fourier coefficient integral with \(y=1/n\), gives
+\(\tau(n)=O(n^6)\). For each fixed prime, therefore, the series
+\[\sum_{j\ge0}\tau(p^j)T^j
+       =\frac1{1-\tau(p)T+p^{11}T^2}\]
+has radius of convergence at least \(p^{-6}\). Its two denominator
+zeros are genuine poles, since the numerator is one. Their absolute
+values are consequently at least \(p^{-6}\), proving the claimed
+bounds without Deligne's theorem.
+
+Fix a real \(\sigma>12\) and define
+\(b_p=p^{11-\sigma}\). Use the logarithms given by the convergent
+power series for \(\log(1-u)\). Then
+\begin{equation}
+ \log R_z(\sigma)=-\sum_p b_pz_p+E_\sigma(z).
+\end{equation}
+Both the error and its first derivatives when any group of prime
+phases is varied by one common angle are bounded by an absolute
+constant, uniformly for \(\sigma\ge12\). To see this directly, write
+the prime error as
+\begin{align*}
+ e_{p,\sigma}(v)={}&\log(1-p^{-\sigma}v)
+  +\log(1-b_pv)+b_pv\\
+ &-\log(1-\alpha_pp^{-\sigma}v)
+  -\log(1-\beta_pp^{-\sigma}v).
+\end{align*}
+For \(|v|=1\), both its absolute value and its angular derivative are
+\(O(p^{-2}+p^{-6})\), because \(b_p\le p^{-1}\le1/2\) and
+\(|\alpha_pp^{-\sigma}|,|\beta_pp^{-\sigma}|\le p^{-6}\).
+The sums of these bounds converge. They also justify termwise
+differentiation. Thus this is a uniform \(C^1\) estimate, not merely
+a pointwise first-order expansion.
+
+Let
+\[S(\sigma)=\sum_p b_p,\qquad \mu=S(\sigma)/3.\]
+The divergence of \(\sum_p1/p\) and monotone convergence show that
+\(S(\sigma)\to\infty\) as \(\sigma\downarrow12\). Partition the primes
+into three groups greedily: in increasing prime order, put the next
+prime in a group with currently smallest accumulated weight.
+At every finite stage the three accumulated weights differ by at
+most \(1/2\), since every new weight is at most \(1/2\). Passing to the
+limit at the fixed \(\sigma>12\) gives group sums
+\[S_j=\mu+O(1),\qquad j=1,2,3,\]
+with an absolute error bound. The groups may depend on \(\sigma\);
+continuity of that partition as \(\sigma\) changes is not needed.
+
+Prescribe the phases to be
+\[z_p=\begin{cases}
+ e^{i(2\pi/3+u)},&p\text{ in group }1,\\
+ e^{i(4\pi/3+v)},&p\text{ in group }2,\\
+ 1,&p\text{ in group }3.
+ \end{cases}\]
+Given any nonzero complex number \(c\), choose one value \(\ell\) of
+\(\log c\). By [eq:absolute-zero-log], the maps from a fixed
+small real disk around \((0,0)\) to \(\mathbb C\simeq\mathbb R^2\),
+\[\Phi_\sigma(u,v)=
+       \frac{\log R_z(\sigma)-\ell}{\mu},\]
+converge uniformly with their first derivatives, as
+\(\sigma\downarrow12\), to
+\[\Phi_0(u,v)=-e^{i(2\pi/3+u)}-e^{i(4\pi/3+v)}-1.\]
+The limiting map vanishes at \((0,0)\) and has real Jacobian
+\[D\Phi_0(0,0)=
+ \begin{pmatrix}\sqrt3/2&-\sqrt3/2\\1/2&1/2\end{pmatrix},
+ \qquad \det D\Phi_0(0,0)=\sqrt3/2\ne0.\]
+For completeness, the stability of this zero follows quantitatively
+from the contraction principle. Write \(J_0=D\Phi_0(0,0)\). Choose
+a closed disk of radius \(r\) so small that
+\(\|I-J_0^{-1}D\Phi_0\|\le1/4\) there. For sufficiently small
+\(\sigma-12\), uniform \(C^1\) convergence gives
+\(\|I-J_0^{-1}D\Phi_\sigma\|\le1/2\) and
+\(\|J_0^{-1}\Phi_\sigma(0,0)\|\le r/2\).
+The map \(x\mapsto x-J_0^{-1}\Phi_\sigma(x)\) maps that disk to
+itself and is a contraction. Its fixed point gives
+\[R_z(\sigma)=c.\]
+Thus every prescribed \(c\ne0\) occurs for a suitable prime-phase
+assignment at every real \(\sigma\) sufficiently close to 12 from
+the right.
+
+Take \(c=-A/B\). Multiplicativity of the twist and absolute convergence
+show that
+\[Z_z(s)=A\zeta(s)_z\zeta(s-11)_z+B L(\Delta,s)_z,\]
+so the phase assignment just constructed gives \(Z_z(\sigma)=0\).
+This twisted function is not identically zero. Its coefficient at
+\(n=1\) is \(A+B\); if this vanishes, its coefficient at \(n=2\) is
+\(z(2)(2049A-24B)=2073A z(2)\ne0\). The zero at \(\sigma\) is
+therefore isolated and of finite order.
+
+Choose a small closed disk centered at \(\sigma\), lying in a prescribed
+strip \(\alpha<\Re s<\beta\) with \(12<\alpha<\beta\), and with
+\(Z_z\) nonzero on its boundary. Absolute convergence gives uniform
+tails on that disk. For any sufficiently small positive tolerance,
+approximation of \(p^{-it}\) to \(z_p\) for finitely many primes
+therefore implies uniform approximation of \(Z(s+it)\) to \(Z_z(s)\)
+on the boundary. The numbers \(\log p\) for these finitely many
+primes are rationally independent. Continuous Kronecker
+equidistribution implies that the set of such \(t\in[0,T]\) has
+positive asymptotic lower density. Rouché's theorem gives a zero
+of \(Z\) in every corresponding translated disk. Selecting disjoint
+translated disks loses only a bounded factor: a disk of fixed
+radius excludes a bounded interval of possible translation
+parameters. Hence there are \(\gg T\) distinct zeros with heights
+between zero and \(T\); bounded adjustments at the endpoints are
+irrelevant.
+
+For a rank-24 even unimodular lattice, take
+\(A=C=65520/691\) and \(B=r_L(2)-C\). Both are nonzero since
+\(r_L(2)\) is an integer and \(C\) is not. In the Leech case \(A+B=0\),
+and the nonzero coefficient used above is precisely
+\(2073C=196560\), its norm-four shell. This proves the last assertions
+without assuming that a norm-two shell is present.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-residue-eta}
+The squares in \((\mathbb Z/840\mathbb Z)^\times\) form the cyclic group
+\(S=\langle289\rangle\) of order six. Under \(289\mapsto c\), an element
+of order \(d\) has Frame shape \(d^{24/d}\). Its eta product is
+\(F_d(\tau)=\eta(d\tau)^{24/d}\), and the four products are normalized
+newforms, as follows:
+\[\begin{array}{c|c|c|c}
+ d&F_d&\text{weight}&\text{level}\\\hline
+ 1&\Delta&12&1\\
+ 2&\eta(2\tau)^{12}&6&4\\
+ 3&\eta(3\tau)^8&4&9\\
+ 6&\eta(6\tau)^4&2&36
+\end{array}\]
+Exactly the last two have complex multiplication, in both cases by
+\(\mathbb Q(\sqrt{-3})\). This occurs exactly when the cubic character
+modulo seven is nontrivial on the element of \(S\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-fricke-glue}
+For \(n\in\{2,3,4,5,7,9,13,25\}\), the normalized Hauptmodul of
+the group generated by \(\Gamma_0(n)\) and the Fricke involution \(W_n\) is
+\[J_n^+=T_n+e+\frac{C_n}{T_n}.\]
+The corresponding Monster classes, in the same order, are
+\(2A,3A,4A,5A,7A,9A,13A,25A\).
+For the root system \(A_5^4D_4\), put
+\[T_6=\frac{\eta(\tau)^5\eta(3\tau)}
+              {\eta(2\tau)\eta(6\tau)^5}.\]
+The glue order is \(72\), and the normalized Hauptmodul
+\[J_6=T_6+5+\frac{72}{T_6}\]
+is the McKay--Thompson series \(6B\). Its group is
+\(\langle\Gamma_0(6),W_6\rangle\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Niemeier zeros]
+\label{theorem-thm-niemeier-offline}
+\emph{In its source, before it:} Let \(L\) be any even unimodular positive-definite lattice of rank \(24\), including the Leech lattice, and put \[\Theta_L(\tau)=\sum_{v\in L}q^{(v,v)/2},\qquad N_2(L)=\#\{v\in L:(v,v)=2\},\qquad A=\frac{65520}{691}.\] Since \(M_{12}(\mathrm{SL}_2(\mathbb Z))\) is spanned by \(E_{12}\) and \(\Delta\), comparison of the constant and first Fourier coefficients gives \[\Theta_L=E_{12}+\bigl(N_2(L)-A\bigr)\Delta,\qquad Z_L(w)=A\zeta(w)\zeta(w-11)+\bigl(N_2(L)-A\bigr)L(\Delta,w).\] Here \(Z_L(w)=\sum_{v\ne0}((v,v)/2)^{-w}\) initially for \(\Re w>12\).
+
+For every even unimodular positive-definite rank-\(24\) lattice \(L\) and every
+\(23/2<\alpha<\beta<12\), there are positive constants \(c_1,c_2,T_0\) such that
+for \(T\geq T_0\),
+\[c_1T\leq\#\{w:Z_L(w)=0,\ \alpha<\Re w<\beta,\ 0<\Im w<T\}
+       \leq c_2T.\]
+The upper bound counts multiplicities; the lower bound can count distinct
+simple zeros. The same assertion holds in the reflected strip
+\(12-\beta<\Re w<12-\alpha\).
+In particular the Leech Epstein zeta function has infinitely many zeros
+off \(\Re w=6\), and so does every Niemeier Epstein zeta function.
+No Riemann hypothesis is an assumption of this theorem.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-weight-one-list}
+The distinct weight-one eta products for \(M_{24}\) are
+\[\eta(\tau)\eta(23\tau),\qquad
+ \eta(3\tau)\eta(21\tau),\qquad
+ \eta(12\tau)^2.\]
+They are irreducible dihedral cusp forms.
+For \(\mathrm{Co}_0\), the five distinct cuspidal products are
+those in Table~[tab:weight-one-cusp]; all other 23 distinct
+products are given in the following table.
+For each noncuspidal row, if \(P(s)=\sum_t c_t t^{-s}\), then
+\begin{equation}
+ \eta_\pi(\tau)=\sum_t c_tE_{d_1,d_2}(t\tau),\qquad
+ L(\eta_\pi,s)=P(s)L(s,\chi_{d_1})L(s,\chi_{d_2}).
+\end{equation}
+The primitive Galois representation in that row is
+\(\chi_{d_1}\oplus\chi_{d_2}\), hence reducible.
+Its Hecke character over the imaginary quadratic field of the
+listed discriminant \(D\) is
+\(\chi_{d_1}\circ\mathrm N_{K/\mathbb Q}\), equivalently
+\(\chi_{d_2}\circ\mathrm N_{K/\mathbb Q}\).
+The factors \(P\) are part of the displayed eta-product
+\(L\)-series and cannot be discarded.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-m11-class}
+Let \(D=f^2D_0<0\) be a discriminant, with \(D_0\) fundamental,
+\(f\ge1\), and \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  D\). Put \(q_0=|D_0|\) and
+\begin{equation}
+ B(D)=\chi_{D_0}(3)\bigl(1-\chi_{D_0}(2)\bigr)
+ \prod_{\substack{\ell^e\parallel f\\\ell\ \text{odd}}}
+ \left(1+(\ell-\chi_{D_0}(\ell))
+                  \frac{\ell^e-1}{\ell-1}\right).
+\end{equation}
+Then
+\[A(D)=\frac{\sqrt{q_0}}{\pi}\,B(D)L(1,\chi_{D_0}).\]
+For \(q\ge3\), define
+\begin{align*}
+ U(q)&=2e^\gamma
+ \left(\log\log q-\log2+\frac12+\frac1{\log\log q}\right),\\
+ V(q)&=\frac{\pi^2}{12e^\gamma}
+ \left(\log\log q-\log2+\frac12+\frac1{\log\log q}
+                  +\frac{14\log\log q}{\log q}\right)^{-1}.
+\end{align*}
+Alpöge's Dirichlet Riemann hypothesis and the explicit
+Lamzouri--Li--Soundararajan bounds imply
+\begin{equation}
+ \frac{|B(D)|\sqrt{q_0}}{\pi}V(q_0)
+ \le |A(D)|\le
+ \frac{|B(D)|\sqrt{q_0}}{\pi}U(q_0).
+\end{equation}
+If \(B(D)\ne0\), \(A(D)\) has its sign; if \(B(D)=0\), \(A(D)=0\).
+For fundamental \(D\), this reduces to
+\[A(D)=\chi_D(3)(1-\chi_D(2))H(D).\]
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Character constituents at every lambency]
+\label{theorem-thm-all-shadow-characters}
+Let \(N=2m\), let \(d\mid N\), put \(Q=N/d\), and let \(\chi\) be an odd Dirichlet
+character modulo \(Q\). Define
+\[G_{d,\chi}(\tau)=\sum_{r\bmod Q}\chi(r)S_{m,dr}(\tau).\]
+Then
+\begin{equation}
+ L(G_{d,\chi},s)=2d\left(\frac{4m}{d^2}\right)^sL(2s-1,\chi).
+\end{equation}
+If \(\chi^*\) is the primitive character inducing \(\chi\), of conductor \(f\), then
+\begin{equation}
+ L(2s-1,\chi)=L(2s-1,\chi^*)
+ \prod_{\substack{p\mid Q\\p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  f}}
+       \left(1-\chi^*(p)p^{1-2s}\right).
+\end{equation}
+Consequently the Dirichlet Riemann hypothesis implies that every zero of
+this nonzero constituent in \(1/2<\Re s<1\) satisfies \(\Re s=3/4\).
+The omitted Euler factors have their zeros on \(\Re s=1/2\).
+Every component of every fixed umbral shadow or twined shadow is a finite
+linear combination of the \(G_{d,\chi}\).
+\end{remark}
+
+
+\begin{proposition}[Test-function equation]
+\label{proposition-prop-mock-test-function}
+For a smooth compactly supported function \(\phi:(0,\infty)\to\mathbb C\), put
+\[\mathcal L_{\widehat H}(\phi)=
+       \int_0^\infty\widehat H(iy)\phi(y)\,dy,
+ \qquad \phi^\vee(y)=y^{-3/2}\phi(1/y).\]
+Then
+\begin{equation}
+ \mathcal L_{\widehat H}(\phi)
+       =W\mathcal L_{\widehat H}(\phi^\vee).
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+All integrals converge because the support is a compact subset of
+\((0,\infty)\). Substitute \(y=1/t\) and use
+[eq:mock-axis-transformation]. The Jacobian \(t^{-2}\) combines with
+\(t^{1/2}\) to give \(t^{-3/2}\), which is precisely the displayed dual test
+function.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: The two residue symbols]
+\label{proposition-prop-residue-symbol}
+Put \(\omega=e^{2\pi i/3}\), choose the quartic character modulo five
+by \((2/5)_4=i\), and put
+\(\pi=3+\omega^2=2-\omega\), a prime of norm seven in \(\mathbb Z[\omega]\).
+Then the character of \(S\) which sends \(289\) to \(e^{\pi i/3}\) is
+\[\kappa(r)=\left(\frac r5\right)_4
+                \left(\frac r\pi\right)_3 .\]
+In particular its cubic factor is the restriction to rational integers
+of the cubic residue character at \(\pi\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Classification of zeros of a scalar shadow]
+\label{theorem-thm-shadow-zero-classification}
+Let \(H\) be a nonzero fixed linear combination of the \(S_{m,r}\), and write its
+coefficient function \(c\) as above. There is a unique finite expansion
+\begin{equation}
+ D_c(z)=\sum_{\psi\ \text{primitive}}P_\psi(z)L(z,\psi)
+\end{equation}
+in which each \(P_\psi\) is a Dirichlet polynomial. All characters occurring
+are odd.
+
+If at least two \(P_\psi\) are nonzero, there is an \(\epsilon>0\) such that,
+for every \(3/4<\alpha<\beta\leq1+\epsilon\), the number of distinct zeros of
+\(L(H,s)\) in
+\[\alpha<\Re s<\beta,\qquad |\Im s|\leq T\]
+is bounded above and below by positive constant multiples of \(T\), for all
+sufficiently large \(T\). In particular there are infinitely many zeros in
+\(\Re s>1\). These conclusions need no Riemann hypothesis.
+
+If exactly one \(P_\psi\) is nonzero, the zeros are those of
+\(P_\psi(2s-1)\) and \(L(2s-1,\psi)\), with multiplicity, apart from no further
+factors. The Dirichlet Riemann hypothesis controls the second factor only.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-cusp-isogeny}
+The smooth projective completion of
+\[C:\quad y^2=t(t+8)(t+9),\]
+with its point at infinity as origin, admits a degree-two isogeny to
+\[E:\quad v^2=(x-1)(x-2)(x+2)=x^3-x^2-4x+4.\]
+On the affine open set \(t\ne-9\), the isogeny is
+\begin{equation}
+ x=\frac{t^2+16t+72}{4(t+9)},\qquad
+ v=\frac{y(t+6)(t+12)}{8(t+9)^2}.
+\end{equation}
+Its kernel is \(\{O,(-9,0)\}\), and its pullback of \(dx/(2v)\)
+is \(2\,dt/(2y)\). The target is Cremona's curve \(24a1\),
+whose LMFDB label is \(24.a4\). Thus the Hasse--Weil \(L\)-function
+of \(C\) is that of \(\eta(2\tau)\eta(4\tau)\eta(6\tau)\eta(12\tau)\),
+including all finite local factors.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The shadow contribution]
+\label{proposition-prop-mock-shadow-mellin}
+Let \(\overline G(\tau)=\sum_{\nu>0}\overline{b(\nu)}q^\nu\) and set
+\begin{equation}
+ C(s)=(4\pi)^{-s}\frac{\Gamma(s)}{s-1/2}
+ {}_2F_1\left(s-\tfrac12,s;s+\tfrac12;\tfrac12\right).
+\end{equation}
+For \(\Re s>1\), the ordinary Mellin transform of \(H^-\) converges absolutely
+and is
+\begin{equation}
+ \int_0^\infty H^-(iy)y^{s-3/2}\,dy=-C(s)L(\overline G,s).
+\end{equation}
+Let \(\mathcal M_{H^+}(s)\) denote the holomorphic-part Mellin transform with
+the regularization fixed by
+[eq:mock-tail-regularization]--[eq:mock-regularized-Mellin] and
+linearity. Then, by meromorphic continuation,
+\begin{align}
+ \mathcal M_{H^+}(s)-C(s)L(\overline G,s)
+ =W\bigl\{\mathcal M_{H^+}(3/2-s)
+       -C(3/2-s)L(\overline G,3/2-s)\bigr\}.
+\end{align}
+Every shadow \(L\)-function here is explicitly a sum of the
+\(L(2s-1,\psi)\) in Theorem~\ref{theorem-thm-all-shadow-characters}.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The degree-one part of every shadow]
+\label{theorem-thm-intro-dirichlet}
+Let \(m\geq2\), \(d\mid2m\), and let \(\chi\) be an odd Dirichlet character
+modulo \(2m/d\). For
+\(G_{d,\chi}=\sum_{r\bmod(2m/d)}\chi(r)S_{m,dr}\) one has
+\[L(G_{d,\chi},s)=2d(4m/d^2)^sL(2s-1,\chi).\]
+Every fixed component of every umbral shadow, including every twining,
+is a finite linear combination of these functions. Every zero of a
+nonzero \(G_{d,\chi}\) in \(1/2<\Re s<1\) lies on \(\Re s=3/4\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-primitive-cube}
+The characters \(\psi_{36}\) and \(\psi_{27}\) have infinity type one
+and conductors \(2\mathfrak p\) and \((3)\). Their primitive cubes coincide:
+\[\psi_{36}^3=\psi_{27}^3=\Psi,
+ \qquad \mathfrak f_\Psi=\mathfrak p.\]
+For an ideal prime to \(3\), choose any generator
+\(\gamma\equiv1\pmod{\mathfrak p}\). Then
+\(\Psi(\mathfrak a)=\gamma^3\) is well-defined, and
+\[f=\theta_{\psi_{36}}=\eta(6\tau)^4,
+ \quad g=\theta_\Psi=\eta(3\tau)^8,
+ \quad \theta_{\psi_{27}}=\eta(3\tau)^2\eta(9\tau)^2.\]
+For the usual arithmetic normalization of the finite local factors,
+\begin{equation}
+ L(\operatorname{Sym}^3f,s)=L(g,s)L(f,s-1)
+\end{equation}
+with no omitted primes. At \(p=2\) the factor on either side is
+\((1+8\,2^{-2s})^{-1}\); at \(p=3\) it is one. At every prime \(p\ge5\),
+\[a_p(g)=a_p(f)^3-3p\,a_p(f).\]
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Mixed shadows have off-line zeros]
+\label{theorem-thm-intro-mixed}
+Let \(H\ne0\) be a fixed linear combination of the \(S_{m,r}\), and express
+its periodic coefficient series uniquely as
+\[\sum_{n\geq1}c(n)n^{-z}=\sum_{\psi\ \text{primitive}}P_\psi(z)L(z,\psi),\]
+where the \(P_\psi\) are Dirichlet polynomials. If at least two are nonzero,
+there exists \(\epsilon>0\) such that, for every
+\(3/4<\alpha<\beta\leq1+\epsilon\), the number of distinct zeros of
+\(L(H,s)\) in \(\alpha<\Re s<\beta\), \(|\Im s|\leq T\), is bounded above
+and below by positive multiples of \(T\) for sufficiently large \(T\).
+This applies to \(5S_{6,1}+S_{6,5}\) and \(S_{6,1}+5S_{6,5}\).
+In particular, both have infinitely many zeros with \(\Re s>1\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Off-line zeros for every Niemeier Epstein function]
+\label{theorem-thm-intro-niemeier}
+Let \(L\) be a positive-definite even unimodular lattice of rank \(24\),
+and define
+\[Z_L(w)=\sum_{v\in L\setminus\{0\}}
+             \bigl((v,v)/2\bigr)^{-w}.\]
+For every \(23/2<\alpha<\beta<12\), there are positive constants
+\(c_1,c_2,T_0\), depending on \(L,\alpha,\beta\), such that for \(T\geq T_0\)
+the number of zeros in
+\(\alpha<\Re w<\beta\), \(|\Im w|\leq T\), counted with multiplicity,
+lies between \(c_1T\) and \(c_2T\). The lower bound also holds for
+distinct simple zeros. The reflected assertion holds in
+\(12-\beta<\Re w<12-\alpha\).
+In addition, there is \(\delta_L>0\) such that every strip
+\(12<a<b<12+\delta_L\) contains \(\gg_{L,a,b}T\) distinct zeros
+of \(Z_L\) of height at most \(T\). Thus zeros occur arbitrarily close
+to the absolute-convergence boundary from its right.
+\end{remark}
+
+
+\begin{proposition}
+\label{proposition-prop-m11-full}
+With this choice of parameter the full multiplicity is
+\[m_{55}(W_D)=A(D)+\frac14T_4(D)-\frac12T_8(D)
+                       +\frac{\kappa}{4}a_D.\]
+For odd fundamental \(D\), this becomes
+\[m_{55}(W_D)=
+ \chi_D(3)(1-\chi_D(2))H(D)+\frac{\kappa}{4}a_D.\]
+\end{proposition}
+
+
+\begin{proof}
+The character inner product in
+[CDM2025, equation~(4.3.1)] gives
+\[m_{55}=A-\frac18C_4+\frac14C_8+
+                          \frac{\Re(\lambda)}4a_D.\]
+The explicit trace functions in
+[CDM2025, equation~(4.2.11)] give
+\(C_4=-2T_4\) and \(C_8=-2T_8-4a_D\).
+For example,
+\(\theta^0_{4,0}-\theta^0_{4,4}
+=\sum_{b\in\mathbb Z}(-1)^bq^{b^2}\), while the corresponding
+difference for index \(16\) is
+\(\sum_b(-1)^bq^{4b^2}\).
+Multiplication by \(\theta^0_{1,0}\theta_{1,0}(\tau,z)\)
+then gives exactly the two ternary sums above.
+Substitution proves the first formula. For odd \(D\) the two
+ternary sums vanish. If \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  D\), Theorem~\ref{theorem-thm-m11-class}
+gives the second formula. If \(D\) is fundamental and \(3\mid D\),
+then \(v_3(D)=1\); the local class-number combination is zero,
+as is \(\chi_D(3)\), so the same formula holds.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-cm-theta-zeros}
+Among the \(24\) positive-definite even unimodular lattices of rank \(24\),
+\(\Theta_L\) vanishes at an imaginary quadratic argument only for
+the root systems \(E_8^3\) and \(D_{16}E_8\). In both cases the
+zero arguments are exactly the \(\mathrm{SL}_2(\mathbb Z)\)-orbit of
+\(\rho=e^{2\pi i/3}\).
+The genus-two theta series of the Leech lattice does not vanish at
+any point on the Humbert surface \(H_1\) represented by a pair
+of imaginary quadratic arguments.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The first mixed umbral component]
+\label{theorem-thm-l6-mixed-zeros}
+For \(X=A_5^4D_4\), the first untwined shadow component has transform
+\begin{equation}
+ L(S^X_1,s)=24^s\left\{
+ 3(1+3^{1-2s})L(2s-1,\chi_{-4})+
+ 2(1+2^{1-2s})L(2s-1,\chi_{-3})\right\}.
+\end{equation}
+It has infinitely many zeros off \(\Re s=3/4\), including infinitely many
+zeros in \(\Re s>1\), with the stripwise linear bounds of
+Theorem~\ref{theorem-thm-shadow-zero-classification}.
+The same conclusions hold for \(S^X_5\).
+\end{remark}
+
+
+\begin{lemma}
+\label{lemma-lem-level-three-basis}
+Put \(H=\eta(\tau)^{12}\eta(3\tau)^{12}\). Then
+\[F=\Delta(\tau)+729\Delta(3\tau)+102H,
+ \qquad F|_{12}W_3=F.\]
+The forms \(E(\tau),E(3\tau),\Delta(\tau),\Delta(3\tau),F(\tau)\)
+are a basis of \(M_{12}(\Gamma_0(3))\).
+\end{lemma}
+
+
+\begin{proof}
+The eta transformation law shows that \(H\) is a cusp form of weight
+twelve and trivial character at level three. Direct multiplication gives
+\(H=q^2-12q^3+54q^4+\cdots\). The index of \(\Gamma_0(3)\) is four,
+so the valence bound gives an injective map from \(M_{12}(\Gamma_0(3))\)
+to its coefficients of \(q^0,\ldots,q^4\). The five displayed forms with
+\(H\) in place of \(F\) have independent images. Thus they are a basis;
+the cusp space has dimension three and its old subspace is spanned by
+\(\Delta(\tau),\Delta(3\tau)\).
+
+With the normalization
+\(T_2\sum c_nq^n=\sum(c_{2n}+2^{11}c_{n/2})q^n\),
+coefficient comparison through \(q^4\) gives
+\[T_2H=\Delta+729\Delta(3\tau)+78H.\]
+Here \(c_{n/2}=0\) if \(n\) is odd; the finite comparison uses the product
+for \(H\) through \(q^8\). Both oldforms have \(T_2\) eigenvalue \(-24\).
+The displayed linear combination \(F\) has eigenvalue \(78\), so it
+spans the one-dimensional new subspace and is its normalized newform.
+Finally \(\Delta|W_3=729\Delta(3\tau)\) and \(H|W_3=H\), proving
+the Fricke sign. These comparisons are reproduced with exact rational
+coefficients in the accompanying coefficient program.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-tunnell-multiplicity}
+Let \(D<0\) be squarefree with \(D\equiv21\pmod{24}\),
+write \(n=|D|\), and let \(E_n:y^2=x^3-n^2x\).
+For the parameter \(\kappa\) defined above one has
+\[m_{55}(W_D)=\frac{\kappa}{8}a(n),\qquad
+ L(E_n,1)=\frac{\beta}{4\sqrt n}\,a(n)^2.\]
+Consequently
+\[m_{55}(W_D)^2=
+       \frac{\kappa^2\sqrt n}{16\beta}L(E_n,1),\qquad
+ |m_{55}(W_D)|=
+       \frac{|\kappa|}{4\sqrt\beta}\,
+       n^{1/4}\sqrt{L(E_n,1)}.\]
+If \(\kappa\ne0\), the zero multiplicities correspond exactly to
+zero central values. For \(\kappa\ne0\) and any \(X,M>0\), their exact counting
+relation is
+\[\begin{split}
+ &\#\{n\le X:\ n\ \text{squarefree},\ n\equiv3\ (24),\
+                    |m_{55}(W_{-n})|\le M\}\\
+ &\quad=
+ \#\{n\le X:\ n\ \text{squarefree},\ n\equiv3\ (24),\
+             \sqrt n\,L(E_n,1)\le16\beta M^2/\kappa^2\}.
+ \end{split}\]
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Symmetric powers in the twined shadow]
+\label{theorem-thm-l6-sympowers}
+Choose the faithful two-dimensional complex representation \(V\) of \(G\)
+whose trace on one of the order-eight classes is \(\sqrt{-2}\). Then
+\[\det V=\delta,\qquad
+ a-1=\operatorname{tr}\operatorname{Sym}^2V,\qquad
+ b=\operatorname{tr}\operatorname{Sym}^3V,\qquad
+ a+c=1+\operatorname{tr}\operatorname{Sym}^4V.\]
+Moreover
+\[V\otimes\operatorname{Sym}^2V
+   \simeq\operatorname{Sym}^3V\oplus(V\otimes\det V),\qquad
+ V\otimes\det V\simeq\overline V.\]
+The centre \(-I\) acts on \(\operatorname{Sym}^kV\) by \((-1)^k\).
+The nonzero isotypic combinations of every fixed twining are constant
+multiples of the five Dirichlet constituents in
+[eq:l6-A]--[eq:l6-4].
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-ogg-cutoffs}
+\emph{In its source, before it:} Let \(h(D)\) denote the proper ideal class number of the quadratic order of discriminant \(D<0\), and let \(\chi_D\) denote the Kronecker character.
+
+For every prime \(p>7000\), one has \(r(p)<s(p)\), without any
+Riemann hypothesis. Under the Dirichlet Riemann hypothesis the same
+conclusion follows for every prime \(p>4300\).
+The equality \(r(p)=s(p)\), for \(p\ge5\), holds exactly for
+\[5,7,11,13,17,19,23,29,31,41,47,59,71.\]
+Together with \(2,3\), these are the primes for which
+\(X_0(p)/\langle W_p\rangle\) has genus zero.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{theorem-thm-universal-theta-coordinates}
+Let \(\Lambda\) be the Leech lattice and let \(P\) be a totally isotropic
+two-dimensional subspace of \(\Lambda/3\Lambda\), with quadratic form
+\(x\mapsto(x,x)/2\pmod3\). Set
+\[J_P=\{x\in\Lambda:(x,P)\equiv0\pmod3\},\]\[k=\#\{x\in J_P:(x,x)=4\},\qquad
+ t=\#\{u\in3J_P^\vee:(u,u)=6\}.\]
+Then \(J_P\) has determinant \(81\), level three, and theta series
+\begin{equation}
+ \Theta_{J_P}=aE(\tau)+bE(3\tau)
+            +x\Delta(\tau)+y\Delta(3\tau)+zF(\tau),
+\end{equation}
+where
+\[z=\frac{k-2073aC}{102},\qquad
+ x=-aC-z,\qquad
+ y=59049t-bC-729z.\]
+Moreover \(t\in\{0,2,4,6,8\}\): half of \(t\) is the number of
+lines of \(P\) represented by norm-six vectors of \(\Lambda\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Finite computation on the representatives]
+\label{theorem-thm-129-theta}
+For each of the 129 plane representatives, the reconstructed lattice
+is even, positive definite, rootless, of determinant \(81\) and level
+three. The pairs \((k,t)\) in
+Theorem~\ref{theorem-thm-universal-theta-coordinates} give precisely the
+18 theta series in Table~[tab:18theta]. The last column counts
+representatives, not orbit sizes. Complete rational values of all five
+coordinates, separately for every representative, are tabulated by
+the workbench program \emph{Ternary theta coordinates}.
+\end{remark}
+
+
+\section{The CM Hecke Riemann hypothesis after Alpöge: the three Eisenstein-field eta forms}
+\label{section-the-cm-hecke-riemann-hypothesis-after-al-2}
+
+\begin{remark}[Statement; no proof was located in the run's text: Finite phases]
+\label{theorem-thm-phase}
+Let \(V\) be a finite-dimensional complex vector space, let
+\(F\in\operatorname{GL}(V)\), and let \(\Gamma\subset\operatorname{GL}(V)\) be
+a finite group normalized by \(F\). Let \(h\) be the order of the automorphism
+of \(\Gamma\) induced by conjugation by \(F\), and let \(e\) be the exponent of
+\(\Gamma\). For every \(s\in\Gamma\),
+\[(sF)^{he}=F^{he}.\]
+If \(C,B>0\) and \(|\operatorname{Tr}((sF)^{hen})|\leq C B^{hen}\) for every \(n\geq1\), then every
+eigenvalue of \(F\) has modulus at most \(B\).
+
+On the cohomology of \(y^2=x^3+b\), at a good prime ideal of \(K\), the
+automorphism \(s(x,y)=(\omega x,y)\) commutes with Frobenius.
+At a rational good prime \(p\geq5\), the corresponding operators satisfy
+\(FsF^{-1}=s^p\) and \((sF)^6=F^6\).
+These identities persist on every tensor power.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Hecke-character window criterion, after Alp\"oge]
+\label{theorem-thm-window}
+Let \(K\) be an imaginary quadratic field. Let \(\lambda_1,\ldots,\lambda_r\)
+be primitive unitary Hecke characters of \(K\), each with nonzero angular
+infinity type, and let \(a_1,\ldots,a_r\) be positive real numbers. Define
+\(G(x)=\sum_j a_jG_{\lambda_j}(x)\).
+Suppose that, for every \(\theta\in(1/2,1)\), there exist
+\(\delta_\theta>0\) and \(C_\theta\in\mathbb R\) such that, for every
+\(Y_0>1\), there exists \(Y\geq Y_0\) with
+\begin{equation}
+ G(x)\leq C_\theta x^\theta
+ \quad\hbox{for every }x\in[Y,Y^{1+\delta_\theta}].
+\end{equation}
+Then every nontrivial zero of every \(L(s,\lambda_j)\) has real part \(1/2\).
+The proof invokes Alpöge's abstract localised Landau theorem
+[AlpogeWindow, \texttt{Deduction.landau\_window}]; all of its
+Hecke-character hypotheses are verified below.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-cor-three}
+For the three characters in [eq:targets], a single function
+\(G=G_{\lambda_1}+G_{\lambda_2}+G_{\lambda_3}\) satisfying
+[eq:window] proves the Riemann hypotheses for both elliptic curves
+and for their common cubic Hecke character. Together with the CM
+symmetric-cube decomposition, it proves the Riemann hypothesis for the
+symmetric-cube \(L\)-function of \(\eta(6\tau)^4\).
+\end{remark}
+
+
+\begin{theorem}[A logarithmic window criterion]
+\label{theorem-thm-log-window}
+Let \(I\) be a nonempty subset of \(\mathcal F\), let
+\(a_f>0\) for \(f\in I\), and define
+\[R(x)=\sum_{f\in I}a_f
+       \sum_{n\leq x}b_f(n)\log(x/n),\qquad x\geq1.\]
+The following three statements are equivalent:
+
+\begin{enumerate}
+\item
+  Every \(\mathcal L_f\), \(f\in I\), satisfies the
+  Riemann hypothesis.
+\item
+  \(R(x)=O_I(\sqrt{x})\), with the fixed positive weights
+  included in the implied constant.
+\item
+  For every \(\theta\in(1/2,1)\) there are
+  \(\delta_\theta>0\) and \(C_\theta\in\mathbb R\)
+  such that for arbitrarily large \(Y\),
+  \[R(x)\leq C_\theta x^\theta
+                \quad\text{for every }x\in[Y,Y^{1+\delta_\theta}].\]
+\end{enumerate}
+
+The implication from the third statement uses Alpöge's abstract
+localised Landau theorem. The prime-sum bounds in the second and
+third statements are not proved here.
+\end{theorem}
+
+
+\begin{proof}
+The implication from the second assertion to the third is immediate.
+We first prove the converse implication from the third to the first.
+Put
+\[D(s)=\sum_{f\in I}a_f\frac{\mathcal L_f'(s)}{\mathcal L_f(s)}.\]
+Absolute convergence on a right half-plane and
+\(\int_n^\infty\log(x/n)x^{-s-1}\,dx=n^{-s}/s^2\)
+give
+\[\Phi(s)=\int_1^\infty R(x)x^{-s-1}\,dx
+                      =-\frac{D(s)}{s^2}.\]
+Let \(Z\) be the union of the zeros of the functions
+\(\mathcal L_f\) in \(\Re s>0\). It is discrete, and all its
+points lie in the open critical strip by the Euler product and
+the usual nonvanishing theorem on \(\Re s=1\).
+The only singularities of \(\Phi\) in that half-plane are simple
+poles at those points. If \(\rho\in Z\), their residues are
+\[-\frac{\sum_{f\in I}a_f\operatorname{ord}_{s=\rho}
+                          \mathcal L_f(s)}{\rho^2}\ne0.\]
+Positive weights preclude cancellation. A real zero would have a
+negative residue, so the real-residue hypothesis of the abstract
+theorem cannot be inferred from this formula alone.
+Lemma~\ref{lemma-lem-eta-real-positive} excludes all such real zeros;
+that hypothesis is therefore vacuous.
+
+Extend \(R(x)\) by zero for \(0<x<1\), and set \(g(u)=R(e^u)\).
+Each summand starts continuously at \(x=n\). The coefficient
+bound gives \(|R(x)|=O(x\log^2(2x))=O(x^2)\), so \(g\) is
+measurable and \(|g(u)|=O(e^{2u})\) for \(u\geq0\).
+The displayed Mellin formula is its Laplace transform on
+\(\Re s>2\). These facts verify all the pole-data conditions
+used in \texttt{Deduction.landau\_window}, exactly as in
+Theorem~\ref{theorem-thm-window}.
+The assumed power windows give intervals
+\([U,(1+\delta_\theta)U]\) in the logarithmic variable.
+The nonnegative majorant
+\(|C_\theta|e^{\theta u}\) has weighted integral
+\(|C_\theta|\delta_\theta U\leq e^{\varepsilon U}\)
+for any fixed \(\varepsilon>0\), once \(U\) is large.
+Thus the theorem yields \(\Re\rho\leq\theta\) for all \(\rho\in Z\).
+Letting \(\theta\) decrease to \(1/2\), and using the
+self-reciprocal functional equations, proves the first assertion.
+
+For completeness, assume the first assertion. The smoothed
+explicit formula obtained by moving the Perron contour of
+\(-(\mathcal L_f'/\mathcal L_f)(s)x^s/s^2\) is
+\[\sum_{n\leq x}b_f(n)\log(x/n)
+       =-\sum_{\rho}\frac{x^\rho}{\rho^2}+O_f(1+\log x),
+                 \qquad x\geq1,\]
+where the sum ranges over nontrivial zeros, with multiplicity.
+Here the pole at zero contributes a polynomial of degree at most
+one in \(\log x\): \(\mathcal L_f(0)\ne0\), by the functional
+equation and the positive integral above.
+The trivial zeros are at
+\(- (k_f-1)/2-j\), \(j\geq0\), and their residue series is
+bounded for \(x\geq1\). The standard zero count
+\(N_f(T)=O_f(T\log(2+T))\) makes the displayed nontrivial-zero
+series absolutely convergent. These bounds also justify the
+contour move, along horizontal lines separated from zeros.
+Under RH each \(|x^\rho|=\sqrt{x}\), hence its absolute value
+is \(O_f(\sqrt{x})\). Summing over the fixed finite set \(I\)
+proves the second assertion.
+\end{proof}
+
+\begin{theorem}[The three characters on a genuine sextic theta ray]
+\label{theorem-thm-global-ray}
+For each \(\psi\in\{\lambda_1,\lambda_2,\lambda_3\}\) there is a genuine
+unitary determinant twist of the residual sixfold theta representation
+of \(\operatorname{GL}_5\) over \(K\), a unit reference vector \(v_\psi\),
+and a bounded finite-adelic unipotent damping operator \(D_\psi\) such that
+\[\|D_\psi v_\psi\|^2\geq
+ \frac{\zeta_K^S(11)}{\zeta_K^S(10)}>0.\]
+Here \(S\) is a fixed finite set containing all ramified places. The
+construction uses the corrected \(\mu_6\)-cover with parameter \(c=-1\).
+On the split ray
+\[t'(A)=\operatorname{diag}(A,A,A,A^{-1},A^{-4}),\]
+finite-prime, finite-depth smooth damping approximants have normalized
+Whittaker coefficients which stabilize on each integral ideal prime to \(S\)
+to
+\[b_\psi(\mathfrak c\mathfrak d^6)
+ =\mu(\mathfrak c)\psi(\mathfrak c\mathfrak d)
+     (N\mathfrak d)^{5/2},
+ \qquad \mathfrak c\text{ squarefree},\]
+and to zero on the other indices. The factors \(\mathfrak c\) and
+\(\mathfrak d\) may overlap. Consequently
+\[\sum_{(\mathfrak a,S)=1}\frac{b_\psi(\mathfrak a)}{(N\mathfrak a)^s}
+ =\frac{L_K^S(6s-5/2,\psi)}{L_K^S(s,\psi)}
+ \qquad(\operatorname{Re}s>1).\]
+The meromorphic quotient on the right is holomorphic throughout
+\(\operatorname{Re}s>1/2\) if and only if \(L_K(s,\psi)\) satisfies RH.
+No squarefree-part phase alteration is needed for these three choices.
+\end{theorem}
+
+
+\begin{proof}
+The local mass and nonzero damping assertions are
+Proposition~\ref{proposition-prop-gl5-spherical-damping}. The corrected-cover
+realization over \(K\) and its local ray are established in
+Section~[subsec:direct-k-gl5]. Section~[subsec:native-k-phases]
+identifies its first phase and constructs the three genuine global
+Hecke twists on \(t'\). The finite projection rule then gives the displayed
+coefficient formula exactly, as in
+Proposition~\ref{proposition-prop-gl5-damped-series}. The functional equation and
+zero propagation \(\rho\mapsto6\rho-5/2\) give the final equivalence.
+All Whittaker normalizations here are relative to the reference vector.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: Unit colour and infinity type]
+\label{proposition-prop-colour}
+Suppose an algebraic Hecke character over \(K\) has infinity type \(m\) and
+is written on principal ideals as
+\[\psi((\alpha))=\varepsilon(\alpha)\alpha^m
+ \quad ((\alpha,\mathfrak f)=1).\]
+Then \(\varepsilon(u)=u^{-m}\) for every unit \(u\in\mu_6\).
+This colour determines \(m\) modulo six, not its full infinity type.
+In particular a cubic power of a type-one character is trivial on the
+order-three part of the unit colour and nontrivial on its order-two part.
+The centre of \(\operatorname{GL}_2(\mathbb F_3)\) has no element of
+order three.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The two CM curves and their common cube]
+\label{proposition-prop-twist}
+Let \(\alpha^3=2\). The map
+\[E_{36}\longrightarrow E_{27},\qquad (x,y)\longmapsto(2\alpha x,4y)\]
+is an isomorphism over \(K(\alpha)\). Its descent cocycle takes values in
+the cubic automorphisms. Consequently the two CM characters differ by
+a cubic Hecke character, and
+\(\psi_{36}^{3}=\psi_{27}^{3}\) as primitive characters, after matching
+their chosen CM embeddings.
+
+More explicitly, let \(p\equiv1\pmod3\) be a good rational prime, let
+\(\chi\) be a cubic character of \(\mathbb F_p^\times\), and let \(\phi\) be
+its quadratic character. Extend both by zero at zero, and put
+\[J=\sum_{t\in\mathbb F_p}\chi(t)\phi(1-t).\]
+Then, for \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  b\),
+\begin{equation}
+ a_p(y^2=x^3+b)=-\phi(b)
+       \bigl(\chi(b)J+\chi(b)^2\bar J\bigr).
+\end{equation}
+In particular \(b=16\) changes the Frobenius value \(-J\) for \(b=1\) by
+the factor \(\chi(2)\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text]
+\label{lemma-lem-one}
+If \(\lambda\) is unitary and has nonzero angular infinity type, then
+\(L(s,\lambda)\ne0\) on \(\operatorname{Re}s\geq1\).
+\end{remark}
+
+
+\begin{proposition}[An endpoint converse]
+\label{proposition-prop-window-converse}
+\emph{In its source, before it:} Retain the fixed characters and weights of Theorem~\ref{theorem-thm-window}, and write \[D(s)=\frac12\sum_j a_j \left(\frac{L'(s,\lambda_j)}{L(s,\lambda_j)}+ \frac{L'(s,\overline\lambda_j)}{L(s,\overline\lambda_j)}\right).\] The constants in this section may depend on this fixed finite family.
+
+If \(1/2\le b<1\) and all nontrivial zeros of the functions in the family
+have real part at most \(b\), then
+\[G(x)=O(x^b)\qquad(x\ge1).\]
+Consequently RH for the family, the bound \(G(x)=O(\sqrt x)\), and the
+one-sided windows of Theorem~\ref{theorem-thm-window} are equivalent.
+\end{proposition}
+
+
+\begin{proof}
+For \(c>1\), inverse Mellin integration of the continuous ramp gives
+\[G(x)-xD(1)=-\frac1{2\pi i}\int_{(c)}
+                  D(s)\frac{x^s}{s(s-1)}\,ds.\]
+This integral is absolutely convergent. It follows term by term in
+the Euler-product region from the inverse Mellin kernel \((x/n-1)_+\).
+There is no endpoint convention at \(x=n\), since the entering term is zero.
+
+Choose \(d>0\) smaller than the least positive real part of the shifts
+in the family's archimedean gamma factors. Their angular types are
+nonzero, so such a \(d\) exists. The functional equation and nonvanishing
+on \(\operatorname{Re}s\ge1\) show that the finite \(L\)-functions have no zeros in
+\(-d\le\operatorname{Re}s\le0\), including at zero.
+
+Move the contour to \(\operatorname{Re}s=-d\). The standard fixed-character zero
+count is \(N(T)=O(T\log(2+T))\). The fixed functional equations and
+the Hadamard logarithmic derivative allow horizontal heights tending
+to infinity that stay a negative power of \(\log(2+T)\) away from the
+nearby zeros. On these edges \(D(s)\) is bounded by a fixed power of
+\(\log(2+T)\), whereas the denominator has order \(T^2\); the horizontal
+integrals therefore tend to zero. On the new vertical line the
+functional equation reduces the logarithmic derivative to an
+absolutely convergent Euler product and gamma logarithmic derivatives,
+so it is \(O(\log(2+|\Im s|))\).
+
+The residue at one is \(-xD(1)\) and is canceled by the centering term.
+The residue at zero is \(D(0)\). At a nontrivial zero \(\rho\) it is
+\[\frac{M_\rho x^\rho}{\rho(1-\rho)},\qquad
+ M_\rho=\frac12\sum_j a_j
+ \bigl(\operatorname{ord}_\rho L(s,\lambda_j)+
+       \operatorname{ord}_\rho L(s,\overline\lambda_j)\bigr).\]
+We obtain
+\[G(x)=D(0)+\sum_\rho\frac{M_\rho x^\rho}{\rho(1-\rho)}
+       -\frac1{2\pi i}\int_{(-d)}D(s)\frac{x^s}{s(s-1)}\,ds.\]
+The zero count implies
+\(\sum_\rho M_\rho/|\rho(1-\rho)|<\infty\).
+The finitely many bounded-height zeros cause no difficulty, since
+zero and one are not zeros of these \(L\)-functions.
+By hypothesis \(|x^\rho|\le x^b\), and the remaining integral is
+\(O(x^{-d})\). This proves the estimate for \(x>1\).
+Continuity and absolute convergence extend it to \(x=1\).
+The equivalence follows by taking \(b=1/2\) and invoking
+Theorem~\ref{theorem-thm-window} in the reverse direction.
+\end{proof}
+
+\begin{lemma}[Positivity on the real axis]
+\label{lemma-lem-eta-real-positive}
+The completed function of every \(\mathcal L_f\) is entire,
+self-reciprocal under \(s\mapsto1-s\), and strictly positive on
+the real axis. In particular \(\mathcal L_f\) has no real zero
+in \(\Re s>0\), and its central value is nonzero.
+\end{lemma}
+
+
+\begin{proof}
+Every factor \(\eta(iy)\), \(y>0\), is strictly positive by its
+infinite product. The eta transformation formula gives, for all
+three forms,
+\[f\!\left(\frac{i}{\sqrt{N_f}\,t}\right)
+             =t^{k_f}f\!\left(\frac{it}{\sqrt{N_f}}\right)
+             \qquad(t>0).\]
+For the middle form this exchanges the two eta factors; for the
+other two it applies to a power of one eta factor.
+The function
+\[\Xi_f(s)=\int_0^\infty
+      f\!\left(\frac{it}{\sqrt{N_f}}\right)
+      t^{\,s+(k_f-1)/2}\,\frac{dt}{t}\]
+converges locally uniformly for every complex \(s\).
+At infinity the integrand has exponential decay; the displayed
+transformation gives exponential decay in \(1/t\), up to a power,
+at zero. Thus it defines an entire function, positive for every
+real \(s\). Substitution \(t\mapsto1/t\) proves
+\(\Xi_f(s)=\Xi_f(1-s)\). Termwise Mellin integration on a right
+half-plane identifies it as
+\[\Xi_f(s)=N_f^{(s+(k_f-1)/2)/2}
+ (2\pi)^{-(s+(k_f-1)/2)}
+ \Gamma\!\left(s+\frac{k_f-1}{2}\right)\mathcal L_f(s).\]
+All prefactors are finite and nonzero on \(\Re s>0\).
+This proves the assertion about real zeros as well.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: An obstruction to a fixed finite Dirichlet family]
+\label{proposition-prop-finite-family}
+Let \(\lambda_1,\lambda_2,\lambda_3\) be the characters in
+[eq:targets], and let \(a_1,a_2,a_3>0\). The logarithmic derivative
+\[-\sum_{j=1}^3a_j\frac{L'(s,\lambda_j)}{L(s,\lambda_j)},\]
+with ideal terms collected according to their rational norms, is not a
+fixed finite complex linear combination of logarithmic derivatives of
+Dirichlet \(L\)-functions. The assertion remains true after finitely many
+rational Euler factors are deleted on either side.
+\end{remark}
+
+
+\begin{lemma}
+\label{lemma-lem-abelian-odd-ramification}
+\emph{In its source, before it:} In this section, statements about source declarations refer to the pinned commit \texttt{7cbf7a0c32fca1badf05931879a37c3f8a2b03b4} of \emph{riemann-hypothesis-lean}.
+
+Let \(K_3=\mathbb Q_3(\sqrt{-3})\), and let \(\xi:K_3^\times
+\longrightarrow\mathbb C^\times\) be a continuous character with
+\(\xi(-1)=-1\). If \(M/\mathbb Q_3\) is a finite abelian extension
+containing \(K_3\), then \(\xi\circ N_{M/K_3}\) is ramified.
+\end{lemma}
+
+
+\begin{proof}
+The prime-to-three part of the ramification index of an abelian
+extension of \(\mathbb Q_3\) divides two. One way to see this is
+the local Kronecker--Weber theorem
+[KedlayaCFT, Theorem~1.3.4]: \(M\) lies in a cyclotomic
+extension, the prime-to-three roots of unity give an unramified
+extension, and the extension generated by \(3^r\)-th roots of
+unity has ramification index \(2\cdot3^{r-1}\).
+Since \(K_3/\mathbb Q_3\) has ramification index two, it follows that
+\[e=e(M/K_3)\quad\hbox{is odd}.\]
+
+Write \(k_M\) for the residue field of \(M\), of cardinality
+\(3^f\). Its norm to \(\mathbb F_3\) is surjective: on cyclic
+multiplicative groups it is the map
+\(a\mapsto a^{(3^f-1)/2}\). Choose \(a\in k_M^\times\) with norm
+\(-1\), and let \(u\in\mathcal O_M^\times\) be its unique
+\((3^f-1)\)-st-root-of-unity lift. Such a lift exists and is
+unique by Hensel's lemma.
+The product formula for the local norm, reduced modulo the
+maximal ideal, gives
+\[\overline{N_{M/K_3}(u)}
+       =N_{k_M/\mathbb F_3}(a)^e=-1.\]
+Indeed, each residue-field embedding occurs exactly \(e\) times
+among the embeddings defining the norm. The norm is a root of
+unity of order prime to three in \(K_3\). Reduction embeds that
+group into \(\mathbb F_3^\times\), since a root of unity of
+prime-to-three order reducing to one equals one by Hensel's lemma.
+Consequently \(N_{M/K_3}(u)=-1\), not merely a unit with that
+residue. We obtain
+\[(\xi\circ N_{M/K_3})(u)=\xi(-1)=-1.\]
+An unramified character is trivial on every unit, proving the lemma.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-abelian-host-ramification}
+\emph{In its source, before it:} In this section, statements about source declarations refer to the pinned commit \texttt{7cbf7a0c32fca1badf05931879a37c3f8a2b03b4} of \emph{riemann-hypothesis-lean}.
+
+Let \(K=\mathbb Q(\sqrt{-3})\), and let \(\lambda\) be the unitary
+normalization of the Hecke character of \(y^2=x^3+1\), that of
+\(y^2+y=x^3\), or their common primitive cube.
+For every finite abelian extension \(E/\mathbb Q\) containing \(K\),
+the norm pullback \(\lambda\circ N_{E/K}\) is ramified at every
+place of \(E\) above three.
+\end{proposition}
+
+
+\begin{proof}
+The angular exponents of the three characters are \(1,1,3\), and
+their finite conductors, computed from the normalized generators in
+[MoonshineCompanion, Section~7, Theorem~7.1], are, respectively,
+\((2\sqrt{-3})\), \((3)\), and \((\sqrt{-3})\).
+Their archimedean components therefore take the value \(-1\)
+at \(-1\). The global character is trivial on the diagonal
+copy of \(K^\times\). All its unramified finite components are
+trivial on \(-1\). For the first character the component at two
+is also trivial there: its conductor exponent at the prime \((2)\)
+is one and \(-1\equiv1\pmod{2}\).
+Hence, in all three cases, the component \(\lambda_3\) satisfies
+\(\lambda_3(-1)=-1\).
+For any place \(w\mid3\) of \(E\), the local extension
+\(E_w/\mathbb Q_3\) is abelian and contains \(K_3\).
+The component of the pullback at \(w\) is
+\(\lambda_3\circ N_{E_w/K_3}\).
+Lemma~\ref{lemma-lem-abelian-odd-ramification} proves that it is ramified.
+\end{proof}
+
+\begin{lemma}[Common determinant twist]
+\label{lemma-lem-lat-gauge}
+\emph{In its source, before it:} In this section, statements about source declarations refer to the pinned commit \texttt{7cbf7a0c32fca1badf05931879a37c3f8a2b03b4} of \emph{riemann-hypothesis-lean}.
+
+Suppose the stage-\(i\) kernel is
+\[K_i(L,L')=\rho_i(L)\rho'_i(L')A_i(L,L'),\]
+where
+\begin{align*}
+ \rho_i(L)&=\widetilde\mu_{i+1}(d_iL)^{-1}
+              \chi_D(d_iL)^{-N_{i+1}/2},\\
+ \rho'_i(L')&=\widetilde\mu_{i+1}(d_{i+1}L')
+              \chi_D(d_{i+1}L')^{N_i/2}.
+\end{align*}
+Keep \(A_i,\chi_D\), the vertex sets and their measures fixed, and replace
+all \(\widetilde\mu_j\) by a common
+\(\nu\widetilde\mu_j\). If \(M_{\nu,i}\) is multiplication by
+\(\nu(d_iL)\), then
+\[K_i^\nu=M_{\nu,i+1}K_iM_{\nu,i}^{-1},\qquad
+ K_{m-1}^\nu\cdots K_0^\nu
+  =M_{\nu,m}(K_{m-1}\cdots K_0)M_{\nu,0}^{-1}.\]
+If \(|\nu|=1\), these multiplication operators are unitary.
+\end{lemma}
+
+
+\begin{proof}
+The scalar acquired by the kernel is exactly
+\(\nu(d_iL)^{-1}\nu(d_{i+1}L')\). The first identity follows term by
+term in the finite kernel sum; multiplication of the stage identities
+cancels every intermediate factor. The norm assertion follows from
+\(|\nu|=1\).
+\end{proof}
+
+\begin{lemma}[Integer HC shift]
+\label{lemma-lem-lat-hc-shift}
+\emph{In its source, before it:} In this section, statements about source declarations refer to the pinned commit \texttt{7cbf7a0c32fca1badf05931879a37c3f8a2b03b4} of \emph{riemann-hypothesis-lean}.
+
+For each embedding choose an integer \(\kappa_\tau\). The substitution
+\[u'_{i,\tau}=u_{i,\tau}-\kappa_\tau,\quad
+ v'_{i,\tau}=v_{i,\tau}-\kappa_\tau,\quad
+ b'_{j,\tau}=b_{j,\tau}+\kappa_\tau,\quad
+ e'_{j,\tau}=e_{j,\tau}+\kappa_\tau\]
+preserves every axiom of \texttt{HCParam}.
+\end{lemma}
+
+
+\begin{proof}
+The interlacing inequalities translate by the same quantity.
+The endpoint condition becomes
+\(u_{\rm last}-\kappa>-(b_0+\kappa)\), which is the original condition.
+Both gaps \(e_j-b_j\) and \(b_{j+1}-e_j\) remain unchanged, and integral
+shifts preserve the prescribed integral and half-integral cosets.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: Exact continuation of the principal factor]
+\label{proposition-prop-auxiliary}
+Let \(F\) be a number field, let \(\psi,\chi\) be unitary Hecke characters,
+and let \(S\) be a finite set containing their ramified finite places. For
+\(q=\operatorname{N}\mathfrak p\) and \(\mathfrak p\notin S\), put
+\[D_{\mathfrak p}=\psi(\mathfrak p)q^{-s},\qquad
+ E_{\mathfrak p}=\chi(\mathfrak p)q^{3-6s},\qquad
+ H_{\mathfrak p}(s)=
+ \frac{(1-q^{-2})\{1-q^{-1}E_{\mathfrak p}
+                     -(1-q^{-1})D_{\mathfrak p}\}}
+ {(1-E_{\mathfrak p})(1-D_{\mathfrak p})}.\]
+The product \(H(s)=\prod_{\mathfrak p\notin S}H_{\mathfrak p}(s)\),
+initially for \(\operatorname{Re}s>2/3\), has the meromorphic continuation
+\begin{equation}
+ H(s)=\zeta_F^S(2)^{-1}L_F^S(6s-3,\chi)J(s)
+ \qquad(\operatorname{Re}s>1/2),
+\end{equation}
+where \(J\) is holomorphic and nowhere zero throughout that half-plane.
+Consequently a zero of \(L_F^S(s,\psi)\) at \(\rho\) with
+\(\operatorname{Re}\rho>1/2\) can be canceled in \(H(s)/L_F^S(s,\psi)\) only if
+\(L_F^S(6\rho-3,\chi)=0\), with at least the same multiplicity.
+\end{remark}
+
+
+\begin{proposition}
+\label{proposition-prop-gl5-local-ray}
+\emph{In its source, before it:} Let \(g_j\) be the Gauss sum of the \(j\)th power of the sextic residue character, using one common nontrivial additive character, and put \(\gamma_j=q^{-1/2}g_j\).
+
+In these conventions,
+\[\sum_{v\ge0}q^{-3v/2}\tau(0,0,2v,3v)X^v
+       =\frac{1+\gamma_1\gamma_2\gamma_3X}{1-q^3X^6}.\]
+If \(\lambda_{36,F}\) denotes the unitary CM character of
+\(y^2=x^3+1\) after norm base change from \(K\) to \(F\), the fixed
+power-residue convention compatible with its CM embedding gives
+\[\gamma_1\gamma_2\gamma_3=-\lambda_{36,F}(\mathfrak P).\]
+Reversing that convention conjugates this character at every prime.
+\end{proposition}
+
+
+\begin{proof}
+First determine the periodicity, which is a statement about all
+prime powers. In the notation above, the spherical formula
+[KP1984, Theorems~I.4.2--I.4.3 and the displayed consequence of
+I.4.3, p.~87] says
+\[W(hh_1)=({}^{w_0}\omega\,\delta_B^{1/2})(h_1)W(h)\]
+for dominant \(h\) and a dominant sixth-power diagonal \(h_1\).
+Take \(h_1=\operatorname{diag}(\pi^6,\ldots,\pi^6,1,\ldots,1)\),
+with \(j\) copies of \(\pi^6\), and put \(P_j=j(5-j)/2\).
+Then \(\delta_B(h_1)=q^{-12P_j}\) and
+\({}^{w_0}\omega(h_1)=q^{P_j}\). Consequently the raw Whittaker
+value is multiplied by \(q^{-5P_j}\), whereas
+\begin{equation}
+                  \tau(k+6e_j)=q^{P_j}\tau(k).
+\end{equation}
+The quadratic central normalization in the full-center convention
+is trivial on these sixth-power translations. An additional
+determinant twist \(\xi\) would contribute \(\xi(\pi)^{6j}\);
+it has been excluded from the stated datum.
+
+In the fundamental cube \(0\le k_j<6\), the shifted Weyl action and
+Gauss recursion of [BBFH2012, (5), p.~7, and Theorem~1, p.~8]
+give the following three steps:
+\[\begin{array}{c|c|c|c}
+ &k\text{ before}&k\text{ after}&\text{coefficient multiplier}\\ \hline
+ \sigma_1&(0,0,0,0)&(4,1,0,0)&qg_1\\
+ \sigma_2&(4,1,0,0)&(0,3,2,0)&g_2\\
+ \sigma_3&(0,3,2,0)&(0,0,2,3)&q^{-1}g_3.
+\end{array}\]
+Thus \(\tau(0,0,2,3)=g_1g_2g_3\). The free-orbit condition is
+that the five cumulative residues
+\[0,\quad 1+k_1,\quad 2+k_1+k_2,\quad
+ 3+k_1+k_2+k_3,\quad4+k_1+k_2+k_3+k_4\]
+be distinct modulo six. The origin has \(5!\) points in its orbit,
+and there are exactly \(5\cdot4\cdot3\cdot2=5!\) free tuples.
+The spherical coefficient vanishes on the nonfree orbits
+[KP1984, proof of Theorem~I.3.5, pp.~79--80].
+For the ray in the proposition these residues are
+\((0,1,2,3+2v,4+5v)\); they are distinct precisely for
+\(v\equiv0,1\pmod6\). Increasing \(v\) by six adds
+\(12e_3+18e_4\). Formula~[eq:gl5-periodicity] contributes
+\(q^{2P_3+3P_4}=q^{12}\), while the prescribed normalization
+contributes \(q^{-9}\). The surviving ratio is \(q^3\), proving the
+first identity by two geometric series.
+
+For the phase identity let \(\chi\) be the sextic character,
+\(\chi_3=\chi^2\) and \(\varphi=\chi^3\). The elementary Gauss--Jacobi
+identities give
+\[g_1g_2=J(\chi,\chi^2)g_3,\qquad
+ \frac{J(\chi,\chi^2)}{J(\chi^2,\chi^3)}
+       =\frac{g_1g_5}{g_3^2}=1.\]
+Indeed \(q\equiv1\pmod{12}\), so \(g_3^2=q\) and \(g_1g_5=q\).
+It follows that
+\(\gamma_1\gamma_2\gamma_3=J(\chi_3,\varphi)/\sqrt q\).
+Counting cube roots in the point count of \(y^2=x^3+1\) gives
+\(a_q=-J-\bar J\), while \(J\bar J=q\). Its Frobenius eigenvalues
+are therefore \(-J\) and \(-\bar J\).
+
+The orientation is fixed globally, not selected separately at each
+prime. For the power-residue convention
+\(\chi(x)\bmod\mathfrak P=x^{(q-1)/6}\) one has
+\[J\equiv\sum_{x\in\mathbb F_q}
+       x^{(q-1)/3}(1-x)^{(q-1)/2}=0\pmod{\mathfrak P}.\]
+After expansion, every monomial degree is strictly between zero
+and \(q-1\), so its finite-field sum is zero. At ordinary primes
+this selects the Frobenius root divisible by the prime below
+\(\mathfrak P\), in agreement with the defining CM character.
+This also covers residue-degree-two ordinary primes: the two
+roots are the corresponding powers of the ordinary Frobenius
+roots, and only one is divisible by that prime. At a prime inert
+in \(K/\mathbb Q\), cubing is bijective over \(\mathbb F_p\), so
+\(a_p=0\). The residue cardinality in \(F\) is \(p^2\) and both
+Frobenius eigenvalues are \(-p\); the trace and norm force \(J=p\).
+These observations identify the normalized value with
+\(-\lambda_{36,F}(\mathfrak P)\) at every good prime.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-gl5-adelic-series}
+Choose a factorizable global exceptional theta vector with nonzero
+Whittaker coefficient at the identity, spherical outside \(S\), in
+the representation just specified. Normalize its global Whittaker
+function by \(W(1)=1\). For an ideal \(\mathfrak a\) prime to \(S\), let
+\(a_{\mathfrak a}\) be the finite idele whose good components are
+\(\pi_{\mathfrak P}^{v_{\mathfrak P}(\mathfrak a)}\) and whose
+other components are one. Put
+\[t(A)=\operatorname{diag}(A^5,A^5,A^5,A^3,1),\qquad
+ b(\mathfrak a)=(\mathrm N\mathfrak a)^{21/2}
+                       W(t(a_{\mathfrak a})).\]
+Then, absolutely for \(\Re s>1\),
+\begin{equation}
+ \sum_{(\mathfrak a,S)=1}\frac{b(\mathfrak a)}{(\mathrm N\mathfrak a)^s}
+       =\frac{\zeta_F^S(6s-3)}{L_F^S(s,\lambda_{36,F})}.
+\end{equation}
+Equivalently, \(b(\mathfrak c\mathfrak d^6)
+=\mu(\mathfrak c)\lambda_{36,F}(\mathfrak c)
+(\mathrm N\mathfrak d)^3\) for squarefree \(\mathfrak c\), and
+all other coefficients vanish; \(\mathfrak c\) and \(\mathfrak d\)
+need not be coprime.
+\end{proposition}
+
+
+\begin{proof}
+The diagonal cocycle of
+[BBL2003, (1.1)--(1.2), pp.~159--160, and (2.2), p.~163]
+is the product of the pairwise sixth Hilbert symbols and the
+\(c\)th power of the determinant symbol. On the stated ray the
+exponents \(x=(5,5,5,3,0)\) satisfy
+\[\sum_{i<j}x_ix_j=120,\qquad (\sum_i x_i)^2=324.\]
+Thus its restriction is \((A,B)_6^{120+324c}=1\). The standard
+section is a homomorphism on this ray. The central quadratic
+factor is also invisible, since its determinant is \(A^{18}\).
+
+Uniqueness of the local Whittaker models factors the global
+Whittaker functional on a pure tensor: fixing all local factors
+but one gives a scalar multiple of the unique functional at that
+place, and repetition proves the factorization for every finite
+modification. This is the usual Eulerian argument described in
+[BBL2003, pp.~154--155]. The bad and archimedean factors
+are fixed in the definition. Therefore \(b\) is multiplicative.
+Since \(R(0,0,2v,3v)=12v\), its normalization is exactly
+\(q^{12v-3v/2}W=q^{21v/2}W\). The local proposition now gives
+\[\sum_{v\ge0}b(\mathfrak P^v)q^{-vs}
+       =\frac{1-\lambda_{36,F}(\mathfrak P)q^{-s}}
+                    {1-q^{3-6s}}.\]
+Multiplication over the good primes proves the formula and the
+coefficient description. Both resulting ideal sums converge
+absolutely for \(\Re s>1\).
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-gl5-spherical-damping}
+At every such place,
+\[a_M=q^{-1}a_{M-1}\quad(6\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  M),\qquad
+ a_{6\ell+t}\leq q^{-5\ell-t}\quad(\ell\geq0,
+ 0\leq t\leq5).\]
+In particular \(a_2=q^{-2}\) and \(a_{12j}\leq q^{-10j}\).
+For \(\lambda=\lambda_{36,F}\) set
+\[r_{\mathfrak p}=\lambda(\mathfrak p)q^{-1/2},\qquad
+ D_{\mathfrak p}=I+\sum_{j\geq1}
+ (r_{\mathfrak p}^{j}-r_{\mathfrak p}^{j-1})P_{12j},\]
+and
+\[E_{\mathfrak p}=\operatorname*{s-lim}_{J\to\infty}
+ \sum_{k=0}^{J}(P_{12k+2}-P_{12k+3}),\qquad
+ M_{\mathfrak p}=I-2E_{\mathfrak p}.\]
+The unordered finite-prime products of \(D_{\mathfrak p}\) and of
+\(M_{\mathfrak p}\) converge strongly on the restricted-tensor Hilbert space
+to commuting operators \(D\) and \(M\). The operator \(D\) is a normal
+contraction, \(M\) is a self-adjoint unitary involution, and
+\begin{equation}
+ \|Dv\|^2=\|MDv\|^2\geq
+ \frac{\zeta_F^S(11)}{\zeta_F^S(10)}>0.
+\end{equation}
+The displayed quotient is a lower bound, not an exact norm formula.
+\end{proposition}
+
+
+\begin{proof}
+Let \(\Phi(g)=\langle\pi(g)v_q,v_q\rangle\). If
+\(v(x)=-m<0\), Cartan decomposition puts \(n(x)\) in a compact double coset
+with diagonal valuation exponents \((-m,0,0,0,m)\). Its lift differs from
+this factorization only by a central sixth root of unity. For a diagonal
+element with exponent vector \((\alpha_1,\ldots,\alpha_5)\) of sum zero,
+the cocycle in Section~[sec:gl5-ray] gives the commutator with the
+compact diagonal unit having \(u\) in position \(i\) as
+\[(\varpi,u)_6^{-\alpha_i},\]
+up to reversing the commutator convention. The determinant part cancels.
+The tame symbol on units takes every value in \(\mu_6\). Since the compact
+unit fixes \(v_q\), genuineness forces the diagonal matrix coefficient to
+vanish unless every \(\alpha_i\) is divisible by six. Thus
+\(\Phi(n(x))=0\) on every annulus with \(6\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  m\).
+
+Because
+\[a_M=q^{-M}\int_{\varpi^{-M}\mathcal O}\Phi(n(x))\,dx\]
+when additive Haar measure gives \(\mathcal O\) volume one, adding such an
+annulus gives \(a_M=q^{-1}a_{M-1}\). At multiples of six projection
+monotonicity gives \(a_M\leq a_{M-1}\). Starting with \(a_0=1\) proves the
+mass estimates. This calculation uses compact diagonal units in the
+full \(\mathrm{GL}_5\) cover; replacing them by determinant-one units in a
+single rank-one subgroup would change the commutator test.
+
+The local series for \(D_{\mathfrak p}\) converges in operator norm.
+On \((P_{12k}-P_{12(k+1)})\mathcal H\) it acts by \(r^k\), with \(P_0\) replaced
+by \(I\) for this spectral decomposition, and it acts by zero on the
+intersection of all \(P_{12j}\mathcal H\). It is therefore a normal
+contraction. Summation by parts in the spherical masses gives
+\[\|D_{\mathfrak p}v_q\|^2
+ =1-(1-q^{-1})\sum_{j\geq1}q^{-(j-1)}a_{12j}
+ \geq\frac{1-q^{-10}}{1-q^{-11}}.\]
+Furthermore
+\(\|(D_{\mathfrak p}-I)v_q\|\leq2\sqrt{a_{12}}\leq2q^{-5}\).
+The sum of these bounds over primes converges. Telescoping finite
+products proves unordered strong convergence on every elementary
+tensor; the contraction bound and density extend it to the whole
+restricted tensor product. The local operators commute with their
+adjoints, so their joint spectral representation also proves normality
+of the limiting contraction. Tensor factorization of finite norms and
+strong convergence yield the lower-bound Euler product in
+[eq:gl5-damping-norm].
+
+The summands defining \(E_{\mathfrak p}\) are mutually orthogonal
+projections, all dominated by \(P_2\). Thus it is an orthogonal projection
+with
+\[\varepsilon_{\mathfrak p}:=\|E_{\mathfrak p}v_q\|^2
+ \leq q^{-2}.\]
+For finite prime sets \(T,U\), orthogonality or the joint projection
+calculus gives
+\[\|M_Tv-M_Uv\|^2\leq
+ 4\sum_{\mathfrak p\in T\triangle U}\varepsilon_{\mathfrak p}.\]
+The tail tends to zero. The same calculation on the unchanged factors
+of any elementary tensor, followed by density, proves unordered strong
+convergence of \(M_T\). Passing to inner products and to the uniformly
+bounded products \(M_T^2=I\) shows \(M^*=M\) and \(M^2=I\). All the local
+projections commute, so \(MD=DM\) and \(M\) preserves the norm of \(Dv\).
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-gl5-damped-series}
+Use finite-prime, finite-depth truncations of the preceding operators
+on the smooth theta vector, and define each arithmetic ray coefficient
+by its stabilized value. The coefficients for \(D\) and \(MD\) have,
+respectively, the absolutely convergent Dirichlet series
+\begin{equation}
+ \frac{L_F^S(6s-5/2,\lambda)}{L_F^S(s,\lambda)},
+ \qquad
+ \frac{L_F^S(6s-5/2,\lambda)L_F^S(s,\lambda)}
+ {L_F^S(2s,\lambda^2)},\qquad \operatorname{Re}s>1.
+\end{equation}
+The first quotient is holomorphic on \(\operatorname{Re}s>1/2\) if and only if RH
+holds for \(L_F(s,\lambda)\). The second is holomorphic on that half-plane
+unconditionally. These are statements about the displayed quotients
+and stabilized coefficients; no ordinary Whittaker restriction of the
+strong Hilbert limits is asserted.
+\end{proposition}
+
+
+\begin{proof}
+Conjugation on the scalar ray is
+\[t(A)n(x)t(A)^{-1}=n(A^2x).\]
+The canonical unipotent splitting and Whittaker equivariance imply
+that \(P_M\) multiplies the ray value by
+\(1_{2v_{\mathfrak p}(A)\geq M}\). For a supported exponent
+\(v_{\mathfrak p}(A)=e+6k\), \(e\in\{0,1\}\), the damping truncated at
+depth \(J\) therefore multiplies it by \(r^{\min(k,J)}\). The sign
+projection truncated beyond \(k\) selects it exactly when \(e=1\).
+Every compact average on a smooth finite-place vector is a finite sum
+of translates; all finite truncations consequently have ordinary smooth
+Whittaker values. Each fixed ideal coefficient stabilizes after its
+finitely many prime divisors and depths have been included.
+
+The undamped local coefficient is \(q^{3k}(-\lambda(\mathfrak p))^e\).
+Damping changes it to
+\[q^{5k/2}\lambda(\mathfrak p)^k
+ (-\lambda(\mathfrak p))^e,\]
+and the additional sign mask removes \((-1)^e\). Their local series are
+therefore
+\[\frac{1-\lambda(\mathfrak p)X}
+ {1-\lambda(\mathfrak p)q^{5/2}X^6},\qquad
+ \frac{1+\lambda(\mathfrak p)X}
+ {1-\lambda(\mathfrak p)q^{5/2}X^6}.\]
+Multiplication with \(X=q^{-s}\) proves [eq:gl5-self-quotients].
+For \(M\) alone the numerator is also \(1+\lambda(\mathfrak p)X\) but
+the denominator remains \(1-q^3X^6\); it is the combined operator \(MD\)
+that gives the second quotient displayed above.
+
+If the first quotient is holomorphic on \(\operatorname{Re}s>1/2\), every denominator
+zero \(\rho\) there forces a zero at \(6\rho-5/2\) of the same character's
+\(L\)-function. Finite removed Euler factors have zeros only on
+\(\operatorname{Re}s=0\), so they do not affect this implication. Iteration expands
+\(\operatorname{Re}\rho-1/2\) by six and eventually contradicts Euler-product
+nonvanishing on \(\operatorname{Re}s>1\). The functional equation then gives RH.
+Conversely RH makes the denominator nonzero in the asserted half-plane,
+and the nonzero-angular numerator is entire. For the second quotient
+the denominator is already an Euler product on \(\operatorname{Re}(2s)>1\) and both
+numerators are entire, proving the unconditional assertion.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-gl5-fixed-character}
+Let \(\psi\) be a fixed unitary Hecke character of \(F\) of nonzero angular
+type, and enlarge \(S\) to contain its conductor. At each good prime put
+\[z_{\mathfrak p}=\frac{\psi(\mathfrak p)}
+ {\lambda_{36,F}(\mathfrak p)},\qquad
+ U_{\psi,\mathfrak p}=I+(z_{\mathfrak p}-1)E_{\mathfrak p}.\]
+The unordered finite-prime products converge strongly to a unitary
+operator \(U_\psi\) on the same restricted-tensor Hilbert space. Let
+\(D_\psi\) use the damping parameter
+\(r_{\mathfrak p}=\psi(\mathfrak p)q^{-1/2}\). Then \(U_\psi\), \(D_\psi\)
+and \(M\) commute, and
+\[\|U_\psi D_\psi v\|^2
+ =\|M U_\psi D_\psi v\|^2
+ \geq\frac{\zeta_F^S(11)}{\zeta_F^S(10)}>0.\]
+Their stabilized smooth-truncation coefficients have the respective
+series
+\begin{equation}
+ \frac{L_F^S(6s-5/2,\psi)}{L_F^S(s,\psi)},\qquad
+ \frac{L_F^S(6s-5/2,\psi)L_F^S(s,\psi)}
+ {L_F^S(2s,\psi^2)}.
+\end{equation}
+The first quotient is holomorphic on \(\operatorname{Re}s>1/2\) exactly when RH holds
+for \(L_F(s,\psi)\); the second is holomorphic there unconditionally.
+\end{proposition}
+
+
+\begin{proof}
+The operator \(U_{\psi,\mathfrak p}\) has eigenvalue
+\(z_{\mathfrak p}\) on \(E_{\mathfrak p}\mathcal H\) and one on its
+orthogonal complement, so it is unitary. Its changed reference mass
+is at most \(q^{-2}\). In the joint projection representation, a finite
+tail product differs from the identity only if one of those local
+projection events occurs. Its squared displacement on the reference
+tensor is consequently at most \(4\sum q^{-2}\) over that tail. This
+proves unordered strong convergence on elementary tensors and then on
+the whole space. The adjoint products satisfy the same bound, so the
+strong limit is unitary. All operators are functions of the same
+commuting local projections. The damping norm bound depends only on
+\(|r_{\mathfrak p}|\), and therefore remains unchanged.
+
+For finite-depth coefficient calculations replace \(E_{\mathfrak p}\) by
+its finite orthogonal sum. At the supported exponent \(e+6k\) it selects
+exactly \(e=1\) once depth \(k\) has been reached. Hence it changes
+\(q^{3k}(-\lambda_{36,F}(\mathfrak p))^e\) to
+\(q^{3k}(-\psi(\mathfrak p))^e\). The new damping multiplies this by
+\(\psi(\mathfrak p)^kq^{-k/2}\). Equivalently, for the unique supported
+decomposition \(\mathfrak a=\mathfrak c\mathfrak d^6\) with
+\(\mathfrak c\) squarefree, the stabilized coefficient is
+\[\mu(\mathfrak c)\psi(\mathfrak c\mathfrak d)
+ (N\mathfrak d)^{5/2}.\]
+The additional \(M\) removes \(\mu(\mathfrak c)\). Taking Euler products
+gives [eq:gl5-arbitrary-character]; the same zero-propagation and
+Euler-product arguments as in Proposition~\ref{proposition-prop-gl5-damped-series}
+give the holomorphy assertions.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-gl5-filter-coefficients}
+\emph{In its source, before it:} Let \(\mathcal H_{\mathrm{fil}}\) be the closed cyclic subspace generated from the global reference tensor by finite products and linear combinations of these projections.
+
+The space \(\mathcal H_{\mathrm{fil}}\) has an orthogonal basis
+\(w_{\mathfrak a}\) indexed by the supported ideals
+\(\mathfrak a=\prod\mathfrak p^{e_{\mathfrak p}+6k_{\mathfrak p}}\),
+where \(e_{\mathfrak p}\in\{0,1\}\), with
+\[v=\sum_{\mathfrak a}w_{\mathfrak a},\qquad
+ \|w_{\mathfrak a}\|^2=\mathsf{m}(\mathfrak a)>0.\]
+For every fixed ideal \(\mathfrak a\), its normalized ray coefficient
+extends from finite smooth filter vectors to a bounded functional on
+this subspace. If \(b_0(\mathfrak a)\) is the undamped coefficient, the
+extension is
+\begin{equation}
+ \mathcal L_{\mathfrak a}(u)=
+ \frac{b_0(\mathfrak a)}{\mathsf{m}(\mathfrak a)}
+ \langle u,w_{\mathfrak a}\rangle,
+ \qquad
+ \|\mathcal L_{\mathfrak a}\|
+ =\frac{|b_0(\mathfrak a)|}{\sqrt{\mathsf{m}(\mathfrak a)}}.
+\end{equation}
+The convention here takes the inner product linear in its first argument.
+On finite atomic sums define
+\[\mathcal Z_s\left(\sum c_{\mathfrak a}w_{\mathfrak a}\right)
+ =\sum b_0(\mathfrak a)c_{\mathfrak a}(N\mathfrak a)^{-s}.\]
+This functional is unbounded on \(\mathcal H_{\mathrm{fil}}\) when
+\(\operatorname{Re}s\leq3/2\). On the closed squarefree subspace its boundedness
+threshold is exactly \(\operatorname{Re}s>3/2\).
+\end{proposition}
+
+
+\begin{proof}
+The annular relations in Proposition~\ref{proposition-prop-gl5-spherical-damping}
+give
+\[\mathsf{m}_q(k,1)=\delta_q A_{q,k},\qquad
+ \mathsf{m}_q(k,0)=(1-\delta_q)A_{q,k}-A_{q,k+1},\qquad
+ A_{q,k+1}\leq q^{-10}A_{q,k}.\]
+Every \(A_{q,k}\) is positive: the known nonzero Whittaker value at ray
+exponent \(6k\) is unchanged by the finite smooth operator \(P_{12k}\), so
+that operator cannot annihilate the spherical vector. The two displayed
+cell masses are consequently positive. Their sum over \(k,e\) is one,
+because \(A_{q,k}\to0\). Also
+\[\mathsf{m}_q(0,0)=1-\delta_q-A_{q,1}\geq1-q^{-2},\qquad
+ c_0:=\prod_{\mathfrak p\notin S}\mathsf{m}_q(0,0)
+ \geq\zeta_F^S(2)^{-1}>0.\]
+
+The tensor-product spectral measure is the product of these local
+probabilities. Since \(\sum_{\mathfrak p}(1-\mathsf{m}_q(0,0))<\infty\),
+with probability one only finitely many cells differ from \((0,0)\).
+These configurations form a countable set, each of positive mass, and
+are precisely the supported ideal indices. Their masses are
+\[\mathsf{m}(\mathfrak a)=c_0\prod_{\mathfrak p\mid\mathfrak a}
+ \frac{\mathsf{m}_q(k_{\mathfrak p},e_{\mathfrak p})}{\mathsf{m}_q(0,0)}.\]
+Projection of \(v\) onto these atoms gives the asserted orthogonal basis.
+Finite filter polynomials are dense in the cyclic space. On each such
+vector the ordinary smooth coefficient at \(\mathfrak a\) is
+\(b_0(\mathfrak a)c_{\mathfrak a}\), by the projection multipliers already
+proved. The coordinate functional has exactly the norm in
+[eq:gl5-coefficient-extension], proving the bounded extension.
+
+At a prime ideal, \(|b_0(\mathfrak p)|=1\) and
+\[\mathsf{m}(\mathfrak p)=c_0\frac{\delta_q}{\mathsf{m}_q(0,0)}
+ \asymp c_0q^{-2}.\]
+Thus boundedness of \(\mathcal Z_s\) would require
+\(\sum_{\mathfrak p}q^{2-2\operatorname{Re}s}<\infty\), which fails at and to the
+left of \(3/2\). On squarefree indices the exact squared norm, when
+finite, is
+\[\frac1{c_0}\prod_{\mathfrak p\notin S}
+ \left(1+q^{-2\operatorname{Re}s}\frac{\mathsf{m}_q(0,0)}{\delta_q}\right).\]
+Its Euler product converges exactly when \(\operatorname{Re}s>3/2\). This establishes
+the claimed sharp threshold on that subspace without making an
+assertion about all higher prime powers to its right.
+\end{proof}
+
+\begin{lemma}
+\label{lemma-lem-gl5-diagonal-domain}
+Give the atom coordinates any positive diagonal weight \(h(\mathfrak a)\),
+so that
+\[\left\|\sum c_{\mathfrak a}w_{\mathfrak a}\right\|_h^2
+ =\sum |c_{\mathfrak a}|^2\mathsf{m}(\mathfrak a)h(\mathfrak a).\]
+Suppose the domain contains a vector
+\(u=\sum d_{\mathfrak a}w_{\mathfrak a}\) with
+\(|d_{\mathfrak p}|=1\) at every good prime. Then \(\mathcal Z_s\) has no
+bounded extension to this weighted Hilbert space when \(\operatorname{Re}s\leq1\).
+The weights may depend on \(s\).
+\end{lemma}
+
+
+\begin{proof}
+Put \(t_{\mathfrak p}=\mathsf{m}(\mathfrak p)h(\mathfrak p)\) and
+\(\sigma=\operatorname{Re}s\). Membership gives \(\sum t_{\mathfrak p}<\infty\).
+Boundedness of the functional on the orthogonal prime atoms would give
+\(\sum q^{-2\sigma}/t_{\mathfrak p}<\infty\). For every finite prime set
+\(T\), Cauchy--Schwarz would then bound
+\[\sum_{\mathfrak p\in T}q^{-\sigma}
+ \leq
+ \left(\sum_{\mathfrak p\in T}t_{\mathfrak p}\right)^{1/2}
+ \left(\sum_{\mathfrak p\in T}
+       \frac{q^{-2\sigma}}{t_{\mathfrak p}}\right)^{1/2}
+ \leq\|u\|_h\,\|\mathcal Z_s\|.\]
+This contradicts divergence of \(\sum_{\mathfrak p}q^{-1}\) when
+\(\sigma\leq1\). That divergence follows from the pole of \(\zeta_F\) at
+one, since its prime-power logarithmic terms of exponent at least two
+remain bounded there.
+\end{proof}
+
+\begin{proposition}[Uniformly sign-stable Hilbert domains]
+\label{proposition-prop-gl5-sign-domain}
+Let \(\mathcal D\) be a Hilbert space continuously and injectively embedded
+in the filter space. Suppose every finite product \(M_T\) of the local
+sign masks preserves \(\mathcal D\), with \(\sup_T\|M_T\|_{\mathcal D}<\infty\),
+and the squarefree atomic projection \(Q_{\rm sf}\) is bounded on
+\(\mathcal D\). Suppose \(u=\sum d_{\mathfrak a}w_{\mathfrak a}\in\mathcal D\)
+has \(|d_{\mathfrak p}|=1\) at every good prime. Then all prime atoms belong
+to \(\mathcal D\), and no bounded functional on \(\mathcal D\) can have values
+\(b_0(\mathfrak p)(N\mathfrak p)^{-s}\) at those atoms when \(\Re s\leq1\).
+The Hilbert norm need not be diagonal.
+\end{proposition}
+
+
+\begin{proof}
+Enumerate the primes and let \(G_n\) be the finite group generated by the
+first \(n\) masks. If \(C\) bounds all mask products, then
+\[A_n=|G_n|^{-1}\sum_{g\in G_n}M_g^*M_g,
+ \qquad C^{-2}I\leq A_n\leq C^2I.\]
+A weak-operator convergent subnet has a positive invertible limit \(A\).
+Every fixed mask eventually permutes the averaging group, so
+\(M_{\mathfrak p}^*AM_{\mathfrak p}=A\).
+The equivalent inner product defined by \(A\) makes all masks unitary.
+The closed space \(Q_{\rm sf}\mathcal D\) is invariant, since its
+projection commutes with the masks in the ambient space and the
+embedding is injective.
+
+For a prime \(\mathfrak p\), average over \(G_n\) against its sign character:
+it is negative on \(M_{\mathfrak p}\) and positive on every other
+local generator. These averages are decreasing orthogonal projections
+in the new norm and converge strongly. In the ambient squarefree space
+the only atom with this character is \(w_{\mathfrak p}\). Continuity and
+injectivity of the embedding therefore identify the limit applied to
+\(Q_{\rm sf}u\) with \(d_{\mathfrak p}w_{\mathfrak p}\). Thus the prime atoms
+lie in \(\mathcal D\) and are mutually orthogonal in its equivalent norm.
+Bessel's inequality and boundedness of a hypothetical \(Z_s\) imply
+\[\sum_{\mathfrak p}\|w_{\mathfrak p}\|_A^2<\infty,
+ \qquad
+ \sum_{\mathfrak p}\frac{(N\mathfrak p)^{-2\Re s}}
+ {\|w_{\mathfrak p}\|_A^2}<\infty.\]
+Cauchy--Schwarz would give \(\sum_{\mathfrak p}(N\mathfrak p)^{-\Re s}
+<\infty\), contradicting prime-ideal harmonic divergence for \(\Re s\leq1\).
+\end{proof}
+
+\begin{proposition}[The direct-$K$ local ray]
+\label{proposition-prop-direct-k-gl5-ray}
+\emph{In its source, before it:} Let \(W(1)=1\) be the normalized spherical Whittaker function for their exceptional datum with unitary unramified determinant quasicharacter \(\chi\).
+
+Put
+\[a_v=\operatorname{diag}(\pi^{5v},\pi^{5v},\pi^{5v},\pi^{3v},1),
+ \qquad b_v=q^{-3v/2}\delta_B(a_v)^{-1/2}W(s(a_v)).\]
+There are unit complex numbers \(\alpha,\kappa\) such that
+\[b_{e+6k}=\alpha^e\kappa^kq^{3k}\quad(e=0,1;\ k\geq0),
+ \qquad b_v=0\quad(v\not\equiv0,1\pmod6).\]
+In BBL's fixed section, \(\kappa=\chi(\pi)^{108}\); in particular the
+untwisted datum has \(\kappa=1\). Thus
+\[\sum_{v\geq0}b_vX^v=\frac{1+\alpha X}{1-\kappa q^3X^6}.\]
+These assertions include residue fields with \(q\equiv7\pmod{12}\).
+\end{proposition}
+
+
+\begin{proof}
+Set \(\rho=(2,1,0,-1,-2)\) and write \(c(f)=c(s(\pi^f))\) for BBL's
+coefficient in their spherical formula, with \(c(0)=1\).
+Their (2.10), together with (2.4) and (2.9), gives
+\begin{equation}
+ c(f+6g)=\chi(\pi)^{-6\sum g_i}q^{7\langle\rho,g\rangle}c(f).
+\end{equation}
+Indeed every Hilbert symbol with a sixth-power argument is trivial.
+The quadratic Weil factor is also trivial on \(\pi^{6m}\): if
+\(\epsilon=(\pi,\pi)_2\), then (2.6) and the quadratic Gauss identity give
+\(\gamma_\psi(\pi^{6m})=
+\epsilon^{3m(6m-1)}\epsilon^{3m}=1\).
+
+The shifted simple reflection replaces \((f_i,f_{i+1})\) by
+\((f_{i+1}-1,f_i+1)\). BBL Corollary~2.4, printed p.~167, is
+\[c(f)=q^{d+1+\lfloor d/6\rfloor}g_{\bar\psi}^{(-d-1)}
+ (\pi,\pi)_6^{(f_i+1)(f_{i+1}-1)}c(s_i[f]),\qquad d=f_i-f_{i+1}.\]
+If \(d=6\ell-1\), the Gauss factor has modulus1 and the covariance gives
+\(|c(s_i[f])|=q^{-7\ell}|c(f)|\). The recurrence therefore forces
+\(|c(f)|=q^{-1}|c(f)|\), hence \(c(f)=0\). By moving any equal pair of
+shifted residues to adjacent positions, this proves vanishing whenever
+the coordinates of \(f-(0,1,2,3,4)\) are not distinct modulo6.
+
+The argument in the spherical formula for \(a_v\) has exponent vector
+\[f_v=(0,-3v,-5v,-5v,-5v),\]
+up to a central unit phase. Its shifted
+residues are distinct precisely for \(v\equiv0,1\pmod6\).
+To compute the first magnitude, apply \(s_4,s_3,s_2\) to the origin:
+\[0\longmapsto(0,0,0,-1,1)
+ \longmapsto(0,0,-2,1,1)
+ \longmapsto(0,-3,1,1,1)=f_*.\]
+The three recurrence factors have absolute values \(q^{3/2},q^{5/2},
+q^{7/2}\), so \(|c(f_*)|=q^{-15/2}\).
+Since \(f_1=f_*+6(0,0,-1,-1,-1)\), equation
+[eq:direct-k-covariance] gives \(|c(f_1)|=q^{27/2}\).
+The spherical formula
+\(W(s(a))=\delta_B(a)c(\widetilde w_0^{-1}s(a)^{-1}\widetilde w_0)\)
+and \(\delta_B(a_1)=q^{-24}\) then give \(|b_1|=1\).
+
+Finally \(f_{v+6}=f_v+6f_1\), with \(\sum(f_1)_i=-18\) and
+\(\langle\rho,f_1\rangle=12\). The covariance contributes
+\(\chi(\pi)^{108}q^{84}\). The spherical modulus contributes \(q^{-144}\);
+the arithmetic normalization contributes \(q^{72}\); the ray normalization
+contributes \(q^{-9}\). Their product is \(\chi(\pi)^{108}q^3\).
+The same phase occurs for both residues, because the sixth-power
+translation has trivial Hilbert-symbol conjugation factors in BBL
+(1.1), (1.4), (1.5). This proves the assertion.
+\end{proof}
+
+\begin{proposition}[A fractional congruence bound]
+\label{proposition-prop-gl5-congruence-regularity}
+The vector \(P_Mv_{\mathfrak p}\) is fixed by \(K_{M+1}\) for \(M\geq1\).
+For \(0\leq t<11/24\), the local damping series converges in the displayed
+congruence norm and
+\[\|(D_{\mathfrak p}-I)v_{\mathfrak p}\|_{t,\mathfrak p}
+ \leq
+ \frac{(1+q^{-1/2})q^{13t-5}}
+      {1-q^{12t-11/2}}.\]
+For every \(0\leq t<9/26\), the finite products converge in the global
+congruence norm to \(D_\psi v_\psi\). These are sufficient bounds;
+no sharp regularity threshold is asserted. The nonzero resulting vector
+is not smooth for the finite-adelic group.
+\end{proposition}
+
+
+\begin{proof}
+Put \(a=3\), \(b=4\). For \(k\in K_{M+1}\) and
+\(x\in\mathfrak p^{-M}\mathcal O\), define
+\[x'=\frac{k_{ab}+k_{aa}x}{k_{bb}+k_{ba}x},
+ \qquad k_x=n_3(-x')kn_3(x).\]
+The denominator is a principal unit. Direct multiplication shows
+\(k_x\in K_1\): its \((a,b)\) entry is zero, and every other off-diagonal
+entry is divisible by \(\mathfrak p\) while its diagonal entries are
+one modulo \(\mathfrak p\). The displayed fractional-linear map is a
+bijection of the averaging ball. Differences are multiplied by units,
+so it preserves Haar measure.
+
+There is no omitted covering phase. Let \(d\) be diagonal with entry
+\(\pi^{-M}\) at position \(a\) and one elsewhere. Both \(K_{M+1}\) and
+the root ball lie in the conjugate by \(d\) of the inverse image of the
+finite root-unipotent group under \(K_0\to\operatorname{GL}_5(\mathbb F_q)\).
+This is a compact pro-\(p\) group. Its unique splitting agrees with the
+compact and unipotent splittings on their intersections, since a
+continuous character from a pro-\(p\) group to \(\mu_6\) is trivial.
+Consequently \(k n_3(x)=n_3(x')k_x\) also holds for these lifts.
+Averaging and using \(k_xv_{\mathfrak p}=v_{\mathfrak p}\) proves
+\(K_{M+1}\)-invariance. In particular \(P_{12j}v_{\mathfrak p}\) is
+\(K_{12j+1}\)-fixed.
+
+For a \(K_L\)-fixed vector, the definition gives
+\(\|u\|_{t,\mathfrak p}\leq q^{tL}\|u\|\).
+The local mass bound and \(|r|=q^{-1/2}\) therefore imply
+\begin{align*}
+ \|(D_{\mathfrak p}-I)v_{\mathfrak p}\|_{t,\mathfrak p}
+ &\leq\sum_{j\geq1}|r^j-r^{j-1}|q^{t(12j+1)}q^{-5j}\\
+ &\leq(1+q^{-1/2})q^{t+1/2}
+           \sum_{j\geq1}q^{(12t-11/2)j},
+\end{align*}
+which proves the local statement. Also, in the original Hilbert product,
+\[\bigl|\langle(D_{\mathfrak p}-I)v_{\mathfrak p},v_{\mathfrak p}\rangle\bigr|
+ \leq\sum_{j\geq1}|r^j-r^{j-1}|a_{12j}\ll q^{-10}.\]
+Since \(v_{\mathfrak p}\) has level zero, this scalar product equals
+the congruence-norm scalar product. Hence
+\[\|D_{\mathfrak p}v_{\mathfrak p}\|_{t,\mathfrak p}^2
+ =1+O(q^{-10})+O_t(q^{26t-10}).\]
+Both errors are summable over the good primes when \(t<9/26\).
+The overlaps with the reference vector also differ from one by a
+summable quantity. Computing norms and overlaps of finite tensors now
+shows that the products form an unordered Cauchy net in the stronger
+Hilbert space. Its continuous image in the original space is the
+already established \(D_\psi v_\psi\). This uses squared local errors;
+absolute summability of their norms is not asserted throughout this
+range.
+
+Finally, BBL state uniqueness of the spherical line
+[BBL2003, p.~165]. The two shells \(P_0-P_{12}\) and
+\(P_{12}-P_{24}\) have positive mass on the local vector: the latter
+uses \(a_{12}>0\) and \(a_{24}\leq q^{-10}a_{12}\). Damping has distinct
+scalar values \(1\) and \(r\) on them. Thus \(D_{\mathfrak p}v_{\mathfrak p}\)
+is not proportional to the spherical vector and is not \(K_0\)-fixed.
+This occurs at every good prime. Any open compact subgroup of the
+finite adeles contains the full \(K_0\) at all but finitely many places,
+so it cannot fix the nonzero global tensor. This proves the final claim.
+\end{proof}
+
+\begin{proposition}[A completion-domain cost]
+\label{proposition-prop-gl5-damping-domain}
+Suppose the native ray coefficients are
+\[b_0(\mathfrak c\mathfrak d^6)
+ =\mu(\mathfrak c)\psi(\mathfrak c)\vartheta(\mathfrak d)
+ (N\mathfrak d)^3,\]
+where \(\psi\) is a unitary Hecke character and \(|\vartheta|=1\).
+The space \(\mathcal H_D\) has an orthogonal atomic basis \(w_{\mathfrak d}\)
+indexed by completion ideals. Write
+\(\|w_{\mathfrak d}\|^2=\mathsf m_D(\mathfrak d)\).
+All prime ray coefficients are proportional to the same coordinate
+\(w_1\), so the squarefree prime-atom obstruction on the larger filter
+space does not apply to this smaller space.
+
+For \(\operatorname{Re}s>1\), the coefficient sum on a finite atomic vector has
+coordinate values
+\[Z_s(w_{\mathfrak d})=
+ \frac{\vartheta(\mathfrak d)(N\mathfrak d)^{3-6s}}
+ {L_K^S(s,\psi)}.\]
+It has no bounded extension to \(\mathcal H_D\) when
+\(1<\operatorname{Re}s\leq17/12\). No sufficiency beyond that boundary is asserted.
+Furthermore, no positive diagonal weighting of the completion-atom
+norm which contains the damped reference vector makes the continued
+coordinate functional bounded at \(\operatorname{Re}s\leq7/12\), at any point where
+\(L_K^S(s,\psi)\) is finite and nonzero.
+\end{proposition}
+
+
+\begin{proof}
+The local cell masses are \(A_{q,k}-A_{q,k+1}>0\).
+Since \(A_{q,1}\leq q^{-10}\), their product measure is concentrated
+on finite-support completion configurations. The atomic construction
+used earlier gives
+\[\mathsf m_D(\mathfrak d)=c_D
+ \prod_{\mathfrak p^k\parallel\mathfrak d}
+ \frac{A_{q,k}-A_{q,k+1}}{1-A_{q,1}},\qquad
+ c_D=\prod_{\mathfrak p\notin S}(1-A_{q,1})>0.\]
+In particular \(\mathsf m_D(\mathfrak p)\ll q^{-10}\).
+The cell multipliers do not distinguish the two exponents \(e+6k\)
+with the same \(k\). Thus the coefficient at
+\(\mathfrak c\mathfrak d^6\) reads only the \(\mathfrak d\)-coordinate.
+Summing its squarefree part, absolutely for \(\operatorname{Re}s>1\), gives
+\(\sum_{\mathfrak c}\mu(\mathfrak c)\psi(\mathfrak c)
+(N\mathfrak c)^{-s}=1/L_K^S(s,\psi)\).
+
+Boundedness on the orthogonal atomic basis would require
+\[\sum_{\mathfrak d}
+ \frac{(N\mathfrak d)^{6-12\operatorname{Re}s}}
+ {\mathsf m_D(\mathfrak d)}<\infty.\]
+The prime terms dominate a constant multiple of
+\(\sum_{\mathfrak p}q^{16-12\operatorname{Re}s}\), which diverges throughout the
+stated range. This proves necessity only; no lower mass estimate has
+been used to assert a converse.
+
+For a positive diagonal weight \(h(\mathfrak d)\), put
+\(t_{\mathfrak p}=\mathsf m_D(\mathfrak p)h(\mathfrak p)\).
+The damped vector has prime completion coordinates of modulus
+\(q^{-1/2}\), so membership implies
+\(\sum t_{\mathfrak p}q^{-1}<\infty\).
+Boundedness of the continued functional, with its nonzero scalar
+\(1/L_K^S(s,\psi)\) removed, would imply
+\(\sum q^{6-12\operatorname{Re}s}/t_{\mathfrak p}<\infty\).
+Cauchy--Schwarz would then force convergence of
+\(\sum q^{5/2-6\operatorname{Re}s}\), impossible when \(\operatorname{Re}s\leq7/12\).
+\end{proof}
+
+\begin{proposition}[A Gaussian Whittaker vector]
+\label{proposition-prop-gaussian-whittaker}
+\emph{In its source, before it:} The archimedean kernel in this section comes from a smooth vector in the exceptional representation.
+
+For every \(a,b>0\), \(I_\chi\) contains a smooth vector whose Whittaker function satisfies
+\[W_\infty(t'(z))=\chi_\infty(z^{-2})|z|^{20}
+       \exp(-a|z|^4-b|z|^6),\qquad z\in\mathbb C^*.\]
+The vector need not be \(K\)-finite.
+\end{proposition}
+
+
+\begin{proof}
+Prescribe a product Gaussian \(f(n)\) in the ten complex coordinates of the upper unipotent group on the open Bruhat cell by \(F(w_0n)=f(n)\). Its zero extension is a smooth induced section: in the compact flag realization all transition factors and their derivatives have at most polynomial growth in affine coordinates, whereas the Gaussian and all its derivatives decay faster than every polynomial.
+
+The real inducing exponents are \((1/3,1/6,0,-1/6,-1/3)\), so the Jacquet integral is absolutely convergent. The substitution \(n=tn't^{-1}\) gives
+\[W_F(t)=\delta_B(t)^{1/2}\omega(w_0tw_0^{-1})
+ \int_N f(n')\overline{\psi\!\left(\sum_{i=1}^4
+                   \frac{t_i}{t_{i+1}}n'_{i,i+1}\right)}\,dn'.\]
+Its prefactor is \(\delta_B(t)^{5/12}\chi_\infty(\det t)\). For \(t=t'(z)\) the four Fourier frequencies are \((1,1,z^2,z^3)\) and \(\delta_B(t'(z))=|z|^{48}\). Choosing the Gaussian variances in the last two simple-root coordinates gives the two asserted exponential factors. The other coordinates contribute a nonzero constant, which is absorbed by scaling \(F\).
+\end{proof}
+
+\begin{lemma}[Fixed bad-place test vectors]
+\label{lemma-lem-bad-unit-shell}
+\emph{In its source, before it:} The archimedean kernel in this section comes from a smooth vector in the exceptional representation.
+
+At each fixed finite place there is a smooth vector whose Whittaker function on the split ray is
+\[W_v(t'(z))=\mathbf1_{\mathcal O_v^*}(z).\]
+This includes places above \(2\) and \(3\); the conductor may depend on the place and representation.
+\end{lemma}
+
+
+\begin{proof}
+Start with \(W(1)\ne0\) and choose \(M\) such that \(W(t'(u))=W(1)\) on \(1+\mathfrak p^M\). Right convolution in roots \(34\) and \(45\) with compact additive test functions whose Fourier transforms are \(\mathbf1_{1+\mathfrak p^M}\) multiplies the ray function by
+\[\mathbf1_{1+\mathfrak p^M}(z^2)
+ \mathbf1_{1+\mathfrak p^M}(z^3)
+ =\mathbf1_{1+\mathfrak p^M}(z).\]
+Here \(z=z^3/z^2\), and the commutator root \(35\) is in the kernel of the Whittaker character. Averaging over the compact split torus \(t'(\mathcal O_v^*)\) gives a nonzero constant times \(\mathbf1_{\mathcal O_v^*}\); normalize the constant. No unit stabilizer remains, because \(u^2=u^3=1\) forces \(u=1\).
+\end{proof}
+
+\begin{proposition}[Normalization, absolute bound, and Mellin family]
+\label{proposition-prop-gaussian-period-mellin}
+\emph{In its source, before it:} The archimedean kernel in this section comes from a smooth vector in the exceptional representation.
+
+For the stabilized damped coefficients
+\[b(\mathfrak c\mathfrak d^6)
+ =\mu(\mathfrak c)\psi(\mathfrak c\mathfrak d)(N\mathfrak d)^{5/2},
+ \qquad \mathfrak c\text{ squarefree},\]
+with overlap allowed, [eq:gaussian-ideal-series] is the locally uniform limit on \(v>0\) of the smooth finite-filter extractions. It satisfies
+\[\mathcal P_{a,b}(v)=O_{a,b}(v^{19})\quad(v\downarrow0)\]
+and decays rapidly at infinity. For \(\Re s>1\),
+\begin{equation}
+ \int_0^\infty\mathcal P_{a,b}(v)v^{2s-22}\,dv
+ =J_{a,b}(s)\frac{L_K^S(6s-5/2,\psi)}{L_K^S(s,\psi)},
+\end{equation}
+where
+\[J_{a,b}(s)=\int_0^\infty v^{2s-2}e^{-av^4-bv^6}\,dv\]
+is holomorphic for \(\Re s>1/2\). For fixed \(a>0\), the family
+\(\{J_{a,1/n}:n\ge1\}\) has no common zero in that half-plane.
+\end{proposition}
+
+
+\begin{proof}
+The smooth approximants have coefficient modulus at most \((N\mathfrak d)^3\). The elementary ideal count therefore gives, uniformly in the filters,
+\[\sum_{N\mathfrak a\le X}\frac{|b(\mathfrak a)|}{\sqrt{N\mathfrak a}}
+ \ll X^{1/2}\sum_{\mathfrak d}(N\mathfrak d)^{-3}
+ \ll X^{1/2}.\]
+Partial summation proves the stated bound and the locally uniform convergence. For \(\Re s>1\), termwise integration and \(t=\sqrt{N\mathfrak a}\,v\) prove the Mellin identity. Finally, locally uniformly on \(\Re s>1/2\),
+\[\lim_{b\downarrow0}J_{a,b}(s)
+ =\frac14a^{-(2s-1)/4}\Gamma\!\left(\frac{2s-1}{4}\right)\ne0,\]
+by dominated convergence. A common zero of every \(J_{a,1/n}\) would contradict this limit.
+\end{proof}
+
+\begin{proposition}[Two-probe criterion]
+\label{proposition-prop-two-probe}
+For each \(b\in\{3,6\}\), suppose there is a map
+\(T_b:\mathcal A\longrightarrow\mathcal A\) and a number \(e_b>0\)
+independent of \(\psi\). Suppose that for every \(\psi\in\mathcal A\)
+there is a function \(J_{\psi,b}\) holomorphic and nowhere zero on
+\(\operatorname{Re}s>1/2\), such that the meromorphic quotient
+\[Q_{\psi,b}(s)=
+ \frac{L_F(bs-b/2,T_b\psi)J_{\psi,b}(s)}{L_F(s,\psi)}\]
+is holomorphic on
+\(\operatorname{Re}s>\max\{1/2,\beta-e_b\}\).
+Then \(\beta=1/2\), and RH holds for every character in \(\mathcal A\).
+The conclusion remains valid with finitely many Euler factors
+deleted, possibly depending on \(\psi\) and \(b\).
+\end{proposition}
+
+
+\begin{proof}
+Suppose \(\beta>1/2\). By the definition of a supremum, choose
+characters \(\psi_n\in\mathcal A\) and nontrivial zeros \(\rho_n\) of
+their \(L\)-functions such that
+\(\sigma_n=\operatorname{Re}\rho_n>1/2\) and \(\sigma_n\to\beta\).
+For either fixed \(b\), eventually
+\(\sigma_n>\max\{1/2,\beta-e_b\}\). Holomorphy of the quotient
+and nonvanishing of \(J_{\psi_n,b}\) imply
+\[\operatorname{ord}_{b\rho_n-b/2} L_F(\,\cdot\,,T_b\psi_n)
+ \ge \operatorname{ord}_{\rho_n}L_F(\,\cdot\,,\psi_n)>0.\]
+Here composition with \(s\mapsto bs-b/2\) preserves the order, since
+\(b\ne0\). In particular the transformed point is a zero, not a pole.
+Its real part \(t_n=b\sigma_n-b/2\) is positive. The Euler product
+and boundary nonvanishing exclude \(t_n\ge1\); a possible norm-character
+pole would increase the pole of the quotient and cannot supply this
+positive order. Hence the transformed zero is nontrivial.
+
+Closure under \(T_b\) gives \(t_n\le\beta\). The functional equation,
+and conjugation closure if needed to keep its partner in the displayed
+family, gives \(1-t_n\le\beta\). Taking the limit yields
+\[1-\beta\le b\beta-b/2\le\beta.\]
+Equivalently,
+\[\frac{b+2}{2(b+1)}\le\beta\le\frac{b}{2(b-1)}.\]
+For \(b=3\) this interval is \([5/8,3/4]\); for \(b=6\) it is
+\([4/7,3/5]\). They are disjoint, since \(3/5<5/8\).
+This contradiction proves \(\beta=1/2\), and the functional equation
+then puts every nontrivial zero on the critical line.
+
+An omitted unitary Euler factor can have zeros only on real part
+zero. Both \(\rho_n\) and its transformed point have positive real
+part, so the argument is unchanged by finite Euler deletions.
+\end{proof}
+
+\begin{proposition}[Exact cubic local factor]
+\label{proposition-prop-cubic-local}
+Set
+\[V=q^{-3z},\qquad D=u q^{-s},\qquad
+ E=u^3q^{2-3s}V.\]
+Whenever \(|V|<1\) and \(|E|<1\), the sum in
+[eq:cubic-local-sum] converges absolutely and
+\[P_q(s,z)=
+ \frac{1-q^{-1}E-(1-V)D}{(1-V)(1-E)}.\]
+\end{proposition}
+
+
+\begin{proof}
+For \(l\ge1\), the principal-character Ramanujan sum gives
+\[S_{3l}^0(m)=
+ \begin{cases}
+ q^{3l}(1-q^{-1}),&m\ge l,\\
+ 0,&m<l.
+ \end{cases}\]
+Indeed a primitive additive character on the units has the exceptional
+negative value only when its argument has valuation \(3l-1\);
+the valuation \(3m\) cannot equal \(3l-1\).
+For \(e=1\), summing first along the fibers of reduction to the residue field
+gives
+\[S_{3l+1}^1(m)=
+ \begin{cases}
+ q^{3l}g_{\bar\chi},&m=l,\\
+ 0,&m\ne l.
+ \end{cases}\]
+If \(m<l\), a nontrivial additive fiber sum vanishes. If \(m>l\),
+the additive character is trivial and the nontrivial cubic character
+sums to zero. The surviving case follows by reduction modulo \(\pi\).
+
+The contribution with \(e=l=0\) is \((1-V)^{-1}\). The terms with
+\(e=0,l\ge1\) sum to
+\[\frac{1-q^{-1}}{1-V}\frac{E}{1-E}.\]
+Since \(\gamma g_{\bar\chi}=\sqrt q\), the terms with \(e=1\) sum to
+\(-D/(1-E)\). Adding the three expressions proves the stated identity
+and also proves its absolute convergence in the indicated region.
+\end{proof}
+
+\begin{proposition}[Continuation of the residue factor]
+\label{proposition-prop-cubic-j}
+At \(z=1/3\), the residual Euler factor has the meromorphic continuation
+\[H_\psi(s,1/3)=L_F^S(3s-1,\psi^3)J_\psi(s),
+ \qquad \operatorname{Re}s>1/3,\]
+where \(J_\psi\) is holomorphic and nowhere zero throughout that half-plane.
+\end{proposition}
+
+
+\begin{proof}
+Put \(q=q_{\mathfrak p}\) and \(v=q^{-1}\). At \(z=1/3\) we have
+\(V=v\) and \(E=\psi(\mathfrak p)^3q^{1-3s}\), so the remaining factor is
+\[J_{\psi,\mathfrak p}(s)
+ =\frac{1-vE-(1-v)D}{1-D}
+ =1+v\frac{D-E}{1-D}.\]
+When \(\sigma=\operatorname{Re}s>1/3\), both \(|D|\) and \(|E|\) are strictly less than
+one. The numerator is one minus the strict convex combination
+\(vE+(1-v)D\) of two points in the open unit disk, so it cannot vanish.
+On every compact subset of this half-plane,
+\[J_{\psi,\mathfrak p}(s)-1
+ =O(q^{-1-\sigma}+q^{-3\sigma}),\]
+with a bound uniform in the unitary prime value.
+The sum over prime ideals converges locally uniformly.
+Thus the product of the nonzero factors converges to a holomorphic
+nowhere-zero function. Extracting \((1-E)^{-1}\) gives the displayed
+Hecke \(L\)-factor, initially on the absolute-convergence half-plane and
+then by meromorphic continuation.
+\end{proof}
+
+\begin{proposition}[The completed coefficient correction]
+\label{proposition-eq-fourth-correction}
+Let \(\psi\) be unitary and define, on \(\operatorname{Re}s>1/2\),
+\begin{align*}
+ C_{\mu,\psi}(s)
+   &=\sum_{c\text{ squarefree}}
+       \frac{\mu(c)\gamma(c)\psi(c)}{(\operatorname{N}c)^{s+1/2}},\\
+ A_{\mu,\psi}(s)
+   &=\sum_{A=cn^3}\mu(c)a(A)\psi(A)(\operatorname{N}A)^{-s},\\
+ A_{4,\psi}^{\rm sh}(s)
+   &=\sum_{A=cn^3}a(A)^4(\psi/\Lambda)(A)(\operatorname{N}A)^{3/2-s}.
+\end{align*}
+All three series are absolutely convergent there, and
+\begin{align*}
+ A_{\mu,\psi}(s)&=L_K^S(3s+1,\psi^3)C_{\mu,\psi}(s),\\
+ A_{4,\psi}^{\rm sh}(s)
+   &=L_K^S(3s-1/2,(\psi/\Lambda)^3)C_{\mu,\psi}(s).
+\end{align*}
+In particular,
+\begin{equation}
+ A_{\mu,\psi}(s)=
+ \frac{L_K^S(3s+1,\psi^3)}
+      {L_K^S(3s-1/2,(\psi/\Lambda)^3)}
+ A_{4,\psi}^{\rm sh}(s).
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+Equation~[eq:gauss-cube] gives
+\[a(A)^4\Lambda(A)^{-1}(\operatorname{N}A)^{3/2}
+ =\frac{\mu(c)\gamma(c)}{(\operatorname{N}c)^{1/2}}
+       \Lambda(n)^{-3}(\operatorname{N}n)^{1/2}.\]
+Multiplication by \(\psi(A)(\operatorname{N}A)^{-s}\) now separates the unrestricted
+\(n\)-sum from the squarefree \(c\)-sum. The \(n\)-sums have exponents
+\(3s+1\) and \(3s-1/2\), respectively. Both exceed one in real part when
+\(\operatorname{Re}s>1/2\), as does the exponent \(s+1/2\) of the \(c\)-sum. Thus absolute
+convergence justifies the separation and proves both identities.
+\end{proof}
+
+\begin{lemma}[The modification is not an unramified theta twist]
+\label{lemma-lemma-55edb206}
+At any good prime, no unramified character twist of the original
+normalized spherical coefficient both preserves the cube-completion
+coefficients and changes \(\gamma(\mathfrak p)\) to
+\(-\gamma(\mathfrak p)\).
+\end{lemma}
+
+
+\begin{proof}
+The normalized coefficients at exponents zero, one and three are
+\(1\), \(\gamma(\mathfrak p)q^{-1/2}\), and \(q^{-1}\).
+A twist with prime value \(r\) multiplies the coefficient at exponent
+\(e\) by \(r^e\). Preserving exponent three forces \(r^3=1\);
+negating exponent one forces \(r=-1\). These are incompatible.
+\end{proof}
+
+\begin{proposition}[A fixed finite collection of global twists does not suffice]
+\label{proposition-prop-finite-theta-twists}
+Let \(\nu_1,\ldots,\nu_r\) be finite-order Hecke characters of \(K\),
+and let \(b_1,\ldots,b_r\in\mathbb C\). There is no identity
+\[\mu(c)a(A)=\sum_{j=1}^r b_j\nu_j(A)a(A),\qquad A=c n^3,\]
+for every supported index outside a fixed finite set of primes.
+\end{proposition}
+
+
+\begin{proof}
+The finite characters factor through a common finite abelian class-field
+quotient. By Chebotarev, there is a good prime ideal \(\mathfrak p\)
+splitting completely in that extension and outside the deleted primes
+[KedlayaCFT, Theorem~2.4.11]. Then
+\(\nu_j(\mathfrak p)=1\) for every \(j\).
+At \(A=\mathfrak p^3\), the coefficient is nonzero and \(c=1\),
+so the proposed identity forces \(\sum_jb_j=1\).
+At \(A=\mathfrak p\), the coefficient is again nonzero and
+\(\mu(c)=-1\), so it forces \(\sum_jb_j=-1\).
+This is a contradiction.
+\end{proof}
+
+\begin{lemma}[The infinite coefficient mask exists on a fixed torus]
+\label{lemma-lemma-e9bc18c8}
+On a fixed-height Fourier \(L^2\) space, the multiplier which sends the
+coefficient of \(A=c n^3\) to \(\mu(c)\) times that coefficient is unitary
+on the closed subspace with this support. The masks restricted to
+finitely many primes converge to it strongly.
+\end{lemma}
+
+
+\begin{proof}
+The support indexes an orthonormal subset of the Fourier basis.
+Multiplication by the signs \(\mu(c)\in\{1,-1\}\) preserves the
+sum of squared coefficients. For a finite set \(S_0\) of primes use
+the sign \((-1)^{\#\{\mathfrak p\in S_0:\mathfrak p\mid c\}}\).
+As \(S_0\) exhausts the primes, this stabilizes at \(\mu(c)\) for each
+fixed index. The squared difference is bounded by four times the
+square of its Fourier coefficient, a summable sequence. Dominated
+convergence and Parseval prove strong convergence.
+\end{proof}
+
+\begin{proposition}[Exact diagonal extraction at fixed heights]
+\label{proposition-proposition-1987fea0}
+Let \(T=K\backslash\mathbb A_K\), with probability Haar measure, and let
+four functions have absolutely convergent Fourier expansions
+\[F_i(x)=\sum_{r\in K}c_i(r)e_K(rx),\qquad x\in T.\]
+Then
+\[\int_{T^3} F_1(x_1)F_2(x_2)F_3(x_3)
+      F_4(-x_1-x_2-x_3)\,d\mathbf x
+ =\sum_{r\in K}\prod_{i=1}^4c_i(r).\]
+The zero-index contribution is exactly \(\prod_i c_i(0)\).
+\end{proposition}
+
+
+\begin{proof}
+Absolute convergence permits expansion and termwise integration.
+Orthogonality in the three variables imposes
+\(r_1=r_4\), \(r_2=r_4\), and \(r_3=r_4\).
+All mixed terms involving some, but not all, zero indices vanish.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-signed-theta-quotient}
+For a unitary Hecke character \(\psi\), in \(\operatorname{Re}s>1\) one has
+\[\sum_{A=c n^3}\frac{\sigma(A)r(A)\psi(A)}{(\mathrm N A)^s}
+   =\frac{L_K^S(3s-1,\psi^3)}{L_K^S(s,\psi)}.\]
+Put \(d=4\pi|\sqrt{-3}|^{-3}\) and
+\[B_\psi(v)=\sum_{A=c n^3}\sigma(A)r(A)\psi(A)v^2
+            K_{1/3}(d\sqrt{\mathrm N A}\,v)^2,
+ \qquad v>0.\]
+Then
+\begin{equation}
+ \int_0^\infty B_\psi(v)v^{2s-3}\,dv
+ =d^{-2s}\frac{\sqrt\pi\,\Gamma(s)\Gamma(s+1/3)\Gamma(s-1/3)}
+                    {4\Gamma(s+1/2)}
+       \frac{L_K^S(3s-1,\psi^3)}{L_K^S(s,\psi)}.
+\end{equation}
+The gamma factor is holomorphic and nonzero on \(\operatorname{Re}s>1/3\).
+The series defining \(B_\psi\) converges absolutely at every positive
+height. Uniformly in the unitary prime values, it is \(O(1)\) as
+\(v\downarrow0\) and decays exponentially as \(v\to\infty\).
+\end{proposition}
+
+
+\begin{proof}
+Absolute convergence permits the two independent sums
+\[\left(\sum_{c\ \mathrm{squarefree}}
+       \frac{\mu(c)\psi(c)}{(\mathrm N c)^s}\right)
+ \left(\sum_n\frac{\psi(n)^3}{(\mathrm N n)^{3s-1}}\right).\]
+They are respectively \(1/L_K^S(s,\psi)\) and
+\(L_K^S(3s-1,\psi^3)\). Equivalently the local factor is
+\((1-\psi(\mathfrak p)q^{-s})/
+ (1-\psi(\mathfrak p)^3q^{1-3s})\).
+For \(\operatorname{Re}s>1/3\), the Bessel integral is
+\[\int_0^\infty t^{2s-1}K_{1/3}(t)^2\,dt
+ =\frac{\sqrt\pi\,\Gamma(s)\Gamma(s+1/3)\Gamma(s-1/3)}
+        {4\Gamma(s+1/2)}.\]
+To verify the normalization, use Schläfli's integral
+[DLMF, (10.32.10)], with \(\nu=1/3\),
+\[K_\nu(t)=\tfrac12(t/2)^\nu
+       \int_0^\infty a^{-\nu-1}e^{-a-t^2/(4a)}\,da.\]
+After squaring and integrating first in \(t\), the two remaining
+variables \(a,b\) give
+\[2^{2s-3}\Gamma(s+\nu)
+ \int_0^\infty\int_0^\infty
+   \frac{a^{s-1}b^{s-1}e^{-a-b}}{(a+b)^{s+\nu}}\,da\,db
+ =2^{2s-3}\frac{\Gamma(s+\nu)\Gamma(s-\nu)\Gamma(s)^2}
+                      {\Gamma(2s)}.\]
+The substitution \(a=ru\), \(b=r(1-u)\) gives the equality;
+gamma duplication gives the displayed formula. Absolute convergence
+holds throughout \(\operatorname{Re}s>\nu\).
+Changing variables \(t=d\sqrt{\mathrm N A}\,v\) and using absolute
+convergence for \(\operatorname{Re}s>1\) proves [eq:signed-bessel-mellin].
+Every gamma argument has positive real part on \(\operatorname{Re}s>1/3\),
+so the assertion about zeros and poles follows.
+
+The elementary bound for the number of ideals of norm at most \(X\)
+is \(O(X)\). Thus
+\[\sum_{\mathrm N A\leq X}r(A)
+ \ll\sum_{\mathrm N n\leq X^{1/3}}
+          (\mathrm N n)\frac{X}{(\mathrm N n)^3}
+ \ll X,\]
+because \(\sum_n(\mathrm N n)^{-2}\) converges.
+Now use \(K_{1/3}(t)\ll t^{-1/3}\) for \(0<t\leq1\) and
+\(K_{1/3}(t)\ll t^{-1/2}e^{-t}\) for \(t\geq1\).
+Partial summation below \(\mathrm N A\asymp v^{-2}\) and a dyadic
+decomposition above it give \(B_\psi(v)=O(1)\) for \(0<v\leq1\).
+The same exponential estimate gives the large-height assertion.
+Only \(|\psi(A)|\leq1\) is used in these bounds.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-self-character-correlation}
+Let \(\psi\) be a fixed unitary Hecke character of \(K\) with nonzero
+angular infinity type. Then RH for \(L_K(s,\psi)\) is equivalent to
+\[B_\psi^\circ(v)=O_{\psi,\varepsilon}(v^{1-\varepsilon})
+ \quad(v\downarrow0)
+ \qquad\hbox{for every }\varepsilon>0.\]
+For the unsigned correlation the corresponding bound
+\[B_\psi^+(v)=O_{\psi,\varepsilon}(v^{1-\varepsilon})\]
+holds unconditionally. In particular the signed criterion applies
+separately to each of the three targets, without an infinite family
+of angular types. No signed height bound is proved here.
+\end{proposition}
+
+
+\begin{proof}
+The independent \(c\) and \(n\) sums give, in \(\operatorname{Re}s>1\),
+\begin{align*}
+ \sum_{A=c n^3}\frac{m_\psi(A)r(A)}{(\mathrm N A)^s}
+   &=\frac{L_K^S(3s-1,\psi)}{L_K^S(s,\psi)},\\
+ \sum_{A=c n^3}\frac{m_\psi^+(A)r(A)}{(\mathrm N A)^s}
+   &=\frac{L_K^S(s,\psi)L_K^S(3s-1,\psi)}
+           {L_K^S(2s,\psi^2)}.
+\end{align*}
+The first local factor is
+\((1-uq^{-s})/(1-uq^{1-3s})\), where \(u=\psi(\mathfrak p)\).
+The second replaces its numerator by \(1+uq^{-s}\).
+Both Mellin transforms have exactly the same nonvanishing gamma
+factor as [eq:signed-bessel-mellin], and both have the same
+elementary \(O(1)\) and exponential bounds.
+
+The proposed signed height estimate therefore makes
+\(L_K^S(3s-1,\psi)/L_K^S(s,\psi)\) holomorphic for
+\(\operatorname{Re}s>1/2\). A zero \(\rho\) of the denominator in that half-plane
+forces a numerator zero at \(3\rho-1\) with at least the same
+multiplicity. Repeating within the same \(L\)-function produces
+real parts \(1/2+3^j(\operatorname{Re}\rho-1/2)\), eventually greater than one.
+This contradicts the Euler product. No cancellation at a trivial
+zero or at a deleted Euler factor is possible at these positive
+real parts. The nonzero angular type also excludes norm-character
+poles. The unitary functional equation and conjugation reflect
+zeros across the critical line, proving RH.
+
+For the converse, under RH the first quotient is holomorphic on
+\(\operatorname{Re}s>1/2\). On each closed vertical strip strictly inside this
+half-plane, the fixed-character bounds for \(L\) and its reciprocal
+are at most polynomial in the height. For the reciprocal, the local
+logarithmic-derivative formula has \(O(\log(|t|+2))\) nearby zero terms;
+each is a fixed positive distance from the strip under RH. Integrating
+horizontally from a line to the right of one therefore bounds
+\(\log|L|\) in absolute value by \(O(\log(|t|+2))\).
+The finite deleted Euler factors are bounded away from zero on such
+strips. The gamma factor is
+\(O((1+|t|)^C e^{-\pi|t|})\) there. Mellin inversion takes the form
+\[B_\psi^\circ(v)=\frac1{\pi i}\int_{(c)}
+  d^{-2s}\frac{\sqrt\pi\,\Gamma(s)\Gamma(s+1/3)\Gamma(s-1/3)}
+                     {4\Gamma(s+1/2)}
+       \frac{L_K^S(3s-1,\psi)}{L_K^S(s,\psi)}
+                v^{2-2s}\,ds,
+ \qquad c>1.\]
+Shift to \(\operatorname{Re}s=1/2+\varepsilon/2\) for \(0<\varepsilon<1\).
+The horizontal integrals tend to zero by the exponential decay,
+and the new line gives \(O(v^{1-\varepsilon})\). Larger
+\(\varepsilon\) follow from this range or from the elementary bound.
+
+For the unsigned quotient, both numerator \(L\)-functions are entire.
+Its denominator is zero-free on \(\operatorname{Re}s>1/2\), since
+\(\operatorname{Re}(2s)>1\). Its reciprocal is bounded there on every fixed
+vertical line by its absolutely convergent Euler series.
+The same contour shift therefore proves the unsigned estimate
+without RH. Deleting finitely many Euler factors does not affect
+these arguments: their zeros have real part zero, and the relevant
+shifted arguments have positive real part on the integration strip.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-lowest-level-mask}
+There is no square-integrable \(\Gamma_2\)-automorphic eigenfunction
+with multiplier \(\chi\), eigenvalue \(8/9\), and Fourier coefficients
+\(\mu(c)\tau((\sqrt{-3})^{-3}c n^3)\) at all indices in the primary
+branch, with the original \(vK_{1/3}\) height factors. Equality of
+these expansions only at sufficiently large heights already gives
+a contradiction. The same assertion holds after simultaneously
+conjugating the multiplier and the theta function.
+\end{proposition}
+
+
+\begin{proof}
+The cited eigenspace statement makes the proposed function \(a\theta\)
+for a scalar \(a\). Choose a good prime ideal \(\mathfrak p\). The
+coefficients at \(A=\mathfrak p\) and \(A=\mathfrak p^3\) are both
+nonzero, by the explicit theta formula.
+At the first index the required ratio is \(-1\); at the second it is
+\(+1\). Thus \(a=-1\) and \(a=1\). Fourier uniqueness on any horizontal
+torus and the nonvanishing of \(K_{1/3}(t)\) for \(t>0\) justify the same
+comparison if the expansion is known only high in the cusp.
+Complex conjugation transports the argument to the conjugate
+multiplier, rather than adjoining another vector in the original
+multiplier space.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-global-completion-operator}
+The series
+\[D_{\mathfrak p}=I+
+   \sum_{j\ge1}(r_{\mathfrak p}^{j}-r_{\mathfrak p}^{j-1})
+                           P_{\mathfrak p,j}\]
+converges in operator norm and defines a normal contraction. The
+unordered finite products \(D_F=\prod_{\mathfrak p\in F}D_{\mathfrak p}\)
+converge strongly to a contraction \(D\) on \(\mathcal H\).
+
+In an automorphic realization, start with a smooth vector invariant
+under \(N(\mathcal O_{\mathfrak p})\) at the good finite places.
+For each finite \(F\), its standard-cusp Fourier coefficient at a
+supported primary index \(A=c n^3\) is multiplied by
+\[\prod_{\mathfrak p\in F}
+       \overline{\pi_{\mathfrak p}}^{-v_{\mathfrak p}(n)}.\]
+Each such finite product is a genuine automorphic operator. The
+coefficient assertion here is for finite \(F\); it does not assert
+continuity of pointwise Fourier restriction on the limiting \(L^2\)
+space.
+\end{proposition}
+
+
+\begin{proof}
+Averaging a unitary representation over a compact group is the
+orthogonal projection to its invariant vectors. The subgroups
+increase with \(j\), so the projections decrease and commute. Put
+\[Q_0=I-P_{\mathfrak p,1},\qquad
+ Q_k=P_{\mathfrak p,k}-P_{\mathfrak p,k+1}\ (k\ge1),\qquad
+ Q_\infty=\operatorname*{s-lim}_{j\to\infty}P_{\mathfrak p,j}.\]
+These are mutually orthogonal projections summing strongly to \(I\).
+Since \(|r_{\mathfrak p}|=(\mathrm N\mathfrak p)^{-1/2}<1\),
+the coefficient series is absolutely summable in operator norm.
+Its action is \(1\) on \(Q_0\mathcal H\), \(r_{\mathfrak p}^{k}\) on
+\(Q_k\mathcal H\), and zero on \(Q_\infty\mathcal H\).
+This proves normality and the contraction bound.
+
+The different finite places commute. In the joint spectral
+representation of their countable commuting projection family,
+\(D_F\) is multiplication by a product of numbers
+\(r_{\mathfrak p}^{k_{\mathfrak p}}\), where
+\(k_{\mathfrak p}\in\{0,1,2,\ldots,\infty\}\) and
+\(r_{\mathfrak p}^{\,\infty}=0\).
+If only finitely many \(k_{\mathfrak p}\) are nonzero, the product
+stabilizes after those primes are included. If infinitely many
+are nonzero, its modulus tends to zero, since every nontrivial
+factor has modulus at most \(2^{-1/2}\). A zero factor gives the
+same conclusion immediately. All products have modulus at most
+one, so dominated convergence proves strong convergence along
+every exhausting sequence, with an order-independent limit.
+It also proves convergence of the finite-subset net: after a
+sufficient finite set, all further products are either already
+stable or uniformly bounded by the small modulus of that partial
+product. Apply dominated convergence to this decreasing tail
+supremum.
+
+For the finite coefficient assertion, normalize the local additive
+character to conductor \(\mathcal O_{\mathfrak p}\). Translation by
+\(n(u)\) multiplies the corresponding Fourier character by its value
+at \(Au\). Its average over \(\mathfrak p^{-3j}\mathcal O_{\mathfrak p}\)
+is one precisely when \(v_{\mathfrak p}(A)\ge3j\), and is zero
+otherwise. The finite \(D_{\mathfrak p}\) multiplier is consequently
+\(r_{\mathfrak p}^{\lfloor v_{\mathfrak p}(A)/3\rfloor}\).
+On the stated support the exponent is \(v_{\mathfrak p}(n)\).
+This interchange does not use continuity of Fourier restriction
+on arbitrary \(L^2\) vectors. At a standard cusp point with finite
+component one, finite-adelic unipotents commute with the
+archimedean height. All the translated arguments lie on the compact
+orbit \(N(K)\backslash N(\mathbb A_K)\) of that point. The original
+smooth function is bounded there. For finitely many primes, the
+absolutely summable local coefficient series therefore converges
+uniformly on this orbit and can be interchanged with its Fourier
+integral.
+Right convolution preserves left automorphy. Thus the finite
+operators and the limiting Hilbert vector have global automorphic
+meaning, with the stated distinction about their Fourier restriction.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-theta-completion-nonzero}
+Let \(v_q\) be the unit spherical vector just specified. Let \(P_m\) be
+probability averaging over \(N(\varpi^{-m}\mathcal O)\), for \(m\geq0\),
+and let
+\[D_q=I+\sum_{j\geq1}(r_q^j-r_q^{j-1})P_{3j},
+ \qquad |r_q|=q^{-1/2}.\]
+Then
+\begin{align*}
+ \|P_{3j}v_q\|^2&=q^{-2j},\\
+ \|D_qv_q\|^2&=\frac{1-q^{-2}}{1-q^{-3}},\qquad
+ \langle D_qv_q,v_q\rangle
+   =\frac{1-q^{-2}}{1-r_qq^{-2}}.
+\end{align*}
+Consequently, in a unitary restricted tensor product of these local
+representations outside a finite set \(S\), with unit spherical tensor
+\(v\), the unordered strong completion limit satisfies
+\begin{equation}
+ \|Dv\|^2=\frac{\zeta_K^S(3)}{\zeta_K^S(2)}>0.
+\end{equation}
+
+In contrast, put
+\[E_q=\operatorname*{s-lim}_{J\to\infty}
+       \sum_{k=0}^{J}(P_{3k+1}-P_{3k+2}),\qquad
+ M_q=I-2E_q.\]
+For finite sets \(F\) of places outside \(S\), both
+\(M_Fv=(\prod_{q\in F}M_q)v\) and
+\(M_FD_Fv=(\prod_{q\in F}M_qD_q)v\) tend weakly to zero as
+\(F\) increases. Neither net converges strongly: their squared norms
+tend to \(1\) and \(\zeta_K^S(3)/\zeta_K^S(2)\), respectively.
+\end{proposition}
+
+
+\begin{proof}
+Right translation by \(n(x)\) multiplies the Kirillov function at \(y\)
+by the additive character at \(yx\). Thus \(P_m\) is multiplication by
+the indicator of \(v_F(y)\geq m\). By
+[eq:theta-kirillov-masses], the probability masses of the unit
+vector at valuations \(3k\) and \(3k+1\) are
+\[(1-q^{-1})q^{-2k},\qquad
+ (1-q^{-1})q^{-2k-1}.\]
+The total mass at either valuation of the \(k\)th pair is
+\((1-q^{-2})q^{-2k}\). The tail from \(k=j\) is \(q^{-2j}\),
+proving the first claim. On the \(k\)th pair \(D_q\) multiplies by
+\(r_q^k\), by telescoping its defining series. The two geometric
+series for its norm and inner product prove the displayed formulas.
+For a finite product, the norm squares factor. The strong limit
+proved earlier therefore has norm square
+\[\prod_{\mathfrak p\notin S}
+   \frac{1-(\operatorname{N}\mathfrak p)^{-2}}
+        {1-(\operatorname{N}\mathfrak p)^{-3}}
+ =\frac{\zeta_K^S(3)}{\zeta_K^S(2)}.\]
+Both Euler products converge absolutely and are positive.
+
+The summands defining \(E_q\) are mutually orthogonal projections, so
+its strong sum is a projection and \(M_q\) is a unitary involution.
+It changes the sign precisely on the second valuation in each pair.
+The same probability calculation gives
+\[\langle M_qv_q,v_q\rangle=\frac{q-1}{q+1},\qquad
+ \langle M_qD_qv_q,v_q\rangle
+   =\frac{(1-q^{-1})^2}{1-r_qq^{-2}}.\]
+The first expression is \(1-2q^{-1}+O(q^{-2})\), and the second
+has the same expansion, uniformly in the phase of \(r_q\).
+The sum \(\sum_{\mathfrak p\notin S}(\operatorname{N}\mathfrak p)^{-1}\)
+diverges, as follows from the simple pole of \(\zeta_K\) at one
+and its Euler product. Therefore the products of these overlaps
+tend to zero. Pairing against an elementary tensor differing from
+\(v\) at only finitely many places leaves exactly such a product
+outside those places. Those elementary tensors are dense, and
+both nets have uniformly bounded norms; hence both converge weakly
+to zero. Their positive limiting norms exclude strong convergence.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-angular-completion}
+The right-\(N(\mathbb C)\) spectral multipliers
+\(\mathcal R_j\) with symbol \((\xi/|\xi|)^j\), for integer \(j\),
+are unitary on this model. They commute with positive real
+dilations and with every finite-place operator. The symbol is
+understood using the dual coordinate specified by the additive
+character, so that on a standard nonzero cusp Fourier mode \(A\)
+it gives \((A/|A|)^j\) under the heat regularization below.
+
+The vectors \(\mathcal R_{2}f_s\) and \(\mathcal R_{-2}f_s\)
+are not smooth vectors for the full group. Up to interchanging
+the two Fourier orientations, their explicit expressions are
+\begin{equation}
+ \mathcal R_{\pm2}f_s(re^{i\theta})
+ =e^{\pm2i\theta}
+ \left\{(1+r^2)^{-1-s}
+       -\frac{1-(1+r^2)^{-s}}{sr^2}\right\}.
+\end{equation}
+Their representatives in the opposite compact chart are unbounded
+of order \(|w|^{-2s}\) near \(w=0\).
+\end{proposition}
+
+
+\begin{proof}
+The Fourier model has absolutely continuous measure
+\(c_s|\xi|^{-2s}d\xi\) and no atom at zero. Multiplication by a
+unit-modulus phase is therefore unitary, independently of its
+chosen value at zero. It commutes with translations and positive
+dilations by their Fourier formulas. The finite-place action is
+on the other factors of the automorphic tensor product.
+
+For completeness, the radial calculation can be made directly.
+The Cauchy potential of the integrable radial function \(f_s\) is
+\[U(z)=\frac1\pi\int_\mathbb C\frac{f_s(w)}{z-w}\,dA(w)
+     =\frac{1-(1+|z|^2)^{-s}}{sz}.\]
+To obtain the second equality, integrate first around each circle:
+the angular integral is \(2\pi/z\) inside \(|z|\) and zero outside.
+Then \(\partial_{\overline z}U=f_s\), while differentiating with
+\(\partial_z\) gives one expression in
+[eq:angular-spherical-transform]. Its Fourier symbol is
+one of the two angular phases of order two; conjugation gives
+the other. At infinity the bracket is
+\(-1/(sr^2)+O(r^{-2-2s})\). The compact-chart transition multiplies
+the value at \(1/w\) by \(|w|^{-2-2s}\), leaving a nonzero angular
+term of magnitude asymptotic to \(s^{-1}|w|^{-2s}\).
+A smooth compact-picture vector is smooth, hence bounded, in
+this chart. Thus these vectors are not smooth group vectors.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-triple-height-criterion}
+The functions \(\mathcal K_b\) are holomorphic on \(\operatorname{Re}s>1/2\),
+and locally uniformly there
+\begin{equation}
+ b^{2s-2/3}\mathcal K_b(s)
+ \longrightarrow
+ 2^{2s-4}\Gamma(1/3)^2
+       \Gamma(s-1/6)\Gamma(s-1/2)
+ \qquad(b\longrightarrow\infty).
+\end{equation}
+In particular the functions with positive integer \(b\) have no
+common zero on that half-plane.
+
+Let \(\psi\) be a fixed unitary Hecke character of nonzero angular
+type, and use the same finite set \(S\), constant \(d>0\), and supported
+indices \(A=cn^3\) as in Proposition~\ref{proposition-prop-self-character-correlation}.
+Define
+\[T_{\psi,b}(v)=v^3\sum_A
+      \mu(c)\psi(cn)\operatorname{N}n\,
+      K_{1/3}(d\sqrt{\operatorname{N}A}\,v)^2
+      K_{1/3}(bd\sqrt{\operatorname{N}A}\,v).\]
+Then RH for \(L(s,\psi)\) is equivalent to the family of estimates
+\begin{equation}
+ T_{\psi,b}(v)=O_{\psi,b,\epsilon}(v^{2-\epsilon})
+ \quad(v\downarrow0)
+ \qquad\text{for every integer }b\geq1
+ \text{ and every }\epsilon>0.
+\end{equation}
+No uniformity in \(b\) is required.
+\end{proposition}
+
+
+\begin{proof}
+For \(\nu>0\), the Bessel identity
+\((x^\nu K_\nu(x))'=-x^\nu K_{\nu-1}(x)<0\) and its small-argument
+asymptotic give
+\[0<x^\nu K_\nu(x)\leq c_\nu,
+ \qquad c_\nu=2^{\nu-1}\Gamma(\nu).\]
+After \(x=y/b\), multiply the defining integral by \(b^{2s-2\nu}\).
+The two rescaled factors tend to \(c_\nu^2y^{-2\nu}\) and are
+bounded above by that same function. Dominated convergence,
+locally uniformly for \(\operatorname{Re}s>3\nu/2\), yields
+\[b^{2s-2\nu}\mathcal K_b(s)
+ \longrightarrow c_\nu^2
+ \int_0^\infty y^{2s-2\nu-1}K_\nu(y)\,dy
+ =2^{2s-4}\Gamma(\nu)^2
+   \Gamma(s-\nu/2)\Gamma(s-3\nu/2).\]
+Here the last equality is the classical single-Bessel Mellin
+integral. The domination uses integrability at zero when
+\(2\operatorname{Re}s-3\nu>0\), and exponential decay at infinity.
+This proves [eq:triple-kernel-asymptotic]; its right side
+is holomorphic and nonzero in the stated half-plane. At each
+point, all sufficiently large real \(b\), and hence all sufficiently
+large integers \(b\), have nonzero transform.
+
+The weighted count \(\sum_{\operatorname{N}A\leq X}\operatorname{N}n\ll X\) proved above,
+together with the Bessel estimates, gives absolute convergence at
+each \(v>0\), the bound \(T_{\psi,b}(v)=O_b(v)\) near zero, and
+exponential decay at infinity. For \(\operatorname{Re}s>1\), termwise Mellin
+transformation and the already proved self-character Euler identity
+give
+\begin{equation}
+ \int_0^\infty T_{\psi,b}(v)v^{2s-4}\,dv
+ =d^{-2s}\mathcal K_b(s)
+       \frac{L^S(3s-1,\psi)}{L^S(s,\psi)}.
+\end{equation}
+If [eq:triple-height-bound] holds, its left side extends
+holomorphically to \(\operatorname{Re}s>1/2\) for each \(b\). At any point of
+this half-plane choose an integer \(b\) with
+\(\mathcal K_b(s)\ne0\). Division in a neighbourhood of that point
+shows that the quotient of partial \(L\)-functions is holomorphic
+there. The zero-propagation argument \(\rho\mapsto3\rho-1\) from
+Proposition~\ref{proposition-prop-self-character-correlation} then proves RH.
+
+Conversely, under RH the quotient in
+[eq:triple-mellin-quotient] has polynomial growth on fixed
+closed vertical strips to the right of \(1/2\). On every such strip
+\(\mathcal K_b(s)\) decays faster than any inverse power of
+\(|\operatorname{Im}s|\): repeatedly integrate by parts in \(\log x\); all
+derivatives retain integrability at zero and exponential decay at
+infinity. Mellin inversion therefore permits a shift to
+\(\operatorname{Re}s=(1+\epsilon)/2\), for \(0<\epsilon<1\), giving
+\(T_{\psi,b}(v)=O_{\psi,b,\epsilon}(v^{3-(1+\epsilon)})\).
+Larger \(\epsilon\) follow from any smaller one. This is exactly
+[eq:triple-height-bound].
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-eta-log-concavity}
+Let \(\ell=\log K\). For every real \(u\),
+\[\ell''(u)<0,\qquad \ell^{(4)}(u)<0.\]
+For each kernel \(H\) in [eq:three-eta-kernels], both
+\(\log H(u)\) and \(\log H(\sqrt t)\), \(t>0\), are strictly concave.
+\end{proposition}
+
+
+\begin{proof}
+For \(u\geq0\), put \(y=e^u\). The eta product and its absolutely
+convergent logarithmic expansion give
+\[\ell(u)=\frac u4-\frac{\pi y}{12}
+       -\sum_{n,k\geq1}\frac{e^{-2\pi nky}}k.\]
+Termwise differentiation is justified locally uniformly. For \(x>0\),
+\[(x\partial_x)^2e^{-x}=(x^2-x)e^{-x},\qquad
+ (x\partial_x)^4e^{-x}=(x^4-6x^3+7x^2-x)e^{-x}.\]
+Here every \(x=2\pi nky\) is at least \(2\pi>6\). Both polynomials
+are positive: the second is
+\(x\{x^2(x-6)+7x-1\}\). Every term in the resulting expressions
+for \(\ell''\) and \(\ell^{(4)}\) is negative. Evenness extends the
+inequalities to all real \(u\).
+
+For \(A=\log H\), the same two derivative signs follow from positive
+multiples and, for \(K_{27}\), symmetric translates of \(\ell\). Since
+\(A\) is even and \(A^{(4)}<0\), one has \(A'''(u)<0\) for \(u>0\).
+Consequently \(A''\) is strictly decreasing there and
+\[uA''(u)-A'(u)=\int_0^u\bigl(A''(u)-A''(v)\bigr)\,dv<0.\]
+Thus
+\[\frac{d^2}{dt^2}A(\sqrt t)
+ =\frac{\sqrt t\,A''(\sqrt t)-A'(\sqrt t)}{4t^{3/2}}<0.\]
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-eta-heat-threshold}
+Each target has a finite real threshold \(\lambda_H\) such that
+\(F_{H,t}\) has only real zeros exactly when \(t\geq\lambda_H\), and
+\[0\leq\lambda_H\leq\tfrac18.\]
+The target RH is equivalent to \(\lambda_H=0\). For every \(t<0\),
+\(F_{H,t}\) has nonreal zeros. For the two Dirichlet kernels \(K\) and
+\(K^3\), the threshold is exactly zero under the cited Dirichlet-RH input.
+\end{proposition}
+
+
+\begin{proof}
+Dobner proves existence and nonnegativity of the heat threshold for
+every member of the extended Selberg class
+[Dobner2021, Theorems~1--2, p.~3]. For the three target forms the hypotheses hold as follows. The unitary function
+\(\mathcal L_f(s)=L(f,s+(k-1)/2)\) has an absolutely convergent Dirichlet
+series in \(\Re s>1\), is entire of finite order, and has the completion
+\[\Xi_f(s)=A Q^s\Gamma(s+\kappa)\mathcal L_f(s),
+ \qquad Q=\sqrt N/(2\pi)>0,\quad\kappa=(k-1)/2>0,\]
+with \(\Xi_f(s)=\Xi_f(1-s)\). These are precisely the three axioms in
+[Dobner2021, p.~7], with pole order zero and one gamma factor.
+The standard CM Hecke coefficient bound gives the asserted absolute
+convergence.
+
+Our convention is \(F_{H,0}(z)=\Xi_f(1/2+iz)\), up to a positive constant.
+Dobner uses \(\Xi_f((1+iz)/2)\), whose Fourier kernel is \(2H(2u)\).
+His deformation parameter is therefore four times ours: his deformed
+function at \(z\) is \(F_{H,t/4}(z/2)\). Nonnegativity of the threshold
+is unchanged by this scaling, and the previously proved
+strip-contraction bound gives \(\lambda_H\leq1/8\).
+
+The completions of the primitive Dirichlet functions for \(\chi_{12}\)
+and \(\chi_{-4}\) also satisfy Dobner's axioms. Their Fourier arguments
+in [eq:eta-Dirichlet-baseline]--[eq:eta3-Dirichlet-baseline]
+differ by a positive real scaling from his convention. Dirichlet RH
+gives the real-zero property at time zero, while Dobner excludes every
+negative time. Their thresholds are thus exactly zero.
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-oldform-counterexample}
+Let \(f(\tau)=\eta(6\tau)^4\) and
+\[F_0(\tau)=50f(\tau)+201f(2\tau)+200f(4\tau)
+       \in S_2(\Gamma_0(144)).\]
+Its centered imaginary-axis kernel is positive and even, has strictly
+concave logarithm on \(\mathbb R\), and has strictly concave logarithm
+after the substitution \(u=\sqrt v\), for \(v>0\). It has the same Fricke
+slash eigenvalue as \(f\), and its completed functional equation has sign
+\(+1\). Nevertheless
+\begin{equation}
+ \Lambda_{144}(F_0,1+iz)
+  =[201+200\cos(z\log2)]\Lambda_{36}(f,1+iz),
+\end{equation}
+so it has nonreal Fourier zeros
+\[z=\frac{(2m+1)\pi\pm i\operatorname{arcosh}(201/200)}{\log2},
+ \qquad m\in\mathbb Z.\]
+Here \(\Lambda_N(f,s)=(\sqrt N/(2\pi))^s\Gamma(s)L(f,s)\).
+\end{proposition}
+
+
+\begin{proof}
+First consider any weight-\(k\) cusp form \(f\) of level \(N\), and put
+\[F(\tau)=f(\tau)+C f(p\tau)+p^k f(p^2\tau),\qquad
+ H(u)=e^{ku/2}f(ie^u/\sqrt N).\]
+All three summands are cusp forms at level \(Np^2\). Direct substitution
+in the determinant-normalized slash operator gives, for
+\(d\in\{1,p,p^2\}\),
+\[f(d\tau)|_kW_{Np^2}
+   =(p/d)^k(f|_kW_N)((p^2/d)\tau).\]
+Thus \(F\) retains the same slash eigenvalue of \(f\). At the new level
+its centered kernel is
+\[p^{k/2}\{H(u-\log p)+rH(u)+H(u+\log p)\},
+ \qquad r=C/p^{k/2}.\]
+It is positive and even whenever \(H\) is and \(r>0\). The coefficient
+identity \(L(F,s)=(1+Cp^{-s}+p^kp^{-2s})L(f,s)\) gives
+\[\Lambda_{Np^2}(F,s)=(p^s+C+p^{k-s})\Lambda_N(f,s).\]
+Taking \(k=2\), \(N=36\), \(p=2\), \(C=201/50\) and multiplying by \(50\)
+proves [eq:oldform-extra-factor]. The extra zeros cannot be
+canceled by the entire base completion. For weight two the
+Fricke slash eigenvalue is \(-1\); its product with \(i^2\) gives functional
+equation sign \(+1\).
+
+It remains to prove the two global concavity assertions. With \(H=K^4\)
+and \(a=\log2\), the kernel of \(F_0\) is \(100S\), where
+\[S(u)=H(u-a)+\tfrac{201}{100}H(u)+H(u+a).\]
+We certify
+\begin{equation}
+ (\log S)^{(4)}(u)<0\quad(u\in\mathbb R),\qquad
+ (\log S)''(0)<-1.1333791290.
+\end{equation}
+The finite computation and its infinite-tail estimate are given below.
+Since \(S\) is even, [eq:oldform-fourth-certificate] implies
+\((\log S)'''(u)<0\) for \(u>0\), and hence \((\log S)''(u)<0\) everywhere.
+If \(A=\log S\) and \(u=\sqrt v>0\), then
+\[\frac{d^2}{dv^2}A(\sqrt v)
+     =\frac{uA''(u)-A'(u)}{4u^3}<0,\]
+because the numerator vanishes at zero and its derivative is
+\(uA'''(u)<0\).
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-hecke-correlation-hierarchy}
+\emph{In its source, before it:} Let \(f\) be one of the three primitive eta targets, of weight \(k\) and level \(N\), and put \[H(u)=e^{ku/2}f(ie^u/\sqrt N),\qquad C(z,t)=\int_{\mathbb R}H(u+t)H(u-t)e^{zu}\,du, \quad C_n(t)=\partial_z^{2n}C(0,t).\] Here \(t\) is real; \(C\) is entire in \(z\) and even in both \(z\) and \(t\).
+
+For a prime \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N\), set \(a=\log p\), \(A_p=a_pp^{1-k/2}\) and
+\[H_{p,j}(u)=e^{k(u-a)/2}
+     f\!\left(\frac jp+\frac{ie^u}{p\sqrt N}\right),
+ \qquad0\leq j<p.\]
+Define
+\[D_p(z,t)=\sum_{j=1}^{p-1}\int_{\mathbb R}
+        H_{p,j}(u+t)H(u-t)e^{zu}\,du,
+ \qquad D_{p,n}(t)=\partial_z^{2n}D_p(0,t).\]
+Then
+\begin{align}
+ A_pC(z,t)&=p^{-z/2}C(z,t+a/2)
+              +p^{z/2}C(z,t-a/2)+D_p(z,t),\\
+ A_pC_n(t)&=\sum_{r=0}^n\binom{2n}{2r}(a/2)^{2n-2r}
+       \{C_r(t+a/2)+C_r(t-a/2)\}+D_{p,n}(t).
+\end{align}
+All displayed integrals and derivatives converge absolutely.
+\end{proposition}
+
+
+\begin{proof}
+In the arithmetic convention the Hecke identity is
+\[a_pf(\tau)=p^{k-1}f(p\tau)
+               +\frac1p\sum_{j=0}^{p-1}f((\tau+j)/p).\]
+Its centered form is
+\(A_pH(u)=H(u+a)+\sum_{j=0}^{p-1}H_{p,j}(u)\), with
+\(H_{p,0}(u)=H(u-a)\). Applying this to the first factor in \(C\),
+then shifting the integration variable by \(a/2\) or \(-a/2\), proves
+[eq:hecke-correlation]. Cuspidality at infinity and at the rational
+cusps \(j/p\) gives rapid decay at both ends for every branch. The
+integrals can therefore be differentiated. Odd \(z\) derivatives of
+\(C\) vanish by evenness, giving [eq:hecke-moment-correlation].
+\end{proof}
+
+\begin{proposition}
+\label{proposition-prop-inert-correction-negative}
+\emph{In its source, before it:} Let \(f\) be one of the three primitive eta targets, of weight \(k\) and level \(N\), and put \[H(u)=e^{ku/2}f(ie^u/\sqrt N),\qquad C(z,t)=\int_{\mathbb R}H(u+t)H(u-t)e^{zu}\,du, \quad C_n(t)=\partial_z^{2n}C(0,t).\] Here \(t\) is real; \(C\) is entire in \(z\) and even in both \(z\) and \(t\).
+
+For all three eta targets and all \(n\geq0\), the correction
+\(D_{5,n}(t)\) is strictly negative for every real \(t\). In particular it
+is not a positive-definite kernel.
+\end{proposition}
+
+
+\begin{proof}
+The prime \(5\) is good for all three forms and \(a_5=0\): the eta products
+have Fourier indices \(1\) modulo \(3\) (indeed \(1\) modulo \(6\) for \(f_{36}\)).
+Their eigenform property gives \(T_5f=0\). Formula
+[eq:hecke-moment-correlation] therefore makes \(D_{5,n}\) the
+negative of a sum of positive coefficients times
+\(C_r(t+a/2)+C_r(t-a/2)\). Every \(C_r\) is strictly positive by its
+defining integral and \(H>0\). Hence \(D_{5,n}(t)<0\). A positive-definite
+function has nonnegative value at zero, so \(D_{5,n}\) cannot be positive
+definite.
+\end{proof}
+
+\begin{lemma}[A fourth-root damping realization]
+\label{lemma-cor-root4-damping}
+For the three genuine twists of Theorem~\ref{theorem-thm-global-ray}, replace
+\(P_{12j}\) in the local damping operator by \(P_{18j}^{(4)}\), retaining
+the same \(r_{\mathfrak p}\) of modulus \(q^{-1/2}\). The global strong
+limit \(D^{(4)}_\psi\) is nonzero and
+\[\|D^{(4)}_\psi v_\psi\|^2\geq
+ \frac{\zeta_K^S(16)}{\zeta_K^S(15)}>0.\]
+Its stabilized smooth-approximant coefficients and self-character
+quotient are exactly those of Theorem~\ref{theorem-thm-global-ray}. In the
+congruence norm of Proposition~\ref{proposition-prop-gl5-congruence-regularity},
+\[\|(D^{(4)}_{\mathfrak p}-I)v_{\mathfrak p}\|_{t,\mathfrak p}
+ \leq
+ \frac{(1+q^{-1/2})q^{19t-15/2}}
+      {1-q^{18t-8}},\qquad 0\leq t<4/9.\]
+The finite products converge in the global congruence norm for every
+\(0\leq t<7/19\). These are sufficient ranges, with no sharpness assertion.
+\end{lemma}
+
+
+\begin{proof}
+The spherical annulus argument is independent of the simple root.
+It gives
+\(A_j=\|P_{18j}^{(4)}v_{\mathfrak p}\|^2\leq q^{-15j}\).
+On the stated support \(v_{\mathfrak p}(A)=e+6k\), \(e\in\{0,1\}\),
+the fourth-root frequency is \(A^3\). Thus
+\[\left\lfloor\frac{v_{\mathfrak p}(A^3)}{18}\right\rfloor=k.\]
+The finite projection multiplier is consequently the same \(r_{\mathfrak p}^k\).
+The commuting contraction argument gives the global strong limit.
+With \(A_0=1\), its local norm is
+\[\sum_{k\geq0}q^{-k}(A_k-A_{k+1})
+ =1-(1-q^{-1})\sum_{j\geq1}q^{-(j-1)}A_j
+ \geq\frac{1-q^{-15}}{1-q^{-16}}.\]
+Multiplication over the good primes proves the displayed nonzero bound.
+
+The same congruence averaging proof gives that
+\(P_{18j}^{(4)}v_{\mathfrak p}\) is fixed by \(K_{18j+1}\).
+The defining damping series therefore satisfies
+\[\|(D^{(4)}_{\mathfrak p}-I)v_{\mathfrak p}\|_{t,\mathfrak p}
+ \leq (1+q^{-1/2})q^{t+1/2}
+       \sum_{j\geq1}q^{(18t-8)j},\]
+which is the local bound. Its scalar overlap with the level-zero
+reference vector is \(O(q^{-15})\). Hence
+\[\|D^{(4)}_{\mathfrak p}v_{\mathfrak p}\|_{t,\mathfrak p}^2
+ =1+O(q^{-15})+O_t(q^{38t-15}).\]
+Both prime sums converge when \(t<7/19\). The finite-tensor norm and
+overlap argument proves convergence in the stronger global norm, as
+in Proposition~\ref{proposition-prop-gl5-congruence-regularity}. This does not
+supply continuity of a Whittaker or curve-extraction functional.
+\end{proof}
+
+\bibliography{results-modular-moonshine}
+\bibliographystyle{amsalpha}
+
+\end{document}

@@ -1,0 +1,2514 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to Fields}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{fields-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 33 of them, from 12 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Cohen lifting for Grothendieck's adic algebras and Deligne's algebraic extensions}
+\label{section-cohen-lifting-for-grothendieck-s-adic-al-1}
+
+\begin{theorem}[Deligne's algebraic-extension question]
+\label{theorem-thm-triangular}
+\emph{In its source, before it:} All rings in this paper are commutative with identity.
+
+For every algebraic extension \(K/k\) of fields, there is an ordinal \(\lambda\) and a presentation
+\[K=k[T_\alpha\mid\alpha<\lambda]/(P_\alpha\mid\alpha<\lambda)\]
+such that \(P_\alpha\) is monic in \(T_\alpha\) and uses only variables of index at most \(\alpha\). For every Artinian local ring \((A,\mathfrak m)\) with \(A/\mathfrak m=k\), and every choice of polynomial lifts
+\[\widetilde P_\alpha\in A[T_\beta\mid\beta<\lambda],\]
+the quotient by all the \(\widetilde P_\alpha\) is a free \(A\)-module. The lifted equations may involve later variables; they need not remain triangular.
+\end{theorem}
+
+
+\begin{proof}
+Well-order a set of field generators \((x_\alpha)_{\alpha<\lambda}\) of \(K/k\). The subalgebra \(K_{<\alpha}=k[x_\beta\mid\beta<\alpha]\) is a field: each of its elements belongs to a finite algebraic extension of \(k\) contained in that subalgebra. Let \(Q_\alpha\) be the monic minimal polynomial of \(x_\alpha\) over \(K_{<\alpha}\). Represent its finitely many coefficients by polynomials in earlier generators. This produces a monic polynomial \(P_\alpha\) using only variables of index at most \(\alpha\).
+
+Transfinite induction shows that the quotient by the relations of index less than \(\alpha\) is \(K_{<\alpha}\). At successor stages this is the minimal-polynomial presentation; at limit stages it is the union of the preceding fields. Hence the full quotient is \(K\).
+
+Any finite subset of the relations, ordered by increasing index, is a regular sequence in the full polynomial ring. Before imposing \(P_\alpha\), none of the earlier relations contains \(T_\alpha\). The quotient is still a polynomial ring in that variable over a possibly large ring. A monic polynomial is a nonzerodivisor in a polynomial ring over any coefficient ring, by comparison of leading coefficients. The successive quotients are nonzero because they map to \(K\).
+
+Apply Lemma~[lem:koszul] to an arbitrary finite set of lifted relations. Each such quotient is free, hence flat, over \(A\). Their filtered colimit is the quotient by all the lifted relations. Filtered colimits preserve flatness, so it is flat over \(A\).
+
+Finally every flat module \(M\) over an Artinian local ring is free. Lift a basis of \(M/\mathfrak mM\) to obtain a map \(F\to M\) from a free module. Its cokernel satisfies \(C=\mathfrak mC\), hence is zero by nilpotence. If \(L\) is the kernel, flatness makes \(L/\mathfrak mL\to F/\mathfrak mF\) injective; the latter maps isomorphically to \(M/\mathfrak mM\). Thus \(L=\mathfrak mL=0\). This finishes the proof.
+\end{proof}
+
+\section{Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg}
+\label{section-effective-and-ineffective-lifts-of-mulmu-2}
+
+\begin{proposition}[Initial data do not reconstruct a valued element]
+\label{proposition-prop-initial-data}
+Let \(K\) be a valued field, with associated graded ring
+\(\operatorname{gr}_vK\). On \(K_0\), the new zero and the old zero remain
+distinct. For an old nonzero \(x\), its valuation and initial class
+\(\operatorname{in}_v(x)\in(\operatorname{gr}_vK)_{v(x)}\) specify its first
+graded term, but need not determine \(x\). If a Laurent-series coordinate
+is fixed, the initial class is equivalently the leading coefficient
+together with its exponent.
+\end{proposition}
+
+
+\begin{proof}
+For \(x\ne0\), the initial class is its image in
+\(\{y:v(y)\ge v(x)\}/\{y:v(y)>v(x)\}\). Thus two elements of the same
+valuation have the same initial class whenever their difference has
+larger valuation. In \(k((t))\), the distinct elements \(t\) and \(t+t^2\)
+have valuation \(1\) and initial class \(t\). They also have the same
+occupied support in \(K_0\). The two zero states are separately specified
+by construction. Consequently a datum consisting of support, valuation,
+and leading coefficient is initial data, not a complete invariant of
+a Laurent series or any larger valued-field realization containing
+this example.
+\end{proof}
+
+\section{Research on Grothendieck's Descentes Cotes 126–133}
+\label{section-research-on-grothendieck-s-descentes-cot-3}
+
+\begin{theorem}[Exact separable closures and finite-system decisions]
+\label{theorem-c-separably-closed-effective-arithmetic}
+For every odd prime power \(q\) of characteristic \(p\)
+and every finite \(r\ge1\), there is an explicitly
+constructed countable presentation
+\[S_r=\mathbf F_q(t_1,\ldots,t_r)^{\rm sep}        \qquad(\text{C.3.SC1})\]
+with decidable exact finite names, equality and
+arithmetic. The elements \(t_1,\ldots,t_r\)
+form a \(p\)-basis, and their \(p\)-component
+functions are computable.
+Every finite system of polynomial equations
+and inequations over \(S_r\) has an ordinary
+terminating solution decision; a positive
+answer constructs an exact solution.
+
+Uniformly, the same solution decisions hold
+for finite-dimensional commutative \(S_r\)-algebras
+given by tables, by writing variables in their
+supplied \(S_r\)-bases.
+All finite field towers over \(S_r\) have
+decidable validity, exact arithmetic and
+ordinary univariate factorization, including
+inseparable towers and polynomials.
+Every finite field extension of \(S_r\) is
+purely inseparable and separably closed.
+No unspecified equation-solving oracle is
+assumed in these assertions.
+\end{theorem}
+
+
+\begin{proof}
+Put \(k_0=\mathbf F_q(t_1,\ldots,t_r)\).
+First there is ordinary factorization over
+\(k_0\). Clear denominators of a univariate
+polynomial and remove its content to get
+a primitive polynomial
+\(F\in\mathbf F_q[t_1,\ldots,t_r,X]\).
+If its total degree is \(D\), every polynomial
+factor has total degree at most \(D\).
+There are only finitely many polynomials
+over \(\mathbf F_q\) of that degree bound.
+Gauss' lemma says that every factorization
+over \(k_0[X]\) is detected by exact
+polynomial division among these candidates.
+Normalize the factors and recover their
+multiplicities by division.
+Zero polynomials, constants, and leading
+coefficients are handled separately.
+This is finite enumeration, with no
+complexity claim.
+
+Separable polynomials can then be factored
+over any explicit finite separable tower
+over \(k_0\). The separable-extension part
+of Theorem~\ref{theorem-c-function-field-factorization}
+applies to any infinite effective ground
+field with factorization for separable
+polynomials. Specifically, for
+\(L=E(\alpha)\) finite separable and monic
+separable \(f\in L[X]\), enumerate \(c\in E\)
+until
+\[N_{L/E}(f(X-c\alpha))                     \qquad(\text{C.3.SC2})\]
+is separable. The norm is a determinant.
+Distinct conjugate roots collide for only
+finitely many \(c\), so the search terminates.
+Factor (C.3.SC2) over \(E\) and take its
+gcds with \(f(X-c\alpha)\) over \(L\).
+Separability of the norm makes these
+exactly the irreducible factors, and
+the shift can be undone.
+Only separable input is required in
+the tower construction below.
+
+Build an increasing sequence of finite
+separable fields \(k_n/k_0\) with explicit
+embeddings. At step \(n\), consider all
+nonconstant polynomial codes at most \(n\) over all
+already constructed stages \(k_i\), \(i\le n\).
+Discard invalid or nonseparable polynomials.
+Using the preceding factorization, adjoin
+enough roots to split the remaining finite
+list over the current field.
+Every adjoined root is separable and
+the list requires finitely many adjunctions.
+This defines the next explicit finite
+separable stage \(k_{n+1}\).
+Every separable polynomial over the union
+has its coefficients at a finite stage
+and occurs in this fair schedule.
+Hence the union is separably closed and
+separable algebraic over \(k_0\); it is a
+presentation of (C.3.SC1).
+A name consists of a stage number and
+a finite field-coordinate expression.
+Validity is decidable by constructing
+that finite stage; arithmetic and equality
+are computed after transport to a common
+later stage.
+
+We verify and compute the \(p\)-basis.
+For any finite separable \(L/k_0\) of
+degree \(d\), the extension
+\(L/k_0L^p\) is both purely inseparable
+and separable, hence trivial.
+Frobenius identifies \(L/k_0\) with
+\(L^p/k_0^p\), so
+\[[L:L^p]=p^r,
+ \qquad
+ \{t_1^{a_1}\cdots t_r^{a_r}:0\le a_i<p\}
+        \text{ is an }L^p\text{-basis of }L.           \qquad(\text{C.3.SC3})\]
+The monomials span because \(L=k_0L^p\),
+and the displayed degree makes them
+independent.
+Passing to the union preserves spanning;
+any putative dependence occurs already
+at one finite stage and is therefore
+zero. This proves that the same
+monomials are an \(S_r^p\)-basis.
+
+For an explicit \(x\in L=k_n\), choose
+the known \(k_0\)-basis \(e_1,\ldots,e_d\).
+The elements \(t^a e_i\) form a
+\(k_0^p\)-basis of \(L\).
+The elements \(t^a e_i^p\) form another
+such basis, by (C.3.SC3) and the
+Frobenius image of the \(k_0\)-basis.
+Their change-of-basis matrix is
+computable over
+\(k_0^p=\mathbf F_q(t_1^p,\ldots,t_r^p)\).
+For completeness, a rational function
+\(A/B\in k_0\) is expressed in its
+\(p\)-monomial basis by writing it as
+\(AB^{p-1}/B^p\) and grouping numerator
+exponents modulo \(p\).
+Solving this finite linear system
+expresses \(x\) uniquely as
+\[x=\sum_a t^a c_a^p,
+                     \qquad c_a\in L.                 \qquad(\text{C.3.SC4})\]
+The required \(p\)th roots of coefficients
+in \(k_0^p\) are computed by dividing
+exponents and applying inverse Frobenius
+in the finite field.
+Thus each component \(c_a\) in (C.3.SC4)
+has a computed exact finite name.
+
+Haran's explicit quantifier-elimination
+theorem applies in precisely this
+language: field operations, a named
+finite \(p\)-basis, and the finitely
+many component functions in (C.3.SC4)
+[C-HaranSeparablyClosed1988, Theorem 1.2 and Sections 1--3,
+pp. 464--469].
+Given a finite polynomial system,
+regard its named coefficients as
+free parameters and eliminate its
+quantified unknowns by that algorithm.
+The resulting quantifier-free formula
+is evaluated using the arithmetic,
+equality and component algorithms
+just proved. Inequations can be
+retained in the formula, or expressed
+by adjoining inverses.
+If a solution exists, enumeration
+of exact tuples and the decidable
+original equations finds one.
+This proves the asserted terminating
+decision and witness construction.
+The cited theorem supplies an actual
+effective syntactic procedure, not
+a hypothesis about an external
+existential oracle.
+
+In a finite-dimensional commutative
+\(S_r\)-algebra \(T\), replace each
+unknown by its coordinates in the
+given basis. Its multiplication
+table turns a polynomial equation
+into finitely many polynomial
+equations over \(S_r\).
+An inequation is the finite
+disjunction that one coordinate
+is nonzero. Haran's decision
+therefore also handles every
+finite system over \(T\).
+
+For a monic degree-\(d\) polynomial
+over a supplied finite field \(L/S_r\),
+proper monic factors of degrees
+\(j,d-j\), \(1\le j<d\), are unknown
+finite coordinate vectors over
+\(S_r\). Their product equals the
+input exactly when an explicit
+finite polynomial system holds.
+The preceding decision tests all
+these finitely many possibilities.
+If none exists the input is
+irreducible; otherwise positive
+enumeration finds a factor pair.
+Recurse by degree and restore
+the leading scalar.
+This factors all polynomials,
+with zero and constant cases
+treated directly.
+Inductively the same procedure
+validates each defining polynomial
+before admitting the next tower
+field. There is no circular use
+of field validity.
+
+Finally every finite extension
+of a separably closed field is
+purely inseparable: the maximal
+separable subextension is trivial
+Section \ref{fields-section-purely-inseparable}.
+An algebraic closure of \(S_r\)
+is purely inseparable over it,
+and therefore purely inseparable
+over any intermediate finite
+extension. That extension is
+again separably closed.
+\end{proof}
+
+\begin{lemma}[Field arithmetic and enumeration of all completions]
+\label{lemma-c-global-function-field-arithmetic}
+\emph{In its source, before it:} The use of global arithmetic in this subsection is limited to the Albert--Brauer--Hasse--Noether theorem and equality of period and index over global fields, in their full characteristic-positive versions.
+
+Uniformly for every supplied finite tower \(K/\mathbf F_q(t)\),
+there are ordinary algorithms for field arithmetic, equality,
+enumeration, linear algebra, and univariate factorization.
+The same assertions hold after every further supplied finite
+tower, including inseparable towers.
+
+There is an ordinary enumeration, with possible repetitions,
+of all places \(v\) of \(K\). Each enumerated place includes a
+finite field \(\kappa_v\), a named uniformizer \(u_v\in K\), and
+an explicit embedding
+\[K\longrightarrow \kappa_v((U)),
+             \qquad u_v\longmapsto U,\]
+whose completion is an isomorphism
+\(K_v\cong\kappa_v((U))\).
+For a named nonzero element of \(K\), its valuation, leading
+residue, and any prescribed finite Laurent expansion are
+computable. All rings
+\(\mathcal O_v/(u_v^N)\cong\kappa_v[U]/(U^N)\) are consequently
+effective finite rings. An element of \(K\) with any prescribed
+finite Laurent approximation in this completion can be found
+by an ordinary algorithm.
+\end{lemma}
+
+
+\begin{proof}
+The power bases of the supplied tower give exact operations
+and linear algebra. Rational-function names and finite tower
+coordinates give an effective countable enumeration; equality
+removes repetitions if desired.
+
+\emph{Factorization, including inseparability.}
+For a polynomial over \(\mathbf F_q(t)\), clear denominators
+and take a primitive polynomial \(F(t,X)\in\mathbf F_q[t,X]\).
+Every factor has total degree at most the total degree of \(F\).
+There are only finitely many polynomials over \(\mathbf F_q\)
+within that bound. Exact division and repeated proper
+factorization therefore give its irreducible factors.
+Factors depending only on \(t\) become units; Gauss's lemma
+gives the desired factorization over \(\mathbf F_q(t)\).
+
+The Frobenius-root proof of
+Lemma~\ref{lemma-c-function-field-pth-roots} applies with
+\(C=\mathbf F_q\): inverse Frobenius on this finite field is
+effective. Explicitly, put \(k=\mathbf F_q(t)\) and
+\(k^p=\mathbf F_q(t^p)\). For a known \(k\)-basis
+\(e_1,\ldots,e_s\) of \(K\), the elements
+\(t^a e_i\), \(0\leq a<p\), form a \(k^p\)-basis of \(K\), whereas
+the \(e_i^p\) form a \(k^p\)-basis of \(K^p\).
+Solving for an input in their span decides membership in
+\(K^p\) and computes the unique root. This does not require
+\(K/k\) to be separable.
+
+The entire tower-induction proof of
+Theorem~\ref{theorem-c-function-field-factorization} now applies.
+For clarity, its hypotheses and termination arguments are
+as follows. Over a separable simple extension \(E(\alpha)/E\),
+shift a separable input \(f(X)\) to \(f(X-c\alpha)\) and enumerate
+\(c\in E\) until its norm to \(E[X]\) is separable.
+Only finitely many \(c\) cause collisions among its conjugate
+roots, and \(E\) is infinite. Factor the norm over \(E\) and
+take gcds over \(E(\alpha)\) to recover the factors. A general
+simple extension first has a separable intermediate field
+\(E(\alpha^{p^a})\), followed by a purely inseparable extension.
+Raise the polynomial to its \(p^a\)-th power to descend its
+coefficients, factor there, and take all possible polynomial
+\(p\)-th roots using the preceding root test. Each descended
+irreducible factor has one irreducible factor after purely
+inseparable extension, with multiplicity a power of \(p\);
+the proof in the cited theorem establishes this without
+assuming perfectness. Repeated gcds with the derivative and
+the reduction \(f(X)=h(X^p)\) handle all nonseparable inputs.
+Thus the preceding base factorization, infinite enumeration,
+and explicit Frobenius tests supply every hypothesis of that
+proved induction. They also decide validity of all further
+finite tower presentations used below.
+
+\emph{Finite certificates for places.}
+Enumerate the following finite data:
+
+\begin{enumerate}
+\item
+  elements \(u,a\in K\) and a polynomial
+  \(f(U,T)\in\mathbf F_q[U,T]\), monic in \(T\) and irreducible
+  over \(\mathbf F_q(U)\), with \(f(u,a)=0\);
+\item
+  rational expressions over \(\mathbf F_q\) for the original
+  \(t\) and every supplied tower generator in \(u,a\), with
+  nonzero denominators and with the asserted equalities in \(K\);
+\item
+  a finite extension \(\kappa/\mathbf F_q\) and an element
+  \(a_0\in\kappa\) generating it, such that
+  \(f(0,a_0)=0\) and \(f_T(0,a_0)\ne0\).
+\end{enumerate}
+
+Every condition is decidable by the preceding algorithms or
+finite-field computation. The second condition implies that
+\(K=\mathbf F_q(u,a)\). It also forces \(u\) to be transcendental:
+if \(u\) were algebraic over \(\mathbf F_q\), then the monic
+equation would make \(a\) algebraic, and the asserted expression
+for \(t\) would be impossible. Irreducibility of \(f\) therefore
+identifies \(K\) with \(\mathbf F_q(U)[T]/(f)\).
+
+The simple root \(a_0\) has a unique lift
+\(\alpha(U)\in\kappa[[U]]\) solving \(f(U,\alpha(U))=0\).
+Its coefficients are computed successively: at each degree
+the correction coefficient is multiplied by the fixed unit
+\(f_T(0,a_0)\). Sending \(a\) to \(\alpha(U)\) thus gives an
+injective field map \(K\to\kappa((U))\).
+The induced valuation has value group \(\mathbf Z\), since
+\(u\) maps to \(U\), and residue field exactly \(\kappa\), since
+the residue of \(a\) generates \(\kappa\).
+
+For a nonzero input, substitute its rational expression in
+\(u,a\). The numerator and denominator are nonzero series.
+Successively compute coefficients until the first nonzero
+one of each appears; injectivity guarantees termination.
+This gives the valuation, leading coefficient, and every
+further prescribed precision by series division.
+Zero inputs are first detected by exact field equality.
+
+These embeddings have dense image. For \(b\in\kappa\), express
+\(b=P_b(a_0)\) with \(P_b\in\mathbf F_q[T]\) and use \(P_b(a)\)
+as a lift. To approximate a finite Laurent polynomial,
+correct its coefficients in increasing order, adding
+\(u^jP_b(a)\) at the current degree \(j\). Each correction fixes
+that coefficient and leaves all lower ones fixed. A finite
+number of corrections attains any specified precision.
+This proves both density and the asserted approximation
+algorithm, and identifies the completion with
+\(\kappa((U))\).
+
+\emph{Every place occurs.}
+The field \(K\), regardless of inseparability in its supplied
+presentation, is the function field of a normal projective
+curve over \(\mathbf F_q\) by
+[C-StacksGlobalFunctionArithmetic, Theorem 53.2.6].
+Its closed points give all places. The local rings are
+discrete valuation rings and their residue fields are finite
+extensions of \(\mathbf F_q\).
+At such a point \(x\), choose a uniformizer \(u\in K\) and
+an affine neighbourhood on which it is regular.
+The resulting finite-presentation map
+\(\mathbf F_q[U]\to S\), \(U\mapsto u\), is étale at \(x\):
+the map on local rings is flat since it is a torsion-free
+module over a discrete valuation ring, \(u\) generates the
+target maximal ideal, and the residue extension is finite
+separable. These are exactly the hypotheses of
+[C-StacksGlobalFunctionArithmetic, Lemma 10.143.7].
+After shrinking about \(x\), Proposition 10.144.4 of that
+source gives a standard étale presentation
+\[S_g\cong \mathbf F_q[U,T]_h/(F),
+ \qquad F\text{ monic in }T,\]
+with \(F_T\) invertible. Let \(a\) be the image of \(T\) and let
+\(f\) be its monic minimal polynomial over \(\mathbf F_q(U)\).
+Because \(a\) is integral over \(\mathbf F_q[U]\), this monic
+factor of \(F\) belongs to \(\mathbf F_q[U,T]\); equivalently,
+use Gauss's lemma for the integrally closed polynomial ring.
+Writing \(F=fh\), the nonzero residue of \(F_T(u,a)\) implies
+that \(f_T(0,a_0)\ne0\). The standard presentation gives
+\(K=\mathbf F_q(u,a)\) and \(\kappa(x)=\mathbf F_q(a_0)\).
+Consequently all the data just constructed appear in the
+enumeration. Its induced valuation is the given one, since
+the local presentation embeds at the chosen simple root.
+This proves completeness without an oracle for normalization
+or for factoring polynomials over a completed field.
+\end{proof}
+
+\begin{lemma}[Effective Frobenius roots in every finite tower]
+\label{lemma-c-function-field-pth-roots}
+\emph{In its source, before it:} All field extensions in this subsection are supplied as finite towers of monic irreducible polynomial presentations.
+
+For every explicitly presented finite extension \(K/k\), membership
+in \(K^p\) is decidable, and the unique \(p\)-th root of an element
+of \(K^p\) is computable. The same holds for iterated \(p\)-th roots.
+\end{lemma}
+
+
+\begin{proof}
+Write \(k^p=C(t^p)\). The inverse of Frobenius on \(C\) is computable
+in any finite field containing the input. Hence the isomorphism
+\(k\longrightarrow k^p\), \(a\mapsto a^p\), and its inverse are
+effective: take \(p\)-th roots of the constant coefficients and
+replace the variable \(t^p\) by \(t\).
+
+The elements \(1,t,\ldots,t^{p-1}\) form a basis of \(k\) over \(k^p\).
+Their coordinates are computable. Indeed, if \(r(t)=f(t)/g(t)\),
+then
+\[r(t)=\frac{f(t)g(t)^{p-1}}{g(t)^p};\]
+the denominator belongs to \(C[t^p]\). Grouping the monomials of
+the numerator by their exponent modulo \(p\) writes \(r\) in the
+stated basis, with coefficients in \(C(t^p)\).
+
+Let \(e_1,\ldots,e_n\) be the known \(k\)-basis of \(K\) obtained from
+its tower. Then
+\[\{t^a e_i:0\leq a<p,\ 1\leq i\leq n\}\]
+is a computable \(k^p\)-basis of \(K\). Moreover
+\[K^p=\sum_{i=1}^n k^p e_i^p.               \qquad(\text{C.3.K1})\]
+This follows by taking \(p\)-th powers in the expansion of an
+arbitrary element in the \(e_i\). The \(e_i^p\) are linearly
+independent over \(k^p\): a relation with coefficients \(a_i^p\)
+is the \(p\)-th power of \(\sum_i a_i e_i\), and Frobenius is
+injective on a field.
+
+For \(z\in K\), compute \(z\) and all \(e_i^p\) in the displayed
+\(np\)-element basis and solve the finite linear system
+\(z=\sum_i u_i e_i^p\) over \(k^p\). Inconsistency proves
+\(z\notin K^p\). Otherwise
+\(\sum_i u_i^{1/p}e_i\) is its unique \(p\)-th root.
+This is a finite computation, with no assumption that \(K/k\)
+is separable. Repeating it gives the asserted iterated procedure.
+\end{proof}
+
+\begin{proposition}[A finite constant-field bound for base factorization]
+\label{proposition-c-function-field-constant-bound}
+\emph{In its source, before it:} All field extensions in this subsection are supplied as finite towers of monic irreducible polynomial presentations.
+
+Univariate polynomials over \(k=C(t)\) admit a terminating
+factorization algorithm. More explicitly, let a nonconstant
+polynomial in \(k[X]\) have primitive denominator-cleared form
+\(F(t,X)\in\mathbf F_q[t,X]\), of total degree \(D\geq1\).
+Every normalized absolutely irreducible factor of \(F\) is defined
+over \(\mathbf F_{q^L}\), where
+\(L=\operatorname{lcm}(1,\ldots,D)\).
+Thus a finite search over this one finite field suffices.
+\end{proposition}
+
+
+\begin{proof}
+All input coefficients lie in one finite constant field
+\(\mathbf F_q\). Clearing denominators and removing the greatest
+common divisor of the coefficients as polynomials in \(t\)
+are effective Euclidean computations in \(\mathbf F_q[t]\).
+Fix a monomial order in \(\mathbf F_q[t,X]\). Normalize each
+irreducible factor in \(C[t,X]\) by requiring its leading
+coefficient to be \(1\).
+
+The \(q\)-power Frobenius permutes these normalized factors,
+because it fixes \(F\) and preserves the normalization.
+There are at most \(D\) distinct factors: every factor has
+positive total degree, and total degrees add in a product.
+Each Frobenius orbit therefore has length \(r\leq D\).
+The coefficients of a factor in an orbit of length \(r\)
+are fixed by the \(q^r\)-power Frobenius, and so belong to
+\(\mathbf F_{q^r}\). Since every such \(r\) divides \(L\),
+all factors lie in \(\mathbf F_{q^L}[t,X]\).
+This proves the bound, including repeated factors.
+
+Construct a finite constant field containing \(\mathbf F_{q^L}\)
+inside the chosen presentation of \(C\). Enumerate its finitely
+many normalized polynomials of total degree at most \(D\).
+Exact polynomial division tests which divide \(F\).
+Recursively divide by nonconstant proper factors until none
+remain; every step lowers total degree. All tests and searches
+are finite. The resulting factors are absolutely irreducible,
+because the proved bound already includes every absolute factor.
+Factors depending only on \(t\) are units in \(C(t)[X]\).
+For the other factors, Gauss's lemma identifies irreducibility
+in \(C[t,X]\) with irreducibility over \(C(t)\) after primitive
+normalization. Make them monic in \(X\) and recover multiplicities
+by exact division. This factors the original polynomial.
+The degree-zero cases and its nonzero scalar are handled directly.
+\end{proof}
+
+\begin{theorem}[Ordinary factorization through arbitrary finite towers]
+\label{theorem-c-function-field-factorization}
+\emph{In its source, before it:} All field extensions in this subsection are supplied as finite towers of monic irreducible polynomial presentations.
+
+There is a terminating algorithm for univariate factorization
+over every explicitly presented finite tower over \(C(t)\).
+It applies to inseparable tower steps and to inseparable
+input polynomials. Consequently every such field has the
+finite-tower factorization access required in
+Theorem~[C:artinian\_effective\_imperfect\_C1].
+\end{theorem}
+
+
+\begin{proof}
+We give the tower induction, with the inseparable operations
+specified explicitly. The base is
+Proposition~\ref{proposition-c-function-field-constant-bound}, and every
+field occurring is infinite, countable and effectively
+enumerable. Lemma~\ref{lemma-c-function-field-pth-roots} supplies
+Frobenius-root tests at every step, independently of this
+factorization induction.
+
+\emph{Reduction to separable input.}
+Suppose first that one can factor separable polynomials over a
+field \(E\) in the tower. This suffices to factor every polynomial
+over \(E\), as follows. Work with monic nonconstant polynomials
+and use induction on degree.
+If \(f'\ne0\) and \(\gcd(f,f')\ne1\), factor this proper gcd and
+the quotient recursively; both degrees are smaller.
+If \(\gcd(f,f')=1\), the polynomial is separable and the supposed
+procedure applies.
+If \(f'=0\), write \(f(X)=h(X^p)\) and factor the polynomial \(h\),
+whose degree is smaller, recursively.
+
+For each monic irreducible factor \(a(Y)\) of \(h\), the polynomial
+\(a(X^p)\) is either irreducible or the \(p\)-th power of a monic
+irreducible polynomial. To verify this assertion, let \(\beta\)
+be a root of \(a\), let \(\gamma^p=\beta\), and put
+\(d=[E(\beta):E]\). The extension
+\(E(\gamma)/E(\beta)\) has degree \(1\) or \(p\), and all roots of
+\(a(X^p)\) have the same unique \(p\)-th-root construction from
+roots of \(a\). In the degree-\(p\) case the minimal polynomial
+of \(\gamma\) already has degree \(pd\), so equals \(a(X^p)\).
+In the degree-\(1\) case it has degree \(d\); equivalently, the
+unique irreducible factor has multiplicity \(p\).
+For the latter uniqueness, any two roots of \(a\) are conjugate
+over \(E\) after passage to an algebraic closure, and the
+unique \(p\)-th roots are conjugate as well.
+This argument remains valid when \(a\) is inseparable.
+
+The second case is decided and its factor found by asking
+whether every coefficient of \(a(X^p)\) has a \(p\)-th root in \(E\).
+When all do, take those roots and divide all exponents by \(p\);
+the resulting polynomial is the irreducible factor.
+When one does not, \(a(X^p)\) is irreducible.
+The root tests terminate by
+Lemma~\ref{lemma-c-function-field-pth-roots}.
+The multiplicities from \(h\) and this step are multiplied.
+This proves the reduction, without confusing a polynomial
+having no repeated irreducible factors with a separable
+polynomial over an imperfect field.
+
+\emph{A separable simple extension.}
+Assume factorization over \(E\) is already available, and let
+\(K=E(\alpha)\) be given by a monic separable irreducible
+polynomial. To factor a monic separable \(f\in K[X]\),
+enumerate \(c\in E\) and compute
+\[N_c(X)=N_{K/E}\bigl(f(X-c\alpha)\bigr)\in E[X]\]
+until \(\gcd(N_c,N_c')=1\).
+The norm is a determinant on the known \(E\)-basis of \(K\),
+so this is effective.
+This search terminates. In an algebraic closure of \(E\),
+its roots are \(\beta+c\,\sigma(\alpha)\), where \(\sigma\)
+ranges over the \(E\)-embeddings of \(K\) and \(\beta\) ranges
+over the roots of \(\sigma(f)\). Within a fixed embedding
+these roots are distinct because \(f\) is separable.
+For different embeddings the values \(\sigma(\alpha)\)
+are different, so any pair can collide for at most one
+value of \(c\). There are only finitely many pairs.
+The infinite field \(E\) therefore contains a suitable \(c\),
+which its enumeration eventually finds.
+
+Factor \(N_c\) by the already available procedure over \(E\).
+For each of its monic irreducible factors \(q\), compute
+\[\gcd_{K[X]}\bigl(f(X-c\alpha),q(X)\bigr).       \qquad(\text{C.3.K2})\]
+The nonconstant gcds are exactly the monic irreducible
+factors of \(f(X-c\alpha)\), with no repetitions.
+Here is the norm argument. The norm of a monic irreducible
+\(K\)-polynomial is a positive power of one monic irreducible
+\(E\)-polynomial: every conjugate of one root has the same
+minimal polynomial over \(E\), and the product defining the
+norm is invariant under all \(E\)-automorphisms of a normal
+closure. Alternatively, apply the minimal polynomial to
+a root and all its conjugates.
+If the norm had two relatively prime nonconstant factors
+over \(E\), divisibility of one by the original irreducible
+polynomial would force the same divisibility by every
+conjugate, contradicting the other factor.
+Since \(N_c\) is separable, this positive power is one, and
+two distinct factors of \(f(X-c\alpha)\) cannot have the
+same norm factor. Formula (C.3.K2) therefore recovers them
+one at a time. Replace \(X\) by \(X+c\alpha\) to finish.
+The preceding reduction handles all remaining inputs over \(K\).
+
+This is the norm-and-gcd construction of
+Trager~[C-TragerFunctionFields1976, Section 2, Theorems 2.1--2.3 and Corollary 2.5,
+pp.\ 219--221].
+That source states a characteristic-zero hypothesis.
+The argument just given proves precisely the separable-input,
+separable-extension version in the present characteristic;
+the inseparable steps are not inferred from that hypothesis.
+
+\emph{An inseparable simple extension.}
+Now let \(K=E(\alpha)\) have monic irreducible polynomial
+\(g(T)=h(T^{p^e})\), where \(e\geq1\) and \(h'\ne0\).
+The polynomial \(h\) is irreducible, for a factorization
+would give one of \(g\). Put \(\beta=\alpha^{p^e}\) and
+\(E'=E(\beta)\). Then \(E'/E\) is a separable simple extension
+and \(K/E'\) is purely inseparable of exponent at most \(p^e\).
+The previous step provides factorization over \(E'\).
+Its embedding in \(K\) is explicit, and coordinate
+conversion is a finite linear computation on power bases.
+If \(h\) has degree one, this simply means \(E'=E\).
+
+For monic \(f\in K[X]\), the polynomial \(f(X)^{p^e}\) has
+coefficients in \(E'\): every element of \(K\) has its
+\(p^e\)-th power in \(E'\). Compute this polynomial and
+factor it over \(E'\).
+Each monic irreducible factor \(q\in E'[X]\) has exactly
+one monic irreducible factor over \(K\), with multiplicity
+a power of \(p\) dividing \(p^e\). Indeed, if \(u\in K[X]\)
+is a monic divisor of \(q\), then \(u^{p^e}\in E'[X]\)
+divides \(q^{p^e}\). Irreducibility of \(q\) gives
+\(u^{p^e}=q^b\) for an integer \(b\).
+Two different irreducible divisors would have relatively
+prime powers, so this identity proves uniqueness.
+Writing \(q=v^a\) for its unique irreducible factor gives
+\(v^{p^e}=q^b=v^{ab}\), and thus \(a\mid p^e\).
+
+Starting with \(q\), repeatedly take a polynomial \(p\)-th
+root whenever all exponents are divisible by \(p\) and
+every coefficient has a \(p\)-th root in \(K\).
+The required membership tests and roots are computed
+by Lemma~\ref{lemma-c-function-field-pth-roots}.
+Each successful step lowers the degree by \(p\), so the
+procedure stops, and the resulting polynomial is
+the unique irreducible factor just proved to exist.
+Recover its multiplicity in the original \(f\) by exact
+division. Repeating for all factors of \(f^{p^e}\) gives
+the entire factorization of \(f\).
+
+This handles a general simple step by first its separable
+intermediate field and then its purely inseparable part.
+It uses factorization only over \(E\) and the separable
+extension of \(E\) constructed by the preceding step.
+Thus it is a genuine induction on the supplied tower,
+not an appeal to factorization over the field currently
+being constructed. All irreducibility checks needed
+to verify additional finite tower presentations are
+provided by the same induction. This proves the theorem.
+\end{proof}
+
+\begin{lemma}[A concrete infinite nonclosed effective family]
+\label{lemma-c-c1-tower-example}
+Fix an odd prime \(p\) and any prime \(\ell\). In a fixed algebraic closure
+of \(\mathbb F_p\) put
+\[k_{p,\ell}=\bigcup_{a\ge0}\mathbb F_{p^{\ell^a}}.
+                                                               \qquad(\text{C.3.Q5})\]
+This infinite perfect nonclosed field has a uniform computable
+presentation with all the effective data required above, including
+factorization over every specified finite extension. Thus
+Theorem~[C:Om\_effective\_C1] gives an ordinary terminating full
+split-\(WG\) algorithm over each such fixed field.
+\end{lemma}
+
+
+\begin{proof}
+The finite-field tower and coherent embeddings are computable by finite
+search, as in Theorem~[C:locally-finite-equality-obstruction].
+Stage-element names give decidable arithmetic and equality, and the
+first-occurrence procedure gives an injective enumeration. The field
+is perfect, and it is not algebraically closed because it does not
+contain \(\mathbb F_{p^r}\) for any prime \(r\ne\ell\).
+
+Finite fields are \(C_1\). For completeness, if a homogeneous polynomial
+of degree \(d<n\) over \(\mathbb F_q\) had only the zero zero, sum
+\(1-f(x)^{q-1}\) over \(x\in\mathbb F_q^n\). Every monomial of
+\(f^{q-1}\) has total degree less than \(n(q-1)\), hence has one exponent
+less than \(q-1\); summation in that variable is zero, including exponent
+zero since \(q=0\) in the field. The resulting number of zeros is zero
+modulo \(p\), whereas a unique zero would give one. This contradiction
+proves \(C_1\). Coefficients of any polynomial over (C.3.Q5) lie in a
+finite stage, so the union is \(C_1\) as well.
+
+To factor a polynomial, place its coefficients in one finite stage and
+factor there. An irreducible factor of degree \(d\) over that stage splits
+under an extension of degree \(\ell^b\) into \(\gcd(d,\ell^b)\) factors,
+each of degree \(d/\gcd(d,\ell^b)\). This is the Frobenius-orbit formula
+for finite fields. Taking \(b\) at least the largest \(\ell\)-adic valuation
+of these finitely many degrees makes all remaining factor degrees
+prime to \(\ell\), so no further tower stage can split them. The resulting
+factorization is therefore final over \(k_{p,\ell}\).
+
+Any specified finite extension is algebraic over \(\mathbb F_p\) and
+generated over \(k_{p,\ell}\) by one element lying in a finite field.
+Its presentation embeds effectively in a tower
+\(\bigcup_a\mathbb F_{p^{D\ell^a}}\): put its defining coefficients
+in a finite field, choose a root in a finite extension by finite search,
+and use the resulting finite-field arithmetic and the injectivity of
+the given irreducible presentation. The same degree argument gives
+factorization over this tower. This supplies the finite-extension
+arithmetic required in the theorem. No undecidable future change of
+tower degrees occurs in (C.3.Q5).
+\end{proof}
+
+\begin{lemma}[Concrete non-$C_1$ coefficient families]
+\label{lemma-c-separably-closed-nonc1-family}
+For every finite \(r\ge2\), the fields
+\(S_r\) in (C.3.SC1) are separably closed
+but are not \(C_1\).
+Consequently
+Theorem~[C:separably-closed-coefficient-WG]
+gives complete ordinary split-\(WG\)
+answers for a whole new family of
+fields and nonfields, including
+\(S_r[\epsilon]/(\epsilon^s)\),
+\(s\ge2\), and \(S_r[z]_{(z)}^h\).
+More generally it includes all
+finitely presented local henselizations
+at supplied points with finite
+residue extensions over \(S_r\),
+and all effective coherent local
+henselizations with those residue
+fields as specified in the theorem.
+\end{lemma}
+
+
+\begin{proof}
+The \(p\)-monomial basis in
+(C.3.SC3) gives the homogeneous
+polynomial
+\[\sum_{0\le a_1,\ldots,a_r<p}
+                    t^a X_a^p .                       \qquad(\text{C.3.SC6})\]
+It has degree \(p\) and \(p^r>p\)
+variables. Its only zero over
+\(S_r\) is the zero vector,
+because the coefficients \(t^a\)
+are linearly independent over
+\(S_r^p\).
+This is an explicit violation
+of the \(C_1\) condition.
+These fields are consequently
+not algebraically closed, and
+their finite purely inseparable
+division-field extensions need
+not be trivial.
+
+The field \(S_r\) has transcendence
+degree \(r\ge2\) over the finite
+prime field. Hence it is
+neither a global function
+field nor a finite extension
+of a henselized global
+function field, all of which
+have transcendence degree one.
+It has positive characteristic,
+so the \(\mathbf Q\)-algebra
+answer does not apply.
+
+Finite polynomial syzygies over
+the effective field \(S_r\)
+and the exact pointed-localization
+proof of
+Lemma~[C:C1-henselization-access]
+verify the kernel hypotheses
+for every stated affine local
+base; that access proof uses
+no \(C_1\) argument.
+The displayed nonfield examples
+are therefore direct instances
+of the preceding theorem,
+and may be nonreduced or
+positive dimensional.
+\end{proof}
+
+\section{Anderson and Ihara’s question and its complex multiplication analogue}
+\label{section-anderson-and-ihara-s-question-and-its-co-4}
+
+\noindent
+Results library, Chapter 100. The outer pro-p action on the punctured projective line detects a tower of cyclotomic Galois quotients of every finite nilpotency class in 100.1. Result 100.3 identifies the field generated by elliptic-unit radicals for the corresponding punctured CM elliptic curve, separating unconditional detection from conclusions that require finite plus class groups. The arguments use Sharifi’s cyclotomic theory, Brown’s free Lie generators and Ishii’s elliptic Soulé characters, continuing the questions in Chapters 117 and 118. The Stacks background includes Fundamental Groups of Schemes, Étale Cohomology, Commutative Algebra and Fields.
+
+\begin{proposition}[Locality of two CM ray-field groups]
+\label{proposition-prop-cm-locality}
+Let \(K\) be an imaginary quadratic field of class number one, \(E/K\) an elliptic curve with complex multiplication by \(O_K\) in the CM ray-field construction, and \(p\ge5\) a split prime. Write \(L_n=K(p^n)\) for the ray fields, \(L_\infty=\bigcup_n L_n\), \(H=\operatorname{Gal}(\Omega/L_\infty)\) for the group in the maximal pro-\(p\) extension of \(L_1\) unramified outside \(p\), and \(A=H^{\rm ab}\). The field \(\Omega^*\) is cut out by the outer action on the geometric pro-\(p\) fundamental group of \(E-\{O\}\). The two pairs \((K,p)\) are \((\mathbb Q(i),5)\) and \((\mathbb Q(\sqrt{-3}),7)\). For each of these pairs,
+put \(L=K(\mu_p)=K(p)\), and fix a prime \(\mathfrak p\) above \(p\).
+The decomposition homomorphism is an isomorphism
+\[G_{\mathbb Q_p(\mu_p)}^{(p)}
+    \xrightarrow{\ \sim\ }\operatorname{Gal}(\Omega/L).\]
+\end{proposition}
+
+
+\begin{proof}
+Put \(\Delta=\operatorname{Gal}(L/K)\), and identify its
+cyclotomic character with \(\omega\). Let
+\(V=\mathcal O_L[1/p]^\times/p\). Kummer theory and
+\(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  h(L)\) identify \(V\) with \(H^1(G,\mu_p)\),
+where \(G=\operatorname{Gal}(\Omega/L)\).
+The two localization maps
+\[V\longrightarrow
+ L_{\mathfrak p}^{\times}/p\ \oplus\
+ L_{\bar{\mathfrak p}}^{\times}/p\]
+are jointly injective. Indeed a unit in their joint
+kernel would give a degree-\(p\) Kummer extension that
+is split at the two primes above \(p\) and unramified
+elsewhere, contradicting \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  h(L)\).
+
+Complex conjugation exchanges the two primes.
+Consequently localization at \(\mathfrak p\) alone is
+injective on the image of
+\(\mathcal O_{L^+}[1/p]^\times/p\).
+The extension map from this real unit group is injective,
+since norm followed by extension is multiplication by two.
+Its dimension is \(p-1\), and its \(\Delta\)-representation
+is the regular representation. In contrast \(V\) has
+dimension \(p+1\) and representation
+\[V\simeq\mathbb F_p[\Delta]\oplus\mathbb F_p
+                      \oplus\mathbb F_p(1).\]
+The first two terms describe the free \(S\)-units, and the
+last the \(p\)-power roots of unity. Hence the kernel of
+localization at \(\mathfrak p\), being \(\Delta\)-stable,
+can occur only in the characters \(1\) and \(\omega\).
+
+The trivial-character component is generated by the
+two units \(\pi,\bar\pi\) from \(K\). At \(\mathfrak p\),
+\(\pi\) has valuation one and \(\bar\pi\) has nonzero
+principal-unit class in \(\mathbb Q_p^\times/
+(\mathbb Q_p^\times)^p\). The latter assertion is exactly
+the conjugate of the congruence modulo \(p^2\) proved in
+Proposition~[prop:cm-small-primes]. The two local
+classes are independent. They remain so after adjoining
+\(\mu_p\), since that local extension has degree \(p-1\)
+and its norm proves injectivity on classes modulo \(p\).
+Thus the trivial-character part of the kernel is zero.
+
+The \(\omega\)-component of \(V\) corresponds, after
+Kummer untwisting, to \(H^1(G,\mathbb F_p)^\Delta\).
+This has dimension two and is the inflation of
+\(H^1(\Gamma,\mathbb F_p)\), where
+\(\Gamma=\operatorname{Gal}(\bigcup_nK(p^n)/L)\).
+The decomposition group in \(\Gamma\) is all of \(\Gamma\):
+its image modulo \(p\) is already full by the calculation
+at modulus \(p^2\), and a closed subgroup of \(\mathbb Z_p^2\)
+surjecting modulo \(p\) is the whole group. Therefore
+restriction to the local Galois group is injective on
+this last character component as well.
+We have proved that the whole localization map on \(V\)
+is injective.
+
+The local-to-global homomorphism \(Q\to G\), with
+\(Q=G_{\mathbb Q_p(\mu_p)}^{(p)}\), is consequently
+surjective: a proper closed image in a pro-\(p\) group
+would be annihilated by a nonzero homomorphism to
+\(\mathbb F_p\). Both \(H^1(G,\mathbb F_p)\) and
+\(H^1(Q,\mathbb F_p)\) have dimension \(p+1\), so the
+induced injection is an isomorphism.
+
+Restriction \(H^2(G,\mu_p)\to H^2(Q,\mu_p)\) is
+injective. The global group injects into the
+\(p\)-torsion of the \(S\)-integer Brauer group, identified
+by local invariants with
+\(\{(a,b)\in\mathbb F_p^2:a+b=0\}\); localization at
+\(\mathfrak p\) is projection to the first coordinate
+and is injective on this group. These maps commute
+with restriction in Galois cohomology.
+
+For \(N=\ker(Q\to G)\), the five-term sequence now
+gives \(H^1(N,\mathbb F_p)^G=0\).
+A nontrivial pro-\(p\) group \(N\) has a nonzero
+homomorphism to \(\mathbb F_p\). Its finite orbit
+under the continuous pro-\(p\) action spans a nonzero
+finite-dimensional representation of a finite
+\(p\)-group, which has a nonzero fixed vector.
+Thus \(H^1(N,\mathbb F_p)^G\ne0\) whenever \(N\ne1\).
+The contradiction proves \(N=1\).
+\end{proof}
+
+\section{Fermat’s theorem for Selmer sections in solvable quotients}
+\label{section-fermat-s-theorem-for-selmer-sections-in--5}
+
+\noindent
+Results library, Chapter 113. A point-or-cusp Selmer section is locally represented by a full point or cusp section at each place. The classification in 113.113 at odd exponents divisible by 3, 5 or a regular prime greater than 5 applies in every finite derived quotient and in the maximal prosolvable quotient. The compact localization theorem includes the degree-eleven Jacobian, of rank six. The arguments develop the Stacks Project chapters Fundamental Groups of Schemes, Étale Cohomology and Picard Schemes of Curves using Gross and Rohrlich (1978), McCallum (1994) and Stoll (2007). Chapters 111–112 treat finite descent and Chapter 119 gives the degree-eleven arithmetic separately. The local reductions also use the Stacks Project chapters Fields, Commutative Algebra, Varieties, Algebraic Curves and Semistable Reduction.
+
+\begin{proposition}[The residual field]
+\label{proposition-prop-lm-a5-residual}
+Let \(A\) be the Jacobian of the smooth projective model \(C:v^2+v=u^5\). Put \(F=\mathbb Q(\zeta_5)\) and \(K=\mathbb Q(A[3])\). The field \(K\) contains \(F\) and \(\mathbb Q(\zeta_3)\), and
+\[[K:\mathbb Q]=80,\qquad
+ \operatorname{Gal}(K/F)\simeq C_{20}.\]
+There is exactly one prime of \(K\) above \(3\) and exactly one above \(5\).
+Their ramification indices and residue degrees are respectively
+\((20,4)\) and \((40,2)\). If \(H\simeq C_5\) is the unique subgroup of
+order five in \(\operatorname{Gal}(K/F)\) and \(K_0=K^H\), then \(K_0/\mathbb Q\)
+is Galois of degree \(16\), and
+\begin{equation}
+ |D_K|=3^{76}5^{94},\qquad |D_{K_0}|=3^{12}5^{14}.
+\end{equation}
+The ramification index of \(K_0\) above \(5\) is \(8\).
+\end{proposition}
+
+
+\begin{proof}
+The automorphism \((u,v)\mapsto(\zeta_5u,v)\) gives the full CM ring
+\(\mathbb Z[\zeta_5]\) on \(A_F\). Its CM type is primitive, since the
+cyclic quartic field \(F\) has no imaginary quadratic subfield; hence
+\(A\) is absolutely simple. Since \(3\) is inert in \(F\),
+\(A[3]\) is a one-dimensional vector space over
+\(\mathbb Z[\zeta_5]/3\simeq\mathbb F_{81}\).
+If a Galois element acts trivially on \(A[3]\), its conjugation on
+the reduction of \(\zeta_5\) is trivial. The element \(\zeta_5\)
+has exact order five in \(\mathbb F_{81}^{\times}\); hence the
+element fixes \(F\). This proves \(F\subset K\).
+The Weil pairing gives \(\mathbb Q(\zeta_3)\subset K\).
+
+The principal polarization has Rosati involution equal to
+complex conjugation on \(F\). On \(\mathbb F_{81}\) this is
+\(a\mapsto a^9\). Consequently the image of \(G_F\) is contained in
+\[\{a\in\mathbb F_{81}^{\times}:a^{10}\in\mathbb F_3^{\times}\}
+ =\mu_{20}.\]
+This is a direct upper bound; no general index assertion for CM
+representations is needed.
+
+The curve has good reduction at \(3\). The differential basis
+\(du/(2v+1),u\,du/(2v+1)\) gives CM type \(\{1,2\}\) on \(F\),
+whose reflex type is \(\{1,3\}\). The local CM reciprocity
+formula identifies the inertia action at \(3\) with the inverse
+reflex norm on \(\mathcal O_{F_3}^{\times}\).
+Since Frobenius acts on \(\zeta_5\) by exponent \(3\), its reduction is
+\[\mathbb F_{81}^{\times}\longrightarrow\mathbb F_{81}^{\times},
+ \qquad a\longmapsto a^{-4}.\]
+Its image has order \(80/\gcd(80,4)=20\). Thus the global
+image over \(F\) is exactly \(C_{20}\), and the local inertia at
+\(3\) already fills it. The field \(F_3/\mathbb Q_3\) is
+unramified of degree four. It follows that the decomposition
+group at \(3\) is the entire group of order \(80\), with
+ramification index \(20\) and residue degree four.
+The reciprocity formula used here is stated in
+[Lombardo2017, Theorem~5.1, pp.~483--484]; the
+finite unit factor is trivial at a place of good reduction.
+
+For the other ramified prime, use the isomorphism
+\[x=4u,\qquad y=16(2v+1),\qquad y^2=x^5+256.\]
+[StollYang2003, Proposition~2.2(4)--(5), author p.~4]
+give no conductor at \(2\) and, up to inverse and coefficient
+conjugation, the following character on
+units at \(\lambda=1-\zeta_5\):
+\[\alpha\longmapsto
+ \left(\frac{\alpha}{\lambda}\right)_2
+ \rho(\alpha)^{q(256)},\qquad
+ q(256)=\frac{256^4-1}{5}\equiv4\pmod5.\]
+Here \(\rho\) has exact order five and conductor \(\lambda^2\);
+the quadratic factor has conductor \(\lambda\).
+Both factors retain their orders modulo \(3\).
+Thus inertia in \(K/F\) at \(5\) is \(C_{10}\), with wild part
+\(C_5\) and tame part \(C_2\). The inertia index over
+\(\mathbb Q_5\) is therefore \(4\cdot10=40\).
+Because \(K\) contains \(\zeta_3\), its residue degree at \(5\)
+is at least two. The product already equals \([K:\mathbb Q]\),
+so the prime above \(5\) is unique and its residue degree is two.
+There is no ramification elsewhere, by good reduction of
+\(A\) away from \(5\) and the prime-to-residue-characteristic
+torsion criterion.
+
+Apply the conductor--discriminant formula to the abelian
+extension \(K/F\) of degree twenty. At \(3\), all nineteen
+nontrivial characters have conductor exponent one; the
+norm of the prime \((3)\) of \(F\) is \(3^4\).
+At \(5\), sixteen characters are nontrivial on the wild
+\(C_5\) and have conductor exponent two, two further
+characters are nontrivial only on the tame \(C_2\) and
+have exponent one, and one nontrivial character is
+unramified. Thus
+\[|D_K|=(5^3)^{20}\,3^{4\cdot19}\,5^{16\cdot2+2}
+       =3^{76}5^{94}.\]
+The subgroup \(H\) is characteristic in \(C_{20}\) and hence
+normal in \(\operatorname{Gal}(K/\mathbb Q)\).
+The extension \(K_0/F\) has group \(C_4\).
+Its three nontrivial characters have exponent one at
+\(3\); at \(5\) two have exponent one and one is unramified.
+Consequently
+\[|D_{K_0}|=(5^3)^4\,3^{4\cdot3}\,5^2=3^{12}5^{14}.\]
+Its ramification index at \(5\) is \(4\cdot2=8\).
+\end{proof}
+
+\begin{proposition}[A radical presentation of the septic residual field]
+\label{proposition-prop-lm-explicit-septic-field}
+\emph{In its source, before it:} Let \(A=\operatorname{Jac}(v^2+v=u^7)\), \(F=\mathbb Q(\zeta_7)\), \(\lambda=1-\zeta_7\), and \(E:y^2+xy=x^3-x^2-2x-1\).
+
+Put \(F=\mathbb Q(\zeta_7)\), \(A_7=\operatorname{Jac}(v^2+v=u^7)\) and \(K=\mathbb Q(A_7[3])\). Here \(E\) is the conductor-49 CM elliptic factor of the \((1,2,4)\) septic quotient, with CM field \(F_0=\mathbb Q(\sqrt{-7})\), and \(H=\{1,2,4\}\) in \((\mathbb Z/7)^\times\). There is an equality of subfields of an algebraic closure of
+\(\mathbb Q\),
+\[K=\mathbb Q\bigl(\zeta_7,\sqrt[7]{3},E[3]\bigr).\]
+Its degree is \(336\). The intermediate field fixed by the
+normal subgroup of order seven is
+\(F(E[3])\), of degree \(48\) over \(\mathbb Q\).
+\end{proposition}
+
+
+\begin{proof}
+On the residual coefficient field \(\mathbb F_{3^6}\), the
+coefficient norm to \(\mathbb F_{3^2}\) is \(a\mapsto a^{91}\).
+Polarization identifies the mod-three cyclotomic character
+on \(C_{56}\) with \(a\mapsto a^{28}\). The character identity
+for \(E\) therefore gives \(a\mapsto a^{91-28}=a^7\) on
+\(C_{56}\). Thus \(F(E[3])/F\) is precisely its degree-eight
+subextension.
+
+The seven-primary part of the ray class group of \(F\) for
+the modulus \((3)\lambda^2\) has order at most seven.
+Indeed, \(F\) has class number one. The seven-primary parts
+of \((\mathcal O_F/(3))^\times\) and
+\((\mathcal O_F/\lambda^2)^\times\) are each cyclic of
+order seven. The global group \(\mu_7\) maps nontrivially
+to both factors: reduction at three preserves order seven,
+and \(\zeta_7=1-\lambda\) is nontrivial modulo \(\lambda^2\).
+The quotient of these two local factors by its diagonal
+image has order seven. Further global units can only
+make the ray quotient smaller. The degree-seven
+subextension of \(K/F\) shows that it is not smaller.
+There is consequently a unique cyclic extension of degree
+seven with conductor dividing this modulus.
+
+We verify directly that \(F(\sqrt[7]{3})\) has this conductor.
+It has degree seven, since the valuation of \(3\) at the
+unique prime over three is one. It is cyclic because
+\(\mu_7\subset F\). At three it is totally and tamely
+ramified of degree seven, and hence has conductor exponent
+one. It is unramified at primes other than three and seven
+by the Kummer equation.
+
+At seven put \(\alpha=\sqrt[7]{3}\) and \(\beta=\alpha-3\).
+The polynomial
+\[(T+3)^7-3\]
+is Eisenstein over \(\mathbb Q_7\): all its nonleading
+coefficients are divisible by seven and
+\(v_7(3^7-3)=1\). Thus
+\(L_7=\mathbb Q_7(\alpha)\) is totally ramified of degree
+seven with \(\mathcal O_{L_7}=\mathbb Z_7[\beta]\).
+Its different has exponent seven, since the derivative
+is \(7\alpha^6\) and \(\alpha\) is a unit.
+
+Let \(F_7=\mathbb Q_7(\zeta_7)\) and
+\(M_7=F_7L_7\). The coprime totally ramified degrees six
+and seven give \([M_7:\mathbb Q_7]=42\) and
+\(e(M_7/L_7)=6\). This last extension is tame, with
+different exponent five. Transitivity of the different
+therefore gives
+\[d(M_7/\mathbb Q_7)=5+6\cdot7=47,
+ \qquad
+ d(M_7/F_7)=47-7\cdot5=12.\]
+For a cyclic degree-seven extension, all six nontrivial
+characters have the same conductor and the
+conductor--discriminant formula gives their common
+conductor exponent \(12/6=2\).
+This proves the required local conductor at \(\lambda\).
+
+The uniqueness from the ray group now identifies
+\(F(\sqrt[7]{3})\) with the degree-seven subextension of
+\(K/F\). Its degree is coprime to that of \(F(E[3])/F\),
+so their compositum is \(K\). The degree assertions
+follow from \(6\cdot7\cdot8=336\).
+\end{proof}
+
+\begin{lemma}[The split residual group]
+\label{lemma-cor-septic-residual-group}
+\emph{In its source, before it:} Let \(A=\operatorname{Jac}(v^2+v=u^7)\), \(F=\mathbb Q(\zeta_7)\), \(\lambda=1-\zeta_7\), and \(E:y^2+xy=x^3-x^2-2x-1\).
+
+Put \(F=\mathbb Q(\zeta_7)\), \(A_7=\operatorname{Jac}(v^2+v=u^7)\) and \(K=\mathbb Q(A_7[3])\). The full residual Galois group is
+\[\operatorname{Gal}(K/\mathbb Q)\simeq C_{56}\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax _3 C_6,\]
+where a generator of \(C_6\) acts on \(C_{56}\) by cubing.
+In particular the extension by \(\operatorname{Gal}(F/\mathbb Q)\) splits.
+\end{lemma}
+
+
+\begin{proof}
+Put \(T=\mathbb Q(E[3])\) and \(F_0=\mathbb Q(\sqrt{-7})\).
+The CM endomorphism action on \(E[3]\) shows that \(F_0\subset T\).
+At the good prime three, which is inert in \(F_0\), the local
+CM reciprocity formula gives the full scalar inertia
+\(\mathbb F_9^\times=C_8\): the rank-one CM reflex norm is the
+identity. Hence \(\operatorname{Gal}(T/F_0)=C_8\).
+Complex conjugation has order two and acts on this scalar
+group by cubing, so \(\operatorname{Gal}(T/\mathbb Q)=C_8\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax _3 C_2\).
+These uses of good-prime reciprocity are the same
+all-units formula as in [Lombardo2017, Theorem~5.1, pp.~483--484].
+
+The field \(F(\sqrt[7]{3})\) has group \(C_7\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax _3 C_6\):
+the lift sending \(\zeta_7\) to \(\zeta_7^3\) and fixing the
+chosen real seventh root has order six. Its intersection
+with \(T\) is precisely \(F_0\), since both fields contain \(F_0\)
+and their degrees are \(42\) and \(16\). Their compositum is
+\(K\) by Proposition~\ref{proposition-prop-lm-explicit-septic-field}.
+Its Galois group is therefore the fiber product of these
+two split groups over \(C_2=\operatorname{Gal}(F_0/\mathbb Q)\).
+Pairing the indicated order-six lift with complex conjugation
+in the second factor gives an order-six lift in the fiber
+product. It acts by cubing on both \(C_7\) and \(C_8\),
+and therefore on \(C_7\times C_8=C_{56}\). This proves the claim.
+\end{proof}
+
+\begin{lemma}[The exact residual group and ramification]
+\label{lemma-lem-lm-quintic-residual-group}
+Let \(A\) be the Jacobian of the smooth projective model \(C:v^2+v=u^5\). Put \(F=\mathbb Q(\zeta_5)\) and \(K=\mathbb Q(A[3])\). With the notation of the result ``The residual field'',
+\[\operatorname{Gal}(K/\mathbb Q)=
+ \langle\tau,\varphi\mid\tau^{20}=1,\quad
+ \varphi\tau\varphi^{-1}=\tau^3,\quad \varphi^4=\tau^{10}\rangle.\]
+Thus its extension of \(C_{20}\) by \(C_4\) is nonsplit: every lift of the
+indicated generator of \(C_4\) has order eight. At five the inertia group
+is \(C_5\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_8\), with the indicated generator of \(C_8\) acting by
+third powers on \(C_5\). Its lower ramification groups are
+\[|G_0|=40,\qquad G_1=G_2=C_5,\qquad G_j=1\quad(j\ge3).\]
+\end{lemma}
+
+
+\begin{proof}
+Put \(k=\mathbb F_{81}\) and identify \(A[3]\) with \(k\).
+The Rosati adjoint relation writes the alternating Weil pairing as
+\[\langle x,y\rangle=\operatorname{Tr}_{k/\mathbb F_3}(cxy^9),
+ \qquad c\ne0,\quad c^9=-c.\]
+Indeed every linear functional on \(k\) is a trace functional, and the
+adjoint of a scalar \(a\) is \(a^9\); alternation gives the condition on \(c\).
+Every residual Galois element is semilinear, of the form
+\(x\mapsto ax^{3^i}\). A lift of the third-power generator of
+\(\operatorname{Gal}(\mathbb Q(\zeta_5)/\mathbb Q)\) has \(i=1\).
+For its multiplier \(m\in\mathbb F_3^\times\), the trace pairing gives
+\[(ca^{10})^{27}=mc,\qquad a^{10}=mc^2.\]
+Consequently its fourth power is the scalar
+\[a^{1+3+9+27}=a^{40}=(mc^2)^4=c^8=-1.\]
+For a generator \(\tau\) of the scalar subgroup \(C_{20}\), this scalar
+is \(\tau^{10}\), and conjugation acts on \(\tau\) by its third power.
+The displayed presentation has at most eighty normal forms
+\(\tau^a\varphi^i\), \(0\le a<20\), \(0\le i<4\). The already proved degree
+is eighty, so it is the exact presentation. Multiplying a lift by a
+scalar does not change its fourth power, since \(1+3+9+27=40\).
+
+At five the mod-three cyclotomic multiplier is unramified. The known
+inertia group of order forty is therefore its kernel. It surjects
+onto \(C_4\), since the fifth cyclotomic field is totally ramified at
+five. A lift in inertia of the indicated generator has order eight,
+and together with its normal wild subgroup \(C_5\) it generates
+\(C_5\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax  C_8\) of order forty.
+
+Finally the unique prime above five has residue degree two. The
+exponent ninety-four in the established discriminant therefore makes
+the local different exponent forty-seven. All positive lower groups
+are subgroups of the wild group \(C_5\). If exactly \(t\) of them are
+nontrivial, the different formula is
+\(47=(40-1)+t(5-1)\), whence \(t=2\). This proves the asserted filtration.
+\end{proof}
+
+\begin{theorem}[Local arithmetic source dominance]
+\label{theorem-thm-lm-fifteen-source}
+Let \(A\) be the Jacobian of the smooth projective model \(C:v^2+v=u^5\). Put \(F=\mathbb Q(\zeta_5)\) and \(K=\mathbb Q(A[3])\). Let \(K_S(3)\) be the maximal pro-\(3\) extension of \(K\)
+unramified outside the primes above \(3\) and \(5\), and put
+\[\Gamma=\operatorname{Gal}(K_S(3)/\mathbb Q).\]
+For the unique prime \(\mathfrak p\mid3\) of \(K\), the maps
+\[G_{K_{\mathfrak p}}\longrightarrow
+ \operatorname{Gal}(K_S(3)/K),\qquad
+ G_{\mathbb Q_3}\longrightarrow\Gamma\]
+are surjective.
+\end{theorem}
+
+
+\begin{proof}
+Set \(G=\operatorname{Gal}(K/\mathbb Q)\) and
+\[V=\ker\bigl(H^1(G_{K,S},\mathbb F_3)
+       \longrightarrow H^1(K_{\mathfrak p},\mathbb F_3)\bigr).\]
+The unique prime above \(3\) makes \(V\) a \(G\)-module. This
+module is finite dimensional, and is semisimple because
+\(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax |G|=80\).
+
+First suppose \(V^H\ne0\), where \(H=C_5\) is as above.
+Inflation--restriction for the degree-five extension
+\(K/K_0\) identifies \(H^1(G_{K_0,S},\mathbb F_3)\) with
+\(H^1(G_{K,S},\mathbb F_3)^H\). The same restriction is
+injective locally, since \([K_{\mathfrak p}:(K_0)_{\mathfrak p_0}]=5\).
+Thus a nonzero element gives a cyclic cubic extension
+\(L_0/K_0\) unramified outside \(S\), and split completely
+at the prime above \(3\).
+Only the primes above \(5\) can ramify in \(L_0/K_0\);
+this ramification is tame and has index at most three.
+The tame different formula, and \(e_5(K_0/\mathbb Q)=8\),
+give
+\[\operatorname{rd}(L_0)
+ \le 3^{12/16}5^{14/16}\,5^{(1-1/3)/8}
+ =3^{3/4}5^{23/24}<10.659.\]
+But \([L_0:\mathbb Q]=48\), whereas Odlyzko's unconditional
+bound at degree at least \(48\) is \(\operatorname{rd}>13.736\).
+This is a contradiction, so \(V^H=0\).
+
+If \(V\ne0\), choose an irreducible \(G\)-submodule \(W\subset V\).
+Every nontrivial irreducible \(\mathbb F_3[C_5]\)-module has
+dimension four: \(\Phi_5(T)\) is irreducible over \(\mathbb F_3\)
+because \(3\) has order four modulo five.
+Since \(W^H=0\), we have \(\dim W\ge4\).
+The common kernel of the characters in \(W\) cuts out an
+elementary abelian extension \(L/K\) of degree
+\(3^{\dim W}\ge81\). It is Galois over \(\mathbb Q\) because
+\(W\) is \(G\)-stable. It is split at \(3\) and unramified
+outside \(S\).
+
+At \(5\), tame inertia in an elementary abelian \(3\)-extension
+is cyclic of exponent three, so its order is at most three.
+Using \(e_5(K/\mathbb Q)=40\) and
+[eq:lm-residual-discriminants] gives
+\[\operatorname{rd}(L)
+ \le 3^{76/80}5^{94/80}\,5^{(1-1/3)/40}
+ =3^{19/20}5^{143/120}<19.329.\]
+On the other hand \([L:\mathbb Q]\ge80\cdot81=6480\).
+Odlyzko's unconditional bound at every degree at least
+\(4800\) is \(\operatorname{rd}>21.843\).
+This contradiction proves \(V=0\).
+
+For precision, these are the degree-\(48\) and degree-\(4800\) rows
+of [Odlyzko1976, Table~2]. The accompanying description,
+paragraphs (i)--(ii), specifies that the complex-column
+bound applies to every number field of degree at least
+the stated threshold. No generalized Riemann hypothesis
+or numerical class-group assumption enters the argument.
+
+Let \(P=\operatorname{Gal}(K_S(3)/K)\) and let \(D\) be the
+closed image of \(G_{K_{\mathfrak p}}\) in \(P\).
+If \(D\) were proper, a finite \(3\)-group quotient of \(P\)
+would have proper image of \(D\); that image lies in an
+index-three maximal subgroup. The resulting nonzero
+character \(P\to\mathbb F_3\) would vanish on \(D\),
+contradicting \(V=0\). Thus \(D=P\).
+Finally \(G_{\mathbb Q_3}\) already surjects onto
+\(\operatorname{Gal}(K/\mathbb Q)\) by
+Proposition~\ref{proposition-prop-lm-a5-residual}, and its intersection
+with \(P\) contains all of \(P\) by what was just proved.
+Hence it surjects onto \(\Gamma\).
+\end{proof}
+
+\begin{lemma}[Independence of cyclotomic unit ratios]
+\label{lemma-lem-irreg-k-independent}
+Let \(p\ge5\) be prime, \(K=\mathbb Q(\zeta_p)\), \(L=\mathbb Q_p(\zeta_p)\), and use the proper mod-\(p\) geometric abelian quotient of \(F_p:X^p+Y^p=Z^p\). A section has full proper point representatives at each finite place; a first-case centre has all three primitive coordinates units at \(p\). Suppose \(e,1-e,1-2e\in\mathbb Z_p^\times\), and let \(k\geq1\) satisfy
+\begin{equation}
+ k(k+1)-2<p.
+\end{equation}
+Then the classes
+\[d_i=
+ \left[\frac{1-e+e\zeta_p^i}{1-e+e\zeta_p^{-i}}\right],
+ \qquad 1\leq i\leq k,\]
+are linearly independent in \(L^\times/L^{\times p}\).
+\end{lemma}
+
+
+\begin{proof}
+The bound implies \(k<p\). Suppose
+\(\prod_i d_i^{\lambda_i}=1\), with
+\(\lambda_i\in\{0,\ldots,p-1\}\) not all zero. The product of the
+displayed unit representatives is therefore \(b^p\) for a unit
+\(b\in\mathcal O_L^\times\). Apply
+Lemma~[lem:irreg-derivative] to
+\[G(T)=\prod_{i=1}^k
+ \left(\frac{1-e+eT^i}{1-e+eT^{-i}}\right)^{\lambda_i}.\]
+Its logarithmic derivative at \(1\) is
+\(2e\sum_i i\lambda_i\), so \(\sum_i i\lambda_i\equiv0\pmod p\).
+In particular \(\zeta_p^{\sum_i i\lambda_i}=1\) exactly. The identity
+\[\frac{1-e+eT^i}{1-e+eT^{-i}}
+   =T^i\frac{1-e+eT^i}{e+(1-e)T^i}\]
+then permits a second application to
+\[F(T)=\prod_i
+ \left(\frac{1-e+eT^i}{e+(1-e)T^i}\right)^{\lambda_i}.\]
+Writing
+\(D_i(T)=(1-e+eT^i)(e+(1-e)T^i)\), we obtain
+\[(2e-1)\sum_i\frac{\lambda_i iT^{i-1}}{D_i(T)}
+       =0\pmod{p,(T-1)^p}.\]
+Let \(I\) be the nonempty support of the \(\lambda_i\).
+All \(D_i(1)=1\), and \(2e-1\) is a unit, so
+\[P(T)=
+ \sum_{i\in I}\lambda_i iT^{i-1}
+       \prod_{\substack{j\in I\\ j\neq i}}D_j(T)\]
+is divisible by \((T-1)^p\) over \(\mathbb F_p\). On the other hand,
+\[\deg P\leq2\sum_{i\in I}i-\min(I)-1
+          \leq k(k+1)-2<p.\]
+Hence \(P=0\). For \(i_0=\min(I)\), its coefficient of \(T^{i_0-1}\)
+is
+\[\lambda_{i_0}i_0[e(1-e)]^{|I|-1}\neq0,\]
+and no other summand contributes at that degree. This contradiction
+proves the lemma.
+\end{proof}
+
+\section{Hecke comparisons, strict Selmer groups and the even K-groups of the integers}
+\label{section-hecke-comparisons-strict-selmer-groups-a-6}
+
+\noindent
+Results library, Chapter 122. This chapter extends the Hecke comparisons of Chapters 114 and 121 to higher weights and studies what a residual Eisenstein system can detect about a strict Selmer group. Results 122.12 (KT-E.3) and 122.16 (KT-S.6) give the endoscopic, symmetric-square and remaining factors. Under the stated arithmetic comparison the computations yield vanishing in further degrees, while (SP.13) exhibits residual congruences even when the primary K-group vanishes. The arguments use Rogawski (1990), Sun (2000), and the Vandiver checks of Hart, Harvey and Ong (2017). The closing results compare point sections and real multiplication on genus-two curves with the constructions elsewhere in this area. The algebraic comparisons extend results in the Stacks Project chapters Commutative Algebra, Deformation Problems and Fundamental Groups of Schemes. Its final geometric examples also use Fields, Brauer Groups, Étale Cohomology and Picard Schemes of Curves.
+
+\begin{proposition}[Prime-order torsion in integral linear groups]
+\label{proposition-kt-soule-stab}
+Soulé's Lemma~9, pp.~777--778, asserting that a nontrivial
+order-\(p\) element of \(\operatorname{GL}_N(\mathcal O_F)\)
+satisfies \(p\leq1+\max([F:\mathbf Q],N)\), is false as
+stated. A valid general replacement is
+\[p\leq N[F:\mathbf Q]+1.
+                                                               \qquad(\text{SS.1})\]
+For \(F=\mathbf Q\), the printed bound \(p\leq N+1\) is valid.
+\end{proposition}
+
+
+\begin{proof}
+Set \(F=\mathbf Q(\sqrt5)\) and
+\(t=(\sqrt5-1)/2\in\mathcal O_F\), so \(t^2+t-1=0\).
+The matrix
+\[M=\begin{pmatrix}0&-1\\1&t\end{pmatrix}
+                \in\operatorname{SL}_2(\mathcal O_F)\]
+has characteristic polynomial \(X^2-tX+1\).
+Its roots are \(\zeta_5,\zeta_5^{-1}\) after one embedding
+of \(F\); equivalently direct reduction using \(t^2=1-t\)
+gives \(M^5=I\) and \(M\ne I\). It has order five, whereas
+\(1+\max(2,2)=3\). The equality \(M^5=I\) is also checked
+symbolically in the accompanying certificate.
+
+For the replacement, regard \(F^N\) as a rational vector space
+of dimension \(rN\), where \(r=[F:\mathbf Q]\). A nonidentity
+element of prime order \(p\) has a primitive \(p\)th root of
+unity as an eigenvalue; its rational minimal polynomial
+therefore contains \(\Phi_p\), of degree \(p-1\).
+Thus \(p-1\leq rN\), proving (SS.1). For \(r=1\) this is
+the original cutoff. This argument does not require that
+\(\Phi_p(M)=0\) on every eigenspace, since a fixed subspace
+may also be present.
+\end{proof}
+
+\section{The arithmetic quotient of the profinite Grothendieck–Teichmüller group}
+\label{section-the-arithmetic-quotient-of-the-profinite-7}
+
+\noindent
+Results library, Chapter 152. This chapter compares full profinite GT with its arithmetic subgroup through radical fields, cyclotomic homology and the integral Magnus filtration. The relative abelian splitting in 152.169 and the explicit quadratic section in 152.35 distinguish the unresolved relative characters from the arithmetic classes that already lift. The dyadic free-product theorem 152.40 and the exceptional index-four calculation at 163 in 152.155 give different kinds of control over the full and arithmetic images. The constructions use Furusho (2003), the tangential unramifiedness of Hain and Matsumoto (2003), and the CM reciprocity comparison of Otsubo (2016). Read alongside chapters 101 and 150 and the pro-two presentation in chapter 155, the chapter extends the Stacks Project treatments in Fundamental Groups of Schemes, Étale Cohomology, Fields, Commutative Algebra, Algebraic Curves, Moduli of Curves and Brauer Groups.
+
+\begin{theorem}[Radical CM intersection]
+\label{theorem-thm-radical-cm-intersection}
+Let \(D\) be the subgroup on which the multiplier is one and every rational-prime Kummer cocycle is zero. Write \(k=\mathbb Q^{\rm ab}\), \(K_3=\mathbb Q(\sqrt{-3})\) and \(K_4=\mathbb Q(i)\). The radical field adjoins to \(k\) all roots of every rational prime, \(F_{12}=\mathbb Q(\zeta_{12})\), and \(L_{\rm CM}=K_3^{\rm ab}K_4^{\rm ab}\).
+
+One has
+\begin{align}
+ L_{\mathrm{rad}}\cap L_{\mathrm{CM}}
+ &=L_{\mathrm{rad}}\cap F_{12}^{\mathrm{ab}}\notag\\
+ &=k\bigl(q^{1/12}:q\in\mathcal P,\,
+                         2^{1/8},3^{1/8}\bigr)=:I.
+\end{align}
+In particular
+\begin{equation}
+ \operatorname{Gal}(I/k)\simeq
+ (\mathbb Z/12)^2\times
+       \prod_{q\in\mathcal P\setminus\{2,3\}}\mathbb Z/6.
+\end{equation}
+The first two factors are indexed by \(2,3\). In these coordinates
+conjugation by an element of \(G_{\mathbb Q}\) is multiplication by
+its cyclotomic character, reduced modulo the indicated orders.
+\end{theorem}
+
+
+\begin{proof}
+We first compute the entire maximal subextension of \(L_{\mathrm{rad}}\)
+that is abelian over \(F_{12}\). Recall the simultaneous radical
+description
+\[A_{\mathrm{rad}}=\operatorname{Gal}(L_{\mathrm{rad}}/\mathbb Q)
+ =
+ \left\{(u,(t_q)_q):
+ \begin{array}{l}
+ u\in\widehat{\mathbb Z}^{\times},\
+ t_q\in\widehat{\mathbb Z},\\
+ t_q\bmod2=\epsilon_q(u)\quad(q\in\mathcal P)
+ \end{array}\right\},\]
+with multiplication \((u,t)(v,s)=(uv,t+us)\).
+Here \(\epsilon_q\) is the quadratic character of \(\mathbb Q(\sqrt q)\),
+written additively. The translation subgroup over \(k\) is
+\(T=\prod_q2\widehat{\mathbb Z}\).
+This is the classical radical Galois description
+[MoreeStevenhagen, \S2, Theorem~2.5]; the passage from finite
+sets of primes to this product follows by compactness.
+It also follows directly from the simultaneous Kummer-image lemma:
+a positive rational radical lying in an abelian extension of
+\(\mathbb Q\) has its square in \(\mathbb Q\), which is exactly the
+displayed parity condition.
+
+Write
+\[U_{12}=\{u\in\widehat{\mathbb Z}^{\times}:u\equiv1\pmod{12}\},
+ \qquad A_{12}=\operatorname{Gal}(L_{\mathrm{rad}}/F_{12}).\]
+Thus \(A_{12}\) is the inverse image of \(U_{12}\) in \(A_{\mathrm{rad}}\).
+Let \(C_{12}=\overline{[A_{12},A_{12}]}\). Since the multiplier quotient is
+abelian, \(C_{12}\subset T\). For the convention
+\([a,b]=aba^{-1}b^{-1}\), direct multiplication gives
+\begin{equation}
+ [(u,t),(v,s)]=
+ \bigl(1,(1-v)t+(u-1)s\bigr).
+\end{equation}
+We claim the exact simultaneous equality
+\begin{equation}
+ C_{12}=(24\widehat{\mathbb Z})_{\{2,3\}}\times
+             \prod_{q\ne2,3}12\widehat{\mathbb Z}.
+\end{equation}
+The subscripts \(\{2,3\}\) here index the rational-prime coordinates,
+not their local components.
+
+We make the distinction between these coordinates and the local
+prime \(\ell\) explicit in the proof. Every closed subgroup of the
+profinite abelian group \(T\) is stable under
+\(\widehat{\mathbb Z}\)-multiplication: approximate an element of
+\(\widehat{\mathbb Z}\) by integers and use closedness.
+The idempotents of \(\widehat{\mathbb Z}=\prod_\ell\mathbb Z_\ell\)
+therefore project \(C_{12}\) onto its local components inside \(C_{12}\) itself.
+Consequently it suffices to determine each simultaneous local
+subgroup \(C_{12,\ell}\); there can be no additional entanglement between
+distinct local primes.
+
+Commuting a lift of \(u\in U_{12}\) with a translation gives
+\((u-1)T\). At \(\ell\geq5\) one may choose \(u_\ell=2\) and all
+other local components one. Hence
+\(C_{12,\ell}=\prod_q\mathbb Z_\ell\).
+At \(\ell=3\), choosing \(u_3=4\) gives
+\(\prod_q3\mathbb Z_3\subset C_{12,3}\).
+Both multipliers in [eq:radical-cm-affine-commutator] are one
+modulo three, proving the reverse inclusion. Thus
+\(C_{12,3}=\prod_q3\mathbb Z_3\).
+At \(\ell=2\), choosing \(u_2=5\) and using translations in
+\(\prod_q2\mathbb Z_2\) gives
+\[\prod_q8\mathbb Z_2\subset C_{12,2}.\]
+
+It remains to determine the image modulo eight simultaneously
+in every coordinate. For \(u\in U_{12}\) put
+\(a(u)=(u_2-1)/4\bmod2\). Since \(u_2\equiv1\pmod4\),
+\[a(u)=\epsilon_2(u).\]
+Also \(\epsilon_3(u)=0\), since \(\sqrt3\in F_{12}\).
+Reducing [eq:radical-cm-affine-commutator] modulo eight gives
+in coordinate \(q\)
+\begin{equation}
+ 4\bigl(\epsilon_2(u)\epsilon_q(v)
+               -\epsilon_2(v)\epsilon_q(u)\bigr).
+\end{equation}
+It is zero for \(q=2,3\), and is a multiple of four for every
+other \(q\). This proves the necessary simultaneous upper bound.
+
+For the reverse inclusion, the characters
+\(\epsilon_q|_{U_{12}}\) with \(q\ne3\) are jointly independent.
+Indeed a finite product would be trivial on \(U_{12}\) precisely if
+\(\mathbb Q(\sqrt a)\subset F_{12}\), where \(a\) is the corresponding
+positive squarefree product of primes. The three quadratic
+subfields of \(F_{12}\) are
+\(\mathbb Q(i)\), \(\mathbb Q(\sqrt{-3})\), and \(\mathbb Q(\sqrt3)\);
+among positive squareclasses only \(a=3\) occurs. Excluding \(3\)
+therefore gives independence. Every finite evaluation map onto
+the corresponding product of \(\mathbb F_2\) is surjective.
+Compactness then gives surjectivity onto the entire product.
+
+Fix \(u\in U_{12}\) with \(\epsilon_2(u)=1\). For an arbitrary family
+\((b_q)_{q\ne2,3}\in\prod_{q\ne2,3}\mathbb F_2\), choose
+\(v\in U_{12}\) with
+\[\epsilon_2(v)=0,\qquad \epsilon_q(v)=b_q\quad(q\ne2,3).\]
+Choose any lifts of \(u,v\) to \(A_{12}\). Formula
+[eq:radical-cm-mod-eight] now gives exactly the family
+\(4b_q\) in all the other coordinates, with zero at \(2,3\).
+This proves surjectivity onto the whole required product modulo
+eight, not merely onto its individual projections. Together
+with \(\prod_q8\mathbb Z_2\subset C_{12,2}\), it proves
+\[C_{12,2}=(8\mathbb Z_2)_{\{2,3\}}\times
+                       \prod_{q\ne2,3}4\mathbb Z_2.\]
+Combining the local equalities proves
+[eq:radical-cm-derived-subgroup].
+
+The fixed field of \(C_{12}\) is \(L_{\mathrm{rad}}\cap F_{12}^{\mathrm{ab}}\).
+In the radical coordinates, the subgroup
+[eq:radical-cm-derived-subgroup] fixes precisely the
+\(24\)th roots of \(2,3\) and the \(12\)th roots of all other primes.
+Since a \(24\)th root is generated by its eighth and twelfth powers
+as root orders, this is the field \(I\) in
+[eq:radical-cm-intersection]. More explicitly,
+\(q^{1/24}=(q^{1/8})/(q^{1/12})\).
+The quotient of \(2\widehat{\mathbb Z}\) by
+\(24\widehat{\mathbb Z}\) is \(\mathbb Z/12\), and by
+\(12\widehat{\mathbb Z}\) is \(\mathbb Z/6\). This proves
+[eq:radical-cm-common-group] and its conjugation action.
+
+Each \(K_j^{\mathrm{ab}}/F_{12}\) is abelian, so
+\(L_{\mathrm{CM}}\subset F_{12}^{\mathrm{ab}}\). We have therefore
+proved \(L_{\mathrm{rad}}\cap L_{\mathrm{CM}}\subset I\).
+For the reverse inclusion, all rational cube roots lie in
+\(K_3^{\mathrm{ab}}\), since \(K_3\) contains \(\mu_3\).
+All rational fourth roots lie in \(K_4^{\mathrm{ab}}\), since
+\(K_4\) contains \(\mu_4\).
+
+Let \(\alpha=2^{1/8}\). The field \(\mathbb Q(i,\alpha)\) contains
+\[\zeta_8=\frac{1+i}{\alpha^4},\]
+so it is the splitting field of \(X^8-2\). An automorphism fixing
+\(i\) sends \(\alpha\) to \(\zeta_8^a\alpha\) and sends \(\zeta_8\) to
+\(\zeta_8^{1+4a}\). Composition on the index \(a\bmod8\) is
+\(a*b=a+b+4ab\), which is commutative. Thus this extension is
+abelian over \(K_4\), and \(2^{1/8}\in K_4^{\mathrm{ab}}\).
+
+For the remaining radical put
+\(v=(2+\sqrt3)^{1/4}\) and \(M=\mathbb Q(i,v)\).
+The field \(M\) contains \(F_{12}\) and all conjugates
+\(i^a v^{\pm1}\), so it is Galois over \(\mathbb Q\).
+Every automorphism of \(M\) fixing \(\sqrt{-3}=i\sqrt3\) has the form
+\[i\longmapsto i^\epsilon,\qquad
+ v\longmapsto i^a v^\epsilon,
+ \qquad a\in\mathbb Z/4,\quad\epsilon\in\{1,-1\}.\]
+Indeed the sign on \(\sqrt3=v^4-2\) must equal the sign on \(i\).
+The product of two such automorphisms has exponent
+\(a\eta+\epsilon b\) and sign \(\epsilon\eta\); this rule is
+symmetric in \((a,\epsilon)\) and \((b,\eta)\).
+Therefore \(M/K_3\) is abelian and \(v\in K_3^{\mathrm{ab}}\).
+
+On the CM elliptic curve \(E_4:Y^2=X^3-X\), the three-division
+polynomial is \(3X^4-6X^2-1\). Choose a three-torsion point \((x,y)\)
+with \(x^2=1+2\sqrt3/3\). The curve equation gives
+\[y^4=x^2(x^2-1)^2
+       =\frac49\sqrt3(2+\sqrt3).\]
+All its torsion coordinates are abelian over \(K_4\), since the
+endomorphism by \(i\) is defined there and the Tate-module action
+commutes with that rank-one CM action
+[MilneMF110, Proposition~12.13, printed p.~119].
+Thus \(y\in K_4^{\mathrm{ab}}\).
+As \(\sqrt{2/3}\in k\), the element
+\[z=\frac{y}{\sqrt{2/3}\,v}\in L_{\mathrm{CM}}\]
+satisfies \(z^4=\sqrt3\) and hence \(z^8=3\).
+All eighth roots of unity already lie in \(k\), so
+\(3^{1/8}\in L_{\mathrm{CM}}\).
+This supplies every generator of \(I\) and completes the proof.
+\end{proof}
+
+\begin{lemma}[Eighth two conductor]
+\label{lemma-lem-eighth-two-conductor}
+Use the Gaussian elliptic curve \(E_4:y^2=x^3-x\) over \(K_4=\mathbb Q(i)\) and write \(\mathfrak p=(1+i)\) for its base field's prime over two.
+
+For \(n=2,4,8\), the field
+\(L_n=\mathbb Q(i,2^{1/n})\) is cyclic of degree \(n\) over \(K_4\).
+Its conductor is respectively
+\(\mathfrak p^4,\mathfrak p^6,\mathfrak p^8\).
+In particular
+\[L_4\subset K_4(E_4[8]),\qquad
+ L_8\subset K_4(E_4[16]).\]
+\end{lemma}
+
+
+\begin{proof}
+Write \(n=2^r\), \(\alpha=2^{1/n}\), and \(F_n=\mathbb Q(\alpha)\).
+For \(n=2,4\), cyclicity follows because \(K_4\) contains the required
+roots of unity. For \(n=8\) the field \(L_8\) contains
+\(\zeta_8=(1+i)/\alpha^4\), and hence is the splitting field of
+\(X^8-2\). Automorphisms fixing \(i\) are indexed by
+\(a\in\mathbb Z/8\), with \(\alpha\mapsto\zeta_8^a\alpha\).
+Their composition is
+\(a*b=a+b+4ab\) modulo eight. The element indexed by \(1\) has
+order eight, so the group is cyclic. The degrees are \(n\):
+\(X^n-2\) is Eisenstein over \(\mathbb Q\) and \(F_n\) is real,
+so \([F_n(i):K_4]=n\).
+
+We compute the discriminants without assuming a ray conductor.
+The polynomial \(X^n-2\) is Eisenstein at two, and \(\alpha\) is a
+uniformizer of its totally ramified local extension. Therefore
+the local integer ring is \(\mathbb Z_2[\alpha]\).
+The polynomial discriminant is supported only at two, so
+\(\mathcal O_{F_n}=\mathbb Z[\alpha]\) globally, and
+\begin{equation}
+ |\operatorname{disc}(F_n/\mathbb Q)|
+       =n^n2^{n-1}=2^{rn+n-1}.
+\end{equation}
+
+In the completion of \(F_n\) at its unique prime over two, use
+the valuation with \(v(\alpha)=1\). Define
+\[a_2=1+\alpha,\qquad
+ a_4=1+\alpha^2+\alpha^3,\qquad
+ a_8=1+\alpha^4+\alpha^6+\alpha^7,\]
+where in each expression \(\alpha^n=2\) for its indicated \(n\).
+Direct expansion gives
+\[a_n^2+1\equiv\alpha^{2n-1}\pmod{\alpha^{2n}},
+ \qquad v(a_n^2+1)=2n-1.\]
+The element
+\(b_n=(i+a_n)/\alpha^{n-1}\) satisfies
+\begin{equation}
+ b_n^2-a_n\alpha\,b_n+
+              \frac{a_n^2+1}{\alpha^{2n-2}}=0.
+\end{equation}
+Both nonleading coefficients have valuation one, so this is an
+Eisenstein quadratic polynomial. It generates the relative local
+integer ring. Its discriminant has valuation two: the square
+of its linear coefficient has valuation two, whereas four times
+the constant coefficient has valuation \(2n+1\).
+Thus the relative discriminant of \(L_n/F_n\) has exponent two
+at the unique prime over two and has no odd prime factor.
+The discriminant tower formula and
+[eq:eighth-two-pure-discriminant] give
+\[|\operatorname{disc}(L_n/\mathbb Q)|
+       =2^{\,2(rn+n-1)+2}=2^{\,2n(r+1)}.\]
+Since \(|\operatorname{disc}(K_4/\mathbb Q)|=4\) and
+\(N_{K_4/\mathbb Q}(\mathfrak p)=2\), a second application of
+the tower formula yields
+\begin{equation}
+ \operatorname{disc}(L_n/K_4)=\mathfrak p^{\,2nr}.
+\end{equation}
+
+Let \(c_2,c_4,c_8\) be the conductor exponents of faithful characters
+of the three cyclic extensions. Characters of the same order
+have the same kernel and hence the same conductor. The cyclic
+tower \(L_2\subset L_4\subset L_8\) and the conductor--discriminant
+formula [MilneCFT, V, Theorem~3.27 and Remark~3.28, p.~165]
+give
+\[c_2=4,\qquad c_2+2c_4=16,\qquad
+ c_2+2c_4+4c_8=48.\]
+Consequently \((c_2,c_4,c_8)=(4,6,8)\).
+The conductors of the extensions themselves are the same as
+those of their faithful characters.
+
+The torsion reciprocity theorem for \(E_4\) identifies its
+torsion points modulo geometric automorphisms with the
+corresponding Gaussian ray class fields
+[MilneMF110, Theorem~12.27, printed p.~124].
+Thus the ray class field modulo \((8)=\mathfrak p^6\) is contained
+in \(K_4(E_4[8])\), and that modulo \((16)=\mathfrak p^8\) is
+contained in \(K_4(E_4[16])\). The conductors just computed
+give the two asserted inclusions.
+\end{proof}
+
+\begin{proposition}[CM exact first layer]
+\label{proposition-prop-cm-exact-first-layer}
+\emph{In its source, before it:} Let \(Q\) be the integral CM operator, assume \(Q(1)\) is odd, and assume \[D=\det\bigl(Q\mid\mathbb Z_2[s]/(s^h+1)\bigr)\ne0.\] Write \[d=\operatorname{ord}_p(2),\quad r=(p-1)/d,\quad e=\begin{cases}r,&d\text{ even},\\ r/2,&d\text{ odd},\end{cases}\] and \[b=\deg\gcd(\overline Q,X^h-1),\qquad t=\deg\gcd(\overline Q,X^e-1).\]
+
+For an odd prime \(p\), \(h_p\) denotes the coefficient-two CM homology scalar of the compact curve \(t^2-t=w^p\). In the cyclotomic algebra \(O=\mathbb Z_2[\zeta_p]\), let \(T\) be the principal norm-one units, \(s\) a generator of \((\mathbb Z/p)^{\times}\), and \(P_p=(s-1)T\). The CM type factor \(Q_p\) satisfies \((s-1)\Phi^*=(c-1)Q_p\) for complex conjugation \(c\) and the reflex norm \(\Phi^*\). Here \(h=(p-1)/2\), \(d\) is the order of two modulo \(p\), \(r=(p-1)/d\) when counting primes above two, and \(R_p=\mathbb Z_2[s]/(s^h+1)\). Here \(D\) is the determinant of \(Q=Q_p\) on the anti-invariant lattice, \(t\) is the binary dimension of the cokernel on the torsion signs, and \(b\) is the binary dimension of the first-layer cokernel.
+
+With every finite sign subgroup included,
+\[[P:QP]=[T:QT]=2^{v_2(D)+t},\qquad v_2(D)\ge b.\]
+The natural reduction
+\[\alpha:T\longrightarrow \mathcal{M},\qquad
+ \alpha(u)=\frac{u-1}{2}\pmod{2O}\]
+induces a surjection \(T/QT\to \mathcal{M}/\overline QM\). It is an isomorphism
+if and only if \(t=0\) and \(v_2(D)=b\).
+The logarithmic convention
+\[\alpha_{\log}(u)=\frac{\log u}{2}\pmod{2O}\]
+induces a map between the same quotients and has exactly the same
+isomorphism criterion.
+\end{proposition}
+
+
+\begin{proof}
+The algebra \(O\) is a product of \(r\) unramified degree-\(d\) integer
+rings, because the irreducible factors of \(\Phi_p\) modulo \(2\)
+correspond to the orbits of multiplication by \(2\) on
+\((\mathbb Z/p)^\times\).
+If \(d\) is even, \(-1\in\langle2\rangle\), so \(c\) fixes every factor
+and acts nontrivially within it. If \(d\) is odd, \(c\) exchanges the
+factors in pairs. In either case there are exactly \(e\) conjugation
+orbits, and \(s\) permutes those orbits cyclically.
+
+The logarithm converges on \(1+2O\), and it is inverse to the exponential
+on \(1+4O\) and \(4O\).
+If \(\log u=0\), then \(u^2\in1+4O\) has zero logarithm and hence
+\(u^2=1\). Conversely every component sign has logarithm zero.
+The norm-one condition says that the signs agree on each conjugation
+orbit. Thus
+\[\mathcal T:=\operatorname{Tor}(T)=(C_2)^e,
+ \qquad \mathcal T\simeq\mathbb F_2[X]/(X^e-1)\]
+as an \(s\)-module. In particular
+\[|\mathcal T/Q\mathcal T|=2^t.\]
+
+The image \(\Lambda=\log T\) is a full lattice in
+\(O^-=\{a\in O:c(a)=-a\}\): it is contained in \(2O^-\) and contains
+\(4O^-\), the latter by exponentiation.
+There is an exact sequence of \(Q\)-modules
+\[0\longrightarrow\mathcal T\longrightarrow T
+       \xrightarrow{\log}\Lambda\longrightarrow0.\]
+The elements \(\zeta_p^{g^i}\), \(0\le i<2h\), form a
+\(\mathbb Z_2\)-basis of \(O\).
+Indeed, a polynomial of degree at most \(p-1\) with zero constant
+coefficient cannot be a nonzero scalar multiple of \(\Phi_p\).
+The differences
+\(\zeta_p^{g^i}-\zeta_p^{-g^i}\), \(0\le i<h\), consequently form a
+basis of \(O^-\), with \(s\) acting by the signed cyclic shift.
+Thus
+\[O^-\simeq\mathbb Z_2[s]/(s^h+1).\]
+The determinant of \(Q\) on the commensurable lattice \(\Lambda\)
+is also \(D\); hence \(Q\) is injective there and
+\(|\Lambda/Q\Lambda|=2^{v_2(D)}\).
+The exact sequence above gives
+\[0\longrightarrow\mathcal T/Q\mathcal T
+ \longrightarrow T/QT
+ \longrightarrow\Lambda/Q\Lambda\longrightarrow0.\]
+This proves \([T:QT]=2^{v_2(D)+t}\); the torsion contribution is
+essential.
+
+The kernel of \(s-1:T\to P\) is \(T^s=\{1,-1\}\), because the
+\(s\)-fixed subring of \(O\) is \(\mathbb Z_2\).
+The operator \(Q\) is an automorphism on this kernel, since \(Q(1)\)
+is odd. Therefore \(s-1\) induces
+\[T/QT\xrightarrow{\sim}P/QP.\]
+Explicitly, if \((s-1)x=(s-1)Qy\), then
+\(x-Qy\in T^s=QT^s\), so \(x\in QT\); surjectivity follows from
+the definition of \(P\).
+
+Modulo \(2\), the signed cyclic module becomes
+\(\mathbb F_2[X]/(X^h-1)\). The nullity of multiplication by
+\(\overline Q\) on this module is \(b\).
+In the Smith form over \(\mathbb Z_2\), exactly \(b\) diagonal entries
+of \(Q\) have positive valuation. Their valuations sum to \(v_2(D)\);
+therefore \(v_2(D)\ge b\).
+
+If \(u=1+2a\in T\), its norm-one equation gives
+\(a+c(a)+2a\,c(a)=0\). Thus \(\overline a\in \mathcal{M}\), and multiplication
+of units shows that \(\alpha\) is an equivariant homomorphism.
+The elements
+\[\beta_i=\overline\zeta_p^{\,g^i}
+             +\overline\zeta_p^{-g^i},\qquad0\le i<h,\]
+form a basis of \(\mathcal{M}\), with cyclic \(s\)-action.
+For any \(\overline a\in O/2O\), choose a lift \(a\in O\), put
+\(v=1+2a\), and set \(u=v/c(v)\). Then
+\(\alpha(u)=\overline a+c(\overline a)\).
+This trace map hits every \(\beta_i\), proving that \(\alpha:T\to \mathcal{M}\)
+is onto.
+It follows that the induced map on \(Q\)-quotients is onto and
+\[|\mathcal{M}/\overline QM|=2^b.\]
+Its source has order \(2^{v_2(D)+t}\), so it is an isomorphism
+exactly when \(v_2(D)+t=b\).
+The inequality already proved and \(t\ge0\) make this equivalent to
+\(t=0\) and \(v_2(D)=b\).
+
+For completeness, the logarithmic convention does not silently lose
+the sign contribution. The logarithm series gives
+\[\alpha_{\log}(u)=\alpha(u)+\alpha(u)^2=(1+[2])\alpha(u).\]
+Write \(2=g^m\pmod p\).
+On \(\mathcal{M}\), the operator \([2]\) is \(s^m\), and
+\(\gcd(h,m)=e\): the order of \(2\) modulo signs is \(d/2\) for even
+\(d\), and \(d\) for odd \(d\).
+Consequently
+\[\gcd(X^h-1,X^m-1)=X^e-1.\]
+Multiplication by \(1+X^m\) on \(\mathcal{M}/\overline QM\) is invertible
+exactly when \(t=0\); more precisely its cokernel has dimension \(t\).
+When \(t=0\) and \(v_2(D)=b\), both this operator and the map induced
+by \(\alpha\) are isomorphisms. Conversely an isomorphism induced by
+\(\alpha_{\log}\) forces equality of source and target orders, and therefore
+the same two conditions.
+\end{proof}
+
+\begin{proposition}[Eighth two division fields]
+\label{proposition-prop-eighth-two-division-fields}
+Use the Gaussian elliptic curve \(E_4:y^2=x^3-x\) over \(K_4=\mathbb Q(i)\) and write \(\mathfrak p=(1+i)\) for its base field's prime over two.
+
+Over \(k=\mathbb Q^{\mathrm{ab}}\) one has
+\[k(E_4[8])=k(2^{1/4}),\qquad
+ k(E_4[16])=k(2^{1/8}).\]
+\end{proposition}
+
+
+\begin{proof}
+The arithmetic CM image on \(G_k\) is
+\(N_4(4)=\{w\in\mathbb Z_2[i]^\times:
+w\bar w=1,\ w\equiv1\pmod4\}\) at the prime two.
+This is the image calculated in the adelic frame comparison.
+Write \(w=a+bi\), where \(a=1+4s\) and \(b=4t\).
+The norm equation gives
+\(s+2(s^2+t^2)=0\). In particular \(s\) is even and
+\(s\equiv2t\pmod4\), so
+\begin{equation}
+ w\equiv1+8t+4ti\pmod{16}.
+\end{equation}
+Every class \(t\bmod4\) occurs: the norm-one unit
+\((1+2ti)/(1-2ti)\) has the required imaginary coefficient modulo
+sixteen. Thus the image modulo sixteen is cyclic of order four,
+generated by \(9+4i\), and its image modulo eight has order two.
+It follows that
+\([k(E_4[16]):k]=4\) and \([k(E_4[8]):k]=2\).
+The two inclusions from Lemma~\ref{lemma-lem-eighth-two-conductor}
+become inclusions of extensions of these same degrees, since
+the radical Kummer image over \(k\) is \(2\widehat{\mathbb Z}\).
+They are therefore equalities.
+\end{proof}
+
+\begin{lemma}[The exponent-three CM subextension]
+\label{lemma-lem-lr-cubic-cm-quotient}
+Write \(G=\widehat{\mathrm{GT}}\) for the full profinite Grothendieck--Teichmüller group, \(H\) for the image of the absolute Galois group of \(\mathbb Q\), and \(\lambda\) for the multiplier. Let \(D\) be the subgroup on which the multiplier is one and every rational-prime Kummer cocycle is zero. The corrected harmonic and cubic frames \(W\) and \(T\) are the signed braid representations corresponding to the CM elliptic curves \(E_4:y^2=x^3-x\) and \(E_3:y^2=x^3+1\). Their targets \(N_4(4)\) and \(N_3(4)\) are the adelic norm-one groups with the level-four dyadic condition. Write \(k=\mathbb Q^{\rm ab}\), \(K_3=\mathbb Q(\sqrt{-3})\) and \(K_4=\mathbb Q(i)\).
+
+The maximal exponent-three subextension of \(K_3^{\mathrm{ab}}/k\)
+is \(k(q^{1/3}:q\text{ rational prime})\). The order-three part
+of \(d\) is therefore zero if and only if
+\(T_g\in N_3(4)^3\) for every \(g\in D\).
+\end{lemma}
+
+
+\begin{proof}
+Let \(A=\operatorname{Gal}(K_3^{\mathrm{ab}}/K_3)\) and let \(c\)
+act by complex conjugation. The full group over \(\mathbb Q\) is
+\(A\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \langle c\rangle\), whose closed derived subgroup is
+\((c-1)A=\operatorname{Gal}(K_3^{\mathrm{ab}}/k)\).
+On the pro-three part the idempotents \((1\pm c)/2\) split \(A\),
+and \((c-1)A\) is precisely its minus part.
+Every cubic character of this subgroup thus extends to \(A\),
+with \(c\) acting by negation on the cyclic cubic quotient.
+
+Kummer theory writes the corresponding field as
+\(K_3(\alpha^{1/3})\), where the class of \(\alpha\) in
+\(K_3^\times/(K_3^\times)^3\) is fixed by conjugation: inversion
+on the Galois quotient is already accounted for by the action
+on \(\mu_3\). A fixed class comes from \(\mathbb Q\) because
+\([N_{K_3/\mathbb Q}(\alpha)]=[\alpha]^2\), and squaring again
+recovers \([\alpha]\) in this exponent-three group.
+Conversely rational cube roots give such extensions.
+Character separation proves the simultaneous field statement.
+The normalized cubic torus is an isomorphic model of the Galois
+group over \(k\); its quadratic sign correction has no effect on
+the quotient by cubes. On \(D\) the radical restriction is trivial.
+\end{proof}
+
+\begin{theorem}[Cyclotomic coinvariants of the norm-one torus]
+\label{theorem-thm-full-cyclotomic-torus-coinvariants}
+For an odd prime \(p\), \(h_p\) denotes the coefficient-two CM homology scalar of the compact curve \(t^2-t=w^p\). In the cyclotomic algebra \(O=\mathbb Z_2[\zeta_p]\), let \(T\) be the principal norm-one units, \(s\) a generator of \((\mathbb Z/p)^{\times}\), and \(P_p=(s-1)T\). The CM type factor \(Q_p\) satisfies \((s-1)\Phi^*=(c-1)Q_p\) for complex conjugation \(c\) and the reflex norm \(\Phi^*\). Here \(h=(p-1)/2\), \(d\) is the order of two modulo \(p\), \(r=(p-1)/d\) when counting primes above two, and \(R_p=\mathbb Z_2[s]/(s^h+1)\).
+
+There is a canonical isomorphism
+\begin{equation}
+ \Delta_s:\mathbf Z_2^\times/(\mathbf Z_2^\times)^2
+       \xrightarrow{\ \sim\ }T/(s-1)T,
+ \qquad
+ t\longmapsto[s(v)/v],\quad v\in U,\quad v\,c(v)=t.
+\end{equation}
+In particular
+\begin{equation}
+ T^{G_p}=\{1,-1\},\qquad
+ T/(s-1)T\simeq C_2^2,
+ \qquad [T:(s-1)T]=4.
+\end{equation}
+Define
+\(\chi_a=a\circ\Delta_s^{-1}\) and
+\(\chi_b=b\circ\Delta_s^{-1}\) on \(T\). Then
+\begin{equation}
+             (s-1)T=\ker\chi_a\cap\ker\chi_b.
+\end{equation}
+They are exactly the two invariant torus characters of the
+coefficient-two cyclic-cover construction: \(\chi_a\) defines
+\(\xi_{2,p}\), and \(\chi_b\) defines its companion
+\(\widetilde\psi_p\). Thus the companion equality
+\(\widetilde\psi_p=\rho_p^I/2\bmod2\) identifies which known
+Kummer coordinate is removed in the displayed intersection of the two character kernels.
+\end{theorem}
+
+
+\begin{proof}
+The relative norm \(U\to U^c\) is onto. For paired factors this
+is immediate. For an internal unramified quadratic extension,
+surjectivity of the unit norm follows first on residue units and
+then on successive principal-unit quotients by the surjectivity
+of the residue trace. If the target is a principal unit, the
+residue of an initial lift has norm one, and dividing by its
+Teichmuller lift gives a principal-unit lift. This proves the
+existence of \(v\) in [eq:cm-type-10].
+
+The quotient \(s(v)/v\) has relative norm one, because \(t\)
+is rational. Replacing \(v\) by another norm lift changes this
+quotient by an element of \((s-1)T\). A rational square \(t=w^2\)
+has the lift \(v=w\), so the indicated map is well defined on
+square classes and is a homomorphism.
+
+We spell out the Hilbert 90 step for the full product algebra.
+The algebra \(E=F\otimes\mathbf Q_2\), with its \(G_p\)-action,
+is a cyclic Galois algebra over \(\mathbf Q_2\). Its factors are
+permuted transitively by \(s\); the stabilizer of a factor is the
+decomposition group \(\langle\sigma_2\rangle\). Cyclic Hilbert
+90 for this algebra follows directly by solving the equations
+successively around the cycle of factors and then applying
+ordinary Hilbert 90 to the resulting equation in one field
+factor. The consistency condition is precisely the full norm
+equal to one. This argument does not require \(E\) to be a field.
+
+For \(z\in T\), the full norm to \(\mathbf Q_2\) is one,
+since \(N_{G_p}=(1+s+\cdots+s^{h-1})(1+c)\). Thus
+\(z=s(v)/v\) for \(v\in E^\times\). Since \(z\) is a unit,
+the valuation vector of \(v\) is \(G_p\)-fixed. Transitivity
+and unramifiedness make all valuations equal integers; dividing
+by one rational power of two makes \(v\) a unit in every factor.
+Since \(z\equiv1\pmod{2A}\), its residue satisfies \(s(v)=v\).
+The invariant subalgebra of \(A/2A\) is \(\mathbf F_2\):
+invariants in one factor are the Frobenius-fixed elements, and
+the other factors are determined by transitivity. Its only
+nonzero unit is one. Consequently \(v\in U\).
+
+Now \(s(v\,c(v))=v\,c(v)\), so its relative norm is in
+\(U^{G_p}=\mathbf Z_2^\times\). This proves surjectivity of
+[eq:cm-type-10]. If \(s(v)/v=s(z)/z\) for some \(z\in T\), then
+\(v/z\) is a rational unit, and \(v\,c(v)\) is its square.
+This proves injectivity. All the groups are compact and the
+images of the continuous maps are closed, so the isomorphism
+is continuous. The fixed subgroup assertion follows from
+\(U^{G_p}=\mathbf Z_2^\times\): relative norm one means \(t^2=1\).
+This proves [eq:cm-type-11] and [eq:cm-type-12].
+
+We compare the characters with their local-factor definitions.
+Let \(d=\operatorname{ord}_p(2)\). If \(d=2e\) is even,
+there are \(r=n/d\) self-dual factors, each an unramified
+extension \(L/\mathbf Q_2\) of degree \(2e\), and
+\(c\) acts there as \(\sigma^e\), with \(\sigma\) Frobenius.
+The local norm-one coinvariant map is
+\[\Delta_{\sigma}(t)=[\sigma(v)/v],\qquad v\sigma^e(v)=t.\]
+The established local characters are the sums, over the \(r\)
+factors, of \(a\circ\Delta_{\sigma}^{-1}\) and
+\(b\circ\Delta_{\sigma}^{-1}\). Choose factor representatives
+\(1,s,\ldots,s^{r-1}\). The last passage around them is
+\(\sigma^k\), where \(s^r=\sigma_2^k\) and
+\(\gcd(k,d)=1\); in particular \(k\) is odd. Choose the same
+norm lift of \(t\) in these coordinates. All quotients cancel
+except the last, \(\sigma^k(v)/v\). Its local coinvariant is
+\(\Delta_{\sigma}(t)^k=\Delta_{\sigma}(t)\). Thus the two
+sums take the values \(a(t),b(t)\) on [eq:cm-type-10].
+
+If \(d\) is odd, the factors occur in \(r=n/(2d)\) reciprocal
+pairs. Write their norm-one coordinates as \((z_i,z_i^{-1})\)
+with \(z_i\) in an unramified extension of degree \(d\).
+The established characters are
+\[\sum_i a(N_{L/\mathbf Q_2}z_i),\qquad
+        \sum_i b(N_{L/\mathbf Q_2}z_i).\]
+Choose the norm lift \((1,t)\) on every pair. A primitive
+generator cycles the pairs, and the last passage exchanges
+the reciprocal factors, possibly with a Frobenius twist.
+Its quotient has a single torus coordinate \(t\) or \(t^{-1}\).
+The norm is \(t^{\pm d}\); since \(d\) is odd, its two
+characters are again \(a(t),b(t)\). This proves the claimed
+identification in both cases.
+\end{proof}
+
+\begin{lemma}[An explicit special fiber]
+\label{lemma-lem-163-mobius-period-fiber}
+Use the real circular units of \(\mathbb Q(\zeta_{163})\), \(s(\zeta)=\zeta^2\), and the periods \(\theta_i=\sum_{a\in 2^i\langle8\rangle}\zeta^a\). Write \(v_i=s^i(5+\theta_1)\) and \(U_i=\prod_{j=0}^{26}(\zeta^{2^{i+3j}}+\zeta^{-2^{i+3j}})\).
+
+The three units satisfy
+\[v_iv_{i+1}=v_i-1,\qquad
+ v_{i+1}=1-v_i^{-1}\quad(i\bmod3),\]
+and are the roots of
+\[X^3-14X^2+11X+1.\]
+In particular they lie in the fiber above \(14\) of the
+degree-three quotient map
+\[J(v)=\frac{v^3-3v+1}{v^2-v}\]
+for the order-three transformation \(v\mapsto1-v^{-1}\).
+The discriminant of the polynomial is \(163^2\).
+\end{lemma}
+
+
+\begin{proof}
+Apply \(s\) to [eq:163-period-table] to get
+\[\theta_1\theta_2=17\theta_1+16\theta_2+21\theta_0.\]
+Using \(\theta_0+\theta_1+\theta_2=-1\), one obtains
+\[(5+\theta_1)(5+\theta_2)
+ =25+22\theta_1+21\theta_2+21\theta_0
+ =4+\theta_1=v_0-1.\]
+Its two conjugates give the other equalities. Division is allowed
+because all three \(v_i\) are units. Their sum is \(14\).
+Summing the pair products gives \(11\), and multiplying the
+Mobius relations, or using \(U_0U_1U_2=-1\), gives their product
+\(-1\). More directly the first two Mobius relations give
+\(v_2=-1/(v_0-1)\), so \(v_0v_1v_2=-1\).
+These elementary symmetric functions give the cubic polynomial.
+
+The transformation \(\varphi(v)=1-v^{-1}\) has order three, and
+\[v+\varphi(v)+\varphi^2(v)
+   =v+\frac{v-1}{v}-\frac1{v-1}
+   =\frac{v^3-3v+1}{v^2-v}.\]
+Thus \(J\) is invariant under \(\varphi\), has degree three,
+and is its quotient map. Setting \(J(v)=14\) gives exactly
+the cubic above. The elementary cubic discriminant formula gives
+\(26569=163^2\).
+\end{proof}
+
+\begin{lemma}[The elementary quadratic CM subextension]
+\label{lemma-lem-lr-quartic-cm-quotient}
+Write \(k=\mathbb Q^{\rm ab}\), \(K_3=\mathbb Q(\sqrt{-3})\) and \(K_4=\mathbb Q(i)\).
+
+The maximal elementary-two subextension of
+\(K_4^{\mathrm{ab}}/k\) is
+\[k(q^{1/4}:q\text{ rational prime}).\]
+\end{lemma}
+
+
+\begin{proof}
+Use CM reciprocity in the primary-unit realization
+\[\operatorname{Gal}(K_4^{\mathrm{ab}}/K_4)
+ \simeq\{u\in\widehat O_4^\times:
+                    u_2\equiv1\pmod{(1+i)^3}\},\]
+whose commutator image is \(N_4(4)\).
+The local two-component is isomorphic by logarithm to
+\(4i\mathbb Z_2\) and has one quadratic character.
+Each odd component has one quadratic character, since its
+residue norm-one group is cyclic of order
+\(q-\chi_{-4}(q)\) and its principal kernel is pro-\(q\).
+
+The character of \(2^{1/4}\) is supported only at two and is
+nontrivial over \(k\), so it spans the first character space.
+For odd \(q\), \(K_4(q^{1/4})/K_4\) has conductor supported at
+two and \(q\), and its tame character at \(q\) has order four.
+On norm-one units it restricts to the unique nontrivial
+quadratic character: writing such a unit as \(u/\bar u\),
+complex conjugation inverts the Kummer character, so its value
+is the square of the order-four tame character of \(u\).
+The local ratio map is surjective.
+Thus the restriction is the tame \(q\)-character plus a possible
+two-component character. Conductor support and the primary-unit
+form of reciprocity exclude every other local component.
+These characters, together with the character of \(2^{1/4}\),
+span the continuous quadratic character space of the product.
+Character separation proves the result. The spanning argument
+uses local support, not a comparison of infinite dimensions.
+\end{proof}
+
+\begin{lemma}[The cubic CM eight-division field]
+\label{lemma-lem-lr-cubic-eight-field}
+Write \(G=\widehat{\mathrm{GT}}\) for the full profinite Grothendieck--Teichmüller group, \(H\) for the image of the absolute Galois group of \(\mathbb Q\), and \(\lambda\) for the multiplier. Write \(k=\mathbb Q^{\rm ab}\), \(K_3=\mathbb Q(\sqrt{-3})\) and \(K_4=\mathbb Q(i)\). Put \(E_3:y^2=x^3+1\), \(\alpha=3^{1/4}\) and \(v=(2+\sqrt3)^{1/4}\). The group \(H^{\rm cyc}\) is \(G_k\).
+
+One has \(k(E_3[8])=k(\alpha,v)\).
+The scalar automorphism \([-1]\) of this division field fixes \(v\).
+On \(H^{\mathrm{cyc}}\), if
+\[T_{\sigma,2}\equiv(1+4\tau(\sigma))I\pmod8,
+ \qquad \tau(\sigma)\in\mathbb F_2,\]
+then \(\sigma(v)/v=(-1)^{\tau(\sigma)}\).
+\end{lemma}
+
+
+\begin{proof}
+Write \(e_j=-\omega^j\), for \(j=0,1,2\).
+The abscissae of the non-two-torsion points in \(E_3[4]\) are
+\(\omega^j(-1+\sqrt3)\) and \(\omega^j(-1-\sqrt3)\).
+The established four-division calculation is
+\(k(E_3[4])=k(\alpha)\).
+To halve \(P=(x_P,y_P)\) one adjoins square roots of \(x_P-e_j\)
+with product of the prescribed sign \(-y_P\).
+Conversely these square roots belong to the field of a half
+\(Q=(x_Q,y_Q)\), because duplication gives
+\[x_P-e_j=
+ \left(\frac{(x_Q-e_j)^2-(e_j-e_{j+1})(e_j-e_{j+2})}
+ {2y_Q}\right)^2.\]
+Indices are modulo three. This supplies both directions of
+the square-root criterion inside the full division field.
+
+For \(x_P=-1+\sqrt3\), set \(A=\sqrt3-1+\omega\).
+Since \(v^{-2}=\sqrt{2-\sqrt3}\), direct multiplication gives
+\[A=\zeta_{24}^{\,5}\sqrt3\,v^{-2},\qquad
+ \sqrt A=\zeta_{48}^{\,5}\alpha/v
+ \quad\text{up to sign}.\]
+Hence \(v\in k(E_3[8])\).
+Conversely every square root needed to halve the displayed
+four-torsion abscissae is a root of unity times
+\(\alpha\), \(\alpha/v\), or \(\alpha v\).
+For the minus choice the relevant identity is
+\[-\sqrt3-1+\omega=\zeta_{24}^{\,11}\sqrt3\,v^2.\]
+Conjugating and multiplying by roots of unity gives all cases.
+Thus the halving formulas place all of \(E_3[8]\) in \(k(\alpha,v)\).
+
+The two quadratic extensions \(k(\alpha)\) and \(k(v)\) are
+nontrivial and distinct. The positive numbers \(\alpha,v,v/\alpha\)
+each have a nonreal conjugate, whereas any real element of
+\(k\) generates a totally real abelian field.
+For \(v/\alpha\), the automorphism of
+\(\mathbb Q(i,\sqrt2,\sqrt3)\) fixing \(\sqrt3\) and changing
+the sign of \(\sqrt2\) negates \((v/\alpha)^2\).
+The same criterion, or the defining polynomials, handles
+\(\alpha\) and \(v\). Hence \([k(\alpha,v):k]=4\).
+
+Under \([-1]\), the four-torsion ordinate changes sign,
+so \(\alpha\) changes sign. The recovered square root in
+the duplication formula also changes sign when \(Q\) is
+replaced by \(-Q\). Their quotient \(v\) is therefore fixed.
+The unnormalized cubic norm-one image modulo eight,
+one modulo two, consists of the scalar units \(1,3,5,7\).
+The scalar \(-1=7\) fixes \(v\), and the other nontrivial
+automorphism fixing \(E_3[4]\), the scalar \(5\), changes its sign.
+The normalization from the Tate representation to \(T\)
+multiplies by a scalar sign, which fixes \(v\).
+Its image modulo eight is \(\{I,5I\}\), proving the assertion.
+\end{proof}
+
+\begin{proposition}[CM commutator torus torsion]
+\label{proposition-prop-cm-commutator-torus-torsion}
+For an odd prime \(p\), \(h_p\) denotes the coefficient-two CM homology scalar of the compact curve \(t^2-t=w^p\). In the cyclotomic algebra \(O=\mathbb Z_2[\zeta_p]\), let \(T\) be the principal norm-one units, \(s\) a generator of \((\mathbb Z/p)^{\times}\), and \(P_p=(s-1)T\). The CM type factor \(Q_p\) satisfies \((s-1)\Phi^*=(c-1)Q_p\) for complex conjugation \(c\) and the reflex norm \(\Phi^*\). Here \(h=(p-1)/2\), \(d\) is the order of two modulo \(p\), \(r=(p-1)/d\) when counting primes above two, and \(R_p=\mathbb Z_2[s]/(s^h+1)\).
+
+With the notation of Theorem
+152.211, let \(P=(s-1)T\)
+and let \(r\) be the number of orbits of complex conjugation on
+the primes above two. Then
+\[P_{\mathrm{tors}}=(s-1)T_{\mathrm{tors}}
+       \simeq C_2^{r-1}.\]
+In particular, as compact abelian groups, noncanonically,
+\[T\simeq\mathbf Z_2^h\times C_2^r,
+       \qquad P\simeq\mathbf Z_2^h\times C_2^{r-1}.\]
+For example, \(p=17\) has \(r=2\), so \(P\) has one
+nontrivial element of order two, even though the unit criterion
+holds.
+\end{proposition}
+
+
+\begin{proof}
+Under [eq:cm-type-13], the image \((s-1)T_{\mathrm{tors}}\) is the
+even-parity sign subgroup and has dimension \(r-1\) over
+\(\mathbf F_2\). We show that the restriction of
+\((\chi_a,\chi_b)\) to \(T_{\mathrm{tors}}\) has kernel
+exactly this subgroup. This will prove equality with
+\(P\cap T_{\mathrm{tors}}\), which is the torsion subgroup
+of \(P\).
+
+If \(d=\operatorname{ord}_p(2)\) is odd, a sign in one paired
+factor has odd-degree norm \(-1\). Its character values are
+\(a(-1)=0\) and \(b(-1)=1\). Thus the restriction is
+\((0,\sum_i\epsilon_i)\) on the sign vector
+\((\epsilon_1,\ldots,\epsilon_r)\).
+
+If \(d=2e\) is even, let \(\sigma\) be Frobenius in one
+unramified factor. Its unramified quadratic subfield contains
+\(\delta=1+2\omega\), with \(\omega^2+\omega+1=0\).
+Then \(\delta^2=-3\), \(\sigma(\delta)=-\delta\), and
+\[\delta\,\sigma^e(\delta)=
+ \begin{cases}3,&e\text{ odd},\\-3,&e\text{ even}.
+ \end{cases}\]
+Hence the local coinvariant of \(-1\) corresponds to the
+square class of \(3\) or \(-3\), respectively. Its two
+character values are \((1,e\bmod2)\). On all factors the
+restriction is therefore
+\((\sum_i\epsilon_i,e\sum_i\epsilon_i)\). In both cases
+its kernel is the even-parity sign subgroup, as required.
+
+Finally, a finitely generated compact \(\mathbf Z_2\)-module
+splits as its finite torsion subgroup and a free module.
+Both \(T\) and its open subgroup \(P\) have rank \(h\),
+which gives the two displayed decompositions.
+\end{proof}
+
+\section{Grothendieck's generic Frobenius ranks on mixed abelian surfaces}
+\label{section-grothendieck-s-generic-frobenius-ranks-o-8}
+
+\noindent
+Results library, Chapter 287. This chapter determines exact and eventual stable Frobenius ranks for ample curves on abelian surfaces of 2-rank one. Results 287.1–287.7 give sharp ranges, integral polarization roots, a specialization bound and an obstruction to the existence of an ordinary-index-zero ample class; 287.20–287.36 describe the remaining determinant-direction problem without claiming its uniform solution. The integral block arguments use the Dieudonné theory cited as Oda (1969), while the supplied proofs cite abelian-variety, genus-two monodromy and Artin–Schreier results without a complete bibliography in the package. It develops the mixed-surface part of chapter 268 and the principal-cubic constructions associated with chapters 282–286, with this specific-paper chapter retained as the canonical location for repeated statements. Its Stacks context is Crystalline Cohomology, Cohomology of Schemes, More on Groupoid Schemes and Algebraic Curves; the explicit mixed-surface ranks and variation criteria are additional results.
+
+\begin{lemma}[Square-coordinate criterion for period graphs]
+\label{lemma-lem-graph-squares}
+Let \(k\) be perfect of characteristic two, let \(K/k\) be finitely
+generated, and put \(K_0=K^2\). For a trace-zero matrix
+\(\mathsf T\in M_2(K)\), define
+\[Z_{\mathsf T}=\{x\in K_0^2:\mathsf T x\in K_0^2\},\qquad
+ \Gamma_{\mathsf T}=\{(x,\mathsf T x):x\in K^2\}.\]
+The following are equivalent: every \(k\)-derivation \(\delta:K\to K\)
+has \(\det(\delta\mathsf T)=0\); \(Z_{\mathsf T}\ne0\); and
+\(\Gamma_{\mathsf T}\cap K_0^4\ne0\).
+If \(d\mathsf T=0\), then \(\dim_{K_0}Z_{\mathsf T}=2\).
+If \(d\mathsf T\ne0\) and these conditions hold, then
+\(\dim_{K_0}Z_{\mathsf T}=1\) and
+\[\mathsf T=\mathsf T_0+zN,
+ \quad \mathsf T_0,N\in M_2(K_0),\quad z\in K\setminus K_0,
+ \quad N\ne0,\quad N^2=0,
+ \qquad Z_{\mathsf T}=\ker_{K_0}N.\]
+Both constant matrices in this expression have trace zero.
+\end{lemma}
+
+
+\begin{proof}
+A finite \(p\)-basis gives a basis of \(K\) over \(K_0\) consisting of
+its squarefree monomials, and its differentials form a basis of
+\(\Omega^1_{K/k}\); see Lemma \ref{more-algebra-lemma-p-basis}.
+The corresponding partial derivations show that their common kernel
+is exactly \(K_0\), also the assertion of
+Lemma \ref{algebra-lemma-derivative-zero-pth-power}.
+If \(db\ne0\) and \(da=u\,db\), extend \(b\) to a \(p\)-basis. All partial
+derivatives of \(a\) in its other basis directions vanish. Its unique
+squarefree expansion therefore has the form
+\(a=A+Bb\) with \(A,B\in K_0\), and differentiation gives \(u=B\).
+In particular this coefficient belongs to \(K_0\); perfection of
+the function field \(K\) is not assumed.
+
+Write \(\mathsf T=\left(\begin{smallmatrix}a&b\\ c&a\end{smallmatrix}\right)\).
+Suppose every derivative is singular and \(d\mathsf T\ne0\).
+At least one of \(db,dc\) is nonzero: otherwise the determinant
+identity \((\delta a)^2+(\delta b)(\delta c)=0\) forces \(da=0\).
+Interchange the two coordinate axes if needed so that \(db\ne0\),
+and choose \(\delta_0\) with \(\delta_0b=1\). For every derivation
+in the kernel of \(db\), singularity forces \(\delta a=0\).
+Hence \(da=B\,db\), and the preceding argument gives
+\(B\in K_0\) and \(a=A+Bb\) with \(A\in K_0\).
+Singularity at \(\delta_0\) gives \(\delta_0c=B^2\).
+Applying it to \(\delta_0+\delta\), for \(\delta b=0\), then gives
+\(\delta c=0\). Thus \(dc=B^2db\) and \(c=C+B^2b\) with \(C\in K_0\).
+Consequently
+\[\mathsf T=
+ \begin{pmatrix}A&0\\ C&A\end{pmatrix}
+ +b\begin{pmatrix}B&1\\ B^2&B\end{pmatrix}.                 \qquad(\text{G1})\]
+The second matrix \(N\) is nonzero, has square zero, and kills
+\(x=(1,B)^t\). Formula (G1) gives
+\(\mathsf T x=(A,C+AB)^t\in K_0^2\), proving that
+\(Z_{\mathsf T}\ne0\) and the claimed normal form.
+
+Conversely, if \(0\ne x\in K_0^2\) and \(\mathsf T x=y\in K_0^2\),
+every derivation kills \(x,y\), so \((\delta\mathsf T)x=0\).
+Every derivative is singular. The graph equivalence is immediate.
+If \(d\mathsf T=0\), all entries lie in \(K_0\), so
+\(Z_{\mathsf T}=K_0^2\). Otherwise in the displayed normal form,
+for \(x\in K_0^2\) the condition \(zNx\in K_0^2\) forces \(Nx=0\):
+any nonzero coordinate of \(Nx\) would imply \(z\in K_0\).
+Thus \(Z_{\mathsf T}=\ker_{K_0}N\), a one-dimensional space.
+The case of transcendence degree zero is included in the first case.
+\end{proof}
+
+\section{Ordinary surface monodromy, isogenies, and natural blocks in Grothendieck's hypersurface programme}
+\label{section-ordinary-surface-monodromy-isogenies-and-9}
+
+\begin{lemma}[A derivation and a normalized tensor]
+\label{lemma-lem-restricted-derivation-tensor}
+\emph{In its source, before it:} The determinant calculation in this section applies to every ordinary abelian surface.
+
+In the setup of Lemma~[lem:symmetric-determinant], let \(K/k\)
+be any field extension, let \(\delta:K\to K\) be a \(k\)-derivation,
+and let \(s\in K^b\). If \(\beta(s,\delta s)=0\), then \(\delta s=0\).
+The extension field \(K\) need not be perfect.
+\end{lemma}
+
+
+\begin{proof}
+Suppose \(v_0=\delta s\ne0\). In characteristic two the square of a
+derivation is a derivation, since the two middle terms in the
+twice-applied product rule cancel. Thus, for every \(i\geq0\),
+\[\delta_i=\delta^{2^i},\qquad v_i=\delta_i s\]
+are defined, \(\delta_i\) is a \(k\)-derivation, and
+\(\delta_i^2=\delta_{i+1}\). The coefficients of \(\beta\) are constants
+for these derivations. Differentiating \(\beta(s,v_0)=0\) gives
+\[M(s)v_1=v_0^{[2]}.\]
+If \(M(s)v_i=v_{i-1}^{[2]}\) for \(i\geq1\), apply \(\delta_i\).
+It annihilates the right side, whereas the left side becomes
+\(\beta(v_i,v_i)+\beta(s,v_{i+1})\). Therefore
+\begin{equation}
+ M(s)v_0=0,\qquad M(s)v_{i+1}=v_i^{[2]}\quad(i\geq0).
+\end{equation}
+
+These identities force \(v_0,v_1,\ldots\) to be linearly independent
+over \(K\). Indeed, if \(v_0,\ldots,v_{m-1}\) are independent, applying
+\(M(s)\) to a relation \(\sum_{i=0}^m a_i v_i=0\) gives
+\(\sum_{i=1}^m a_i v_{i-1}^{[2]}=0\). Coordinatewise squaring
+preserves independence over any field: a nonzero maximal minor
+becomes its nonzero square. Hence \(a_1=\cdots=a_m=0\), and then
+\(a_0=0\) because \(v_0\ne0\). Starting with \(v_0\) proves the claim.
+It gives \(b+1\) independent vectors in \(K^b\), a contradiction.
+\end{proof}
+
+\section{Étale cohomological dimension on arithmetic and strictly local schemes}
+\label{section-tale-cohomological-dimension-on-arithmet-10}
+
+\noindent
+Results library, Chapter 327. This chapter compares étale cohomological dimension with generic-field dimension on arithmetic curves, arbitrary Noetherian models, and schemes over strictly local bases. The main structural results are the simultaneous Milnor-residue criterion in 327.17, normalization invariance of eventual equality in 327.33, and the model theorems in 327.23 and 327.28. Result 327.36 constructs an excellent Dedekind domain with generic two-cohomological dimension one but dimension two on every nonempty affine open. The arguments use SGA 4, Milne’s arithmetic duality (2006), Gabber–Orgogozo (2008), the Gabber affine theorems in Illusie–Laszlo–Orgogozo (2014), and Bhatt–Mathew’s completion comparison (2020). The cyclotomic results 327.18, 327.29 and 327.41 express an Iwasawa mu condition rather than assuming it proved. This material is developed further in chapter 373, whose arithmetic theorem combines 327.1 and 327.36, and belongs with the Stacks chapters Étale Cohomology, Commutative Algebra, Fields, Limits of Schemes, and More on Algebra. Several source-only definitions and numbered dependencies are missing from the package and remain explicit extraction faults.
+
+\begin{proposition}[A Noetherian arithmetic Galois tower is virtually procyclic]
+\label{proposition-a-a2-galois-tower-procyclic}
+Let \(F\) be a number field, let \(S\) be a finite set of finite primes
+of \(F\), and let \(K/F\) be an algebraic Galois extension. Let \(R\) be
+the integral closure of \(\mathcal O_F[S^{-1}]\) in \(K\). If \(R\) is
+noetherian, then \(\operatorname{Gal}(K/F)\) has an open procyclic
+subgroup. In particular, if \(K/F\) is an infinite pro-\(p\) extension,
+there is a finite intermediate field \(F'/F\) such that \(K/F'\) is a
+\(\mathbf Z_p\)-extension.
+\end{proposition}
+
+
+\begin{proof}
+Write \(A=\mathcal O_F[S^{-1}]\). The ring \(R\) is a normal domain,
+integral over the Dedekind domain \(A\), with fraction field \(K\).
+Its nonzero prime ideals are maximal. Thus, under the stated
+noetherianity hypothesis, \(R\) is Dedekind.
+
+Fix a nonzero prime \(\mathfrak q\) of \(A\). Choose
+\(0\ne a\in\mathfrak q\). Every prime of \(R\) over \(\mathfrak q\)
+contains \(a\), so the factorization of \(aR\) in the Dedekind domain
+\(R\) shows that there are only finitely many such primes. Choose
+one, \(Q\), and let \(D\subseteq G=\operatorname{Gal}(K/F)\) be its
+decomposition subgroup. The Galois action on the primes over
+\(\mathfrak q\) is transitive, by the finite-extension statement
+and compactness. Consequently \(D\) is open in \(G\).
+
+We also record explicitly the ramification consequence of
+noetherianity. The local ring \(R_Q\) is a discrete valuation ring;
+normalize its valuation \(v_Q\) to have value group \(\mathbf Z\).
+If \(\pi\in F\) is a uniformizer at \(\mathfrak q\), put
+\(e_\infty=v_Q(\pi)>0\). For a finite intermediate field
+\(F\subseteq E\subseteq K\) and the induced prime \(Q_E\), the
+restriction of \(v_Q\) to \(E^\times\) is a positive integral
+multiple of the normalized valuation at \(Q_E\). It follows that
+\[e(Q_E/\mathfrak q)\mid e_\infty.\]
+In particular, all finite-level ramification indices along \(Q\)
+are bounded by the same integer.
+
+For finite Galois intermediate fields, the inertia group has
+order equal to that ramification index, and the quotient of the
+decomposition group by inertia is the Galois group of the finite
+residue-field extension. We use the local decomposition and
+inertia statements in [C\_MilneANT2020, Theorem~7.58 and
+Propositions~8.10--8.11, pp.~131, 139--140].
+Passing to inverse limits therefore gives an exact sequence
+\[1\longrightarrow I\longrightarrow D\longrightarrow
+  \operatorname{Gal}(\kappa(Q)/\kappa(\mathfrak q))
+  \longrightarrow1,\]
+where \(I\) is finite: all its finite quotient orders are bounded
+by \(e_\infty\). The group on the right is procyclic because
+\(\kappa(\mathfrak q)\) is finite.
+
+Choose a topological generator \(\overline\sigma\) of \(D/I\) and
+a lift \(\sigma\in D\). The closed subgroup
+\(H=\overline{\langle\sigma\rangle}\) is procyclic. Its image
+in \(D/I\) is compact and contains the dense cyclic subgroup
+generated by \(\overline\sigma\), so that image is all of \(D/I\).
+Hence \(D=HI\) and \([D:H]\le |I|\). A closed finite-index
+subgroup of a profinite group is open, so \(H\) is open in \(G\).
+If \(G\) is infinite pro-\(p\), then \(H\) is an infinite procyclic
+pro-\(p\) group, hence isomorphic to \(\mathbf Z_p\). Its fixed
+field is the required finite extension \(F'\).
+\end{proof}
+
+\begin{lemma}[PAC fields have no discrete valuation or Noetherian positive-dimensional model]
+\label{lemma-a-a2-pac-exclusion}
+A field is pseudo-algebraically closed if every geometrically integral variety over it has a rational point. A pseudo-algebraically closed field admits no nontrivial discrete
+valuation. Consequently it cannot be the fraction field of a
+positive-dimensional noetherian domain.
+\end{lemma}
+
+
+\begin{proof}
+Suppose \(v:K^\times\to\mathbf Z\) is a surjective discrete valuation, and
+choose \(t\in K\) with \(v(t)=1\). Choose a prime \(q\) different from
+\(\operatorname{char}K\), and an integer \(m\geq2\) also prime to that
+characteristic. The affine curve
+\[C:\quad y^q=t(1+t^q x^{mq})\]
+is geometrically integral. Indeed \(1+t^q x^{mq}\) has simple nonzero
+roots over \(\overline K\). At any one of them the displayed monic
+polynomial in \(y\) is Eisenstein, hence irreducible over
+\(\overline K(x)\) and, by Gauss's lemma, over \(\overline K[x,y]\).
+
+It has no \(K\)-point. If \(v(x)\geq0\), the valuation of its right-hand
+side is one. If \(v(x)<0\), it is
+\(1+q+mqv(x)\), again congruent to one modulo \(q\). Neither is the
+valuation of a nonzero \(q\)th power. The case \(x=0\) belongs to the
+first alternative, and the right-hand side is never zero for a
+valued \(K\)-point. This contradicts the defining rational-point
+property of a pseudo-algebraically closed field.
+
+If a noetherian domain \(R\) of positive dimension had fraction field
+\(K\), a height-one localization and then a localization of its
+normalization would give a discrete valuation ring with fraction
+field \(K\). The normalization step uses the one-dimensional theorem
+already opened at Lemma \ref{algebra-lemma-integral-closure-Dedekind}; it
+does not require finite normalization or excellence. This proves
+the final assertion. The exclusion is classical; we include the
+elementary curve argument to verify the failed construction route
+without relying on an unopened textbook locator.
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing, part 1}
+\label{section-cohomological-dimension-picard-group-sch-11}
+
+\begin{lemma}[A primitive residue element in transcendence degree one]
+\label{lemma-d-one-variable-residue-primitive}
+\emph{In its source, before it:} The coefficient field in this subsection is denoted by \(\kappa\).
+
+Let \(k\) be perfect, let \(\kappa/k\) be a finitely generated field
+extension of transcendence degree one, and let \(\lambda/\kappa\)
+be finite. Then \(\lambda=\kappa(\overline u)\) for some
+\(\overline u\in\lambda\), even when \(\lambda/\kappa\) is inseparable.
+\end{lemma}
+
+
+\noindent
+This is a special case of Lemma \ref{fields-lemma-primitive-element}.
+
+\begin{proof}
+Only characteristic \(p>0\) requires discussion. Write \(\lambda_s\)
+for the maximal separable subextension and
+\([\lambda:\lambda_s]=q=p^a\). All the fields in question have
+\(p\)-rank one. A purely inseparable extension of degree \(q\) is
+contained in \(\lambda_s^{1/q}\), and the latter also has degree
+\(q\). Thus \(\lambda=\lambda_s^{1/q}\).
+Choose a primitive element \(v_0\) of the separable extension
+\(\lambda_s/\kappa\) and \(z\in\kappa\setminus\kappa^p\).
+Separability gives \(dz\ne0\) in \(\Omega_{\lambda_s/k}\).
+At least one of \(v_0\) and \(v_0+z\) has nonzero differential.
+Call it \(v\). Translation by \(z\in\kappa\) preserves primitivity,
+and \(dv\ne0\) says \(v\notin\lambda_s^p\).
+If \(a>0\), the element \(\overline u=v^{1/q}\) generates an extension
+of degree \(q\) over \(\lambda_s\), and \(\kappa(\overline u)\) contains
+\(\lambda_s=\kappa(v)\). It is therefore \(\lambda\).
+For \(a=0\) use \(v\) itself.
+\end{proof}
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing, part 2}
+\label{section-cohomological-dimension-picard-group-sch-12}
+
+\begin{lemma}[A uniform bound for residual inseparability]
+\label{lemma-d-residual-inseparability-bound}
+Let \(M/F\) be a finitely generated extension of fields of
+characteristic \(p>0\). There is a finite purely inseparable
+extension \(F_0/F\), depending only on \(M/F\), with the following
+property: for every finite extension \(L/F\) in a common
+overfield for which \(LM/M\) is separable, we have
+\[[L:F]_{\mathrm{insep}}\mid [F_0:F].\]
+We may choose any \(F_0\) for which \(MF_0/F_0\) is separable.
+In characteristic zero the corresponding bound is one.
+\end{lemma}
+
+
+\begin{proof}
+Choose an integral algebraic \(F\)-scheme with function field
+\(M\). Lemma 33.27.4, tag 0BXT, supplies a finite purely
+inseparable \(F_0/F\) for which its normalization after base
+change is geometrically normal
+[C\_StacksLogFibration]. Its function field \(MF_0\)
+is therefore separable over \(F_0\).
+
+Put \(M_0=MF_0\) and \(L_0=LF_0\). Since \(LM/M\) is separable,
+its base change \(L_0M_0/M_0\) is separable. A separable
+extension \(M_0/F_0\) cannot make an inseparable finite
+algebraic extension separable. To verify this assertion,
+let \(L_0^{\mathrm{sep}}\) be the maximal separable
+subextension of \(L_0/F_0\). Then
+\(L_0M_0/L_0^{\mathrm{sep}}M_0\) is both purely inseparable
+and separable, so is trivial. Thus
+\(L_0\subset L_0^{\mathrm{sep}}M_0\). The latter is separable
+over \(L_0^{\mathrm{sep}}\), so its purely inseparable finite
+subextension \(L_0/L_0^{\mathrm{sep}}\) is trivial.
+Consequently \(LF_0/F_0\) is separable.
+
+Now let \(L^{\mathrm{sep}}\) be the maximal separable
+subextension of \(L/F\). The extension
+\(LF_0/L^{\mathrm{sep}}F_0\) is purely inseparable and,
+by the preceding paragraph, separable, so it too is
+trivial. Hence \(L\subset L^{\mathrm{sep}}F_0\) and
+\[[L:F]_{\mathrm{insep}}
+  =[L:L^{\mathrm{sep}}]
+  \leq [L^{\mathrm{sep}}F_0:L^{\mathrm{sep}}]
+  \leq [F_0:F].\]
+Both sides of the asserted divisibility are powers of
+\(p\), so this inequality proves it.
+\end{proof}
+
+\bibliography{fields-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

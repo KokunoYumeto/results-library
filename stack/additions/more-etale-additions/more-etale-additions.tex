@@ -1,0 +1,189 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to More \'Etale Cohomology}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{more-etale-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 2 of them, from 1 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{cohomological dimension, Picard group schemes, fundamental groups, Kodaira vanishing}
+\label{section-cohomological-dimension-picard-group-sch-1}
+
+\begin{proposition}[The boundary vanishing-cycle criterion]
+\label{proposition-d-boundary-criterion}
+\emph{In its source, before it:} It does not assume that direct image commutes with a change of base; that distinction is necessary in the wild case.
+
+Let \(f:X\to S\) be proper and smooth. Assume that every quasi-compact
+open of \(S\) has finitely many irreducible components. Let \(Y\) be a
+relative normal-crossings divisor, let \(j:V=X\setminus Y
+\hookrightarrow X\), and put \(h=fj\). Let \(G\) be a locally constant
+constructible sheaf of finite abelian groups annihilated by an integer
+invertible on \(S\). Put \(K=Rj_*G\).
+
+For each geometric point \(\bar s\) of \(S\) and each geometric point
+\(\bar t\) of \(S_{(\bar s)}\), pull \(K\) back to \(X_{S_{(\bar s)}}\),
+and define
+\[B_{\bar s\leftarrow\bar t}(G)=
+ \operatorname{Cone}\bigl(K|_{X_{\bar s}}\longrightarrow
+       i_{\bar s}^{*}Rj_{\bar t*}(K|_{X_{\bar t}})\bigr).\]
+Here \(j_{\bar t}:X_{\bar t}\to X_{S_{(\bar s)}}\) and
+\(i_{\bar s}:X_{\bar s}\to X_{S_{(\bar s)}}\) are the natural maps;
+the arrow is the specialization arrow. This boundary complex is
+supported on \(Y_{\bar s}\). Then all \(R^i h_*G\) are locally constant
+if and only if
+\begin{equation}
+ R\Gamma\bigl(Y_{\bar s}, B_{\bar s\leftarrow\bar t}(G)|_{Y_{\bar s}}\bigr)=0
+ \quad\hbox{for every }(\bar s,\bar t).
+\end{equation}
+If the relative dimension is one, this is equivalent to the vanishing
+of the boundary complex at each individual point of \(Y_{\bar s}\).
+Thus in relative dimension one the criterion is precisely local
+acyclicity of \(Rj_*G\) along the boundary. In higher dimension the
+hypercohomological condition, rather than pointwise vanishing, is the
+necessary and sufficient condition.
+\end{proposition}
+
+
+\begin{proof}
+Proper base change for bounded-below torsion complexes, valid over
+arbitrary schemes Lemma \ref{etale-cohomology-lemma-proper-base-change},
+and composition of direct images identify the
+triangle of global sections of the displayed cone with
+\[(Rh_*G)_{\bar s}\longrightarrow (Rh_*G)_{\bar t}
+ \longrightarrow R\Gamma(X_{\bar s},B_{\bar s\leftarrow\bar t}(G))
+ \longrightarrow.\]
+Indeed, proper base change identifies the first term with
+\(R\Gamma(X_{\bar s},K|_{X_{\bar s}})\). For the second term,
+commute proper direct image by \(f\) with pullback to \(\bar s\)
+and use \(f\circ j_{\bar t}=\bar t\to S_{(\bar s)}\) after
+proper direct image over \(\bar t\). Global sections over a strictly
+local scheme compute its closed geometric stalk. This gives exactly
+the usual specialization map, not a proposed identification with
+\(H^i(V_{\bar s},G)\). See also the specialization formula in
+[StacksSpecialization, Lemma 59.75.7]; over a trait it is the
+standard triangle of [SGA7II, XIII, (2.1.8.9)].
+
+On \(V\), the complex \(K\) is \(G\) and \(h\) is smooth. Smooth local
+acyclicity makes the cone zero there. It is consequently supported
+on \(Y_{\bar s}\), and its global sections are the expression in
+[D:boundary-condition]. Thus that condition is equivalent to
+all specialization maps of every \(R^i h_*G\) being isomorphisms.
+Their stalks are then finite: specialize from a geometric generic
+point of an irreducible component through the given point. At such
+a generic point, the stalk is the finite cohomology of a finite-type
+scheme over a separably closed field, with invertible finite
+coefficients. For clarity, no noetherian hypothesis is needed in this
+generic-point argument. The strict localization at a geometric generic
+point has zero-dimensional underlying space, and its reduction is the
+spectrum of a separably closed field. The reduction map is a universal
+homeomorphism even when its nilradical is not nilpotent. Topological
+invariance of étale cohomology
+Proposition \ref{etale-cohomology-proposition-topological-invariance} therefore reduces
+the stalk to the same finite field cohomology.
+The finite-stalk specialization criterion
+[StacksSpecialization, Lemmas 59.75.5--6] now proves local
+constancy. Conversely, a locally constant sheaf has isomorphic
+specialization maps, giving the necessity.
+
+For a relative curve, \(Y\to S\) is finite étale, locally a
+finite disjoint union of sections. A complex supported on the finite
+set \(Y_{\bar s}\) has hypercohomology equal to the direct sum of
+its stalk complexes. It vanishes if and only if every such complex
+vanishes. This proves the curve assertion.
+\end{proof}
+
+\begin{proposition}[The exact criterion over an arbitrary base]
+\label{proposition-d-boundary-arbitrary}
+\emph{In its source, before it:} It does not assume that direct image commutes with a change of base; that distinction is necessary in the wild case.
+
+Keep \(f,X,Y,j,h,G\) as above, but let \(S\) be an arbitrary scheme.
+Write \(i:Y\hookrightarrow X\) and \(g=f i\), and define the boundary
+cohomology complex
+\[C_Y(G)=Rg_*i^*Rj_*G.\]
+Then all \(R^q h_*G\) are locally constant if and only if the following
+two conditions hold:
+
+\begin{enumerate}
+\item
+  Every cohomology sheaf \(\mathcal H^q C_Y(G)\) is constructible
+  (locally on \(S\)).
+\item
+  The boundary hypercohomology in
+  [D:boundary-condition] vanishes for every geometric
+  specialization \(\bar s\leftarrow\bar t\).
+\end{enumerate}
+
+In relative dimension one the second condition is pointwise vanishing
+on the finite geometric boundary. The first condition remains necessary
+on an arbitrary base, even for a relative curve.
+\end{proposition}
+
+
+\begin{proof}
+Localization for the open--closed decomposition of \(X\) gives a triangle
+\[Rh_!G\longrightarrow Rh_*G\longrightarrow C_Y(G)\longrightarrow.\]
+The functor \(Rh_!\) has constructible cohomology on an arbitrary base:
+\(h\) is compactifiable and of finite presentation, and
+[SGA4D, XVII, Theorem 5.3.6, p.~364] applies to the finite
+coefficient ring \(\mathbb Z/n\). This theorem explicitly reduces the
+arbitrary affine base to a noetherian one by limits; it does not impose
+noetherianity on \(S\). Its cohomology is locally bounded, by
+[SGA4D, XVII, Corollary 5.2.8.1, p.~358].
+Constructible finite-coefficient sheaves form an abelian category
+closed under extensions, locally on every scheme. The long exact
+cohomology sequence therefore proves
+\[\bigl(\mathcal H^q C_Y(G)\text{ constructible for every }q\bigr)
+ \ \Longleftrightarrow\
+ \bigl(R^q h_*G\text{ constructible for every }q\bigr).\]
+No boundedness assertion about \(Rh_*G\) is needed: each term is governed
+by a finite segment of this long exact sequence.
+
+The proper-base-change calculation in the preceding proof did not
+use its finiteness hypothesis on irreducible components. Thus condition
+(2) is equivalent to all specialization maps of every \(R^q h_*G\)
+being isomorphisms. For a constructible sheaf this is equivalent to
+local constancy on an arbitrary scheme, by
+[SGA4D, IX, Proposition 2.11, p.~20].
+We spell out the relevant finiteness step. At a geometric point,
+finitely many generators and relations spread to an étale
+neighborhood, giving a map from the constant finite module with the
+prescribed stalk to the sheaf, which is an isomorphism at that point.
+Its kernel and cokernel are constructible, so their zero loci, and
+hence the isomorphism locus, are locally constructible. Because both
+sheaves have isomorphic specialization maps, that locus is stable
+under generization. A locally constructible generization-stable
+subset of a scheme is open. Restricting to this open proves local
+constancy. This proves sufficiency.
+
+Conversely, locally constant \(R^q h_*G\) have isomorphic specialization
+maps. Their stalks are finite by specialization to a geometric generic
+point, followed by the reduction and topological-invariance argument
+in the preceding proof. They are therefore constructible. The same
+localization triangle then proves constructibility of the boundary
+cohomology sheaves. This proves necessity.
+\end{proof}
+
+\bibliography{more-etale-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}

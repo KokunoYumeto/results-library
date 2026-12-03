@@ -1,0 +1,108 @@
+% AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
+% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
+% ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
+% modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
+% The chapter builds with the Stacks project's own preamble: a symbol of the AMS fonts that the preamble does
+% not name (for instance a semidirect product) is written by its number, \mathchar\numexpr ... \symAMSb ...,
+% from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
+
+\input{preamble}
+
+\begin{document}
+
+\title{Additions to \'Etale Morphisms of Schemes}
+
+\maketitle
+
+\phantomsection
+\label{section-phantom}
+
+\tableofcontents
+
+\section{Introduction}
+\label{section-introduction}
+
+\noindent
+This chapter is a suggested addition beside Chapter \ref{etale-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 3 of them, from 2 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+
+\section{Research on Grothendieck's Descentes Cotes 126–133}
+\label{section-research-on-grothendieck-s-descentes-cot-1}
+
+\begin{lemma}[Finite-fibre etale morphisms over a noetherian base]
+\label{lemma-a-etale-finitefibres-qc}
+\textbf{Status: Known facts, with the needed deduction proved.}~
+If \(P\to T\) is separated and etale, \(T\) is noetherian, and all its
+fibres are finite, then \(P\to T\) is quasi-compact.
+\end{lemma}
+
+
+\noindent
+This is a special case of \ref{more-morphisms-lemma-stratify-flat-fp-lqf-universally-bounded}.
+
+\begin{proof}
+The degree of an etale fibre is the number of its geometric points.
+By Stacks, Tag 086R [Stacks086R], the locus where this degree
+is at least \(d\) is open. Every point lies on an irreducible component
+of \(T\), and every open containing that point contains the generic
+point of this component. The finite degrees at the finitely many
+generic points therefore give a uniform bound on all fibre degrees.
+The bound is unchanged by field extension. Stacks, Tag 07RY
+[Stacks07RY], now gives a finite locally closed stratification
+of \(T\) over which \(P\) is finite locally free. Each inverse image
+stratum is quasi-compact. Their finite union is \(P\), which is
+quasi-compact. Apply the same argument over every affine open of
+\(T\) to obtain the assertion about the morphism.
+\end{proof}
+
+\section{explicit equations, bounded excess, heights as counting problems}
+\label{section-explicit-equations-bounded-excess-height-2}
+
+\begin{theorem}
+\label{theorem-thm-ff-binary}
+The polynomials above have polynomial-size sparse binary-exponent descriptions. The finite scheme
+\(Z=V(H,B)\subset\mathbb A^1_{\mathbb F_2}\) is finite étale, possibly empty, and is the reduced repeated-root locus of \(T\). It has exactly \(KS\) geometric points, all of multiplicative order \(N\), where
+\[K=(q-1)\prod_i\frac{\ell_i-1}{2},
+ \qquad
+ L=\operatorname{ord}_N(2)
+   =\operatorname{lcm}\bigl(\operatorname{ord}_q(2),
+                            \operatorname{ord}_{\ell_i}(2):1\leq i\leq n\bigr).\]
+All repeated roots of \(T\) have multiplicity exactly two, all other roots are simple, and every closed point of \(Z\) has degree \(L\). In particular \(L\mid K\).
+\end{theorem}
+
+
+\begin{proof}
+For \(\alpha\in\mu_N\), write \(y=\alpha^q\) and \(\beta=\alpha^D\). This identifies \(\mu_N\) with \(\mu_D\times\mu_q\). The polynomial \(E\) equals one for \(\beta=1\) and zero otherwise. Consequently \(H(\alpha)=1\) when \(\beta=1\). Otherwise
+\[H(\alpha)=\sum_{j=0}^{M-1}P_j(y)\beta^j.\]
+The minimal polynomial of \(\beta\) over \(\mathbb F_2\) has degree \(\operatorname{ord}_q(2)>M\). No nonzero polynomial of degree at most \(M-1\) with coefficients in \(\mathbb F_2\) can vanish there. Hence \(H(\alpha)=0\) if and only if all the tests vanish. The balanced fibers give \(KS\) roots. Their two coordinates have orders \(D\) and \(q\), so each root has order \(N\).
+
+Since \(N\) is odd, \(B\) is squarefree. Thus \(\mathbb F_2[X]/(B,H)\) is a product of finite separable fields, proving the finite étale assertion. In characteristic two \(T'=B^2\). At a common root \(\alpha\) of \(H\) and \(B\), the summands \(H^4\) and \(XB^2\) have vanishing orders at least four and exactly two. Their sum therefore has order exactly two. A root of \(T\) outside \(B=0\) has nonzero derivative. This also proves
+\[\gcd(T,T')=\gcd(H,B)^2.\]
+Frobenius acts on a primitive \(N\)th root by squaring, with orbit length \(L\). Each \(\operatorname{ord}_{\ell_i}(2)\) divides \((\ell_i-1)/2\), and the tag order divides \(q-1\); hence their lcm divides \(K\).
+
+For completeness, all searches have deterministic polynomial bit cost. The prime number theorem in the fixed progression \(1\pmod8\) bounds the first \(n\) eligible primes by \(O(n\log(n+2))\). A sieve with successively doubled bounds finds them. At most \(M(M+1)/2\) distinct odd primes divide \(\prod_{j=1}^M(2^j-1)\): the product has fewer than that many binary digits. Testing the first \(M\) powers of two at a polynomial number of small prime candidates therefore finds an eligible \(q\), with polynomial numerical size. Orders at these small primes are computed by repeated multiplication, and \(L\) by gcd and lcm.
+
+Let \(\ell_{\max}=\max_i\ell_i\). Expanding an individual clause uses at most \((1+\ell_{\max})^3\) terms. The \(q\)-term selector increases the total number of terms only by another polynomial factor. Exponents in \(g\) are less than \(D(M+3q)\); in \(H\) and \(T\) they still have \(O(\log D+\log(M+q))\) bits. Frobenius fourth powers merely multiply exponents by four. Combining coincident exponents is polynomial-time sorting and parity addition. Finally \(N\), \(K\), and \(L\) all have \(O(\log N)\) bits, though their numerical values can be exponential.
+\end{proof}
+
+\begin{theorem}
+\label{theorem-thm-ff-unit}
+The pair \((A,B)\) has a deterministic polynomial-size sparse description for fixed \(p\). Its common roots are exactly \(K_*S\) distinct primitive \(N\)th roots, and \(A(1)=1\). Moreover \(L\mid K_*\) and \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  K_*\). The homogeneous equations
+\[V^NA(X/V)=0,\qquad X^N-V^N=0
+ \quad\text{in }\mathbb P^1_{\mathbb F_p}\]
+define a finite étale scheme \(Z\) with \((K_*/L)S\) closed points, each of degree \(L\). It is empty when \(S=0\) and geometrically disconnected whenever \(K_*S>1\).
+\end{theorem}
+
+
+\begin{proof}
+The preceding balanced-fiber calculation gives the root count and primitivity. Frobenius preserves each Boolean fiber, since \(C_a\) has coefficients in \(\mathbb F_p\). Its orbits among primitive \(a\)th roots have size \(\operatorname{ord}_a(p)\), so that order divides \((a-1)/2\). Taking their lcm proves \(L\mid K_*\). Every factor \((a-1)/2\) is \(-1\pmod p\), hence \(K_*\) is a unit modulo \(p\); so are \(L\) and \(K_*/L\).
+
+The second projective equation excludes infinity. On \(V\neq0\) the coordinate algebra is \(\mathbb F_p[X]/(A,B)\); since \(B'=NX^{N-1}\) has no common root with \(B\), this algebra is finite étale. All its geometric points have Frobenius orbit length \(L\), proving the residue-field assertion.
+
+The prime search is polynomial for fixed \(p\): the progression has fixed modulus \(4p\), and at most \(M(M+1)\log_2(p)/2\) distinct primes divide \(\prod_{j=1}^M(p^j-1)\). A polynomial number of progression candidates therefore suffices, after exclusion of the variable primes. Individual clauses and the tag product have polynomially many terms, with the latter contributing \(O(q^2)\) before cancellation. Remainder modulo \(X^N-1\) is computed simply by reducing each binary exponent modulo \(N\) and combining equal terms. Homogenization records exponent pairs \((e,N-e)\) and preserves polynomial bit size.
+\end{proof}
+
+\bibliography{etale-additions}
+\bibliographystyle{amsalpha}
+
+\end{document}
