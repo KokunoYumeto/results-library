@@ -65,11 +65,16 @@ left side does not. This proves the additive qualification and
 also the failure of faithful evaluation on the zero constant ring.
 \end{proof}
 
-\section{Grothendieck's tensor divided-power categories and cellwise dessins after Mulase and Penkava}
+\section{Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava}
 \label{section-grothendieck-s-tensor-divided-power-cate-2}
+
+\noindent
+Results library, Chapter 749. This chapter compares divided-power structures, polynomial-law composition and reconstruction from additive test functors, then develops exact-category and fibrewise rank criteria. The full-action theorem (thm:reconstruction) and recovery corollary (cor:homotopy-recovery) apply Horel’s binomial-ring model(2025, first version2022) and Mandell’s integral cochain theorems(2006); the distinction between their mapping spaces is essential. Other results give exact Kummer images and a general number-field index bound, classify cellwise automorphisms of clean dessins, and count pinning orbits. The algebraic comparisons extend the Stacks Project chapters Categories, Divided Power Algebra, Simplicial Methods, Derived Categories and More on Algebra; whole-result comparisons distinguish the relevant cone and perfection ingredients. It continues the package’s polynomial-law and lattice themes, while the extracted test-action and bare-axiom definitions that cannot be recovered are explicitly identified in the corresponding records.
 
 \begin{proposition}
 \label{proposition-prop-ordinary-polynomial-category}
+Let \(k\) be a commutative ring with identity. A polynomial law from a \(k\)-module \(X\) to a \(k\)-module \(Y\) is a family of maps \(R\otimes_kX\to R\otimes_kY\), natural in every commutative \(k\)-algebra \(R\); degree \(i\) homogeneity means scaling the argument by \(r\in R\) scales its value by \(r^i\). The module \(\Gamma^iX\) represents homogeneous laws of degree \(i\), with universal law \(\gamma_i\); \(\Gamma^0X=k\). Divided-power diagonals and products use the usual graded divided-power algebra, and all tensor products below are over \(k\).
+
 The modules over \(k\), with morphisms
 \(\bigoplus_{i\ge0}\operatorname{Hom}_k(\Gamma^iX,Y)\), form the category of
 polynomial laws with a globally finite degree bound. Composition is
@@ -117,9 +122,11 @@ and comparing powers of the indeterminate \(t\).
 
 \begin{proposition}
 \label{proposition-prop-gamma-hom-law}
+Let \(k\) be a commutative ring with identity. A polynomial law from a \(k\)-module \(X\) to a \(k\)-module \(Y\) is a family of maps \(R\otimes_kX\to R\otimes_kY\), natural in every commutative \(k\)-algebra \(R\); degree \(i\) homogeneity means scaling the argument by \(r\in R\) scales its value by \(r^i\). The module \(\Gamma^iX\) represents homogeneous laws of degree \(i\), with universal law \(\gamma_i\); \(\Gamma^0X=k\). Divided-power diagonals and products use the usual graded divided-power algebra, and all tensor products below are over \(k\).In this assertion the displayed arrow denotes a polynomial law on the \(k\)-module \(\operatorname{Hom}_k(X,Y)\), not an assertion of \(k\)-linearity. On a scalar extension its values lie in \(R\otimes_k\operatorname{Hom}_k(\Gamma^pX,\Gamma^pY)\).
+
 For arbitrary \(k\)-modules \(X,Y\) and \(p\ge0\), the operation
 \[f\longmapsto\Gamma^p(f):
- \operatorname{Hom}_k(X,Y)\rightsquigarrow
+ \operatorname{Hom}_k(X,Y)\longrightarrow
  \operatorname{Hom}_k(\Gamma^pX,\Gamma^pY)\]
 is a homogeneous polynomial law of degree \(p\). It preserves identities
 and composition as identities of laws and is natural in both modules.
@@ -162,8 +169,12 @@ the same coefficient argument. For \(p=0\) the resulting law is the
 constant identity of \(k\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Bounded laws, fixed-degree morphisms and strict polynomial representations]
 \label{proposition-prop-three-polynomial-categories}
+Let \(k\) be a nonzero commutative ring and \(d\ge0\). A polynomial law from a \(k\)-module \(V\) to a \(k\)-module \(W\) is a family of maps \(R\otimes_kV\to R\otimes_kW\), natural in commutative \(k\)-algebras \(R\). A bounded law has a single finite degree bound for that family. Write \(\Gamma^iV\) for the degree-\(i\) divided power module, representing homogeneous polynomial laws of degree \(i\) from \(V\).
+
+The bounded-law category has \(k\)-modules as objects and morphisms \(\bigoplus_{i\ge0}\operatorname{Hom}_k(\Gamma^iV,W)\), with composition of laws. The fixed-degree category has finite projective \(k\)-modules as objects and morphisms \(\Gamma^d\operatorname{Hom}_k(V,W)\); composition is induced by composition of linear maps through the divided-power law, and the identity at \(V\) is \(\gamma_d(\operatorname{id}_V)\). Its linear representation category consists of \(k\)-linear functors from this fixed-degree category to \(\mathsf{Mod}_k\), with natural transformations.
+
 Over a nonzero commutative ring \(k\), the category of bounded polynomial
 laws, the fixed-degree category with morphisms
 \(\Gamma^d\operatorname{Hom}_k(V,W)\) on finite projective modules, and its category
@@ -201,11 +212,11 @@ identifies the natural transformations. This is the standard strict
 polynomial-functor category of [Krause, Section~2, pp.~3--5].
 \end{proof}
 
-\begin{example}[Binomial operations are a different structure]
+\begin{example}[Binomial operations do not give integral polynomial laws]
 \label{example-ex-binomial}
-The operation \(a\mapsto\binom a2\) on \(\mathbb Z\) is not the point map
-of a polynomial law from the rank-one integral module to itself.
-Moreover, no divided-power ideal of \(\mathbb Z\) contains \(1\).
+For the rank-one integral module, a polynomial law to itself is a family of maps \(P_A:A\to A\), one for every commutative \(\mathbb Z\)-algebra \(A\), natural under unital algebra homomorphisms; its point map is \(P_{\mathbb Z}\).
+
+The operation \(a\mapsto\binom a2=a(a-1)/2\) on \(\mathbb Z\) is not the point map of such a polynomial law. Moreover, no ideal of \(\mathbb Z\) endowed with divided powers \(\gamma_m\) can contain \(1\).
 \end{example}
 
 
@@ -217,11 +228,23 @@ universal polynomial would be \(t(t-1)/2\), which is not in \(\mathbb Z[t]\).
 If a divided-power ideal contained \(1\), the identity
 \(1^2=2\gamma_2(1)\) would make \(1\) divisible by \(2\) in \(\mathbb Z\).
 
-\section{Integral invariant derivatives at every formal height Optimal affine error, divided-power distributions, Cartier duality, and binomial homotopy types}
+\section{Integral invariant derivatives at every formal height: affine bounds, divided powers, Cartier duality and binomial homotopy}
 \label{section-integral-invariant-derivatives-at-every--3}
+
+\noindent
+Results library, Chapter 753. The affine and floor-sum theorems(DP1 andDP3) give explicit optimal divisibility bounds for normalized invariant derivatives of one-dimensional formal groups, with separate ramified-base hypotheses and counterexamples. The distribution and Cartier-dual results distinguish integral divided powers, actual dual formal groups and compatible Poincaré splittings; the cyclic-display construction(DP40) tracks the individual directions. The explicit CM Jacobian and trace-one construction(DP22 andDP49) connect these local calculations to geometric theta lines, and the later jet and row results state both realizations and limitations of their use in the specified chain. DP13 applies Horel’s binomial-ring reconstruction(2025, first version2022). The external formal-group inputs include Lubin–Tate deformation theory(1966), Tate’s p-divisible-group theory(1967), Katz’s cited distribution and isocrystal results(1979 and1981), Zink’s display theory, Moret-Bailly’s theta theory(1985), de Jong–Shokrieh’s metric results(2022), and Rudnick’s fixed-modulus estimates(2015); unprovided bibliographic details are not fabricated. The chapter extends the Stacks Project placements Simplicial Methods, Divided Power Algebra and Crystalline Cohomology, with geometric ingredients from Commutative Algebra, Properties of Schemes, Morphisms of Schemes, More on Morphisms, Groupoid Schemes and Cohomology of Schemes. It continues the homotopy distinctions of0749 and the package’s earlier formal-group and CM work, retaining the precise differences between abstract numerical gains and actual integral constructions.
 
 \begin{proposition}[DP5: distributions, divided powers, and their limit]
 \label{proposition-dp5}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.Assume exact finite height in the assertions referring to finite height. The tangent module \(\operatorname{Lie}F\) is the rank-one \(R\)-module generated by the normalized tangent vector. The graded divided-power algebra \(\Gamma_R(\operatorname{Lie}F)\) has basis \(\gamma_n\) with \(\gamma_i\gamma_j=\binom{i+j}{i}\gamma_{i+j}\). The filtration on distributions is by the least quotient \(R[[t]]/(t)^{n+1}\) through which the functional factors, and \(\widehat{\mathbb G}_a\) denotes the additive formal group.
+
 Let \(I=(t)\subset R[[t]]\), and filter
 \[\operatorname{Dist}(F)=\bigcup_{n\ge0}\operatorname{Hom}_R(R[[t]]/I^{n+1},R)\]
 by order, with convolution induced by \(F\). Then
@@ -240,8 +263,13 @@ For failure of the invariant divided powers, take \(n=q\) and \(f=t\) in DP2 and
 The PD identity \(p!\gamma_p(t)=t^p\) would likewise force a coefficient \(1/p!\) in \(\gamma_p(t)\), which is not in \(R\). Thus there is no such PD structure on \((t)\) in the original ring. Finally \(L_\pi\) is an integral group isomorphism with integral inverse. In its additive coordinate, \(\partial^n/n!\) acts integrally on power series by the binomial coefficient formula. Transport by this isomorphism proves the last assertion.
 \end{proof}
 
-\begin{proposition}[DP12: finite differences and an associated-graded bridge]
+\begin{proposition}[Finite differences and the divided-power associated graded Hopf algebra]
 \label{proposition-dp12}
+Give \(\operatorname{Int}(\mathbb Z)\) its additive-group Hopf structure: coproduct is substitution \(P(x)\mapsto P(x+y)\), counit is evaluation at zero, and antipode is \(P(x)\mapsto P(-x)\). The divided-power Hopf algebra \(\Gamma_{\mathbb Z}(u)\) has basis \(u^{[n]}\) in degree \(n\geq0\), with \(u^{[0]}=1\),
+\[u^{[i]}u^{[j]}=\binom{i+j}{i}u^{[i+j]},\qquad
+\Delta(u^{[n]})=\sum_{i+j=n}u^{[i]}\otimes u^{[j]}.\]
+In the last assertion a binomial ring means a torsion-free commutative unital ring closed under \(a\mapsto\binom an\) in its rationalization, and \(p\) is any prime.
+
 Let \(\operatorname{Int}(\mathbb Z)=\{P\in\mathbb Q[x]:P(\mathbb Z)\subset\mathbb Z\}\), with its degree filtration, and put \(b_n(x)=\binom xn\). Then
 \[\operatorname{Int}(\mathbb Z)_{\le n}=\bigoplus_{j=0}^n\mathbb Zb_j,
  \qquad\operatorname{gr}\operatorname{Int}(\mathbb Z)\simeq\Gamma_\mathbb Z(u)\]
@@ -266,9 +294,11 @@ DP11 makes \(\delta_p\) integral and unique. Expansion gives
 These are the \(p\)-derivation identities. In particular \(\delta_p(p)=1-p^{p-1}\ne0\), whereas every ordinary derivation kills integers. This proves the distinction.
 \end{proof}
 
-\begin{proposition}[DP15: exterior divided powers do not imply integral Lefschetz]
+\begin{proposition}[Integral exterior divided powers with a noninvertible Lefschetz block]
 \label{proposition-dp15}
-Let \(M=\mathbb Z^{2g}\) with symplectic basis \(e_i,f_i\) and \(\xi=\sum_i e_i\wedge f_i\). Then \(\xi^m/m!\in\bigwedge^{2m}M\) is integral. Nevertheless, for \(g=3\), multiplication by \(\xi\) from the span of the three \(e_i\wedge f_i\) to the span of their pairwise products has cokernel \(\mathbb Z/2\).
+Let \(g\geq0\) and let \(M=\mathbb Z^{2g}\) have symplectic basis \(e_1,f_1,\ldots,e_g,f_g\). In its exterior algebra put \(p_i=e_i\wedge f_i\) and \(\xi=\sum_i p_i\). For every \(m\geq0\), the rational expression \(\xi^m/m!\) belongs to \(\bigwedge^{2m}M\).
+
+Nevertheless, when \(g=3\), multiplication by \(\xi\) from \(\operatorname{span}_{\mathbb Z}\{p_1,p_2,p_3\}\) to \(\operatorname{span}_{\mathbb Z}\{p_2p_3,p_1p_3,p_1p_2\}\) has cokernel \(\mathbb Z/2\). This is a direct block of the full map \(\xi\wedge-:\bigwedge^2M\to\bigwedge^4M\), so that full integral Lefschetz map is not an isomorphism.
 \end{proposition}
 
 

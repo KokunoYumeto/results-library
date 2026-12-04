@@ -26,13 +26,18 @@
 \noindent
 This chapter collects the results of this project's AI research runs in this area, 1178 of them, from 43 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
 
-\section{Integral invariant derivatives at every formal height Optimal affine error, divided-power distributions, Cartier duality, and binomial homotopy types}
+\section{Integral invariant derivatives at every formal height: affine bounds, divided powers, Cartier duality and binomial homotopy}
 \label{section-integral-invariant-derivatives-at-every--1}
+
+\noindent
+Results library, Chapter 753. The affine and floor-sum theorems(DP1 andDP3) give explicit optimal divisibility bounds for normalized invariant derivatives of one-dimensional formal groups, with separate ramified-base hypotheses and counterexamples. The distribution and Cartier-dual results distinguish integral divided powers, actual dual formal groups and compatible Poincaré splittings; the cyclic-display construction(DP40) tracks the individual directions. The explicit CM Jacobian and trace-one construction(DP22 andDP49) connect these local calculations to geometric theta lines, and the later jet and row results state both realizations and limitations of their use in the specified chain. DP13 applies Horel’s binomial-ring reconstruction(2025, first version2022). The external formal-group inputs include Lubin–Tate deformation theory(1966), Tate’s p-divisible-group theory(1967), Katz’s cited distribution and isocrystal results(1979 and1981), Zink’s display theory, Moret-Bailly’s theta theory(1985), de Jong–Shokrieh’s metric results(2022), and Rudnick’s fixed-modulus estimates(2015); unprovided bibliographic details are not fabricated. The chapter extends the Stacks Project placements Simplicial Methods, Divided Power Algebra and Crystalline Cohomology, with geometric ingredients from Commutative Algebra, Properties of Schemes, Morphisms of Schemes, More on Morphisms, Groupoid Schemes and Cohomology of Schemes. It continues the homotopy distinctions of0749 and the package’s earlier formal-group and CM work, retaining the precise differences between abstract numerical gains and actual integral constructions.
 
 \begin{proposition}[DP17: a summable change in the ramp certificate]
 \label{proposition-dp17}
+The weights form a sequence of nonnegative real numbers \((w_i)_{i\ge1}\). For the displayed zero-weight slope, \(c_h=1/(p-1)-1/(p^h-1)\). The prime sum uses the same prime set, height assignment and cutoff on both terms being compared; the universal constant sums over all primes.
+
 For \(A\ge0\), a prime \(p\), an integer \(h\ge2\) and weights \(w_i\ge0\), set
-\[R_h(A,p;w)=\sum_{\substack{i\ge1\\h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  i}}\max\{0,A/p^i-w_i\}.\]
+\[R_h(A,p;w)=\sum_{\substack{i\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  i}}\max\{0,A/p^i-w_i\}.\]
 Then
 \begin{equation}
  |R_h(A,p;w)-R_2(A,p;w)|\le\frac{A}{p^2-1}.
@@ -52,6 +57,8 @@ The last inequality follows on multiplying the positive denominators. The differ
 
 \begin{proposition}[DP26: a finite numerical saving is not excluded]
 \label{proposition-dp26}
+For a prime \(p\), nonnegative \(A\), and weights \(w_i\), the height-\(h\) ramp is \(R_h(A,p;w)=\sum_{i\ge1,\,h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  i}\max\{0,A/p^i-w_i\}\). In this assertion \(h\) is2 or3 and all weights equal1. Even lift counts are positive even integers multiplying the numerical ramp contribution in the source application; no geometric data are supplied by that multiplication.
+
 For the ramps of DP17, let \(A=p^3\) and \(w_i=1\). Then
 \[R_2=p^2-1=(p-1)(p+1),\qquad
  R_3=p^2+p-2=(p-1)(p+2),\]
@@ -63,7 +70,7 @@ The second equality is compatible with even lift counts. It does not construct a
 
 
 \begin{proof}
-Only \(i=1,2\) can contribute positively: their terms are \(p^2-1\) and \(p-1\). The \(i=3\) term is zero, and all \(i\ge4\) give \(p^{3-i}<1\). Height two retains only the first positive term; height three retains both. This proves the formulas. The source-shaped finite cutoff is \texttt{range}\((\lfloor\log_p A\rfloor+2)=\{0,1,2,3,4\}\), giving the same values. The term \(i=0\) is excluded by both divisibility-index conventions, and every weight satisfies \(w_i\ge1\).
+Only \(i=1,2\) can contribute positively: their terms are \(p^2-1\) and \(p-1\). The \(i=3\) term is zero, and all \(i\ge4\) give \(p^{3-i}<1\). Height two retains only the first positive term; height three retains both. This proves the formulas. The source-shaped finite cutoff is `range`\((\lfloor\log_p A\rfloor+2)=\{0,1,2,3,4\}\), giving the same values. The term \(i=0\) is excluded by both divisibility-index conventions, and every weight satisfies \(w_i\ge1\).
 \end{proof}
 
 \begin{proposition}[DP18: limitation of the unchanged error budget]
@@ -91,64 +98,67 @@ Use \(A\ge xb\), \(x^\epsilon\ge1\) and \(d_1,d_2\le1\), and discard only nonneg
 
 \begin{proposition}[DP27: parity and endpoint constraints of the existing chain]
 \label{proposition-dp27}
-In \texttt{Formalism/LocalRingCardinality/Params.lean}, \texttt{Ranks} requires an even lift count \(M\ge2\). With its \(k,t\) fixed, its endpoint ranks satisfy
+The source chain has integer stages \(0\le j\le M\) and the parameter fields used here are \(M\ge2\) even, \(k\ge M+3\) and \(t+1>0\). Its endpoint rank function is \(N(j)=k+j(t+1)\), the auxiliary Hermitian space has signature \((k+j-1,M-j)\), and its column space \(X_j\) is definite of the prescribed rank. The terminal column function is the stage-\(M\) map on its class set and terminal variable space, and the specified period-evaluation map consumes that same terminal space.
+
+In `Formalism/LocalRingCardinality/Params.lean`, `Ranks` requires an even lift count \(M\ge2\). With its \(k,t\) fixed, its endpoint ranks satisfy
 \[N(M)-N(L)=(M-L)(t+1)>0\qquad(0\le L<M).\]
 Thus a replacement by \(M-1\) violates the same parameter specification, and literal truncation cannot preserve the old hermitian endpoint by an isometric isomorphism. The auxiliary signature at \(1\le L<M\) is \((k+L-1,M-L)\), whereas at \(M\) it is \((k+M-1,0)\). The column spaces \(X_j\) themselves are definite at every stage. A truncated column does not, by definition, supply the period identification at the old endpoint.
 \end{proposition}
 
 
 \begin{proof}
-The parity statement is the field \texttt{Ranks.m\_even}; the difference between two allowed even counts is even. The definitions are \(N(j)=k+j(t+1)\) and \(\operatorname{sig}W(j)=(k+j-1,M-j)\). Since \(t+1>0\), the displayed rank difference is positive. The source field \(k\ge M+3\) and \(1\le L<M\) make both entries of the intermediate auxiliary signature positive. These numerical ranks and signatures are imposed on the actual spaces by \texttt{DataSpaces.lean}, \texttt{Spaces.X\_rank}, \texttt{W\_sigval}; its separate \texttt{X\_def} requires all column spaces to be definite. Rank is invariant under an isometric isomorphism, proving the endpoint obstruction.
+The parity statement is the field `Ranks.m\_even`; the difference between two allowed even counts is even. The definitions are \(N(j)=k+j(t+1)\) and \(\operatorname{sig}W(j)=(k+j-1,M-j)\). Since \(t+1>0\), the displayed rank difference is positive. The source field \(k\ge M+3\) and \(1\le L<M\) make both entries of the intermediate auxiliary signature positive. These numerical ranks and signatures are imposed on the actual spaces by `DataSpaces.lean`, `Spaces.X\_rank`, `W\_sigval`; its separate `X\_def` requires all column spaces to be definite. Rank is invariant under an isometric isomorphism, proving the endpoint obstruction.
 
-Finally \texttt{DataKernels.lean}, \texttt{ColumnChain.col}, is \texttt{chainOpM} at exactly \(M\), with output \texttt{C.cls M}\,\(\to\)\,\texttt{C.Y M}\,\(\to\mathbf C\). The field \texttt{PeriodMap.evz} consumes that terminal space. Truncation gives stage \(L\) instead. A numerical lower bound on values supplies none of the new representation or period-comparison data. This is a limitation of literal truncation, not a prohibition on separately constructing admissible data with a smaller even count.
+Finally `DataKernels.lean`, `ColumnChain.col`, is `chainOpM` at exactly \(M\), with output `C.cls M`\,\(\to\)\,`C.Y M`\,\(\to\mathbf C\). The field `PeriodMap.evz` consumes that terminal space. Truncation gives stage \(L\) instead. A numerical lower bound on values supplies none of the new representation or period-comparison data. This is a limitation of literal truncation, not a prohibition on separately constructing admissible data with a smaller even count.
 \end{proof}
 
-\begin{proposition}[DP44: smaller rank records and the exact remaining comparison]
+\begin{proposition}[Smaller lift-count records and the exact remaining comparison]
 \label{proposition-dp44}
-Let \(R\) be a recovered \texttt{Ranks} record with lift count \(M\), fixed frame, and parameters \(k,t\). For every even \(M'\) with \(2\le M'\le M\):
+The source record called Ranks carries an even lift count \(M\ge2\), parameters \(k,t\), a fixed frame and its number \(\operatorname{ord}\), together with its original inequalities and parity conditions. The inequalities explicitly used here are \(M+3\le k\), \(k+M-1+5\le t\), \(3M<t\), \(M\le2\operatorname{ord}\le k\) and \(M^2\le k+M(t+1)\). The terminal positive rank is \(N_M=k+M(t+1)\). An HCParam has entries \(u,v\) and sequences \(b,e\), including the retained gap conditions \(e_j-b_j\ge(t+3)/2\) and \(b_{j+1}-e_j\ge(t+3)/2\). Host denotes the source's fixed-data structure whose lift-count-dependent size requirement is \(4t(k+M-1)+1<q,d\).
 
-\begin{enumerate}
-\item
-  Replacing \(M\) by \(M'\) gives a valid rank record. Every \texttt{HCParam R} restricts by keeping \(u,v\) and the first \(M'\) entries of \(b,e\).
-\item
-  Every \texttt{Host R} transports with the same fields and a weaker size proof. Given the same prime \(T\) and norm element \(z\bar z=T\), the source's actual generic constructor supplies the new Hermitian \texttt{Spaces}.
-\item
-  At fixed \(k,t\), retained positive spaces \(X_j\) keep their standard forms and ranks \(k+j(t+1)\), but the auxiliary signatures and terminal period change. This reconstruction is not literal truncation with the old endpoint.
-\item
-  For the source's gain and main-term definitions, if the other data are held fixed, put
-  \[g_j=\sum_w\operatorname{sz}_w(\operatorname{gainD}_{j,w}),\quad
-   e_j=\sum_w\operatorname{sz}_w(E_{u,j,w}),\quad
-   T_\tau=\sum_w\operatorname{sz}_w(\tau_w),\]
-  \[H=\sum_t(\operatorname{phF}(A_t)-A_t\log\Omega),\qquad
-   K_u=\sum_t A_t\log T_u.\]
-  Then
-  \[\operatorname{Ga}_m=\sum_{j=1}^m g_j-T_\tau,\qquad
-   \operatorname{Ee}_m=\sum_{j=1}^m e_j,\qquad
-   \operatorname{MAIN}_m=mH-K_u.\]
-  In particular, with \(Q_m=\operatorname{Ga}_m-\operatorname{Ee}_m-\operatorname{MAIN}_m\),
-  \[Q_{M'}-Q_M=-\sum_{j=M'+1}^{M}(g_j-e_j-H).\]
-  If an allowance \(B_m\) is also subtracted, the right side acquires \(B_M-B_{M'}\). For genuinely rebuilt families, every changed input must instead be included in the comparison.
-\end{enumerate}
+The Hermitian constructor mentioned below uses that host's CM data and integral involution, together with a prime \(T\) and an element \(z\) with \(z\bar z=T\). Its positive spaces have ranks \(k+j(t+1)\); for a new count \(M'\), its auxiliary spaces have ranks/signatures stated in the proof. The symbols \(\operatorname{sz},\operatorname{gainD},E_{u,j,w},\tau_w,\operatorname{phF},A_t,\Omega,T_u\) retain the source's specified gain and main-term input data; the comparison in part (d) holds with all those other data fixed and with the displayed finite sums. The summation index \(t\) in those expressions is separate from the rank-record parameter \(t\).
+
+Let \(R\) be a recovered `Ranks` record with lift count \(M\), fixed frame, and parameters \(k,t\). For every even \(M'\) with \(2\le M'\le M\):
+
+**(a)** Replacing \(M\) by \(M'\) gives a valid rank record. Every `HCParam R` restricts by keeping \(u,v\) and the first \(M'\) entries of \(b,e\).
+
+**(b)** Every `Host R` transports with the same fields and a weaker size proof. Given the same prime \(T\) and norm element \(z\bar z=T\), the source's actual generic constructor supplies the new Hermitian `Spaces`.
+
+**(c)** At fixed \(k,t\), retained positive spaces \(X_j\) keep their standard forms and ranks \(k+j(t+1)\), but the auxiliary signatures and terminal period change. This reconstruction is not literal truncation with the old endpoint.
+
+**(d)** For the source's gain and main-term definitions, if the other data are held fixed, put
+\[g_j=\sum_w\operatorname{sz}_w(\operatorname{gainD}_{j,w}),\quad
+ e_j=\sum_w\operatorname{sz}_w(E_{u,j,w}),\quad
+ T_\tau=\sum_w\operatorname{sz}_w(\tau_w),\]
+\[H=\sum_t(\operatorname{phF}(A_t)-A_t\log\Omega),\qquad
+ K_u=\sum_t A_t\log T_u.\]
+Then
+\[\operatorname{Ga}_m=\sum_{j=1}^m g_j-T_\tau,\qquad
+ \operatorname{Ee}_m=\sum_{j=1}^m e_j,\qquad
+ \operatorname{MAIN}_m=mH-K_u.\]
+In particular, with \(Q_m=\operatorname{Ga}_m-\operatorname{Ee}_m-\operatorname{MAIN}_m\),
+\[Q_{M'}-Q_M=-\sum_{j=M'+1}^{M}(g_j-e_j-H).\]
+If an allowance \(B_m\) is also subtracted, the right side acquires \(B_M-B_{M'}\). For genuinely rebuilt families, every changed input must instead be included in the comparison.
 
 The proposition neither constructs a nonzero shorter theta family with its required estimates nor asserts minimality of the old lift count.
 \end{proposition}
 
 
 \begin{proof}
-The full \texttt{Ranks} fields are in \texttt{Formalism/LocalRingCardinality/Params.lean}, lines 6--22, and its \texttt{HCParam} fields at 50--69. The inequalities
+The full `Ranks` fields are in `Formalism/LocalRingCardinality/Params.lean`, lines 6--22, and its `HCParam` fields at 50--69. The inequalities
 \[M'+3\le k,\quad k+M'-1+5\le t,\quad 3M'<t,\quad
  M'\le2\operatorname{ord}\le k\]
 follow from their old versions. The parity assumptions on \(k,t\) and the frame are unchanged. The remaining nonlinear field follows from \(M'\le t+1\):
 \((M')^2\le M'(t+1)\le k+M'(t+1)\).
 This proves every rank requirement.
 The interlacing conditions on \(u,v\) and the first \(b\) are unchanged; every retained inequality
-\(e_j-b_j\ge(t+3)/2\) and \(b_{j+1}-e_j\ge(t+3)/2\) is an old one. Integral and half-integral entries remain so. The same restriction preserves the word-family conditions in \texttt{SpanPowerMembership/NZRowAsm.lean}, lines 15--29.
+\(e_j-b_j\ge(t+3)/2\) and \(b_{j+1}-e_j\ge(t+3)/2\) is an old one. Integral and half-integral entries remain so. The same restriction preserves the word-family conditions in `SpanPowerMembership/NZRowAsm.lean`, lines 15--29.
 
-The full \texttt{Host} structure in \texttt{DataHost.lean}, lines 39--109, depends on the changed \(m\) only through its size condition
+The full `Host` structure in `DataHost.lean`, lines 39--109, depends on the changed \(m\) only through its size condition
 \(4t(k+m-1)+1<q,d\) at line 54. That condition weakens when \(M\) is replaced by \(M'\). All other fields use the same frame, \(k,t\), or independent data.
-The generic \texttt{hostSpacesOfNorm} in
-\texttt{SpanPowerMembership/RankRecordRowDimensionZero.lean}, lines 137--142, calls \texttt{spacesOfRanks}, using the same host's \texttt{cmData}, integral involution and \texttt{exists\_adelic\_neg\_one}, together with the assumed norm equation.
-The actual constructor is \texttt{SpanPowerMembership/BaseFormAnisotropicOrthogonalSingle.lean}, hypotheses at 200--205 and \texttt{spacesOfRanks} at 325--386. It constructs \(X_j\) as the positive standard space of rank \(k+j(t+1)\), \(Y_j\) of rank \(k+M'-1+jt\) with negative index \(\left\lfloor (M'-j)/2\right\rfloor\), and \(W_j\) of rank \(k+M'-1\) with signature \((k+j-1,M'-j)\); its distinguished vectors, complement and adelic isometry fields are filled in the cited constructor. Thus the new spaces exist under the stated inputs.
+The generic `hostSpacesOfNorm` in
+`SpanPowerMembership/RankRecordRowDimensionZero.lean`, lines 137--142, calls `spacesOfRanks`, using the same host's `cmData`, integral involution and `exists\_adelic\_neg\_one`, together with the assumed norm equation.
+The actual constructor is `SpanPowerMembership/BaseFormAnisotropicOrthogonalSingle.lean`, hypotheses at 200--205 and `spacesOfRanks` at 325--386. It constructs \(X_j\) as the positive standard space of rank \(k+j(t+1)\), \(Y_j\) of rank \(k+M'-1+jt\) with negative index \(\left\lfloor (M'-j)/2\right\rfloor\), and \(W_j\) of rank \(k+M'-1\) with signature \((k+j-1,M'-j)\); its distinguished vectors, complement and adelic isometry fields are filled in the cited constructor. Thus the new spaces exist under the stated inputs.
 
 Their retained \(X_j\) are unchanged, but
 \[N_M-N_{M'}=(M-M')(t+1)>0\quad(M'<M).\]
@@ -159,12 +169,25 @@ Both rank records then satisfy all their inequalities and
 \(k+M(t+1)=k+M'(t'+1)\).
 This numerical construction transports no host bounds, gaps, signatures or period estimates.
 
-Finally \texttt{DataParams}\textsubscript{2}\texttt{.lean} defines \texttt{sz} at 203--206 as a scalar multiple, the lift set at 208, \texttt{gainD} at 212--213, \texttt{Fo/Ga/Ee} at 218--222, and \texttt{MAIN} at 232--234. Distributing the finite sums gives the three displayed identities. Subtracting them for \(M,M'\) gives the identity for \(Q\) and the optional allowance. No sign assumption on \(H\) was used. This proves all parts.
+Finally `DataParams\ensuremath{_{2}}.lean` defines `sz` at 203--206 as a scalar multiple, the lift set at 208, `gainD` at 212--213, `Fo/Ga/Ee` at 218--222, and `MAIN` at 232--234. Distributing the finite sums gives the three displayed identities. Subtracting them for \(M,M'\) gives the identity for \(Q\) and the optional allowance. No sign assumption on \(H\) was used. This proves all parts.
 \end{proof}
 
-\begin{proposition}[DP52: the exact endpoint and period interface]
+\begin{proposition}[Restriction of theta data and the endpoint period interface]
 \label{proposition-dp52}
-The following statements hold for the recovered source interfaces.
+Use the source's rank and theta-data records, with CM field \(E\), coefficient field \(K\), their specified involutions written \(\bar{\phantom{x}}\), and specified admissible coefficient weights and finite-level data. A rank record \(D\) carries \(k\), an even lift count \(M\ge2\), a fixed frame and the associated Hermitian spaces. A parameter record \(\operatorname{TPar}(D)\) consists of an odd integer \(t\), arrays \(u,v,b,e\) indexed by the selected complex places, and \(\eta_\tau\in\{1/2,-1/2\}\), with \(k+M-1+5\le t\) and the source's interlacing, parity and centred-block conditions. Its visible interlacing and gap clauses include
+\[u_i>v_i>u_{i+1},\quad u_{k-1}>-b_0,\qquad
+e_j-b_j\ge(t+3)/2,\quad b_{j+1}-e_j\ge(t+3)/2\]
+where the relevant indices exist. The signed set \(D_P(j,\tau)\) consists, before its common translation by \(\eta_\tau\) for odd \(j\), of
+\[\{(v_i,\mathrm{true}):i<k-1\}\cup
+\{(-b_i,[i\le j\text{ or }i-j\text{ even}]):i<M\}
+\cup\bigcup_{i<j}\{(x,\mathrm{true}):x\in\operatorname{block}(-e_i,t)\}.\]
+Here the subtraction in the Boolean test is natural-number subtraction, and \(\operatorname{block}\) is the source's centred consecutive block. The set \(X_P(j,\tau)\) consists of the \(u\)-set and its source blocks of length \(t+1\) with indices \(i<j\). The noncompact gap requires opposite-sign entries to be separated by more than \((k+M-1+Mt)^3\). The predicate \(\operatorname{Hyp3}\) retains these source compatibility conditions, the infinity-type identity (equivalently \(\eta_\tau=-1/2\) for a source theta package), and \(1801\le k+M-1+t\).
+
+The predicate \(\operatorname{AdmS}\) is the conjunction of the following six source inputs: Rallis--Siegel--Weil expansions of vectors as finite sums of upward theta lifts in nonzero irreducible representations with prescribed types; terminal parameter data giving a nonzero cuspidal top period; unfolding data choosing finite-type factorizable downward Schwartz functions with nonzero period once cuspidality holds; a stable-period-vanishing criterion for that cuspidality; real discrete-series lift identities and the necessary lower-tower vanishings; and real-action stability and constant nonvanishing. The conclusion \(\operatorname{PointsLemma}\) is the resulting nonzero bottom period at some position with zero Fourier--Jacobi datum. These are assertions about the actual source theta operators and their specified type subspaces, with all of their compatibility hypotheses retained.
+
+For the endpoint, point and row objects are equivariant functions on the source's decorated-lattice set with their dual coefficient representations and inverse finite-level characters. Goodness means finite class set, finite stabilizers, the two coefficient-lattice equivariances, and invariance of the Hermitian pairing. If \(d_c\) represent the classes, the endpoint period is the finite sum of paired point/row coefficient values weighted by \(|\operatorname{Stab}(d_c)|^{-1}\); its classwise Hermitian form has the same weights. The endpoint dimension is \(N_D(M)-1\), where \(N_D(j)=k+j(t+1)\). The field \(\operatorname{Fields.Kq}\) is the common-equalizer subfield of the selected embeddings, and \(\operatorname{Fields.Ok.quad}\) is the requirement that this field have degree two over \(\mathbf Q\).
+
+The following statements hold for these source interfaces, with their complete original rank, parameter, weight and level hypotheses retained.
 
 \begin{enumerate}
 \item
@@ -232,11 +255,11 @@ its selected quantitative certificates.
 \begin{proof}
 \emph{Parameter restriction.}
 The exact definitions are
-\texttt{Formalism/LocalRingCardinality/DataTheta.lean},
+Formalism/LocalRingCardinality/DataTheta.lean,
 \(\operatorname{TPar}\) at 501--511, interlacing at 529--533, blocks at 535--536,
 \(D_P\) at 538--543, \(X_P\) at 545--548 and centredness at 550--554.
 The parity, gap and \(\operatorname{Hyp3}\) definitions are in
-\texttt{Formalism/SharpRestriction/CuspSpanNormBounds/CayleySignature.lean},
+Formalism/SharpRestriction/CuspSpanNormBounds/CayleySignature.lean,
 106--118.
 The first package requires \(t\) odd, \(r+5\le t\), the indicated arrays and
 \(\eta_\tau\in\{1/2,-1/2\}\). Since \(r'\le r\), its inequality weakens.
@@ -266,7 +289,7 @@ the old set. Its old separation exceeds \((r+Mt)^3\), and
 Thus the strict gap inequality survives.
 The remaining infinity-type identity transports automatically:
 every source \(\operatorname{ThetaX}\) satisfies \(\operatorname{etaT\_pos}\)
-at \texttt{DataTheta.lean}, line 614, requiring infinity type \(1/2\).
+at DataTheta.lean, line 614, requiring infinity type \(1/2\).
 The old identity consequently says \(\eta_\tau=-1/2\), which is also the
 new package's required identity.
 The only unaccounted \(\operatorname{Hyp3}\) conjunct is
@@ -275,17 +298,17 @@ Since \(r'=r-(M-M')\), the sufficient margin follows. This proves (a).
 It does not identify the old indefinite \(Y_{M'}\) with the rebuilt endpoint.
 
 \emph{Finite nonzero-period induction.}
-Here are the exact six inputs in \texttt{CayleySignature.lean}:
-\texttt{RallisSiegelWeilFormula}, 154--161;
-\texttt{LiftParameterConditions}, 163--166;
-\texttt{ThetaUnfoldingFreeData}, 168--175;
-\texttt{ThetaStablePeriodVanishing}, 177--184;
-\texttt{RealThetaLiftDiscreteSeries}, 186--194; and
-\texttt{RealConstantNonvanishing}, 196--199.
-Their conjunction is \texttt{AdmS}, 201--202.
-The conclusion \texttt{PointsLemma} is at 138--148 and the auxiliary
-\texttt{PerNZ} at 150--152.
-The name \texttt{TowerRallisLemma} at line 204 denotes the proposition of
+Here are the exact six inputs in CayleySignature.lean:
+RallisSiegelWeilFormula, 154--161;
+LiftParameterConditions, 163--166;
+ThetaUnfoldingFreeData, 168--175;
+ThetaStablePeriodVanishing, 177--184;
+RealThetaLiftDiscreteSeries, 186--194; and
+RealConstantNonvanishing, 196--199.
+Their conjunction is AdmS, 201--202.
+The conclusion PointsLemma is at 138--148 and the auxiliary
+PerNZ at 150--152.
+The name TowerRallisLemma at line 204 denotes the proposition of
 the implication; it is not itself a theorem declaration.
 We prove that implication from the six inputs here.
 
@@ -303,40 +326,40 @@ period is additive as well. Since the sum of period values is nonzero,
 some summand has nonzero period. Choose its vector \(\phi_j\in\pi_j\) and
 upward Schwartz datum \(\Phi'_j\).
 The third input supplies a factorizable finite-type downward datum \(\Phi_j\)
-whose lift will have nonzero \texttt{PerNZ}, once its cuspidality is supplied.
+whose lift will have nonzero PerNZ, once its cuspidality is supplied.
 
 For that last requirement, let \(W_{j+1}\) be the subspace of automorphic
-vectors which are cuspidal and have the specified \texttt{IsDv} type.
+vectors which are cuspidal and have the specified IsDv type.
 It is a complex subspace: the latter condition says that the conjugate
 vector lies in a fixed complex type submodule, and inverse images of
 subspaces under a conjugate-linear additive map are subspaces.
 It is stable under the finite and real group actions by the sixth input
-and the cusp-stability fields of \texttt{ThetaX}.
+and the cusp-stability fields of ThetaX.
 For every vector in this subspace, the second clause of the fifth input
 gives all lower-tower vanishings needed by the fourth input.
 That fourth input therefore makes
 \[F_j=v\theta_j(\Phi_j,F_{j+1})\]
-cuspidal. The first clause of the fifth input gives its \texttt{IsDv} type,
+cuspidal. The first clause of the fifth input gives its IsDv type,
 and the third input now gives its nonzero period against \(\phi_j\).
 This completes one step, hence the finite descent from \(M\) to zero.
 Indices outside the constrained finite range may be filled by zero.
 The required character and \(\pi_0\) came from the first input.
 
-At zero, the terminal alternative in \texttt{PerNZ} is unavailable since
+At zero, the terminal alternative in PerNZ is unavailable since
 \(M\ge2\). Thus a lower period is nonzero for some position and
 Fourier--Jacobi data. Its rank difference is
 \[\operatorname{rank}Y_0-\operatorname{rank}X_0
        =(k+M-1)-k=M-1,\]
-which is odd. The field \texttt{ThetaX.Bper\_odd} at
-\texttt{DataTheta.lean}, line 663, replaces the Fourier--Jacobi datum by zero
+which is odd. The field ThetaX.Bper\_odd at
+DataTheta.lean, line 663, replaces the Fourier--Jacobi datum by zero
 without changing the value. This is the exact zero-datum conclusion of
-\texttt{PointsLemma}. The required additivity, stability and conjugation
-identities are in the full \texttt{ThetaX} interface at 573--694.
+PointsLemma. The required additivity, stability and conjugation
+identities are in the full ThetaX interface at 573--694.
 No additional lower bound on the number of steps entered this proof.
 This proves (b).
 
 \emph{Actual endpoint period and its weaker field hypotheses.}
-The source \texttt{Formalism/LocalToGlobal/Columns/Record.lean} takes arbitrary
+The source Formalism/LocalToGlobal/Columns/Record.lean takes arbitrary
 rank, weight and endpoint-level inputs at 1434--1438, defines its row and
 point data at 1440--1442 and proves point goodness at 1444--1448.
 For a basis \(\{h_a\}\) of the row invariant space and a point-class
@@ -347,25 +370,25 @@ The source's extension functional, at 154--205, consequently extends
 this coefficient functional to the ambient complex function space and
 agrees with it on evaluated vectors.
 
-The definition \texttt{periodC}, 1568--1571, is the finite sum of these
+The definition periodC, 1568--1571, is the finite sum of these
 functionals over point classes and row coordinates, with reciprocal
 stabilizer-order weights.
 The coefficient Gram matrix is invertible by
-\texttt{Columns/RecordInst.lean}, \texttt{ptEv\_gram\_unit}, 47--58.
+Columns/RecordInst.lean, ptEv\_gram\_unit, 47--58.
 Thus each coefficient functional is represented by a vector under its
 classwise inner product. The theorem
-\texttt{Record.periodC\_eq\_ipCl}, 1580--1590, and its version in
-\texttt{RecordInst.lean}, 60--64, identify the entire period with the
-classwise inner product against \texttt{jMCL}.
+Record.periodC\_eq\_ipCl, 1580--1590, and its version in
+RecordInst.lean, 60--64, identify the entire period with the
+classwise inner product against jMCL.
 All definitions use the general rank record, with endpoint dimension
 \(N_R(m)-1\).
-The original \texttt{recPer}, 1603--1610, combines this map with evaluation
-and the branching map \texttt{lowC}, 1558--1564, from \(N_R(m)\) to \(N_R(m)-1\).
+The original recPer, 1603--1610, combines this map with evaluation
+and the branching map lowC, 1558--1564, from \(N_R(m)\) to \(N_R(m)-1\).
 It has no separate numerical existence assumption for a particular \(m\).
 
 More precisely, the argument \(h_X:X.\operatorname{Ok}\) in the displayed
-definition of \texttt{periodC} is used only through its point-goodness
-proof \texttt{ptOk W \ensuremath{\Lambda}\_M hX}.
+definition of periodC is used only through its point-goodness
+proof ptOk W \ensuremath{\Lambda}\_M hX.
 Replace that proof by an explicit
 \[h_{\rm pt}:(\operatorname{ptGSD}W\Lambda_M).\operatorname{Ok}\]
 and supply likewise
@@ -378,41 +401,41 @@ so that input has not been reintroduced.
 
 The two goodness proofs can actually be supplied under the weaker
 conjugation assumptions in (c).
-Read the entire proof \texttt{formGSD\_ok} in
-\texttt{Columns/ColFormsLemmas.lean}, 83--119.
-Its five \texttt{GSD.Ok} fields are obtained as follows.
+Read the entire proof formGSD\_ok in
+Columns/ColFormsLemmas.lean, 83--119.
+Its five GSD.Ok fields are obtained as follows.
 First, compatibility with complex conjugation at all embeddings of \(E\)
 makes the standard hermitian form positive at all infinite places.
 The source's decorated-lattice finiteness theorem supplies finitely many
 representatives. The representative move is an isometry paired with the
-identity level element; it already lies in \texttt{FormG}.
+identity level element; it already lies in FormG.
 Thus this is a finite-orbit proof for the required group itself, not an
 inference from finiteness for a larger group.
 Second, positivity makes each decorated-lattice stabilizer finite.
-The inclusion \texttt{FormG.incl} is injective, so its stabilizers are finite.
+The inclusion FormG.incl is injective, so its stabilizers are finite.
 These are exactly the arguments at 84--101.
 
 Third, every value of the finite level character is a root of unity,
-by \texttt{LevFam.chr\_root}, 77--81.
+by LevFam.chr\_root, 77--81.
 Such a scalar and its inverse are algebraic integers, so multiplication
 by it preserves an integral lattice.
 Combining this with the two supplied coefficient-lattice equivariance
-identities proves the \texttt{nab\_smul} and \texttt{del\_smul} fields
+identities proves the nab\_smul and del\_smul fields
 (102--109).
 Fourth, compatibility of one embedding \(\sigma_0\) of the coefficient
 field with conjugation gives \(\bar c c=1\) for every such root of unity:
 after the injective embedding its complex norm is one.
 The invariant hermitian coefficient pairing remains invariant after
-the character twist, giving the final \texttt{inv} field (110--119).
+the character twist, giving the final inv field (110--119).
 These steps cover all five fields; no quadratic-subfield hypothesis is used.
 
-For point coefficients, \texttt{Record.ptOk}, 1444--1448, supplies the
+For point coefficients, Record.ptOk, 1444--1448, supplies the
 needed coefficient equivariance from the round coefficient-lattice
-identities and \texttt{roundPk\_inv}; its only field input there is
-\texttt{emb\_star}.
+identities and roundPk\_inv; its only field input there is
+emb\_star.
 For row coefficients,
-\texttt{Columns/RowFormsLemmas.lean}, \texttt{rowVal\_eqv}, 20--23,
-uses the row lattice identities and \texttt{squarePk\_inv} with precisely
+Columns/RowFormsLemmas.lean, rowVal\_eqv, 20--23,
+uses the row lattice identities and squarePk\_inv with precisely
 the same input.
 The asserted selected-embedding conjugation identity supplies it.
 Hence both explicit goodness certificates exist.
@@ -420,18 +443,18 @@ For \(E=K=\mathbf Q(\zeta_7)\), canonical complex conjugation commutes
 with all Galois embeddings, so every one of these weaker hypotheses
 holds for the selected embeddings \(\sigma_1,\sigma_2,\sigma_3\).
 This proves (c), for every specified admissible weight package and level.
-The exact weight interfaces are \texttt{Columns/AbelianHostFieldConditions.lean},
-\texttt{Wts} at 443--449, its goodness at 455--460 and endpoint weights
+The exact weight interfaces are Columns/AbelianHostFieldConditions.lean,
+Wts at 443--449, its goodness at 455--460 and endpoint weights
 at 472--476.
-The full original \texttt{recPer} is still attached to a
-\texttt{recChain hX}; the preceding proof constructs the entire endpoint
+The full original recPer is still attached to a
+recChain hX; the preceding proof constructs the entire endpoint
 period-map layer and does not silently supply the remaining global kernels.
 
 \emph{The unchanged field wrapper.}
-The carrier of \texttt{Fields.Kq} is displayed at
-\texttt{AbelianHostFieldConditions.lean}, line 60, within its definition
-at 59--78. The field \texttt{Fields.Ok.quad} at line 108 requires degree
-two; \texttt{Fields.Core} still retains this requirement at line 157.
+The carrier of Fields.Kq is displayed at
+AbelianHostFieldConditions.lean, line 60, within its definition
+at 59--78. The field Fields.Ok.quad at line 108 requires degree
+two; Fields.Core still retains this requirement at line 157.
 In \((\mathbf Z/7\mathbf Z)^\times\) the powers of \(3\) are
 \(3,2,6,4,5,1\). Thus \(\sigma_3\) generates the order-six Galois group.
 Equality \(\sigma_1(z)=\sigma_3(z)\) forces \(z\) to be fixed by that group,
@@ -460,9 +483,9 @@ That is a different CM type, not a relabeling of the actual Jacobian type.
 This proves (d).
 \end{proof}
 
-\begin{theorem}[DP53: the cyclotomic redistribution preserves the leading bare-jet budget]
+\begin{theorem}[Cyclotomic redistribution and the leading bare-derivative budget]
 \label{theorem-dp53}
-Let \(J=\operatorname{Jac}(y^2=x^7-1)\) with the good integral model of DP22, and let
+Let \(C\) be the smooth projective genus-three curve obtained from the charts \(y^2=x^7-1\) and \(v^2=u-u^8\), glued by \(u=x^{-1}\) and \(v=y/x^4\), with its section at infinity, and let \(J=\operatorname{Pic}^0(C)\) with the resulting good integral model at each odd prime \(p\ne7\). The automorphism \((x,y)\mapsto(\zeta_7x,y)\) acts covariantly on \(J\). Let
 \[\Phi=\{1,2,3\},\qquad\Psi=\{1,2,4\}
        \subset(\mathbb Z/7)^\times\]
 be respectively its actual covariant CM type and the comparison type induced from \(\mathbb Q(\sqrt{-7})\).
@@ -473,7 +496,7 @@ Put
  c_3(p)=\frac1{p-1}-\frac1{p^3-1},\qquad
  D(p)=(p-1)(p^3+1),\]
 \[T(p)=\frac{p(p^2+p+1)}{D(p)}.\]
-The sharp \emph{bare integral directional} slopes are
+For an integral tangent eigenbasis, let \(D_i\) be the corresponding normalized invariant derivative. A bare directional slope is the optimal uniform linear coefficient in the coefficientwise lower valuation bound for \(D_i^n f\), for integral formal functions \(f\), with the explicit digit/floor errors of the cyclic display estimates. Put \(B_\Phi(p)=\sum_{i=1}^3c_i^\Phi(p)\). The sharp \emph{bare integral directional} slopes are
 \[\begin{array}{c|ccc|c}
 p\bmod7&c_1^\Phi(p)&c_2^\Phi(p)&c_3^\Phi(p)&B_\Phi(p)\\\hline
 1&0&0&0&0\\
@@ -490,14 +513,19 @@ Every selected direction of the induced type has slope
 
 For arbitrary nonnegative integers \(n_1,n_2,n_3\), held fixed as the prime varies, let \(N=n_1+n_2+n_3\). Uniformly in these orders and \(X\ge2\),
 \begin{align}
- \sum_{\substack{p\le X\\p\ne2,7}}\log p
+ \sum_{\substack{p\le X\\ p\ne2,7}}\log p
        \sum_{i=1}^3 n_i c_i^\Phi(p)
        &=\frac N2\log X+O(N),\\
- \sum_{\substack{p\le X\\p\ne2,7}}\log p
+ \sum_{\substack{p\le X\\ p\ne2,7}}\log p
        \sum_{i=1}^3 n_i c^\Psi(p)
        &=\frac N2\log X+O(N).
 \end{align}
-Their difference is \(O(N)\). The same \(O(N)\) difference bound holds for the full integer periodic-floor lower certificates of DP43, not merely for their linear slopes.
+Their difference is \(O(N)\). The same \(O(N)\) difference bound holds for the full integer periodic-floor lower certificates
+\[E_{i,p}^{\Phi}(n)=\sum_{r\ge1}\mathbf 1_{\{a^ri\notin\Phi\}}\left\lfloor\frac n{p^r}\right\rfloor,\qquad a=p\bmod7,\]
+and
+\[E_p^\Psi(n)=
+\begin{cases}0,&a\in\{1,2,4\},\\ \displaystyle\sum_{r\ge1,\ r\text{ odd}}\left\lfloor\frac n{p^r}\right\rfloor,&a\in\{3,5,6\},\end{cases}\]
+namely the difference between \(\sum_{p\le X,\ p\ne2,7}\log p\sum_i E_{i,p}^{\Phi}(n_i)\) and \(\sum_{p\le X,\ p\ne2,7}\log p\sum_i E_p^\Psi(n_i)\) is \(O(N)\) with an absolute constant. Thus the assertion concerns the complete floor certificates, not merely their linear slopes.
 These are statements about bare integral derivatives and their lower certificates, not upper bounds on actual theta-selected gain.
 \end{theorem}
 
@@ -554,14 +582,14 @@ For each fixed \(i\), multiplication by \(i\) permutes the six nonzero residues,
        =\sum_{a=1}^6\alpha^\Psi(a).\]
 Use the established fixed-modulus prime-sum estimate
 \begin{equation}
- \sum_{\substack{p\le X\\p\equiv a\ (7)}}\frac{\log p}{p}
+ \sum_{\substack{p\le X\\ p\equiv a\ (7)}}\frac{\log p}{p}
        =\frac16\log X+O(1),\qquad a=1,\ldots,6.
 \end{equation}
 An exact direct reference is Rudnick, \emph{Primes in Arithmetic Progressions: Fixed Modulus}, May 26, 2015, \S{}2, p.~2, equation~(1); its preceding paragraph gives the unconditional quantitative fixed-modulus PNT.\footnote{Official author PDF: \url{https://www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed\%20progressions.pdf}. The original page and fixed-modulus hypotheses were checked. The known PNT is cited, not reproved.}
 The tail errors weighted by \(\log p\) converge absolutely, by comparison with \(\sum_{m\ge2}(\log m)/m^2\). Thus for each globally fixed direction
-\[\sum_{\substack{p\le X\\p\ne2,7}}c_i^\Phi(p)\log p
+\[\sum_{\substack{p\le X\\ p\ne2,7}}c_i^\Phi(p)\log p
        =\frac12\log X+O(1),\qquad
- \sum_{\substack{p\le X\\p\ne2,7}}c^\Psi(p)\log p
+ \sum_{\substack{p\le X\\ p\ne2,7}}c^\Psi(p)\log p
        =\frac12\log X+O(1).\]
 The finitely many bad primes affect only the bounded terms.
 The three labelwise errors are uniformly bounded for all \(X\ge2\).
@@ -578,7 +606,7 @@ The induced certificate \(E_p^\Psi(n)\) is zero in the split classes and
 These are the actual coefficientwise lower certificates of DP43; pointwise exactness is not asserted.
 We prove, uniformly in \(X\),
 \begin{equation}
- \left|\sum_{\substack{p\le X\\p\ne2,7}}\log p
+ \left|\sum_{\substack{p\le X\\ p\ne2,7}}\log p
        \sum_{i=1}^3\bigl(E_{i,p}^\Phi(n_i)-E_p^\Psi(n_i)\bigr)\right|
        =O(N).
 \end{equation}
@@ -586,9 +614,9 @@ Fix \(i\) and put \(n=n_i\). If \(n\le1\), all floors vanish.
 Otherwise put \(Y=\min(X,n)\) and \(\delta_i(a)=\alpha_i(a)-\alpha^\Psi(a)\).
 The first-power contribution is
 \begin{align*}
- &\sum_{\substack{p\le Y\\p\ne2,7}}
+ &\sum_{\substack{p\le Y\\ p\ne2,7}}
        \delta_i(a)\left\lfloor n/p\right\rfloor\log p\\
- &\qquad=n\sum_{\substack{p\le Y\\p\ne2,7}}
+ &\qquad=n\sum_{\substack{p\le Y\\ p\ne2,7}}
        \delta_i(a)\frac{\log p}{p}
        +O\left(\sum_{p\le Y}\log p\right)=O(n).
 \end{align*}
@@ -600,11 +628,24 @@ Adding over the three labels proves [eq:cmprimefloors].
 This checks rounding and the entire periodic pattern, not only its first real slope.
 \end{proof}
 
-\begin{proposition}[DP55: endpoint detection and a nonzero principal-level period]
+\begin{proposition}[Endpoint detection and a nonzero principal-level period]
 \label{proposition-dp55}
-Assume the weak conjugation hypotheses and specified endpoint weights and
-level of DP52(c). Let \(S,S'\) be the actual point and row data, and
-\(\mathcal E=\operatorname{ptEv}\) their point evaluation object. Put
+Let \(E\) be the source CM field and \(K\) its coefficient field, with the specified involutions, selected complex embeddings \(\operatorname{emb}_\tau\) of \(E\) and an embedding \(\sigma_0:K\hookrightarrow\mathbf C\). Assume
+\[\phi(\bar x)=\overline{\phi(x)}\quad\text{for every }\phi:E\hookrightarrow\mathbf C,\qquad
+\sigma_0(\bar y)=\overline{\sigma_0(y)},\qquad
+\operatorname{emb}_\tau(\bar x)=\overline{\operatorname{emb}_\tau(x)}.\]
+Retain the source's specified admissible endpoint coefficient weights and finite-level decoration data. Let \(\mathcal D\) be its actual decorated-lattice set and \(\Gamma\) its acting group, with finite orbit set and finite stabilizers. The actual point and row coefficient spaces \(W_{\rm pt},W_{\rm row}\) have their round and square coefficient representations \(\rho_{\rm pt},\rho_{\rm row}\) with inverse finite-level characters. Their perfect invariant bilinear pairing is the restriction of
+\[B_\lambda(f,g)=\frac{\sum_\alpha f_\alpha g_\alpha\,\alpha!}
+{\prod_\tau\sum_\alpha(\operatorname{extremal}_{\lambda_\tau})_\alpha^2\,\alpha!},\]
+where the extremal polynomials are the specified highest-weight coefficient vectors. Write \(S.\operatorname{EqFun}\) for the \(K\)-space of maps \(\phi:\mathcal D\to W_{\rm pt}\) satisfying \(\phi(gd)=\rho_{\rm pt}(g)\phi(d)\), and similarly for the row data \(S'\). Choose class representatives \(d_c\). The point-evaluation object \(\mathcal E\) evaluates these coefficient vectors at the specified embeddings; \(\mathcal E.\operatorname{emb}(\phi)(c)\) is the evaluated value of \(\phi(d_c)\). Its coefficient-evaluation span has a positive definite Hermitian form, conjugate-linear in the first slot. The classwise form is
+\[\langle F_1,F_2\rangle_{\rm cl}=\sum_c
+\frac{\langle F_1(c),F_2(c)\rangle_{\rm coef}}{|\operatorname{Stab}_\Gamma(d_c)|}.\]
+For a \(K\)-basis \((b_a)\) of row equivariant functions, the representing map is
+\[(Jz)(c)=\sum_a\overline{z_a}\,\mathcal E.\operatorname{sharp}
+\bigl(x\longmapsto\sigma_0(B_\lambda(x,b_a(d_c)))\bigr),\]
+where \(\operatorname{sharp}\) represents the indicated functional in the first slot of the nonsingular coefficient Gram form. The endpoint period is the source's finite coefficient-pairing sum with these class weights and row coordinates. Its remaining named adelic inputs are \(\operatorname{DecoPtSurj}\), the source decorated-point surjectivity condition, and \(\operatorname{IsLevOf}\), the exact identification of the adelic level and character with \(\operatorname{levU}\) and \(\operatorname{levTyp}\).
+
+Put
 \[\mathcal F=\operatorname{span}_{\mathbf C}
     \{\mathcal E.\operatorname{emb}(\phi):
                     \phi\in S.\operatorname{EqFun}\}.\]
@@ -625,7 +666,7 @@ This is precisely the source's \(\mathcal E.\operatorname{Fi}\).
 \item
   Add an auxiliary place \(P\) above an odd rational prime \(\ell\)
   unramified in the CM field \(E\), outside the old finite endpoint support.
-  Set its level subgroup equal to \(\{1\}\), with trivial character, retaining
+  Set its finite residue-decoration level subgroup equal to \(\{1\}\), with trivial character, retaining
   the other level data.
   The decorated-lattice action is then free. For every dominant endpoint
   coefficient weight, the point and row spaces are nonzero and the actual
@@ -649,7 +690,7 @@ a nonzero image of the prescribed iterated theta kernel.
 
 \begin{proof}
 The source paths in this proof begin with
-\texttt{Formalism/LocalToGlobal/Columns/}.
+Formalism/LocalToGlobal/Columns/.
 The actual point and row representations are respectively the round
 and square coefficient representations, with inverse finite-level
 characters. They have the same decorated-lattice set and identified
@@ -661,14 +702,14 @@ Its exact definition is the restriction of
  \frac{\sum_\alpha f_\alpha g_\alpha\,\alpha!}
  {\prod_\tau\sum_\alpha
        (\operatorname{extremal}_{\lambda_\tau})_\alpha^2\,\alpha!}.\]
-The actual theorems \texttt{pairingBInvariant\_holds} and
-\texttt{pairingBNondegenerate\_holds} in \texttt{CoefModB.lean},
+The actual theorems pairingBInvariant\_holds and
+pairingBNondegenerate\_holds in CoefModB.lean,
 188--203, give
 \[B(\rho_{\mathrm{pt}}(g)x,\rho_{\mathrm{row}}(g)y)=B(x,y)\]
 and nondegeneracy. The inverse finite characters cancel.
-Thus \texttt{TiedPer.lean}, \texttt{perDua}, 232--239, constructs the
+Thus TiedPer.lean, perDua, 232--239, constructs the
 required coefficient duality with no common-quadratic-subfield hypothesis.
-Here \texttt{PairBNondeg} at \texttt{CoefModB.lean}, 88--90, is only the
+Here PairBNondeg at CoefModB.lean, 88--90, is only the
 proposition; the cited theorem at 193--203 is its proof.
 
 Let \(H\) be the point coefficient hermitian form.
@@ -684,8 +725,8 @@ This assignment is row-equivariant, since
  &=B(x,\rho_{\mathrm{row}}(g)\psi(d)).
  \end{aligned}\]
 Uniqueness in the second variable proves the assertion.
-This is the complete argument of \texttt{GSD.Dua.partner} at
-\texttt{TiedPer.lean}, 104--117; it uses DP52's explicit point-goodness
+This is the complete argument of GSD.Dua.partner at
+TiedPer.lean, 104--117; it uses DP52's explicit point-goodness
 invariance.
 
 Choose a \(K\)-basis \((b_a)\) of row equivariant functions and write
@@ -696,8 +737,8 @@ For chosen point-class representatives \(d_c\), the representing map is
   \bigl(x\longmapsto\sigma_0(B(x,b_a(d_c)))\bigr).\]
 The coefficient Gram matrix is positive definite, hence invertible:
 this is exactly the matrix identified in the proof
-\texttt{RecordInst.ptEv\_gram\_unit}, 47--58.
-The operation \texttt{sharp} represents the displayed functional in the
+RecordInst.ptEv\_gram\_unit, 47--58.
+The operation sharp represents the displayed functional in the
 first, conjugate-linear slot of the coefficient inner product.
 Putting \(z_a=\sigma_0(c_a)\) gives
 \(Jz=\mathcal E.\operatorname{emb}(\phi)\).
@@ -714,11 +755,11 @@ row equivariance and pairing invariance; the averaging argument below
 puts it in \(\mathcal F\).
 This proves exactly the stated surjectivity.
 The corresponding full source proofs are
-\texttt{jOf\_mem\_Fi}, 133--148,
-\texttt{jOf\_partner}, 150--162, and \texttt{jOf\_onto}, 172--189,
-in \texttt{TiedPer.lean}.
-Its \texttt{per\_jMC\_onto}, 250--252, uses
-\(h_X:X.\operatorname{Ok}\) only through \texttt{ptOk}.
+jOf\_mem\_Fi, 133--148,
+jOf\_partner, 150--162, and jOf\_onto, 172--189,
+in TiedPer.lean.
+Its per\_jMC\_onto, 250--252, uses
+\(h_X:X.\operatorname{Ok}\) only through ptOk.
 Replacing that argument by DP52's proved point-goodness certificate
 preserves this entire construction.
 
@@ -730,8 +771,8 @@ Every denominator is a positive finite integer.
 Each coefficient form is positive definite on its evaluation span,
 so the sum is positive for \(F_1=F_2=F\ne0\).
 The finite-sum period identity is
-\texttt{Record.periodC\_eq\_ipCl}, 1580--1590, or
-\texttt{RecordInst.periodC\_eq\_ipCl'}, 60--64, with DP52's weakened
+Record.periodC\_eq\_ipCl, 1580--1590, or
+RecordInst.periodC\_eq\_ipCl', 60--64, with DP52's weakened
 goodness input.
 Taking \(Jz=F\) proves (a).
 
@@ -746,17 +787,17 @@ Each averaged vector is a \(K\)-coefficient vector fixed by the stabilizer,
 so it extends equivariantly to the orbit and by zero to other orbits.
 Summing these finitely many \(K\)-valued orbit functions with the original
 complex coefficients gives \(F\in\mathcal F\).
-This is the full argument in \texttt{TiedValFi.lean}, 16--133.
+This is the full argument in TiedValFi.lean, 16--133.
 
-The same file's \texttt{fi\_iff\_FiC}, 239--255, identifies this space with
+The same file's fi\_iff\_FiC, 239--255, identifies this space with
 adelic automorphic coefficient values under an actual CM datum,
-the goodness certificate, \texttt{DecoPtSurj} and \texttt{IsLevOf}.
+the goodness certificate, DecoPtSurj and IsLevOf.
 The last condition, at 151--154, identifies the level subgroup with
-\texttt{levU} and its character with \texttt{levTyp}.
+levU and its character with levTyp.
 The theorem constructs an adelic function from an equivariant function
 in one direction; in the other, the level transformation law gives
 stabilizer invariance and the preceding averaging proof applies.
-There is no \texttt{Fields.Ok} argument in this general theorem.
+There is no Fields.Ok argument in this general theorem.
 This proves (c), with precisely its stated remaining inputs.
 
 It remains to prove the principal-level assertion.
@@ -785,12 +826,12 @@ An isometry sends each member of a \(\mathbf Z\)-basis of \(N\) into the
 finite set of lattice points with its prescribed norm.
 Thus the lattice-isometry group is finite and \(g\) has finite order.
 
-The exact decoration action in \texttt{StdLatUnimodular.lean}, 108--111,
+The exact decoration action in StdLatUnimodular.lean, 108--111,
 is \(\operatorname{be}_P(x)\mapsto
 h_P\operatorname{be}_P(g^{-1}x)\).
 At the new place \(h_P=1\).
-Stabilization and the \texttt{be\_add}, \texttt{be\_ker} fields of
-\texttt{Deco.Ok}, 81--94, give
+Stabilization and the be\_add, be\_ker fields of
+Deco.Ok, 81--94, give
 \[(g^{-1}-1)N\subseteq PN.\]
 After completion at \(P\), the lattice is free over the unramified local
 ring, and \(P\) is generated by \(\ell\).
@@ -798,21 +839,21 @@ The matrix of \(g^{-1}\) therefore belongs to the torsion-free group just
 considered. Hence \(g=1\) locally, and so globally.
 At every other level place, stabilization now gives
 \(h_w\operatorname{be}_w(x)=\operatorname{be}_w(x)\).
-Surjectivity of \texttt{be\_w}, another \texttt{Deco.Ok} field, forces
+Surjectivity of be\_w, another Deco.Ok field, forces
 \(h_w=1\). The full stabilizer is trivial.
 The row and point actions have the same underlying action, so both
 are free.
 
 The class set is nonempty, by the actual standard-lattice construction
-\texttt{DecoSet.base} at \texttt{StdLatUnimodular.lean}, line 650.
+DecoSet.base at StdLatUnimodular.lean, line 650.
 The endpoint rank is positive.
 The coefficient module is nonzero: its tensor of highest-weight
 extremal polynomials is a product of nonzero polynomials in disjoint
 variable blocks. The full source membership and nonvanishing proofs
-are \texttt{CoefColLemmas.lean}, 320--342.
+are CoefColLemmas.lean, 320--342.
 For a free action, arbitrary values at class representatives extend
 uniquely by \(\phi(gd_c)=\rho(g)\phi(d_c)\);
-this is \texttt{GSetLemmas.resFree}, 221--225.
+this is GSetLemmas.resFree, 221--225.
 
 Choose a class \(c_0\), a nonzero coefficient \(x\), and by perfectness
 \(y\) with \(B(x,y)=1\).
@@ -820,7 +861,7 @@ Assign \(x\) to the point value at \(d_{c_0}\) and zero at other classes.
 Assign \(y\) to the row value at that same representative and zero elsewhere.
 Expand the resulting row function in its chosen basis and apply
 \(\sigma_0\) to its coordinates, obtaining \(z\).
-The exact identity \texttt{Record.perCl\_emb}, 331--337, has just one
+The exact identity Record.perCl\_emb, 331--337, has just one
 contribution, with stabilizer order one:
 \[\operatorname{per}(\mathcal E.\operatorname{emb}\phi,z)
                     =\sigma_0(B(x,y))=1.\]
@@ -830,50 +871,51 @@ any odd auxiliary prime other than \(7\), outside its finite support,
 is unramified and may be used.
 \end{proof}
 
-\begin{proposition}[DP57: unramified CM repair and endpoint realization]
+\begin{proposition}[An unramified cyclotomic CM repair and a fresh endpoint level]
 \label{proposition-dp57}
+Let \(J\) be the Jacobian of the smooth projective curve \(y^2=x^7-1\), with its canonical principal polarization and the covariant \(\mathbb Z[\zeta_7]\)-action induced by \((x,y)\mapsto(\zeta_7x,y)\). Its tangent CM type is \(\{1,2,3\}\). Complex conjugation of a CM field is denoted by a bar; \(E^+\) is its maximal real subfield.
+
+The named source interfaces in this proposition have the following roles. Its unramified CM condition requires compatible complex conjugation and, for every maximal ideal \(Q\) of the CM integer ring, an integer \(\theta\) with \(\theta-\bar\theta\notin Q\). The field-level toroidal host also requires the displayed quadratic scalar and trace-one witnesses. At an endpoint, the finite coefficient-value space is the classwise coefficient-evaluation span invariant under the stabilizers of decorated definite unimodular Hermitian lattices. The source condition \(\operatorname{DecoPtSurj}\) supplies the decorated-point surjectivity used in its adelic comparison, and \(\operatorname{IsLevOf}\) identifies the compact-open level and its character with the specified source level. A principal reduction level at a place above \(29\) has local subgroup \(1+29M_n(\mathbb Z_{29})\) in Hermitian rank \(n\); the other places have their standard hyperspecial level. The old \(\operatorname{Datum.dom}\) and \(\operatorname{CMObj.HasType}\) refer to the separate uniform two-type geometric input, not to these endpoint conditions.
+
 Let \(E=\mathbf Q(\zeta _7)\), \(F=E^+\), and let \(J\) be the principally
 polarized genus-three Jacobian of DP22 and DP49, of type \(\{1,2,3\}\).
 Put
 \[E'=E(i)=\mathbf Q(\zeta _{28}),\qquad F'=(E')^+=F(\sqrt7).\]
 
-\begin{enumerate}
-\item
-  The original \(E\) fails the literal \(\operatorname{IsCMUnram}\)
-  condition used in the source's \(\operatorname{CMData}\).
-  The pair \((F',E')\) satisfies \(\operatorname{CMData}\) directly.
-  The extension \(\mathcal O_{E'}/\mathcal O_{F'}\) is finite
-  \emph{étale}, and the field-level toroidal \(\operatorname{Host}\)
-  can also be supplied with \(d=7\).
-\item
-  The product \(A=J^2\) admits an integral \(\mathcal O_{E'}\)-action
-  whose Rosati involution for the product principal polarization is
-  canonical conjugation. Its CM type is
-  \[\Phi'=\{a\in(\mathbf Z/28)^\times:a\bmod7\in\{1,2,3\}\}
-        =\{1,3,9,15,17,23\}.\]
-  At \(11\), its two \(E'\)-prime factors have heights \(6,6\),
-  dimensions \(4,2\), and slopes \(2/3,1/3\).
-  The underlying product retains its height-three summands, but these
-  are not individual \(E'\)-stable factors.
-\item
-  For every positive Hermitian rank and dominant coefficient
-  weights, the generic source construction supplies an actual endpoint
-  level with \(T=1\) and principal reduction level at
-  \[P=(29,\zeta _{28}-2),\qquad
-   S_T=\emptyset,\quad S_G=\{P\}.\]
-  For this fresh level, \(\operatorname{DecoPtSurj}\) and
-  \(\operatorname{IsLevOf}\) hold.
-  The source's finite coefficient-value space is exactly the restriction
-  of its adelic finite-weight space. It contains a nonzero vector with
-  an actual detecting partner period equal to \(1\).
-\item
-  The type \(\Phi'\) is induced from no imaginary quadratic
-  subfield. Thus this construction does not supply the old
-  \(\operatorname{Datum.dom}\) or \(\operatorname{CMObj.HasType}\)
-  theta input for this geometric \(A\).
-  The separate old wrapper condition \(8\mid f\) also fails, since \(f=6\);
-  neither restriction occurs in the generic endpoint construction in (c).
-\end{enumerate}
+(a) The original \(E\) fails the literal \(\operatorname{IsCMUnram}\)
+condition used in the source's \(\operatorname{CMData}\).
+The pair \((F',E')\) satisfies \(\operatorname{CMData}\) directly.
+The extension \(\mathcal O_{E'}/\mathcal O_{F'}\) is finite
+\emph{étale}, and the field-level toroidal \(\operatorname{Host}\)
+can also be supplied with \(d=7\).
+
+(b) The product \(A=J^2\) admits an integral \(\mathcal O_{E'}\)-action
+whose Rosati involution for the product principal polarization is
+canonical conjugation. Its CM type is
+\[\Phi'=\{a\in(\mathbf Z/28)^\times:a\bmod7\in\{1,2,3\}\}
+      =\{1,3,9,15,17,23\}.\]
+At \(11\), its two \(E'\)-prime factors have heights \(6,6\),
+dimensions \(4,2\), and slopes \(2/3,1/3\).
+The underlying product retains its height-three summands, but these
+are not individual \(E'\)-stable factors.
+
+(c) For every positive Hermitian rank and dominant coefficient
+weights, the generic source construction supplies an actual endpoint
+level with \(T=1\) and principal reduction level at
+\[P=(29,\zeta _{28}-2),\qquad
+ S_T=\emptyset,\quad S_G=\{P\}.\]
+For this fresh level, \(\operatorname{DecoPtSurj}\) and
+\(\operatorname{IsLevOf}\) hold.
+The source's finite coefficient-value space is exactly the restriction
+of its adelic finite-weight space. It contains a nonzero vector with
+an actual detecting partner period equal to \(1\).
+
+(d) The type \(\Phi'\) is induced from no imaginary quadratic
+subfield. Thus this construction does not supply the old
+\(\operatorname{Datum.dom}\) or \(\operatorname{CMObj.HasType}\)
+theta input for this geometric \(A\).
+The separate old wrapper condition \(8\mid f\) also fails, since \(f=6\);
+neither restriction occurs in the generic endpoint construction in (c).
 
 The construction doubles the geometric dimension and changes the field
 and level. Its product polarization has degree one.
@@ -884,7 +926,7 @@ bound, or membership in the prescribed iterated theta image is asserted.
 
 \begin{proof}
 The source's \(\operatorname{CMData}\) is
-\texttt{Formalism/LocalRingCardinality/DataSpaces.lean}, 14--19.
+`Formalism/LocalRingCardinality/DataSpaces.lean`, 14--19.
 Its \(\operatorname{IsCMUnram}\) field is explicitly
 \[\begin{gathered}
  E\text{ totally complex, with conjugation compatible with embeddings},
@@ -893,7 +935,7 @@ Its \(\operatorname{IsCMUnram}\) field is explicitly
        \exists\theta\in\mathcal O_E:
                     \theta-\bar\theta\notin Q.
  \end{gathered}\]
-See \texttt{Formalism/HermitianLattices/StatementMass.lean}, 44--48.
+See `Formalism/HermitianLattices/StatementMass.lean`, 44--48.
 In \(\mathcal O_E=\mathbf Z[\zeta _7]\), the prime
 \(\mathfrak p=(1-\zeta _7)\) has residue field \(\mathbf F_7\).
 Conjugation is the identity modulo \(\mathfrak p\), so every
@@ -936,7 +978,7 @@ Its fraction field is \(E'\), and every element integral over \(R\)
 is integral over \(R[\theta]\); normality therefore makes this order the
 full integral closure. This proves étaleness at every finite prime.
 In
-\texttt{ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/ToroidalCompactification/TwoWeightEqOneAddRoot.lean},
+`ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/BirationalGeometry/ToroidalCompactification/TwoWeightEqOneAddRoot.lean`,
 14--26, take
 \[d=7,\qquad rt=-\delta,\qquad w_0=-z,\qquad
  rt_0=\sigma_0(rt),\]
@@ -988,31 +1030,31 @@ with residue field \(\mathbf F_{29}\).
 All primitive \(28\)-th roots are simple modulo \(29\), so its
 completion is \(\mathbf Q_{29}\).
 Conjugation replaces \(2\) by \(2^{-1}=15\), proving \(P\ne\bar P\).
-The definitions \texttt{IsConjPl} and \texttt{IsSplitSet} in
-\texttt{Formalism/LocalToGlobal/Divisibility/DefGroupLemmas.lean},
+The definitions `IsConjPl` and `IsSplitSet` in
+`Formalism/LocalToGlobal/Divisibility/DefGroupLemmas.lean`,
 23--27, therefore give
 \(\operatorname{IsSplitSet}(S_T\cup S_G)\).
 Disjointness is automatic since \(S_T\) is empty.
 
-Hereafter the source paths beginning with \texttt{Columns/} are under
-\texttt{Formalism/LocalToGlobal/}.
-The theorem \texttt{Columns/InputsGenus.lean},
-\texttt{unimodGenus\_holds}, 17--19, supplies
+Hereafter the source paths beginning with `Columns/` are under
+`Formalism/LocalToGlobal/`.
+The theorem `Columns/InputsGenus.lean`,
+`unimodGenus\_holds`, 17--19, supplies
 \(\operatorname{UnimodGenus}(hc,n)\) for the CM datum just constructed
 and every \(n>0\).
-The theorem \texttt{reduction\_surjective\_bis} in the preceding
-\texttt{DefGroupLemmas.lean}, 1475--1481, supplies
+The theorem `reduction\_surjective\_bis` in the preceding
+`DefGroupLemmas.lean`, 1475--1481, supplies
 \(\operatorname{RedSurj}\).
 Its definition at 64--68 allows arbitrary invertible reductions
 at an \(\operatorname{IsSplitSet}\) for a framed definite unimodular lattice.
-The theorem \texttt{Columns/AdelicLemmas.lean},
-\texttt{decoPtSurj\_of}, 1245, consumes exactly these two statements,
+The theorem `Columns/AdelicLemmas.lean`,
+`decoPtSurj\_of`, 1245, consumes exactly these two statements,
 the split-set condition and disjointness.
 It proves the actual \(\operatorname{DecoPtSurj}\) input.
 
 Take the finite reduction subgroup \(H_P=\{1\}\) with trivial
 character. In the generic constructor
-\texttt{Columns/RecLevelStep.lean}, \texttt{stepOf}, 20--51,
+`Columns/RecLevelStep.lean`, `stepOf`, 20--51,
 set
 \[T=1,\qquad \pi=1,\qquad f=6,\qquad S_T=\emptyset.\]
 Divisibility by \(\pi\) is automatic, \(\pi\bar\pi=T\) is \(1=1\),
@@ -1021,19 +1063,19 @@ primes dividing \(T\) are vacuous.
 The standard lattice is self-dual, so its required relative index
 is \(1=T^{2f}\).
 These are precisely the inputs already used by
-\texttt{Columns/TiedXp.lean}, \texttt{xp\_basePi\_one}, 21--23,
-and \texttt{tieLevP}, 35--41; the generic constructor accepts the
+`Columns/TiedXp.lean`, `xp\_basePi\_one`, 21--23,
+and `tieLevP`, 35--41; the generic constructor accepts the
 present arbitrary singleton \(S_G\) without an
 \(\operatorname{Fields.Ok}\) argument.
 Its fields are literally
 \[L.U=\operatorname{levU}(hc,n,\emptyset,S_G,\Lambda.\operatorname{grp}),
  \qquad
  L.\chi=\operatorname{levTyp}(\sigma_0\circ\Lambda.\operatorname{chr}),\]
-at \texttt{RecLevelStep.lean}, 46 and 50.
+at `RecLevelStep.lean`, 46 and 50.
 These are exactly the two fields of
-\(\operatorname{IsLevOf}\) at \texttt{Columns/TiedValFi.lean}, 151--154.
+\(\operatorname{IsLevOf}\) at `Columns/TiedValFi.lean`, 151--154.
 Both equalities follow by definition, just as in that file's
-\texttt{tieLev\_isLevOf}, 265--266.
+`tieLev\_isLevOf`, 265--266.
 The resulting level is compact and open, principal modulo \(29\)
 at the selected split place and standard hyperspecial elsewhere.
 
@@ -1042,14 +1084,14 @@ They satisfy the conjugation compatibilities of DP52.
 Its weak-goodness proof supplies
 \(\operatorname{formGSD.Ok}\), with no
 \(\operatorname{Fields.Ok.quad}\) requirement.
-All hypotheses of \texttt{Columns/TiedValFi.lean},
-\texttt{fi\_iff\_FiC}, 239--255, are now supplied:
+All hypotheses of `Columns/TiedValFi.lean`,
+`fi\_iff\_FiC`, 239--255, are now supplied:
 goodness, \(\operatorname{DecoPtSurj}\) and
 \(\operatorname{IsLevOf}\).
 That theorem identifies \(\operatorname{Fi}\) with the restrictions
 of actual adelic finite-weight forms.
-Its forward direction uses \texttt{adOf}, 179--181, and
-\texttt{adOf\_mem}, 185--201; its reverse direction uses
+Its forward direction uses `adOf`, 179--181, and
+`adOf\_mem`, 185--201; its reverse direction uses
 the precise stabilizer-invariance theorem at 209--237.
 
 At the chosen prime the principal congruence group is
@@ -1074,22 +1116,29 @@ subfield, these automorphisms, compared with the identity in
 in \(\mathbf Q\), a contradiction. The common restriction field
 \(K_q\) is consequently \(\mathbf Q\).
 The source's uniform two-type condition is
-\texttt{Development/AbelianVarietyTheory/Definitions/CMLattices/IsDiffOf.lean},
-\texttt{HasType}, 64--67, with
+`Development/AbelianVarietyTheory/Definitions/CMLattices/IsDiffOf.lean`,
+`HasType`, 64--67, with
 \(\operatorname{CMObj.typeP,typeM,typeB}\) at 115--122.
 Its matching trace condition is \(\operatorname{Datum.dom}\) at
-\texttt{TwoWeightEqOneAddRoot.lean}, 43--49.
+`TwoWeightEqOneAddRoot.lean`, 43--49.
 The elliptic Serre tensor tie \(\operatorname{IsTen}\) at
-\texttt{IsDiffOf.lean}, 73--77, is not furnished by an adelic
+`IsDiffOf.lean`, 73--77, is not furnished by an adelic
 endpoint identification.
 The separate \(8\mid f\) requirement is
-\texttt{Columns/AbelianHostFieldConditions.lean}, 110--120,
+`Columns/AbelianHostFieldConditions.lean`, 110--120,
 and fails for \(f=6\).
 These facts establish (d).
 \end{proof}
 
-\begin{remark}[Statement; no proof was located in the run's text: DP59: permitted translates contain explicit sharp witnesses]
+\begin{remark}[Statement; no proof was located in the run's text: Allowed theta translates span sharp integral jets]
 \label{theorem-dp59}
+In this statement \(a\) is the covariant endomorphism induced by \((x,y)\mapsto(\zeta_7x,y)\) on the indicated Jacobian. The bundle \(\mathcal P_\lambda\) is the Poincaré bundle on the square of the Jacobian, pulled back using the principal polarization and rigidified along the axes. A superscript dagger denotes Rosati adjunction. At the chosen prime use \(v_{11}(11)=1\) and let \(\beta(x,y_1,y_2)\) be the logarithm of the normalized primitive Poincaré splitting after substitution by the inverse normalized formal-group logarithms. The additive tangent directions \(x,y_1,y_2\) have characters \(3,2,1\); \(e_j\) selects dual direction \(y_j\) in the harmonic formula below. In an integral formal frame the normalized germ is \(f_sU^\kappa\exp(-\kappa\beta)\) after this substitution, where \(U\) is an integral unit with constant term one. The theta group of \(L^{M^2}\) is the central \(\mathbb G_m\)-extension of the translation kernel \(A[M^2]\); its normalized symmetry \(\iota\) fixes central scalars and covers inversion. A symmetric theta lift is normalized by \(U_{t'}^{M^2}=1\) and \(\iota(U_{t'})=U_{t'}^{-1}\). The arithmetic level uses the norm identity \(\alpha\bar\alpha=M\) and coprime ideals \((\alpha),(\bar\alpha)\). The named relation \(\operatorname{IsVtOver}\) records the stated translation of a multiplication pullback using a root killed by \((\alpha)^2\), and \(\operatorname{IsNormMul}\) records its canonical rigidified multiplication isomorphism.
+
+For an eigenaxis \(e_j\), a unit parameter \(\lambda_0\), and two copies of the input, put \(F_{\lambda_0}(x,y)=\exp(\lambda_0\beta(x,e_jy))\) and
+\[P_{a,b}=\sum_{i=0}^{\min(a,b)}(-1)^i\binom ai\binom bi X_1^{a-i}Y_1^{b-i}X_2^iY_2^i,\qquad
+H_{a,b}(\lambda_0)=P_{a,b}(\partial)[F_{\lambda_0}(x_1,y_1)F_{\lambda_0}(x_2,y_2)]\big|_0.\]
+Here \(P(\partial)\) replaces each polynomial variable by the corresponding invariant derivative in additive coordinates. The polynomial is annihilated by \(\partial_{X_1}\partial_{Y_1}+\partial_{X_2}\partial_{Y_2}\); a first-row interpretation uses only the first positive and first negative rows. A source-normalized homogeneous evaluation of total degree \(n\) also includes the scalar factor \(M^{-n}\) at square level \(\kappa=M^2\).
+
 Use the actual Jacobian and trace-one line of DP49 over \(R=W(\mathbf F_{11^3})\): \[\begin{gathered}
  A=\operatorname{Jac}(y^2=x^7-1),\qquad g=3,\qquad \delta^2=-7,\\
  \delta=1+2(a+a^2+a^4),\qquad w_0=(1-\delta)/2,\\
@@ -1117,8 +1166,19 @@ The level may be chosen among the powers of 29 with \[M=O(n),\qquad \kappa=M^2=O
 \end{remark}
 
 
-\begin{theorem}[DP60: bounded representatives and section norms]
+\begin{theorem}[Bounded integral representatives with linear logarithmic section size]
 \label{theorem-dp60}
+For the geometric statements, put \(E_0=\mathbb Q(\zeta_7)\) and let \(J\) be the Jacobian of the smooth projective completion of \(y^2=x^7-1\), with its canonical principal polarization \(\lambda\). The automorphism \((x,y)\mapsto(\zeta_7x,y)\) induces the covariant endomorphism \(a\) of \(J\). Set \(w_0=-(a+a^2+a^4)\), so that \(w_0+w_0^\dagger=1\), where \(\dagger\) is the Rosati involution. Let \(\mathcal P_\lambda\) be the rigidified Poincaré bundle on \(J\times J\) obtained using \(\lambda\), and put \(L=\mathcal L=(1,w_0)^*\mathcal P_\lambda\). At the chosen prime above \(11\), work over \(R=W(\mathbb F_{11^3})\), with \(v_{11}(11)=1\).
+
+In integral group coordinates \(z\) at zero and the invariant product gauge, an integral formal frame writes the normalized germ of a section \(s\) of \(L^{\otimes\kappa}\) as \(\Theta_s=f_sU^\kappa B^{-\kappa}\), where \(f_s\in R[[z]]\), \(U\in1+(z)R[[z]]\), and \(B=\exp b\) is the primitive Poincaré splitting. If \(\operatorname{Exp}\) is the inverse normalized group logarithm, write \(\beta=b\circ\operatorname{Exp}\); thus the pure kernel in additive coordinates has exponent \(-\kappa\). The scalar direction \(x\) and dual directions \(y_1,y_2\) have tangent characters \(3,2,1\) under the \(E_0\)-action. A primitive mixed line is \((x,y_1,y_2)=(ut,v_1t,v_2t)\) with \(u\in R^\times\) and at least one \(v_i\) a unit.
+
+For an eigenaxis \(e_j\), a unit parameter \(\lambda_0\), and two copies of the input, put \(F_{\lambda_0}(x,y)=\exp(\lambda_0\beta(x,e_jy))\) and
+\[P_{a,b}=\sum_{i=0}^{\min(a,b)}(-1)^i\binom ai\binom bi X_1^{a-i}Y_1^{b-i}X_2^iY_2^i,\qquad
+H_{a,b}(\lambda_0)=P_{a,b}(\partial)[F_{\lambda_0}(x_1,y_1)F_{\lambda_0}(x_2,y_2)]\big|_0.\]
+Here \(P(\partial)\) replaces each polynomial variable by the corresponding invariant derivative in additive coordinates. The polynomial is annihilated by \(\partial_{X_1}\partial_{Y_1}+\partial_{X_2}\partial_{Y_2}\); a first-row interpretation uses only the first positive and first negative rows. A source-normalized homogeneous evaluation of total degree \(n\) also includes the scalar factor \(M^{-n}\) at square level \(\kappa=M^2\).
+
+The explicit ordinary witness degrees are \(m=(11^k+1)11^r\), with \(k=1,2\), and their pure unit-exponent derivative values have valuation \((11^r-1)/10\). The first-row harmonic witnesses have \((a,b)=(11^r,121\cdot11^r)\) and the same valuation. Sup norms are taken in the stated Hermitian tensor metrics; the adelic logarithmic sup-size is the normalized sum of their positive logarithms over all places.
+
 Let \(E=\mathbf Q(\zeta_7)\), let \(\mathfrak p\mid11\), and put
 \[A_0=\mathcal O_E[1/14],\qquad
  R_0=\mathcal O_{E,\mathfrak p},\qquad
@@ -1266,8 +1326,18 @@ The factor \(M^{-m}\) has valuation zero at every selected derivative degree.
 This proves the linear bounds and exact-value assertions.
 \end{proof}
 
-\begin{proposition}[DP61: selected row degrees and harmonic completion]
+\begin{proposition}[Selected row partitions and their determinant completions]
 \label{proposition-dp61}
+Retain the source rank datum and all of its rank and parity hypotheses. Its numerical parameters are \(k,m,t\), with even \(m\geq2\), odd \(t\), and a nonfinal stage \(1\leq j<m\); put \(P=k+j-1\), \(Q=m-j\) and \(n_V=P+Q+t\). The inherited inequalities used here include \(m+3\leq k\), \(k+m+4\leq t\) and \(3m<t\), hence \(P\geq5\) and \(n_V\geq P+Q+2\). The Harish--Chandra tuples, denoted \(\operatorname{HCParam}\) in the source, have arrays \(u_0,\ldots,u_{k-1}\), \(v_0,\ldots,v_{k-2}\) and \(b_0,\ldots,b_{m-1},e_0,\ldots,e_{m-1}\). The \(v,b,e\) entries are integral and the \(u\) entries are half-integral. With \(H=(t+3)/2\), the conditions used are
+\[u_i>v_i>u_{i+1},\quad u_{k-1}>-b_0,\quad e_s-b_s\geq H,\quad b_{s+1}-e_s\geq H\]
+over the ranges where the entries occur.
+
+For positive-row variables \(X_{i,c}\) and negative-row variables \(Y_{s,c}\) in \(n\) columns, the harmonic component of row degrees \(A,B\) consists of integral polynomials homogeneous of degrees \(A_i,B_s\) in the indicated rows, invariant under adding an earlier row to a later row within either block, and annihilated by every \(\sum_c\partial_{X_{i,c}}\partial_{Y_{s,c}}\). These are the row-invariance and contraction conditions denoted \(\operatorname{HaO}\) and \(\operatorname{HHa}\) here. A polynomial is primitive when its coefficients generate the unit ideal in \(\mathbb Z\). For an antitone nonnegative partition \(L=(L_0,\ldots,L_{d-1})\), a chosen ordered set of \(d\) columns \(C=(c_0,\ldots,c_{d-1})\), and \(L_d=0\), define
+\[\mathcal D_L(Z;C)=\prod_{r=1}^{d}\det(Z_{i,c_q})_{0\leq i,q<r}^{L_{r-1}-L_r}.\]
+The determinant completion reserves columns \(1,2\) for \(P_{a,b}\) and disjoint additional sets \(C_+,C_-\) of sizes \(P,Q\) for these positive and negative fillers.
+
+In the bounded-window clause, \(Sc,\eta\) are the fixed source constants imposing \(0\leq v_i\leq Sc\) and \(|b_i-e_s|\leq\eta\). In the final witness sequence \(\ell\) is the fixed prime and \(h\geq3\) its formal height; the exponent tends to infinity. The old \(\operatorname{Datum.dom}/\operatorname{CMObj.HasType}\) conditions are the separate quadratic-induced geometric type interfaces.
+
 Fix the source rank data \(k,m,t\) and a nonfinal stage \(1\le j<m\).
 Put \(P=k+j-1\), \(Q=m-j\), \(n_V=k+m-1+t\), and \(H=(t+3)/2\).
 For one embedding write the source HC parameters as \(u,v,b,e\), and set
@@ -1277,39 +1347,36 @@ For one embedding write the source HC parameters as \(u,v,b,e\), and set
 These are the actual positive and negative row partitions of the selected
 source weight. In particular the negative order is reversed.
 
-\begin{enumerate}
-\item
-  Every active entry is a positive integer, both partitions are
-  antitone, and
-  \[A_0-A_1=v_0-v_1-1\ge0,
-   \qquad B_0-B_1=b_{m-1}-b_{m-2}-1\ge t+2\quad(Q\ge2).\]
-  Consequently the unchanged DP58 first-row two-column polynomial does not
-  lie in the full prescribed row component.
-\item
-  For any antitone nonnegative partitions \(A,B\), if
-  \[0\le a\le A_0-A_1,\qquad 0\le b\le B_0-B_1,\]
-  with a missing next entry interpreted as zero, and \(n\ge P+Q+2\), the
-  first-row harmonic polynomial
-  \[P_{a,b}=\sum_{s=0}^{\min(a,b)}(-1)^s\binom as\binom bs
-   X_{0,1}^{a-s}Y_{0,1}^{b-s}X_{0,2}^sY_{0,2}^s\]
-  has a primitive integral determinant multiple in the full
-  \(\operatorname{HaO}\) component of degrees \(A,B\).
-  The actual source column count \(n_V\) satisfies this numerical requirement.
-\item
-  If each column kernel satisfies \(K_c(X,0)=K_c(0,Y)=1\), the
-  completion in (b) evaluates to zero on \(\prod_cK_c\) whenever its
-  filler is nonconstant. For the partitions in (a) the filler is always
-  nonconstant.
-\item
-  For fixed source \(\operatorname{SizeData}_2\) windows \(Sc,\eta\),
-  \[A_0-A_1\le Sc-1.\]
-  For \(Q\ge2\),
-  \[B_0-B_1\le2\eta-1,
-   \qquad B_0-B_1\le\eta-H-(Q-2)(t+3)-1;\]
-  for \(Q=1\), \(B_0\le\eta-(t+1)/2\).
-  Thus only finitely many of the sufficient completions in (b), along
-  \(a=\ell^s,b=\ell^{h-1+s}\), fit a fixed datum.
-\end{enumerate}
+(a) Every active entry is a positive integer, both partitions are
+antitone, and
+\[A_0-A_1=v_0-v_1-1\ge0,
+ \qquad B_0-B_1=b_{m-1}-b_{m-2}-1\ge t+2\quad(Q\ge2).\]
+Consequently the unchanged DP58 first-row two-column polynomial does not
+lie in the full prescribed row component.
+
+(b) For any antitone nonnegative partitions \(A,B\), if
+\[0\le a\le A_0-A_1,\qquad 0\le b\le B_0-B_1,\]
+with a missing next entry interpreted as zero, and \(n\ge P+Q+2\), the
+first-row harmonic polynomial
+\[P_{a,b}=\sum_{s=0}^{\min(a,b)}(-1)^s\binom as\binom bs
+ X_{0,1}^{a-s}Y_{0,1}^{b-s}X_{0,2}^sY_{0,2}^s\]
+has a primitive integral determinant multiple in the full
+\(\operatorname{HaO}\) component of degrees \(A,B\).
+The actual source column count \(n_V\) satisfies this numerical requirement.
+
+(c) If each column kernel satisfies \(K_c(X,0)=K_c(0,Y)=1\), the
+completion in (b) evaluates to zero on \(\prod_cK_c\) whenever its
+filler is nonconstant. For the partitions in (a) the filler is always
+nonconstant.
+
+(d) For fixed source \(\operatorname{SizeData}_2\) windows \(Sc,\eta\),
+\[A_0-A_1\le Sc-1.\]
+For \(Q\ge2\),
+\[B_0-B_1\le2\eta-1,
+ \qquad B_0-B_1\le\eta-H-(Q-2)(t+3)-1;\]
+for \(Q=1\), \(B_0\le\eta-(t+1)/2\).
+Thus only finitely many of the sufficient completions in (b), along
+\(a=\ell^s,b=\ell^{h-1+s}\), fit a fixed datum.
 
 The sufficient completion criterion is not a classification of every
 harmonic polynomial in the component. These assertions do not identify
@@ -1372,11 +1439,19 @@ Subtracting and then subtracting one proves the claim. The \(Q=1\) formula
 is immediate from \(B_0=b_{m-1}-e_{m-2}-(t+1)/2\).
 \end{proof}
 
-\begin{theorem}[DP62: individual allowed translates]
+\begin{theorem}[Canonical individual theta lifts, integral sections and exact norms]
 \label{theorem-dp62}
+For the geometric statements, put \(E_0=\mathbb Q(\zeta_7)\) and let \(J\) be the Jacobian of the smooth projective completion of \(y^2=x^7-1\), with its canonical principal polarization \(\lambda\). The automorphism \((x,y)\mapsto(\zeta_7x,y)\) induces the covariant endomorphism \(a\) of \(J\). Set \(w_0=-(a+a^2+a^4)\), so that \(w_0+w_0^\dagger=1\), where \(\dagger\) is the Rosati involution. Let \(\mathcal P_\lambda\) be the rigidified Poincaré bundle on \(J\times J\) obtained using \(\lambda\), and put \(L=\mathcal L=(1,w_0)^*\mathcal P_\lambda\). At the chosen prime above \(11\), work over \(R=W(\mathbb F_{11^3})\), with \(v_{11}(11)=1\).
+
+In integral group coordinates \(z\) at zero and the invariant product gauge, an integral formal frame writes the normalized germ of a section \(s\) of \(L^{\otimes\kappa}\) as \(\Theta_s=f_sU^\kappa B^{-\kappa}\), where \(f_s\in R[[z]]\), \(U\in1+(z)R[[z]]\), and \(B=\exp b\) is the primitive Poincaré splitting. If \(\operatorname{Exp}\) is the inverse normalized group logarithm, write \(\beta=b\circ\operatorname{Exp}\); thus the pure kernel in additive coordinates has exponent \(-\kappa\). The scalar direction \(x\) and dual directions \(y_1,y_2\) have tangent characters \(3,2,1\) under the \(E_0\)-action. A primitive mixed line is \((x,y_1,y_2)=(ut,v_1t,v_2t)\) with \(u\in R^\times\) and at least one \(v_i\) a unit.
+
+For allowed translates on this Jacobian, put \(\delta=1+2(a+a^2+a^4)\), so \(\delta^2=-7\), and let \(\alpha_0=1+2\delta\), \(\alpha=\alpha_0^e\), \(M=29^e\), \(\kappa=M^2\), for \(e\geq1\). Then \(\alpha\bar\alpha=M\) and the ideals \((\alpha),(\bar\alpha)\) are coprime. Fix a section of the trace-one line primitive at the chosen prime. The allowed sections are the theta translates of its pullback by \([M]\) by points of \(J[\alpha^2]\), using the symmetric theta lifts and the canonical rigidified isomorphism \([M]^*L\simeq L^{M^2}\); on products all these data are multiplied factor by factor. A symmetric lift \(U_t\) satisfies \(U_t^{M^2}=1\) and \(\iota(U_t)=U_t^{-1}\), where \(\iota\) is induced by the rigidified symmetry of the line and covers \(t\mapsto-t\).
+
+The theta group \(\mathcal G(L^N)\) is the central \(\mathbb G_m\)-extension of \(A[N]\) whose fibre at \(t\) consists of isomorphisms between \(L^N\) and its translation by \(t\). The rigidified symmetry induces \(\iota\), fixing central scalars and covering inversion. The symbols \(c\) and \(d\) in the normalization formula below are these central invertible scalars. The integer \(g\) is the dimension of the abelian variety, here \(g=3\).
+
 Use the good model of the Jacobian, its symmetric rigidified trace-one line \(L\), and its principal polarization over
 \(S=\operatorname{Spec}\mathcal O_E[1/14]\), where \(E=\mathbf Q(\zeta_7)\).
-Fix a nonzero algebraic section \(s\in H^0(A,L)\) primitive at the selected prime over \(11\).
+Write \(A\) for this abelian scheme over \(S\). Fix a nonzero section \(s\in H^0(A,L)\) on this good model, primitive at the selected prime over \(11\).
 Let \(M\) be odd, put \(N=M^2\), and let
 \[\Phi_M:[M]^*L\xrightarrow{\sim}L^N\]
 be the canonical rigidified multiplication isomorphism.
@@ -1498,8 +1573,10 @@ For comparison, the full torsion splitting field has Galois group injecting into
 No discriminant estimate follows merely from either degree bound.
 \end{proof}
 
-\begin{theorem}[DP64: fixed cyclotomic types and saturated integer budgets]
+\begin{theorem}[Fixed cyclotomic CM types and saturated prime-sum budgets]
 \label{theorem-dp64}
+A CM field is a totally imaginary quadratic extension of a totally real field. Here \(\Omega=\operatorname{Hom}(E,\mathbb C)\), and a CM type \(\Phi\) chooses exactly one embedding from each complex-conjugate pair. Since \(E\) lies in a cyclotomic field, \(E/\mathbb Q\) is abelian and its Galois action on \(\Omega\) is well defined. The indicator \(\mathbf1_{mathcal A}\) is one when condition \(\mathcal A\) holds and zero otherwise, all logarithms are natural, and \(\lfloor\cdot\rfloor\) denotes the integer floor. The sums defining \(E_{i,p}(n)\) are finite because their floor terms vanish for large \(r\).
+
 Fix a CM subfield \(E\subset\mathbf Q(\zeta_m)\), its embedding set
 \(\Omega\), a CM type \(\Phi\subset\Omega\), and a finite prime set \(S\)
 containing the divisors of \(m\).
@@ -1516,9 +1593,9 @@ eigendirections.
 For arbitrary nonnegative integers \(n_i\), held fixed as \(p\) varies,
 put \(N=\sum_i n_i\). Uniformly in the type, labels, orders and \(X\ge2\),
 \begin{align}
- \sum_{\substack{p\le X\\p\notin S}}\log p\sum_i n_i c_{i,p}
+ \sum_{\substack{p\le X\\ p\notin S}}\log p\sum_i n_i c_{i,p}
  &=\frac N2\log X+O_{m,S}(N),\\
- \sum_{\substack{p\le X\\p\notin S}}\log p\sum_i E_{i,p}(n_i)
+ \sum_{\substack{p\le X\\ p\notin S}}\log p\sum_i E_{i,p}(n_i)
  &=\frac12\sum_i n_i\log\bigl(\max\{1,\min(X,n_i)\}\bigr)
        +O_{m,S}(N).
 \end{align}
@@ -1527,7 +1604,7 @@ multiset have budget difference \(O_{m,S}(N)\).
 If at most \(d\) directions are used, even arbitrary distributions of
 the same total order satisfy
 \begin{equation}
- \sum_{\substack{p\le X\\p\notin S}}\log p\sum_i E_{i,p}(n_i)
+ \sum_{\substack{p\le X\\ p\notin S}}\log p\sum_i E_{i,p}(n_i)
  =\frac N2\log\bigl(\max\{1,\min(X,N)\}\bigr)
        +O_{m,S,d}(N).
 \end{equation}
@@ -1541,7 +1618,7 @@ each prime sum.
 The known analytic input is Rudnick, \emph{Primes in Arithmetic
 Progressions: Fixed Modulus}, May 26, 2015, \S{}2, printed p.~2,
 equation~(1): for fixed \(m\) and \((a,m)=1\),
-\[\sum_{\substack{p\le Y\\p\equiv a\pmod m}}\frac{\log p}{p}
+\[\sum_{\substack{p\le Y\\ p\equiv a\pmod m}}\frac{\log p}{p}
  =\frac{\log Y}{\varphi(m)}+O_m(1).\]
 The quantitative fixed-modulus PNT immediately above it also gives
 \(\sum_{p\le Y}\log p=O(Y)\).
@@ -1558,7 +1635,7 @@ Exactly half of \(\Omega\) lies outside \(\Phi\), so
 Summing the analytic input in the finitely many classes, and deleting
 \(S\), gives
 \begin{equation}
- \sum_{\substack{p\le Y\\p\notin S}}b_i(p)\frac{\log p}{p}
+ \sum_{\substack{p\le Y\\ p\notin S}}b_i(p)\frac{\log p}{p}
  =\frac12\log Y+O_{m,S}(1).
 \end{equation}
 The sum of the absolute class errors bounds the error for every
@@ -1580,7 +1657,7 @@ If \(n=0\) or \(1\), every floor and the asserted main term vanish.
 For \(n\ge2\), put \(Y=\min(X,n)\).
 Replacing each first-power floor by \(n/p\) makes an error bounded
 by \(\sum_{p\le Y}\log p=O(Y)=O(n)\); therefore
-\[\sum_{\substack{p\le Y\\p\notin S}}
+\[\sum_{\substack{p\le Y\\ p\notin S}}
  b_i(p)\left\lfloor\frac np\right\rfloor\log p
  =\frac n2\log Y+O_{m,S}(n).\]
 The full higher-power contribution is nonnegative and at most

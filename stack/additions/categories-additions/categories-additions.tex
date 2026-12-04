@@ -44,11 +44,16 @@ If \(\operatorname{char}k\ne2\), finite-dimensional super vector spaces with the
 Let \(L\) be the one-dimensional odd super vector space. Its tensor square is the unit and its self-symmetry is \(c_{L,L}=-\operatorname{id}\). Any tensor functor to ordinary vector spaces must carry \(L\) to a one-dimensional vector space, because its dimension has square one. The ordinary symmetry on its tensor square is \(+\operatorname{id}\). Symmetric compatibility would identify these two maps. Faithfulness and \(2\ne0\) rule this out. The remaining categorical hypotheses hold componentwise on the even and odd summands; duals are the usual graded duals and the Koszul sign gives their evaluation symmetry. The attached exact calculation checks the two signs. The corrected theorem is the preceding reconstruction with a symmetric fibre functor; using super fibre functors gives a different reconstruction problem.
 \end{proof}
 
-\section{Grothendieck's tensor divided-power categories and cellwise dessins after Mulase and Penkava}
+\section{Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava}
 \label{section-grothendieck-s-tensor-divided-power-cate-2}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 749. This chapter compares divided-power structures, polynomial-law composition and reconstruction from additive test functors, then develops exact-category and fibrewise rank criteria. The full-action theorem (thm:reconstruction) and recovery corollary (cor:homotopy-recovery) apply Horel’s binomial-ring model(2025, first version2022) and Mandell’s integral cochain theorems(2006); the distinction between their mapping spaces is essential. Other results give exact Kummer images and a general number-field index bound, classify cellwise automorphisms of clean dessins, and count pinning orbits. The algebraic comparisons extend the Stacks Project chapters Categories, Divided Power Algebra, Simplicial Methods, Derived Categories and More on Algebra; whole-result comparisons distinguish the relevant cone and perfection ingredients. It continues the package’s polynomial-law and lattice themes, while the extracted test-action and bare-axiom definitions that cannot be recovered are explicitly identified in the corresponding records.
+
+\begin{proposition}[Orbit count and stabilizers for pinned maps]
 \label{proposition-prop-pinning-count}
+For a finite combinatorial map \(C\) of a fixed finite type \(T\), a pinning is an isomorphism from the chosen type object \(T\) to the type data of \(C\). Write \(\gamma_T=|\operatorname{Aut}(T)|\), \(A_C=\operatorname{Aut}(C)\), and let \(I_C\) and \(K_C\) be the image and kernel of the induced action of \(A_C\) on the type data, identified with \(T\). These are finite combinatorial automorphism groups. Changing that identification conjugates the image and does not change its order. The set \(\mathcal M(T)\) below is taken with the chosen connectedness and genus restrictions.
+
 If \(\mathcal M(T)\) is the finite set of unpinned isomorphism classes
 of type \(T\), with any specified connectedness or genus restrictions,
 then the number of pinned isomorphism classes is
@@ -74,9 +79,18 @@ number.
 
 \begin{example}[Scalar degrees do not provide strict polynomial enrichment]
 \label{example-ex-enrichment}
-Even with all unit maps invertible, the bare axioms do not force the maps
-\(f\mapsto G^p(f)\) on Hom modules to be homogeneous polynomial laws of
-degree \(p\), natural for composition.
+Scalar-degree conditions and the bare tensor divided-power axioms, even with invertible unit maps, do not force the operations \(f\mapsto G^p(f)\) on Hom modules to admit homogeneous polynomial laws of degree \(p\) compatible with composition. Here a homogeneous degree-\(p\) law on \(\operatorname{Hom}_k(X,Y)\) is a family of maps
+\[A\otimes_k\operatorname{Hom}_k(X,Y)\longrightarrow
+A\otimes_k\operatorname{Hom}_k(G^pX,G^pY)\]
+natural in every commutative \(k\)-algebra \(A\) and scaling by \(a^p\) when its input is multiplied by \(a\in A\); compatibility with composition is required as an identity of laws.
+
+A concrete counterexample uses finite-dimensional nonnegatively internally graded \(\mathbb F_2\)-vector spaces and degree-zero maps, with the usual graded tensor product and unit in internal degree zero. Let \(T\) discard internal degree zero and let \(D^a\) be the ordinary divided-power functor. Define a separate external grading by
+\[G^nX=\bigoplus_{a+3b=n}D^aX\otimes D^b(TX).\]
+The exponential comparisons come from additivity of \(T\) and the divided-power decomposition. Here \(G^0=\mathbf1\), \(G^1=\operatorname{id}\), \(G^n\mathbf1=\mathbf1\), and scalar-degree homogeneity holds for both scalars of \(\mathbb F_2\). Let \(i_n:D^n\to G^n\) and \(\pi_n:G^n\to D^n\) be the inclusion and projection of the summand \(b=0\). For \(p,q\ge2\), use
+\[\alpha^G_{p,q}
+=i_p^{G^qX}D^p(i_q^X)\alpha^D_{p,q}\pi_{pq}^X:
+G^{pq}X\longrightarrow G^p(G^qX),\]
+where \(\alpha^D\) is ordinary divided-power substitution; indices equal to one use identities and zero indices use the canonical unit maps. These data satisfy the stated bare structure, but the required polynomial enrichment does not exist. In particular, when \(V\) is concentrated in internal degree one, the internal-degree-one summand of \(G^3V=D^3V\oplus V\) carries \(G^3(f)\) as the linear map \(f\), which obstructs a cubic enrichment compatible with composition.
 \end{example}
 
 
@@ -2846,11 +2860,16 @@ and both count mechanisms are in
 `monoid/code/rees\_c2\_nine\_acts.py`.
 \end{proof}
 
-\section{Named}
-\label{section-named-11}
+\section{Finite-corner reductions and rational cohomology obstructions}
+\label{section-finite-corner-reductions-and-rational-co-11}
+
+\noindent
+Results library, Chapter 622. This chapter develops reductions for finite monoids, their actions and collages, with emphasis on rational second homology and degree-two cup products. It distinguishes maps of the original categories from action quotients, contracted-algebra calculations and component comparisons. The small-state and original-corner classifications retain their exact order, action, detection and Betti-number assumptions; unrestricted conclusions are not inferred from numerical profiles alone. It continues the finite-monoid and original-ideal work of chapters 608 and 620, with Categories, Simplicial Methods, Homological Algebra, Derived Categories and Topology as contextual Stacks background. Historical computations are carried as source reports unless an event expressly records a new execution.
 
 \begin{lemma}[Two original actors with radical difference]
 \label{lemma-cp2-a-eight-source-triangular-field-radical-difference-rows}
+Write \(T_2(\mathbb Q)\) for the algebra of upper triangular \(2\times2\) rational matrices, and \(\operatorname{rad}\) for the Jacobson radical. A trivial \(2\times2\) minimal band is \(K=\{e_{ij}:i,j\in\{0,1\}\}\) with \(e_{ij}e_{hk}=e_{ik}\). The augmentation \(Re\to\mathbb Q\) sends every monoid basis vector in \(Re\) to1. Bars denote images in \(A=R/\mathbb QK\). The original row and column transformations are defined by \(m e_{ij}=e_{\lambda_m(i),j}\) and \(e_{ij}m=e_{i,\rho_m(j)}\).
+
 Let \(M\) be an eight-element monoid whose proper
 original minimal ideal \(K\) is the trivial
 \(2\times2\) band.
@@ -2887,7 +2906,7 @@ detector, or finite multiplication census is assumed.
 
 
 \begin{proof}
-\par\noindent\textit{An original radical difference in the triangular field remainder.}
+\textit{An original radical difference in the triangular field remainder}
 
 \begin{lemma}[Two original actors with radical difference]
 Let \(M\) be an eight-element monoid whose proper
@@ -3083,7 +3102,7 @@ No physical inventory or unrestricted lower bound
 is changed.
 \end{proof}
 
-\begin{lemma}[The original five-element triangular right-character types]
+\begin{lemma}[Four original five-element triangular right-character types]
 \label{lemma-cp2-a-five-element-right-zero-pair-triangular-right-characte}
 Let \(N\) be a five-element monoid with original minimal
 ideal \(K=\{p_0,p_1\}\), where \(p_ip_j=p_j\).
@@ -3106,12 +3125,12 @@ The remaining products are:
  {\rm D}&a&b&a&b&p_i&p_i .
  \end{array}
  \qquad(\text{1})\]
-No finite multiplication-table enumeration is required.
+No finite multiplication-table enumeration is required. Here \(T_2(\mathbb Q)\) is the algebra of upper-triangular two-by-two rational matrices; \(W\) carries the right action induced by multiplication in \(\mathbb QN\).
 \end{lemma}
 
 
 \begin{proof}
-\par\noindent\textit{Four original opposite monoids in the triangular residual.}
+\textit{Four original opposite monoids in the triangular residual}
 
 \begin{lemma}[The original five-element triangular right-character types]
 Let \(N\) be a five-element monoid with original minimal
@@ -3275,7 +3294,7 @@ No whole numerical profile, physical inventory or
 unrestricted bound is changed.
 \end{proof}
 
-\begin{lemma}[Lifting the binary five-state action images]
+\begin{lemma}[Sections of right-zero layer quotients]
 \label{lemma-cp2-a-right-zero-layer-image-sections}
 Let \(N\) be a finite monoid with minimal ideal \(K\).
 Let \(H\) be one of
@@ -3293,7 +3312,7 @@ No row-count or trivial-group assumption on \(K\) is needed.
 
 
 \begin{proof}
-\par\noindent\textit{A fixed left core on five states.}
+\textit{A fixed left core on five states}
 
 \begin{lemma}[Lifting the binary five-state action images]
 Let \(N\) be a finite monoid with minimal ideal \(K\).
@@ -3451,7 +3470,7 @@ A constant with value \(i\) sends \(w\) either to \(u_i\)
 or to \(b_i\).
 Let \(F_{A,i}\), for \(A\in\{U,B\}\), denote the map
 \[u_j\mapsto u_i,\qquad b_j\mapsto b_i,\qquad
- w\mapsto \begin{cases}u_i,&A=U,\\b_i,&A=B.\end{cases}\]
+ w\mapsto \begin{cases}u_i,&A=U,\\ b_i,&A=B.\end{cases}\]
 In right-action order,
 \(F_{A,i}F_{D,j}=F_{A,j}\).
 Closure and the absence of a fixed binary core point
@@ -3507,22 +3526,18 @@ all-fixed, and it makes no whole five-state budget or
 global nineteen-arrow closure claim.
 \end{proof}
 
-\begin{lemma}[Folding a whole outside right-core orbit]
+\begin{lemma}[An entire outside right-core orbit admits an actual biset fold]
 \label{lemma-cp2-a-mixed-binary-fixed-whole-outside-core-fold}
-Let \(S\) be a finite \(N\)--\(M\) biset with
+Let \(M,N\) be monoids with minimal ideals \(K_M,K_N\), and let \(S\) be a finite set with commuting unital left \(N\)- and right \(M\)-actions. Suppose
 \[K_NS=U=F\sqcup O,\qquad |F|=2,\]
-where \(F\) consists of \(N\)-fixed states and \(O\)
-is one nonsingleton individual minimal left-core orbit.
-Assume there is no nonempty right permutation subact.
-If \(T=S\setminus U\) is one individual minimal right-core
-orbit, there is an actual biset retraction \(S\to U\)
-fixing \(U\) and retaining both original corner actions.
-The size of \(T\) and the original local groups are unrestricted.
+where every state of \(F\) is fixed by all of \(N\) and \(O\) is one nonsingleton individual minimal left-core orbit. Here such a left-core orbit is \(K_Nu\) for a core state \(u\); an individual right-core orbit is analogously \(tK_M\) for a right-core state \(t\). Assume \(S\) has no nonempty right permutation subact, meaning no nonempty right \(M\)-invariant subset on which every right actor acts bijectively.
+
+If the entire complement \(T=S\setminus U\) is one individual minimal right-core orbit, there is a map \(r:S\to U\) with \(r|_U=\operatorname{id}_U\) satisfying \(r(nsm)=n\,r(s)m\) for every \(n\in N\), \(s\in S\), and \(m\in M\). Thus it is an actual biset retraction with the inclusion as a literal section, retaining both original corner actions. The size of \(T\) and the original local groups are unrestricted.
 \end{lemma}
 
 
 \begin{proof}
-\par\noindent\textit{The mixed binary core with three outside states.}
+\textit{The mixed binary core with three outside states}
 
 \begin{lemma}[Folding a whole outside right-core orbit]
 Let \(S\) be a finite \(N\)--\(M\) biset with
@@ -3687,17 +3702,17 @@ No such unverified fold, complete seven-state obstruction,
 numerical inventory or physical ledger change is asserted.
 \end{proof}
 
-\begin{lemma}[The full-biset fold in the mixed two-transient case]
+\begin{lemma}[Two outside states admit a full-biset fold unless the right core is already inside]
 \label{lemma-cp2-a-mixed-fixed-single-orbit-two-transient-fold}
-Let \(M,N\) be finite monoids and let \(S\) be an
+For monoids \(M,N\) and a set \(S\) with commuting unital left \(N\)- and right \(M\)-actions, write \(\mathcal C(M,N,S)\) for the category with objects \(0,1\), endomorphism monoids \(M,N\), arrows \(S\) from \(0\) to \(1\), no arrows back, and composition \(nsm\) given by those actions. Write \(B\) for nerve realization; \(BM\) is the realization of the one-object monoid category. Let \(K_M,K_N\) denote the original minimal ideals. Let \(M,N\) be finite monoids and let \(S\) be an
 \(N\)--\(M\) biset with minimal left core
 \[U=K_NS=F\sqcup O,\qquad |F|\in\{2,3\}.\]
 Suppose \(F\) consists of \(N\)-fixed states, \(O\) is
-one nonsingleton individual left-core orbit, and
+one nonsingleton individual left-core orbit, that is, a minimal nonempty \(N\)-invariant subset with at least two states, and
 \(|S\setminus U|=2\).
-Assume there is no nonempty right permutation \(M\)-subact.
+Assume there is no nonempty right \(M\)-invariant subset of \(S\) on which every element of \(M\) acts by a permutation.
 Then either \(SK_M\subseteq U\), or there is an actual
-biset retraction \(r:S\to U\) fixing \(U\) pointwise.
+biset retraction \(r:S\to U\) fixing \(U\) pointwise and satisfying \(r(nsm)=nr(s)m\) for all \(n\in N,s\in S,m\in M\).
 Both full corner actions are retained.
 No restriction on the original minimal local groups or
 outside corner actors is imposed.
@@ -3705,7 +3720,7 @@ outside corner actors is imposed.
 
 
 \begin{proof}
-\par\noindent\textit{A mixed fixed core with two outside states.}
+\textit{A mixed fixed core with two outside states}
 
 \begin{lemma}[The full-biset fold in the mixed two-transient case]
 Let \(M,N\) be finite monoids and let \(S\) be an
@@ -3865,18 +3880,18 @@ not every seven-state configuration or any whole numerical
 profile. No physical ledger or global lower bound changes.
 \end{proof}
 
-\begin{lemma}[The right core lies in the left core]
+\begin{lemma}[A nongroup binary-pair core gives an explicit corner retract or right-core containment]
 \label{lemma-cp2-a-six-binary-pair-nongroup-core-containment}
-Let \(S\) be a left-\(N\), right-\(M\) biset for finite monoids,
+For monoids \(M,N\) and a set \(S\) with commuting unital left \(N\)- and right \(M\)-actions, write \(\mathcal C(M,N,S)\) for the category with objects \(0,1\), endomorphism monoids \(M,N\), arrows \(S\) from \(0\) to \(1\), no arrows back, and composition \(nsm\) given by those actions. Write \(B\) for nerve realization; \(BM\) is the realization of the one-object monoid category. Let \(K_M,K_N\) denote the original minimal ideals. Let \(S\) be a left-\(N\), right-\(M\) biset for finite monoids,
 with six states. Suppose its minimal left core is
-\[U=A\sqcup B,\qquad
+\[U=K_NS=A\sqcup B,\qquad
  A=\{A_0,A_1\},\quad B=\{B_0,B_1\},\]
 where \(A,B\) are isomorphic individual binary \(N\)-core orbits.
 Use the indicated equivariant identification, and write
 \(S\setminus U=\{w,z\}\).
 Assume the common binary \(N\)-action is not a permutation
 action and that \(S\) has no nonempty right permutation
-\(M\)-subact.
+\(M\)-subact, meaning a nonempty right-invariant subset on which every right actor is a bijection.
 
 Then the transformation image of \(K_N\) is the rectangular
 band consisting of the maps
@@ -3885,7 +3900,7 @@ band consisting of the maps
  \qquad(\text{1})\]
 where \(i=0,1\) and \(c\) ranges over a nonempty set
 \(\mathcal P\subseteq\{A,B\}^{\{w,z\}}\).
-If \(|\mathcal P|=1\), the collage admits an actual
+If \(|\mathcal P|=1\), choose any idempotent \(e\in K_N\); the collage admits an actual
 corner-and-state retraction retaining \(M\) and replacing
 \(N,S\) by \(1,eS\), with \(|eS|=2\).
 If \(|\mathcal P|\ge2\), then
@@ -3896,7 +3911,7 @@ No hypothesis on the original minimal local groups is used.
 
 
 \begin{proof}
-\par\noindent\textit{Both corners detected in the nongroup binary-pair branch.}
+\textit{Both corners detected in the nongroup binary-pair branch}
 
 \begin{lemma}[The right core lies in the left core]
 Let \(S\) be a left-\(N\), right-\(M\) biset for finite monoids,
@@ -4063,7 +4078,7 @@ act, its group of equivariant automorphisms is trivial.
 
 
 \begin{proof}
-\par\noindent\textit{Refining the all-fixed six-state cores.}
+\textit{Refining the all-fixed six-state cores}
 
 \begin{lemma}[Automorphisms of a small nonpermutation core]
 Let \(O\) be a transitive right act of a finite monoid,

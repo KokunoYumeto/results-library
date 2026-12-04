@@ -4260,16 +4260,19 @@ would force \(\sigma=\mp1\) everywhere. Their ranks sum to two,
 so each is one. The PID case was proved above.
 \end{proof}
 
-\section{Grothendieck's question on symmetric-group lattices over local rings}
-\label{section-grothendieck-s-question-on-symmetric-gro-4}
+\section{Symmetric-group lattices over local coefficient rings}
+\label{section-symmetric-group-lattices-over-local-coef-4}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 744. This chapter studies the polynomial map from symmetric functions to the graded exact Grothendieck ring of symmetric-group lattices, with generators given by trivial representations and products by induction. The summary theorem (thm:answers) collects positive coefficient-ring classes and counterexamples, while individual results describe exact torsion orders, split subgroups and detectors annihilating Young permutation lattices. The completion theorem (thm:completion-generic-kernel) separates full-group injectivity from the identification of generic-specialization kernels. The regular-local, curvilinear and distinguished-monic results compare generation with coefficient-ring regularity, and the truncation and vertical constructions retain their exact ramification restrictions. Homological tools include exact-category cofinality as in Weibel, the singularity-category constructions cited to Orlov (2011) and Burke and Walker (2012), and the Stacks chapters Commutative Algebra, More on Algebra, Divisors and Derived Categories of Schemes. The longer lattice treatment in chapter0756 supplies related formulations whose whole statements are compared individually.
+
+\begin{lemma}[Even homology length for symmetric matrix factorizations]
 \label{lemma-lem-symmetric-factorization-parity}
-Assume that \(O\) is complete and satisfies the hypotheses of the
-theorem. Put \(B=O[[x]]\) and \(q(x)=(1+x)^p-1\).
-If a square matrix \(D\) over \(B\) satisfies \(D^2=q(x)I\), then
+Let \(O\) be a complete discrete valuation ring of mixed characteristic \((0,p)\), where \(p\) is odd. Let \(v_O\) be its normalized valuation, put \(e=v_O(p)\), and assume
+\[v_2(e)>v_2(p-1),\]
+where \(v_2(m)\) is the exponent of \(2\) in a positive integer \(m\). Put \(B=O[[x]]\) and \(q(x)=(1+x)^p-1\). If a square matrix \(D\) over \(B\) satisfies \(D^2=q(x)I\), let \(D(0)\) denote evaluation at \(x=0\). Then
 \[H(D(0))=\ker D(0)/\operatorname{im}D(0)\]
-has finite \(O\)-length, and that length is even.
+is an \(O\)-module of finite composition length, and that length is even.
 \end{lemma}
 
 
@@ -4381,10 +4384,12 @@ and the maximal ideal contributes \(k\). All values are zero.
 Thus \(\chi\) is identically zero, proving the lemma.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Cohen presentation for a curvilinear special fibre]
 \label{lemma-lem-curvilinear-cohen-presentation}
-Under the hypotheses of Theorem~[thm:curvilinear-special-fibre],
-the presentation [eq:curvilinear-presentation] exists.
+Let \((A,\mathfrak m,k)\) be a complete Noetherian local ring of mixed characteristic \((0,p)\) such that multiplication by \(p\) is injective, \(A/pA\) is Artinian, and its embedding dimension is at most one. Here the embedding dimension of the Artinian local ring \(C=A/pA\) with maximal ideal \(\mathfrak n\) is \(\dim_k\mathfrak n/\mathfrak n^2\).
+There is a complete discrete valuation subring \(O\subset A\) with uniformizer \(p\) and residue field \(k\) such that, for \(n=\operatorname{length}_{A/pA}(A/pA)\),
+\[A\cong O[t]/F,\qquad F=t^n+\sum_{i=0}^{n-1}a_it^i,\qquad a_i\in pO.\]
+The elements \(1,t,\ldots,t^{n-1}\) form an \(O\)-basis. If \(n=1\), then \(A=O\).
 \end{lemma}
 
 
@@ -4457,8 +4462,10 @@ one displayed \(O\)-basis onto the other and is therefore an
 isomorphism. This proves the lemma.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Separating a primitive element by a p-adic functional]
 \label{lemma-lem-padic-separation}
+Let \(p\) be a prime, let \(\mathbb Z_{(p)}\) denote localization at the prime ideal \((p)\), and let \(\mathbb Z_p\) denote the ring of \(p\)-adic integers.
+
 Let \(O=\mathbb Z_{(p)}\), let \(M\) be a torsion-free \(O\)-module, and let
 \(m\in M\setminus pM\). There is an \(O\)-linear map
 \[\varphi:M\longrightarrow\mathbb Z_p,\qquad \varphi(m)=1.\]
@@ -4496,37 +4503,33 @@ It sends \(m\) to \(1\). Only finite linear combinations occur at every
 stage, so the proof imposes no restriction on the cardinality of \(S\).
 \end{proof}
 
-\section{Grothendieck's tensor divided-power categories and cellwise dessins after Mulase and Penkava}
+\section{Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava}
 \label{section-grothendieck-s-tensor-divided-power-cate-5}
+
+\noindent
+Results library, Chapter 749. This chapter compares divided-power structures, polynomial-law composition and reconstruction from additive test functors, then develops exact-category and fibrewise rank criteria. The full-action theorem (thm:reconstruction) and recovery corollary (cor:homotopy-recovery) apply Horel’s binomial-ring model(2025, first version2022) and Mandell’s integral cochain theorems(2006); the distinction between their mapping spaces is essential. Other results give exact Kummer images and a general number-field index bound, classify cellwise automorphisms of clean dessins, and count pinning orbits. The algebraic comparisons extend the Stacks Project chapters Categories, Divided Power Algebra, Simplicial Methods, Derived Categories and More on Algebra; whole-result comparisons distinguish the relevant cone and perfection ingredients. It continues the package’s polynomial-law and lattice themes, while the extracted test-action and bare-axiom definitions that cannot be recovered are explicitly identified in the corresponding records.
 
 \begin{proposition}[Scalar-weight ambiguity]
 \label{proposition-prop-scalar-weights}
-Let \(A=\bigoplus_{m\ge0}A_m\), with the scalar \(\lambda\in\mathbb Z\) acting
-as \(\lambda^m\) on \(A_m\), and use \(0^0=1\). Put
-\[d_{n,m}=\gcd_{\lambda\in\mathbb Z}|\lambda^n-\lambda^m|\quad(n\ne m).\]
-The simultaneous weight-\(n\) eigenspace is exactly
+Let \(A=\bigoplus_{m\ge0}A_m\) be a direct sum of abelian groups. For each \(\lambda\in\mathbb Z\), let \(w_\lambda\) be the endomorphism acting on \(A_m\) as multiplication by \(\lambda^m\), with \(0^0=1\). The simultaneous weight-\(n\) eigenspace is \(\{x\in A:w_\lambda x=\lambda^n x\text{ for all }\lambda\in\mathbb Z\}\). Write \(A_m[d]=\{x\in A_m:dx=0\}\). For distinct nonnegative integers \(n,m\), put
+\[d_{n,m}=\gcd_{\lambda\in\mathbb Z}|\lambda^n-\lambda^m|.\]
+The weight-\(n\) eigenspace is exactly
 \[A_n\oplus\bigoplus_{m\ne n}A_m[d_{n,m}].\]
-If one index is zero then \(d_{n,m}=1\). For positive distinct indices
-put \(s=\min(n,m)\) and \(h=|n-m|\). For an odd prime \(\ell\),
+If one index is zero, then \(d_{n,m}=1\). For positive distinct indices put \(s=\min(n,m)\) and \(h=|n-m|\). If \(v_\ell\) denotes the exponent of the prime \(\ell\) in an integer, then for odd \(\ell\),
 \[v_\ell(d_{n,m})=
- \begin{cases}
- 0,&\ell-1\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  h,\\
- \min\{s,1+v_\ell(h)\},&\ell-1\mid h,
- \end{cases}\]
+\begin{cases}
+0,&\ell-1\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  h,\\
+\min\{s,1+v_\ell(h)\},&\ell-1\mid h,
+\end{cases}\]
 and
 \[v_2(d_{n,m})=
- \begin{cases}
- \min\{s,1\},&h\text{ odd},\\
- \min\{s,2+v_2(h)\},&h\text{ even}.
- \end{cases}\]
-Over a commutative ring \(k\), replace \((d_{n,m})\) by the ideal
-\(I_{n,m}(k)=(\lambda^n-\lambda^m:\lambda\in k)\). For several
-scalar variables the corresponding ideal is
-\(\sum_j I_{n_j,m_j}(k)\). Distinct positive weights over \(\mathbb F_q\)
-coincide on every scalar exactly when \(q-1\) divides their difference;
-over an infinite field every pair of distinct weights is separated.
-Naturality after all commutative scalar extensions separates distinct
-weights over every ring, with no torsion hypothesis.
+\begin{cases}
+\min\{s,1\},&h\text{ odd},\\
+\min\{s,2+v_2(h)\},&h\text{ even}.
+\end{cases}\]
+For a direct sum of modules over a commutative ring \(k\), replace the principal ideal \((d_{n,m})\) by
+\[I_{n,m}(k)=(\lambda^n-\lambda^m:\lambda\in k),\]
+and replace the corresponding torsion subgroup by its ideal annihilator. For several scalar variables and multidegrees \((n_j),(m_j)\), the corresponding ideal is \(\sum_j I_{n_j,m_j}(k)\). Distinct positive weights over \(\mathbb F_q\) coincide on every scalar exactly when \(q-1\) divides their difference. Over an infinite field every pair of distinct weights is separated. Requiring naturality after all commutative scalar extensions separates distinct weights over every ring, with no torsion hypothesis.
 \end{proposition}
 
 

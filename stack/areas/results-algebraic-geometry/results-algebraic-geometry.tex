@@ -24,7 +24,7 @@
 \label{section-introduction}
 
 \noindent
-This chapter collects the results of this project's AI research runs in this area, 388 of them, from 28 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+This chapter collects the results of this project's AI research runs in this area, 410 of them, from 31 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
 
 \section{Flatness and torsor descent in Grothendieck’s quotient questions}
 \label{section-flatness-and-torsor-descent-in-grothendi-1}
@@ -2579,16 +2579,237 @@ For the exact replacement, the left side means that \(L\) is \((n-2)\)-connected
 show, by applying them in consecutive degrees, that \(H_j(L,\mathbb Z)=0\) for \(1\leq j\leq n-3\), while \(H_{n-2}(L,\mathbb Z)\) is finite torsion. In degree \(n-1\), its Ext group is precisely the torsion subgroup of \(H^{n-1}(L,\mathbb Z)\), since the Hom quotient is free. The last hypothesis therefore kills \(H_{n-2}(L,\mathbb Z)\). Starting with \(\pi_1(L)=0\), successive Hurewicz isomorphisms now kill every \(\pi_j(L)\) for \(j\leq n-2\). This proves the required connectivity and both directions of the criterion.
 \end{proof}
 
-\section{Limits of morphism reconstruction from local rings, after Grothendieck Cohomology and motives IV: schemes, XXIII}
-\label{section-limits-of-morphism-reconstruction-from-l-3}
+\section{Limits of reconstructing morphisms from networks of local rings}
+\label{section-limits-of-reconstructing-morphisms-from--3}
+
+\noindent
+Results library, Chapter 757. This chapter compares scheme morphisms with point maps and local-ring maps compatible under specialization. The network-failure theorem (thm:23-network-failure) constructs compatible local data and compatible germs with no global morphism, while the specialization-uniqueness theorem (thm:23-uniqueness-failure) isolates a separate failure of uniqueness. The remaining results give faithfulness and positive reconstruction statements under their stated finiteness, separatedness or sheaf hypotheses, together with a direct-sum/product example. The proofs use scheme gluing, equalizers and finite localization arguments, with supplied references to the Stacks Project (2026), Ferrand (2004) and Held (2025) for the sheaf and coherent-section criteria. Its dossier comparison identifiers name antecedent reconstruction claims but are not available as complete units in this package.
+
+\begin{theorem}[Compatible local data without a morphism]
+\label{theorem-thm-23-network-failure}
+For \(k\)-schemes \(X,Y\), a local-ring network morphism in \(\operatorname{Net}_k(X,Y)\) is a specialization-preserving point map \(\phi:|X|\to|Y|\) together with local \(k\)-algebra homomorphisms \(\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\), compatible with the canonical local-ring maps under every generization; continuity is not part of this data. On the Zariski space of \(X\), let \(\mathcal F_Y(U)=\operatorname{Hom}_k(U,Y)\) for each open \(U\subset X\). Its stalk \((\mathcal F_Y)_x\) consists of germs of such morphisms near \(x\), and \(\varprojlim_x(\mathcal F_Y)_x\) denotes families of germs compatible under generization. For a polynomial \(h\), \(D(h)\) is the distinguished open where \(h\) is invertible. A closed point \(a\in k\) of \(\operatorname{Spec}k[t]\) means the prime \((t-a)\).
+
+Let \(k\) be an infinite algebraically closed field and
+\(X=\operatorname{Spec}k[t]\), with generic point \(\eta\). Glue
+\(U_*=\operatorname{Spec}k[t]\) and one further chart \(U_a=\operatorname{Spec}k[t]\) for each
+\(a\in k\) by the identity on \(D(t-a)\) between \(U_*\) and \(U_a\).
+For \(a\ne b\), the overlap of \(U_a\) and \(U_b\) is
+\(D((t-a)(t-b))\), again with the identity transition. Denote the
+resulting scheme by \(Y\), its common generic point by \(\eta_Y\),
+and the point \(t=a\) in \(U_a\) by \(a_a\).
+
+The scheme \(Y\) is locally Noetherian and locally of finite type over
+\(k\), is nonseparated, and is not quasi-compact. The assignments
+\[\phi(\eta)=\eta_Y,\qquad \phi(a)=a_a\quad(a\in k),\]
+with identity maps on \(k(t)\) and \(k[t]_{(t-a)}\), define an element
+of \(\operatorname{Net}_k(X,Y)\). It is not induced by a scheme morphism; specifically,
+\[\phi^{-1}(U_a)=\{\eta,a\}\]
+is not open.
+
+Let \(j_*,j_a:X\to Y\) be the chart inclusions with the indicated
+coordinate identifications. The germ of \(j_a\) at each closed point
+\(a\), together with the germ of \(j_*\) at \(\eta\), is a compatible
+family in \(\varprojlim_x(\mathcal F_Y)_x\) that has no global representative.
+\end{theorem}
+
+
+\begin{proof}
+The proposed overlaps are open. On three extra charts their common
+overlap is the complement of the corresponding three points, and all
+transition maps are the identity on the coordinate \(t\). The same
+description with one or two excluded points applies when the base
+chart occurs. Thus the cocycle and overlap conditions hold. Scheme
+gluing, Lemma \ref{schemes-lemma-glue}, Lemma \ref{schemes-lemma-glue-schemes}, constructs \(Y\) with
+these charts as open subschemes and with precisely the stated
+intersections. Their structural maps to \(\operatorname{Spec}k\) agree on overlaps,
+so \(Y\) is a \(k\)-scheme.
+
+Each chart is an affine line over \(k\). Hence \(Y\) is locally
+Noetherian and locally of finite type. Its points are the common
+generic point, one base point \(a_*\) for each \(a\in k\), and one extra
+point \(a_a\) for each \(a\in k\). Indeed, for \(b\ne a\), the point
+\(t=b\) of \(U_a\) is identified with \(b_*\) through \(D(t-a)\), while
+the point \(t=a\) of \(U_a\) lies in none of the other charts. No
+identification can merge \(a_a\) with another point because every
+overlap involving \(U_a\) omits that point.
+
+The displayed chart cover has no finite subcover: after finitely
+many \(U_a\) have been selected, an extra point belonging to any
+unselected chart is still missing, even if \(U_*\) is selected.
+Thus \(Y\) is not quasi-compact. It is not separated either. Fix \(a\).
+The maps \(j_*,j_a:X\to Y\) agree on \(D(t-a)\) and differ at \(a\).
+If \(Y\) were separated over \(k\), their equalizer would be a closed
+subscheme of \(X\) by Lemma \ref{schemes-lemma-where-are-they-equal}. Its defining
+ideal would map to zero in \(k(t)\), because the generic point factors
+through the equalizer. The injection \(k[t]\hookrightarrow k(t)\)
+would make this ideal zero, forcing equality of the two maps on
+\(X\), a contradiction.
+
+The only nonidentity specializations in \(X\) are
+those in which \(\eta\) specializes to a closed point \(a\in k\). In \(Y\) the point
+\(\eta_Y\) specializes to \(a_a\), so \(\phi\) preserves these
+specializations. The chart coordinates identify
+\[\mathcal O_{Y,\eta_Y}=k(t),\qquad
+ \mathcal O_{Y,a_a}=k[t]_{(t-a)}.\]
+The homomorphism from the second ring to the first is the ordinary
+localization. The identity homomorphisms prescribed in the theorem
+are local, are \(k\)-linear, and commute with these localization maps.
+This verifies every condition for a network morphism over \(k\).
+
+The chart \(U_a\) contains \(\eta_Y\) and \(a_a\) but no extra point
+\(b_b\) with \(b\ne a\). Therefore \(\phi^{-1}(U_a)=\{\eta,a\}\).
+Every nonempty open subset of \(\operatorname{Spec}k[t]\) contains a distinguished
+open \(D(h)\) for some nonzero polynomial \(h\). Such a polynomial
+vanishes at only finitely many elements of \(k\), so \(D(h)\) contains
+all but finitely many closed points. Since \(k\) is infinite,
+\(\{\eta,a\}\) cannot be open. The point map of a scheme morphism
+is continuous, so the network has no inducing scheme morphism.
+
+Finally, \(j_a\) and \(j_*\) agree on the open \(D(t-a)\), which contains
+\(\eta\). Their germs at \(\eta\) are consequently equal. This verifies
+compatibility of the prescribed germs for every nonidentity
+generization in \(X\); there are no other conditions to check.
+If \(f:X\to Y\) represented this family, equality of its germ with
+that of \(j_a\) at \(a\) would give \(f(a)=a_a\), and equality at
+\(\eta\) would give \(f(\eta)=\eta_Y\). Its point map would be \(\phi\),
+contradicting the failure of continuity. Thus the compatible family
+is not a global section of \(\mathcal F_Y\).
+\end{proof}
+
+\begin{theorem}[Failure of uniqueness of morphism germs under generization]
+\label{theorem-thm-23-uniqueness-failure}
+For a \(k\)-scheme \(Z\) and the source scheme \(X\) below, let \(\mathcal F_Z\) be the Zariski sheaf on \(X\) defined by \(\mathcal F_Z(V)=\operatorname{Hom}_k(V,Z)\) for every open \(V\subseteq X\). Its stalk at \(x\) consists of germs of such morphisms on neighborhoods of \(x\). If \(x'\) is a generization of \(x\), restriction of representatives gives the canonical map \((\mathcal F_Z)_x\to(\mathcal F_Z)_{x'}\).
+
+Let \(k\) be a field and let \(Z\) be the line with doubled origin:
+two charts \(Z_+=\operatorname{Spec}k[u]\), \(Z_-=\operatorname{Spec}k[u]\) glued by the identity
+on \(D(u)\). Put \(X=\operatorname{Spec}k[t]\). The two chart morphisms
+\(i_+,i_-:X\to Z\) defined by \(u\mapsto t\) agree on \(\operatorname{Spec}k(t)\)
+but differ on \(X\), although \(k[t]\to k(t)\) is injective.
+The target \(Z\) is Noetherian and of finite type over \(k\).
+Their germs at \((t)\) are different, whereas their germs at
+\(\eta=(0)\) agree.
+
+If \(k\) is infinite and algebraically closed, then for this same fixed
+target \(Z\) the map
+\[(\mathcal F_Z)_{(t-a)}\longrightarrow(\mathcal F_Z)_\eta\]
+is noninjective for every \(a\in k\). Consequently there is no open
+neighborhood \(W\) of \(\eta\) such that all maps
+\((\mathcal F_Z)_z\to(\mathcal F_Z)_\eta\), for \(z\in W\), are injective.
+\end{theorem}
+
+
+\begin{proof}
+The two affine charts and the specified isomorphism on \(D(u)\)
+define the classical doubled-origin scheme
+Example \ref{schemes-example-affine-space-zero-doubled}. They form a finite cover by
+Noetherian affine schemes, so \(Z\) is Noetherian. They also give a
+quasi-compact scheme locally of finite type over \(k\), hence of
+finite type over \(k\).
+
+The chart maps \(i_+\) and \(i_-\) coincide on \(D(t)\) by the gluing
+identification. In particular their composites with \(\operatorname{Spec}k(t)\)
+coincide. At \(t=0\) they take the two distinct origins as their
+values; they are therefore different maps. The ring \(k[t]\) is a
+domain, so its map to \(k(t)\) is injective. If the two germs at
+\((t)\) were equal, the maps would agree on a neighborhood of that
+point and would have the same value there, a contradiction. At
+\(\eta\) they have the same germ because they already agree on
+\(D(t)\).
+
+Now suppose \(k\) is infinite and algebraically closed. For each
+\(a\in k\), define \(h_{a,+},h_{a,-}:X\to Z\) through the two charts
+by the algebra maps \(u\mapsto t-a\). These morphisms agree on
+\(D(t-a)\) and send \(a\) to the two different origins. Their germs at
+\(a\) are distinct, while their images in \((\mathcal F_Z)_\eta\) agree.
+Thus the specialization map is noninjective at every closed point
+\(a\). Every open neighborhood of \(\eta\) contains a closed point,
+indeed all but finitely many of them. No such neighborhood can
+make all the indicated maps injective.
+\end{proof}
+
+\begin{proposition}[Faithfulness of local-ring networks for arbitrary schemes]
+\label{proposition-prop-23-faithfulness}
+For schemes \(X,Y\) over \(S\), an element of \(\operatorname{Net}_S(X,Y)\) consists of a specialization-preserving map \(\phi:|X|\to|Y|\) over \(|S|\), together with local ring homomorphisms \(\lambda_x:\mathcal O_{Y,\phi(x)}\to\mathcal O_{X,x}\) compatible with the structural maps from \(\mathcal O_{S,s}\), where \(s\) is the common image of \(x\) and \(\phi(x)\). For every generization \(x'\) of \(x\), these homomorphisms commute with the canonical localization maps: \(r^X_{x,x'}\lambda_x=\lambda_{x'}r^Y_{\phi(x),\phi(x')}\). A scheme morphism induces this data by its point map and stalk homomorphisms.
+
+For any schemes \(X,Y\) over \(S\), the map
+\[\operatorname{Hom}_S(X,Y)\longrightarrow\operatorname{Net}_S(X,Y)\]
+is injective.
+\end{proposition}
+
+
+\begin{proof}
+Suppose \(f,g:X\to Y\) induce the same network data. Their point
+maps are equal. For each open \(V\subseteq Y\) and each
+\(s\in\mathcal O_Y(V)\), the pullbacks \(f^\sharp(s)\) and \(g^\sharp(s)\)
+are sections on the same open \(f^{-1}(V)=g^{-1}(V)\).
+At every point \(x\) of this open, their germs are the images of the
+germ \(s_{f(x)}\) under the equal local homomorphisms
+\(f^\sharp_x=g^\sharp_x\). Sections with the same germs are equal
+by the sheaf axiom Lemma \ref{sheaves-lemma-sheaf-subset-stalks}. Thus
+\(f^\sharp=g^\sharp\) on every open,
+which together with equality of point maps proves \(f=g\).
+\end{proof}
+
+\begin{lemma}[Finite generation of a localization kernel gives uniform injectivity nearby]
+\label{lemma-lem-23-denominator}
+All rings here are commutative with identity. For an \(A\)-module \(M\), write \(M_{\mathfrak p}=(A\setminus\mathfrak p)^{-1}M\) and \(M_f=M\otimes_A A[1/f]\); a finite module means a finitely generated module.
+
+Let \(A\) be a ring, \(M\) an \(A\)-module, and \(\mathfrak p\) a prime.
+If \(K=\ker(M\to M_{\mathfrak p})\) is finitely generated, there is
+\(f\notin\mathfrak p\) with \(fK=0\) such that
+\(M_f\to M_{\mathfrak p}\) is injective. For every
+\(\mathfrak q\supseteq\mathfrak p\) with \(f\notin\mathfrak q\),
+the map \(M_{\mathfrak q}\to M_{\mathfrak p}\) is also injective.
+In particular this holds for finite \(M\) over Noetherian \(A\).
+\end{lemma}
+
+
+\begin{proof}
+Choose generators \(m_1,\ldots,m_r\) of \(K\). For each \(i\), the
+equality of \(m_i/1\) with zero in \(M_{\mathfrak p}\) gives
+\(s_i\notin\mathfrak p\) such that \(s_im_i=0\). Set
+\(f=\prod_i s_i\), taking \(f=1\) if \(K=0\). The complement of a
+prime is multiplicatively closed, so \(f\notin\mathfrak p\), and
+\(f\) kills every generator and hence \(K\).
+If \(m/f^n\) maps to zero in \(M_{\mathfrak p}\), then \(m\in K\);
+therefore \(fm=0\) and \(m/f^n=0\) in \(M_f\). Likewise, an element
+\(m/s\in M_{\mathfrak q}\) mapping to zero has \(m\in K\), since
+\(s\notin\mathfrak q\) also lies outside \(\mathfrak p\).
+As \(f\notin\mathfrak q\) and \(fm=0\), it is already zero in
+\(M_{\mathfrak q}\). Finally, a submodule of a finite module over a
+Noetherian ring is finite, so the hypothesis on \(K\) holds in that
+case.
+\end{proof}
+
+\begin{lemma}[Compatible sections of a separated scheme]
+\label{lemma-cor-23-sections}
+Let \(X\) be a locally Noetherian scheme and let \(p:H\to X\) be a separated morphism locally of finite type. For \(x\in X\), let \(j_x:\operatorname{Spec}\mathcal O_{X,x}\to X\) be the canonical morphism. Suppose that for every \(x\) there is a morphism
+\[s_x:\operatorname{Spec}\mathcal O_{X,x}\longrightarrow H,
+\qquad p\circ s_x=j_x.\]
+For every generization \(y\) of \(x\), let \(j_{y,x}:\operatorname{Spec}\mathcal O_{X,y}\to\operatorname{Spec}\mathcal O_{X,x}\) be induced by localization, and suppose that \(s_y=s_x\circ j_{y,x}\). Then there is a unique section \(s:X\to H\) of \(p\) such that \(s\circ j_x=s_x\) for all \(x\in X\).
+\end{lemma}
+
+
+\begin{proof}
+Apply the bijection [eq:23-germ-comparison] over the base
+\(X\), with target \(H\), which is locally of finite type. Each \(s_x\) therefore
+corresponds to a unique germ in the sheaf
+\(U\mapsto\operatorname{Hom}_X(U,H)\). These germs are compatible: their images
+on local spectra are compatible by assumption, and the comparison
+map is injective at every point. The separated-target sheaf
+criterion just cited, followed by
+Corollary~\ref{lemma-cor-23-sheaf-reconstruction}, gives a unique global
+\(X\)-morphism \(s:X\to H\). Such an \(X\)-morphism is a section of \(p\),
+and its restrictions to all the local spectra are the given maps.
+\end{proof}
 
 \begin{lemma}[Local version of the sheaf criterion]
 \label{lemma-cor-23-sheaf-reconstruction}
-Let \(X\) be a locally Noetherian sober topological space and let
-\(\mathcal F\) be a sheaf of sets satisfying [eq:23-H]. Then
+Let \(X\) be a locally Noetherian sober topological space, and let \(\mathcal F\) be a sheaf of sets satisfying the source hypothesis (H), labelled [eq:23-H]. For a generization \(y\) of \(x\), use the canonical map \(\mathcal F_x\to\mathcal F_y\) on stalks. Write \(\varprojlim_{x\in X}\mathcal F_x\) for the set of families \((a_x)_{x\in X}\) such that the image of \(a_x\) in \(\mathcal F_y\) is \(a_y\) for every such pair. Then the germ map
 \[\Gamma(X,\mathcal F)\longrightarrow\varprojlim_{x\in X}\mathcal F_x\]
-is bijective. The agreement locus of any local section with a
-compatible family is open.
+is bijective. Moreover, for every open subset \(U\subseteq X\), every section \(s\in\mathcal F(U)\), and every compatible family \((a_x)_{x\in X}\), the agreement locus
+\[\{x\in U:s_x=a_x\}\]
+is open in \(X\), where \(s_x\) is the germ of \(s\).
 \end{lemma}
 
 
@@ -2603,13 +2824,16 @@ for the same reason. The agreement locus is open on each \(U_i\)
 by the cited theorem, hence open on \(X\).
 \end{proof}
 
-\begin{lemma}[Coherent sections from their localizations]
+\begin{lemma}[Coherent sections from compatible stalk families]
 \label{lemma-cor-23-coherent}
-Let \(X\) be a locally Noetherian scheme and \(\mathcal G\) a coherent
-\(\mathcal O_X\)-module. Then the canonical map
-\[\Gamma(X,\mathcal G)\longrightarrow\varprojlim_{x\in X}\mathcal G_x\]
-is an isomorphism. The same assertion holds with \(X\) replaced by
-any open subscheme.
+Let \(X\) be a locally Noetherian scheme and let \(\mathcal G\) be a coherent \(\mathcal O_X\)-module. For each point \(x\), let \(\mathcal G_x\) be its stalk. If \(y\) is a generization of \(x\), restriction induces the canonical map \(\mathcal G_x\to\mathcal G_y\). Define
+\[\varprojlim_{x\in X}\mathcal G_x
+=\left\{(s_x)\in\prod_{x\in X}\mathcal G_x:
+s_y\text{ is the image of }s_x\text{ for every generization }y\text{ of }x\right\}.\]
+The canonical germ map
+\[\Gamma(X,\mathcal G)\longrightarrow\varprojlim_{x\in X}\mathcal G_x,
+\qquad s\longmapsto(s_x)_{x\in X},\]
+is an isomorphism of \(\Gamma(X,\mathcal O_X)\)-modules, with the action on the right given by germs. The same assertion holds on every open subscheme, with the restricted sheaf.
 \end{lemma}
 
 
@@ -2628,21 +2852,21 @@ Noetherian and the restricted sheaf is coherent, giving the final
 assertion by the same local-to-global argument.
 \end{proof}
 
-\begin{example}[The direct sum and the product]
+\begin{example}[Skyscraper stalk families exceed the global direct sum]
 \label{example-ex-23-skyscrapers}
 \emph{In its source, before it:} Ferrand's theorem is stronger in the affine setting: it does not assume that the ring is Noetherian or that the module is finite, provided detection by finitely many prime localizations holds.
 
-Let \(k\) be an infinite algebraically closed field, \(A=k[t]\), and
-\[M=\bigoplus_{a\in k}A/(t-a),\qquad
- \mathcal G=\widetilde M\text{ on }X=\operatorname{Spec}A.\]
-Then
+Let \(k\) be an infinite algebraically closed field, let \(A=k[t]\), and set
+\[X=\operatorname{Spec}A,\qquad
+M=\bigoplus_{a\in k}A/(t-a),\qquad
+\mathcal G=\widetilde M,\]
+where \(\widetilde M\) is the quasi-coherent sheaf associated with the \(A\)-module \(M\). Write \(x_a=(t-a)\) for the closed point corresponding to \(a\) and \(\eta=(0)\) for the generic point. Then
+\[\mathcal G_{x_a}=k\quad(a\in k),\qquad \mathcal G_\eta=0.\]
+The module \(\varprojlim_{x\in X}\mathcal G_x\) consists of stalk families compatible with all generization maps. Here its only nonidentity maps are the zero maps \(\mathcal G_{x_a}\to\mathcal G_\eta\). Consequently
 \[\Gamma(X,\mathcal G)=\bigoplus_{a\in k}k,
- \qquad
- \varprojlim_{x\in X}\mathcal G_x=\prod_{a\in k}k,\]
-and the canonical map is the inclusion of the direct sum in the
-product. In particular the family equal to \(1\) at every closed
-point and to \(0\) at the generic point is compatible and is not a
-section. The quasi-coherent sheaf \(\mathcal G\) is not coherent.
+\qquad
+\varprojlim_{x\in X}\mathcal G_x=\prod_{a\in k}k,\]
+and the canonical germ map is the usual inclusion of the direct sum into the product. In particular, the family equal to \(1\) at every closed point and \(0\) at the generic point is compatible but is not a global section. The quasi-coherent sheaf \(\mathcal G\) is not coherent.
 \end{example}
 
 
@@ -2669,8 +2893,448 @@ summand at any other index. Hence \(M\) is not finite. On the
 Noetherian affine scheme \(X\), coherence of \(\widetilde M\) would
 imply finiteness of \(M\), a contradiction.
 
+\section{Compatible local sections of an unramified morphism}
+\label{section-compatible-local-sections-of-an-unramifi-4}
+
+\noindent
+Results library, Chapter 758. This chapter contains the unramified version of the compatible-section corollary (cor:23-sections). Over a locally Noetherian scheme, generization-compatible sections on all local spectra glue uniquely for the stated separated, unramified morphism locally of finite presentation. The supplied proof uses the local-spectrum/germ comparison and sheaf reconstruction from Chapter0757, reducing local finite presentation to local finite type. Its stronger explicit morphism hypotheses distinguish this statement from the broader separated finite-type version in that chapter.
+
+\begin{lemma}[Compatible sections of an unramified scheme]
+\label{lemma-cor-23-sections-2}
+Let \(X\) be a locally Noetherian scheme, and let \(p:H\to X\) be a separated, unramified morphism locally of finite presentation. For \(x\in X\), let \(j_x:\operatorname{Spec}\mathcal O_{X,x}\to X\) be the canonical morphism. Suppose that there is a morphism \(s_x:\operatorname{Spec}\mathcal O_{X,x}\to H\) with \(p\circ s_x=j_x\) for every \(x\). For each generization \(y\) of \(x\), let \(j_{y,x}:\operatorname{Spec}\mathcal O_{X,y}\to\operatorname{Spec}\mathcal O_{X,x}\) be induced by localization, and assume \(s_y=s_x\circ j_{y,x}\). Then there is a unique section \(s:X\to H\) of \(p\) such that \(s\circ j_x=s_x\) for every \(x\).
+\end{lemma}
+
+
+\begin{proof}
+Apply the bijection [eq:23-germ-comparison] over the base
+\(X\), with target \(H\). Its hypotheses hold because local finite
+presentation implies local finite type. Each \(s_x\) therefore
+corresponds to a unique germ in the sheaf
+\(U\mapsto\operatorname{Hom}_X(U,H)\). These germs are compatible: their images
+on local spectra are compatible by assumption, and the comparison
+map is injective at every point. The separated-target sheaf
+criterion just cited, followed by
+Corollary~[cor:23-sheaf-reconstruction], gives a unique global
+\(X\)-morphism \(s:X\to H\). Such an \(X\)-morphism is a section of \(p\),
+and its restrictions to all the local spectra are the given maps.
+\end{proof}
+
+\section{Nonopen flat and formally smooth loci in a countable cusp ring}
+\label{section-nonopen-flat-and-formally-smooth-loci-in-5}
+
+\noindent
+Results library, Chapter 761. This chapter constructs a one-dimensional Noetherian domain whose nonzero local rings are singular cusps and whose every nonempty open subset contains almost all maximal ideals. The formally smooth fibre theorem (theorem-nonopen-formally-smooth-fibre-locus) gives a flat prime-field algebra with formally smooth locus consisting only of the generic point, for both stated topology conventions. The Frobenius theorem (theorem-nonopen-frobenius-flat-locus) gives the same nonopen flat locus and an inclusion of Noetherian domains with field generic fibre but no nonempty flat open. The construction uses Hochster’s theorem in the form cited in Datta and Murayama (2020), together with the algebraic scalar-descent lemma and explicit cusp lifting and Frobenius obstructions. The comparison with the Stacks Project uses Commutative Algebra for faithfully flat descent of Noetherianity; this is an ingredient of the construction. These statements sharpen the actual Chapter0702 SA23 cusp examples while preserving their different complete conclusions, and the final propositions state the finite-presentation openness repairs.
+
+\begin{remark}[Statement; no proof was located in the run's text: The formally smooth fibre locus]
+\label{theorem-theorem-nonopen-formally-smooth-fibre-locus}
+Let \(p\) be a prime, put \(k=\mathbf F_p\), and let \(z_1,z_2,\ldots\) be algebraically independent over \(k\). Define
+\[D_k=k[z_i^2,z_i^3\mid i\ge1],\quad P_{i,k}=(z_i^2,z_i^3)D_k,\quad
+S_k=D_k\setminus\bigcup_{i\ge1}P_{i,k},\quad R=R_k=S_k^{-1}D_k.\]
+
+Then \(R\) is a one-dimensional Noetherian domain and \(k\to R\) is flat. The set of primes \(\mathfrak q\in\operatorname{Spec}R\) for which \(R_{\mathfrak q}\) is formally smooth over \(k\) for its maximal-ideal topology is exactly \(\{(0)\}\). The locus of discrete formal smoothness, in which the source and test algebras carry the discrete topology in the infinitesimal lifting condition, is the same set. This singleton is not open and contains no nonempty open subset of \(\operatorname{Spec}R\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The flat locus and the generic fibre]
+\label{theorem-theorem-nonopen-frobenius-flat-locus}
+Let \(p\) be a prime, put \(k=\mathbf F_p\), and let \(z_1,z_2,\ldots\) be algebraically independent over \(k\). Define
+\[D_k=k[z_i^2,z_i^3\mid i\ge1],\quad P_{i,k}=(z_i^2,z_i^3)D_k,\quad
+S_k=D_k\setminus\bigcup_{i\ge1}P_{i,k},\quad R=R_k=S_k^{-1}D_k.\]
+
+The absolute Frobenius ring homomorphism
+\[F_R:R\longrightarrow R,\qquad a\longmapsto a^p,\]
+has flat locus exactly \(\{(0)\}\) in the spectrum of its codomain ring: equivalently, the induced local homomorphism at a prime \(\mathfrak q\) is flat exactly when \(\mathfrak q=(0)\). In particular its flat locus contains no nonempty open subset. If \(A=F_R(R)\subset B=R\), then \(A\) and \(B\) are Noetherian domains, \(B\otimes_A\operatorname{Frac}(A)\) is a field, and no nonempty open subset of \(\operatorname{Spec}B\) is flat over \(A\).
+\end{remark}
+
+
+\begin{lemma}[Algebraic scalar extension commutes with localization of the countable cusp ring]
+\label{lemma-lemma-cusp-algebraic-scalar-descent}
+Let \(k\) be any field and let \(z_1,z_2,\ldots\) be algebraically independent variables. Put
+\[D_k=k[z_i^2,z_i^3\mid i\geq1]\subset k[z_1,z_2,\ldots],
+ \qquad P_{i,k}=(z_i^2,z_i^3)D_k,\]
+\[S_k=D_k\setminus\bigcup_{i\geq1}P_{i,k},
+ \qquad R_k=S_k^{-1}D_k.\]
+For an extension field \(k'\), use the same variables to define \(D_{k'}\), \(P_{i,k'}\), \(S_{k'}\) and \(R_{k'}\).
+
+For every algebraic field extension \(k'/k\), the natural map gives
+\[R_k\otimes_k k'\simeq R_{k'}.\]
+\end{lemma}
+
+
+\begin{proof}
+The monomials with every exponent in \(\{0,2,3,4,\ldots\}\)
+are a basis of \(D_k\) over \(k\). Thus \(D_k\otimes_k k'=D_{k'}\),
+and the ideals \(P_{i,k}\) extend to \(P_{i,k'}\). An element of
+\(S_k\) remains outside every one of these ideals, so there is
+a natural map from the left-hand side to the right-hand side.
+
+Take \(f\in S_{k'}\). Its finitely many coefficients lie in
+a finite extension \(l/k\) inside \(k'\). Multiplication by \(f\)
+on the finite free \(D_k\)-module \(D_l\) has a determinant
+\(N(f)\in D_k\). For each \(i\), reducing its matrix modulo
+\(P_{i,k}\) gives multiplication by the nonzero element
+\(\bar f\) on
+\[(D_k/P_{i,k})\otimes_k l
+   =l[z_j^2,z_j^3\mid j\ne i].\]
+This ring is a domain. After inverting the nonzero elements
+of \(D_k/P_{i,k}\) it is a finite-dimensional domain over
+\(\operatorname{Frac}(D_k/P_{i,k})\), hence a field.
+Multiplication by \(\bar f\) is therefore invertible there.
+Its determinant is the image of \(N(f)\), so
+\(N(f)\notin P_{i,k}\). This holds for every \(i\), giving
+\(N(f)\in S_k\).
+
+The adjugate identity now inverts the multiplication matrix
+after localizing at \(S_k\). Applying the inverse to \(1\) shows
+that \(f\) is a unit in \(R_k\otimes_k l\), hence in
+\(R_k\otimes_k k'\). Every denominator of \(R_{k'}\) is
+already inverted on the left, proving the isomorphism.
+\end{proof}
+
+\begin{proposition}[Hochster's countable cusp ring]
+\label{proposition-proposition-hochster-cusp-construction}
+Let \(k\) be any field, and let \(z_1,z_2,\ldots\) be algebraically independent over \(k\). Define
+\[D_k=k[z_i^2,z_i^3\mid i\geq1]\subset k[z_i\mid i\geq1],\qquad
+P_{i,k}=(z_i^2,z_i^3)D_k,\]
+\[S_k=D_k\setminus\bigcup_{i\geq1}P_{i,k},\qquad R_k=S_k^{-1}D_k.\]
+Then \(R_k\) is a one-dimensional Noetherian domain. Its maximal ideals are exactly \(\mathfrak m_i=P_{i,k}R_k\), and for every \(i\geq1\),
+\[(R_k)_{\mathfrak m_i}\simeq L_i[z_i^2,z_i^3]_{(z_i^2,z_i^3)},\qquad
+L_i=\operatorname{Frac}\bigl(k[z_j^2,z_j^3\mid j\ne i]\bigr).\]
+The regular locus \(\{\mathfrak p\in\operatorname{Spec}R_k:(R_k)_{\mathfrak p}\text{ is a regular local ring}\}\) is exactly \(\{(0)\}\). Every nonempty open subset of \(\operatorname{Spec}R_k\) contains all but finitely many of its maximal ideals.
+\end{proposition}
+
+
+\begin{proof}
+Let \(K\) be an algebraic closure of \(k\). Apply Hochster's theorem
+in the form of [DattaMurayama2020, Theorem~3 and Remark~4]
+to the local cusp \(C=K[z^2,z^3]_{(z^2,z^3)}\) and the property
+of being regular. This is a geometrically integral local domain
+essentially of finite type, with residue field \(K\). After any
+field extension, the localization at the cusp ideal has dimension
+one and two independent generators of its maximal ideal modulo
+its square. Thus the extended algebra is not regular.
+Every field is regular. These verify all the
+hypotheses of the cited theorem.
+
+The tensor product of its local factors is \(U^{-1}D_K\),
+where \(U\) is generated by elements of the one-variable cusp
+algebras \(K[z_i^2,z_i^3]\) having nonzero constant term.
+Each such polynomial lies outside
+every \(P_{i,K}\), so \(U\subset S_K\). Further localization at
+the common complement of the designated prime ideals gives
+exactly \(R_K\). The cited theorem therefore says that \(R_K\)
+is Noetherian and that its maximal ideals are precisely
+\(P_{i,K}R_K\). This uses the known construction without
+reproving its infinite tensor-product theorem.
+
+By Lemma~\ref{lemma-lemma-cusp-algebraic-scalar-descent},
+\(R_K=R_k\otimes_k K\). The extension is faithfully flat,
+so \(R_k\) is Noetherian by Lemma \ref{algebra-lemma-descent-Noetherian}.
+It is also integral, since \(K/k\) is algebraic. Every maximal
+ideal downstairs is the contraction of a maximal ideal
+upstairs, and these contractions are exactly
+\(P_{i,k}R_k\), by faithful flatness. Thus the list of maximal
+ideals is complete. They are distinct: \(z_i^2\) belongs to
+\(P_{i,k}R_k\) and not to \(P_{j,k}R_k\) when \(j\ne i\).
+
+Localizing \(D_k\) at \(P_{i,k}\) inverts every nonzero element
+of the algebra in the other variables. It then inverts exactly
+the polynomials in \(z_i^2,z_i^3\) with nonzero constant
+coefficient. This proves the displayed local identification.
+The local cusp is one-dimensional, being finite integral over
+\(L_i[z_i^2]_{(z_i^2)}\). Its maximal ideal
+has basis \(z_i^2,z_i^3\) modulo its square, so its embedding
+dimension is two. Hence every maximal localization is singular.
+The domain \(R_k\) has no further nonzero primes: such a prime,
+inside a maximal ideal, would give a nonzero nonmaximal prime
+in a one-dimensional local domain. Its zero localization is
+a field. This proves the dimension and regular-locus assertions.
+
+A nonzero numerator in \(D_k\) involves only finitely many
+variables and therefore belongs to only finitely many \(P_{i,k}\).
+Consequently every principal open defined by a nonzero element
+of \(R_k\) contains all but finitely many maximal ideals.
+Every nonempty open contains such a principal open, proving
+the final assertion.
+\end{proof}
+
+\begin{lemma}[Cusp obstructions to formal smoothness and Frobenius flatness]
+\label{lemma-lemma-cusp-lifting-and-frobenius-obstructions}
+Let \(L/k\) be a field extension, let \(z\) be an indeterminate, and put
+\[T=L[z^2,z^3]_{(z^2,z^3)},\qquad \mathfrak n=(z^2,z^3)T.\]
+For a local \(k\)-algebra \((D,\mathfrak m)\), formal smoothness for the maximal-ideal topology means the following lifting property: every continuous \(k\)-algebra map \(D\to C/I\), where \(C\) is a discrete \(k\)-algebra and \(I^2=0\), lifts to a continuous \(k\)-algebra map \(D\to C\). Discrete formal smoothness uses the same lifting property with \(D\) discrete, so no continuity restriction is imposed on its algebra maps.
+
+(i) Give \(T\) its \(\mathfrak n\)-adic topology and the following Artinian target rings the discrete topology. The continuous \(k\)-algebra map
+\[T\longrightarrow L[\epsilon]/(\epsilon^2),\qquad
+z^2\longmapsto0,\quad z^3\longmapsto\epsilon,\]
+which is the identity on \(L\), has no \(k\)-algebra lift along the quotient
+\[L[\epsilon]/(\epsilon^3)\longrightarrow L[\epsilon]/(\epsilon^2).\]
+Thus \(T\) is formally smooth over \(k\) neither for its maximal-ideal topology nor for the discrete topology.
+
+(ii) If \(\operatorname{char}L=p>0\), the Frobenius ring homomorphism
+\[F_T:T\longrightarrow T,\qquad a\longmapsto a^p,\]
+is not flat.
+\end{lemma}
+
+
+\begin{proof}
+Put \(x=z^2\) and \(y=z^3\). Then
+\(T=(L[x,y]/(y^2-x^3))_{(x,y)}\). The map in (i) respects
+the relation and sends every element outside \((x,y)\) to a
+unit, so it is defined on the localization. It kills
+\(\mathfrak n^2\) and is continuous. The kernel of
+\(L[\epsilon]/(\epsilon^3)\to L[\epsilon]/(\epsilon^2)\)
+is square-zero. Any proposed lift has
+\[x\longmapsto a\epsilon^2,\qquad
+ y\longmapsto\epsilon+b\epsilon^2\]
+for \(a,b\in L\), even if its restriction to \(L\) is allowed
+to vary. The square of the second image is \(\epsilon^2\)
+and the cube of the first is zero. This contradicts
+\(y^2=x^3\), in every characteristic.
+
+For (ii), let \(N\) be the kernel of
+\(T^2\to T\), \((a,b)\mapsto ax+by\). Independence of \(x,y\)
+in \(\mathfrak n/\mathfrak n^2\) implies
+\(N\subset\mathfrak nT^2\). Flatness of Frobenius would
+make the kernel of \((a,b)\mapsto ax^p+by^p\) the image of
+\(N\otimes_{T,F_T}T\). Every coordinate in that image belongs
+to \(F_T(\mathfrak n)T\subset\mathfrak n\).
+But \(z^p\in T\) for every prime \(p\), because every integer
+at least two belongs to the semigroup generated by two and
+three. The relation
+\[(z^p)x^p-y^p=0\]
+has coefficient vector \((z^p,-1)\), whose second coordinate
+is a unit. This contradiction proves nonflatness, including
+\(p=2\) and \(p=3\).
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: Generization stability of flat and formally smooth loci]
+\label{proposition-proposition-flat-and-field-smooth-generization}
+Let \(A\to B\) be a homomorphism of commutative rings. Define its flat locus by
+\[\operatorname{Flat}(B/A)=\{\mathfrak q\in\operatorname{Spec}B:
+B_{\mathfrak q}\text{ is flat over }A_{\mathfrak q\cap A}\}.\]
+This locus is stable under generization: if \(\mathfrak q\) belongs to it and \(\mathfrak q'\subseteq\mathfrak q\), then \(\mathfrak q'\) belongs to it.
+
+If \(k\) is a field and \(B\) is a Noetherian \(k\)-algebra, the locus
+\[\{\mathfrak q\in\operatorname{Spec}B:
+B_{\mathfrak q}\text{ is formally smooth over }k
+\text{ for its }\mathfrak qB_{\mathfrak q}\text{-adic topology}\}\]
+is also stable under generization.
+
+For a local \(k\)-algebra \((D,\mathfrak m)\), formal smoothness for the maximal-ideal topology means the following lifting property: every continuous \(k\)-algebra map \(D\to C/I\), where \(C\) is a discrete \(k\)-algebra and \(I^2=0\), lifts to a continuous \(k\)-algebra map \(D\to C\). Discrete formal smoothness uses the same lifting property with \(D\) discrete, so no continuity restriction is imposed on its algebra maps.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Finite presentation restores openness]
+\label{proposition-proposition-finite-presentation-openness-repairs}
+Let \(A\to B\) be a finitely presented homomorphism of commutative rings. Its flat locus
+\[\operatorname{Flat}(B/A)=\{\mathfrak q\in\operatorname{Spec}B:
+B_{\mathfrak q}\text{ is flat over }A_{\mathfrak q\cap A}\}\]
+is open in \(\operatorname{Spec}B\).
+
+Assume in addition that \(B\) is flat over \(A\). For \(\mathfrak q\in\operatorname{Spec}B\), put \(\mathfrak p=\mathfrak q\cap A\), let \(\kappa(\mathfrak p)\) be the residue field of \(A_{\mathfrak p}\), and write
+\[C_{\mathfrak q}
+=B_{\mathfrak q}\otimes_{A_{\mathfrak p}}\kappa(\mathfrak p)\]
+for the local ring of the fibre at \(\mathfrak q\). Then the locus where this local fibre ring is geometrically regular over \(\kappa(\mathfrak p)\) is exactly the smooth locus of \(\operatorname{Spec}B\to\operatorname{Spec}A\), and it is open. Equivalently, the locus where \(C_{\mathfrak q}\) is formally smooth over \(\kappa(\mathfrak p)\) for its maximal-ideal topology is open.
+
+For a local \(k\)-algebra \((D,\mathfrak m)\), formal smoothness for the maximal-ideal topology means the following lifting property: every continuous \(k\)-algebra map \(D\to C/I\), where \(C\) is a discrete \(k\)-algebra and \(I^2=0\), lifts to a continuous \(k\)-algebra map \(D\to C\). Discrete formal smoothness uses the same lifting property with \(D\) discrete, so no continuity restriction is imposed on its algebra maps.
+\end{remark}
+
+
+\section{Ordinary projection and Künneth formulas and their obstructions}
+\label{section-ordinary-projection-and-k-nneth-formulas-6}
+
+\noindent
+Results library, Chapter 763. This chapter separates hypotheses that ensure ordinary derived projection and Künneth isomorphisms from explicit support, characteristic and unboundedness obstructions. Perfect-target projection (main:A) is exactly Stacks0944 in Cohomology on Sites, and prime-to-characteristic Künneth (main:B) allows arbitrary unbounded complexes on finite-type schemes over a separably closed field. The Artin–Schreier class (main:C), open-immersion example (main:D) and sum–product example (main:E) retain their distinct failures and coefficient scopes. Further results give one-proper-factor Künneth, bounded-source projection and constant-coefficient formulas; the proof ingredients include K-flat resolutions and perfect truncations in the Stacks Project (2026), while the Tor-dimension result is attributed to Deligne in the supplied text. The bounded-source statement is continued by the actual Chapter0764 version, compared individually in this review.
+
+\begin{remark}[Statement; no proof was located in the run's text: Perfect-target projection formula — Stacks 0944]
+\label{theorem-main-a}
+Let \(f:(X,\mathcal O_X)\to(Y,\mathcal O_Y)\) be a morphism of ringed topoi with commutative structure rings. Here \(D(\mathcal O_X)\) and \(D(\mathcal O_Y)\) are the unbounded derived categories of sheaves of modules. A perfect complex is locally represented by a bounded complex of finite locally free modules. For every \(E\in D(\mathcal O_X)\) and every perfect \(K\in D(\mathcal O_Y)\), the canonical projection morphism
+\[\pi_{f,E,K}:(\mathbf Rf_*E)\otimes^{\mathbf L}_{\mathcal O_Y}K
+\longrightarrow
+\mathbf Rf_*\bigl(E\otimes^{\mathbf L}_{\mathcal O_X}\mathbf Lf^*K\bigr)\]
+is an isomorphism. There is no boundedness hypothesis on \(E\) and no finite-cohomological-dimension hypothesis on \(f_*\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Prime-to-characteristic Künneth for arbitrary complexes]
+\label{theorem-main-b}
+Let \(k\) be a separably closed field, let \(X,Y\) be schemes of finite type over \(k\), and let \(n\ge1\) be invertible in \(k\). Put \(\Lambda=\mathbb Z/n\mathbb Z\). For a scheme \(T\), \(T_{\mathrm{\acute et}}\) denotes its small étale site and \(D(T_{\mathrm{\acute et}},\Lambda)\) the unbounded derived category of sheaves of \(\Lambda\)-modules. Let \(\operatorname{pr}_X,\operatorname{pr}_Y\) be the projections from \(X\times_kY\). For every \(K\in D(X_{\mathrm{\acute et}},\Lambda)\) and \(L\in D(Y_{\mathrm{\acute et}},\Lambda)\), the canonical Künneth morphism
+\[\mathbf R\Gamma(X_{\mathrm{\acute et}},K)\otimes^{\mathbf L}_{\Lambda}\mathbf R\Gamma(Y_{\mathrm{\acute et}},L)
+\longrightarrow
+\mathbf R\Gamma\bigl((X\times_kY)_{\mathrm{\acute et}},\operatorname{pr}_X^*K\otimes^{\mathbf L}_{\Lambda}\operatorname{pr}_Y^*L\bigr)\]
+is an isomorphism. The cohomology and direct images here are ordinary ones. The complexes may be unbounded and need not have finite Tor amplitude; neither factor is assumed proper.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The Artin–Schreier obstruction to ordinary Künneth]
+\label{theorem-main-c}
+Let \(k\) be algebraically closed of characteristic \(p>0\), and let \(\operatorname{pr}_x,\operatorname{pr}_y:\mathbb A_k^2\to\mathbb A_k^1\) be the coordinate projections. Étale cohomology with the constant sheaf \(\mathbb F_p\) identifies the additive groups
+\[H^1(\mathbb A^2_{k,\mathrm{\acute et}},\mathbb F_p)
+=k[x,y]/\{h^p-h:h\in k[x,y]\}.\]
+The class of \(xy\) is outside the sum of the images of \(\operatorname{pr}_x^*\) and \(\operatorname{pr}_y^*\) on degree-one cohomology. Consequently the ordinary Künneth morphism
+\[\mathbf R\Gamma(\mathbb A^1_{k,\mathrm{\acute et}},\mathbb F_p)
+\otimes^{\mathbf L}_{\mathbb F_p}
+\mathbf R\Gamma(\mathbb A^1_{k,\mathrm{\acute et}},\mathbb F_p)
+\longrightarrow\mathbf R\Gamma(\mathbb A^2_{k,\mathrm{\acute et}},\mathbb F_p)\]
+is not surjective on \(H^1\). The displayed polynomial quotient is an additive quotient, not a quotient by an ideal.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The open-immersion support obstruction to the ordinary projection formula]
+\label{theorem-main-d}
+For a scheme \(Z\) and coefficient ring \(\Lambda\), write \(D(Z_{\mathrm{\acute et}},\Lambda)\) for the unbounded derived category of sheaves of \(\Lambda\)-modules on the small étale site of \(Z\). The notation \(\Lambda\) also denotes its constant sheaf, \(\mathbf Rj_*\) is the ordinary right-derived direct image, and \(\otimes_\Lambda^{\mathbf L}\) is the derived sheaf tensor product.
+
+Let \(k\) be algebraically closed and \(\Lambda\) a nonzero finite
+field. Let \(j:\mathbb G_{m,k}\hookrightarrow\mathbb A^1_k\),
+and set \(M=j_!\Lambda\), the étale extension by zero.
+At a geometric point \(\bar0\) over the origin, every cohomology
+stalk of \((\mathbf Rj_*\Lambda)\otimes^{\mathbf L}_{\Lambda}M\) is zero,
+but
+\[H^0\bigl(\mathbf Rj_*(\Lambda\otimes^{\mathbf L}_{\Lambda}j^*M)\bigr)_{\bar0}
+ =\Lambda.\]
+The associated ordinary projection morphism
+\[(\mathbf Rj_*\Lambda)\otimes^{\mathbf L}_{\Lambda}M
+ \longrightarrow
+ \mathbf Rj_*(\Lambda\otimes^{\mathbf L}_{\Lambda}j^*M)\]
+is therefore not an isomorphism. No restriction relates the characteristics of
+\(k\) and \(\Lambda\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: An unbounded sum–product obstruction to the ordinary projection formula]
+\label{theorem-main-e}
+Use cohomological indexing: a module in degree zero shifted by \([-i]\) is concentrated in degree \(i\). For a ring \(A\), sheaves of \(A\)-modules on a discrete space are families of \(A\)-modules, and on a point they are \(A\)-modules. All derived categories below are unbounded, \(\mathbf Rf_*\) denotes the ordinary right-derived direct image, and \(\otimes_A^{\mathbf L}\) denotes the derived tensor product.
+
+Let \(k\) be any field, put \(A=k[\epsilon]/(\epsilon^2)\) and
+\(N=A/(\epsilon)\), and give the countably infinite discrete space
+\(X=\{0,1,2,\ldots\}\) and the point \(S\) their constant rings \(A\).
+Let \(f:X\to S\) be the resulting morphism of ringed topoi. Under the family description of sheaves, \(f_*\) is the product functor and \(f^*N\) is the constant family with value \(N\). Let \(E\) have component \(N[-i]\) at \(i\geq0\). Then \(f_*\) has
+cohomological dimension zero and \(N\) is a finitely generated constant
+module over the Noetherian ring \(A\), but
+\[(\mathbf Rf_*E)\otimes_A^{\mathbf L}N
+ \longrightarrow
+ \mathbf Rf_*\bigl(E\otimes_A^{\mathbf L}f^*N\bigr)\]
+induces on \(H^0\) the nonsurjective inclusion
+\(\bigoplus_{i\geq0}k\hookrightarrow\prod_{i\geq0}k\).
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: Künneth with one proper factor]
+\label{theorem-thm-proper}
+Let \(k\) be a separably closed field, let \(X\) be a proper \(k\)-scheme, and let \(Y\) be a quasi-compact and quasi-separated \(k\)-scheme. Write \(X_{\mathrm{\acute et}}\) and \(Y_{\mathrm{\acute et}}\) for their small étale topoi, and write \(D(-,\Lambda)\) for the unbounded derived category of sheaves of modules over a commutative coefficient ring \(\Lambda\); \(D^+\) denotes its bounded-below subcategory. Let \(\operatorname{pr}_X\) and \(\operatorname{pr}_Y\) be the two projections from \(X\times_kY\). The Künneth morphism is the canonical map
+\[\mathbf R\Gamma(X_{\mathrm{\acute et}},E)\otimes^{\mathbf L}_{\Lambda}\mathbf R\Gamma(Y_{\mathrm{\acute et}},K)
+\longrightarrow
+\mathbf R\Gamma\bigl((X\times_kY)_{\mathrm{\acute et}},\operatorname{pr}_X^*E\otimes^{\mathbf L}_{\Lambda}\operatorname{pr}_Y^*K\bigr),\]
+where the pullbacks are the exact étale inverse-image functors.
+
+\begin{enumerate}
+\item
+  For \(\Lambda=\mathbb Z\), every \(E\in D^+(X_{\mathrm{\acute et}},\mathbb Z)\) with torsion cohomology sheaves, and every \(K\in D^+(Y_{\mathrm{\acute et}},\mathbb Z)\), this morphism is an isomorphism.
+\item
+  If \(Y\) is of finite type over \(k\), then for every integer \(n\geq1\), with \(\Lambda=\mathbb Z/n\mathbb Z\), the morphism is an isomorphism for all \(E\in D(X_{\mathrm{\acute et}},\Lambda)\) and \(K\in D(Y_{\mathrm{\acute et}},\Lambda)\). These complexes may be unbounded, and no invertibility assumption on \(n\) in \(k\) is imposed.
+\end{enumerate}
+\end{remark}
+
+
+\begin{proposition}[Bounded-source projection]
+\label{proposition-prop-bounded}
+Let \(f:(X,\mathcal O_X)\to(Y,\mathcal O_Y)\) be a morphism of ringed topoi with commutative structure rings. Let \(D(\mathcal O_X)\) and \(D(\mathcal O_Y)\) be the derived categories of sheaves of modules, and let \(D^{\leq a}\) denote the subcategory with zero cohomology in degrees greater than \(a\). Fix \(b\in\mathbb Z\), \(E\in D^{\leq b}(\mathcal O_X)\), and \(K\in D(\mathcal O_Y)\).
+
+Suppose that \(Y\) has a covering by localizations \(U\) such that, for the induced morphism \(f_U\) of localized ringed topoi, there is an integer \(c_U\) with
+\begin{equation}
+\mathbf R(f_U)_*\bigl(D^{\leq a}(\mathcal O_X|_{f^{-1}U})\bigr)
+\subseteq D^{\leq a+c_U}(\mathcal O_Y|_U)
+\quad\text{for every }a\in\mathbb Z,
+\end{equation}
+and \(K|_U\) is represented by a bounded-above complex of finite locally free \(\mathcal O_Y|_U\)-modules. Then the canonical projection morphism
+\begin{equation}
+\pi_{f,E,K}:(\mathbf Rf_*E)\otimes^{\mathbf L}_{\mathcal O_Y}K
+\longrightarrow
+\mathbf Rf_*\bigl(E\otimes^{\mathbf L}_{\mathcal O_X}\mathbf Lf^*K\bigr)
+\end{equation}
+is an isomorphism in \(D(\mathcal O_Y)\).
+\end{proposition}
+
+
+\begin{proof}
+The assertion that a given morphism is an isomorphism can
+be checked on its cohomology sheaves locally on \(Y\).
+Derived restriction identifies the restricted projection
+morphism with that for the localized topoi, as in the proof
+of Tag~0944. Work on a neighborhood where there is the
+stated bound \(c\) and a representative \(P\) for \(K\) of the
+specified kind. This bounded-above flat complex is K-flat
+Lemma \ref{sites-cohomology-lemma-bounded-flat-K-flat}.
+
+For \(r\geq0\) let \(P_r=\sigma_{\geq-r}P\) be its brutal
+lower truncation: terms below \(-r\) are set to zero, and
+the remaining differentials are unchanged. This is a
+subcomplex. Its quotient \(Q_r=P/P_r\) is a bounded-above
+complex of flat modules concentrated in degrees at most
+\(-r-1\). There is a distinguished triangle
+\[P_r\longrightarrow P\longrightarrow Q_r\longrightarrow P_r[1].\]
+The complex \(P_r\) is perfect, so Theorem~\ref{theorem-main-a}
+applies to it.
+
+Write \(F(T)=(\mathbf Rf_*E)\otimes^{\mathbf L}T\) and
+\(G(T)=\mathbf Rf_*(E\otimes^{\mathbf L}\mathbf Lf^*T)\), with the
+structure-ring subscripts as in [eq-projection].
+Since \(E\in D^{\leq b}\), condition
+[eq-upper-amplitude] and the upper degree bound for
+derived tensor products give
+\[F(Q_r),\ G(Q_r)\ \in D^{\leq b+c-r-1}.\]
+For \(G\), pullback of the flat complex \(Q_r\) still has no
+terms above \(-r-1\), so tensoring with \(E\) has no cohomology
+above \(b-r-1\) before applying the amplitude bound.
+
+Fix a degree \(q\) and choose \(r\) so large that
+\(b+c-r-1<q-1\). In the two triangles obtained by applying
+\(F\) and \(G\), the quotient terms have zero cohomology in
+both degrees \(q-1\) and \(q\). Thus
+\[H^qF(P_r)\xrightarrow{\sim}H^qF(P),\qquad
+ H^qG(P_r)\xrightarrow{\sim}H^qG(P).\]
+Naturality of projection gives the commutative square
+between these isomorphisms. Its comparison at \(P_r\) is
+an isomorphism, hence so is its comparison at \(P\) in
+degree \(q\). This holds for every \(q\) and every chosen
+neighborhood, proving the result.
+\end{proof}
+
+\begin{remark}[Statement; no proof was located in the run's text: Deligne’s preservation of Tor dimension]
+\label{theorem-thm-tor}
+Let \(f:X\to S\) be a morphism of sites and let \(A\) be a constant ring, not assumed commutative, with centre \(C=Z(A)\). The same symbols denote the corresponding constant ring sheaves on both sites. Write \(D(X,A)\) for the derived category of sheaves of left \(A\)-modules, and use \(D^+\) and \(D^-\) for its bounded-below and bounded-above subcategories; use the same notation on \(S\) and for coefficients in \(C\).
+
+Let \(d\in\mathbb Z\). Assume that
+\[\mathbf Rf_*:D^+(X,C)\longrightarrow D^+(S,C)\]
+has finite cohomological dimension, meaning that there is one finite bound \(N\) with \(R^if_*F=0\) for every sheaf of \(C\)-modules \(F\) and every \(i>N\). Assume also that \(A\) is right Noetherian and that the topos of sheaves on \(S\) has enough points.
+
+If \(K\in D^-(X,A)\) has Tor-dimension at most \(d\) over \(A\), then
+\[\mathbf Rf_*K\in D^-(S,A)\]
+also has Tor-dimension at most \(d\) over \(A\). The right-Noetherian hypothesis on \(A\) can be omitted if every higher direct-image functor \(R^if_*\) commutes with filtered colimits.
+\end{remark}
+
+
+\begin{remark}[Statement; no proof was located in the run's text: The unbounded constant-coefficient projection formula]
+\label{theorem-thm-constant}
+Let \(X\) be a quasi-compact and quasi-separated scheme and let \(X_{\mathrm{\acute et}}\) denote its small étale site. Assume that its étale cohomological dimension for torsion sheaves is finite: there is a single integer \(N\) such that
+\[H^i(X_{\mathrm{\acute et}},F)=0\]
+for every torsion abelian sheaf \(F\) and every \(i>N\). Let \(\Lambda\) be a torsion coefficient ring, with the commutative tensor-coefficient convention implicit in the formula below.
+
+Write \(D(X_{\mathrm{\acute et}},\Lambda)\) for the unbounded derived category of étale sheaves of \(\Lambda\)-modules and \(D(\Lambda)\) for the unbounded derived category of \(\Lambda\)-modules. For \(K\in D(\Lambda)\), let \(\underline K\) be its associated constant sheaf complex on \(X_{\mathrm{\acute et}}\). Then, for every
+\[E\in D(X_{\mathrm{\acute et}},\Lambda),\qquad K\in D(\Lambda),\]
+the canonical projection morphism
+\[\mathbf R\Gamma(X_{\mathrm{\acute et}},E)
+\otimes^{\mathbf L}_{\Lambda}K
+\longrightarrow
+\mathbf R\Gamma\bigl(X_{\mathrm{\acute et}},
+E\otimes^{\mathbf L}_{\Lambda}\underline K\bigr)\]
+is an isomorphism. Here \(\mathbf R\Gamma\) is derived global sections and \(\otimes^{\mathbf L}_{\Lambda}\) is the derived tensor product. Neither complex is required to be bounded.
+\end{remark}
+
+
 \section{Canonical capping, curve reconstruction and equivalence of algebraic cycles}
-\label{section-canonical-capping-curve-reconstruction-a-4}
+\label{section-canonical-capping-curve-reconstruction-a-7}
 
 \noindent
 Results library, Chapter 710. This chapter studies canonical capping and welding, the reconstruction of marked and nodal curves, and comparison questions for algebraic cycles and henselian schemes. The radius energy and exact-image theorems (A2b-energy and A2b-image) give a strictly convex description of cap radii; the bordered and toric range theorems (A1-bordered-shadow-range and A1-toric-domain) distinguish node tensors and shadows from retained full disc shapes. These constructions use the infinite-grafting theorem of Mondello (2011), the variation theory of Ahlfors and Bers (1960), and the welding and removability inputs cited to Hamilton (2002) and Younsi (2018). The anabelian results continue chapter 0709 through explicitly specified logarithmic groups, with inputs from Mochizuki (1999, 2007), while the real-curve and involution examples preserve the exceptional characteristics and noninvertible eigenspaces. The final sequence treats numerical and homological equivalence, correspondences, blowups and the henselian criterion (thm:B3-21), keeping its conditional positivity assumptions explicit. The cycle and comparison arguments cite Kleiman (1968, 1994), Shioda and Katsura (1979), Mumford (1969), Bloch (1980), Voisin (2010), and Gabber (1994). The primary Stacks comparisons concern Étale Cohomology, Divisors, and More on Morphisms of Stacks; their standard comparison, blowup and moduli facts are distinguished from the added constructions. This chapter continues the descent and equivalence questions of chapters 0699, 0702 and 0709.
@@ -5042,7 +5706,7 @@ Every rational line has a primitive integral generator \((a,c)\), unique up to s
 \end{proof}
 
 \section{Regular sequences and meromorphic functions in EGA, after Deligne, Lê D ung Tráng and Kleiman Cohomology and motives IV: schemes, II}
-\label{section-regular-sequences-and-meromorphic-functi-5}
+\label{section-regular-sequences-and-meromorphic-functi-8}
 
 \begin{proposition}[Meromorphic units and admissible pullbacks]
 \label{proposition-proposition-meromorphic-units-pullbacks}
@@ -5106,7 +5770,7 @@ Noetherian, then
 
 
 \section{The derived Hom comparison in Illusie's equivariant diagram cohomology Cohomology and motives IV: schemes, XIX}
-\label{section-the-derived-hom-comparison-in-illusie-s--6}
+\label{section-the-derived-hom-comparison-in-illusie-s--9}
 
 \begin{theorem}[Coinduction and equivariant acyclicity]
 \label{theorem-theorem-coinduction}
@@ -6312,7 +6976,7 @@ on sets and on modules.
 \end{proof}
 
 \section{Descent in Grothendieck's cotes 126–133}
-\label{section-descent-in-grothendieck-s-cotes-126-133-7}
+\label{section-descent-in-grothendieck-s-cotes-126-133-10}
 
 \noindent
 Results library, Chapter 699. This chapter studies descent and representability, symmetric-group induction rings, equivariant symmetric forms, and integral crystalline comparisons arising from Grothendieck's cotes 126–133. Part A supplies explicit failures of proposed representability and descent criteria, together with the finite-type, overlap, and polarization hypotheses used in their corrected forms. Part C classifies the induction comparison on regular coherent rings and valuation domains, constructs mixed-characteristic kernel witnesses, and gives the affine special-lambda criterion (C.3.15). Its form classifications distinguish finite effective procedures from inverse-limit descriptions whose stabilization cannot be recognized from arbitrary formal input. Parts B and D treat divided-power torsion and crystalline comparisons, and the fixed part, rank, and height of a pencil of curves, including the reducible-fibre correction. The arguments use Grothendieck's SGA 1 (1971), hermitian transfer of Quebbemann, Scharlau, and Schulte (1979), and the cited field-arithmetic and Grothendieck–Witt results; the chapter extends material organized in the Stacks chapters Commutative Algebra, More on Algebra, Homological Algebra, Schemes, Descent, Groupoid Schemes, Divided Power Algebra, Crystalline Cohomology, and Examples. Chapters 0744 and 0756 develop the symmetric-group lattice comparison further, while chapter 0715 treats related divided-power envelopes.
@@ -6464,7 +7128,7 @@ pullback gives \(D\cdot E=\xi\cdot\eta\), proving the second box.
 \end{proof}
 
 \section{Permanent level spaces, graph circuits, and arithmetic obstructions}
-\label{section-permanent-level-spaces-graph-circuits-an-8}
+\label{section-permanent-level-spaces-graph-circuits-an-11}
 
 \noindent
 Results library, Chapter 683. This chapter combines permanent level-space geometry with detailed monotone graph-circuit reductions and arithmetic tests of proposed complexity arguments. Results 683.1–683.11 introduce the Klein slice, moment and parity methods, and coherent Frobenius calculations; the graph-circuit records then analyze how missing quadratic witnesses interact with cuts, sharing, and cover numbers. The geometric statements are read in the Mirandola–Zémor setting named by the source, without inventing missing bibliographic years. The coherent calculations extend the projective-space description in the Stacks Project chapter Cohomology of Schemes, with the equation character retained explicitly in 683.10. This chapter connects with the border-rank constructions in chapters 0671 and0688 and the exact circuit-size and extraction results in chapters0689–0693. Repeated proof-bearing records are consolidated, while finite certificates and constructions absent from the package are identified as specific supporting-data limitations.
@@ -6535,7 +7199,7 @@ The first two identities follow by inclusion and equality of norms; the third fo
 \end{example}
 
 \section{Algebraic natural bundles and the finite-jet question in Grothendieck’s archive}
-\label{section-algebraic-natural-bundles-and-the-finite-9}
+\label{section-algebraic-natural-bundles-and-the-finite-12}
 
 \noindent
 Results library, Chapter 169. This chapter classifies natural bundles on smooth schemes by actions of augmented coordinate groups, with the fixed-order equivalence in 169.1 and the local and quasi-compact finite-order statements in 169.3 and 169.6. Its coordinate-frame construction extends the Commutative Algebra, Morphisms of Schemes and Descent chapters of The Stacks Project (2026), while the counterexamples also use Cohomology of Schemes and de Rham Cohomology. The infinitesimal-neighborhood calculation in 169.5 uses the notation of Grothendieck and Dieudonné, EGA IV, section 16.1 (1967). The counterexamples 169.7–169.10 explain why augmentation, effective descent, finite type and quasi-compactness matter. Chapter 173 continues the same construction with quantitative bounds from dilation weights.
@@ -6817,7 +7481,7 @@ component. Thus no common bound exists, despite finite presentation
 of every assigned morphism.
 
 \section{Discriminants of projective hypersurfaces and plane cubics, after Demazure and Mordant}
-\label{section-discriminants-of-projective-hypersurface-10}
+\label{section-discriminants-of-projective-hypersurface-13}
 
 \noindent
 Results library, Chapter 171. This chapter puts the integral divided discriminant in the quotient convention for projective bundles and identifies the cubic discriminant line with the twelfth power of the Hodge line in 171.1–171.2. Results 171.5–171.6 give explicit conic and cubic corrections, and 171.8 isolates the need for a nonzero equation on every fibre. The outside inputs are Demazure’s integral discriminant and Saito’s Weierstrass comparison; their publication years are not supplied in these extracts. The arguments extend the Stacks chapters Divisors, Cohomology of Schemes, Cohomology of Sheaves, de Rham Cohomology, and Morphisms of Schemes. The chapter continues the linked relative-discriminant and conic results in the library’s material, whose units are outside this supplied range.
@@ -7038,7 +7702,7 @@ with \(c\) a unit; Demazure's Example 3 gives
 \end{proof}
 
 \section{Equivariant derived Hom and the cohomology of nonflat group schemes, after Illusie}
-\label{section-equivariant-derived-hom-and-the-cohomolo-11}
+\label{section-equivariant-derived-hom-and-the-cohomolo-14}
 
 \noindent
 Results library, Chapter 172. This chapter compares equivariant modules on a simplicial topos with two total module categories and a cosimplicial mixed-Hom complex. Results 172.1–172.3 give coinduction, ordinary derived-Hom comparison and a product-total model, while 172.5 and 172.6 apply the framework to group actions and groups supported on a closed fiber. The proofs use the Stacks project chapters Homological Algebra, Modules on Sites, Injectives and Derived Categories, together with the 2026 induction result cited as OpenMathsEquivariant2026. They develop Illusie’s equivariant framework, whose publication details are not included in the extracted units, and complement the induced-module nerve calculations of library chapter 186. The supplied proof of 172.4 establishes its bounded and bounded-below essential-image assertions; its additional unbounded assertion is retained with a recorded proof-scope gap.
@@ -8082,7 +8746,7 @@ Use the theorem with \(R=\mathbf F_p[z]/z^p\). Its finite dual algebra is \(D=\m
 \end{proof}
 
 \section{Finite order for algebraic natural modules over an arbitrary base, after Cliff}
-\label{section-finite-order-for-algebraic-natural-modul-12}
+\label{section-finite-order-for-algebraic-natural-modul-15}
 
 \noindent
 Results library, Chapter 173. This chapter continues the coordinate-frame classification of chapter 169 and adds the dilation-weight bound in 173.4 and its affine-algebra consequence in 173.8. The repeated classification and frame lemmas are merged into their chapter 169 representatives. The module result applies over arbitrary base schemes, with a global finite order on quasi-compact bases when the origin module is of finite type. Its foundations extend the Commutative Algebra, Morphisms of Schemes and Descent chapters of The Stacks Project (2026), and its historical input is Cliff’s weight argument, whose publication year is not supplied in the package.
@@ -8104,7 +8768,7 @@ Apply the scaled-chart comparison in the proof of Theorem~\ref{theorem-theorem-n
 \end{proof}
 
 \section{Flatness and ring schemes of integer-valued polynomials on Noetherian domains}
-\label{section-flatness-and-ring-schemes-of-integer-val-13}
+\label{section-flatness-and-ring-schemes-of-integer-val-16}
 
 \noindent
 Results library, Chapter 174. This chapter classifies flatness, projectivity, freeness, and ring-scheme structures for algebras of integer-valued polynomials over Noetherian domains. The local branch and depth tests are stated in 174.1 and developed in 174.13–174.17; the global ring-scheme and plethory equivalences are collected in 174.27. The conductor construction 174.2 and the relative comparison 174.26 supply the positive constructions, while 174.21–174.24 treat the analytic obstructions. The outside inputs include Elliott (2010, 2011), Bhargava’s Newton-basis theorem (year not supplied in the extract), and the cited normalization and completion results. The chapter extends the Stacks chapters Commutative Algebra, Groupoid Schemes, and Local Cohomology. It continues the library’s Integer Valued material under the alternate source identifiers, but those duplicate-pointer targets are absent from this package.
@@ -9099,7 +9763,7 @@ the compatible plethory then follows from Theorem~\ref{theorem-thm-epi-integer-v
 \end{proof}
 
 \section{Grothendieck’s SGA 2 questions on local cohomology and homotopical depth}
-\label{section-grothendieck-s-sga-2-questions-on-local--14}
+\label{section-grothendieck-s-sga-2-questions-on-local--17}
 
 \noindent
 Results library, Chapter 178. This chapter compares local cohomology, local connectivity and parafactoriality in questions from SGA 2. Result 178.2 gives a polynomial local-cohomology obstruction after Hartshorne, and 178.5–178.8 isolate the integral torsion obstruction to a local Hurewicz assertion using a finite cone. The background includes Eyral’s local-to-global theorem (2000) and Grothendieck’s complete-intersection parafactoriality theorem, with the latter’s Picard assertion stated in the Stacks project chapter Algebraic and Formal Geometry at tag 0F2I. The chapter also places its factorial-local boundary beside that chapter’s regular-local Picard result 0F2H and the related Divisors material. Its finite-cone results are continued by library chapter 185 on the torsion obstruction in Grothendieck’s local Hurewicz question.
@@ -9193,7 +9857,7 @@ ring \(B\) has \(B_{\mathfrak p}\) factorial for every prime
 
 
 \section{Grothendieck’s henselian comparison question: Proper horizontal components and finite covers of a doubled scheme}
-\label{section-grothendieck-s-henselian-comparison-ques-15}
+\label{section-grothendieck-s-henselian-comparison-ques-18}
 
 \noindent
 Results library, Chapter 176. This chapter compares étale sections and torsion cohomology along closed henselian pairs, with the finite-type comparison in 176.1 and the closed-point criterion in 176.2. The normal doubled-scheme construction in 176.3 and 176.13–176.16 shows why arbitrary henselian scheme pairs need not satisfy torsion comparison. The arguments extend the More on Algebra and Étale Cohomology chapters of The Stacks Project (2026), using Pippi (2017), Haine, Holzschuh and Wolf (2024), and Nagata’s corrected example (1952, 1955) as named in the supplied proofs. The cover and intersection results 176.19–176.20 distinguish descent from termwise henselian comparison, and 176.21–176.22 separate torsion coefficients from integer and additive coefficients. This supplies comparison tools related to the cohomological-dimension and fundamental-group questions collected in chapters 178 and 385.
@@ -10419,7 +11083,7 @@ Here \(\Gamma_{\mathrm{\acute et}}\) is the space of global sections on the smal
 
 
 \section{Grothendieck’s locally quasi-finite representability criterion and Murre’s announced analogue}
-\label{section-grothendieck-s-locally-quasi-finite-repr-16}
+\label{section-grothendieck-s-locally-quasi-finite-repr-19}
 
 \noindent
 Results library, Chapter 177. This chapter distinguishes henselian counterexamples from sufficient axioms for separated locally quasi-finite representability. Results 177.1–177.2 describe the counterexamples, 177.3 proves openness under propagation assumptions, and 177.4 states the repaired representability criterion. The auxiliary descent results include uniform Artin–Rees detection in 177.7, tensor-based integral descent in 177.15, and fpqc descent of the henselian functor in 177.17. The source invokes Murre’s representability and descent results (year omitted from these extracts), together with de Jong and Olander (2022). It extends the Stacks chapters Criteria for Representability, Commutative Algebra, More on Algebra, Descent, More on Morphisms, More on Groupoid Schemes, and Morphisms of Algebraic Spaces. Chapter 383 repeats this representability material, while the cited source units lie outside the supplied range.
@@ -10447,7 +11111,7 @@ Over \(S_0=\operatorname{Spec}\mathbf F_p[t]\), it satisfies conditions Zariski 
 
 
 \section{Reconstructing scheme morphisms from local rings, after Grothendieck and Ferrand}
-\label{section-reconstructing-scheme-morphisms-from-loc-17}
+\label{section-reconstructing-scheme-morphisms-from-loc-20}
 
 \noindent
 Results library, Chapter 182. This chapter asks when specialization-compatible maps of local rings determine scheme morphisms, with the reconstruction criterion in 182.1 and the source test in 182.2. The target counterexamples in 182.4–182.6 distinguish pointwise ring data from continuity, while 182.10–182.11 treat perfect targets and their universal receiving schemes. The coherent-section reconstruction in 182.15 uses Ferrand (2004) and Held (2025), as cited in the source. Its arguments extend the Schemes, Topology and Sheaves on Spaces chapters of The Stacks Project (2026), including the doubled-origin construction and the constructible-generizing openness criterion. The section-gluing viewpoint complements the representability questions of chapters 177 and 383.
@@ -10900,7 +11564,7 @@ and its restrictions to all the local spectra are the given maps.
 \end{proof}
 
 \section{Which localizations are stalks of meromorphic functions? After Lê Dũng Tráng and Kleiman}
-\label{section-which-localizations-are-stalks-of-meromo-18}
+\label{section-which-localizations-are-stalks-of-meromo-21}
 
 \noindent
 Results library, Chapter 187. This chapter realizes every localization at nonzerodivisors of a prescribed local ring as a stalk of meromorphic functions in 187.1. The support criterion 187.2 characterizes when these stalks equal the full total quotient rings, and 187.3 gives the corresponding Cartier divisor groups and effective equations. It complements the local-ring reconstruction questions of chapter 182 and the integer-valued localization constructions of chapter 174; the source names Lê Dũng Tráng and Kleiman without publication years or a specific Stacks tag.
@@ -10943,7 +11607,7 @@ A germ is a unit precisely when it and its inverse exist on some common neighbor
 \end{proof}
 
 \section{\#SAT modulo p and Artin–Mazur height, after Katz and Stienstra}
-\label{section-sat-modulo-p-and-artin-mazur-height-afte-19}
+\label{section-sat-modulo-p-and-artin-mazur-height-afte-22}
 
 \noindent
 Results library, Chapter 166. This chapter studies the Artin–Mazur height of smooth Calabi–Yau hypersurfaces presented by arithmetic circuits and relates height strata to modular Boolean counting. Results 166.20 and 166.21 give height-two tests, while 166.29 and 166.32 collect the space and time bounds for exact height; separate results treat odd theta characteristics and specialization of orbit-separating equations. The geometric inputs include Katz (1972), Stienstra (1987), and van der Geer and Katsura (2003), with arithmetic-circuit input from Hesse, Allender, and Barrington (2002). It extends the Stacks chapters Cohomology of Schemes, Crystalline Cohomology, and Picard Schemes of Curves, and uses Cayley–Hamilton from Commutative Algebra. It continues the linked Counting Varieties and Closing Up PVSNP library results, whose cited units lie outside this supplied range; missing construction data are identified in the affected rows.
@@ -11010,7 +11674,7 @@ give \(M(D_N)=\prod_{j=1}^Nj\).
 \end{proof}
 
 \section{Abelian torsors and the localized integral lattice}
-\label{section-abelian-torsors-and-the-localized-integr-20}
+\label{section-abelian-torsors-and-the-localized-integr-23}
 
 \noindent
 Results library, Chapter 415. A section normalizes the degree-two Leray sequence and identifies prime-to-characteristic relative Brauer classes with torsors under a relative Jacobian. Under an explicit universal Brauer unit-cup finiteness condition, the entire localized torsor group of an abelian scheme is finitely generated, with finite torsion and free quotient. Conversely, universal prime-to-characteristic torsor finiteness implies divisor Tate for smooth projective surfaces. The arguments retain arbitrary finite-type bases, including nonreduced and nonseparated ones.
@@ -11324,7 +11988,7 @@ proves the asserted universal condition.
 \end{proof}
 
 \section{Scheme-theoretic stability of theta group factors}
-\label{section-scheme-theoretic-stability-of-theta-grou-21}
+\label{section-scheme-theoretic-stability-of-theta-grou-24}
 
 \noindent
 Results library, Chapter 313. The result 313.1 proves that the connected part of a finite theta quotient preserves each irreducible factor of a squarefree semi-invariant polynomial, and explains when stability under geometric points upgrades to full group-scheme stability. For a multiple of a principal polarization, the perfect theta commutator pairing then forces the factor degree to be divisible by that multiple, including its characteristic-primary part. The supplied proof invokes that standard perfect pairing without an author-year citation. This standalone result supplies group-scheme context for the theta and Frobenius calculations in chapters 270–271 and 282.
@@ -11370,7 +12034,7 @@ For the theta group of an ample line bundle, the pairing K -\textgreater{} K\^{}
 \end{proof}
 
 \section{A short proof of Deligne's bound for Frobenius eigenvalues, after Alpöge}
-\label{section-a-short-proof-of-deligne-s-bound-for-fro-22}
+\label{section-a-short-proof-of-deligne-s-bound-for-fro-25}
 
 \noindent
 Results library, Chapter 800. This chapter states Deligne’s weight bound in 800.1 and derives the smooth affine middle-degree bound in 800.7 from a bilinear character sum and a tensor-power trace argument. The key sign cancellation is the Gysin remainder formula 800.4, and generic weak Lefschetz sections are supplied by 800.5–800.6. Its background is SGA 4, SGA 4½, Deligne’s generic Lefschetz theorem as cited through Katz, and Noether normalization in the Stacks Project chapter Commutative Algebra, Tag 00OY. The extracted references do not provide publication years for all these works. Chapter 803 gives the finite-group-equivariant continuation.
@@ -11582,7 +12246,7 @@ This holds for every \(k\ge2\): the field \(\mathbf F_r\), the hypersurface \(Y\
 \end{proof}
 
 \section{Deligne's Frobenius bound with a finite group action, after Alpöge}
-\label{section-deligne-s-frobenius-bound-with-a-finite--23}
+\label{section-deligne-s-frobenius-bound-with-a-finite--26}
 
 \noindent
 Results library, Chapter 803. This chapter extends the Frobenius argument of Chapter 800 to invariant sections and finite-group-twisted trace remainders in 803.1. The nontrivial Klein-four projector gives the eigenvalue bound in 803.2, while 803.3 and 803.7 identify an explicit global cut and its Artin Euler factors. Results 803.4 and 803.9 construct local torsor families with the expected class densities but large negative prime-window discrepancies. The proofs use the same geometric trace and Lefschetz background as Chapter 800 and the arithmetic tetrahedral field studied in Chapter 821; the supplied excerpt gives no additional full external bibliographic records.
@@ -11904,7 +12568,7 @@ Finally \(y^{1-\theta}e^{-\sqrt{\log y}}\to\infty\) for every \(\theta<1\).
 \end{proof}
 
 \section{Finite Frobenius recognition of abelian Artin–Tate motives}
-\label{section-finite-frobenius-recognition-of-abelian--24}
+\label{section-finite-frobenius-recognition-of-abelian--27}
 
 \noindent
 Results library, Chapter 53. Result 53.1 proposes a finite Frobenius test for isomorphism of direct sums of Tate twists of abelian Artin motives. Absolute values separate the Tate weights and finite character orthogonality then recovers each multiplicity, including after descent to rational coefficients. The analytic input is the Dirichlet GRH theorem registered as Alpöge, with Claude (2026). The extracted proof requires a prime in every reduced residue class below its precise displayed bound, but the package does not supply or cite that particular explicit least-prime theorem; this missing input is recorded without altering the bound. The result continues the rational abelian-motive and Frobenius-recognition themes of Chapters 13 and 47.
@@ -11960,7 +12624,7 @@ isomorphic as well.
 \end{proof}
 
 \section{Rational cohomology and shifted Dirichlet factors of Lambda schemes}
-\label{section-rational-cohomology-and-shifted-dirichle-25}
+\label{section-rational-cohomology-and-shifted-dirichle-28}
 
 \noindent
 Results library, Chapter 47. This chapter describes the rational étale cohomology and primitive Dirichlet factors of Borger Lambda schemes. Result 47.1 gives odd-degree vanishing, a pure Artin–Tate decomposition and the exact pole and deleted-Euler-factor conventions for smooth proper schemes over Z[1/M]. Result 47.2 gives an actual finite Artin–Tate direct sum for compactly supported rational cohomology of separated finite-type Lambda schemes, with its integral-coefficient and bad-fibre scope stated explicitly. The supplied arguments use Borger (2009), especially Theorem 0.1(c), Corollary 6.2 and Remark 6.3, together with finite-group character theory. The shifted zero-line assertions use only the Dirichlet-GRH status recorded in the supplied RH register and attributed there to Alpöge with Claude on 20 November 2026. Chapter 13.2 gives the earlier finite-abelian category comparison; this chapter makes the weights, individual cohomology groups and primitive analytic factors explicit.
@@ -12143,7 +12807,7 @@ explicitly cautions against an integral-coefficient analogue.
 \end{proof}
 
 \section{Deligne’s Frobenius bound after Alpöge: signed traces, invariant sections and Gaussian realization}
-\label{section-deligne-s-frobenius-bound-after-alp-ge-s-26}
+\label{section-deligne-s-frobenius-bound-after-alp-ge-s-29}
 
 \noindent
 Results library, Chapter 18. This chapter relates finite-field path estimates to numerical Frobenius bounds, while separating signed traces and actual coefficient modules from positivity and semisimplicity assertions. Results 18.7, 18.21 and 18.26 give the Gysin remainder, lowest-affine-degree estimate and general cohomological bound, and 18.9–18.18 extend the construction to group twists and arbitrary idempotents under tame stabilizers. Results 18.11, 18.19, 18.22 and 18.27 develop the visible-spectrum criteria; 18.6, 18.12, 18.17, 18.30 and 18.32 describe the Gaussian realization, its exact thresholds and continuous subcategory. The tetrahedral examples 18.3, 18.24, 18.25, 18.31 and 18.33 exhibit signed arithmetic traces and local prime-window families, with the rational Dirichlet estimate supplied by the package’s Alpöge (2026) register. External inputs include Deligne’s quasi-finite weak Lefschetz theorem as cited in Katz, the Gaussian calculations of SGA 4 1/2, Milne’s localization examples and the Stacks project’s Noether normalization input at tag 00OY; their publication years are not supplied in the extracted bibliography. Chapter 19 continues the equivariant and arithmetic examples with separately stated scope variants.
@@ -13902,7 +14566,7 @@ No single global number field is asserted to realize these local families.
 
 
 \section{Deligne’s Frobenius bound with a finite group action, after Alpöge}
-\label{section-deligne-s-frobenius-bound-with-a-finite--27}
+\label{section-deligne-s-frobenius-bound-with-a-finite--30}
 
 \noindent
 Results library, Chapter 19. This chapter constructs invariant smooth hypersurfaces in powers of a smooth affine variety and turns their point-count remainders into actual finite-group representations. Results 19.1–19.2 give twisted trace bounds and the three nontrivial Klein-four sign projections; 19.3 and 19.7 identify an explicit integral torus cut and its complete tetrahedral Artin Euler product. Results 19.4 and 19.8–19.9 construct local finite-field torsors with prescribed class densities but large negative prime windows, preserving the distinction between local sheaves and one global number field. The geometric input is Deligne’s weak Lefschetz theorem in the Katz reference cited by the source; its exact bibliographic year is not supplied. The fixed-modulus Dirichlet prime estimate used in 19.4 is supplied under the package’s Alpöge (2026) status register. Chapter 18 gives the broader tame-stabilizer and independent-twist formulations, while chapter 40 continues the tetrahedral Artin prime-window questions. No Stacks tags were supplied.
@@ -14238,7 +14902,7 @@ Finally \(y^{1-\theta}e^{-\sqrt{\log y}}\to\infty\) for every \(\theta<1\).
 \end{proof}
 
 \section{Consequences, methods, and the Grothendieck programme}
-\label{section-consequences-methods-and-the-grothendiec-28}
+\label{section-consequences-methods-and-the-grothendiec-31}
 
 \noindent
 Results library, Chapter 12. This chapter collects geometric, cohomological and representation-theoretic consequences with explicit integral normalizations. The section-lifting examples 12.2–12.6, formal derivative and CM-value estimates 12.8–12.23, local exponential comparisons 12.37–12.42, and Frobenius and Lefschetz correspondences 12.43–12.55 form its main groups. The central Artin-character equivalence in 12.33 retains central holomorphy as its precise condition, while only the adopted Dirichlet RH input is discharged in 12.16 and 12.49 under the supplied status register. External inputs include Vélu (1971), Deligne (1973), Martinet (1971), Queyrut (1974), and the explicitly located CM, p-adic comparison and integral Fourier results cited in the units. The chapter connects the divided-power and comparison questions of chapter 21 with the small-prime valuation calculations of chapter 49 and the cohomological determinant themes of chapters 70 and 75. Several inherited source setup blocks are absent from the extracts, and the affected statements retain their precise scope references with a corresponding fault record.

@@ -26,11 +26,22 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{derived-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 31 of them, from 11 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's tensor divided-power categories and cellwise dessins after Mulase and Penkava}
+\section{Grothendieck’s tensor divided-power categories and cellwise dessins after Mulase and Penkava}
 \label{section-grothendieck-s-tensor-divided-power-cate-1}
 
-\begin{theorem}[Uniform rank bounds and derived fibres]
+\noindent
+Results library, Chapter 749. This chapter compares divided-power structures, polynomial-law composition and reconstruction from additive test functors, then develops exact-category and fibrewise rank criteria. The full-action theorem (thm:reconstruction) and recovery corollary (cor:homotopy-recovery) apply Horel’s binomial-ring model(2025, first version2022) and Mandell’s integral cochain theorems(2006); the distinction between their mapping spaces is essential. Other results give exact Kummer images and a general number-field index bound, classify cellwise automorphisms of clean dessins, and count pinning orbits. The algebraic comparisons extend the Stacks Project chapters Categories, Divided Power Algebra, Simplicial Methods, Derived Categories and More on Algebra; whole-result comparisons distinguish the relevant cone and perfection ingredients. It continues the package’s polynomial-law and lattice themes, while the extracted test-action and bare-axiom definitions that cannot be recovered are explicitly identified in the corresponding records.
+
+\begin{theorem}[Uniform simplicial rank bounds and derived-fibre perfection]
 \label{theorem-thm-rank-perfect}
+Let \(R\) be a commutative ring and \(L\) a simplicial \(R\)-module. Its normalized nonnegative chain complex \(N=N(L)\) has
+\[N_0=L_0,\qquad
+ N_i=L_i\Big/\sum_{j=0}^{i-1}s_j(L_{i-1})\quad(i>0),\]
+where the \(s_j\) are degeneracies; the differential is induced by the alternating sum of the face maps. The Dold--Kan direct-sum decomposition gives \(L_n\simeq\bigoplus_{i=0}^nN_i^{\oplus\binom ni}\). For a prime \(\mathfrak p\), let \(\kappa(\mathfrak p)\) be its residue field and put
+\[a_i(\mathfrak p)=\dim_{\kappa(\mathfrak p)}(N_i\otimes_R\kappa(\mathfrak p)),\qquad
+ r_{\mathfrak p}(n)=\dim_{\kappa(\mathfrak p)}(L_n\otimes_R\kappa(\mathfrak p)).\]
+A complex is perfect if it is quasi-isomorphic to a bounded complex of finite projective \(R\)-modules. Pseudo-coherent has its usual derived meaning: locally it is represented by a bounded-above complex of finite free modules in cohomological grading. The derived tensor product in the second assertion is taken for the normalized complex, with homological indices \(H_i\).
+
 \begin{enumerate}
 \item
   Suppose every \(L_n\) is finitely generated, and fix \(D\ge0\).
@@ -70,13 +81,17 @@ since its leading coefficient is positive. The zero polynomial has
 all coefficients zero. The statement also covers the zero ring.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Regular-ring perfection and a rank corollary from Stacks 066Z]
 \label{proposition-prop-regular-perfect}
-Let \(R\) be a regular noetherian ring, without a bound on its Krull
-dimension. Then \(N(L)\) is perfect if and only if every \(H_i(N(L))\)
-is finitely generated and these groups vanish in sufficiently high
-degree. In particular, finite simplicial terms and the common degree
-bound in Theorem~\ref{theorem-thm-rank-perfect} imply perfection.
+Let \(R\) be a commutative ring and let \(L\) be a simplicial \(R\)-module with face maps \(d_j\) and degeneracy maps \(s_j\). Write \(N=N(L)\) for its nonnegative normalized chain complex: \(N_0=L_0\), and for \(i>0\),
+\[N_i=L_i\big/\sum_{j=0}^{i-1}s_j(L_{i-1}),\]
+with differential in degree \(i\) induced by \(\sum_{j=0}^i(-1)^j d_j\). This is the usual Dold--Kan normalization, and \(L_n\simeq\bigoplus_{i=0}^n N_i^{\oplus\binom ni}\) as \(R\)-modules. A complex is perfect if it is quasi-isomorphic to a bounded complex of finitely generated projective modules.
+
+Let \(R\) be regular and noetherian, with no bound assumed on its Krull dimension. Then \(N(L)\) is perfect if and only if every \(H_i(N(L))\) is finitely generated and these homology groups vanish for all sufficiently large \(i\).
+
+In particular, suppose every simplicial term \(L_n\) is finitely generated and there is one integer \(D\geq0\) such that, for every prime \(\mathfrak p\subset R\), the function
+\[n\longmapsto\dim_{\kappa(\mathfrak p)}(L_n\otimes_R\kappa(\mathfrak p))\]
+is eventually a polynomial of degree at most \(D\), where \(\kappa(\mathfrak p)\) is the residue field. The threshold may depend on \(\mathfrak p\), while \(D\) is common. Then \(N(L)\) is perfect.
 \end{proposition}
 
 
@@ -107,11 +122,21 @@ with finite terms by [eq:dold-kan-sum] and the rank assertion;
 its homology has the required finiteness.
 \end{proof}
 
-\begin{example}[Two different failures of a rank test]
+\begin{example}[Two failures of simplicial rank tests for perfection]
 \label{example-ex-rank-tests}
-Over \(\mathbb Z\), fibrewise eventual polynomial ranks with no common degree
-bound do not imply perfection. Perfection does not imply eventual
-polynomial ranks of a particular termwise finite simplicial model.
+Let \(R\) be a commutative ring and let \(L\) be a simplicial \(R\)-module with face maps \(d_j\) and degeneracy maps \(s_j\). Write \(N=N(L)\) for its nonnegative normalized chain complex: \(N_0=L_0\), and for \(i>0\),
+\[N_i=L_i\big/\sum_{j=0}^{i-1}s_j(L_{i-1}),\]
+with differential in degree \(i\) induced by \(\sum_{j=0}^i(-1)^j d_j\). This is the usual Dold--Kan normalization, and \(L_n\simeq\bigoplus_{i=0}^n N_i^{\oplus\binom ni}\) as \(R\)-modules. A complex is perfect if it is quasi-isomorphic to a bounded complex of finitely generated projective modules.
+
+For each prime \(\mathfrak p\) of \(R\), call
+\[r_{\mathfrak p}(n)=\dim_{\kappa(\mathfrak p)}(L_n\otimes_R\kappa(\mathfrak p))\]
+the ordinary fibre-rank function. The following are two different counterexamples over \(\mathbb Z\).
+
+First, choose distinct primes \(p_i\) for \(i\geq1\), take the zero-differential complex \(N_0=0\) and \(N_i=\mathbb Z/p_i\), and let \(L\) be its Dold--Kan denormalization. Every \(L_n\) is a finite abelian group. At \((p_j)\) its fibre-rank function is \(\binom nj\); at the generic point and at any prime not among the \(p_i\) it is zero. Thus every fibre rank is eventually polynomial, but no common degree bound exists and \(N\) is not perfect.
+
+Second, let \(N\) be the degreewise finite direct sum, for all \(i\geq0\), of the disks \(\mathbb Z\xrightarrow{1}\mathbb Z\) in degrees \(i+1,i\), and denormalize it to \(L\). The complex is contractible and hence perfect, and every \(L_n\) is finite free. Nevertheless its rank is \(2^{n+1}-1\), which is not eventually polynomial. This second example works over every nonzero commutative ring.
+
+Consequently fibrewise eventual polynomial ranks without a common degree bound do not imply perfection, and perfection does not imply eventual polynomial ranks for a specified termwise finite simplicial model.
 \end{example}
 
 
@@ -133,25 +158,21 @@ and is perfect. Its simplicial rank in degree \(n\) is nevertheless
 which is not eventually polynomial. Each simplicial term is still
 finite free. The same example works over every nonzero ring.
 
-\begin{proposition}
+\begin{proposition}[Constructible normalized ranks and the PID block criteria]
 \label{proposition-prop-constructible-pid}
-If \(R\) is noetherian and each \(L_n\) is finite, every function
-\(\mathfrak p\mapsto a_i(\mathfrak p)\) in
-[eq:fibre-rank] is constructible. If \(R\) is a principal ideal
-domain and every normalized term is finite free, write \(\mu_i\) for
-the number of unit differential blocks in degrees \(i,i-1\), write
-\(\beta_{i,a}\) for the number of blocks \(R\xrightarrow{a}R\) there,
-with \(a\) a nonzero nonunit up to associates, and write \(\nu_i\) for
-the number of stalks in degree \(i\). Put
-\(\beta_i=\sum_a\beta_{i,a}\) and \(\mu_0=\beta_0=0\). Then
-\begin{equation}
- \operatorname{rank}_R N_i
- =\mu_i+\mu_{i+1}+\beta_i+\beta_{i+1}+\nu_i.
-\end{equation}
-The actual normalized complex is strictly perfect exactly when the
-three families \(\mu,\beta,\nu\) have finite support. It is perfect
-exactly when \(\beta,\nu\) have finite support; no finite-support
-condition on the contractible family \(\mu\) is needed.
+Let \(R\) be a commutative ring and let \(L\) be a simplicial \(R\)-module with face maps \(d_j\) and degeneracy maps \(s_j\). Write \(N=N(L)\) for its nonnegative normalized chain complex: \(N_0=L_0\), and for \(i>0\),
+\[N_i=L_i\big/\sum_{j=0}^{i-1}s_j(L_{i-1}),\]
+with differential in degree \(i\) induced by \(\sum_{j=0}^i(-1)^j d_j\). This is the usual Dold--Kan normalization, and \(L_n\simeq\bigoplus_{i=0}^n N_i^{\oplus\binom ni}\) as \(R\)-modules. A complex is perfect if it is quasi-isomorphic to a bounded complex of finitely generated projective modules.
+
+Assume first that \(R\) is noetherian and every \(L_n\) is finitely generated. For every \(i\geq0\), the function
+\[a_i:\operatorname{Spec}R\longrightarrow\mathbb Z_{\geq0},\qquad
+a_i(\mathfrak p)=\dim_{\kappa(\mathfrak p)}(N_i\otimes_R\kappa(\mathfrak p))\]
+is constructible.
+
+Now let \(R\) be a principal ideal domain and suppose that every normalized term \(N_i\) is finite free. In its degreewise locally finite decomposition into stalks and two-term differential blocks, let \(\mu_i\) count the unit blocks \(R\xrightarrow{1}R\) in degrees \(i,i-1\); let \(\beta_{i,a}\) count blocks \(R\xrightarrow{a}R\) in those degrees, with \(a\) ranging over nonzero nonunits up to associates; and let \(\nu_i\) count stalks \(R\) in degree \(i\). Put \(\beta_i=\sum_a\beta_{i,a}\) and \(\mu_0=\beta_0=0\). Then
+\[\operatorname{rank}_R N_i
+=\mu_i+\mu_{i+1}+\beta_i+\beta_{i+1}+\nu_i.\]
+The actual normalized complex is strictly perfect, meaning bounded with finitely generated projective terms, exactly when each of the families \(\mu,\beta,\nu\) has finite support. Its derived object is perfect exactly when \(\beta\) and \(\nu\) have finite support; the contractible family \(\mu\) need not have finite support. The block assertion assumes free normalized terms and does not classify arbitrary complexes with torsion terms over a PID.
 \end{proposition}
 
 
@@ -954,10 +975,13 @@ most one, proving the claim. No self-injectivity assumption on \(A\) is
 used.
 \end{proof}
 
-\section{Named}
-\label{section-named-8}
+\section{Finite-corner reductions and rational cohomology obstructions}
+\label{section-finite-corner-reductions-and-rational-co-8}
 
-\begin{lemma}[An actual bar comparison with a right-annihilated kernel]
+\noindent
+Results library, Chapter 622. This chapter develops reductions for finite monoids, their actions and collages, with emphasis on rational second homology and degree-two cup products. It distinguishes maps of the original categories from action quotients, contracted-algebra calculations and component comparisons. The small-state and original-corner classifications retain their exact order, action, detection and Betti-number assumptions; unrestricted conclusions are not inferred from numerical profiles alone. It continues the finite-monoid and original-ideal work of chapters 608 and 620, with Categories, Simplicial Methods, Homological Algebra, Derived Categories and Topology as contextual Stacks background. Historical computations are carried as source reports unless an event expressly records a new execution.
+
+\begin{lemma}[Actual degree-one bar comparison for a right-annihilated kernel]
 \label{lemma-cp2-a-right-annihilated-algebra-kernel-low-bar-comparison}
 Let \(\pi:R\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  R'\) be an onto map of
 augmented unital rational algebras, preserving the augmentations.
@@ -973,7 +997,7 @@ It is natural in \(F\) and in the displayed algebra map.
 
 
 \begin{proof}
-\par\noindent\textit{A projective original row coefficient with arbitrary columns.}
+\textit{A projective original row coefficient with arbitrary columns}
 
 \begin{lemma}[An actual bar comparison with a right-annihilated kernel]
 Let \(\pi:R\mathchar\numexpr"3000+\symAMSa*"100+"10\relax  R'\) be an onto map of
@@ -1440,12 +1464,12 @@ There is a nonnegative integer \(\tau\) such that
  \tau\le\beta_1,\qquad
  \chi(C)=2\beta_0-2\beta_1+\tau.
  \qquad(\text{1})\]
-No boundedness of the derived residue tensor is assumed.
+No boundedness of the derived residue tensor is assumed. The left residue module is \(\mathbb Q=A/(\epsilon)\), all dimensions are over \(\mathbb Q\), and \(\chi(C)=\dim C_0-\dim C_1=\dim H_0(C)-\dim H_1(C)\).
 \end{lemma}
 
 
 \begin{proof}
-\par\noindent\textit{A low-degree obstruction for the nilpotent six-element source.}
+\textit{A low-degree obstruction for the nilpotent six-element source}
 
 \begin{lemma}[The finite Euler identity for a two-term dual-number complex]
 Let \(A=\mathbb Q[\epsilon]/(\epsilon^2)\), and let
@@ -1987,20 +2011,20 @@ physical inventory or unrestricted global lower
 bound is changed.
 \end{proof}
 
-\begin{lemma}[A character on a radical cycle detects upper degree]
+\begin{lemma}[A selected character on a radical cycle detects the original upper homology degree]
 \label{lemma-cp2-a-square-zero-radical-cycle-character-upper-degree}
 Let \(A\) be a finite-dimensional rational algebra with
-radical \(J\), with \(J^2=0\) and
+Jacobson radical \(J\), with \(J^2=0\) and
 \(A/J\cong\mathbb Q^m\).
 Choose orthogonal primitive idempotents \(e_1,\ldots,e_m\)
 lifting its vertices, and draw
 \(\dim_{\mathbb Q}e_vJe_w\) arrows from \(v\) to \(w\).
 Let \(T_t\) be the one-dimensional left character at a
-vertex \(t\) lying on a directed cycle, including a loop.
+vertex \(t\) lying on a directed cycle, including a loop: \(e_t\) acts as one, every \(e_v\) for \(v\ne t\) acts as zero, and \(J\) acts as zero.
 
 Let \(C\) be a bounded complex of finite-dimensional
 right \(A\)-modules, with \(H_i(C)=0\) for \(i>h\).
-If \(C\otimes_A^{\mathbf L}T_t\) has bounded homology,
+If \(C\otimes_A^{\mathbf L}T_t\) has homology zero outside a finite range of degrees,
 then
 \[H_i(C\otimes_A^{\mathbf L}T_t)=0
                                                \qquad(i>h).\]
@@ -2011,7 +2035,7 @@ length of the directed cycle.
 
 
 \begin{proof}
-\par\noindent\textit{A radical cycle and the remaining four-dimensional row algebras.}
+\textit{A radical cycle and the remaining four-dimensional row algebras}
 
 \begin{lemma}[A character on a radical cycle detects upper degree]
 Let \(A\) be a finite-dimensional rational algebra with
@@ -2332,7 +2356,7 @@ No eventual boundedness of the residue tensor is assumed.
 
 
 \begin{proof}
-\par\noindent\textit{A weak seven-state obstruction for the original seven-element source.}
+\textit{A weak seven-state obstruction for the original seven-element source}
 
 \begin{lemma}[A first-degree gap over a local algebra]
 Let \(L\) be a finite-dimensional rational local algebra
@@ -2944,21 +2968,14 @@ No numerical census, physical inventory, or unrestricted
 global lower bound is changed.
 \end{proof}
 
-\begin{lemma}[Bounded tensors over a radical-square-zero local algebra]
+\begin{lemma}[Bounded derived tensors over a local algebra with nonzero square-zero radical force perfection]
 \label{lemma-cp2-a-local-square-zero-bounded-complex-tensor}
-Let \(A=\mathbb Q\oplus J\) be a finite-dimensional algebra with
-\(0\ne J\), \(J^2=0\), and residue field \(\mathbb Q\).
-Let \(C,D\) be bounded complexes of finite-dimensional right
-and left \(A\)-modules, respectively. If
-\(C\otimes_A^{\mathbf L}D\) has bounded homology, at least one
-of \(C,D\) is perfect.
-A finite-dimensional \(A\)-module of finite projective dimension
-is free.
+Let \(A=\mathbb Q\oplus J\) be a finite-dimensional unital rational algebra whose Jacobson radical is \(J\ne0\), with \(J^2=0\) and residue algebra \(A/J\cong\mathbb Q\). Let \(C,D\) be bounded complexes of finite-dimensional right and left \(A\)-modules, respectively. If the derived tensor product \(C\otimes_A^{\mathbf L}D\) has homology in only finitely many degrees, at least one of \(C,D\) is perfect, meaning quasi-isomorphic to a bounded complex of finitely generated projective modules. A finite-dimensional \(A\)-module of finite projective dimension is free.
 \end{lemma}
 
 
 \begin{proof}
-\par\noindent\textit{A square-zero outside complement in the middle.}
+\textit{A square-zero outside complement in the middle}
 
 \begin{lemma}[Bounded tensors over a radical-square-zero local algebra]
 Let \(A=\mathbb Q\oplus J\) be a finite-dimensional algebra with
@@ -3222,15 +3239,14 @@ which preserves boundedness.
 No finite-profile selection or physical scope change is made here.
 \end{proof}
 
-\begin{lemma}[Ideal injection for actual state submodules]
+\begin{lemma}[Original binary-core multiplication is injective on every actual state submodule]
 \label{lemma-cp2-a-binary-principal-core-submodule-ideal-injection}
-Let \(M\) have a proper original trivial \(2\times2\)
-minimal band \(K\), put \(R=\mathbb QM\), \(I=\mathbb QK\),
+Let \(M\) be a monoid with proper minimal ideal \(K=\{k_{ij}:i,j\in\{0,1\}\}\), where \(k_{ij}k_{ab}=k_{ib}\), put \(R=\mathbb QM\), \(I=\mathbb QK\),
 and choose \(p\in K\).
 Let \(S\) be a finite right \(M\)-act with no globally
-right-fixed state.
-For every right \(R\)-submodule \(X\subseteq(\mathbb QS)^d\),
-multiplication is injective:
+right-fixed state (there is no \(s\in S\) with \(sm=s\) for all \(m\in M\)).
+Write \(\mathbb QS\) for the rational linearization with its induced right \(R\)-action. For every finite power \((\mathbb QS)^d\) and every right \(R\)-submodule \(X\subseteq(\mathbb QS)^d\),
+the map \(xp\otimes pr\mapsto xpr\) is injective:
 \[Xp\otimes_{\mathbb Q}pR\longrightarrow X.
  \qquad(\text{4})\]
 Consequently
@@ -3244,7 +3260,7 @@ All maps are natural for commuting state actions.
 
 
 \begin{proof}
-\par\noindent\textit{The original nilpotent pair at corner orders six and four.}
+\textit{The original nilpotent pair at corner orders six and four}
 
 \begin{lemma}[The right augmentation at original order at most four]
 Let \(N\) be a finite monoid with \(|N|\le4\), and put
@@ -3733,23 +3749,16 @@ enumeration, whole six-four-nine exclusion, physical
 inventory or unrestricted lower bound is asserted.
 \end{proof}
 
-\begin{lemma}[A local residue detects the upper homological degree]
+\begin{lemma}[The residue field detects the upper degree of a bounded local complex]
 \label{lemma-cp2-a-local-residue-bounded-complex-upper-degree}
-Let \(A\) be a finite-dimensional local rational algebra
-with residue field \(k=\mathbb Q\).
-Let \(C\) be a bounded complex of finite-dimensional
-right \(A\)-modules, and suppose \(H_i(C)=0\) for \(i>h\).
-If \(C\otimes_A^{\mathbf L}k\) has bounded homology,
-then \(C\) is perfect and, for every finite-dimensional
-left \(A\)-module \(T\),
-\[H_i(C\otimes_A^{\mathbf L}T)=0
-                                      \qquad(i>h).\]
-There is no dimension bound on \(A\) in this lemma.
+Let \(A\) be a finite-dimensional local rational algebra with residue field \(k=\mathbb Q\). Let \(C\) be a bounded complex of finite-dimensional right \(A\)-modules, and suppose \(H_i(C)=0\) for \(i>h\). If \(C\otimes_A^{\mathbf L}k\) has bounded homology, then \(C\) is perfect and, for every finite-dimensional left \(A\)-module \(T\),
+\[H_i(C\otimes_A^{\mathbf L}T)=0\qquad(i>h).\]
+There is no fixed upper bound on the finite dimension of \(A\).
 \end{lemma}
 
 
 \begin{proof}
-\par\noindent\textit{One character and bounded derived tensors.}
+\textit{One character and bounded derived tensors}
 
 \begin{lemma}[A single character suffices in dimension at most four]
 Let \(A\) be a finite-dimensional unital rational algebra
@@ -3926,37 +3935,21 @@ No seven-state layout, numerical profile, finite action
 census, or physical inventory is changed here.
 \end{proof}
 
-\begin{lemma}[The possible four-dimensional algebras with surviving second tensor degree]
+\begin{lemma}[Three four-dimensional selected-character algebras can remain when second tensor homology survives]
 \label{lemma-cp2-a-four-dimensional-character-complex-second-degree-remai}
-Let \(A\) be a four-dimensional unital rational algebra,
-and let \(V\) be a one-dimensional unital left module.
-Suppose there is a bounded finite-dimensional right
-\(A\)-complex \(C\) such that
-\[H_i(C)=0\ (i>1),\qquad
- C\otimes_A^{\mathbf L}V\text{ is bounded},\qquad
- H_2(C\otimes_A^{\mathbf L}V)\ne0.
- \qquad(\text{7})\]
-Then, up to isomorphism respecting the selected character,
-exactly one of the following necessary possibilities remains:
+Let \(A\) be a four-dimensional unital rational algebra and \(V\) a one-dimensional unital left \(A\)-module. Suppose there exists a bounded complex \(C\) of finite-dimensional right \(A\)-modules with \(H_i(C)=0\) for \(i>1\), with \(C\otimes_A^{\mathbf L}V\) having homology in only finitely many degrees, and with \(H_2(C\otimes_A^{\mathbf L}V)\ne0\). Up to an algebra isomorphism carrying the selected character to the selected character, exactly one of the following three necessary types remains. The three possible pairs of algebra and selected left character are
 \[\begin{array}{c|l}
- A&\text{position of the selected left character}\\ \hline
- T_2(\mathbb Q)\times\mathbb Q&
- \text{the nonprojective left vertex of the triangular factor};\\
- \mathbb Q\{e,f,v,w\}&
- f,\quad v,w\in eAf,\quad(\operatorname{rad}A)^2=0;\\
- \mathbb Q\{e,f,s,v\}&
- f,\quad s\in eAe,\ v\in eAf,\quad(\operatorname{rad}A)^2=0 .
- \end{array}\]
-In the last two rows \(e,f\) are complementary orthogonal
-idempotents, and the two displayed radical elements
-form a basis of the radical.
-No occurrence or nonvanishing assertion is made for
-these remaining possibilities.
+ A&V\\ \hline
+ T_2(\mathbb Q)\times\mathbb Q&\text{the nonprojective simple left module of the triangular factor};\\
+ \mathbb Q\{e,f,v,w\},\quad v,w\in eAf,\quad(\operatorname{rad}A)^2=0&\text{the character at }f;\\
+ \mathbb Q\{e,f,s,v\},\quad s\in eAe,\ v\in eAf,\quad(\operatorname{rad}A)^2=0&\text{the character at }f.
+\end{array}\]
+Here \(T_2(\mathbb Q)\) is the upper triangular two-by-two matrix algebra, with the other direct factor acting as zero on the selected module. In the last two lines \(e,f\) are complementary orthogonal idempotents, the two named radical elements form a radical basis, and the character at \(f\) takes \(f\) to one and all other basis elements to zero. This classification does not assert that any of the remaining types occurs or has the indicated nonvanishing.
 \end{lemma}
 
 
 \begin{proof}
-\par\noindent\textit{A radical cycle and the remaining four-dimensional row algebras.}
+\textit{A radical cycle and the remaining four-dimensional row algebras}
 
 \begin{lemma}[A character on a radical cycle detects upper degree]
 Let \(A\) be a finite-dimensional rational algebra with

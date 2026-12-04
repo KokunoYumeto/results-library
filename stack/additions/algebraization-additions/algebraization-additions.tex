@@ -26,16 +26,24 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{algebraization-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 88 of them, from 22 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's question on symmetric-group lattices over local rings}
-\label{section-grothendieck-s-question-on-symmetric-gro-1}
+\section{Symmetric-group lattices over local coefficient rings}
+\label{section-symmetric-group-lattices-over-local-coef-1}
 
-\begin{lemma}
+\noindent
+Results library, Chapter 744. This chapter studies the polynomial map from symmetric functions to the graded exact Grothendieck ring of symmetric-group lattices, with generators given by trivial representations and products by induction. The summary theorem (thm:answers) collects positive coefficient-ring classes and counterexamples, while individual results describe exact torsion orders, split subgroups and detectors annihilating Young permutation lattices. The completion theorem (thm:completion-generic-kernel) separates full-group injectivity from the identification of generic-specialization kernels. The regular-local, curvilinear and distinguished-monic results compare generation with coefficient-ring regularity, and the truncation and vertical constructions retain their exact ramification restrictions. Homological tools include exact-category cofinality as in Weibel, the singularity-category constructions cited to Orlov (2011) and Burke and Walker (2012), and the Stacks chapters Commutative Algebra, More on Algebra, Divisors and Derived Categories of Schemes. The longer lattice treatment in chapter0756 supplies related formulations whose whole statements are compared individually.
+
+\begin{lemma}[Algebraization of completed lattices with free generic module]
 \label{lemma-lem-completion-generic-free-algebraization}
-Let \(M\in\operatorname{Lat}_{\widehat A}(G)\). If
-\(M[1/\pi]\cong\widehat D[G]^s\), then there exists
-\(L\in\operatorname{Lat}_A(G)\) with
-\[\widehat A\otimes_A L\cong M,
- \qquad L[1/\pi]\cong D[G]^s.\]
+For a commutative ring \(A\) and finite group \(G\), \(\operatorname{Lat}_A(G)\) is the exact category of finite free \(A\)-modules with \(G\)-action; admissible short exact sequences are equivariant sequences that split as \(A\)-modules. Its Grothendieck group imposes the relations \([E]=[E']+[E'']\) for these sequences.
+
+Let \(O\) be a characteristic-zero discrete valuation ring with uniformizer \(\pi\), fraction field \(K\), completion \(\widehat O\) and completed fraction field \(\widehat K\). Let \(A\) be a nonzero commutative \(O\)-algebra finite free over \(O\), let \(G\) be a finite group, and put
+\[\widehat A=A\otimes_O\widehat O,\qquad D=A[1/\pi],\qquad \widehat D=\widehat A[1/\pi].\]
+For an \(A\)-lattice \(L\), write \(\widehat L=\widehat A\otimes_A L\).
+
+If \(M\in\operatorname{Lat}_{\widehat A}(G)\) and
+\[M[1/\pi]\cong\widehat D[G]^s\]
+for an integer \(s\ge0\), then there is \(L\in\operatorname{Lat}_A(G)\) such that
+\[\widehat A\otimes_A L\cong M,\qquad L[1/\pi]\cong D[G]^s.\]
 \end{lemma}
 
 
@@ -70,11 +78,15 @@ are invertible over \(A\). Thus \(L\) is a coefficient-free
 chosen standard \(D[G]^s\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Completion reflects lattice isomorphisms and exact triples]
 \label{lemma-lem-completion-reflects-triples}
-For coefficient-free \(A\)-lattices, completion reflects
-isomorphisms and the existence of coefficient-split short exact
-sequences with three prescribed isomorphism classes.
+For a commutative ring \(A\) and finite group \(G\), \(\operatorname{Lat}_A(G)\) is the exact category of finite free \(A\)-modules with \(G\)-action; admissible short exact sequences are equivariant sequences that split as \(A\)-modules. Its Grothendieck group imposes the relations \([E]=[E']+[E'']\) for these sequences.
+
+Let \(O\) be a characteristic-zero discrete valuation ring with uniformizer \(\pi\), fraction field \(K\), completion \(\widehat O\) and completed fraction field \(\widehat K\). Let \(A\) be a nonzero commutative \(O\)-algebra finite free over \(O\), let \(G\) be a finite group, and put
+\[\widehat A=A\otimes_O\widehat O,\qquad D=A[1/\pi],\qquad \widehat D=\widehat A[1/\pi].\]
+For an \(A\)-lattice \(L\), write \(\widehat L=\widehat A\otimes_A L\).
+
+For finite-free \(A\)-lattices, completion reflects isomorphisms: \(\widehat L\cong\widehat N\) as \(\widehat A[G]\)-modules implies \(L\cong N\) as \(A[G]\)-modules. It also reflects the existence of admissible short exact sequences with three prescribed isomorphism classes. Thus if the completions of \(L,N,M\in\operatorname{Lat}_A(G)\) fit into a coefficient-split short exact sequence with endpoints \(\widehat L,\widehat N\) and middle term isomorphic to \(\widehat M\), there is such a sequence over \(A\) with endpoints \(L,N\) and middle term isomorphic to \(M\).
 \end{lemma}
 
 

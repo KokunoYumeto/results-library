@@ -26,11 +26,23 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{crystalline-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 758 of them, from 29 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Integral invariant derivatives at every formal height Optimal affine error, divided-power distributions, Cartier duality, and binomial homotopy types}
+\section{Integral invariant derivatives at every formal height: affine bounds, divided powers, Cartier duality and binomial homotopy}
 \label{section-integral-invariant-derivatives-at-every--1}
+
+\noindent
+Results library, Chapter 753. The affine and floor-sum theorems(DP1 andDP3) give explicit optimal divisibility bounds for normalized invariant derivatives of one-dimensional formal groups, with separate ramified-base hypotheses and counterexamples. The distribution and Cartier-dual results distinguish integral divided powers, actual dual formal groups and compatible Poincaré splittings; the cyclic-display construction(DP40) tracks the individual directions. The explicit CM Jacobian and trace-one construction(DP22 andDP49) connect these local calculations to geometric theta lines, and the later jet and row results state both realizations and limitations of their use in the specified chain. DP13 applies Horel’s binomial-ring reconstruction(2025, first version2022). The external formal-group inputs include Lubin–Tate deformation theory(1966), Tate’s p-divisible-group theory(1967), Katz’s cited distribution and isocrystal results(1979 and1981), Zink’s display theory, Moret-Bailly’s theta theory(1985), de Jong–Shokrieh’s metric results(2022), and Rudnick’s fixed-modulus estimates(2015); unprovided bibliographic details are not fabricated. The chapter extends the Stacks Project placements Simplicial Methods, Divided Power Algebra and Crystalline Cohomology, with geometric ingredients from Commutative Algebra, Properties of Schemes, Morphisms of Schemes, More on Morphisms, Groupoid Schemes and Cohomology of Schemes. It continues the homotopy distinctions of0749 and the package’s earlier formal-group and CM work, retaining the precise differences between abstract numerical gains and actual integral constructions.
 
 \begin{theorem}[DP1: uniform affine bound]
 \label{theorem-dp1}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.
+
 For every formal group satisfying [eq:height], every \(n\ge0\) and every \(f\in R[[t]]\),
 \begin{equation}
  D^n f\in p^{\max\{0,\left\lceil c_hn-(h-1)\right\rceil\}}R[[t]].
@@ -95,6 +107,15 @@ Thus no smaller real constant \(C\) can work.
 
 \begin{lemma}[DP1r: recursive integer refinement]
 \label{lemma-dp1r}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.Assume the height-at-least-\(h\) condition above. The exponent \(b_h(n)\) below is an integer defined recursively; \(D^nR[[t]]\) denotes the image of the differential operator on integral series.
+
 Set \(b_h(n)=v_p(n!)\) for \(0\le n<q\) and, for \(n\ge q\), set
 \[b_h(n)=B_h+\min\{b_h(n-q+1),\ 1+b_h(n-q)\}.\]
 Then \(D^nR[[t]]\subset p^{b_h(n)}R[[t]]\).
@@ -107,6 +128,15 @@ The base case is \(D^n=n!\Delta_n\) in the integral coordinate above. Equation [
 
 \begin{lemma}[DP2: integral contraction and exact exponential denominator]
 \label{lemma-dp2}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.
+
 Suppose the special fibre has exact finite height \(h\). Adjoin \(\pi\) with \(\pi^{q-1}=p\), put \(R'=R[\pi]\), and define
 \[F_\pi(X,Y)=\pi^{-1}F(\pi X,\pi Y).\]
 The normalized logarithm \(L_\pi\) and its inverse \(E_\pi\) belong to \(R'[[t]]\). If \(E=L^{-1}=\sum e_nt^n\) is the original exponential, then
@@ -136,9 +166,18 @@ All \(\beta_r\) are nonzero because \(\bar a_q\ne0\). The coefficient of degree 
 
 \begin{theorem}[DP3: floor-sum bound and sharpness]
 \label{theorem-dp3}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.Assume exact finite height \(h\). The notation \(D^nf(0)\) means evaluation of the iterated invariant derivative at the identity.
+
 For finite height \(h\) put
 \begin{equation}
- E_h(n)=\sum_{\substack{j\ge1\\h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\left\lfloor n/p^j\right\rfloor
+ E_h(n)=\sum_{\substack{j\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\left\lfloor n/p^j\right\rfloor
  =v_p(n!)-\sum_{r\ge1}\left\lfloor n/q^r\right\rfloor.
 \end{equation}
 Then \(D^nR[[t]]\subset p^{E_h(n)}R[[t]]\). If \(s_b(n)\) denotes the sum of the base-\(b\) digits, the error is explicitly
@@ -185,6 +224,15 @@ Their difference proves [eq:Eh]. Summing the base-\(q\) expansion gives \(\sum_{
 
 \begin{proposition}[DP4: endpoints and normalization]
 \label{proposition-dp4}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.Here \(\widehat{\mathbb G}_m\) has law \(F(t,u)=t+u+tu\), and \(s_p(n)\) is the base-\(p\) digit sum. The fractional coefficient module \(p^{-M}R[[t]]\) is interpreted for the stated denominator exponent \(M\), and \(u\) in the final assertion is constant, rather than a variable function of \(t\).
+
 At height \(1\), the universal floor-sum and affine bounds are zero. For \(\widehat{\mathbb G}_m\) with \(D=(1+t)d/dt\), the integral function \(1+t\) has \(D^n(1+t)(0)=1\) for every \(n\).
 
 At height infinity, \(L,E\in R[[t]]\) and
@@ -203,6 +251,15 @@ The height-one assertions follow directly from \(c_1=E_1(n)=0\) and \(D(1+t)=1+t
 
 \begin{lemma}[DP6: supersingular local estimate]
 \label{lemma-dp6}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.For the elliptic scheme, \(F\) is its one-dimensional formal completion at the identity, with a chosen integral parameter. An integral formal function belongs to that completed local ring. The congruence of operators is coefficientwise on this ring.
+
 Let \(E/R\) be an elliptic scheme with supersingular special fibre. For its normalized invariant derivation and every integral formal function,
 \begin{equation}
  v_p(D^nf(0))\ge
@@ -219,10 +276,12 @@ A supersingular elliptic formal group has height two; the ordinary case has heig
 
 \begin{proposition}[DP21: the unchanged two-step logarithm cannot have higher height]
 \label{proposition-dp21}
-The scalar logarithm in \texttt{Formalism/GaussJetBounds/Statement.lean}, \texttt{oneLog}, is
+Here \(p\) is a prime, \(k\) is a perfect field of characteristic \(p\), and \(W(k)\) is its unramified Witt ring. The one-dimensional formal group \(F\) has normalized logarithm \(L_F'(0)=1\). An integral invertible coordinate change is a series \(\phi(T)\in TW(k)[[T]]\) with unit linear coefficient, and \(a\in W(k)^\times\). Height refers to the degree of the first nonzero term of the reduced \(p\)-series; infinite height is allowed in height at least three.
+
+The scalar logarithm in `Formalism/GaussJetBounds/Statement.lean`, `oneLog`, is
 \[L_2(T)=\sum_{e\ge0}\frac{T^{p^{2e}}}{p^e}
  =T+\frac{T^{p^2}}p+\cdots.\]
-If \(F/W(k)\) has height at least three, no integral invertible coordinate change \(\phi\) and no unit scalar \(a\) can identify \(aL_F(\phi(T))\) with \(L_2(T)\). The corresponding literal inverse-logarithm substitution in \texttt{IsSys7.caseB} therefore cannot be retained by replacing its scalar formal group with such an \(F\).
+If \(F/W(k)\) has height at least three, no integral invertible coordinate change \(\phi\) and no unit scalar \(a\) can identify \(aL_F(\phi(T))\) with \(L_2(T)\). The corresponding literal inverse-logarithm substitution in `IsSys7.caseB` therefore cannot be retained by replacing its scalar formal group with such an \(F\).
 \end{proposition}
 
 
@@ -235,6 +294,8 @@ Thus any integral formal group with this logarithm has height exactly two. This 
 
 \begin{proposition}[DP24: lower bounds do not give controlled nonvanishing]
 \label{proposition-dp24}
+Consider integral formal functions on an integral product of the one-dimensional formal groups in DP7, with its commuting invariant derivations. The universal lower bounds are the coefficientwise derivative-divisibility estimates of DP1, DP3 and DP7. A positive-order homogeneous determinant differential operator is a homogeneous polynomial of positive total differential degree in these derivations. The controlled nonvanishing in question requires \(p^{-b}\le\lVert Tf(0)\rVert_p\) for a finite real \(b\), where \(\lVert p\rVert_p=p^{-1}\).
+
 The full set of universal derivative lower bounds does not imply the positive-order determinant nonvanishing in the preceding Cartier interface.
 \end{proposition}
 
@@ -245,9 +306,14 @@ On any integral product of the formal groups in DP7, take \(f=p^N\), \(N\ge0\). 
 
 \begin{proposition}[DP28: the direct higher-height intermediate estimate is false]
 \label{proposition-dp28}
+Let \(p\) be odd, \(h\ge2\), \(q=p^h\), \(s=1/(p-1)\), \(\rho_h=1/(q-1)\) and \(c_h=s-\rho_h\). Let \(R\) be the complete unramified discrete valuation coefficient ring, with maximal ideal \(pR\), fraction field \(K=R[1/p]\) and \(v=v_p\) normalized by \(v(p)=1\). When \(R=W(k)\), \(k\) is a perfect field of characteristic \(p\). Torus identities are read after an unramified extension containing the indicated roots of unity when necessary. The Honda formal group \(F_h\) has logarithm \(L_h(T)=\sum_{r\ge0}T^{q^r}/p^r\) and inverse series \(E_h(T)\), with \(F_h(S,T)=E_h(L_h(S)+L_h(T))\). The power series \(E_h(T)\) here is distinct from the integer-valued floor-sum function denoted \(E_h(n)\) in the derivative bounds.Write \(\beta(X,Y)=\sum_{a,b}\beta_{a,b}X^aY^b\) in additive logarithm coordinates. The proof uses the following source conditions: rational coefficients in the specified fraction field; zero restrictions to both coordinate axes; the torus symmetry \(\beta(\zeta X,\zeta^{-p}Y)=\beta(X,Y)\) for Teichmüller roots \(\zeta^{q-1}=1\); and integrality of the two multiplicative coboundaries
+\[H_X=\exp\bigl(\beta(L_h(S)+L_h(S'),L_h(T))-\beta(L_h(S),L_h(T))-\beta(L_h(S'),L_h(T))\bigr),\]
+\[H_Y=\exp\bigl(\beta(L_h(S),L_h(T)+L_h(T'))-\beta(L_h(S),L_h(T))-\beta(L_h(S),L_h(T'))\bigr)\]
+as formal units over \(R\). Positive bidegrees and the symmetry give total order at least \(p+1\). The source calls its coefficient, symmetry, mixed-order and coboundary assumptions (H1)--(H4).
+
 For every odd \(p\) and \(h\ge3\), hypotheses (H1)--(H4) do not imply
 \[v(\beta_{a,b})+\rho_h(a+b)\ge s-1.\]
-This refutes the stated substitution in the intermediate \texttt{LemmaS}, not the final derivative estimate.
+This refutes the stated substitution in the intermediate `LemmaS`, not the final derivative estimate.
 \end{proposition}
 
 
@@ -270,6 +336,11 @@ The last inequality follows from \(2-h\le-1\) and \((p-1)(p^{h-1}+1)<p^h-1\), eq
 
 \begin{proposition}[DP29: a valid scalar estimate and a sharp nonzero example]
 \label{proposition-dp29}
+Let \(p\) be odd, \(h\ge2\), \(q=p^h\), \(s=1/(p-1)\), \(\rho_h=1/(q-1)\) and \(c_h=s-\rho_h\). Let \(R\) be the complete unramified discrete valuation coefficient ring, with maximal ideal \(pR\), fraction field \(K=R[1/p]\) and \(v=v_p\) normalized by \(v(p)=1\). When \(R=W(k)\), \(k\) is a perfect field of characteristic \(p\). Torus identities are read after an unramified extension containing the indicated roots of unity when necessary. The Honda formal group \(F_h\) has logarithm \(L_h(T)=\sum_{r\ge0}T^{q^r}/p^r\) and inverse series \(E_h(T)\), with \(F_h(S,T)=E_h(L_h(S)+L_h(T))\). The power series \(E_h(T)\) here is distinct from the integer-valued floor-sum function denoted \(E_h(n)\) in the derivative bounds.Write \(\beta(X,Y)=\sum_{a,b}\beta_{a,b}X^aY^b\) in additive logarithm coordinates. The proof uses the following source conditions: rational coefficients in the specified fraction field; zero restrictions to both coordinate axes; the torus symmetry \(\beta(\zeta X,\zeta^{-p}Y)=\beta(X,Y)\) for Teichmüller roots \(\zeta^{q-1}=1\); and integrality of the two multiplicative coboundaries
+\[H_X=\exp\bigl(\beta(L_h(S)+L_h(S'),L_h(T))-\beta(L_h(S),L_h(T))-\beta(L_h(S'),L_h(T))\bigr),\]
+\[H_Y=\exp\bigl(\beta(L_h(S),L_h(T)+L_h(T'))-\beta(L_h(S),L_h(T))-\beta(L_h(S),L_h(T'))\bigr)\]
+as formal units over \(R\). Positive bidegrees and the symmetry give total order at least \(p+1\). The source calls its coefficient, symmetry, mixed-order and coboundary assumptions (H1)--(H4).For a multi-index \(\kappa=(\kappa_1,\ldots,\kappa_N)\), write \(|\kappa|=\sum_i\kappa_i\) and \(\kappa!=\prod_i\kappa_i!\); \(s_p\) is base-\(p\) digit sum and \(\rho_2=1/(p^2-1)\). The weighted coefficient filtration is \(w_r(A)=\inf_\nu(v(A_\nu)+r|\nu|)\).
+
 Under (H2)--(H4), let \(U\in R[[S_j:j\in J]]\), with \(J\) finite, let \(\ell_j(\mathbf t)\) be integral linear forms in \(N\) variables, let \(\epsilon\in R^\times\), and let \(\sigma\in\{1,-1\}\). Set
 \[\Theta(\mathbf t)=U(E_h(\ell_j(\mathbf t)):j\in J)
  \exp\left(\frac\sigma2\sum_j\beta(\ell_j(\mathbf t),\epsilon\ell_j(\mathbf t))\right).\]
@@ -308,6 +379,11 @@ Its coefficient at \(z^{q^r}\) is a unit by [eq:honda-scale]. Rescaling and \(s_
 \begin{theorem}[DP31: the scalar higher-height correction is integral]
 \label{theorem-dp31}
 \emph{In its source, before it:} The following classification shows that this behavior holds throughout this scalar class over an unramified base.
+
+Let \(p\) be odd, \(h\ge2\), \(q=p^h\), \(s=1/(p-1)\), \(\rho_h=1/(q-1)\) and \(c_h=s-\rho_h\). Let \(R\) be the complete unramified discrete valuation coefficient ring, with maximal ideal \(pR\), fraction field \(K=R[1/p]\) and \(v=v_p\) normalized by \(v(p)=1\). When \(R=W(k)\), \(k\) is a perfect field of characteristic \(p\). Torus identities are read after an unramified extension containing the indicated roots of unity when necessary. The Honda formal group \(F_h\) has logarithm \(L_h(T)=\sum_{r\ge0}T^{q^r}/p^r\) and inverse series \(E_h(T)\), with \(F_h(S,T)=E_h(L_h(S)+L_h(T))\). The power series \(E_h(T)\) here is distinct from the integer-valued floor-sum function denoted \(E_h(n)\) in the derivative bounds.Write \(\beta(X,Y)=\sum_{a,b}\beta_{a,b}X^aY^b\) in additive logarithm coordinates. The proof uses the following source conditions: rational coefficients in the specified fraction field; zero restrictions to both coordinate axes; the torus symmetry \(\beta(\zeta X,\zeta^{-p}Y)=\beta(X,Y)\) for Teichmüller roots \(\zeta^{q-1}=1\); and integrality of the two multiplicative coboundaries
+\[H_X=\exp\bigl(\beta(L_h(S)+L_h(S'),L_h(T))-\beta(L_h(S),L_h(T))-\beta(L_h(S'),L_h(T))\bigr),\]
+\[H_Y=\exp\bigl(\beta(L_h(S),L_h(T)+L_h(T'))-\beta(L_h(S),L_h(T))-\beta(L_h(S),L_h(T'))\bigr)\]
+as formal units over \(R\). Positive bidegrees and the symmetry give total order at least \(p+1\). The source calls its coefficient, symmetry, mixed-order and coboundary assumptions (H1)--(H4).The scalar function \(\Theta\) is \(U(E_h(\ell_j):j\in J)\exp(\frac\sigma2\sum_j\beta(\ell_j,\epsilon\ell_j))\), with finite \(J\), integral formal \(U\), integral linear forms \(\ell_j\) in finitely many variables, \(\epsilon\in R^\times\) and \(\sigma=\pm1\). For its multi-index \(\kappa\), \(\kappa!=\prod_i\kappa_i!\), \(|\kappa|=\sum_i\kappa_i\), and \(s_p\) denotes base-\(p\) digit sum.
 
 Let \(h>2\), let \(k\) contain \(\mathbb F_q\), and now take \(R=W(k)\) and \(K=R[1/p]\). Under (H2)--(H4),
 \begin{equation}
@@ -357,6 +433,17 @@ Each binomial power is an integral series because \(p\) is odd. The whole expres
 
 \begin{theorem}[DP7: integral directional and mixed derivatives]
 \label{theorem-dp7}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.For a prime \(p\) and finite \(h\ge1\), put \(q=p^h\), \(B_h=(q-p)/(p-1)\), \(c_h=1/(p-1)-1/(q-1)\), and
+\[E_h(n)=\sum_{\substack{j\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\left\lfloor n/p^j\right\rfloor.\]
+Here \(s_p(n)\) is the sum of the base-\(p\) digits of a nonnegative integer \(n\).For the abelian scheme, \(\widehat A\) is its formal completion along the identity section, and integral formal functions are sections of its completed local ring. The tangent direction \(D_i\) is obtained from the differential of the specified integral homomorphism \(i\), with the source derivation normalized as above. An integral formal product means a product decomposition over \(R\), not merely an isogeny or a generic-fibre decomposition.
+
 Let \(A/R\) be an abelian scheme and \(i:F\to\widehat A\) an integral homomorphism from a one-dimensional formal group of finite height \(h\). Let \(D_i\) be the invariant tangent direction induced by \(D_F\). For every integral formal function \(f\) on \(\widehat A\),
 \[(D_i^nf)(0)=D_F^n(i^*f)(0),\qquad
  v_p((D_i^nf)(0))\ge C_h(n),\]
@@ -374,6 +461,10 @@ A formal-group homomorphism intertwines translations; differentiation at the ide
 
 \begin{theorem}[DP19: full unramified CM action over a ramified base]
 \label{theorem-dp19}
+For a prime \(p\) and finite \(h\ge1\), put \(q=p^h\), \(B_h=(q-p)/(p-1)\), \(c_h=1/(p-1)-1/(q-1)\), and
+\[E_h(n)=\sum_{\substack{j\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\left\lfloor n/p^j\right\rfloor.\]
+Here \(s_p(n)\) is the sum of the base-\(p\) digits of a nonnegative integer \(n\).The formal group has a chosen integral coordinate with normalized invariant derivation \(D=\partial_2F(t,0)\,d/dt\). The valuation \(v\) below may take fractional values; the assertions are literal membership in the indicated integer powers of the principal ideal generated by \(p\). An integral \(\mathcal O\)-action means a ring homomorphism \(\mathcal O\to\operatorname{End}_A(F)\) inducing the specified scalar action on the tangent module.
+
 Let \(A\) be a complete discrete valuation ring of mixed characteristic \((0,p)\), with \(v(p)=1\). Let \(\mathcal O\subset A\) be the integers of an unramified degree-\(h\) extension of \(\mathbb Q_p\), and let \(F/A\) be a one-dimensional formal group with an integral \(\mathcal O\)-action satisfying \([a]'(0)=a\). Suppose its special fibre has \(p\)-height \(h\). Then both coefficientwise bounds of DP1 and DP3 hold over \(A\):
 \[D^nA[[t]]\subset p^{E_h(n)}A[[t]],\qquad
  D^nA[[t]]\subset p^{\max\{0,\left\lceil nc_h-(h-1)\right\rceil\}}A[[t]].\]
@@ -400,6 +491,10 @@ Use the \emph{integer} recurrence \(b_h(n)\) from DP1r. It proves containment in
 
 \begin{proposition}[DP20: residue height alone fails over a ramified base]
 \label{proposition-dp20}
+For a prime \(p\) and finite \(h\ge1\), put \(q=p^h\), \(B_h=(q-p)/(p-1)\), \(c_h=1/(p-1)-1/(q-1)\), and
+\[E_h(n)=\sum_{\substack{j\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\left\lfloor n/p^j\right\rfloor.\]
+Here \(s_p(n)\) is the sum of the base-\(p\) digits of a nonnegative integer \(n\).Here \(p\) is a prime and \(D=\partial_2F(t,0)\,d/dt\) is the normalized invariant derivation in the displayed integral coordinate. The special-fibre height is the height of the reduction of \(F\) modulo the maximal ideal, whereas a lifted integral CM action means an action on \(F\) over its full mixed-characteristic coefficient ring.
+
 For every \(h\ge2\) and every integer \(e>p\), there is an integral one-dimensional formal group over a complete discrete valuation ring with \(v(p)=1\), \(v(\varpi)=1/e\), whose special fibre has height \(h\) but
 \[v(D^pt(0))=\frac1e<1,
  \qquad
@@ -426,6 +521,8 @@ One may choose \(\Phi\) as the reduction of an unramified Lubin--Tate \(\mathcal
 
 \begin{proposition}[DP8: dimension matters, and the CM pairing constraint]
 \label{proposition-dp8}
+Let \(A\) be an abelian scheme of relative dimension \(g\) with an action of the full integer ring \(\mathcal O_E\) of a CM field \(E\) of degree \(2g\). A CM field is a totally imaginary quadratic extension of a totally real field; complex conjugation sends a prime \(v\) over \(p\) to \(\bar v\). The CM type \(\Phi\) consists of the embeddings occurring on the tangent space, one from each conjugate pair, and \(\Phi_v\) is its subset inducing \(v\). At a prime of good reduction unramified in \(E\), the integral idempotents of \(\mathcal O_E\otimes\mathbb Z_p\) give \(A[p^\infty]=\prod_{v\mid p}G_v\). Height is the \(p\)-divisible-group height and dimension is its tangent dimension; \(E_v\) is the corresponding completion.
+
 The one-dimensional formula cannot use the total height of an arbitrary multidimensional formal summand. Under full integral CM by a degree-\(2g\) CM field \(E\), good reduction, and \(p\) unramified in \(E\), let \(G_v\) denote a local \(p\)-divisible factor, of height \(h_v\) and dimension \(d_v\). Then
 \[h_v=[E_v:\mathbb Q_p],\qquad d_v=\#\Phi_v,\qquad
  d_v+d_{\bar v}=h_v.\]
@@ -441,6 +538,17 @@ For the CM assertion, the integral idempotents of \(\mathcal O_E\otimes\mathbb Z
 
 \begin{proposition}[DP9: size of the gain and a refuted implication]
 \label{proposition-dp9}
+Fix a prime \(p\). Let \(R\) be a complete discrete valuation ring of mixed characteristic \((0,p)\) whose maximal ideal is \(pR\), with fraction field \(K\) and valuation \(v_p(p)=1\); put \(v_p(0)=\infty\). For a power series, a valuation lower bound means the same bound on every coefficient. Let \(F(t,u)\in R[[t,u]]\) be a one-dimensional commutative formal group law, put \(v(t)=\partial_2F(t,0)\), and let \(D=v(t)\,d/dt\) be its normalized invariant derivation, so \(Dt(0)=1\). Write \(L(t)=t+\cdots\in K[[t]]\) for its normalized logarithm and \(E=L^{-1}\) for its exponential. For an integer \(h\ge1\) put
+\[q=p^h,\qquad B_h=v_p(q!)-1=\frac{q-p}{p-1},\qquad
+ c_h=\frac1{p-1}-\frac1{q-1}=\frac{B_h}{q-1}.\]
+Writing \([p]_F(t)=pt+\sum_{m\ge2}a_mt^m\), the height-at-least-\(h\) condition is
+\begin{equation}
+ a_m\in pR\quad(2\le m<q).
+\end{equation}
+Exact height \(h\) additionally means \(a_q\in R^\times\); infinite height means the entire reduced \(p\)-series is zero.For a prime \(p\) and finite \(h\ge1\), put \(q=p^h\), \(B_h=(q-p)/(p-1)\), \(c_h=1/(p-1)-1/(q-1)\), and
+\[E_h(n)=\sum_{\substack{j\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\left\lfloor n/p^j\right\rfloor.\]
+Here \(s_p(n)\) is the sum of the base-\(p\) digits of a nonnegative integer \(n\).Generic-fibre vanishing multiplicity means the order of the formal function at the identity after inverting \(p\), or the corresponding local zero-divisor multiplicity. The derivative assertions in the second sentence are the universal bounds of DP1 and DP3.
+
 For \(h>2\), \(c_h>c_2\), but
 \[\frac{c_h}{c_2}=\frac{(p+1)(p^{h-1}-1)}{p^h-1}<1+\frac1p.\]
 The derivative-divisibility assertions alone do not imply positive generic-fibre vanishing multiplicity of an integral formal function.
@@ -453,6 +561,10 @@ Subtracting consecutive terms in \(c_h=1/(p-1)-1/(p^h-1)\) proves strict increas
 
 \begin{proposition}[DP22: a concrete height-three CM factor]
 \label{proposition-dp22}
+For a prime \(p\) and finite \(h\ge1\), put \(q=p^h\), \(B_h=(q-p)/(p-1)\), \(c_h=1/(p-1)-1/(q-1)\), and
+\[E_h(n)=\sum_{\substack{j\ge1\\ h\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  j}}\left\lfloor n/p^j\right\rfloor.\]
+Here \(s_p(n)\) is the sum of the base-\(p\) digits of a nonnegative integer \(n\).Let \(C\) mean the smooth projective completion of the displayed affine curve, with its point at infinity as section, and let \(J=\operatorname{Pic}^0(C/R)\) be its relative Jacobian. Here \(W(\mathbb F_{11^3})\) is the unramified Witt ring and \(\zeta_7\) is a primitive seventh root of unity in it. The integral CM action is the covariant action on divisor classes induced by \((x,y)\mapsto(\zeta_7x,y)\); its tangent CM type is \(\{1,2,3\}\). A formal direct factor means an integral product factor of the formal completion at the identity, with split tangent lattice, not merely a factor after isogeny.
+
 Let \(J\) be the Jacobian of \(C:y^2=x^7-1\). Over \(R=W(\mathbb F_{11^3})\) it has good reduction and integral CM by \(\mathbb Z[\zeta_7]\). Its \(11\)-divisible group has two integral factors of height three and dimensions two and one. The dimension-one factor is an integral formal direct factor of \(\widehat J\), so DP7 applies with
 \[c_3(11)=\frac{66}{665},\qquad c_2(11)=\frac{11}{120},
  \qquad\frac{c_3(11)}{c_2(11)}=\frac{144}{133}.\]
@@ -462,7 +574,7 @@ Let \(J\) be the Jacobian of \(C:y^2=x^7-1\). Over \(R=W(\mathbb F_{11^3})\) it 
 \begin{proof}
 Glue the charts \(y^2=x^7-1\) and \(v^2=u-u^8\) by \(u=x^{-1}\) and \(v=y/x^4\). They give a finite double cover of \(\mathbf P^1\), hence a projective curve. At \(11\) the affine chart is smooth by its partial derivatives; at infinity the derivative in \(u\) is a unit. Infinity is a section. The two generators \(y\) and \(v=x^{-4}y\) give \(\pi_*\mathcal O_C=\mathcal O_{\mathbf P^1}\oplus\mathcal O_{\mathbf P^1}(-4)\). On each geometric fibre its two-chart \v{C}ech quotient for the second summand is
 \[\bar k[x,x^{-1}]/\bigl(\bar k[x]+x^{-4}\bar k[x^{-1}]\bigr),\]
-with basis \(x^{-1},x^{-2},x^{-3}\); the first summand has zero \(H^1\). Thus the genus is three. The fibres are geometrically integral because \(x^7-1\) has simple zeros and is not a square in \(\bar k(x)\). The affine two-chart cover has affine intersection, so \(H^2(C_s,\mathcal O)=0\). The Picard representability, smoothness and properness theorems therefore make its relative Jacobian an abelian scheme [FGAPic, expos\'e 232, Theorem 3.1; expos\'e 236, Corollaries 1.7 and 2.3, Proposition 2.10(ii)].
+with basis \(x^{-1},x^{-2},x^{-3}\); the first summand has zero \(H^1\). Thus the genus is three. The fibres are geometrically integral because \(x^7-1\) has simple zeros and is not a square in \(\bar k(x)\). The affine two-chart cover has affine intersection, so \(H^2(C_s,\mathcal O)=0\). The Picard representability, smoothness and properness theorems therefore make its relative Jacobian an abelian scheme [FGAPic, exposé 232, Theorem 3.1; exposé 236, Corollaries 1.7 and 2.3, Proposition 2.10(ii)].
 
 The ring \(R\) contains \(\zeta_7\), since \(7\mid11^3-1\). The automorphism \(\sigma(x,y)=(\zeta_7x,y)\) extends to the model and fixes infinity. Let it act covariantly on divisor classes of \(J\). The regular forms \(x^{i-1}dx/y\), \(i=1,2,3\), have eigenvalues \(\zeta_7^i\); their orders at infinity are \(4,2,0\), respectively. Abel--Jacobi pullback identifies these with the forms of \(J\). Thus \(\Phi_7(\sigma)\) has zero differential in characteristic zero and is the zero endomorphism; a characteristic-zero abelian-variety homomorphism with zero differential has zero-dimensional connected image. Irreducibility of \(\Phi_7\) gives the integral action \(\mathbb Z[\zeta_7]\hookrightarrow\operatorname{End}(J)\), of degree \(6=2\dim J\). The tangent type is \(\{1,2,3\}\).
 
@@ -471,6 +583,8 @@ Frobenius at \(11\equiv4\pmod7\) has embedding orbits \(\{1,2,4\}\) and \(\{3,5,
 
 \begin{proposition}[DP23: the dual-product attempt does not restore the old blocks]
 \label{proposition-dp23}
+Here the unramified Lubin--Tate group is a one-dimensional formal \(\mathcal O\)-module for the integers \(\mathcal O\) in an unramified extension of \(\mathbb Q_p\) of degree \(h\), viewed as a \(p\)-divisible group. The superscript \(D\) denotes Cartier duality. An alternating rank-one CM block is one whose Frobenius orbit of embeddings has even length and whose selected CM-type embeddings alternate around that orbit; it consequently has half as many selected embeddings as its height. The existing two-type model is a product of such blocks.
+
 Let \(G_h\) be a one-dimensional unramified Lubin--Tate \(p\)-divisible group of height \(h>2\). The balanced product \(G_h\times G_h^D\) cannot be a product of rank-one alternating CM blocks of the existing two-type model, even up to isogeny. Direct products and finite unramified restrictions of scalars do not remove this obstruction.
 \end{proposition}
 
@@ -481,6 +595,8 @@ The two factors have height \(h\) and dimensions \(1\) and \(h-1\). Their CM slo
 
 \begin{proposition}[DP25: the induced CM type blocks a larger-field substitution]
 \label{proposition-dp25}
+The CM action is an action of \(\mathcal O_E\) on an abelian scheme of dimension \([E:\mathbb Q]/2\) at a good prime, and rank one means rank one for the rational local \(E\)-action. The local factors are those cut out by the integral idempotents of \(\mathcal O_E\otimes\mathbb Z_p\). The designated two-type theta construction uses the two conjugate CM types induced from the imaginary quadratic subfield: its basic objects are Serre tensor constructions from the corresponding quadratic-CM elliptic curves, and its comparison requires the specified surjective \(E\)-linear map from those blocks. The Jacobian cited below is \(J=\operatorname{Jac}(y^2=x^7-1)\) with the covariant \(\mathbb Q(\zeta_7)\) action of type \(\{1,2,3\}\); balancing means taking products of \(J\) and its complex conjugate with their specified actions.
+
 Let a CM field \(E\) contain an imaginary quadratic field \(K\), and let
 \[\Phi=\{\tau:E\hookrightarrow\mathbf C:\tau|_K=\kappa\}\]
 be the full CM type induced from one embedding \(\kappa\) of \(K\). Assume good reduction and full integral CM at \(p\), with \(p\) unramified in \(E\). If \(p\) is inert in \(K\), every rank-one local CM factor has slope \(1/2\); a one-dimensional factor has height two. If \(p\) splits in \(K\), each factor has slope zero or one; a one-dimensional connected factor has height one. Enlarging \(E\) while retaining this type cannot produce a one-dimensional factor of height greater than two.
@@ -492,15 +608,17 @@ The basic CM blocks of the inspected theta construction have precisely these ind
 \begin{proof}
 Restriction of embeddings from \(E\) to \(K\) commutes with unramified Frobenius. At an inert prime, Frobenius exchanges the two embeddings of \(K\), so membership in \(\Phi\) alternates around each orbit. Every orbit has even length \(d\), with exactly \(d/2\) selected embeddings. At a split prime that membership is constant, so the count is zero or \(d\). The full-CM height/type formula [Tate352, \S5, (10*) and Theorem 3] gives height \(d\), dimension equal to the count, and slope their ratio. The assertions follow, without requiring an orbit to be stable under complex conjugation.
 
-The source premise is explicit: \texttt{Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ConjEMemHostFIff.lean}, \texttt{HostRaw.K} and \texttt{HostRaw.cmType}, define \(K=\mathbb Q(\sqrt{-d})\) and select exactly one of its embeddings. In \texttt{Development/AbelianVarietyTheory/Definitions/CMLattices/IsDiffOf.lean}, \texttt{HasType}, \texttt{IsTen}, and \texttt{CMObj.typeP/typeM} impose the two conjugate induced types and their Serre-tensor construction from a quadratic CM elliptic curve. This is a definition of the blocks, not an inference from definiteness of the unitary groups.
+The source premise is explicit: `Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ConjEMemHostFIff.lean`, `HostRaw.K` and `HostRaw.cmType`, define \(K=\mathbb Q(\sqrt{-d})\) and select exactly one of its embeddings. In `Development/AbelianVarietyTheory/Definitions/CMLattices/IsDiffOf.lean`, `HasType`, `IsTen`, and `CMObj.typeP/typeM` impose the two conjugate induced types and their Serre-tensor construction from a quadratic CM elliptic curve. This is a definition of the blocks, not an inference from definiteness of the unitary groups.
 
-For DP22, write \(S=\zeta_7+\zeta_7^2+\zeta_7^4\) and \(T=\zeta_7^3+\zeta_7^5+\zeta_7^6\). Multiplication gives \(S+T=-1\), \(ST=2\), and \((S-T)^2=-7\). Thus the unique quadratic subfield has embedding classes \(\{1,2,4\}\) and \(\{3,5,6\}\). The type \(\{1,2,3\}\) is neither class. Relabeling by a Galois automorphism preserves or exchanges its counts \((2,1)\); an \(E\)-linear isogeny preserves the type. At \(11\), \(-7\equiv4\) is a square, so that prime splits in \(K\). It is outside the source's \texttt{InertK} gain class, by \texttt{LocalRingCardinality/DataHost.lean}, \texttt{primeClass}, and \texttt{SharpRestriction/GlobalTheoremInputs.lean}, \texttt{InertK}.
+For DP22, write \(S=\zeta_7+\zeta_7^2+\zeta_7^4\) and \(T=\zeta_7^3+\zeta_7^5+\zeta_7^6\). Multiplication gives \(S+T=-1\), \(ST=2\), and \((S-T)^2=-7\). Thus the unique quadratic subfield has embedding classes \(\{1,2,4\}\) and \(\{3,5,6\}\). The type \(\{1,2,3\}\) is neither class. Relabeling by a Galois automorphism preserves or exchanges its counts \((2,1)\); an \(E\)-linear isogeny preserves the type. At \(11\), \(-7\equiv4\) is a square, so that prime splits in \(K\). It is outside the source's `InertK` gain class, by `LocalRingCardinality/DataHost.lean`, `primeClass`, and `SharpRestriction/GlobalTheoremInputs.lean`, `InertK`.
 
-For \(J^a\times\overline J^{b}\) the multiplicities on the two quadratic classes are \((a,a,b)\) and \((a,b,b)\), hence become constant only if \(a=b\). For \(a=b>0\) the target has type \((a,a)\), but \texttt{CMObj.onto} also requires a surjection from the corresponding copies of the two induced-type blocks. Equal dimensions would make this an isogeny. Those source blocks are ordinary at \(11\), whereas this target has only slopes \(1/3\) and \(2/3\). Isogeny invariance of Newton slopes rules out that comparison. These statements concern the specified CM action and the existing source data, not every possible mixed-type construction.
+For \(J^a\times\overline J^{b}\) the multiplicities on the two quadratic classes are \((a,a,b)\) and \((a,b,b)\), hence become constant only if \(a=b\). For \(a=b>0\) the target has type \((a,a)\), but `CMObj.onto` also requires a surjection from the corresponding copies of the two induced-type blocks. Equal dimensions would make this an isogeny. Those source blocks are ordinary at \(11\), whereas this target has only slopes \(1/3\) and \(2/3\). Isogeny invariance of Newton slopes rules out that comparison. These statements concern the specified CM action and the existing source data, not every possible mixed-type construction.
 \end{proof}
 
-\begin{proposition}[DP30: a dual direction with a unit $p$-th derivative]
+\begin{proposition}[A unit p-th derivative in a Cartier-dual direction]
 \label{proposition-dp30}
+Here \(p\) is the residue characteristic of \(A\), and strictness of the \(\mathcal O\)-action means that the tangent action of \(a\in\mathcal O\) is multiplication by its image in \(A\). The notation \(G[p^\infty]\) denotes the \(p\)-divisible group formed by the kernels of multiplication by \(p^n\), and the superscript \(D\) means its Cartier dual. The restricted operation \(v\mapsto v^{[p]}\) on the special-fibre Lie algebra corresponds to taking the \(p\)th iterate of its invariant derivation; it is Frobenius-semilinear. An integral invariant derivation is primitive when its tangent vector is not in the maximal-ideal multiple of the integral tangent lattice. An integral formal coordinate is one coordinate in a formal parameter system over \(A\).
+
 Let \(A\) be a complete mixed-characteristic discrete valuation ring with perfect residue field \(k\). Let \(G/A\) be a one-dimensional strict formal \(\mathcal O\)-module, where \(\mathcal O\subset A\) is the ring of integers of the unramified degree-\(h\) extension of \(\mathbb Q_p\), and suppose its special fibre has height exactly \(h\ge2\). Let \(H=G[p^\infty]^D\) be its actual Cartier dual and \(\widehat H\) its connected formal group. Then \(\operatorname{Lie}(H_k)\) has a basis \(e_0,\ldots,e_{h-2}\) with
 \[e_i^{[p]}=e_{i+1}\ (i<h-2),\qquad e_{h-2}^{[p]}=0.\]
 Thus the restricted \(p\)-operation has kernel dimension one and image dimension \(h-2\). If \(h>2\), there are a primitive integral invariant derivation \(D\) on \(\widehat H\) and an integral formal coordinate \(f\) such that \(D^pf(0)\in A^\times\).
@@ -530,8 +648,13 @@ The connected formal group exists by Tate [Tate67, \S2.2, Proposition 1, p.~162 
 Thus \(D^pf(0)\) is a unit. No assertion that the full \(H\) is connected is needed for this last argument.
 \end{proof}
 
-\begin{theorem}[DP32: sharp asymptotic slopes on the actual Honda dual]
+\begin{theorem}[Sharp directional slopes on the actual Honda Cartier dual]
 \label{theorem-dp32}
+The symbol \(W\) denotes the \(p\)-typical Witt ring. In the expression \(H=G_h^D\), Cartier duality is applied to the \(p\)-divisible group \(G_h[p^\infty]\), and the displayed coordinates describe its connected formal group. Integral formal functions are elements of \(\mathcal O[[X_1,\ldots,X_d]]\). Normalize \(v_p\) by \(v_p(p)=1\); a coefficientwise lower bound means that every coefficient of the resulting formal power series has at least that valuation, with \(v_p(0)=+\infty\). The normalized invariant derivations satisfy \(D_iX_j(0)=\delta_{ij}\), and \(s_p(n)\) denotes the sum of the base-\(p\) digits of \(n\). Put
+\[c_h=\frac1{p-1}-\frac1{p^h-1}
+     =\frac{p+p^2+\cdots+p^{h-1}}{p^h-1}.\]
+The Witt-ring scalar extensions in the statement use a perfect residue field \(k\) containing \(\mathbb F_q\).
+
 Let \(p\) be any prime, \(h\ge2\), \(q=p^h\), \(d=h-1\), and \(\mathcal O=W(\mathbb F_q)\). The Cartier dual \(H=G_h^D\) of the Honda group with logarithm \(L_h(T)=\sum_{n\ge0}T^{q^n}/p^n\) has integral coordinates \(X_1,\ldots,X_d\) and normalized primitive invariant derivations \(D_i\) for which, setting
 \[c_i=\frac{p^i}{q-1},\qquad r_i=\frac1{p-1}-c_i\quad(1\le i\le d),\]
 every integral formal function satisfies coefficientwise
@@ -583,8 +706,13 @@ Integrality of \(\mathcal E'\) says that every coefficient of \(\mathcal E_j\) h
 This proves all assertions, including sharpness against a larger slope with sublinear error.
 \end{proof}
 
-\begin{theorem}[DP33: optimal affine errors for the height-three dual]
+\begin{theorem}[Optimal affine errors for the height-three Honda dual]
 \label{theorem-dp33}
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\), \(d=h-1\) and \(R=W(k)\) for a perfect field \(k\) containing \(\mathbb F_q\). The actual Honda dual model is the scalar extension of the following integral formal group over \(\mathbb Z_p\). Set
+\[M_1(\mathbf X)=X_d^{p^2},\qquad M_i(\mathbf X)=X_{i-1}^p\ (2\le i\le d),\qquad
+ \mathcal L(\mathbf X)=\sum_{n\ge0}p^{-n}M^{\circ n}(\mathbf X).\]
+For \(d=1\), the first formula means \(M_1=X_1^{p^2}\). Its group law is \(\mathcal L^{-1}(\mathcal L(\mathbf X)+\mathcal L(\mathbf Y))\); over \(W(\mathbb F_q)\) it is the Cartier dual of the \(p\)-divisible group attached to the Honda logarithm \(L_h(T)=\sum_{n\ge0}T^{q^n}/p^n\). Let \(D_i\) be its commuting integral invariant derivations normalized by \(D_iX_j(0)=\delta_{ij}\). Integral functions mean \(R[[X_1,\ldots,X_d]]\), and \(v_p(p)=1\), with inequalities for formal functions interpreted coefficientwise. Write \(\mathcal E=\mathcal L^{-1}\), \(c_i=p^i/(q-1)\) and \(r_i=1/(p-1)-c_i\). In the following specialize to \(h=3\), and take \(n\ge0\) and \(r\ge0\) in the derivative orders. A mixed lower bound is the sum of the nonnegative integer exponents supplied separately for \(D_X^{a}\) and \(D_Y^{b}\).
+
 In the two-coordinate model of DP32 with \(h=3\), write \(X=X_1\), \(Y=X_2\), \(q=p^3\), \(c_X=p/(q-1)\) and \(c_Y=p^2/(q-1)\). For every integral \(f\) the coefficientwise bounds improve to
 \[v_p(D_X^nf)\ge\max\{0,\left\lceil c_Xn-1\right\rceil\},\qquad
  v_p(D_Y^nf)\ge\max\{0,\left\lceil c_Yn-1\right\rceil\}.\]
@@ -627,8 +755,13 @@ For the additional exact sequences, DP32's scaled inverse here reduces to
 The nonzero off-diagonal coefficients, the respective input/output weights \(r_X=(p^2+1)/(q-1)\) and \(r_Y=(p+1)/(q-1)\), and Legendre's formula give exactly the two stated valuations. The diagonal sequences from DP32 prove slope optimality. In particular \(D_X^pY(0)=-(p-1)!\) is a unit, while \(c_X>0\).
 \end{proof}
 
-\begin{theorem}[DP34: optimal constant-one affine bounds on every Honda dual]
+\begin{theorem}[Optimal constant-one bounds in every Honda-dual direction]
 \label{theorem-dp34}
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\), \(d=h-1\) and \(R=W(k)\) for a perfect field \(k\) containing \(\mathbb F_q\). The actual Honda dual model is the scalar extension of the following integral formal group over \(\mathbb Z_p\). Set
+\[M_1(\mathbf X)=X_d^{p^2},\qquad M_i(\mathbf X)=X_{i-1}^p\ (2\le i\le d),\qquad
+ \mathcal L(\mathbf X)=\sum_{n\ge0}p^{-n}M^{\circ n}(\mathbf X).\]
+For \(d=1\), the first formula means \(M_1=X_1^{p^2}\). Its group law is \(\mathcal L^{-1}(\mathcal L(\mathbf X)+\mathcal L(\mathbf Y))\); over \(W(\mathbb F_q)\) it is the Cartier dual of the \(p\)-divisible group attached to the Honda logarithm \(L_h(T)=\sum_{n\ge0}T^{q^n}/p^n\). Let \(D_i\) be its commuting integral invariant derivations normalized by \(D_iX_j(0)=\delta_{ij}\). Integral functions mean \(R[[X_1,\ldots,X_d]]\), and \(v_p(p)=1\), with inequalities for formal functions interpreted coefficientwise. Write \(\mathcal E=\mathcal L^{-1}\), \(c_i=p^i/(q-1)\) and \(r_i=1/(p-1)-c_i\). Here \(n\ge0\) and the mixed derivative orders \(a_i\) are nonnegative integers. The integral-base-change assertion refers to the displayed containments in powers of the ideal generated by \(p\), obtained over the integral model and then extended to the coefficient ring; it does not replace these exponents by ceilings of fractional valuations.
+
 In the actual-dual coordinates of DP32, for every \(h\ge2\), every \(i\in\{1,\ldots,h-1\}\) and every integral \(f\),
 \[D_i^nf\in p^{b_i(n)}R[[\mathbf X]],\qquad
  b_i(n)=\max\{0,\left\lceil c_i n-1\right\rceil\},\qquad c_i=\frac{p^i}{p^h-1}.\]
@@ -669,29 +802,30 @@ The first equality telescopes: the ranges \(i\le j<d\), \(j=d\), and \(j<i\) con
 makes the derivative valuation \(c_i(q-1)-h+d=p^i-1\). This proves the optimal constant in every direction. Slope optimality is already the exact sequence in DP32. Every step applies at \(p=2\) and \(h=2\).
 \end{proof}
 
-\begin{theorem}[DP35: denominator rigidity and linear growth]
+\begin{theorem}[Denominator rigidity and linear denominator growth]
 \label{theorem-dp35}
+For a formal power series \(B=\sum_\alpha B_\alpha(\mathbf S,\mathbf T)^\alpha\), \(|\alpha|\) is total degree in both variable lists. Bounded denominators means that the coefficient valuations are bounded below, equivalently that one fixed power of a uniformizer makes every coefficient integral. A first nonzero homogeneous part is primitive if at least one of its coefficients is a unit of \(R\). The valuation is normalized by \(v(p)=1\), so a ramified coefficient ring is allowed.
+
+In part (d), let \(h\ge2\), put \(q=p^h\) and take \(G_h\) to be the Honda formal group with logarithm \(L_h(T)=\sum_{n\ge0}T^{q^n}/p^n\) over \(W(\mathbb F_q)\); \(H\) is the connected formal group of the actual Cartier dual of \(G_h[p^\infty]\). The primitive formal Poincaré class means the evaluation biextension class corresponding to \(\operatorname{id}_{G_h}\) under Cartier/display duality. A normalized frame is trivialized along both coordinate axes. A compatible splitting is an axes-normalized rational series \(B\) splitting both biextension laws, so both its group-law coboundaries, in the \(G_h\) and \(H\) variables separately, equal the prescribed integral unit cocycles.
+
 Let \(R\) be a complete discrete valuation ring extending \(\mathbb Z_p\), with fraction field \(K\) and \(v(p)=1\). Let \(F\) be an integral formal group in variables \(\mathbf S\), and let \(\mathbf T\) be a further finite list of variables. Suppose
 \[B\in K[[\mathbf S,\mathbf T]],\qquad B(0,\mathbf T)=B(\mathbf S,0)=1,
  \qquad C_F=\frac{B(F(\mathbf S,\mathbf S'),\mathbf T)}{B(\mathbf S,\mathbf T)B(\mathbf S',\mathbf T)}
        \in R[[\mathbf S,\mathbf S',\mathbf T]]^\times.\]
 Then the following statements hold.
 
-\begin{enumerate}
-\item
-  If the coefficients of \(B\) have bounded denominators, \(B\) is an integral unit.
-\item
-  For every rational \(t>0\), the uniform weighted infimum
-  \[w_t(B)=\inf_\alpha\bigl(v(B_\alpha)+t|\alpha|\bigr)\]
-  is either \(0\) or \(-\infty\). If a degree-\(N\) coefficient has valuation \(-m<0\), then
-  \[\liminf_{|\alpha|\longrightarrow\infty}\frac{v(B_\alpha)}{|\alpha|}\le-\frac mN.\]
-\item
-  An integral unit cannot clear unbounded denominators. More generally, if \(f\in R[[\mathbf S,\mathbf T]]\) has primitive first nonzero homogeneous part, then, for every integer \(M\ge0\),
-  \[p^M fB\in R[[\mathbf S,\mathbf T]]\quad\Longrightarrow\quad
-   p^M B\in R[[\mathbf S,\mathbf T]].\]
-\item
-  For the actual pair \(G_h,H=G_h^D\) of DP32 over \(W(\mathbb F_q)\), the primitive formal Poincaré class has integral normalized cocycle representatives and rational compatible splittings \(B\). Every such splitting is nonintegral, hence has the unbounded and linearly growing denominators in (a)--(b). No fixed power of \(p\), integral unit frame, or multiplier as in (c) repairs it.
-\end{enumerate}
+**(a)** If the coefficients of \(B\) have bounded denominators, \(B\) is an integral unit.
+
+**(b)** For every rational \(t>0\), the uniform weighted infimum
+\[w_t(B)=\inf_\alpha\bigl(v(B_\alpha)+t|\alpha|\bigr)\]
+is either \(0\) or \(-\infty\). If a degree-\(N\) coefficient has valuation \(-m<0\), then
+\[\liminf_{|\alpha|\longrightarrow\infty}\frac{v(B_\alpha)}{|\alpha|}\le-\frac mN.\]
+
+**(c)** An integral unit cannot clear unbounded denominators. More generally, if \(f\in R[[\mathbf S,\mathbf T]]\) has primitive first nonzero homogeneous part, then, for every integer \(M\ge0\),
+\[p^M fB\in R[[\mathbf S,\mathbf T]]\quad\Longrightarrow\quad
+ p^M B\in R[[\mathbf S,\mathbf T]].\]
+
+**(d)** For the actual pair \(G_h,H=G_h^D\) of DP32 over \(W(\mathbb F_q)\), the primitive formal Poincaré class has integral normalized cocycle representatives and rational compatible splittings \(B\). Every such splitting is nonintegral, hence has the unbounded and linearly growing denominators in (a)--(b). No fixed power of \(p\), integral unit frame, or multiplier as in (c) repairs it.
 
 The last conclusion concerns a compatible splitting of both biextension laws. It does not assert that every rational gauge of a trivial class is integral, or determine the selected harmonic jets of a geometric theta section.
 \end{theorem}
@@ -738,8 +872,16 @@ For existence of the integral primitive class and its frame, use the display eva
 The identity class is nonzero already on the special fibre and is primitive: an equality \(pf=\operatorname{id}_G\) with an integral endomorphism would give \(p\,df=1\) on the tangent line. An integral compatible splitting \(B\), having constant term one, would be a unit splitting both laws and would make that class zero. Therefore every rational compatible splitting just constructed is nonintegral. Parts (a)--(c) give all the asserted denominator conclusions. The same conclusions hold for every nonzero integer multiple \(B^k\): its class is \([k]\), which is nonzero since its characteristic-zero differential is \(k\). For odd \(p\) they also hold for \(B^{k/2}\), \(k\ne0\), since the normalized square roots of its integral cocycles are integral and the class has differential \(k/2\). These assertions do not estimate selected harmonic combinations.
 \end{proof}
 
-\begin{proposition}[DP36: unequal weights restore the kernel quantization]
+\begin{proposition}[Unequal-weight estimates for an actual dual-pair kernel]
 \label{proposition-dp36}
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\), \(d=h-1\) and \(R=W(k)\) for a perfect field \(k\) containing \(\mathbb F_q\). The actual Honda dual model is the scalar extension of the following integral formal group over \(\mathbb Z_p\). Set
+\[M_1(\mathbf X)=X_d^{p^2},\qquad M_i(\mathbf X)=X_{i-1}^p\ (2\le i\le d),\qquad
+ \mathcal L(\mathbf X)=\sum_{n\ge0}p^{-n}M^{\circ n}(\mathbf X).\]
+For \(d=1\), the first formula means \(M_1=X_1^{p^2}\). Its group law is \(\mathcal L^{-1}(\mathcal L(\mathbf X)+\mathcal L(\mathbf Y))\); over \(W(\mathbb F_q)\) it is the Cartier dual of the \(p\)-divisible group attached to the Honda logarithm \(L_h(T)=\sum_{n\ge0}T^{q^n}/p^n\). Let \(D_i\) be its commuting integral invariant derivations normalized by \(D_iX_j(0)=\delta_{ij}\). Integral functions mean \(R[[X_1,\ldots,X_d]]\), and \(v_p(p)=1\), with inequalities for formal functions interpreted coefficientwise. Write \(\mathcal E=\mathcal L^{-1}\), \(c_i=p^i/(q-1)\) and \(r_i=1/(p-1)-c_i\). Write \(L_0=L_h\), \(E_0=L_0^{-1}\) and \(K=R[1/p]\). For logarithm variables \(x,\mathbf y\), define
+\[\delta_x\beta=\beta(x+x',\mathbf y)-\beta(x,\mathbf y)-\beta(x',\mathbf y),\qquad
+ \delta_{\mathbf y}\beta=\beta(x,\mathbf y+\mathbf y')-\beta(x,\mathbf y)-\beta(x,\mathbf y').\]
+For \(\mathbf a=(a_0,\ldots,a_d)\in\mathbb N^{d+1}\) put \(\mathbf a!=\prod_{i=0}^d a_i!\) and \(\mathbf a'=(a_1,\ldots,a_d)\). The function \(s_p\) is the base-\(p\) digit sum. An integral unit has all coefficients in \(R\) and unit constant coefficient. The primitive Poincaré class mentioned at the end is the evaluation biextension for \(G_h\) and its actual Cartier dual.
+
 Let \(p\) be odd, \(h\ge2\), \(q=p^h\), \(d=h-1\), and \(R=W(k)\) with \(\mathbb F_q\subset k\). Use the actual pair \(G_h,H=G_h^D\) of DP32, with logarithms \(L_0,\mathcal L\) and inverses \(E_0,\mathcal E\). Put
 \[s=(p-1)^{-1},\quad\rho=(q-1)^{-1},\quad r_0=\rho,\quad r_i=s-p^i\rho\ (1\le i\le d).\]
 Suppose \(\beta(x,\mathbf y)\in R[1/p][[x,\mathbf y]]\) vanishes on either axis, has no bidegree-\((1,1)\) monomial, and satisfies
@@ -781,8 +923,13 @@ Each monomial of \(\beta\) has positive weighted degree at least \(s\). Increasi
 For the stated path assign \(t\) weight \(pr_d\). Since \(r_d\ge r_0\), both nonzero substitutions have at least their required weights. Setting the other coordinates to zero preserves the bound. The resulting factorial coefficient is bounded by \((s-pr_d)n-s_p(n)/(p-1)\). The identity \(s-pr_d=\rho\) proves [eq:true-pair-path].
 \end{proof}
 
-\begin{proposition}[DP37: the true dual torus and a primitive normalized kernel]
+\begin{proposition}[The true dual torus and its primitive normalized kernel]
 \label{proposition-dp37}
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\), \(d=h-1\) and \(R=W(k)\) for a perfect field \(k\) containing \(\mathbb F_q\). The actual Honda dual model is the scalar extension of the following integral formal group over \(\mathbb Z_p\). Set
+\[M_1(\mathbf X)=X_d^{p^2},\qquad M_i(\mathbf X)=X_{i-1}^p\ (2\le i\le d),\qquad
+ \mathcal L(\mathbf X)=\sum_{n\ge0}p^{-n}M^{\circ n}(\mathbf X).\]
+For \(d=1\), the first formula means \(M_1=X_1^{p^2}\). Its group law is \(\mathcal L^{-1}(\mathcal L(\mathbf X)+\mathcal L(\mathbf Y))\); over \(W(\mathbb F_q)\) it is the Cartier dual of the \(p\)-divisible group attached to the Honda logarithm \(L_h(T)=\sum_{n\ge0}T^{q^n}/p^n\). Let \(D_i\) be its commuting integral invariant derivations normalized by \(D_iX_j(0)=\delta_{ij}\). Integral functions mean \(R[[X_1,\ldots,X_d]]\), and \(v_p(p)=1\), with inequalities for formal functions interpreted coefficientwise. Write \(\mathcal E=\mathcal L^{-1}\), \(c_i=p^i/(q-1)\) and \(r_i=1/(p-1)-c_i\). In this proposition take \(k=\mathbb F_q\) and \(\mathcal O=W(\mathbb F_q)\). The superscript \(D\) on an automorphism denotes its Cartier-dual automorphism. The primitive Poincaré biextension is the evaluation class corresponding to the identity endomorphism of \(G_h\). An integral normalized frame is an integral trivialization compatible with its two axial rigidifications. A rational logarithmic splitting is a series \(\beta(x,\mathbf y)\) in the additive coordinates \(x=L_h(S)\) and \(\mathbf y=\mathcal L(\mathbf T)\) whose additive coboundaries are the logarithms of the two frame cocycles. The bidegrees refer to the degree in \(x\) and the total degree in the vector \(\mathbf y\).
+
 In the actual model of DP32 over \(\mathcal O=W(\mathbb F_q)\), the automorphism
 \[A_\zeta(\mathbf X)=(\zeta^pX_1,\ldots,\zeta^{p^{h-1}}X_{h-1}),\qquad\zeta^{q-1}=1,\]
 satisfies \(A_\zeta^D=[\zeta]_{G_h}\). Consequently the primitive formal Poincaré biextension has an integral normalized frame invariant under
@@ -816,18 +963,29 @@ Use DP35 to obtain a rational logarithmic splitting \(\beta_0\) of these cocycle
 Both additive coboundaries remain the logarithms of the same invariant integral cocycles. The axes remain zero. The characters are exactly \((\zeta,\zeta^{-p},\ldots,\zeta^{-p^{h-1}})\) by the first part of the proof. No bilinear monomial \(xy_i\) is invariant, because \(1-p^i\) is not divisible by \(q-1\) for \(1\le i<h\). Thus \(\beta\) has no bidegree-\((1,1)\) term. Any two rational splittings differ by a bilinear form by DP35, so the same character observation proves uniqueness among invariant splittings. All hypotheses of DP36 have now been obtained for the primitive class. Its nontriviality and denominator conclusion are unchanged.
 \end{proof}
 
-\begin{proposition}[DP39: what harmonicity removes, and what it does not]
+\begin{proposition}[Harmonic cancellation and a primitive-kernel counterexample]
 \label{proposition-dp39}
-The following two assertions distinguish full-series denominators from selected theta-type jets.
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\), \(d=h-1\) and \(\mathcal O=W(\mathbb F_q)\). The Honda line \(G_h\) has normalized logarithm \(L_0(S)=\sum_{a\ge0}S^{q^a}/p^a\), and \(H\) denotes the connected formal group of the actual Cartier dual of \(G_h[p^\infty]\). The primitive formal Poincaré class is the evaluation biextension corresponding to \(\operatorname{id}_{G_h}\). A normalized integral frame respects both axial rigidifications. Its compatible splitting is an axes-normalized rational unit \(B\), with \(B(S,0)=B(0,\mathbf Y)=1\), such that
+\[\frac{B(F_G(S,S'),\mathbf Y)}{B(S,\mathbf Y)B(S',\mathbf Y)},\qquad
+ \frac{B(S,F_H(\mathbf Y,\mathbf Y'))}{B(S,\mathbf Y)B(S,\mathbf Y')}\]
+are the two frame cocycles. Write \(b=\log B\), and let \(L_H\) be the normalized logarithm in the chosen dual coordinates, with inverses \(E_G=L_0^{-1}\) and \(E_H=L_H^{-1}\). The invariant logarithmic splitting in additive coordinates is \(\beta(x,\mathbf y)=b(E_G(x),E_H(\mathbf y))\). The normalized invariant derivations satisfy \(D_GS(0)=1\) and \(D_iY_j(0)=\delta_{ij}\). Valuations have \(v_p(p)=1\). For a series \(A=\sum A_\alpha Z^\alpha\), put \(w_t(A)=\inf_\alpha(v_p(A_\alpha)+t|\alpha|)\), where \(|\alpha|\) is total degree and zero coefficients have valuation \(+\infty\).
 
-\begin{enumerate}
-\item
-  There are integral formal-biextension data, two canonical gauges, and a primitive germ \(f=1\) for which one normalized series has unbounded denominators, while all the specified harmonic values agree. In fact the agreement holds for every germ \(f\) whenever the polynomial \(P\) is killed by the specified second-order contraction.
-\item
-  For odd \(p\) and every \(h\ge2\), two copies of the actual primitive pair have an integral polynomial satisfying the summed harmonic, row-invariance and fixed-row-degree conditions defining \texttt{HaO}, whose normalized kernel value is a unit. The same invariant polynomial takes values in \(pR\) on every integral function on that product. Therefore those algebraic harmonic conditions alone do not transfer the bare integral-function divisibility through the primitive exponential.
-\end{enumerate}
+For formal variables \(Z\), use the Fischer pairing \(\langle P,f\rangle=P(\partial)f(0)\) between a polynomial \(P\) and a characteristic-zero formal series \(f\). It satisfies
+\[\langle P,Qf\rangle=\langle Q(\partial)P,f\rangle.\]
+Thus if \(Q_i(\partial)P=0\) for every \(i\), multiplication of any germ \(f\) by \(\exp(\eta)\) does not change its selected value whenever \(\eta\) has zero constant term and lies in the formal ideal generated by the \(Q_i\).
 
-Neither assertion constructs a new global mixed-type theta correspondence or asserts that the particular germ \(1\) is a global theta section.
+**(a)** There are integral formal-biextension data with two canonical gauges and primitive germ \(f=1\) for which one normalized series has unbounded denominators while all specified harmonic values agree. Explicitly, on \(\widehat{\mathbb G_a}^2\) over \(\mathbb Z_p\), let \(\mathbb Z\times\mathbb Z\) act diagonally with involution exchanging its factors; take trivial addition, symmetry and adjoint cocycles. The gauges are \(h_0=0\) and \(h_1(X,Y)=X_1Y_2+X_2Y_1\). With \(w_0=(1,0)\), the normalized gauge is \(h_{1,L}=X_1X_2\) and the series for \(f=1\) is \(\exp(X_1X_2)\). For every germ \(f\) the selected values in the two gauges agree whenever the polynomial \(P(U,V)\) satisfies \(\partial_U\partial_VP=0\). The symmetric-matrix contraction \(2\partial_U\partial_V\) has the same kernel over \(\mathbb Q_p\), also for \(p=2\).
+
+**(b)** For odd \(p\) and every \(h\ge2\), take two copies of the actual primitive pair with its invariant splitting \(B\) in additive coordinates, and put
+\[\Theta=B(x_1,\mathbf y^{(1)})^{1/2}B(x_2,\mathbf y^{(2)})^{1/2},
+ \qquad P=X_1^pY_{1,1}-pX_1^{p-1}X_2Y_{1,2}.\]
+The square roots are the formal roots with constant term one. There is one positive row \((X_1,X_2)\) and \(d=h-1\) negative rows \((Y_{i,1},Y_{i,2})\). The polynomial has positive-row degree \(p\), first-negative-row degree one and all other row degrees zero. It is invariant under adding an earlier negative row to a later one, and is killed by every summed contraction
+\[\Delta_i=\partial_{X_1}\partial_{Y_{i,1}}+\partial_{X_2}\partial_{Y_{i,2}}.\]
+These are the summed harmonicity, row-invariance and fixed-row-degree conditions denoted by HaO in the source. Its normalized kernel value is the unit
+\[P(\partial)\Theta(0)=-\frac{(p-1)!}{2},\]
+whereas the corresponding polynomial in invariant derivations satisfies \(P(D)f(0)\in pR\) for every integral formal function on \((G_h\times H)^2\), with \(R=\mathcal O\). Thus these algebraic harmonic conditions alone do not transfer the bare integral-function divisibility through the primitive exponential.
+
+Neither assertion constructs a new global mixed-type theta correspondence or asserts that the germ \(1\) is a global theta section.
 \end{proposition}
 
 
@@ -854,9 +1012,9 @@ Give the positive type one row and the negative type \(d\) rows, each with two c
           \partial_{X_2}\partial_{Y_{i,2}},\]
 one has \(\Delta_iP=0\) for \(i>1\) and
 \[\Delta_1P=pX_1^{p-1}-pX_1^{p-1}=0.\]
-These are exactly the algebraic definitions \texttt{lap}, \texttt{harmK}, \texttt{RowInv}, \texttt{RowDeg}, and \texttt{HaO} in
-\texttt{Formalism/LocalToGlobal/ProjectiveLattices/RowDeg.lean},
-lines 21--30 and 37--48; \texttt{IsThRule.lean}, \texttt{harmA}, lines 86--87, specializes this definition in the source. They are sums over columns, not individual contractions.
+These are exactly the algebraic definitions `lap`, `harmK`, `RowInv`, `RowDeg`, and `HaO` in
+`Formalism/LocalToGlobal/ProjectiveLattices/RowDeg.lean`,
+lines 21--30 and 37--48; `IsThRule.lean`, `harmA`, lines 86--87, specializes this definition in the source. They are sums over columns, not individual contractions.
 
 Every monomial of \(B-1\) has positive degree on both sides. Therefore the \(y_1\)-linear coefficient of \(B^{1/2}\) is half that of \(B\), and the first monomial of \(P\) contributes
 \[p!\,[x^py_1]B^{1/2}=-\frac{(p-1)!}{2},\]
@@ -865,8 +1023,12 @@ a unit. The second monomial contributes zero: it differentiates the first copy \
 For an integral function \(f\) on \((G_h\times H)^2\), the first term of \(P(D)f\) is divisible by \(p\) because \(D_{x_1}^p\) is coefficientwise divisible by \(p\) at height at least two. Its other invariant derivation preserves that ideal. The second term has its explicit factor \(p\) and otherwise only integral invariant derivations. Thus \(P(D)f(0)\in pR\). This proves (b), with no assumption that the formal row labels already define a new global source datum.
 \end{proof}
 
-\begin{theorem}[DP40: cyclic displays and the alternating maximum]
+\begin{theorem}[Cyclic displays, sharp slopes and the alternating maximum]
 \label{theorem-dp40}
+Here \(p\) is a prime, \(k\) is a perfect field of characteristic \(p\), and \(R=W(k)\). For a ring \(B\), \(W(B)\) is its \(p\)-typical Witt ring and \([x]\) its Teichmüller representative. In the display over \(R\), \(I=\ker(w_0:W(R)\to R)\) is the augmentation ideal, and \(V\) is Witt Verschiebung. The display operators are Frobenius-semilinear, with the rule \(V^{-1}(V(\xi)x)=\xi F(x)\) on \(IT\). Cyclic indices are read modulo \(h\). The Teichmüller coordinates for the selected indices are induced by the section \(\sum_{j\in A}[X_j]e_j\) of the display quotient; the normalized invariant derivations satisfy \(D_jX_a(0)=\delta_{ja}\). Integral functions mean \(R[[(X_j)_{j\in A}]]\), and coefficientwise valuations use \(v_p(p)=1\). The symbol \(s_p(n)\) denotes the base-\(p\) digit sum. Set
+\[c_h=\frac1{p-1}-\frac1{p^h-1},\qquad c_2=\frac{p}{p^2-1}.\]
+For a selected index \(j\), \(\operatorname{prev}(j)\) is the preceding selected index in the positive cyclic order, with positive gap \(g_j\); when only one index is selected that gap is \(h\).
+
 Let \(h\ge2\), \(q=p^h\), \(s=1/(p-1)\), and let \(A\) be a nonempty proper subset of \(\mathbb Z/h\mathbb Z\), of cardinality \(m\). Over \(R=W(k)\) take a Witt module with cyclic basis \(e_i\), normal decomposition
 \[T=\bigoplus_{i\in A}W(R)e_i,\qquad
  L=\bigoplus_{i\notin A}W(R)e_i,\qquad Q=L\oplus IT,\]
@@ -977,8 +1139,16 @@ Finally retain the zeroth eigenvalue \(\lambda_0=c_h\) and
 Equality permits only modes \(0,h/2\); a nonconstant \(\{\pm1\}\) word of that form is alternating. Constant types, if included, have sum zero and equality in this cardinality bound.
 \end{proof}
 
-\begin{theorem}[DP41: optimal multivariate inflation for the primitive class]
+\begin{theorem}[The exact multivariate inflation threshold for the primitive class]
 \label{theorem-dp41}
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\), \(d=h-1\) and \(\mathcal O=W(\mathbb F_q)\). The Honda line \(G_h\) has normalized logarithm \(L_0(S)=\sum_{a\ge0}S^{q^a}/p^a\), and \(H\) denotes the connected formal group of the actual Cartier dual of \(G_h[p^\infty]\). The primitive formal Poincaré class is the evaluation biextension corresponding to \(\operatorname{id}_{G_h}\). A normalized integral frame respects both axial rigidifications. Its compatible splitting is an axes-normalized rational unit \(B\), with \(B(S,0)=B(0,\mathbf Y)=1\), such that
+\[\frac{B(F_G(S,S'),\mathbf Y)}{B(S,\mathbf Y)B(S',\mathbf Y)},\qquad
+ \frac{B(S,F_H(\mathbf Y,\mathbf Y'))}{B(S,\mathbf Y)B(S,\mathbf Y')}\]
+are the two frame cocycles. Write \(b=\log B\), and let \(L_H\) be the normalized logarithm in the chosen dual coordinates, with inverses \(E_G=L_0^{-1}\) and \(E_H=L_H^{-1}\). The invariant logarithmic splitting in additive coordinates is \(\beta(x,\mathbf y)=b(E_G(x),E_H(\mathbf y))\). The normalized invariant derivations satisfy \(D_GS(0)=1\) and \(D_iY_j(0)=\delta_{ij}\). Valuations have \(v_p(p)=1\). For a series \(A=\sum A_\alpha Z^\alpha\), put \(w_t(A)=\inf_\alpha(v_p(A_\alpha)+t|\alpha|)\), where \(|\alpha|\) is total degree and zero coefficients have valuation \(+\infty\). In these exact coordinates put
+\[M_1(\mathbf Y)=Y_d^{p^2},\qquad M_i(\mathbf Y)=Y_{i-1}^p\ (2\le i\le d),\qquad
+ L_H(\mathbf Y)=\sum_{n\ge0}p^{-n}M^{\circ n}(\mathbf Y).\]
+For \(d=1\) this means \(M_1=Y_1^{p^2}\). The proof identifying these particular display coordinates with this logarithm is part of the full primitive-logarithm calculation. Write \(E_0=E_G=L_0^{-1}\) and \(E_H=L_H^{-1}\).
+
 Let \(p\) be odd, \(h\ge2\), \(d=h-1\), \(q=p^h\), and \(\mathcal O=W(\mathbb F_q)\). For the actual Honda line and its Cartier dual use the Teichmüller coordinates and invariant primitive frame of DP38. Put
 \[s=\frac1{p-1},\qquad \rho=\frac1{q-1},\qquad
  r_0=\rho,\qquad r_j=s-p^j\rho\quad(1\le j\le d).\]
@@ -1107,8 +1277,22 @@ This transfers the result to \(\beta\) for \(a\ge1\); monotonicity handles \(a<1
 For a nonzero integral \(U\), its expression under these contracted inverses is bounded and nonzero for \(a\ge1\). The lemma handles \(p-1\le a<p\), monotonicity all smaller \(a\), and integrality handles \(a\ge p\). If \(U(0)\) is a unit, its contraction is an integral unit and the finite infimum is zero. This proves every assertion.
 \end{proof}
 
-\begin{theorem}[DP42: sharp primitive mixed-line slopes]
+\begin{theorem}[Sharp primitive mixed-line slopes and their nilpotency lengths]
 \label{theorem-dp42}
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\), \(d=h-1\) and \(\mathcal O=W(\mathbb F_q)\). The Honda line \(G_h\) has normalized logarithm \(L_0(S)=\sum_{a\ge0}S^{q^a}/p^a\), and \(H\) denotes the connected formal group of the actual Cartier dual of \(G_h[p^\infty]\). The primitive formal Poincaré class is the evaluation biextension corresponding to \(\operatorname{id}_{G_h}\). A normalized integral frame respects both axial rigidifications. Its compatible splitting is an axes-normalized rational unit \(B\), with \(B(S,0)=B(0,\mathbf Y)=1\), such that
+\[\frac{B(F_G(S,S'),\mathbf Y)}{B(S,\mathbf Y)B(S',\mathbf Y)},\qquad
+ \frac{B(S,F_H(\mathbf Y,\mathbf Y'))}{B(S,\mathbf Y)B(S,\mathbf Y')}\]
+are the two frame cocycles. Write \(b=\log B\), and let \(L_H\) be the normalized logarithm in the chosen dual coordinates, with inverses \(E_G=L_0^{-1}\) and \(E_H=L_H^{-1}\). The invariant logarithmic splitting in additive coordinates is \(\beta(x,\mathbf y)=b(E_G(x),E_H(\mathbf y))\). The normalized invariant derivations satisfy \(D_GS(0)=1\) and \(D_iY_j(0)=\delta_{ij}\). Valuations have \(v_p(p)=1\). For a series \(A=\sum A_\alpha Z^\alpha\), put \(w_t(A)=\inf_\alpha(v_p(A_\alpha)+t|\alpha|)\), where \(|\alpha|\) is total degree and zero coefficients have valuation \(+\infty\). In these exact coordinates put
+\[M_1(\mathbf Y)=Y_d^{p^2},\qquad M_i(\mathbf Y)=Y_{i-1}^p\ (2\le i\le d),\qquad
+ L_H(\mathbf Y)=\sum_{n\ge0}p^{-n}M^{\circ n}(\mathbf Y).\]
+For \(d=1\) this means \(M_1=Y_1^{p^2}\). The proof identifying these particular display coordinates with this logarithm is part of the full primitive-logarithm calculation. Write \(E_0=E_G=L_0^{-1}\) and \(E_H=L_H^{-1}\). The invariant logarithmic splitting in these coordinates is
+\[b(S,\mathbf Y)=
+ -\sum_{j=1}^d\sum_{l,n\ge0}\frac{S^{p^{n+lh+j}}Y_j^{p^n}}{p^{n+l+1}}
+ +\left(\sum_{u\ge0}\frac{S^{q^u}}{p^u}\right)
+ \sum_{j=1}^d\sum_{l\ge0}\frac{Y_j^{p^{lh+h-j}}}{p^{dl+h-j}},
+ \qquad \beta=b(E_0,E_H).\]
+This is the normalized invariant frame and the negative Artin--Hasse convention used in the statement. A vector of the unramified lattice \(\mathcal O^d\) is primitive when at least one of its coordinates is a unit. The function \(s_p(n)\) is the base-\(p\) digit sum. All weighted infima include every nonnegative degree, and \(v_p(0)=+\infty\).
+
 Assume \(p\) is odd and \(h\ge3\), and use exactly DP41's group, dual, coordinates and invariant primitive frame over \(\mathcal O=W(\mathbb F_q)\). Let \(u\in\mathcal O^\times\) and let \(\mathbf v=(v_1,\ldots,v_d)\in\mathcal O^d\) be primitive. Put
 \[j=\min\{i:v_i\in\mathcal O^\times\},\qquad k=h-j,\qquad
  N_k=p^k+1,\qquad S_k=\frac{p^k-1}{p-1},\]
@@ -1245,13 +1429,23 @@ Along the last axis the first nonlinear logarithm term has degree \(p^2\), so \(
 Invariant directions commute, and their restricted operation is additive and Frobenius-semilinear. The first nonzero coordinate \(j\) of the reduced vector therefore survives exactly \(k-1=d-j\) iterations and dies on the next. Later coordinates cannot cancel its leading surviving component. This proves the intrinsic interpretation and, since \(s/(p^k+1)\le s/(p+1)=1/(p^2-1)\), the maximum assertion.
 \end{proof}
 
-\begin{theorem}[DP43: the optimal affine loss is the codimension]
+\begin{theorem}[The optimal cyclic affine loss equals the codimension]
 \label{theorem-dp43}
+Here \(p\) is a prime, \(k\) is a perfect field of characteristic \(p\), and \(R=W(k)\). For a ring \(B\), \(W(B)\) is its \(p\)-typical Witt ring and \([x]\) its Teichmüller representative. In the display over \(R\), \(I=\ker(w_0:W(R)\to R)\) is the augmentation ideal, and \(V\) is Witt Verschiebung. The display operators are Frobenius-semilinear, with the rule \(V^{-1}(V(\xi)x)=\xi F(x)\) on \(IT\). Cyclic indices are read modulo \(h\). The Teichmüller coordinates for the selected indices are induced by the section \(\sum_{j\in A}[X_j]e_j\) of the display quotient; the normalized invariant derivations satisfy \(D_jX_a(0)=\delta_{ja}\). Integral functions mean \(R[[(X_j)_{j\in A}]]\), and coefficientwise valuations use \(v_p(p)=1\). The symbol \(s_p(n)\) denotes the base-\(p\) digit sum. Set
+\[c_h=\frac1{p-1}-\frac1{p^h-1},\qquad c_2=\frac{p}{p^2-1}.\]
+For a selected index \(j\), \(\operatorname{prev}(j)\) is the preceding selected index in the positive cyclic order, with positive gap \(g_j\); when only one index is selected that gap is \(h\). Take \(h\ge2\), \(q=p^h\), and a nonempty proper set \(A\subset\mathbb Z/h\mathbb Z\). The arbitrary-unit display has \(P=\bigoplus_{a\in\mathbb Z/h\mathbb Z}W(R)e_a\),
+\[T=\bigoplus_{a\in A}W(R)e_a,\qquad
+ L=\bigoplus_{a\notin A}W(R)e_a,\qquad Q=L\oplus IT,\]
+and, for arbitrary units \(u_a\in W(R)^\times\),
+\[Fe_a=u_ap^{1-1_A(a)}e_{a+1},\qquad
+ V^{-1}e_a=u_ae_{a+1}\quad(a\notin A),\]
+with the display rule on \(IT\). The selected coordinate directions are those of its formal group \(H_{A,u}\). In the witness below \(g_a\) is the forward gap from a selected index to the next selected index, as distinct from the preceding-index convention for the logarithm.
+
 For the arbitrary-unit cyclic display of DP40, let \(m=|A|\), \(\ell=h-m\), and define at every cyclic position \(a\), selected or not,
 \[c_a=\frac{\sum_{b\notin A}p^{[a-b]_h}}{q-1},\qquad
  r_a=\frac1{p-1}-c_a.\]
 For \(i\in A\) put
-\[E_i(n)=\sum_{\substack{u\ge1\\i+u\notin A}}
+\[E_i(n)=\sum_{\substack{u\ge1\\ i+u\notin A}}
                   \left\lfloor n/p^u\right\rfloor,\]
 where membership is read modulo \(h\). Then, coefficientwise for every integral \(f\),
 \begin{equation}
@@ -1283,7 +1477,7 @@ Thus \(D_i^{p^t}\) preserves \(p^{b_i(t)}R[[\mathbf X]]\) in the sense that it s
 \emph{A primitive reduction of the normalized \(q\)th derivative.}
 Fix \(i\in A\) and put
 \[C_i=c_i(q-1)=
-       \sum_{\substack{1\le u<h\\i+u\notin A}}p^{h-u}\in\mathbb Z_{>0}.\]
+       \sum_{\substack{1\le u<h\\ i+u\notin A}}p^{h-u}\in\mathbb Z_{>0}.\]
 Because \(i+h\in A\), \(b_i(h)=E_i(q)=C_i\). Therefore
 \(\mathcal{T}_i=p^{-C_i}D_i^q\) is an integral continuous operator commuting with translations.
 For \(0<k<q\), put \(t=v_p(k)\).
@@ -1348,21 +1542,25 @@ Finally \(v_p((q-1)!)=s(q-1)-h\), so the factorial derivative has valuation
 A smaller real affine constant would contradict the ceiling bound at this order, because \(c_i(q-1)\) is an integer. The slope itself is sharp by DP40's \(q^r\) sequence.
 \end{proof}
 
-\begin{proposition}[DP45: an actual three-direction CM example]
+\begin{proposition}[A three-direction CM Jacobian with exact slopes]
 \label{proposition-dp45}
-Let \(p\equiv3\) or \(5\bmod7\), \(R=W(\mathbb F_{p^6})\), and
-\(J=\operatorname{Jac}(y^2=x^7-1)\) with the good integral model of DP22.
-Then \(\widehat J\) is the actual connected height-six, dimension-three
-\(p\)-divisible group with a unit-arrow cyclic display of type
-\(A=\{0,1,2\}\subset\mathbb Z/6\mathbb Z\).
-In primitive integral eigendirections its sharp slopes are
-\[(\gamma_0,\gamma_1,\gamma_2)
-       =\frac{(p,p^2,p^3)}{(p-1)(p^3+1)}.\]
-Its actual dual has the complementary type and the same triple.
-The mixed bound and exact \(q^r\) coordinate witnesses of DP40 apply to this Jacobian, and DP43 gives optimal affine loss three in every direction.
-The mean of its three slopes is
+Let \(p\) be a prime with \(p\equiv3\) or \(5\pmod7\), let \(R=W(\mathbb F_{p^6})\) be the Witt discrete valuation ring, and normalize \(v_p(p)=1\). Let \(J\) be the genus-three Jacobian of the smooth projective integral curve with charts
+\[y^2=x^7-1,\qquad v^2=u-u^8,\]
+glued by \(u=x^{-1}\) and \(v=y/x^4\), with its section at infinity. Write \(\widehat J\) for its formal completion at the identity. It is the actual connected \(p\)-divisible group of height six and dimension three with cyclic display of type \(A=\{0,1,2\}\subset\mathbb Z/6\mathbb Z\) and unit arrows. Explicitly, with \(I=\ker(W(R)\to R)\), it has a cyclic basis \(e_i\), normal summands \(T=\bigoplus_{i\in A}W(R)e_i\), \(L=\bigoplus_{i\notin A}W(R)e_i\), \(Q=L\oplus IT\), and Frobenius
+\[Fe_i=u_i p^{1-1_A(i)}e_{i+1},\qquad u_i\in W(R)^\times,\]
+with indices modulo six and \(V^{-1}e_i=u_i e_{i+1}\) on \(L\). The cyclic character orders for the covariant automorphism induced by \(x\mapsto\zeta_7x\) are \((1,3,2,6,4,5)\) when \(p\equiv3\) and \((2,3,1,5,4,6)\) when \(p\equiv5\).
+
+Let \(X_i\) be the integral Teichmüller coordinate in the selected direction \(i=0,1,2\), and let \(D_i\) be its primitive invariant derivation, normalized by \(D_iX_j(0)=\delta_{ij}\). Its three sharp slopes are
+\[(\gamma_0,\gamma_1,\gamma_2)=\frac{(p,p^2,p^3)}{(p-1)(p^3+1)}.\]
+For every integral formal function \(f\), coefficientwise,
+\[v_p\left(D_0^{n_0}D_1^{n_1}D_2^{n_2}f\right)
+\ge\max\left\{0,\sum_i\gamma_i n_i-
+\frac{\sum_i s_p(n_i)}{p-1}\right\},\]
+where \(s_p(n)\) is the base-\(p\) digit sum and the valuation of a formal series is the infimum of its coefficient valuations. With \(q=p^6\), the exact coordinate witnesses are
+\[v_p(D_i^{q^r}X_i(0))=\gamma_i(q^r-1)\quad(r\ge0).\]
+In every direction the affine bound \(v_p(D_i^nf)\ge\left\lceil \gamma_i n-3\right\rceil\) has optimal slope \(\gamma_i\) and optimal affine loss three. The actual Cartier dual has the complementary type and the same triple of slopes. With the height-two benchmark \(c_2=p/(p^2-1)\), their mean is
 \[c_2\frac{p^2+p+1}{3(p^2-p+1)}<c_2,\]
-although the largest slope exceeds \(c_2\) by \(p/(p^3+1)\).
+whereas the largest slope exceeds \(c_2\) by \(p/(p^3+1)\).
 \end{proposition}
 
 
@@ -1416,21 +1614,37 @@ The three numerator sums for DP40 are
 Cancelling gives the displayed triple; all sharp sequences follow because DP40 allowed arbitrary units. DP43 has codimension \(6-3=3\) and supplies the exact affine loss. The mean and last-direction excess follow by the DP40 height-six algebra.
 \end{proof}
 
-\begin{theorem}[DP46: unit-arrow and invariant-frame independence]
+\begin{theorem}[Primitive path slopes are independent of unit arrows and invariant frames]
 \label{theorem-dp46}
-Let \(p\) be odd, \(h\ge3\), \(R=W(k)\) with perfect \(k\supset\mathbb F_{p^h}\).
-Take DP40's singleton cyclic display with arbitrary units \(u_i\):
-\[Fe_0=u_0e_1,\qquad Fe_i=pu_ie_{i+1}\quad(1\le i\le d=h-1),\]
-and its actual complementary dual. Put \(a_i=w_0(u_i)\in R^\times\).
-Use its Teichmüller coordinates and the invariant primitive Poincaré frame.
-Every conclusion of DP42 about the exact primitive mixed-line threshold, finite norm, factorial bound and liminf remains valid, with
-\(k_*=h-j\) the reduced dual direction's restricted-\(p\) nilpotency length.
-The exact coefficient congruence is now
+Let \(p\) be odd, \(h\ge3\), \(q=p^h\), \(d=h-1\), and let \(R=W(k)\) for a perfect field \(k\supseteq\mathbb F_q\), with fraction field \(K\) and \(v_p(p)=1\). Put \(I=\ker(W(R)\to R)\). Let \(G\) be the actual one-dimensional formal \(p\)-divisible group of the cyclic display with \(T=W(R)e_0\), \(L=\bigoplus_{i=1}^dW(R)e_i\), \(Q=L\oplus IT\) and
+\[Fe_0=u_0e_1,\qquad Fe_i=pu_ie_{i+1}\quad(1\le i\le d),
+\qquad V^{-1}e_i=u_ie_{i+1}\quad(i\ge1),\]
+where \(e_{d+1}=e_0\) and \(u_i\in W(R)^\times\). Its actual Cartier dual \(H=G^D\) is the complementary reciprocal-unit display. Put \(a_i=w_0(u_i)\in R^\times\), where \(w_0\) is the zeroth Witt component. Use Teichmüller coordinates \(S\) on \(G\) and \(\mathbf Y=(Y_1,\ldots,Y_d)\) on \(H\). Write \(L_G,L_H\) for their formal logarithms with identity tangent, and \(E_G,E_H\) for the inverse logarithms. In the invariant integral evaluation frame of the primitive Poincaré biextension, write its normalized rational splitting as \(B=\exp b\) and put
+\[\beta(X,\mathbf Y)=b(E_G(X),E_H(\mathbf Y)).\]
+The evaluation convention is the one with coefficient \(a_d^{-1}/p\) at \(SY_d^p\) in \(b\). Invariance refers to \((S,Y_i)\mapsto(\zeta S,\zeta^{-p^i}Y_i)\) for Teichmüller \((q-1)\)st roots of unity, and normalized frames are rigidified to one on both axes. Let \(u\in R^\times\), let \(\mathbf v\in R^d\) be primitive, and put
+\[j=\min\{i:v_i\in R^\times\},\quad k_*=h-j,\quad
+S_{k_*}=\frac{p^{k_*}-1}{p-1},\quad
+w_{k_*}=\frac{p^{k_*}}{(p-1)(p^{k_*}+1)},\quad
+c_{k_*}^{\mathrm{path}}=\frac1{(p-1)(p^{k_*}+1)}.\]
+For an integral \(U\in R[[S,\mathbf Y]]\), suppose that
+\(V(t)=U(E_G(ut),E_H(\mathbf vt))\) is not identically zero; it may vanish at the origin. For every \(\lambda\in R^\times\), write
+\[\Theta(t)=V(t)\exp(\lambda\beta(ut,\mathbf vt))=\sum_{n\ge0}b_nt^n,
+\qquad \nu_w\left(\sum b_nt^n\right)=\inf_n(v_p(b_n)+wn).\]
+For every rational \(w\ge0\),
+\[\nu_w(\Theta)=
+\begin{cases}-\infty,&w<w_{k_*},\\
+\nu_w(V)\in[0,\infty),&w\ge w_{k_*}.
+\end{cases}\]
+The finite value is zero if \(U(0)\) is a unit. Moreover,
+\[v_p(n!b_n)\ge c_{k_*}^{\mathrm{path}}n-\frac{s_p(n)}{p-1},\qquad
+\liminf_{n\to\infty}\frac{v_p(n!b_n)}n=c_{k_*}^{\mathrm{path}},\]
+where \(s_p(n)\) is the base-\(p\) digit sum, and the exact coefficient congruence is
 \[p^{S_{k_*}}[t^{p^{k_*}+1}]\beta(ut,\mathbf vt)
- \equiv(-1)^{k_*-1}\theta_j u v_j^{p^{k_*}}\pmod p,\qquad
- \theta_j=\prod_{r=j}^{d}a_r^{-p^{d-r}}\in R^\times.\]
-The same assertions hold for every normalized invariant integral frame with its invariant logarithmic splitting, for every unit exponential parameter \(\lambda\in R^\times\).
-They also transport under supplied integral CM isomorphisms over unramified extensions. No finite unramified trivialization of arbitrary twists is assumed.
+\equiv(-1)^{k_*-1}\theta_j u v_j^{p^{k_*}}\pmod p,
+\qquad \theta_j=\prod_{r=j}^d a_r^{-p^{d-r}}\in R^\times.\]
+The integer \(k_*\) is the restricted-\(p\) nilpotency length of the reduced dual tangent direction: its first \(k_*-1\) iterated restricted powers are nonzero and the next is zero. Thus the largest primitive mixed-line factorial slope is \(1/(p^2-1)\), attained at length one.
+
+All these assertions hold in every normalized invariant integral frame with its invariant logarithmic splitting, for every unit \(\lambda\in R^\times\). They also transport under supplied integral CM isomorphisms over unramified extensions. No finite unramified trivialization of arbitrary unit-arrow twists is assumed.
 \end{theorem}
 
 
@@ -1512,16 +1726,20 @@ Finally a supplied integral \(O_q\)-linear isomorphism \(\phi:G\to G_0\) and its
 Primitive projections remain primitive, restricted-\(p\) length is unchanged by functoriality, and integral prefactors and nonzero restrictions are preserved. Invariant frames compare by the unit just treated. Unramified extension does not change coefficient valuations, so numerical conclusions descend whenever the original expression is defined over the smaller ring.
 \end{proof}
 
-\begin{proposition}[DP47: the hyperbolic Poincar\'e pullback]
+\begin{proposition}[Hyperbolic Poincaré pullback in a trace-one gauge]
 \label{proposition-dp47}
-Let \(G\) be the actual Honda line of height \(h\ge2\), or an arbitrary-unit line model under the hypotheses of DP46. Put \(H=G^D\), and let
-\(B=\exp b\) be its invariant primitive Poincaré splitting in the integral frame of DP37--DP41 or DP46. Set \(A=G\times H\). Suppose the integral symmetric biextension on \(A\times A\) is, with axial rigidifications, the actual hyperbolic evaluation biextension
+Let \(p\) be a prime, \(h\ge2\), \(q=p^h\) and \(d=h-1\). Use either the Honda case \(R=W(\mathbb F_q)\) with all the Witt units \(u_i=1\), or the arbitrary-unit case with \(p\) odd, \(h\ge3\) and \(R=W(k)\) for a perfect field \(k\supseteq\mathbb F_q\). Write \(K=\operatorname{Frac}R\) and \(v_p(p)=1\). Put \(I=\ker(W(R)\to R)\). Let \(G\) be the actual one-dimensional formal \(p\)-divisible group of the cyclic display with \(T=W(R)e_0\), \(L=\bigoplus_{i=1}^dW(R)e_i\), \(Q=L\oplus IT\) and
+\[Fe_0=u_0e_1,\qquad Fe_i=pu_ie_{i+1}\quad(1\le i\le d),
+\qquad V^{-1}e_i=u_ie_{i+1}\quad(i\ge1),\]
+where \(e_{d+1}=e_0\) and \(u_i\in W(R)^\times\). Its actual Cartier dual \(H=G^D\) is the complementary reciprocal-unit display. Put \(a_i\in R^\times\) equal to the zeroth Witt component of \(u_i\). Use Teichmüller coordinates \(S\) on \(G\) and \(\mathbf Y=(Y_1,\ldots,Y_d)\) on \(H\). Write \(L_G,L_H\) for their formal logarithms with identity tangent, and \(E_G,E_H\) for the inverse logarithms. In the invariant integral evaluation frame of the primitive Poincaré biextension, write its normalized rational splitting as \(B=\exp b\) and put
+\[\beta(X,\mathbf Y)=b(E_G(X),E_H(\mathbf Y)).\]
+The evaluation convention is the one with coefficient \(a_d^{-1}/p\) at \(SY_d^p\) in \(b\). Invariance refers to \((S,Y_i)\mapsto(\zeta S,\zeta^{-p^i}Y_i)\) for Teichmüller \((q-1)\)st roots of unity, and normalized frames are rigidified to one on both axes. Set \(A=G\times H\). Suppose the integral symmetric biextension on \(A\times A\) is, with axial rigidifications, the actual hyperbolic evaluation biextension
 \[\mathcal P_{\mathrm{hyp}}((x,y),(x',y'))
        =\mathcal P(x,y')\otimes\mathcal P(x',y).\]
 Let the commutative CM action preserve this decomposition with its adjoint involution, and let \(w_0+w_0^*=1\). In the block coordinates write
 \(w_0=(a,(1-a)^D)\), where \(a\) is an integral endomorphism of \(G\) commuting with its Teichmüller action.
 
-Under the source convention \(\mathrm{ph}=\exp(-\delta h)\), the product frame has canonical gauge
+In a fixed integral frame, a canonical gauge is a symmetric logarithmic representative, zero on the two axes, whose two addition coboundaries are the negatives of the logarithms of the biextension addition factors and which is balanced for the CM adjoint. Write \(\delta\) for these addition coboundaries and \(h_L(z)=h(z,w_0z)\). Under the convention \(\mathrm{ph}=\exp(-\delta h)\), the product frame has canonical gauge
 \(h_0((x,y),(x',y'))=-b(x,y')-b(x',y)\).
 There is an integral normalized unit \(U_0\) such that
 \[\exp(h_0(z,w_0z))=U_0(x,y)B(x,y)^{-1}.\]
@@ -1572,9 +1790,20 @@ Every formal endomorphism becomes its tangent linear map under logarithms. The d
 A change of normalized integral frame contributes the logarithm of an integral normalized unit; after integral pullback its exponential is another such unit. Adjust the frames first, then apply the bilinear-difference argument. This proves [eq:hyperbolicpullback]. Taking the ordinary integer power \(\kappa\) preserves integrality of the unit and proves the last assertion.
 \end{proof}
 
-\begin{proposition}[DP48: a quadratic gauge cannot improve the path slope]
+\begin{proposition}[Quadratic gauges and the sharp primitive-path slope]
 \label{proposition-dp48}
-Use all hypotheses and notation of DP42 over the unramified coefficient field \(K\), including the nonzero integral-function restriction \(V(t)\). For \(\lambda\in\mathcal O^\times\) and \(c\in K\) put
+Let \(p\) be odd, \(h\ge3\), \(q=p^h\), \(d=h-1\), and let \(R=W(k)\) with \(k=\mathbb F_q\), with fraction field \(K\) and \(v_p(p)=1\). Put \(I=\ker(W(R)\to R)\). Let \(G\) be the actual one-dimensional formal \(p\)-divisible group of the cyclic display with \(T=W(R)e_0\), \(L=\bigoplus_{i=1}^dW(R)e_i\), \(Q=L\oplus IT\) and
+\[Fe_0=u_0e_1,\qquad Fe_i=pu_ie_{i+1}\quad(1\le i\le d),
+\qquad V^{-1}e_i=u_ie_{i+1}\quad(i\ge1),\]
+where \(e_{d+1}=e_0\) and all \(u_i=1\) (the Honda singleton display). Its actual Cartier dual \(H=G^D\) is the complementary reciprocal-unit display. Put \(a_i=w_0(u_i)\in R^\times\), where \(w_0\) is the zeroth Witt component. Use Teichmüller coordinates \(S\) on \(G\) and \(\mathbf Y=(Y_1,\ldots,Y_d)\) on \(H\). Write \(L_G,L_H\) for their formal logarithms with identity tangent, and \(E_G,E_H\) for the inverse logarithms. In the invariant integral evaluation frame of the primitive Poincaré biextension, write its normalized rational splitting as \(B=\exp b\) and put
+\[\beta(X,\mathbf Y)=b(E_G(X),E_H(\mathbf Y)).\]
+The evaluation convention is the one with coefficient \(a_d^{-1}/p\) at \(SY_d^p\) in \(b\). Invariance refers to \((S,Y_i)\mapsto(\zeta S,\zeta^{-p^i}Y_i)\) for Teichmüller \((q-1)\)st roots of unity, and normalized frames are rigidified to one on both axes. Let \(u\in R^\times\), let \(\mathbf v\in R^d\) be primitive, and put
+\[j=\min\{i:v_i\in R^\times\},\quad k_*=h-j,\quad
+S_{k_*}=\frac{p^{k_*}-1}{p-1},\quad
+w_{k_*}=\frac{p^{k_*}}{(p-1)(p^{k_*}+1)},\quad
+c_{k_*}^{\mathrm{path}}=\frac1{(p-1)(p^{k_*}+1)}.\]
+For an integral \(U\in R[[S,\mathbf Y]]\), suppose that
+\(V(t)=U(E_G(ut),E_H(\mathbf vt))\) is not identically zero; it may vanish at the origin. Here \(s_p(n)\) is the sum of the base-\(p\) digits of \(n\), \(v_p(0)=+\infty\), and for \(A(t)=\sum_n a_nt^n\) and rational \(w\ge0\) put \(\nu_w(A)=\inf_n(v_p(a_n)+wn)\). Put \(\mathcal O=R\), \(s=1/(p-1)\) and \(k=k_*\). For \(\lambda\in\mathcal O^\times\) and \(c\in K\) put
 \[\Theta_c(t)=V(t)\exp\bigl(\lambda\beta(ut,\mathbf vt)+ct^2\bigr)
         =\sum_{n\ge0}a_nt^n.\]
 If \(c=0\) set \(r_c=-\infty\); otherwise set
@@ -1612,17 +1841,20 @@ At \(w=R_c\) integrality gives \(v_p(a_n)\ge-R_cn\).
 If the coefficient liminf were greater than \(-R_c\), a rational smaller weight sufficiently close to \(R_c\) would have finite coefficient infimum, contradicting the established threshold. Hence \(\liminf v_p(a_n)/n=-R_c\). Legendre's exact formula gives the two factorial conclusions.
 \end{proof}
 
-\begin{proposition}[DP49: actual Jacobian theta germs and nonzero primitive paths]
+\begin{proposition}[Actual Jacobian theta germs on primitive logarithmic paths]
 \label{proposition-dp49}
-Let \(R=W(\mathbf F_{11^3})\), \(K=\operatorname{Frac}R\), and let
-\(J=\operatorname{Jac}(y^2=x^7-1)\) with DP22's good integral model.
-Let \(a\) be the covariant Jacobian automorphism induced by
+Let \(R=W(\mathbf F_{11^3})\), \(K=\operatorname{Frac}R\), and \(v_{11}(11)=1\). Let \(C/R\) be the smooth projective genus-three curve obtained by gluing
+\[y^2=x^7-1,\qquad v^2=u-u^8,\qquad u=x^{-1},\quad v=y/x^4,\]
+with its section at infinity, and put \(J=\operatorname{Pic}^0_{C/R}\). Choose a primitive seventh root \(\zeta_7\in R\). Let \(a\) be the covariant Jacobian automorphism induced by
 \((x,y)\mapsto(\zeta_7x,y)\), and let \(\lambda\) be its canonical principal polarization.
 Put
 \[w_0=-(a+a^2+a^4).\]
 Then \(a^\dagger=a^{-1}\), \(w_0+w_0^\dagger=1\), and \(w_0w_0^\dagger=2\).
 The height-three factor \(G\) on the orbit \((3,5,6)\) has dimension one; the other factor \(H\) has dimension two and is integrally its actual Cartier dual.
-Their integral displays are the arbitrary-unit singleton/complement models of DP46.
+Explicitly, with \(I=\ker(W(R)\to R)\), the display of \(G\) has \(T=W(R)e_0\), \(L=W(R)e_1\oplus W(R)e_2\), \(Q=L\oplus IT\),
+\[Fe_0=u_0e_1,\quad Fe_1=11u_1e_2,\quad Fe_2=11u_2e_0,\qquad
+V^{-1}e_1=u_1e_2,\quad V^{-1}e_2=u_2e_0,\]
+for Witt units \(u_i\); \(H\) is the actual complementary reciprocal-unit Cartier-dual display.
 The polarized formal completion is the actual hyperbolic block \(G\times H\) of DP47.
 
 Let \(\mathcal P_\lambda\) be the symmetric polarization biextension and
@@ -1630,7 +1862,7 @@ Let \(\mathcal P_\lambda\) be the symmetric polarization biextension and
 This trace-one line has associated biextension \(\mathcal P_\lambda\).
 Fix an integer \(\kappa>0\) prime to \(11\) and a nonzero integral section germ \(f\) of
 \(\mathcal L_{w_0}^{\otimes\kappa}\) in an integral frame.
-Use the unit-arrow logarithm coordinates \(X,Y_1,Y_2\).
+Let \(S,\mathbf Y\) be the integral Teichmüller coordinates, \(L_G,L_H\) the formal logarithms with identity tangent, and \(E_G,E_H\) their inverses. In the primitive evaluation frame, rigidified to one on the axes and invariant under \((S,Y_i)\mapsto(\zeta S,\zeta^{-11^i}Y_i)\) for Teichmüller \((11^3-1)\)st roots, write \(B=\exp b\) and \(\beta=b\circ(E_G,E_H)\). Use the additive logarithm coordinates \(X,Y_1,Y_2\). In the product canonical gauge the normalized germ is \(fU^\kappa B^{-\kappa}\) for an integral normalized unit \(U\); another canonical gauge adds a homogeneous quadratic form in these additive coordinates after an integral frame adjustment.
 The corresponding tangent directions have original Jacobian CM characters \(3,2,1\).
 For a logarithmic line
 \[X=ut,\qquad (Y_1,Y_2)=(v_1t,v_2t),
@@ -1650,7 +1882,7 @@ v_1\in11R,\ v_2\in R^\times&1&11/120&1/120 .
 The integer \(k\) is the reduced dual tangent vector's restricted-\(11\) nilpotency length.
 
 For any rational canonical gauge let \(ct^2\) be its remaining quadratic correction after the integral-frame adjustment of DP47.
-With \(r_c=(1/10-v_{11}(c))/2\), or \(r_0=-\infty\), the exact coefficient threshold is
+With \(r_c=(1/10-v_{11}(c))/2\), or \(r_0=-\infty\), the exact coefficient threshold, with \(\nu_w(\sum A_nt^n)=\inf_n(v_{11}(A_n)+wn)\), is
 \(R_c=\max(w_k,r_c)\) and the exact factorial-slope limit is \(1/10-R_c\).
 An integral \(c\) leaves the displayed slope unchanged; if \(v_{11}(c)=-M<0\), the limit is
 \((1/10-M)/2<0\).
@@ -1768,9 +2000,14 @@ Its formal completion remains nonzero by the local Krull intersection theorem: f
 This requires neither a nonzero value at the origin nor a primitive initial homogeneous part.
 \end{proof}
 
-\begin{theorem}[DP50: the exact effect of a $p$-divisible tensor exponent]
+\begin{theorem}[Exact effect of a p-divisible primitive-kernel exponent]
 \label{theorem-dp50}
-Use the arbitrary-unit singleton/complement display and its actual primitive Poincaré kernel from DP46. Assume \(p\) odd, \(h\ge3\), \(q=p^h\), \(d=h-1\), and \(R=W(k)\) with perfect \(k\supset\mathbb F_q\). Put
+Let \(p\) be odd, \(h\ge3\), \(q=p^h\), \(d=h-1\), and let \(R=W(k)\) for a perfect field \(k\supseteq\mathbb F_q\), with fraction field \(K\) and \(v_p(p)=1\). Put \(I=\ker(W(R)\to R)\). Let \(G\) be the actual one-dimensional formal \(p\)-divisible group of the cyclic display with \(T=W(R)e_0\), \(L=\bigoplus_{i=1}^dW(R)e_i\), \(Q=L\oplus IT\) and
+\[Fe_0=u_0e_1,\qquad Fe_i=pu_ie_{i+1}\quad(1\le i\le d),
+\qquad V^{-1}e_i=u_ie_{i+1}\quad(i\ge1),\]
+where \(e_{d+1}=e_0\) and \(u_i\in W(R)^\times\). Its actual Cartier dual \(H=G^D\) is the complementary reciprocal-unit display. Put \(a_i=w_0(u_i)\in R^\times\), where \(w_0\) is the zeroth Witt component. Use Teichmüller coordinates \(S\) on \(G\) and \(\mathbf Y=(Y_1,\ldots,Y_d)\) on \(H\). Write \(L_G,L_H\) for their formal logarithms with identity tangent, and \(E_G,E_H\) for the inverse logarithms. In the invariant integral evaluation frame of the primitive Poincaré biextension, write its normalized rational splitting as \(B=\exp b\) and put
+\[\beta(X,\mathbf Y)=b(E_G(X),E_H(\mathbf Y)).\]
+The evaluation convention is the one with coefficient \(a_d^{-1}/p\) at \(SY_d^p\) in \(b\). Invariance refers to \((S,Y_i)\mapsto(\zeta S,\zeta^{-p^i}Y_i)\) for Teichmüller \((q-1)\)st roots of unity, and normalized frames are rigidified to one on both axes. Here \(s_p(n)\) is the sum of the base-\(p\) digits of \(n\), \(v_p(0)=+\infty\), and for \(A(t)=\sum_n a_nt^n\) and rational \(w\ge0\) put \(\nu_w(A)=\inf_n(v_p(a_n)+wn)\). Put
 \[s=\frac1{p-1},\qquad \rho=\frac1{q-1},\qquad
  r_i=s-p^i\rho\quad(1\le i\le d).\]
 Let \(u\in R^\times\), let \(\mathbf v\in R^d\) be primitive, and set
@@ -1935,16 +2172,18 @@ Finally \(V(\gamma T)\) is integral for every integral \(U\), by the integral in
 The choice \(U=1\) proves universal sharpness. An arbitrary prefactor is not multiplied by \(\kappa\) as a frame logarithm is, so it can enter at the first nonconstant boundary weight. Equality for each such prefactor does not follow from this argument.
 \end{proof}
 
-\begin{theorem}[DP51: the two-column harmonic rate]
+\begin{theorem}[Sharp two-column harmonic rate for the primitive kernel]
 \label{theorem-dp51}
-Use DP46's arbitrary-unit singleton/complement pair over the unramified ring
-\(R=W(k)\), with \(p\) odd and \(h\ge3\).
-Let \(d=h-1\), \(s=1/(p-1)\), and write \(\beta\) for the primitive logarithm in additive coordinates.
-Fix \(1\le j\le d\) and \(\lambda\in R^\times\), and put
+Let \(p\) be odd, \(h\ge3\), \(q=p^h\), \(d=h-1\), and let \(R=W(k)\) for a perfect field \(k\supseteq\mathbb F_q\), with fraction field \(K\) and \(v_p(p)=1\). Put \(I=\ker(W(R)\to R)\). Let \(G\) be the actual one-dimensional formal \(p\)-divisible group of the cyclic display with \(T=W(R)e_0\), \(L=\bigoplus_{i=1}^dW(R)e_i\), \(Q=L\oplus IT\) and
+\[Fe_0=u_0e_1,\qquad Fe_i=pu_ie_{i+1}\quad(1\le i\le d),
+\qquad V^{-1}e_i=u_ie_{i+1}\quad(i\ge1),\]
+where \(e_{d+1}=e_0\) and \(u_i\in W(R)^\times\). Its actual Cartier dual \(H=G^D\) is the complementary reciprocal-unit display. Put \(a_i=w_0(u_i)\in R^\times\), where \(w_0\) is the zeroth Witt component. Use Teichmüller coordinates \(S\) on \(G\) and \(\mathbf Y=(Y_1,\ldots,Y_d)\) on \(H\). Write \(L_G,L_H\) for their formal logarithms with identity tangent, and \(E_G,E_H\) for the inverse logarithms. In the invariant integral evaluation frame of the primitive Poincaré biextension, write its normalized rational splitting as \(B=\exp b\) and put
+\[\beta(X,\mathbf Y)=b(E_G(X),E_H(\mathbf Y)).\]
+The evaluation convention is the one with coefficient \(a_d^{-1}/p\) at \(SY_d^p\) in \(b\). Invariance refers to \((S,Y_i)\mapsto(\zeta S,\zeta^{-p^i}Y_i)\) for Teichmüller \((q-1)\)st roots of unity, and normalized frames are rigidified to one on both axes. Put \(s=1/(p-1)\). Fix \(1\le j\le d\) and \(\lambda\in R^\times\), and put
 \[N=p^{h-j},\qquad S=\frac{N-1}{p-1},\qquad
  w=\frac{sN}{N+1},\qquad c=\frac{s}{N+1},
  \qquad F(x,y)=\exp\bigl(\lambda\beta(x,e_jy)\bigr).\]
-For \(a,b\ge0\) define the integral polynomial
+Here \(e_j\) is the \(j\)th standard vector of \(R^d\), \(s_p(n)\) is the base-\(p\) digit sum, and \(v_p(0)=+\infty\). For \(a,b\ge0\) define the integral polynomial
 \[P_{a,b}=\sum_{i=0}^{\min(a,b)}(-1)^i
  \binom ai\binom bi
  X_1^{a-i}Y_1^{b-i}X_2^iY_2^i\]
@@ -1964,11 +2203,11 @@ Any sequence attaining it necessarily satisfies
 \[\frac{a}{a+b}\longrightarrow\frac1{N+1},\qquad
  \frac{b}{a+b}\longrightarrow\frac{N}{N+1}.\]
 
-For \(j=1\), give the positive type one row, the negative type \(d\) rows, and use only its first row.
-Then these polynomials satisfy every algebraic condition in the recovered \texttt{HaO}: summed harmonicity, row invariance, fixed row degrees and integral coefficients.
+Here the algebraic \(\operatorname{HaO}\) conditions on a polynomial in positive-row variables \(X_b\) and negative-row variables \(Y_{i,b}\) (\(1\le i\le d\)) mean: integral coefficients, fixed degree in each row, annihilation by every summed contraction \(\sum_b\partial_{X_b}\partial_{Y_{i,b}}\), and invariance under adding an earlier negative row to a later one. There is only one positive row, so no positive-row operation is required. For \(j=1\), give the positive type one row, the negative type \(d\) rows, and use only its first row.
+Then these polynomials satisfy every algebraic condition in the recovered HaO: summed harmonicity, row invariance, fixed row degrees and integral coefficients.
 The sharp slope on that family is \(1/((p-1)(p^{h-1}+1))\).
-For general \(j\) the harmonic statement holds, but a full \texttt{HaO} interpretation requires that the chosen direction be a permitted first row; no reordering of a prescribed geometric datum is assumed.
-The values are unchanged by balanced quadratic gauge factors lying in the formal ideal generated by the column-sum contractions that annihilate \(P_{a,b}\).
+For general \(j\) the harmonic statement holds, but a full HaO interpretation requires that the chosen direction be a permitted first row; no reordering of a prescribed geometric datum is assumed.
+The values are unchanged by factors \(\exp Q\) where \(Q\) is a zero-constant balanced quadratic form in the formal ideal generated by the column-sum quadratics \(\sum_b x_b y_{i,b}\) whose differential contractions annihilate \(P_{a,b}\).
 \end{theorem}
 
 
@@ -2064,14 +2303,14 @@ Both inequalities from [eq:harmonicperturb] further give
 Hence any sequence attaining the slope \(c\) has
 \(|Na-b|/(a+b)\to0\), proving the asserted degree ray.
 
-For the source conditions, use \texttt{RowDeg.lean}: \texttt{lap} lines 21--25,
-\texttt{harmK} 27--30, \texttt{RowInv} 37--38, \texttt{RowDeg} 40--41 and
-\texttt{HaO} 46--48; \texttt{IsThRule.lean}, \texttt{harmA} 86--87, specializes them.
+For the source conditions, use RowDeg.lean: lap lines 21--25,
+harmK 27--30, RowInv 37--38, RowDeg 40--41 and
+HaO 46--48; IsThRule.lean, harmA 86--87, specializes them.
 For \(j=1\) the first negative-row contraction is exactly \(\Delta\), and all later-row contractions vanish.
 Adding an earlier negative row to a later one leaves \(P_{a,b}\) unchanged because it involves no later row.
 The sole positive row has no row operation.
 Each monomial has row degrees \(a,b,0,\ldots,0\), and all coefficients are integers.
-This proves precisely the stated algebraic \texttt{HaO} membership.
+This proves precisely the stated algebraic HaO membership.
 
 Finally DP39's Fischer identity makes the pairing with \(P_{a,b}\) vanish on the formal ideal generated by the column-sum quadratics whose differential operators annihilate it.
 If a zero-constant \(Q\) lies in that ideal, so does \(\exp(Q)-1\).
@@ -2079,15 +2318,20 @@ Multiplication by this balanced gauge factor therefore does not change the selec
 This proves the gauge assertion with its exact scope.
 \end{proof}
 
-\begin{lemma}[DP51: the sharp universal polynomial bound]
+\begin{lemma}[Uniform harmonic derivative bound with the exact digit-sum error]
 \label{lemma-eq-harmonicuniversal}
-Put \(N_*=p^{h-1}\), \(w_*=sN_* /(N_*+1)\) and \(c_*=s/(N_*+1)\).
-For \(\ell\) independent copies, integral formal functions \(U_b\), and units \(\lambda_b\), set
+Let \(p\) be odd, \(h\ge3\), \(q=p^h\), \(d=h-1\), and let \(R=W(k)\) for a perfect field \(k\supseteq\mathbb F_q\), with fraction field \(K\) and \(v_p(p)=1\). Put \(I=\ker(W(R)\to R)\). Let \(G\) be the actual one-dimensional formal \(p\)-divisible group of the cyclic display with \(T=W(R)e_0\), \(L=\bigoplus_{i=1}^dW(R)e_i\), \(Q=L\oplus IT\) and
+\[Fe_0=u_0e_1,\qquad Fe_i=pu_ie_{i+1}\quad(1\le i\le d),
+\qquad V^{-1}e_i=u_ie_{i+1}\quad(i\ge1),\]
+where \(e_{d+1}=e_0\) and \(u_i\in W(R)^\times\). Its actual Cartier dual \(H=G^D\) is the complementary reciprocal-unit display. Put \(a_i=w_0(u_i)\in R^\times\), where \(w_0\) is the zeroth Witt component. Use Teichmüller coordinates \(S\) on \(G\) and \(\mathbf Y=(Y_1,\ldots,Y_d)\) on \(H\). Write \(L_G,L_H\) for their formal logarithms with identity tangent, and \(E_G,E_H\) for the inverse logarithms. In the invariant integral evaluation frame of the primitive Poincaré biextension, write its normalized rational splitting as \(B=\exp b\) and put
+\[\beta(X,\mathbf Y)=b(E_G(X),E_H(\mathbf Y)).\]
+The evaluation convention is the one with coefficient \(a_d^{-1}/p\) at \(SY_d^p\) in \(b\). Invariance refers to \((S,Y_i)\mapsto(\zeta S,\zeta^{-p^i}Y_i)\) for Teichmüller \((q-1)\)st roots of unity, and normalized frames are rigidified to one on both axes. Put \(s=1/(p-1)\). Put \(N_*=p^{h-1}\), \(w_*=sN_* /(N_*+1)\) and \(c_*=s/(N_*+1)\).
+For a positive integer \(\ell\), take \(\ell\) independent copies, integral formal functions \(U_b\), and units \(\lambda_b\), set
 \[\Theta(\mathbf Z)=\prod_{b=1}^{\ell}
  U_b(E_G(x_b),E_H(\mathbf y_b))
  \exp\bigl(\lambda_b\beta(x_b,\mathbf y_b)\bigr),\]
 with \(h\) additive variables in each copy.
-For every nonzero integral homogeneous differential polynomial \(P\) of degree \(n\),
+Here each \(U_b\in R[[S,Y_1,\ldots,Y_d]]\), each \(\lambda_b\in R^\times\), \(s_p(n)\) is the sum of the base-\(p\) digits, \(v_p(0)=+\infty\), and \(\operatorname{supp}P\) is the set of exponent multiindices of nonzero coefficients. For every nonzero integral homogeneous differential polynomial \(P\) of degree \(n\),
 \begin{equation}
  v_p\bigl(P(\partial)\Theta(0)\bigr)
  \ge c_*n-s\max_{\alpha\in\operatorname{supp}P}
@@ -2096,7 +2340,7 @@ For every nonzero integral homogeneous differential polynomial \(P\) of degree \
 For \(n\ge1\) this implies the bound
 \(c_*n-\ell h(1+\left\lfloor \log_p n\right\rfloor)\).
 For fixed \(h\) and \(\ell\ge1\), the slope \(c_*\) is optimal uniformly over these integral polynomials and prefactors.
-For \(\ell\ge2\) it is already optimal on the source-shaped \texttt{HaO} submodule with one positive row and \(d\) negative rows.
+Here the algebraic \(\operatorname{HaO}\) conditions on a polynomial in positive-row variables \(X_b\) and negative-row variables \(Y_{i,b}\) (\(1\le i\le d\)) mean: integral coefficients, fixed degree in each row, annihilation by every summed contraction \(\sum_b\partial_{X_b}\partial_{Y_{i,b}}\), and invariance under adding an earlier negative row to a later one. There is only one positive row, so no positive-row operation is required. For \(\ell\ge2\) it is already optimal on the source-shaped HaO submodule with one positive row and \(d\) negative rows.
 If the number of columns varies with \(n\), the exact digit-sum error must be kept; no sublinear error uniform in a growing \(\ell\) is asserted.
 \end{lemma}
 
@@ -2124,16 +2368,29 @@ For \(0\le\alpha_i\le n\) and \(n\ge1\) one has
 For the full polynomial module with one copy, take prefactor one and \(P=(X+Y_1)^n\).
 Its value is the ordinary derivative along \(x=t,y_1=t\), whose exact slope is \(c_*\) by DP42/DP46.
 Extra copies with prefactor one do not affect that value.
-For sharpness on the \(\ell\ge2\) \texttt{HaO} submodule take two equal kernels with prefactors one and the polynomials \(P_{a,b}\) above with \(j=1\).
+For sharpness on the \(\ell\ge2\) HaO submodule take two equal kernels with prefactors one and the polynomials \(P_{a,b}\) above with \(j=1\).
 All unused variables are set to zero in their selected value; extra copies with prefactor one contribute their constant value one.
 Their values are precisely \(H_{a,b}\) and attain \(c_*\) by [eq:harmonicsharp].
-Their full algebraic \texttt{HaO} membership was proved above.
+Their full algebraic HaO membership was proved above.
 A larger uniform slope with sublinear error is therefore impossible on either module.
 This does not assert that every prescribed geometric prefactor or weight sequence attains that minimum.
 \end{proof}
 
-\begin{theorem}[DP58: explicit unit-parameter witnesses]
+\begin{theorem}[Explicit sharp derivative witnesses for every unit exponent]
 \label{theorem-dp58}
+Let \(p\) be odd, let \(h\geq3\), and let \(R=W(k_0)\) for a perfect field \(k_0\) containing \(\mathbb F_{p^h}\), with \(v_p(p)=1\). Use the one-dimensional height-\(h\) formal group whose cyclic Dieudonné display, in a basis \(e_0,\ldots,e_{h-1}\), has semilinear Frobenius
+\[Fe_0=u_0e_1,\qquad Fe_i=p u_i e_{i+1}\quad(1\leq i\leq h-1),\qquad e_h=e_0,\]
+where all \(u_i\in R^\times\), and use its actual Cartier dual with the complementary reciprocal-unit display. In a normalized invariant integral frame of their Poincaré biextension, let \(B=\exp b\) be the primitive splitting, normalized on both axes. Pulling its logarithm back by the inverse normalized group logarithms gives \(\beta(x,\mathbf y)\) in additive coordinates, with one scalar input \(x\) and \(h-1\) dual inputs. A dual vector is primitive when at least one of its entries is a unit. No trivialization of the unit arrows over a finite unramified extension is assumed.
+
+For an eigenaxis \(e_j\), a unit parameter \(\lambda_0\), and two copies of the input, put \(F_{\lambda_0}(x,y)=\exp(\lambda_0\beta(x,e_jy))\) and
+\[P_{a,b}=\sum_{i=0}^{\min(a,b)}(-1)^i\binom ai\binom bi X_1^{a-i}Y_1^{b-i}X_2^iY_2^i,\qquad
+H_{a,b}(\lambda_0)=P_{a,b}(\partial)[F_{\lambda_0}(x_1,y_1)F_{\lambda_0}(x_2,y_2)]\big|_0.\]
+Here \(P(\partial)\) replaces each polynomial variable by the corresponding invariant derivative in additive coordinates. The polynomial is annihilated by \(\partial_{X_1}\partial_{Y_1}+\partial_{X_2}\partial_{Y_2}\); a first-row interpretation uses only the first positive and first negative rows. A source-normalized homogeneous evaluation of total degree \(n\) also includes the scalar factor \(M^{-n}\) at square level \(\kappa=M^2\).
+
+For the geometric statements, put \(E_0=\mathbb Q(\zeta_7)\) and let \(J\) be the Jacobian of the smooth projective completion of \(y^2=x^7-1\), with its canonical principal polarization \(\lambda\). The automorphism \((x,y)\mapsto(\zeta_7x,y)\) induces the covariant endomorphism \(a\) of \(J\). Set \(w_0=-(a+a^2+a^4)\), so that \(w_0+w_0^\dagger=1\), where \(\dagger\) is the Rosati involution. Let \(\mathcal P_\lambda\) be the rigidified Poincaré bundle on \(J\times J\) obtained using \(\lambda\), and put \(L=\mathcal L=(1,w_0)^*\mathcal P_\lambda\). At the chosen prime above \(11\), work over \(R=W(\mathbb F_{11^3})\), with \(v_{11}(11)=1\).
+
+In integral group coordinates \(z\) at zero and the invariant product gauge, an integral formal frame writes the normalized germ of a section \(s\) of \(L^{\otimes\kappa}\) as \(\Theta_s=f_sU^\kappa B^{-\kappa}\), where \(f_s\in R[[z]]\), \(U\in1+(z)R[[z]]\), and \(B=\exp b\) is the primitive Poincaré splitting. If \(\operatorname{Exp}\) is the inverse normalized group logarithm, write \(\beta=b\circ\operatorname{Exp}\); thus the pure kernel in additive coordinates has exponent \(-\kappa\). The scalar direction \(x\) and dual directions \(y_1,y_2\) have tangent characters \(3,2,1\) under the \(E_0\)-action. A primitive mixed line is \((x,y_1,y_2)=(ut,v_1t,v_2t)\) with \(u\in R^\times\) and at least one \(v_i\) a unit.
+
 Use the actual arbitrary-unit pair of DP46, with \(p\) odd and \(h\ge3\), and its primitive logarithmic splitting \(\beta\) in additive coordinates and a normalized invariant integral frame.
 For a primitive mixed line \((x,\mathbf y)=(ut,\mathbf vt)\), with \(u\in R^\times\) and \(\mathbf v\) primitive, let \(j\) be the first unit dual component and put
 \[k=h-j,\qquad N=p^k,\qquad d=N+1,\qquad
@@ -2269,8 +2526,29 @@ For two columns use two copies of that section.
 DP54's number-field approximation preserves all these finitely many nonzero values in valuation at the same chosen tensor power.
 \end{proof}
 
-\begin{proposition}[DP63: fixed factorial fillers and permitted translates]
+\begin{proposition}[Fixed factorial fillers and valuations of allowed translate tuples]
 \label{proposition-dp63}
+Retain the source rank datum and all of its rank and parity hypotheses. Its numerical parameters are \(k,m,t\), with even \(m\geq2\), odd \(t\), and a nonfinal stage \(1\leq j<m\); put \(P=k+j-1\), \(Q=m-j\) and \(n_V=P+Q+t\). The inherited inequalities used here include \(m+3\leq k\), \(k+m+4\leq t\) and \(3m<t\), hence \(P\geq5\) and \(n_V\geq P+Q+2\). The Harish--Chandra tuples, denoted \(\operatorname{HCParam}\) in the source, have arrays \(u_0,\ldots,u_{k-1}\), \(v_0,\ldots,v_{k-2}\) and \(b_0,\ldots,b_{m-1},e_0,\ldots,e_{m-1}\). The \(v,b,e\) entries are integral and the \(u\) entries are half-integral. With \(H=(t+3)/2\), the conditions used are
+\[u_i>v_i>u_{i+1},\quad u_{k-1}>-b_0,\quad e_s-b_s\geq H,\quad b_{s+1}-e_s\geq H\]
+over the ranges where the entries occur.
+
+For positive-row variables \(X_{i,c}\) and negative-row variables \(Y_{s,c}\) in \(n\) columns, the harmonic component of row degrees \(A,B\) consists of integral polynomials homogeneous of degrees \(A_i,B_s\) in the indicated rows, invariant under adding an earlier row to a later row within either block, and annihilated by every \(\sum_c\partial_{X_{i,c}}\partial_{Y_{s,c}}\). These are the row-invariance and contraction conditions denoted \(\operatorname{HaO}\) and \(\operatorname{HHa}\) here. A polynomial is primitive when its coefficients generate the unit ideal in \(\mathbb Z\). For an antitone nonnegative partition \(L=(L_0,\ldots,L_{d-1})\), a chosen ordered set of \(d\) columns \(C=(c_0,\ldots,c_{d-1})\), and \(L_d=0\), define
+\[\mathcal D_L(Z;C)=\prod_{r=1}^{d}\det(Z_{i,c_q})_{0\leq i,q<r}^{L_{r-1}-L_r}.\]
+The determinant completion reserves columns \(1,2\) for \(P_{a,b}\) and disjoint additional sets \(C_+,C_-\) of sizes \(P,Q\) for these positive and negative fillers.
+
+For the geometric statements, put \(E_0=\mathbb Q(\zeta_7)\) and let \(J\) be the Jacobian of the smooth projective completion of \(y^2=x^7-1\), with its canonical principal polarization \(\lambda\). The automorphism \((x,y)\mapsto(\zeta_7x,y)\) induces the covariant endomorphism \(a\) of \(J\). Set \(w_0=-(a+a^2+a^4)\), so that \(w_0+w_0^\dagger=1\), where \(\dagger\) is the Rosati involution. Let \(\mathcal P_\lambda\) be the rigidified Poincaré bundle on \(J\times J\) obtained using \(\lambda\), and put \(L=\mathcal L=(1,w_0)^*\mathcal P_\lambda\). At the chosen prime above \(11\), work over \(R=W(\mathbb F_{11^3})\), with \(v_{11}(11)=1\).
+
+In integral group coordinates \(z\) at zero and the invariant product gauge, an integral formal frame writes the normalized germ of a section \(s\) of \(L^{\otimes\kappa}\) as \(\Theta_s=f_sU^\kappa B^{-\kappa}\), where \(f_s\in R[[z]]\), \(U\in1+(z)R[[z]]\), and \(B=\exp b\) is the primitive Poincaré splitting. If \(\operatorname{Exp}\) is the inverse normalized group logarithm, write \(\beta=b\circ\operatorname{Exp}\); thus the pure kernel in additive coordinates has exponent \(-\kappa\). The scalar direction \(x\) and dual directions \(y_1,y_2\) have tangent characters \(3,2,1\) under the \(E_0\)-action. A primitive mixed line is \((x,y_1,y_2)=(ut,v_1t,v_2t)\) with \(u\in R^\times\) and at least one \(v_i\) a unit.
+
+For an eigenaxis \(e_j\), a unit parameter \(\lambda_0\), and two copies of the input, put \(F_{\lambda_0}(x,y)=\exp(\lambda_0\beta(x,e_jy))\) and
+\[P_{a,b}=\sum_{i=0}^{\min(a,b)}(-1)^i\binom ai\binom bi X_1^{a-i}Y_1^{b-i}X_2^iY_2^i,\qquad
+H_{a,b}(\lambda_0)=P_{a,b}(\partial)[F_{\lambda_0}(x_1,y_1)F_{\lambda_0}(x_2,y_2)]\big|_0.\]
+Here \(P(\partial)\) replaces each polynomial variable by the corresponding invariant derivative in additive coordinates. The polynomial is annihilated by \(\partial_{X_1}\partial_{Y_1}+\partial_{X_2}\partial_{Y_2}\); a first-row interpretation uses only the first positive and first negative rows. A source-normalized homogeneous evaluation of total degree \(n\) also includes the scalar factor \(M^{-n}\) at square level \(\kappa=M^2\).
+
+For allowed translates on this Jacobian, put \(\delta=1+2(a+a^2+a^4)\), so \(\delta^2=-7\), and let \(\alpha_0=1+2\delta\), \(\alpha=\alpha_0^e\), \(M=29^e\), \(\kappa=M^2\), for \(e\geq1\). Then \(\alpha\bar\alpha=M\) and the ideals \((\alpha),(\bar\alpha)\) are coprime. Fix a section of the trace-one line primitive at the chosen prime. The allowed sections are the theta translates of its pullback by \([M]\) by points of \(J[\alpha^2]\), using the symmetric theta lifts and the canonical rigidified isomorphism \([M]^*L\simeq L^{M^2}\); on products all these data are multiplied factor by factor. A symmetric lift \(U_t\) satisfies \(U_t^{M^2}=1\) and \(\iota(U_t)=U_t^{-1}\), where \(\iota\) is induced by the rigidified symmetry of the line and covers \(t\mapsto-t\).
+
+In the geometric realization of the abstract rows, use \(B=J^{P+Q-1}\) and \(n_V\) independent column copies of \(B\). In each column assign \(X_0=x,Y_0=y_1\) on copy0; assign \(X_i=x\) on copy\(i\) for \(1\leq i<P\); and assign \(Y_s=y_1\) on copy\(P+s-1\) for \(1\leq s<Q\). All unused directions are set to zero. These assignments specify actual invariant differential directions but do not declare the two abstract row blocks to be conjugate CM-embedding blocks. The source \(\operatorname{Wts.Ok}\) record asserts compatibility of row weights across its word indices; the construction uses identical HC tuples and a common row-partition witness at every word.
+
 Fix source rank data \(k,m,t\) and \(1\le j<m\), and put
 \(P=k+j-1\), \(Q=m-j\), \(n_V=P+Q+t\), \(H=(t+3)/2\).
 There are fixed antitone nonnegative integral partitions \(A^*,B^*\) of
@@ -2312,7 +2590,7 @@ Let \(\beta_0=1\), put \(\beta_{s+1}-\beta_s=2H\) for \(0\le s<m-2\),
 and define \(\epsilon_s=\beta_s+H\) for every \(0\le s<m\), independently
 of the gap range. For the final gap take
 \[\beta_{m-1}-\beta_{m-2}=
- \begin{cases}b+1&Q\ge2,\\b+2H-1&Q=1,\end{cases}
+ \begin{cases}b+1&Q\ge2,\\ b+2H-1&Q=1,\end{cases}
  \qquad\epsilon_{m-1}=\beta_{m-1}+H.\]
 The first range is empty when \(m=2\). Every \(v,\beta,\epsilon\) is
 integral and every \(u\) is half-integral. Consecutive \(v\) gaps are one
@@ -2393,8 +2671,24 @@ Finally \(V_r/T_r\to1/1220\), proving the uniform-rate exclusion with
 its stated varying-datum and chosen-direction scope.
 \end{proof}
 
-\begin{proposition}[DP65: all CM rows with bounded filler cost]
+\begin{proposition}[Sharp witnesses in all actual CM-labelled row blocks]
 \label{proposition-dp65}
+For the geometric statements, put \(E_0=\mathbb Q(\zeta_7)\) and let \(J\) be the Jacobian of the smooth projective completion of \(y^2=x^7-1\), with its canonical principal polarization \(\lambda\). The automorphism \((x,y)\mapsto(\zeta_7x,y)\) induces the covariant endomorphism \(a\) of \(J\). Set \(w_0=-(a+a^2+a^4)\), so that \(w_0+w_0^\dagger=1\), where \(\dagger\) is the Rosati involution. Let \(\mathcal P_\lambda\) be the rigidified Poincaré bundle on \(J\times J\) obtained using \(\lambda\), and put \(L=\mathcal L=(1,w_0)^*\mathcal P_\lambda\). At the chosen prime above \(11\), work over \(R=W(\mathbb F_{11^3})\), with \(v_{11}(11)=1\).
+
+In integral group coordinates \(z\) at zero and the invariant product gauge, an integral formal frame writes the normalized germ of a section \(s\) of \(L^{\otimes\kappa}\) as \(\Theta_s=f_sU^\kappa B^{-\kappa}\), where \(f_s\in R[[z]]\), \(U\in1+(z)R[[z]]\), and \(B=\exp b\) is the primitive Poincaré splitting. If \(\operatorname{Exp}\) is the inverse normalized group logarithm, write \(\beta=b\circ\operatorname{Exp}\); thus the pure kernel in additive coordinates has exponent \(-\kappa\). The scalar direction \(x\) and dual directions \(y_1,y_2\) have tangent characters \(3,2,1\) under the \(E_0\)-action. A primitive mixed line is \((x,y_1,y_2)=(ut,v_1t,v_2t)\) with \(u\in R^\times\) and at least one \(v_i\) a unit.
+
+Retain the source rank datum and all of its rank and parity hypotheses. Its numerical parameters are \(k,m,t\), with even \(m\geq2\), odd \(t\), and a nonfinal stage \(1\leq j<m\); put \(P=k+j-1\), \(Q=m-j\) and \(n_V=P+Q+t\). The inherited inequalities used here include \(m+3\leq k\), \(k+m+4\leq t\) and \(3m<t\), hence \(P\geq5\) and \(n_V\geq P+Q+2\). The Harish--Chandra tuples, denoted \(\operatorname{HCParam}\) in the source, have arrays \(u_0,\ldots,u_{k-1}\), \(v_0,\ldots,v_{k-2}\) and \(b_0,\ldots,b_{m-1},e_0,\ldots,e_{m-1}\). The \(v,b,e\) entries are integral and the \(u\) entries are half-integral. With \(H=(t+3)/2\), the conditions used are
+\[u_i>v_i>u_{i+1},\quad u_{k-1}>-b_0,\quad e_s-b_s\geq H,\quad b_{s+1}-e_s\geq H\]
+over the ranges where the entries occur.
+
+For positive-row variables \(X_{i,c}\) and negative-row variables \(Y_{s,c}\) in \(n\) columns, the harmonic component of row degrees \(A,B\) consists of integral polynomials homogeneous of degrees \(A_i,B_s\) in the indicated rows, invariant under adding an earlier row to a later row within either block, and annihilated by every \(\sum_c\partial_{X_{i,c}}\partial_{Y_{s,c}}\). These are the row-invariance and contraction conditions denoted \(\operatorname{HaO}\) and \(\operatorname{HHa}\) here. A polynomial is primitive when its coefficients generate the unit ideal in \(\mathbb Z\). For an antitone nonnegative partition \(L=(L_0,\ldots,L_{d-1})\), a chosen ordered set of \(d\) columns \(C=(c_0,\ldots,c_{d-1})\), and \(L_d=0\), define
+\[\mathcal D_L(Z;C)=\prod_{r=1}^{d}\det(Z_{i,c_q})_{0\leq i,q<r}^{L_{r-1}-L_r}.\]
+The determinant completion reserves columns \(1,2\) for \(P_{a,b}\) and disjoint additional sets \(C_+,C_-\) of sizes \(P,Q\) for these positive and negative fillers.
+
+For allowed translates on this Jacobian, put \(\delta=1+2(a+a^2+a^4)\), so \(\delta^2=-7\), and let \(\alpha_0=1+2\delta\), \(\alpha=\alpha_0^e\), \(M=29^e\), \(\kappa=M^2\), for \(e\geq1\). Then \(\alpha\bar\alpha=M\) and the ideals \((\alpha),(\bar\alpha)\) are coprime. Fix a section of the trace-one line primitive at the chosen prime. The allowed sections are the theta translates of its pullback by \([M]\) by points of \(J[\alpha^2]\), using the symmetric theta lifts and the canonical rigidified isomorphism \([M]^*L\simeq L^{M^2}\); on products all these data are multiplied factor by factor. A symmetric lift \(U_t\) satisfies \(U_t^{M^2}=1\) and \(\iota(U_t)=U_t^{-1}\), where \(\iota\) is induced by the rigidified symmetry of the line and covers \(t\mapsto-t\).
+
+For \(a\in\{1,\ldots,6\}\), write \(\tau_a(\zeta_7)=\zeta_7^a\). For each column \(c=1,\ldots,n_V\), the variables \(Z_{a,i,c}\) for \(a\in\Phi=\{1,2,3\}\) have \(0\leq i<P\), and their conjugate-embedding variables \(Z_{7-a,s,c}\) have \(0\leq s<Q\). Row homogeneity and earlier-to-later row invariance are imposed separately at each embedding, and the displayed contractions couple only conjugate embeddings. On a conjugate-action Jacobian factor, the allowed root subgroup is \(J[\bar\alpha^2]\), which is the action of the same ideal \((\alpha^2)\) on that conjugated object. The product uses the corresponding factorwise symmetric lifts and multiplication isomorphisms.
+
 Let \(E=\mathbf Q(\zeta_7)\), \(\Phi=\{1,2,3\}\), and let
 \(\overline J\) denote the Jacobian \(J\) with conjugated \(E\)-action and
 unchanged underlying polarization. Fix source rank data and \(1\le j<m\);
@@ -2525,14 +2819,20 @@ Finally \(V_r/T_r\to1/1220\), proving the uniform-rate assertion with
 its stated varying-HC and generalized-type scope.
 \end{proof}
 
-\begin{proposition}[DP10: the zero operation and what Cartier duality recovers]
+\begin{proposition}[Vector-kernel restricted powers and recovery from p-torsion]
 \label{proposition-dp10}
-The boxed assertion concerns the vector-group kernel of a universal extension and holds for every abelian variety in characteristic \(p\). It does not assert that \(\operatorname{Lie}A\) has zero restricted \(p\)-power. Over a perfect field the Cartier sequence is
+Let \(A\) be an abelian variety over a field of characteristic \(p>0\), and let \(B=A^\vee\) be its dual. The vector-group kernel of the universal vector extension of \(B\) has zero restricted \(p\)-operation; this holds for every abelian variety in characteristic \(p\). Here the restricted operation on a Lie algebra of a smooth group is induced by taking the \(p\)th power of invariant derivations. This does not assert that the restricted operation on \(\operatorname{Lie}A\) is zero.
+
+Assume now that the field is perfect. Let \(F_A:A\to A^{(p)}\) and \(F_B:B\to B^{(p)}\) be relative Frobenius, let \(V_A:A^{(p)}\to A\) be Verschiebung, write \(A[F]=\ker F_A\), \(B[F]=\ker F_B\), and let a superscript \(D\) denote Cartier duality of finite commutative group schemes. There is an exact sequence for the fppf topology
 \begin{equation}
- 0\longrightarrow A[F]\longrightarrow A[p]
- \longrightarrow (B[F])^D\longrightarrow0.
+0\longrightarrow A[F]\longrightarrow A[p]\longrightarrow(B[F])^D\longrightarrow0,
 \end{equation}
-The filtered \(F,V\)-module \(H^1_\mathrm{dR}(A)\), including its Hodge extension, is recoverable from \(A[p]\) by Oda's theorem. In the usual restricted-Lie interpretation \(x^{[p]}=F(x)\), the Hodge subspace has zero \(p\)-operation.
+whose quotient map is induced by \(F_A\) and the identification \(A^{(p)}[V_A]\simeq(B[F])^D\).
+
+Oda's comparison identifies the contravariant Dieudonné module \(M(A[p])\) with \(H^1_{\mathrm{dR}}(A)\), including its Frobenius \(F\), Verschiebung \(V\) and Hodge extension
+\[0\longrightarrow H^0(A,\Omega_A^1)\longrightarrow H^1_{\mathrm{dR}}(A)
+\longrightarrow H^1(A,\mathcal O_A)\longrightarrow0.\]
+The Hodge subspace is \(VM=\ker F\). Under the realization of \(H^1_{\mathrm{dR}}(A)\) as the Lie algebra of the universal vector extension of \(B\), the restricted operation is \(x^{[p]}=F(x)\); in particular it is zero on this Hodge subspace. Thus the filtered \(F,V\)-module, including the Hodge extension, is recoverable from \(A[p]\).
 \end{proposition}
 
 
@@ -3602,7 +3902,7 @@ actions; the field counterexample already refutes its assertion.
 
 The order-\(p\) tests, in the classical normalization, are
 \[\begin{array}{c|c|c|c}
-G&M&(F,V)&\ell_G\text{ in degrees }[-1,0]\\\ hline
+G&M&(F,V)&\ell_G\text{ in degrees }[-1,0]\\\hline
 \mu_p&k&(0,\sigma^{-1})&[k\xrightarrow0 k]\\
 \mathbb Z/p&k&(\sigma,0)&[k\xrightarrow{\sim}k]\simeq0\\
 \alpha_p&k&(0,0)&[k\xrightarrow0 k].
