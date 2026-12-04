@@ -24,10 +24,953 @@
 \label{section-introduction}
 
 \noindent
-This chapter collects the results of this project's AI research runs in this area, 273 of them, from 9 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+This chapter collects the results of this project's AI research runs in this area, 291 of them, from 11 papers, one section per paper. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. A statement whose proof was not located in the run's text is given as a statement and says so. Results that stand beside a chapter of the Stacks project are in the additions chapters instead. Each result's producing model and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written and has not been checked by human experts.
+
+\section{Finite figures, prime event structures and definable cell models}
+\label{section-library-0783}
+
+\noindent
+Results library, Chapter 783. Result 783.1 gives a finite lattice violating the proposed representation of figures by event configurations. Result 783.2 proves the corrected representation under distributivity of principal ideals, using Birkhoff (1948) and the binary event structures of Nielsen, Plotkin and Winskel (1981). The definable cell model has all subsets as supports in 783.8, and 783.9 identifies its coarsest boundary extensions. Results 783.10–12 give counterexamples to stronger incidence and subdivision assertions.
+
+\begin{theorem}[Distributive principal ideals characterize finite event configurations]
+\label{theorem-sa21-bm-event-iff}
+For a figure poset \(\mathcal F\) with least element zero, multistrates \(M\) are its nonzero completely join-irreducible elements and deployment is \(\delta(F)=\{m\in M:m\le F\}\). Compatibility means admitting a common upper bound. The finite-figure axioms C1--C3 give bounded joins, finite generating deployments and compatibility of figures whenever every pair of their deployed multistrates is compatible. For a finite-figure system satisfying C1--C3, the following are equivalent:
+
+\begin{enumerate}
+\item
+  Every principal ideal \(\mathcal F_{\leq F}\) is distributive.
+\item
+  Every multistrate is prime for bounded joins.
+\item
+  Deployment is an isomorphism of ordered sets
+  \[\mathcal F\cong
+   \{A\subseteq M:A\text{ is finite, downward closed, and an }R
+     \text{-clique}\},\]
+  where \(mRn\) means that \(m,n\) have a common upper bound.
+\item
+  \(\mathcal F\) is the finite configuration poset of a
+  binary-conflict prime event structure with finite causes.
+\end{enumerate}
+
+The event structure is recovered, uniquely up to a bijection
+preserving causality and conflict, by
+\[E=M,\qquad \leq_E=\leq|_M,\qquad
+ m\mathbin{\#}n\ \Longleftrightarrow\ \neg(mRn).\]
+These conditions identify the whole representable subclass of
+literal finite contrées. Adding C4 corresponds exactly to
+requiring all conflict to occur within undirected causality
+components. Adding C4 bis while retaining finite figures
+requires that there be only finitely many nonempty such components.
+\end{theorem}
+
+
+\begin{proof}
+C2 makes deployment order reflecting: if
+\(\delta(G)\subseteq\delta(F)\), then
+\(G=\mathop{\vee}\limits\delta(G)\leq F\). Every principal ideal is therefore
+finite, since it injects into \(\mathcal P(\delta(F))\).
+C1 makes it a lattice; a meet is the supremum of its common
+lower bounds.
+
+Assume (1). For \(m\leq G\vee H\), distributivity in a common
+bounding ideal gives
+\[m=(m\wedge G)\vee(m\wedge H).\]
+Irreducibility gives \(m\leq G\) or \(m\leq H\). Induct on a
+finite family; any bounded family takes values in a finite
+ideal, so this also proves the arbitrary bounded version.
+The empty family causes no exception since \(m\ne0\).
+This is the local bounded form of
+[Birkhoff1948, Chapter IX, \S4, Lemma 1 and Theorem 5, p.~139].
+
+Assume (2). Then
+\(\delta(\mathop{\vee}\limits_iF_i)=\bigcup_i\delta(F_i)\) for bounded
+families. Deployments are finite downward-closed cliques.
+Conversely let \(A\subseteq M\) be such a clique. Construct
+its join successively. Once the join of \(a_1,\ldots,a_k\)
+exists, its deployment is
+\(\bigcup_{i\leq k}\delta(a_i)\). Every member of this union
+is compatible with \(a_{k+1}\), by downward heredity of
+compatibility. C3 makes the partial join compatible with
+\(a_{k+1}\), so C1 supplies their join. Thus \(\mathop{\vee}\limits A\)
+exists, and primality and downward closure give
+\[\delta(\mathop{\vee}\limits A)=\bigcup_{a\in A}\delta(a)=A.\]
+Use \(0\) if \(A=\emptyset\). This proves (3).
+Under (3), the ideal below \(F\) is the lattice of all downsets
+of the finite poset \(\delta(F)\); meets and joins are
+intersection and union, proving (1).
+
+The relation \(R\) is reflexive, symmetric and downward
+hereditary. Its complement \(\#\) is therefore symmetric,
+irreflexive and upward hereditary. Each principal causal
+ideal is \(\delta(m)\), hence finite and conflict free.
+Thus (3) is exactly the finite configuration definition
+of [NPW1981, Definition 14, pp.~99--100], with finite
+causes additionally imposed.
+
+Conversely, for a binary event structure with finite causes,
+the finite configurations are the finite downward-closed
+conflict-free sets. A family bounded by a finite configuration
+has union as its supremum. Each configuration is the union
+of its principal causes \(\downarrow e\). These are precisely
+the nonzero completely join-irreducible configurations:
+membership of \(e\) proves their prime property, and
+a configuration not equal to any of its principal causes
+is their proper join. Compatibility is absence of cross
+conflict, so C3 holds. Principal ideals are downset lattices
+and are distributive. The maps \(e\mapsto\downarrow e\)
+and \(F\mapsto\delta(F)\) make the reconstructions inverse
+up to the stated isomorphisms. We identify objects and
+isomorphisms here, not an unspecified category of morphisms.
+
+Incidence components of \(M\) are causal components. C4
+says precisely that events from different components
+never conflict. Configurations then decompose uniquely
+as component configurations with finite support.
+If there are finitely many components, this is the
+whole product, giving C4 bis. Conversely, choosing a
+nonempty principal cause in each of infinitely many
+components yields a tuple with infinite support, which
+is not the trace of a finite configuration. When \(E\)
+is empty the empty product is the one-element
+configuration poset, as required.
+\end{proof}
+
+\begin{proposition}[Ideal completion and event support polars]
+\label{proposition-sa21-bm-domain}
+Consider a poset \(E\) of events with finite principal causal ideals and a symmetric irreflexive conflict relation \(\#\) inherited upward along causality. A configuration is a downward-closed subset containing no conflicting pair; its incidence order is inclusion. For an orthogonality relation, \(A^\perp\) consists of the elements orthogonal to every member of \(A\); its double polars form the support lattice with inclusion and polar complement. Let \(\mathcal C_f(E)\) denote finite
+configurations and \(\mathcal C(E)\) all downward-closed
+conflict-free subsets. Then
+\[\mathcal C(E)\cong\operatorname{Idl}(\mathcal C_f(E)),\]
+where ideals are nonempty directed downward-closed sets.
+The compact elements are the finite configurations,
+and the complete primes are \(\downarrow e\).
+This is the coherent prime-algebraic domain correspondence
+of [NPW1981, Theorems 8--9, Definitions 17--18, p.~102].
+For the whole-figure disjointness of 156-4 set
+\[e\perp_E f\quad\Longleftrightarrow\quad
+ \neg(e\#f)\text{ and }\downarrow e\cap\downarrow f=\emptyset.\]
+The support ortholattice of finite configurations is
+canonically isomorphic to the closed double polars
+of \((E,\perp_E)\), and to the support ortholattice
+using all configurations. This concerns whole-figure
+disjointness, not the later primitive internal disjointness.
+If the empty configuration is retained as an orthogonality
+vertex, it is universally self-orthogonal, and every closed
+figure polar contains it. Removing this one radical vertex
+gives the ordinary irreflexive orthoset convention and the
+same support ortholattice.
+\end{proposition}
+
+
+\begin{proof}
+Finite configurations contained in a configuration \(x\)
+form an ideal: finite unions remain configurations.
+Their union is \(x\), because every \(e\in x\) lies
+in \(\downarrow e\subseteq x\), which is finite.
+Conversely, the union of a directed ideal is downward
+closed, and any two of its events lie together in
+one member and so do not conflict. Each finite
+subconfiguration of this union lies in a member
+by finite directedness. These operations are
+inverse order isomorphisms.
+
+Directed suprema are unions. Finite configurations
+are compact by the finite-witness argument.
+An infinite configuration is the directed union
+of its finite subconfigurations, so cannot be
+compact. Membership of \(e\) proves complete
+primality of \(\downarrow e\); decomposition
+into these principals proves there are no
+others. A pairwise compatible family of
+configurations has conflict-free union, proving
+coherence and checking the cited theorem's
+hypotheses in this setting.
+
+For configurations \(x,y\),
+\[x\perp y
+ \ \Longleftrightarrow\
+ x\cup y\in\mathcal C(E),\ x\cap y=\emptyset
+ \ \Longleftrightarrow\
+ (\forall e\in x)(\forall f\in y)\ e\perp_Ef .\]
+The forward implication uses causal closure.
+Conversely cross nonconflict gives a configuration
+union; an event in \(x\cap y\) would imply
+\(e\perp_Ee\), impossible.
+
+For \(A\subseteq E\) write \(A^{\perp_E}\) for
+its event polar and set
+\(K_A=\{x\in\mathcal C_f(E):x\subseteq A\}\).
+Event polars are downward closed, since
+\(\perp_E\) is downward hereditary.
+If \(A=A^{\perp_E\perp_E}\), every \(e\in A\)
+occurs in \(\downarrow e\in K_A\), whence
+\[K_A^\perp=K_{A^{\perp_E}}.\]
+For any configuration family \(\mathcal U\),
+the pairwise criterion gives
+\[\mathcal U^\perp=K_{(\bigcup\mathcal U)^{\perp_E}}.\]
+Thus \(A\mapsto K_A\), with inverse union,
+is a bijection between closed event polars
+and closed figure polars. It preserves
+inclusion and orthocomplement and hence
+all complete ortholattice operations.
+The same argument with all configurations
+proves the final assertion. In the convention retaining
+the empty figure, \(K_\emptyset=\{\emptyset\}\)
+is the bottom closed polar. Removing the empty figure
+from every polar is an order-and-complement isomorphism
+to the convention with bottom the empty family.
+\end{proof}
+
+\begin{proposition}[Refinement and subdivision as extra event data]
+\label{proposition-sa21-bm-refinement}
+Consider a poset \(E\) of events with finite principal causal ideals and a symmetric irreflexive conflict relation \(\#\) inherited upward along causality. A configuration is a downward-closed subset containing no conflicting pair; its incidence order is inclusion. For an orthogonality relation, \(A^\perp\) consists of the elements orthogonal to every member of \(A\); its double polars form the support lattice with inclusion and polar complement. Lieux are refinement-minimal nonempty multistrates. Under At 4, figure refinement is tested on deployed strata. At 13 is the support/maximal-refinement criterion for subdivision. The event structure determines incidence, compatibility
+and the supports defined by orthogonality of compatible figures with disjoint causes, but not refinement,
+subdivision, lieux, or primitive internal disjointness.
+Given multistrate refinement satisfying At 4, its translation is
+\[g\ll f\quad\Longleftrightarrow\quad
+ (\forall e\in g)(\exists d\in f)\ e\ll d .\]
+Under At 13, subdivision translates as
+\[g\preceq f\quad\Longleftrightarrow\quad
+ g\ll f\text{ and }g^\perp=f^\perp,\]
+equivalently maximality for configuration inclusion among
+refinements of \(f\).
+\end{proposition}
+
+
+\begin{proof}
+The first formula is At 4 through deployment.
+Equality of supports is equivalent to equality of
+annihilator families by triple-polar equality.
+At 13 gives the maximality equivalence of 156-6,
+scans 84--85, proved in Part B.1.
+
+For nonuniqueness, take two events \(p,q\) with
+equality causality and conflict \(p\#q\).
+Configurations are \(\emptyset,\{p\},\{q\}\).
+On \(M=\{p,q\}\), let incidence be equality
+and primitive internal disjointness empty.
+Use equality refinement in the first system;
+in the second also put \(p\ll q\).
+Both are partial orders containing incidence.
+The target's incidence ideal is a singleton,
+so the least carrier exists and strong
+refinement is the same relation. Mag 3 is
+vacuous, and Mag 4 is vacuous on distinct
+incident substrata. The first system has
+lieux \(p,q\); the second only \(p\).
+All open shadows are nonempty and any
+pair of them contains nondisjoint lieux,
+so Mag L2 holds. They have the same
+event structure and different refinement
+and lieu data. The program checks Mag
+1--4, divisibility and Mag L2 in both.
+\end{proof}
+
+\begin{lemma}[Carriers and restrictions in a definable cell partition]
+\label{lemma-sa21-bm-cell-calculus}
+Let \(X\) be a definable set in an o-minimal expansion of a real closed field, allowing parameters. A figure is a finite frontier-compatible partition of a closed support in \(X\) by definable generalized cells, with closures taken in \(X\). Its strata are the cell closures, ordered by inclusion. An elementary figure (multistrate) \(m\) is the ideal below one stratum; \(m^\circ\) is its open cell, \(|m|\) its closed support and \(\partial m\) the proper substrata. Incidence \(G\le F\) means a downset of strata, refinement \(G\ll F\) means cellwise containment and subdivision \(G\preceq F\) is refinement with equal support. Write \(C_B\) for the open cell of the stratum \(B\) and \(\ll^\circ\) for refinement with top stratum as least carrier. The relations \(\leq,\ll\) are partial orders with
+\(\leq\subseteq\ll\). Refinement has a unique monotone carrier
+\[c_{G,F}:\operatorname{Str}(G)\longrightarrow\operatorname{Str}(F),
+ \qquad C_B\subseteq C_{c_{G,F}(B)}.\]
+For \(m\ll n\), the least substratum of \(n\) refined by
+\(m\) is its top-cell carrier. Consequently
+\[m\ll^\circ n\quad\Longleftrightarrow\quad
+ m\ll n\text{ and }m^\circ\subseteq n^\circ.\]
+Figures are compatible exactly when, after uniting their
+elementary subfigures, all distinct multistrates have disjoint
+top cells; the join is then that union. They are disjoint
+exactly when their supports are disjoint. For \(G\ll F\),
+\(H\leq F\), induced refinement is
+\[G|H=\{B\in G:c_{G,F}(B)\in H\},
+ \qquad |G\mathord{\mid} H|=|G|\cap|H|.\]
+\end{lemma}
+
+
+\begin{proof}
+Reflexivity and transitivity follow from containment.
+If \(F\ll G\ll F\), an \(F\)-cell \(C\) lies in a
+\(G\)-cell \(D\), which lies in an \(F\)-cell \(C'\).
+Nonempty intersection forces \(C=C'\), hence \(C=D\).
+Repeating proves equality of figures. A downward-closed
+subfamily retains its cells, so incidence implies refinement.
+Carriers are unique since target cells are disjoint.
+If \(B'\subseteq B\), then
+\[C_{B'}\subseteq B'\subseteq B
+ \subseteq\overline{C_{c(B)}}^{\,X}=c(B).\]
+The target cell \(C_{c(B')}\) meets \(c(B)\); frontier
+compatibility gives \(c(B')\subseteq c(B)\). All carriers
+of an elementary figure therefore lie below its top-cell
+carrier, which must occur in any target subfigure containing
+the refinement. This proves the carrier assertions.
+
+For compatibility take the union of the proposed cells,
+identifying equal elementary figures. Each original closed
+stratum remains the union of its original downward family.
+Frontier compatibility persists. No two distinct resulting
+strata have equal support, since their disjoint top cells
+would both be dense relatively open subsets of it.
+Thus the union is a finite closed-support figure.
+Conversely any common upper figure supplies precisely
+these disjoint cells.
+Disjoint supports permit their disjoint union as a figure,
+with empty common incidence part. Conversely compatible
+figures partition their supports by cells of their join;
+a point in both lies in a common cell, and hence in a
+nonempty common elementary subfigure.
+Finally the inverse image of a downward family under
+the carrier is downward. A point of \(|G|\) is in \(|H|\)
+exactly when its carrier cell belongs to \(H\). This proves
+the restriction formulas and their transitivity.
+\end{proof}
+
+\begin{theorem}[Axioms satisfied by the definable cell model]
+\label{theorem-sa21-bm-cell-axioms}
+Let \(X\) be a definable set in an o-minimal expansion of a real closed field, allowing parameters. A figure is a finite frontier-compatible partition of a closed support in \(X\) by definable generalized cells, with closures taken in \(X\). Its strata are the cell closures, ordered by inclusion. An elementary figure (multistrate) \(m\) is the ideal below one stratum; \(m^\circ\) is its open cell, \(|m|\) its closed support and \(\partial m\) the proper substrata. Incidence \(G\le F\) means a downset of strata, refinement \(G\ll F\) means cellwise containment and subdivision \(G\preceq F\) is refinement with equal support. The labels distinguish successive versions of the source manuscripts. Each positive entry holds for every such \(X\), and each negative entry has a counterexample.
+
+\begin{itemize}
+\item
+  156-4, Cont (true). Cont 1--5, Fig 1--4, finite geometric dimension,
+  finite principal ideals, Cond 7--8.
+\item
+  156-4, C (true). C1--C3, bounded-join primality, C5, C6,
+  C7\(_0\), canonical extension, C8, C8\(_0\).
+\item
+  156-4, C (false). Global incidence C4 and C4 bis.
+\item
+  156-6 (true). At 1--8, At 9, At \(9'\), At 10--13,
+  At \(11'\), At 11 bis.
+\item
+  156-6 (true). At \(9_\Sigma\) for all finite posets.
+\item
+  156-6 (false). At \(9''\), or the empty/principal restriction
+  in \(9_\Sigma\).
+\item
+  156-6 (true). At 14, geometric At 14 bis, At 14 ter.
+\item
+  156-6 (false). Literal all-target reflection in At 14 bis.
+\item
+  156-7 (true). At C, At D, At D\(_0\), At CD, At CD2,
+  At CD2\('\), At L1--L3, CL(spac), CL(pol), At supp.
+\item
+  156-7 (false). At pol 1, At simp 1.
+\item
+  156-8 (true). Mag 1--4, strong-refinement formulation,
+  weaker primed clauses, Mog L1--L2, divisible-magasin clauses.
+\item
+  156-8 (true). Atlas At 1--5, At Fil.
+\item
+  156-9 (true). Renamed At 1--4, At spat 1--3.
+\end{itemize}
+
+Geometric At 14 bis means the mixed incidence condition
+between a new boundary stratum and a stratum outside
+that boundary. The literal all-target reading of its
+uncertain transcription is treated separately in 783.10.
+\end{theorem}
+
+
+\begin{proof}
+We verify mathematical contents, so changing labels
+between chronological systems does not hide assumptions.
+
+\emph{Multistrates.}
+The orders and carriers give Mag 1--2.
+Nonempty top cells make \(\perp^\circ\) symmetric and
+irreflexive. Containment of top cells makes it hereditary
+under strong refinement, proving Mag 3.
+Distinct strata under one top stratum have disjoint
+residual cells, proving the full all-pairs Mag 4.
+Strong refinement is transitive since both refinement
+and top-cell containment are transitive.
+These facts give the corrected strong-refinement
+formulation, its weakenings and renamed At 1--4.
+
+\emph{Figures.}
+The ideal below \(F\) is the downset lattice of its
+finite stratum poset. Bounded joins are unions,
+irreducibles are exactly elementary figures,
+every figure is their join, and these irreducibles
+are prime for bounded joins. The lemma proves
+pairwise compatibility detection. These give
+C1--C3 and At 1--3. Refinement is detected on
+elementary figures, giving At 4. If \(G\leq F\),
+\(m\leq F\), and \(m\ll G\), the top cell of \(m\)
+is a cell of \(F\) contained in a cell of \(G\).
+They are equal, so \(m\leq G\). More generally,
+if compatible multistrates \(m,n\) satisfy \(m\ll n\),
+put them in one common figure; the same cell
+comparison gives \(m\leq n\). This is At 6 of
+156-6. Least carriers give At 5, and the already
+proved transitivity of strong refinement gives
+At 7. Internal disjointness on figures
+is defined only on elementary figures; this and
+the elementary compatibility criterion give
+both clauses of atlas At 5 in 156-8, scan 21.
+
+\emph{Lieux and disjunction.}
+Every singleton exists since parameters are allowed.
+They are exactly the refinement-minimal nonempty
+multistrates: every nonsingleton one has a proper
+singleton refinement. Full and open shadows are
+\(|m|\) and \(m^\circ\), respectively.
+Every open shadow has a lieu; distinct lieux
+are disjoint. The identity
+\[m^\circ\cap n^\circ=\emptyset
+ \quad\Longleftrightarrow\quad
+ (\forall p\in m^\circ)(\forall q\in n^\circ)\ p\ne q\]
+and its whole-support analogue prove Mag L1--L2,
+the displayed divisible-magasin conditions,
+At 8--10, At L1--L3 and the lieu detection
+clauses of the Cont systems.
+Support inclusion makes disjointness hereditary
+under refinement.
+
+\emph{Compatibility and gluing.}
+For figures \(F,G\), intersect their sets of elementary
+subfigures to obtain their greatest common incidence
+subfigure \(K\). Then
+\[F\mathrel{\operatorname{compatible}} G\quad\Longleftrightarrow\quad
+ (|F|\setminus|K|)\cap(|G|\setminus|K|)=\emptyset.\]
+The forward direction uses their common partition.
+For the reverse, outside cells are disjoint by
+the formula, inside cells are identical, and
+outside cells cannot meet an inside cell.
+The union criterion applies. This proves
+CL(spac), At \(9'\), and At \(9_\Sigma\)
+with all finite common posets allowed.
+
+Suppose \(F\mathrel{\operatorname{compatible}} G\), \(F'\ll F\), \(G'\ll G\),
+and \(F'|K\mathrel{\operatorname{compatible}} G'|K\). Any intersection
+of a refining \(F'\)-cell and \(G'\)-cell
+lies in \(|F|\cap|G|=|K|\). A refining cell
+meeting \(|K|\) has its carrier in \(K\),
+so belongs to the appropriate restriction.
+All possible intersections are thus governed
+by compatible restrictions. The union
+criterion proves \(F'\mathrel{\operatorname{compatible}} G'\):
+this is At 12 and At C.
+The same restriction identity with
+empty intersection proves At D and D\(_0\).
+For absolute At CD2, suppose all refinements
+of \(F,G\) whose restrictions to \(K\) are empty
+are pairwise disjoint. Singleton points outside
+\(|K|\) are among these refinements. Hence
+\(|F|\setminus|K|\) and \(|G|\setminus|K|\)
+are disjoint, and the displayed formula
+gives \(F\mathrel{\operatorname{compatible}} G\). This proves At CD2;
+the combined At CD formulation follows
+from it and the relative criterion.
+CL(pol) and At CD2\('\) add a hypothesis
+that \(K\) be empty or elementary to a
+sufficient criterion, so follow from
+CL(spac) and At CD2. They differ from
+the biconditional At \(9''\).
+
+Refinements agreeing on overlaps glue
+by union, with precisely the prescribed
+restrictions, proving At 11 and At \(11'\).
+For subdivisions the supports cover the
+original support, proving C8.
+Any incidence cover of a finite figure
+has a finite subcover. The data on
+any further cover member agree with
+the finite gluing on its intersections
+with this subcover, which cover it.
+Thus the arbitrary-cover version holds.
+For At 11 bis, a directed family
+with an existing incidence supremum
+on one stratum is stationary there:
+the supremum has finitely many
+strata, included at one directed index.
+Finitely many original strata give
+one global stabilization index.
+The eventual figure is the required
+supremum. Starting instead with
+stratumwise stationarity gives At Fil.
+
+\emph{Supports and induction.}
+If \(F'\ll F\) and some figure is disjoint
+from \(F'\) but not \(F\), choose
+\(p\in|F|\setminus|F'|\). Its singleton
+refines \(F\), is disjoint from \(F'\),
+and is not disjoint from \(F\).
+This proves At supp, At 13 and
+Cond 7 in their exterior-lieu forms.
+It also proves that, for a refinement,
+equal annihilators are equivalent to
+equal supports, giving C5.
+The restriction formula gives C6,
+including uniqueness and commutation
+with bounded joins. A refinement
+missing a target point is strictly
+enlarged by adjoining that singleton;
+with equal supports no enlargement
+is possible. Hence subdivisions are
+exactly incidence-maximal refinements.
+Antisymmetry gives C8\(_0\).
+Extensions are proved separately.
+
+\emph{Cont and dimension.}
+The empty figure and points exist.
+Admissibility, downward subfamilies,
+compatibility detection and finite
+compatible unions were proved in
+the lemma. These verify the
+preliminary and final Cont clauses.
+Principal stratum ideals are finite.
+Each strict frontier inclusion
+lowers dimension by
+[Coste1999, Theorem 3.22].
+For \(m'\ll m\), every chain
+below \(m'\) therefore has length
+at most \(\dim|m|\leq n\), since
+\(|m'|\subseteq|m|\). This bounds
+geometric dimension uniformly over
+all refinements, as Cont 3 requires.
+Empty figures, one-stratum figures
+and dimension zero are included.
+We do not assert that an unbounded
+infinite union is a figure.
+Spatiality and negative entries
+are proved below.
+\end{proof}
+
+\begin{theorem}[All subsets as closed cell supports]
+\label{theorem-sa21-bm-cell-support}
+Let \(X\) be a definable set in an o-minimal expansion of a real closed field, allowing parameters. A figure is a finite frontier-compatible partition of a closed support in \(X\) by definable generalized cells, with closures taken in \(X\). Its strata are the cell closures, ordered by inclusion. An elementary figure (multistrate) \(m\) is the ideal below one stratum; \(m^\circ\) is its open cell, \(|m|\) its closed support and \(\partial m\) the proper substrata. Incidence \(G\le F\) means a downset of strata, refinement \(G\ll F\) means cellwise containment and subdivision \(G\preceq F\) is refinement with equal support. For an orthogonality relation, \(A^\perp\) consists of the elements orthogonal to every member of \(A\); its double polars form the support lattice with inclusion and polar complement. Primitive internal disjointness means disjoint open cells. Lieux are singleton cells; faithful means their open shadows detect this relation, and spatial means the ordered deployment of open supports determines the elementary figure. The cell atelier is faithful and spatial. Its complete
+support ortholattice for primitive internal disjointness is
+\[\Sigma_M\cong\mathcal P(X).\]
+The open support of \(m\) corresponds to \(m^\circ\),
+and its whole support to \(|m|\). This is the full
+powerset, not only the definable subsets.
+\end{theorem}
+
+
+\begin{proof}
+For arbitrary \(Q\subseteq X\), put
+\(S_Q=\{m\in M:m^\circ\subseteq Q\}\).
+For any \(\mathcal U\subseteq M\),
+\[\mathcal U^\perp
+ =S_{X\setminus\bigcup_{m\in\mathcal U}m^\circ}.\]
+Every point of \(Q\) supplies its singleton
+multistrate in \(S_Q\), so
+\[\bigcup_{m\in S_Q}m^\circ=Q,\qquad
+ S_Q^\perp=S_{X\setminus Q},\qquad
+ S_Q^{\perp\perp}=S_Q.\]
+Every closed polar has this form.
+Thus \(Q\mapsto S_Q\) is a bijection
+preserving inclusion and complement,
+hence all complete Boolean operations.
+This includes \(X=\emptyset\).
+Nondefinable \(Q\) are permitted because
+polarity allows arbitrary multistrate
+families.
+
+Distinct lieux are disjoint, and
+primitive disjointness is exactly
+disjointness of their open shadows,
+proving faithfulness.
+For spatiality, the ordered deployment
+\(\{S_{n^\circ}:n\leq m\}\)
+recovers each cell \(n^\circ\), since
+\(Q\mapsto S_Q\) is injective.
+Downward unions recover each closed
+support, hence the whole elementary
+figure \(m\). This proves
+At spat 3 of 156-9, scan 50.
+The incidence order and symmetric
+irreflexive relation give At spat 1.
+Distinct incident strata have
+disjoint cells, giving At spat 2.
+\end{proof}
+
+\begin{theorem}[Coarsest extension of a prescribed subdivision]
+\label{theorem-sa21-bm-cell-extension}
+Let \(X\) be a definable set in an o-minimal expansion of a real closed field, allowing parameters. A figure is a finite frontier-compatible partition of a closed support in \(X\) by definable generalized cells, with closures taken in \(X\). Its strata are the cell closures, ordered by inclusion. An elementary figure (multistrate) \(m\) is the ideal below one stratum; \(m^\circ\) is its open cell, \(|m|\) its closed support and \(\partial m\) the proper substrata. Incidence \(G\le F\) means a downset of strata, refinement \(G\ll F\) means cellwise containment and subdivision \(G\preceq F\) is refinement with equal support. The notation \(E|G\) selects strata of \(E\) whose old carriers belong to \(G\). If \(G\leq F\), \(G'\preceq G\), the closed-stratum family
+\[E=G'\cup(F\setminus G)\]
+is a figure with \(E\preceq F\), \(E|G=G'\).
+Every other extension \(H\preceq F\) inducing \(G'\)
+refines \(E\), so \(E\) is the unique coarsest extension.
+Its carrier is an order isomorphism outside the
+prescribed boundary and has the required mixed
+incidences. Every extension with this complement
+property is equal to \(E\).
+For elementary \(m\), a subdivision of \(\partial m\)
+extends uniquely to an elementary \(m'\preceq m\)
+with that boundary. Thus At 14, geometric
+At 14 bis and At 14 ter hold.
+\end{theorem}
+
+
+\begin{proof}
+No \(A\in F\setminus G\) lies in \(|G|\),
+since its open cell is disjoint from \(|G|\).
+Hence it lies below no stratum of \(G'\).
+The residual cell of every new stratum
+is therefore unchanged. For an old
+\(A\in F\setminus G\), the old boundary
+portion in \(G\) is \(A\cap|G|\).
+Its induced subdivision by \(G'\)
+covers exactly the same set.
+Other old boundary strata remain,
+so the residual cell of \(A\)
+also remains unchanged.
+The resulting cells are the
+cells of \(G'\) and the old
+cells outside \(G\).
+They partition \(|F|\), retain
+their stated closures and obey
+the frontier condition by this
+boundary calculation. They
+refine \(F\), proving the claims
+about \(E\).
+
+For another extension \(H\),
+an \(H\)-cell with carrier
+in \(G\) belongs to \(H|G=G'\);
+every other cell lies in an
+old unchanged cell outside
+\(G\). Thus \(H\ll E\).
+Antisymmetry proves uniqueness
+of a coarsest extension.
+On the outside strata the
+carrier of \(E\) is the
+identity. For \(B\in G'\)
+and \(A\in F\setminus G\),
+\[B\subseteq A\quad\Longleftrightarrow\quad c(B)\subseteq A.\]
+One implication uses \(B\subseteq c(B)\).
+For the other, the old carrier
+cell of \(B\) meets \(A\);
+frontier compatibility puts
+its closure in \(A\).
+These are the mixed incidences.
+If another extension has a
+bijective outside carrier,
+only one cell covers each
+old cell outside \(G\).
+Equal support forces that
+cell to be the whole old
+cell, with its old closure.
+Its inside figure is specified,
+so the extension is \(E\).
+
+For elementary \(m\), use
+\(G=\partial m\).
+The construction retains
+the one top closed stratum
+\(|m|\), hence is elementary
+with top cell
+\(|m|\setminus|\partial m|=m^\circ\).
+Any other elementary extension
+with the given boundary has
+the same support and boundary
+support, hence the same top
+cell and all the same strata.
+This proves uniqueness.
+No triangulation is needed;
+allowing general cell closures
+rather than simplices is
+what makes the construction
+possible.
+\end{proof}
+
+\begin{proposition}[Refinement components and definably connected components]
+\label{proposition-sa21-bm-cell-connected}
+Let \(X\) be a definable set in an o-minimal expansion of a real closed field, allowing parameters. A figure is a finite frontier-compatible partition of a closed support in \(X\) by definable generalized cells, with closures taken in \(X\). Its strata are the cell closures, ordered by inclusion. An elementary figure (multistrate) \(m\) is the ideal below one stratum; \(m^\circ\) is its open cell, \(|m|\) its closed support and \(\partial m\) the proper substrata. Incidence \(G\le F\) means a downset of strata, refinement \(G\ll F\) means cellwise containment and subdivision \(G\preceq F\) is refinement with equal support. The undirected refinement components of \((M,\ll)\)
+are exactly the definably connected components
+of \(X\): a multistrate is assigned the unique
+component containing its support, and two
+multistrates are in the same refinement
+component exactly when those assignments
+agree. Different refinement components
+are compatible. For an individual finite
+figure, its incidence components are
+exactly the definably connected components
+of its support.
+\end{proposition}
+
+
+\begin{proof}
+Generalized cells are definably connected,
+since open boxes are definably path
+connected. A closure of a definably
+connected set is definably connected:
+a definable clopen partition would
+restrict to the dense set, and
+density excludes an unused nonempty
+open part. Thus \(|m|\) lies in
+one component. Refinement implies
+support inclusion, so the assigned
+component is constant on refinement
+edges. Each \(p\in|m|\) also
+gives \(\{p\}\ll m\).
+
+Conversely
+[Coste1999, Theorem 3.9, p.~28]
+gives finitely many definably
+connected components, each definably
+arcwise connected. Join \(p,q\)
+in one component by a continuous
+definable \(\gamma:[0,1]\to X\);
+no injectivity is needed.
+Its image \(P\) is bounded by
+the extreme-value property
+applied to its coordinates,
+and closed by the same property
+applied to distance from a
+proposed missing closure point.
+These follow from
+[Coste1999, Theorem 3.4, pp.~26--27].
+The image is definably connected
+as a continuous image of \([0,1]\).
+
+Triangulate \(P\) compatibly
+with its endpoints. The
+resulting finite cell figure
+in \(X\) has \(p,q\) as
+vertices and connected
+incidence graph: otherwise
+an incidence component
+and its complement would
+be finite unions of closed
+strata, giving a nontrivial
+definable clopen partition.
+Incidence implies refinement,
+so this graph connects the
+points and then the original
+multistrates. Distinct
+components have disjoint
+supports, hence compatibility.
+
+For an individual figure,
+incidence components are
+definably clopen by the
+same finite-union argument.
+They are connected because
+each closed stratum is
+connected and incident
+strata intersect. Their
+connected finite incidence
+graph gives connected union,
+successively along a spanning
+tree. These are therefore
+exactly its support components.
+\end{proof}
+
+\section{Recognition of finite flag sets of filtered manifolds}
+\label{section-library-0772}
+
+\noindent
+Results library, Chapter 772. A flag records one incidence at each rank of a filtered manifold. Result 772.1 characterizes which finite systems of flag changes occur, and 772.2 turns this into a decision procedure in dimensions one through four and an undecidability result from dimension six onward. The link tests use Edwards (1980), Thompson (1994) and the three-dimensional Poincaré theorem. The suspension construction in 772.10 supplies the input for the negative reduction.
+
+\begin{theorem}[Exact recognition]
+\label{theorem-thm-flags-recognition}
+A finite cartographic set of rank \(n\) is a finite set \(F\) with involutions \(\sigma_0,\ldots,\sigma_n\) commuting at distance greater than one. For a set \(Q\) with operators \(r_0,\ldots,r_d\), form \(K_d(Q)\) from copies of the standard simplex labelled by \(Q\) by gluing the facets opposite color \(k\) via \(r_k\), preserving coordinates. Put \(F_i=F/\langle\sigma_{i+1},\ldots,\sigma_n\rangle\). For an orbit \(O\) of \(\sigma_0,\ldots,\sigma_{i-1}\) in \(F_i\), put \(B(i,O)=K_{i-1}(O)\) and let \(q_{i,O,j}:O/\langle\sigma_{j+1},\ldots,\sigma_{i-1}\rangle\to F_j\) be induced by further quotient, for \(0\le j<i\). The test \(\mathcal M_d\) requires every nonempty simplex link to have the reduced integral homology of a sphere of the link dimension (including the empty link in dimension \(-1\)), and for \(d\ge3\) requires every vertex link to be simply connected. A filtered manifold here is a closed topological manifold built in increasing dimensions by attaching closed balls, whose interiors are individual cells, by finite boundary maps covering each open target cell and respecting the induced boundary filtration recursively. Flags distinguish the sheets of the boundary attachments. Let \(n\geq1\), and let \(F\) be a nonempty finite cartographic set, with every \(\sigma_i\) fixed-point-free. It is the flag set of a filtered \(n\)-manifold if and only if all three conditions hold:
+
+\begin{enumerate}
+\item
+  For every \(1\leq i\leq n\) and lower orbit \(O\subset F_i\), the space \(B(i,O)\) is homeomorphic to \(S^{i-1}\).
+\item
+  Every map \(q_{i,O,j}\) restricts on each orbit of \(\sigma_0,\ldots,\sigma_{j-1}\) to a bijection onto its image orbit in \(F_j\).
+\item
+  The ordinary barycentric subdivision of \(K_n(F)\) satisfies \(\mathcal M_n\).
+\end{enumerate}
+
+The realization is obtained explicitly from \(X_0=F_0\) by attaching one cone on each \(B(i,O)\) at level \(i\), using the quotient maps and unchanged simplex coordinates. Its underlying space is \(K_n(F)\), and its lower flag sets are exactly \(F_i\) with their lower operators. A realization is connected if and only if the action generated by the flag changes on \(F\) is transitive.
+\end{theorem}
+
+
+\begin{proof}
+For necessity, Proposition~\ref{proposition-prop-flags-cascade} identifies the lower flag sets with \(F_i\). Each normalized \(i\)-cell has boundary \(B(i,O)\), which is an \((i-1)\)-sphere; this proves (S). The closed-sheet homeomorphisms give (R). The same proposition identifies the underlying manifold with \(K_n(F)\), so Lemmas~\ref{lemma-lem-flags-coordinate} and~\ref{lemma-lem-flags-manifold} give (M).
+
+For sufficiency, we use induction on the positive dimension \(n\). The zero-dimensional boundary case consists of finite sets of points. Form the spaces \(X_i\) and their cone attachments as in Lemma~\ref{lemma-lem-flags-coordinate}. We show inductively in \(i\) that the filtration of \(X_i\) is admissible and that its \(j\)-flags are \(F_j\) for \(j\leq i\), with the indicated lower operators. The assertion begins with \(X_0=F_0\).
+
+Consider a new cone \(CB(i,O)\). By (S) its base is a sphere, so the cone is a closed \(i\)-ball. We must verify the filtration of that base rather than merely its topology. Put \(Q=O\) and, for \(0\leq j\leq i-1\), put
+\[D_j=Q/\langle\sigma_{j+1},\ldots,\sigma_{i-1}\rangle,
+ \qquad \phi_j=q_{i,O,j}:D_j\longrightarrow F_j.\]
+Condition (R) says that \(\phi_j\) is an equivariant bijection on each orbit of the lower \(j\) operators. For \(j\geq1\) and an orbit \(U\subset D_j\) with image \(V\subset F_j\), it consequently identifies
+\[K_{j-1}(U)\cong B(j,V).\]
+For \(j\geq1\) this is a sphere by (S). Thus the lower sphere conditions for \(Q\) are inherited from those for \(F\).
+
+The residual compatibility conditions are inherited as well. Indeed, for \(j<\ell<i\), take a lower \(\ell\)-orbit \(U\subset D_\ell\) and its image \(V\subset F_\ell\). The equivariant bijection \(U\to V\) induces a bijection after quotienting by \(\sigma_{j+1},\ldots,\sigma_{\ell-1}\). The natural residual map to \(D_j\), followed by \(\phi_j\), is the natural residual map for \(V\) to \(F_j\). The latter is bijective on every lower \(j\)-orbit by (R), and \(\phi_j\) is bijective on its image orbit. Hence the residual map to \(D_j\) is itself bijective on each such orbit. This proves every instance of (R) for \(Q\), including \(j=0\).
+
+If \(i\geq2\), each of the \(i\) operators on \(Q\) is free. Otherwise the relative interior of a facet of a chamber in \(K_{i-1}(Q)\) would have only one incident chamber, since at that point only the operator of its missing color acts. Its local homology would be that of a boundary point, contradicting \(K_{i-1}(Q)\cong S^{i-1}\). These operators satisfy the distant commutations inherited from \(F\). The sphere also satisfies the manifold condition by Lemma~\ref{lemma-lem-flags-manifold}. We may therefore apply the induction hypothesis in dimension \(i-1<n\): the sphere \(B(i,O)\) has an admissible filtration with lower flag sets \(D_j\). When \(i=1\), (S) simply says \(Q\) has two points. Since it is a \(\sigma_0\)-orbit, \(\sigma_0\) interchanges them, and the same conclusion is the two-point boundary of an interval. This handles the base of the dimension induction.
+
+Now examine the attaching map \(B(i,O)\to X_{i-1}\). For \(j\geq1\), a normalized boundary \(j\)-cell indexed by \(U\subset D_j\) is the cone on \(K_{j-1}(U)\), and its target normalized cell is the cone on \(B(j,V)\). The equivariant bijection \(\phi_j|_U\) and unchanged coordinates identify these two cones homeomorphically, including their lower boundary faces. For \(j=0\) the normalized cells are single points. Thus the attaching map is a disjoint union of homeomorphisms on each open target stratum. There are only finitely many cells, so it is a covering over each such stratum. It is finite on the whole boundary because it is a coordinate-preserving map of finitely many embedded simplices. It preserves cell dimensions, so the inverse-image filtration is exactly the admissible boundary filtration just constructed.
+
+Consequently this is an admissible attachment in Definition~[def-flags-filtration]. No identifications occur in the new cone's interior, by Lemma~\ref{lemma-lem-flags-coordinate}. Its \(i\)-flags are \(O\); collecting the orbits gives \(F_i\). Lower flags and operators agree with those in the already constructed filtration. This completes the induction in \(i\) and also the sufficiency induction in \(n\).
+
+At the end, \(X_n=K_n(F)\). By (M) and Lemma~\ref{lemma-lem-flags-manifold}, this is a compact topological \(n\)-manifold. The cone construction identifies all lower changes with the given operators. The top change is \(\sigma_n\): two top chamber incidences over the same codimension-one flag are paired by \(F\to F/\langle\sigma_n\rangle\), and the pairing is free. Hence the full flag set with all its operators is \(F\).
+
+Finally, the connected components of \(K_n(F)\) are exactly the \(G_n\)-orbits. Chamber gluing never leaves an orbit. Within one orbit, a word in the generators joins the corresponding simplices by nonempty facets, so their union is connected. This proves the connectedness statement.
+\end{proof}
+
+\begin{theorem}[Decision and undecidability]
+\label{theorem-thm-flags-algorithms}
+A finite cartographic set of rank \(n\) is a finite set \(F\) with involutions \(\sigma_0,\ldots,\sigma_n\) commuting at distance greater than one. A filtered manifold here is a closed topological manifold built in increasing dimensions by attaching closed balls, whose interiors are individual cells, by finite boundary maps covering each open target cell and respecting the induced boundary filtration recursively. Flags distinguish the sheets of the boundary attachments. For each fixed \(n\) with \(1\leq n\leq4\), an algorithm decides whether a finite cartographic set belongs to the essential image of flag systems realized by admissibly filtered manifolds. For each fixed \(n\geq6\), no such algorithm exists. The positive assertion uses three-sphere recognition; the negative assertion uses Novikov's effective sphere/nontrivial-fundamental-group family in dimension \(n-1\). No decidability assertion is made in dimension five.
+\end{theorem}
+
+
+\begin{proof}
+First fix \(1\leq n\leq4\). Check the input permutations for the involution, freeness and distant-commutation conditions. Compute the finite orbit sets \(F_i\), the lower orbits \(O\), and every map \(q_{i,O,j}\). Condition (R) is then a finite bijectivity test on each lower orbit.
+
+Construct the chamber spaces and their ordinary subdivisions using the face identities in Lemma~\ref{lemma-lem-flags-coordinate}. Each sphere in (S) has dimension at most three, so Proposition~\ref{proposition-prop-flags-lowtests} decides (S). The same proposition decides (M) in dimension at most four. Accept exactly when all three conditions pass. Theorem~\ref{theorem-thm-flags-recognition} proves soundness and completeness, and every step terminates. The procedure is a decision theorem; it asserts no complexity bound or new implementation of three-sphere recognition.
+
+For the negative assertion, fix \(n\geq6\) and write \(d=n-1\). We use the following precise consequence of Novikov's theorem [Novikov1974, Section~10, pp.~169--171, Lemmas~1--2]. There is an effective family of connected closed triangulated smooth \(d\)-manifolds \(P\), indexed by an undecidable family of finite group presentations, such that a trivial encoded group gives a standard \(d\)-sphere, while a nontrivial encoded group gives \(\pi_1(P)\ne1\). In that construction the handlebody and its boundary have the encoded fundamental group; when the group is trivial the handlebody is a disk. Its boundary provides exactly the alternative just stated. Only this dimension-at-least-five result is used from the source.
+
+Given \(P\), construct its suspension \(L\) and the finite set \(F(L)\) of Lemma~\ref{lemma-lem-flags-suspension}. The construction is effective, and the resulting free involutions satisfy the required commutations. If \(P\cong S^d\), then \(|L|\cong S^n\). Its ordinary simplicial filtration is admissible: the normalized cells are simplices, their boundaries have the induced finite filtration, and each nonempty open-cell sheet is the usual face inclusion. Its full flags are \(F(L)\), so the input is realizable.
+
+If \(\pi_1(P)\ne1\), Lemma~\ref{lemma-lem-flags-suspension} says that \(K_n(F(L))\cong|L|\) is not a manifold. By the necessity part of Theorem~\ref{theorem-thm-flags-recognition}, every possible filtered-manifold realization of those same flags would have underlying space \(K_n(F(L))\). Hence no such realization exists. A decision procedure in this fixed dimension \(n\) would distinguish the two alternatives in Novikov's family, which is impossible. This proves undecidability for every \(n\geq6\).
+\end{proof}
+
+\begin{lemma}[The coordinate quotient]
+\label{lemma-lem-flags-coordinate}
+For a set \(Q\) with operators \(r_0,\ldots,r_d\), form \(K_d(Q)\) from copies of the standard simplex labelled by \(Q\) by gluing the facets opposite color \(k\) via \(r_k\), preserving coordinates. Put \(F_i=F/\langle\sigma_{i+1},\ldots,\sigma_n\rangle\). For an orbit \(O\) of \(\sigma_0,\ldots,\sigma_{i-1}\) in \(F_i\), put \(B(i,O)=K_{i-1}(O)\) and let \(q_{i,O,j}:O/\langle\sigma_{j+1},\ldots,\sigma_{i-1}\rangle\to F_j\) be induced by further quotient, for \(0\le j<i\). For any such finite set with involutions, the space \(K_d(Q)\) is a compact Hausdorff finite regular simplicial cell complex. Its faces of color set \(I\ne\emptyset\) are indexed by
+\[Q/\langle r_k:k\notin I\rangle.\]
+Each individual closed simplex embeds in the quotient, and its face-poset subdivision is an ordinary finite simplicial complex homeomorphic to \(K_d(Q)\).
+
+For cartographic data \(F\) of rank \(n\), let \(X_i\) be the part of \(K_n(F)\) on colors \(0,\ldots,i\). Then \(X_0=F_0\), and \(X_i\) is obtained from \(X_{i-1}\) by attaching the cones \(CB(i,O)\), one for each lower orbit \(O\subset F_i\), along the quotient maps with unchanged coordinates. No two points in the interior of one such cone are identified.
+\end{lemma}
+
+
+\begin{proof}
+Fix a point of a simplex, and let \(I\) be the set of its positive coordinates. The permitted elementary identifications are exactly the \(r_k\) with \(k\notin I\). Thus its possible chamber labels form the indicated orbit and its coordinates never change. This describes the equivalence relation completely. On each of finitely many pairs of closed simplex faces it is a coordinate-preserving identification of a closed set. The equivalence relation is closed, so the compact quotient is Hausdorff. Two distinct points of one simplex have different coordinates and cannot be identified. In particular each closed face embeds, and intersections of closed faces are unions of faces. This gives the asserted finite regular cell structure.
+
+A simplex in the face-poset subdivision is a strictly increasing chain of these closed faces, not a chain of color sets alone. Subdividing each embedded simplex at its barycentres is compatible with every face identification. Distinct chains give distinct simplices, and their intersections are their common subchains. Their order complex is therefore an ordinary simplicial complex with the same realization.
+
+On colors at most \(i\), all coordinates of colors \(i+1,\ldots,n\) vanish. The first identifications therefore replace \(F\) by \(F_i\). Where the color-\(i\) coordinate is positive, only \(\sigma_0,\ldots,\sigma_{i-1}\) can identify chamber labels. Decomposing \(\Delta^i\) as the cone from its color-\(i\) vertex identifies this part with the interiors of the cones \(CB(i,O)\). At their bases the color-\(i\) coordinate also vanishes, and the additional identifications are exactly the quotient \(F_i\to F_{i-1}\). On a still lower face they are the further quotient to the corresponding \(F_j\). This proves both the attachment description and the interior assertion.
+\end{proof}
+
+\begin{lemma}[Extension of a finite sheet]
+\label{lemma-lem-flags-sheet}
+Let \(S\) and \(T\) be closed topological \(j\)-balls, let \(Y\) be Hausdorff, and let \(u:S\to Y\) and \(v:T\to Y\) be continuous finite maps. Suppose a homeomorphism \(h:\operatorname{int}S\to\operatorname{int}T\) satisfies \(v h=u\) on \(\operatorname{int}S\). Then \(h\) extends uniquely to a homeomorphism \(\bar h:S\to T\) satisfying \(v\bar h=u\).
+\end{lemma}
+
+
+\begin{proof}
+For \(j=0\) there is nothing to prove. Choose ball coordinates when \(j\geq1\). At \(x\in\partial S\), choose nested relative half-ball neighborhoods \(U_m\) whose closures shrink to \(x\), so that \(U_m\cap\operatorname{int}S\) is nonempty and connected. The sets
+\[A_m=\overline{h(U_m\cap\operatorname{int}S)}\subset T\]
+are nonempty compact connected nested sets. If \(z\in\bigcap_m A_m\), continuity and \(v h=u\) give \(v(z)=u(x)\). For example, choose interior points approaching \(x\) whose images under \(h\) approach \(z\); compact metrizability of the two balls permits this choice, and continuity in the Hausdorff space \(Y\) identifies the limit. The intersection is thus a nonempty connected subset of the finite set \(v^{-1}(u(x))\). It is a singleton.
+
+Every possible boundary limit of \(h\) at \(x\) belongs to that singleton. Hence the closure of the graph of \(h\) in \(S\times T\) has exactly one point over each point of \(S\). The projection of this graph to \(S\) is a continuous bijection from a compact space to a Hausdorff space, and so is a homeomorphism. Its inverse followed by the other projection is the required continuous extension. Continuity gives \(v\bar h=u\) everywhere.
+
+Apply the same argument to \(h^{-1}\), using the finite map \(u\) in place of \(v\). The two extensions are inverse because their compositions agree with the identity on the dense interiors. Uniqueness also follows from density and the Hausdorff property.
+\end{proof}
+
+\begin{lemma}[Connectivity of normal residues]
+\label{lemma-lem-flags-residues}
+Let \(L\) be a finite pure simplicial complex whose realization is a connected topological manifold. Its facets have connected adjacency graph across codimension-one faces. The same assertion holds for every positive-dimensional simplex link. For any fixed partial flag, all full flags extending it are connected by changes at its missing ranks. These conclusions also hold for a finite closed pure pseudomanifold when it and every positive-dimensional simplex link are connected and the same link condition holds recursively.
+\end{lemma}
+
+
+\begin{proof}
+We prove the facet assertion under the last stated conditions, by induction on dimension. A connected zero-dimensional complex is one point. In dimension one, an edge path in the connected graph joins its edges by consecutive incidences. In higher dimension the facets containing a vertex form the facet set of its link, and their adjacency graph is connected by induction. The one-skeleton of a connected complex is connected. Two adjacent vertices belong to a common facet, so the corresponding connected families of facets meet. All facets are therefore in one adjacency component. Applying the same argument to links proves the link version. A zero-dimensional ridge link has its two points, corresponding to the two incident top facets; the top flag change interchanges them.
+
+For a triangulated topological manifold, local homology at the interior of each simplex gives the reduced homology of the link as that of the sphere of the expected dimension. In particular every positive-dimensional link is connected. The identity
+\[\operatorname{lk}_{\operatorname{lk}_L\tau}(\rho)=\operatorname{lk}_L(\tau\cup\rho)\]
+gives the recursive condition. Thus the last formulation applies to the manifold case as well, without requiring the links to be topological spheres.
+
+Finally fix a partial flag. Between two specified simplices, the possible completions are maximal chains in a Boolean interval. Such chains are connected by interchanging consecutive additions of vertices. The same argument applies below the first specified simplex. Above the largest specified simplex, the choices are flags in its link; the facet assertion joins its top simplices, and the Boolean-interval argument joins the flags within each one. These moves change only the missing ranks, proving the final assertion. For a regular simplicial cell complex the argument can be made after subdivision while retaining its face identities, and gives the same chamber-incidence conclusion.
+\end{proof}
+
+\begin{proposition}[The flag cascade of an admissible manifold]
+\label{proposition-prop-flags-cascade}
+A finite cartographic set of rank \(n\) is a finite set \(F\) with involutions \(\sigma_0,\ldots,\sigma_n\) commuting at distance greater than one. For a set \(Q\) with operators \(r_0,\ldots,r_d\), form \(K_d(Q)\) from copies of the standard simplex labelled by \(Q\) by gluing the facets opposite color \(k\) via \(r_k\), preserving coordinates. Put \(F_i=F/\langle\sigma_{i+1},\ldots,\sigma_n\rangle\). For an orbit \(O\) of \(\sigma_0,\ldots,\sigma_{i-1}\) in \(F_i\), put \(B(i,O)=K_{i-1}(O)\) and let \(q_{i,O,j}:O/\langle\sigma_{j+1},\ldots,\sigma_{i-1}\rangle\to F_j\) be induced by further quotient, for \(0\le j<i\). A filtered manifold here is a closed topological manifold built in increasing dimensions by attaching closed balls, whose interiors are individual cells, by finite boundary maps covering each open target cell and respecting the induced boundary filtration recursively. Flags distinguish the sheets of the boundary attachments. Let \(X\) be a filtered \(n\)-manifold, with \(n\geq1\), and let \(F\) be its full flags. Its attachments have compatible finite colored simplex decompositions, with one top chamber per full flag. Their realization is \(K_n(F)\), and the flag-changing maps are free involutions that commute at distance greater than one. Forgetting all entries above rank \(i\) induces a bijection from \(F_i\) to the incidence-sensitive \(i\)-flags of \(X\). Under this bijection, the boundary of every normalized \(i\)-cell is \(B(i,O)\), and every \(q_{i,O,j}\) is an isomorphism on each lower \(j\)-orbit onto its image orbit.
+\end{proposition}
+
+
+\begin{proof}
+We first construct compatible decompositions without assuming the asserted quotient formula. The construction is by dimension, beginning with points. Assume the normalized cells below dimension \(i\) have been decomposed, with the same decomposition on a cell each time it occurs as a boundary sheet. On the boundary of a normalized \(i\)-ball, the inverse-image filtration is admissible. Each of its open cells is a connected covering sheet over an open lower target cell. Lemma~\ref{lemma-lem-flags-sheet} identifies their normalized closed balls homeomorphically, respecting the lower filtrations. Pull back the chosen target decomposition by that homeomorphism. Its restrictions on lower faces agree with the decompositions already chosen there: both are the unique continuous extension of the same interior sheet map. This uniqueness is also what makes two successive incidence lifts agree with their composite.
+
+The result is a compatible finite decomposition of the boundary sphere. Cone it from one new vertex of color \(i\). A cone on that sphere is an \(i\)-ball, and a prescribed boundary parametrization extends to a parametrization of the normalized ball. Explicitly, choose any identification with a standard ball and extend the resulting boundary homeomorphism radially. The coned pieces are simplices with distinct colors; their faces carry the already constructed decompositions. Their images under the characteristic map glue by coordinate-preserving face identifications. Repeating this over the finite collection of cells completes the induction. In particular \(X\) is the realization of a finite regular simplicial cell complex of these colored chambers. The procedure retains separate sheets even when they have the same target cells.
+
+This complex is pure of dimension \(n\). If a simplex were maximal in a smaller dimension, a point in its relative interior would have a sufficiently small neighborhood contained in that simplex, contradicting the local homology of an \(n\)-manifold. All flags in a normalized boundary likewise extend to flags of its full dimension, since that boundary is a sphere. The chambers are consequently indexed exactly by the full incidence flags of \(X\).
+
+Every codimension-one face of this decomposition has exactly two incident chambers. For faces inside a normalized cell this follows from the sphere boundary and the recursive coning; for faces at the top attachment it follows from local homology in \(X\). More directly, if \(k\) chambers meet along a codimension-one simplex, its transverse zero-dimensional link consists of \(k\) points. The local manifold homology requires reduced \(H_0\) of rank one, so \(k=2\). Interchanging the two chambers gives the specified involution. A change at rank \(i\) is determined by the adjacent retained entries and their sheet incidences. Changes at nonadjacent ranks affect disjoint intermediate choices, and hence commute. The compatibility of incidence lifts in the first paragraph ensures the same assertion when one of the changes is the top incidence. Each change is free because the two chamber incidences are distinct. Thus the flags carry the action [eq-flags-group].
+
+We next verify that the elementary facet identifications generate all lower-face identifications. Fix a colored face and consider its incident chambers. In an ordinary subdivision its transverse link has the homology-sphere link conditions coming from the local homology of \(X\). Lemma~\ref{lemma-lem-flags-residues} makes the corresponding chamber residue connected by facet changes that retain that face. In codimension one the two chambers are joined by the corresponding involution. Thus any two chambers representing the same face are already identified by such changes, and no distinct face identity is identified. The map from \(K_n(F)\) onto the colored decomposition of \(X\) is a continuous bijection. Compactness and the Hausdorff property make it a homeomorphism.
+
+Fix now an incidence-sensitive \(i\)-flag. Its colored simplex uses the initial colors \(0,\ldots,i\). Its completions to full flags are connected by the facet changes in its normal residue, which are exactly \(\sigma_{i+1},\ldots,\sigma_n\). Every such change preserves the initial flag. Therefore the fibres of forgetting the higher entries are precisely those higher-operator orbits. This proves [eq-flags-cascade] with all its lower operators; it is not extra data chosen for the construction.
+
+The flags ending in one normalized \(i\)-cell form an orbit \(O\) of the lower operators. For \(i\geq2\) their adjacency is connected because its boundary is the connected sphere \(S^{i-1}\) and Lemma~\ref{lemma-lem-flags-residues} applies. For \(i=1\) the two endpoints are interchanged by \(\sigma_0\). The boundary decomposition is therefore exactly \(K_{i-1}(O)=B(i,O)\). A normalized boundary \(j\)-cell is a covering sheet over its target \(j\)-cell. Lemma~\ref{lemma-lem-flags-sheet} identifies their entire normalized closures, hence all their lower flags. In the quotient notation already proved, this is precisely the asserted orbitwise bijectivity of \(q_{i,O,j}\).
+\end{proof}
+
+\begin{lemma}[The manifold test, including dimension four]
+\label{lemma-lem-flags-manifold}
+The test \(\mathcal M_d\) requires every nonempty simplex link to have the reduced integral homology of a sphere of the link dimension (including the empty link in dimension \(-1\)), and for \(d\ge3\) requires every vertex link to be simply connected. For a finite pure \(d\)-dimensional ordinary simplicial complex \(L\), its realization is a topological \(d\)-manifold without boundary if and only if \(\mathcal M_d(L)\) holds.
+\end{lemma}
+
+
+\begin{proof}
+For \(d\ne4\) this is Edwards's Polyhedral--Topological Manifold Characterization Theorem [Edwards1980, Section~8, pp.~118--119]. We give the dimension-four argument, since that dimension is excluded in the printed statement.
+
+Suppose first that \(\mathcal M_4(L)\) holds. An edge link is a two-dimensional integral homology manifold with the homology of \(S^2\). To see that it is a surface, a vertex link in it is a pure graph whose vertex links each consist of two points, and whose homology is that of \(S^1\). The graph is therefore one cycle. Thus every point of the edge link has a disk neighborhood. The link is connected and its integral homology and the surface classification identify it with \(S^2\) [PutmanSurfaces, Theorem~4.12].
+
+For a vertex \(v\) of \(L\), every vertex link in \(\operatorname{lk}_L v\) is one of these edge links. Consequently \(\operatorname{lk}_L v\) is a closed triangulated three-manifold. It is connected by its homology condition and simply connected by \(\mathcal M_4\). Perelman's Poincaré theorem gives \(\operatorname{lk}_L v\cong S^3\) [MorganTian2007, Corollary~0.2(a)]. The open star of \(v\) is therefore an open four-ball. These stars cover \(|L|\), proving sufficiency.
+
+Conversely, suppose \(|L|\) is a topological four-manifold. The local homology at an interior point of a simplex, computed in its product with the cone on its link, gives the stated integral homology of every link. To prove simple connectivity of a vertex link, take nested conical neighborhoods \(U_\delta\subset U_\varepsilon\) of that vertex inside its open star. Their punctured versions are products of the link with intervals, and inclusion induces an isomorphism on fundamental groups. A manifold coordinate ball \(V\) can be placed between them:
+\[U_\delta\subset V\subset U_\varepsilon.\]
+The punctured four-ball is simply connected. The isomorphism induced by \(U_\delta\setminus\{v\}\subset U_\varepsilon\setminus\{v\}\) factors through this trivial fundamental group, so the link has trivial fundamental group. This argument uses a topological chart, not a PL chart or a locally flat stratum. It proves necessity and completes the lemma.
+\end{proof}
+
+\begin{proposition}[The known two-dart example as a filtration obstruction]
+\label{proposition-prop-flags-two-darts}
+For a set \(Q\) with operators \(r_0,\ldots,r_d\), form \(K_d(Q)\) from copies of the standard simplex labelled by \(Q\) by gluing the facets opposite color \(k\) via \(r_k\), preserving coordinates. Let \(F=\{a,b\}\) and let \(\sigma_0=\sigma_1=\sigma_2\) be the transposition of \(a,b\). Its individual generators are free and satisfy the cartographic relations. Its two-generator restrictions are the flag data of a one-vertex, one-edge circle, and its chamber space \(K_2(F)\) is a two-sphere. Nevertheless it is not the flag set of an admissibly filtered surface. The lower quotient fails both the sphere-boundary and the orbitwise-bijection conditions.
+\end{proposition}
+
+
+\begin{proof}
+All three operators are the same transposition, so they are free involutions and \(\sigma_0\) commutes with \(\sigma_2\). Two labeled intervals with both corresponding endpoints identified form \(K_1(F)\cong S^1\). They are the colored subdivision of a circle with one vertex and one loop edge. Likewise \(K_2(F)\) consists of two triangles identified along their entire boundaries, which is the double of a disk and hence \(S^2\).
+
+However, \(F_1=F/\langle\sigma_2\rangle\) is a singleton. The induced \(\sigma_0\) fixes it. In a filtered surface, the edge flags are exactly this quotient by Proposition~\ref{proposition-prop-flags-cascade}. Every normalized interval has two distinct endpoints interchanged by \(\sigma_0\), so such a singleton quotient is impossible. Equivalently the unique \(B(1,O)\) is one point, failing (S). For (R), the lower \(\sigma_0\)-orbit in the two-point domain of \(q_{2,F,1}\) maps to a singleton and is not bijective.
+
+The two-dart system and its chamber sphere occur in [Alayrangues2008, Section~2.4, p.~9, and Figure~14, p.~16]. The contradiction here concerns the normalized-ball filtration in Definition~[def-flags-filtration]; it does not contradict that broader chamber construction.
+\end{proof}
+
+\begin{proposition}[Effective tests in the required low dimensions]
+\label{proposition-prop-flags-lowtests}
+The test \(\mathcal M_d\) requires every nonempty simplex link to have the reduced integral homology of a sphere of the link dimension (including the empty link in dimension \(-1\)), and for \(d\ge3\) requires every vertex link to be simply connected. There are algorithms that, on arbitrary finite ordinary simplicial complexes, recognize \(S^d\) for \(0\leq d\leq3\), and decide \(\mathcal M_d\) for \(1\leq d\leq4\). The three-dimensional sphere step uses Thompson's algorithm only after verifying that the input is a closed three-manifold.
+\end{proposition}
+
+
+\begin{proof}
+All simplex links and dimensions are finite combinatorial data. Integral reduced homology is computable from the augmented simplicial chain complex by Smith normal form; this computes torsion as well as free ranks. Purity can be checked by listing maximal simplices. Reject an input of the wrong dimension in each of the tests below.
+
+For \(S^0\), require exactly two points. For \(S^1\), require a connected pure graph in which every vertex has degree two. For \(S^2\), first require each vertex link to be a connected cycle, so that the input is a closed surface. Then require the input to be connected and to have the integral homology of \(S^2\). The surface classification gives exactly the sphere [PutmanSurfaces, Theorem~4.12].
+
+For a three-dimensional complex, first require connectedness and check that every nonempty simplex link has the required integral sphere homology. Each vertex link is then a two-dimensional integral homology sphere whose own links satisfy the corresponding local conditions. The graph argument in Lemma~\ref{lemma-lem-flags-manifold} makes it a surface, and the preceding surface test makes it \(S^2\). Thus the original complex is a connected closed three-manifold. On this verified input invoke Thompson's algorithm [Thompson1994, Theorem~1], accepting exactly when it recognizes \(S^3\). If the original complex was \(S^3\), its connectedness and local homology pass the preliminary tests; hence the procedure is both sound and complete on arbitrary finite complexes.
+
+For \(\mathcal M_1\) and \(\mathcal M_2\) only the finite homology tests are required. In dimension three those tests already make every vertex link \(S^2\), so their simple connectivity follows. In dimension four, the homology tests make every edge link \(S^2\), as in Lemma~\ref{lemma-lem-flags-manifold}. Each vertex link is therefore a closed three-manifold before its fundamental group is considered. Apply the three-sphere test to each such link. Perelman's theorem makes this equivalent to simple connectivity for these links [MorganTian2007, Corollary~0.2(a)]. Every stage terminates and uses the classical recognition theorem within its stated input class.
+\end{proof}
+
+\begin{lemma}[Flags recover these suspensions]
+\label{lemma-lem-flags-suspension}
+For a set \(Q\) with operators \(r_0,\ldots,r_d\), form \(K_d(Q)\) from copies of the standard simplex labelled by \(Q\) by gluing the facets opposite color \(k\) via \(r_k\), preserving coordinates. Let \(P\) be a connected closed triangulated \(d\)-manifold with \(d\geq2\), and let
+\[L=P*\{a_-,a_+\}\]
+be its ordinary simplicial suspension. Let \(F(L)\) be the full flags of \(L\), with the ordinary rank-changing involutions. Then they are free involutions with distant commutation, and
+\[K_{d+1}(F(L))\cong|\operatorname{sd}L|\cong|L|.\]
+If \(\pi_1(P)\ne1\), the suspension is not a topological \((d+1)\)-manifold at either apex.
+\end{lemma}
+
+
+\begin{proof}
+The complex \(L\) is pure of dimension \(d+1\). A codimension-one face is either a top simplex of \(P\), lying in its two cones, or a cone on a codimension-one face of \(P\), lying in the cones on its two incident top simplices. In either case it has exactly two incident top simplices.
+
+A full flag is a chain \(\tau_0\mathchar\numexpr"3000+\symAMSb*"100+"28\relax \cdots\mathchar\numexpr"3000+\symAMSb*"100+"28\relax \tau_{d+1}\) with \(\dim\tau_i=i\). Below the top rank, there are exactly two intermediate faces between the two adjacent retained faces of the chain; the bottom-rank case is the two vertices of its retained edge. At the top rank use the two top simplices just described. Changing to the other choice gives a free involution. Nonadjacent changes leave each other's determining adjacent faces unchanged and therefore commute. The finite permutations can be computed directly from the face lists.
+
+There is a continuous chamber map to \(|\operatorname{sd}L|\), taking a full flag to its barycentric simplex. Its facet identifications are the prescribed involutions. To prove injectivity after the quotient, fix a partial flag. We must show that all its completions can be joined by changes at its missing ranks.
+
+Every positive-dimensional simplex link in \(P\) is connected by local manifold homology, and the same is true recursively by the link-of-link identity. The apex link in \(L\) is \(P\). For a face containing an apex, its link is the corresponding link in \(P\). For a face contained in \(P\), its link is the suspension of its link in \(P\). These descriptions show that all positive-dimensional links of \(L\) are connected, recursively, and that ridge links have two points. Also \(L\) is connected. Lemma~\ref{lemma-lem-flags-residues} therefore gives connected facet adjacency in every needed residue.
+
+Between the specified faces of the partial flag, the missing faces form Boolean intervals; their maximal chains are connected by adjacent interchanges. Above its largest specified face, the preceding link argument joins the top simplices, and the Boolean argument joins the flags inside each one. Thus all full flags above the partial flag are connected by the allowed changes. Exactly the points of a common barycentric face are consequently identified in the chamber quotient. The chamber map is a continuous bijection from a compact space to a Hausdorff space, and hence a homeomorphism. This proves the asserted identification for these suspensions without assuming it for arbitrary pseudomanifolds.
+
+At an apex, conical neighborhoods \(U_\varepsilon\) have punctured versions homeomorphic to \(P\times(0,\varepsilon)\). Inclusions between them induce isomorphisms on \(\pi_1\). If a manifold chart existed, a coordinate ball \(V\) could be placed between two such neighborhoods,
+\[U_\delta\subset V\subset U_\varepsilon.\]
+Since \(d+1\geq3\), the punctured ball is simply connected. The isomorphism on fundamental groups between the two punctured cones would factor through its trivial group, contradicting \(\pi_1(P)\ne1\). This proves the last assertion.
+\end{proof}
 
 \section{Canonical caps, plumbing and algebraic questions in Grothendieck's conformal surgery}
-\label{section-canonical-caps-plumbing-and-algebraic-qu-1}
+\label{section-library-0562}
 
 \noindent
 Results library, Chapter 562. This chapter studies canonical caps on marked conformal surfaces, the complete radius domain in 562.2, its divergent-length limit in 562.3, and the difference between plumbing germs and tangent tensors in 562.10–562.16. It also collects algebraic comparison results and counterexamples in 562.27–562.40, including simplicial tangent comparisons and henselian rigidity. The analytic inputs are Mondello's grafting theorem and Strebel's weighted-disc theorem; the supplied extracts retain citation keys and locators but not their bibliographic years. Its algebraic arguments use and extend the Stacks project chapters Simplicial Methods, Bootstrap, and More on Flatness. Chapters 808, 819, 829, and 830 develop the conformal-surgery material, while chapters 810–812 develop the henselian and local-depth questions.
@@ -827,7 +1770,7 @@ Conjugation by \(T^u\) changes the twisting cocycle by \((1-\chi)u\). Thus an is
 \end{proof}
 
 \section{Gluing Grothendieck's tubes by their intersections, part 1}
-\label{section-gluing-grothendieck-s-tubes-by-their-int-2}
+\label{section-library-0563}
 
 \noindent
 Results library, Chapter 563. The chapter develops concordance components and effective models in 563.1–563.4 and 563.16, and describes what tube collapse retains in 563.7 and 563.11–563.12. Its other main strands are categorical reconstruction of tame sets and a local classification of polynomial operations with arbitrary coefficient rings in 563.10 and 563.28. Outside inputs include Epstein (1966), Waldhausen (1968), Laudenbach (1974), Kirby and Siebenmann (1977), and Shiota (2010), as cited in the supplied proofs. The algebraic arguments use the Stacks project chapters Divisors and Commutative Algebra. Chapter 564 supplies further tube and deployment results, while this extracted chapter combines several supplementary notes.
@@ -3189,7 +4132,7 @@ follow directly from the theorem.
 \end{proof}
 
 \section{Gluing Grothendieck's tubes by their intersections, part 2}
-\label{section-gluing-grothendieck-s-tubes-by-their-int-3}
+\label{section-library-0564}
 
 \noindent
 Results library, Chapter 564. This chapter separates open-tube descent from reconstruction by closed incidence pieces, with the pointwise membership criterion in 564.3 and the exact recollement datum in 564.17. It then treats exodromy, complete Segal deployment categories, and geometric regularity, including the singular-fibre and coarse-moduli obstructions in 564.9 and 564.26. Its outside inputs are Lurie's exodromy and higher-topos results, Volpe's exit excision, and Cannon's double-suspension theorem; their publication years are not retained in these extracts. Chapter 563 gives supplementary concordance and strict-tube results, and chapter 565 develops support and figure structures. Several displayed statements refer to setup equations or finite certificates omitted by the extraction, and those omissions are recorded at the affected units.
@@ -4193,7 +5136,7 @@ Example~\ref{example-ex-pseudoarc}.
 \end{proof}
 
 \section{The first L\ensuremath{^{2}}-Betti number of aspherical manifolds and Poincaré duality groups of dimension at least three}
-\label{section-the-first-l-ensuremath-2-betti-number-of-4}
+\label{section-library-0571}
 
 \noindent
 Results library, Chapter 571. This chapter collects group-theoretic and Hilbert-chain consequences used in the study of the first $L^2$-Betti number of aspherical Poincaré complexes and duality groups. The main statements concern cohomological duality, ends and splittings, the finite-energy gradient criterion, and symmetry of $L^2$-Betti numbers. Chapter 566 supplies the parallel expanded course statements and fixes the characteristic-two coefficient convention needed for untwisted duality with arbitrary orientation character. No proofs are included in these ten source units, so the chapter does not itself reproduce the cited paper’s main argument. The source title had accidentally absorbed a provenance paragraph; the chapter title is restored to the paper title.
@@ -4277,7 +5220,7 @@ Here a \(PD(n)\) group is an integral Poincaré duality group of cohomological d
 
 
 \section{The genus of Grothendieck's relative-position surface}
-\label{section-the-genus-of-grothendieck-s-relative-pos-5}
+\label{section-library-0572}
 
 \noindent
 Results library, Chapter 572. This chapter constructs and counts the surface of relative pseudoline positions in a fixed labelled projective arrangement. Its main results are the surface and genus formula in 572.3, the marked extension-complex comparison in 572.1 and 572.9, and the complete signed-polygon image and reconstruction in 572.11 and 572.15. The extension-space arguments use Sturmfels and Ziegler (1993), and the six-line matching test uses Las Vergnas’s localization theorem as cited through Bailey (1997). The relative-position and disk-gluing perspective continues the geometric constructions of chapters 563–565, while the regular-cell arguments are compatible with chapter 570. Exact finite calculations in this run check only the two displayed six-line matching counts, the displayed polygon obstruction, and the straight dual-arrangement incidence counts; the general surface proofs are retained as supplied.
@@ -5754,7 +6697,7 @@ product contradicts the displayed equations and excludes a position.
 \end{proof}
 
 \section{Finite-energy boundaries, L2 cohomology and Poincaré duality}
-\label{section-finite-energy-boundaries-l2-cohomology-a-6}
+\label{section-library-0566}
 
 \noindent
 Results library, Chapter 566. This chapter collects background and conditional results on group ends, convergence actions, finite-energy functions, and L2 cohomology. The main unconditional calculations include the surface formula in 566.22, L2 Poincaré duality in 566.50, and first-degree invariance under the fundamental group in 566.60. The manifold vanishing statements in 566.10–566.11 retain their explicitly named dendrite and finite-CW-model inputs because those inputs are not reproduced here. The extracts invoke Bowditch's convergence-action criterion and Wall's Poincaré-complex definition, without complete bibliographic years. Chapter 571 presents a later first-L2-Betti-number treatment; none of the 63 units in this chapter supplies a proof.
@@ -6300,7 +7243,7 @@ for that presentation. Equivalently, if the finite-energy conclusion \(\mathcal 
 
 
 \section{The Hopf invariant of a Haefliger knot}
-\label{section-the-hopf-invariant-of-a-haefliger-knot-7}
+\label{section-library-0558}
 
 \noindent
 Results library, Chapter 558. Takase (2005) relates the boundary Hopf invariant of a Seifert surface to the square of its normal Euler class in 558.1. For a three-sphere in the six-sphere, 558.4 gives the integer knot invariant in terms of the signature and Hopf invariant, while 558.14 characterizes which immersed three-spheres can occur as projections up to regular homotopy. The singular Seifert surface formula of Ekholm and Sz\H{u}cs enters in 558.15. Chapter 525 uses this knot-theoretic background for clutching calculations.
@@ -6516,7 +7459,7 @@ This completes the proof.
 \end{proof}
 
 \section{A noncongruence pair in Grothendieck's triangulation programme}
-\label{section-a-noncongruence-pair-in-grothendieck-s-t-8}
+\label{section-library-0798}
 
 \noindent
 Results library, Chapter 798. This chapter constructs two edge-disjoint triangulations on 1,200 vertices, each of genus 601, with common full automorphism group of order 28,800; the combined symmetry group and link comparison are stated in 798.1. The semidirect-product construction and surface verification occupy 798.3–798.9. The modular quotient has a noncongruence kernel by 798.2 and 798.11, using Wohlfahrt’s level theorem as cited through Hsu (1996). It belongs with the finite figures and oriented maquettes of Chapters 565 and 569; no Stacks placement was supplied.
@@ -6771,7 +7714,7 @@ If \(K\) were congruence, Wohlfahrt's theorem would give \(\Gamma(12)\subseteq K
 \end{proof}
 
 \section{Grothendieck's conformal surgery: canonical caps, tangent tensors and sewing}
-\label{section-grothendieck-s-conformal-surgery-canonic-9}
+\label{section-library-0808}
 
 \noindent
 Results library, Chapter 808. This chapter assembles canonical infinite grafting, conformal-radius coordinates, cap rigidity and analytic sewing. The main radius domain and degeneration results are 808.1–808.3; rigidity is 808.18, the one-cap radius formula is 808.24, and the sewing fibers and cubic coefficient are 808.32–808.33. It uses Mondello’s grafting theorem, Jenkins–Strebel extremal theory as cited through Liu, Fırat’s gamma-function formula, and Bishop’s (1990) welding example; the extraction supplies no years for several other cited works. The algebraic-curve obstruction uses the Stacks Project chapter Varieties, Tag 0H1F. Chapters 819, 829 and 830 contain later copies and variants of the cap, radius and sewing portions. Results 808.47–808.52 treat collar cuts and the conformal response of the geodesic-boundary metric.
