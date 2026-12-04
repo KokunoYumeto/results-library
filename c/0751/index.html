@@ -1,42 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Index audit | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<title>Bounded exact diagnostics for permutations, matrices and geometric counterexamples | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
 <script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
 <body><header class="top"><a class="home" href="../../index.html">Results library</a>
 <nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebra/index.html">Algebra</a></nav>
 <main data-pagefind-body>
-<h2>Chapter 751. Index audit</h2>
+<h2>Chapter 751. Bounded exact diagnostics for permutations, matrices and geometric counterexamples</h2>
+<p class="intro">This chapter contains a single recorded computation, 120122-exact-diagnostics, with its complete Python program. Its twenty-five records mix computed assertions with recorded audit data, including exhaustive matching enumeration through six edges, small exact matrix calculations and finite counterexample checks. The finite computations support the explicitly named source claims while preserving their stated bounds; they do not supply general proofs or a fresh formal-kernel run. A symbolic interval transformation is distinguished from the external continuity argument attributed in the code to Aschenbrenner and Fischer, Lemma6.6, whose bibliographic year is not supplied. The record is retained as a computational result, with the historical execution claim separated from this cleanup’s reading of the code.</p>
 <p class="meta">Area: <a href="../../p/q-area-algebra/index.html">Algebra</a>. 1 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-27.</p>
+<p class="meta">Edited in the library cleanup by GPT-6 Astra Pro (ChatGPT Pro mode), effort not exposed, run RESLIB_CLEAN_08_ALGEBRA_20261203_01; reviewers root and review_c, 2026-12-04: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
 
-<section class="unit" id="e-sa20-120122-exact-diagnostics"><h3>751.1 Computation</h3><div class="stmt"><p><span>
-"id": "E:SA20:120122-exact-diagnostics",
-"kind": "computation",
-"claim_ids": [
-"C-SA20-2004",
-"C-SA20-2008",
-"C-SA20-2029",
-"C-SA20-2039",
-"C-SA20-2040",
-"C-SA20-2106",
-"C-SA20-2113",
-"C-SA20-2119",
-"C-SA20-2122",
-"C-SA20-2123",
-"C-SA20-2126",
-"C-SA20-2127"
-],
-"program": "parts/cotes120122/code/recompute.py",
-"output": "parts/cotes120122/outputs/recompute.json",
-"scope": "Bounded exact diagnostic computations at the explicitly recorded finite sizes; not a general theorem or a Lean kernel rerun.",
-"checks": [
-<span>
-"outcome": "Ran code/recompute.py successfully;outputs/recompute.json retains25 exact diagnostics. Finite enumeration checks11464 matchings through6edges; matrix/degree/counterexample calculations are explicitly bounded and are not general proofs or a Lean kernel rerun.",
-"record_at": "CHECK_EVENTS.tsv:586"
-</span>
-]
-</span>,</p></div><details class="proof"><summary>Proof</summary><pre class="tex">&quot;&quot;&quot;Exact, reproducible diagnostics for the SA20 120/122/152 review.
+<section class="unit" id="e-sa20-120122-exact-diagnostics"><h3>751.1 Computation (Bounded exact diagnostics and recorded audit examples)</h3><p class="cnote"><strong>Cleanup note.</strong> A concrete output-field naming defect occurs in 136_euler_parity: euler_abs stores 2g−2 for g=0,…,7, so its g=0 value is −2 and is not an absolute Euler characteristic. Preserve the supplied formula and code, and read that key as the source’s field name, not as a verified absolute-value assertion. Other hard-coded audit entries are likewise not proofs supplied by successful execution.</p><div class="stmt"><p>The recorded run of the supplied Python program produces twenty-five bounded exact diagnostic records. In particular, it enumerates all <span class="math inline">\(11\,464\)</span> perfect matchings of the labelled sets <span class="math inline">\(\{0,\ldots,2n-1\}\)</span> for <span class="math inline">\(1\le n\le6\)</span>. For a matching involution <span class="math inline">\(\alpha\)</span> and the cyclic successor <span class="math inline">\(\beta\)</span>, it compares noncrossing with the condition that <span class="math inline">\(\beta\alpha\)</span> has <span class="math inline">\(n+1\)</span> cycles, and compares the count with <span class="math inline">\(\binom{2n}{n}/(n+1)\)</span>.</p>
+<p>The other records concern explicit permutation dictionaries and finite recursion tests; cyclic-order counts and date arithmetic; polynomial zero fibres, planar rotation matrices, a symbolic interval transform and elementary compactness examples; pinned automorphism formulas at moduli <span class="math inline">\(2,3,5\)</span>; finite invariant-count arithmetic; the operator <span class="math inline">\(T=2\)</span> over <span class="math inline">\(\mathbb Q\)</span> for <span class="math inline">\(1\le m\le10\)</span> and its orders over <span class="math inline">\(\mathbb F_p\)</span> for <span class="math inline">\(p=3,5,7,11\)</span>; the stated homology and equivariant-degree examples; two-by-two inverse-transpose and Seifert-matrix conventions; the characteristic-<span class="math inline">\(p\)</span> map <span class="math inline">\(t=x^p/(1+x)\)</span> and the lack of a <span class="math inline">\(p\)</span>th root of <span class="math inline">\(1+t\)</span> in <span class="math inline">\(\mathbb F_p((t))\)</span>; and product, Euler-parity and Lefschetz-degree diagnostics at the displayed sizes. Each record has the scope and input values printed in the program below. Some entries are computed or asserted by the program; others store supplied audit formulas and dimensions. Successful execution alone does not independently establish every hard-coded assertion. These are the finite diagnostic checks recorded for claims C-SA20-2004, 2008, 2029, 2039, 2040, 2106, 2113, 2119, 2122, 2123, 2126 and 2127.</p>
+<p>The source records a successful execution of ‘parts/cotes120122/code/recompute.py‘ with output ‘parts/cotes120122/outputs/recompute.json‘, and identifies its historical check at ‘CHECK_EVENTS.tsv:586‘. This is a bounded computation record, not an all-size theorem, a proposed reading of historical notation, or a Lean-kernel rerun. The paths and event line identify that source run; the present cleanup does not claim to have executed it.</p></div><details class="proof"><summary>Proof</summary><pre class="tex">```python
+&quot;&quot;&quot;Exact, reproducible diagnostics for the SA20 120/122/152 review.
 
 Finite enumeration is explicitly a diagnostic, not an all-size proof.  Symbols
 are fresh reconstruction notation and never a proposed reading of the ink.
@@ -133,8 +112,9 @@ out[&#x27;136_euler_parity&#x27;]=[dict(g=k,euler_abs=2*k-2,half=k-1,mod2=(2*k-2
 out[&#x27;16_Lefschetz_degree&#x27;]=dict(source_degree=&#x27;k&#x27;,required_power=&#x27;n−k+j&#x27;,target=&#x27;2n−k+2j&#x27;,test=dict(n=2,k=1,ring=&#x27;Q[t]/t^3, deg(t)=2&#x27;,Tk_t=&#x27;t&#x27;,zeta_Tk_t=&#x27;t^2≠0&#x27;,degree_of_input=2))
 
 base=Path(__file__).resolve().parents[1]
-(base/&#x27;outputs&#x27;/&#x27;recompute.json&#x27;).write_text(json.dumps(out,indent=2,ensure_ascii=False,default=str)+&#x27;\n&#x27;)
-print(json.dumps(dict(diagnostics=len(out),matching_rows=table,all_assertions_passed=True),indent=2))</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-27. Stacks project: no home there.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Only the actual operation and limits stated in the recorded outcome are covered.)</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li></ul></details></section>
+(base/&#x27;outputs&#x27;/&#x27;recompute.json&#x27;).write_text(json.dumps(out,indent=2,ensure_ascii=False,default=str)+chr(10))
+print(json.dumps(dict(diagnostics=len(out),matching_rows=table,all_assertions_passed=True),indent=2))
+```</pre></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-27. Stacks project: no home there.</p><details class="checks" data-pagefind-ignore><summary>Check events (4)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: computation or formal certificate (Only the actual operation and limits stated in the recorded outcome are covered.)</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-12-04, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
 
 </main>
 <footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
