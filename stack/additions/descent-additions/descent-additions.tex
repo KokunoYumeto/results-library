@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,10 +26,13 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{descent-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 34 of them, from 11 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
-\label{section-grothendieck-s-conformal-surgery-thesis--1}
+\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
+\label{section-conformal-surgery-algebraic-reconstructi-1}
 
-\begin{proposition}[Unrestricted flat descent over an Artinian base]
+\noindent
+Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
+
+\begin{proposition}[Stacks03FN: a doubled-origin counterexample to Galois descent in schemes]
 \label{proposition-b-descent-counterexample}
 Let \(k=\mathbb Q\), \(L=\mathbb Q(i)\), and let \(X/L\) be the affine line with doubled origin: glue two copies \(U_+\) and \(U_-\) of \(\operatorname{Spec}L[t]\) by the identity on \(D(t)\). The involution that conjugates \(i\), fixes \(t\), and interchanges the two charts gives a descent datum for the finite étale cover \(\operatorname{Spec}L\to\operatorname{Spec}k\). This datum is not effective in schemes, although \(X\) is smooth and of finite type over \(L\) and the base \(k\) is Artinian. Its quotient is an algebraic space that is not a scheme.
 \end{proposition}
@@ -48,8 +51,10 @@ that agree at the generic point and differ at the closed point. Both maps factor
 The graph relation of the semilinear action is free as a relation over \(k\): the nontrivial Galois automorphism fixes no geometric point of \(\operatorname{Spec}L\). Its two projections are finite étale, so Stacks Theorem 80.10.1 supplies an algebraic-space quotient. Descent along \(\operatorname{Spec}L\to\operatorname{Spec}k\) identifies its base change with \(X\). The preceding contradiction proves that this quotient is not a scheme. Nonseparatedness of \(X\) is part of this example and is not suppressed.
 \end{proof}
 
-\begin{proposition}[An exact criterion for finite Galois descent]
+\begin{proposition}[Finite Galois descent through stable affine covers]
 \label{proposition-b-descent-criterion}
+A semilinear \(G\)-action means an action on \(X\) whose map to \(\operatorname{Spec}L\) is equivariant for the Galois action on \(L\). Effective descent in schemes means that there is a \(k\)-scheme \(Y\) and a \(G\)-equivariant isomorphism \(X\simeq Y\times_kL\) for its canonical semilinear action. An affine open is \(G\)-stable if every element of \(G\) carries it onto itself.
+
 Let \(L/k\) be a finite Galois extension and let an \(L\)-scheme \(X\) carry a semilinear action of \(G=\operatorname{Gal}(L/k)\). Its descent datum is effective in schemes if and only if \(X\) has an open covering by \(G\)-stable affine subschemes.
 \end{proposition}
 
@@ -1024,11 +1029,18 @@ The finite group \(G\subset X\times\widehat X\) is abelian. Let \(H\) be the pro
 Suppose \(N\) is odd. Then \(|G_N|\) is odd. If \(k=2\), the right side of (S35.15) is a half-integer, contradicting integrality. If \(k=4\) and \(2\mid\Delta_0\), it is an odd integer, contradicting divisibility by \(\Delta_0\). Every prime factor of the squarefree integer \(\Delta_0\) therefore divides \(N\), and the \(k=2\) case always requires even \(N\). This is (S35.5).
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--7}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-7}
 
-\begin{theorem}[C-RD7: effectivity over reduced geometrically unibranch bases]
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+
+\begin{theorem}[Effectivity of abelian-scheme local data on reduced geometrically unibranch bases]
 \label{theorem-thm-c-rd7}
+The local data assign an abelian scheme \(A(s)\) over \(\operatorname{Spec}\mathcal O_{S,s}\) to each point, with isomorphisms to \(A(t)\) after restriction to each generization \(t\) of \(s\), compatible with identity and composition. The prescribed identifications are part of the data and of the uniqueness assertion.
+
+Source-authored status: Proved.
+
 Let \(S\) be a reduced, locally noetherian, geometrically unibranch scheme.
 In particular, \(S\) may be any normal locally noetherian scheme.
 Every system \(A(s)\) of
@@ -1094,8 +1106,12 @@ Finally these constructions glue over the locally disjoint components
 of \(S\).
 \end{proof}
 
-\begin{theorem}[C-RD8: reduced bases with a finite geometrically unibranch cover]
+\begin{theorem}[Effectivity of abelian local systems under a finite geometrically unibranch cover]
 \label{theorem-thm-c-rd8}
+The local system consists of the abelian schemes \(A(s)\) over local spectra with compatible generization isomorphisms defined in unit 104; it is not merely a locally constant set. Effectivity includes all these prescribed identifications. The finite cover is the one explicitly assumed below.
+
+Source-authored status: Proved, with the covering hypothesis displayed explicitly.
+
 Let \(S\) be a reduced locally noetherian scheme which, locally on \(S\),
 admits a finite surjective morphism \(S'\to S\) with \(S'\) geometrically
 unibranch. Then every local system in C.4 is effective, uniquely up to
@@ -1158,8 +1174,12 @@ either after the schematically dominant cover or from faithfulness
 of the BT functor. This proves the theorem.
 \end{proof}
 
-\begin{theorem}[C-RD9: nilpotents introduce no new obstruction in C.4]
+\begin{theorem}[Reduction detects effectivity of a prescribed local system of abelian schemes]
 \label{theorem-thm-c-rd9}
+The system assigns \(A(s)\) over each \(\operatorname{Spec}\mathcal O_{S,s}\) with compatible identifications along all generizations, as in unit 104. Its reduction retains those identifications. For a square-zero reduction \(S_0\hookrightarrow S\), the ideal \(I\) is a coherent \(\mathcal O_{S_0}\)-module, and the displayed deformation torsor classifies actual liftings with a chosen reduction identification.
+
+Source-authored status: Proved; independently audited with the original source.
+
 Let \(S\) be locally noetherian, and fix a local system of abelian
 schemes in the sense of C.4. This specified system is effective if
 and only if its reduction on \(S_{\mathrm{red}}\) is effective.
@@ -1233,8 +1253,12 @@ is at a finite nilpotent stage and is an actual scheme; no assertion
 that an arbitrary infinite formal deformation algebraizes is used.
 \end{proof}
 
-\begin{theorem}[C-RD10: infinitely many nodes obstruct the local-system lemma]
+\begin{theorem}[A noneffective local system of elliptic curves on a countable nodal base]
 \label{theorem-thm-c-rd10}
+The local system consists of elliptic schemes on the local spectra, with the displayed generic identifications and their generization compatibilities. An ordinary split node here means the one-dimensional local domain with tangent cone having the two distinct rational branches explicitly calculated below; no completion or normalization is substituted for that ring.
+
+Source-authored status: Proved; independently audited.
+
 There is a countable, one-dimensional, noetherian integral
 \(\mathbf Q\)-algebra \(R\), all of whose closed local rings are ordinary
 split nodes, and a generization-compatible family of elliptic schemes

@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,11 +26,16 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{chow-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 143 of them, from 18 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
-\label{section-grothendieck-s-conformal-surgery-thesis--1}
+\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
+\label{section-conformal-surgery-algebraic-reconstructi-1}
 
-\begin{lemma}[Invariance of numerical triviality under field extension]
+\noindent
+Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
+
+\begin{lemma}[Numerical triviality is invariant under field extension]
 \label{lemma-b-num-basechange}
+Here \(\mathrm{CH}^r(X)_{\mathbb Q}\) is the group of codimension-\(r\) cycles modulo rational equivalence with rational coefficients. Numerical triviality means vanishing of the intersection degree with every complementary cycle over the stated base field. The map \(\operatorname{cl}_\ell\) is the geometric étale cycle class, with the indicated Tate twist; homological triviality means that this class is zero.
+
 Let \(X\) be smooth projective over a field \(k\), let \(K/k\) be an extension, and let \(z\in\mathrm{CH}^r(X)_{\mathbb Q}\). Then \(z\) is numerically trivial over \(k\) if and only if its flat pullback \(z_K\) is numerically trivial over \(K\).
 \end{lemma}
 
@@ -50,8 +55,10 @@ The last equality holds because the first nonzero Chern-character term of \(\mat
 Thus the generic intersection degree, and hence \(\deg_K(z_K\cdot W)\), is zero. Rational linearity concludes the proof.
 \end{proof}
 
-\begin{theorem}[Numerical triviality need not imply $\tau$-triviality]
+\begin{theorem}[A numerically trivial one-cycle with no algebraically trivial nonzero multiple]
 \label{theorem-b-tau}
+An integral one-cycle means a cycle with integer coefficients, not necessarily one irreducible curve. The relation \(\tau\)-trivial means that some nonzero integer multiple is algebraically equivalent to zero. Homological triviality here uses rational Betti cohomology of the complex threefold.
+
 The original image of cote~66, scan~4, reads \(\tau\)-equivalence; this is the standard relation defined in Kleiman [BKleiman1968, \S1.1, p.~362]: a nonzero integer multiple is algebraically equivalent to zero. There is a smooth projective connected complex threefold \(X\) and an integral one-cycle \(z\) which is homologically, hence numerically, trivial, but for which \(mz\) is not algebraically trivial for any integer \(m\ne0\).
 \end{theorem}
 
@@ -64,8 +71,10 @@ Set \(z=[\ell_1]-[\ell_2]\). The weak Lefschetz theorem gives \(H^2(X,\mathbb Q)
 The historical margin attributes the negative answer to Griffiths; Ceresa--Collino's introduction and \S{}I explicitly identify Griffiths's inversion theorem and \S{}14 of his 1969 paper as the earlier proof, and provide the sharper line-independence statement used here. We cite the primary proof actually opened. The original scan has been checked, resolving the transcription's \(\tau/t\) uncertainty in favour of \(\tau\). The same construction also refutes the stronger assertion with algebraic equivalence itself.
 \end{proof}
 
-\begin{lemma}[The trace-form consequence of Mumford's argument]
+\begin{lemma}[Mumford trace forms for pointwise rationally equivalent zero-cycle families]
 \label{lemma-b-trace}
+The space \(\operatorname{Sym}^nS\) parametrizes effective degree-\(n\) zero-cycles. For a morphism \(F:T\to\operatorname{Sym}^nS\), the induced trace form \(\omega_F\) is Mumford's regular two-form: after a local ordered lift to \(S^n\), it is the sum of the pullbacks of \(\omega\) by the \(n\) coordinate maps, descending and extending to \(T\). Rational equivalence is equivalence in the Chow group of zero-cycles, not equality of the effective cycles.
+
 Let \(S\) be a smooth projective complex surface and \(\omega\in H^0(S,\Omega_S^2)\). If \(T\) is a smooth irreducible complex variety and \(F,G:T\to\operatorname{Sym}^n S\) are morphisms whose effective zero-cycles \(F(t),G(t)\) are rationally equivalent for every \(t\in T(\mathbb C)\), then their induced trace forms satisfy \(\omega_F=\omega_G\in H^0(T,\Omega_T^2)\).
 \end{lemma}
 
@@ -78,8 +87,10 @@ with \(H(t,0)=F(p(t))+C(t)\) and \(H(t,\infty)=G(p(t))+C(t)\). If resolution or 
 Every regular two-form on \(T'\times\mathbb P^1\) is pulled back from \(T'\), since \(H^0(\mathbb P^1,\mathcal O)=\mathbb C\) and \(H^0(\mathbb P^1,\Omega^1)=0\). Therefore the restrictions of \(\omega_H\) at \(0\) and \(\infty\) coincide. Functoriality and additivity give \(p^*\omega_F+\omega_C=p^*\omega_G+\omega_C\). Pullback of rational differential forms by a dominant morphism of characteristic-zero varieties is injective, so \(\omega_F=\omega_G\) on a dense open subset, and hence everywhere. This is precisely the comparison form of Mumford's proof; no constancy of either family is being assumed.
 \end{proof}
 
-\begin{theorem}[With a complete counterexample to both questions in 25]
+\begin{theorem}[An explicit nontorsion Albanese-kernel cycle and a nonzero square]
 \label{theorem-b-square}
+All Chow groups here use integral coefficients unless explicitly tensored with \(\mathbb Q\). The Albanese kernel of a smooth projective surface is the kernel of the Albanese map from its degree-zero Chow group to its Albanese variety. On \(E\times E\) this map sums each coordinate with the cycle's integer multiplicities, using \((O,O)\) as origin.
+
 Let \(E/\mathbb C\) be the elliptic curve \(y^2=x^3-x\), with origin \(O\) at infinity, and put \(S=E\times E\). Choose \(u,v\in\mathbb C\) algebraically independent over \(\overline{\mathbb Q}\), choose roots \(a^2=u^3-u\) and \(b^2=v^3-v\), and set \(P=(u,a)\), \(Q=(v,b)\). Then
 \[z=[(P,Q)]-[(P,O)]-[(O,Q)]+[(O,O)]\in\mathrm{CH}_0(S)\]
 has infinite order and lies in the Albanese kernel. The divisor
@@ -101,8 +112,10 @@ Suppose \(mz=0\) for some integer \(m>0\). Mumford's Lemma~3 gives a countable u
 The Albanese of \(S\) is \(E\times E\), with the degree-zero cycle map obtained by summing the points with multiplicities, as in Bloch [BBloch2010, Lecture~1, Proposition (1.1)]. The four terms of \(z\) sum to \((P,Q)-(P,O)-(O,Q)+(O,O)=0\), so \(z\) lies in its kernel. Each degree-zero divisor \([P]-[O]\) and \([Q]-[O]\) belongs to \(\operatorname{Pic}^0(E)\), hence is algebraically trivial. Pullback and addition preserve algebraic equivalence, so \(D\) is algebraically trivial. In the Chow ring of \(S\), the squares of the two pullback summands vanish because \(\mathrm{CH}^2(E)=0\), while their product is exactly \(z\). Bilinearity gives \(D^2=2z\), which is nonzero because \(z\) has infinite order. This verifies both requested failures with integral cycles as well as with rational coefficients.
 \end{proof}
 
-\begin{proposition}[The correct product statement on $E\times E$]
+\begin{proposition}[Exterior products generate the Albanese kernel of an elliptic square]
 \label{proposition-b-alb-kernel}
+Here \(O\) is the origin of \(E\), \(\mathrm{CH}_0(E)^0\) is the degree-zero part of the integral Chow group of zero-cycles, and \(T(E\times E)=\ker(\mathrm{CH}_0(E\times E)^0\to\operatorname{Alb}(E\times E)(\mathbb C))\). The exterior product is the usual product of zero-cycles on the two factors, descended to rational-equivalence classes.
+
 For any complex elliptic curve \(E\), the Albanese kernel \(T(E\times E)\) is generated, as an abelian group, by the exterior products
 \[([P]-[O])\times([Q]-[O])
 \quad (P,Q\in E(\mathbb C)).\]
@@ -118,8 +131,10 @@ For every point \((P,Q)\), subtracting the two coordinate-axis points and adding
 where \(i_1(P)=(P,O)\) and \(i_2(Q)=(O,Q)\); the omitted origin coefficient is zero because \(\sum n_i=0\). If \(w\) is Albanese-trivial, both degree-zero divisors in parentheses have zero class in the Jacobian \(E\), hence are principal by Abel's theorem. Their pushforwards are rationally trivial, proving generation. Every generator has zero Albanese image, so equality holds. Finally, intersecting or externally multiplying a family which connects an algebraically trivial cycle to zero with any fixed cycle gives a family connecting the product to zero. Algebraic equivalence therefore has the asserted ideal property, and cycle-class and degree compatibility give the remaining implications.
 \end{proof}
 
-\begin{proposition}[Rational pullback from a regular target to an arbitrary source]
+\begin{proposition}[Rational operational pullback from a regular target]
 \label{proposition-b-regular-pullback}
+The rational Chow ring of \(Y\) carries its regular-scheme intersection product. An operational class in \(A^p(Y)_{\mathbb Q}\) is a compatible family of degree-\(p\) operations on rational Chow groups of schemes over \(Y\), with the three compatibilities stated below. For a finite-type morphism \(f:X\to Y\), the induced dimension function is \(\delta_X(x)=\delta_Y(f(x))+\operatorname{trdeg}_{\kappa(f(x))}\kappa(x)\). The fundamental class \([X]\) and the indices \(\mathrm{CH}_j\) are interpreted with respect to this dimension function.
+
 Let \(Y\) be a separated regular noetherian scheme of finite Krull dimension. Give it the dimension function \(\delta_Y(y)=-\operatorname{codim}_Y(y)\), component by component, and give finite-type \(Y\)-schemes the induced dimension function. There is a canonical graded ring injection
 \[\mathrm{CH}^*(Y)_{\mathbb Q}\longrightarrow A^*(Y)_{\mathbb Q},
  \qquad \alpha\longmapsto\widetilde\alpha,\]
@@ -147,8 +162,13 @@ and over \(\mathbb Q\) the operational class has only degree \(p\). Its evaluati
 For an arbitrary \(f:X\to Y\), pull back the vector bundles representing \(v\). The resulting operational class is \(\operatorname{ch}(f^*v)\), so it is canonical and has the stated degree. Operational Chow classes are defined as families of homomorphisms on Chow groups of schemes over their base, compatible with the three listed operations; these compatibilities and their pullback follow directly from that definition and from the Chern-class construction. Since pullback of vector bundles is associative, further pullback of this class is associative as well. No inverse Chern-character map on the potentially singular scheme \(X\) is used. All inverses and the division by \(2^j-2^p\) occur over \(\mathbb Q\); the proof makes no integral conclusion.
 \end{proof}
 
-\begin{lemma}[For both questions, with an explicit replacement]
+\begin{lemma}[Nonzero products of algebraically trivial cycles and the Albanese-kernel replacement]
 \label{lemma-b-subject25}
+One explicit example is \(S=E\times E\), where \(E/\mathbb C\) is the smooth projective completion of \(y^2=x^3-x\) with origin \(O\). Choose \(u,v\) algebraically independent over \(\overline{\mathbb Q}\), choose \(a^2=u^3-u\) and \(b^2=v^3-v\), and put \(P=(u,a)\) and \(Q=(v,b)\). The relevant integral classes are
+\[z=[(P,Q)]-[(P,O)]-[(O,Q)]+[(O,O)],\qquad
+ D=\operatorname{pr}_1^*([P]-[O])+\operatorname{pr}_2^*([Q]-[O]).\]
+Here the Albanese kernel is the kernel on the degree-zero Chow group, and an exterior product of degree-zero divisors on \(E_1\times E_2\) means \(([P]-[O_1])\times([Q]-[O_2])\).
+
 The product of two algebraically trivial cycles need not be rationally trivial, and an Albanese-trivial zero-cycle on a surface need not be rationally trivial. Both failures occur for the single explicit surface and cycles in Theorem~\ref{theorem-b-square}; the zero-cycle has infinite order. On a product of elliptic curves, the Albanese kernel is generated by the exterior products of degree-zero divisors.
 \end{lemma}
 
@@ -3698,11 +3718,20 @@ claims. Finally S-22 gives \(4u^2/|G|\in\{2,4\}\),
 which is exactly (S36.4).
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians, part 1}
-\label{section-hodge-conjecture-weil-classes-mumford-s--10}
+\section{Effective bounds and exact complexities of Weil classes}
+\label{section-effective-bounds-and-exact-complexities--10}
 
-\begin{theorem}[W04]
+\noindent
+Results library, Chapter 201. This chapter gives explicit algebraic-cycle bounds and exact degree complexities for Weil classes on abelian fourfolds and sixfolds. The graph-cycle constructions and period estimates in 201.26–35 lead to sharp complexity values, while the Hilbert-scheme searches and arithmetic specialization in 201.18–24 and 201.33–38 give finite procedures and eventual local constancy under the stated effective-input assumptions. The sixfold construction in 201.39 and the bound in 201.53 continue the cycle constructions of chapters 199–200 and supply an explicit polarization and isogeny for transporting fourfold classes, and the chapter records the resulting denominator and degree costs. The CM Hodge-conjecture and Dirichlet-GRH premises whose exact scopes are covered by van Hoften–Sempliner (2026, Theorem I) and Alpöge (2026) are removed with individual citations; broader realization and arithmetic-input premises remain stated. The relevant Stacks Project inputs are in Chow Homology, Varieties, Crystalline Cohomology, and Weil Cohomology Theories, including graph-correspondence pullback and pushforward in tag 0FG5; no matching tag for an entire quantitative bound is established by this review. Missing initial coordinate normalizations, arithmetic presentations, and supplied-program certificates are recorded at the affected units.
+
+\begin{theorem}[Exact cycle complexity of the graph Weil projection]
 \label{theorem-w04}
+Let \(\omega\) be a primitive cube root of unity, so \(\omega^2+\omega+1=0\), \(K=\mathbb Q(\omega)\) and \(\mathcal O_K=\mathbb Z[\omega]\). Complex conjugation sends \(\omega\) to \(\omega^2\), the field norm is \(\operatorname{Nm}(a+b\omega)=a^2-ab+b^2\), and the field trace is \(\operatorname{Tr}(x)=x+\bar x\). In the complex product setting, \(E=\mathbb C/\mathbb Z[\omega]\), \(B=E^2\), \(A=B\times B=E^4\), and \(\theta\) is the product principal polarization. The Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). For \(a\in\mathcal O_K\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\) on \(B\).
+
+Put \(R=\eta(\omega)^*\) and \(S=\eta(\sqrt{-3})^*\) on \(H^4(A,\mathbb Q)\), where \(\sqrt{-3}=\omega-\omega^2\). The Weil projector is \(e_W=(9+S)(2-R-R^2)/54\).
+
+For a rational degree-four class \(t\), its cycle complexity is \(c_{\mathbb C,\theta}(t)=\min\max\{N,\deg_\theta Z^+,\deg_\theta Z^-\}\), over positive integers \(N\) and effective integral surface cycles \(Z^+,Z^-\) with \(Nt=[Z^+]-[Z^-]\). Here \(\deg_\theta Z=\int_A[Z]\theta^2\), with no factorial division. The normalized class in the statement is \(w=e_W[\Gamma_1]\).
+
 Let \(E=\mathbb C/\mathbb Z[\omega]\), let \(A=E^4\), let \(\theta\) be the product principal polarization, and use the Weil action \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). For the normalization \(w=e_W[\Gamma_1]\) of P06 one has
 \[\boxed{c_{\mathbb C,\theta}(w)=24.}\]
 The lower bound is a computer-assisted finite proof: W01--W03 reduce every possible certificate of cost below twenty-four to the abelian-surface catalog specified below, and the accompanying self-contained exact-integer program exhausts that catalog. The upper bound is the explicit six-surface identity below and is independent of the negative search.
@@ -3793,8 +3822,12 @@ Finally put \(Z_{a,b}=\{(x,y,ax,by):(x,y)\in E^2\}\). The following integral coh
 Each of these six surfaces has degree eight. Its positive and negative numerators therefore have degree twenty-four, and its multiplier is three. The certificate verifies this identity in all seventy integral coefficients before performing the negative search. Thus \(c_{\mathbb C,\theta}(w)\leq24\), completing the proof.
 \end{proof}
 
-\begin{proposition}[R10: bounded detection gives an integral Weil basis]
+\begin{proposition}[Bounded detection gives integral classes spanning the Weil plane]
 \label{proposition-r10}
+Let \(\omega\) be a primitive cube root of unity, so \(\omega^2+\omega+1=0\), \(K=\mathbb Q(\omega)\) and \(\mathcal O_K=\mathbb Z[\omega]\). Complex conjugation sends \(\omega\) to \(\omega^2\), the field norm is \(\operatorname{Nm}(a+b\omega)=a^2-ab+b^2\), and the field trace is \(\operatorname{Tr}(x)=x+\bar x\). Work with a principally polarized complex Eisenstein Weil abelian fourfold \((A,\theta,\eta)\): the \(\mathcal O_K\)-action is compatible with the polarization, with conjugation as Rosati involution, and has signature \((2,2)\) on \(H^{1,0}(A)\). Its rational Weil plane is \(W=\bigwedge_K^4H^1(A,\mathbb Q)\subset H^4(A,\mathbb Q)(2)\).
+
+Put \(R=\eta(\omega)^*\) and \(S=\eta(\sqrt{-3})^*\) on \(H^4(A,\mathbb Q)\), where \(\sqrt{-3}=\omega-\omega^2\). The Weil projector is \(e_W=(9+S)(2-R-R^2)/54\). The pairing \((u,v)=\int_Auv\) is the intersection pairing on the Weil plane, and \(\deg_\theta Z=\int_A[Z]\theta^2\). An integral basis over \(\mathbb Q\) means a \(\mathbb Q\)-basis whose vectors are integral cohomology classes. A signed effective representative is a difference of two effective integral surface cycles.
+
 Suppose an effective surface \(Z\) has \(\deg_\theta Z\leq D_0\) and
 \(e_W[Z]\ne0\). Then \(u=54e_W[Z]\) and \(Ru\), where \(R=\eta(\omega)^*\),
 are an integral basis over \(\mathbb Q\) of \(W\), each with a signed effective
@@ -3843,8 +3876,10 @@ and symmetry give \((u,R^2u)=e\), so \(d+2e=0\). Since \(u,Ru\) are integral,
 \(3d^2/4\), proving independence and the asserted matrix.
 \end{proof}
 
-\begin{proposition}[R20]
+\begin{proposition}[A dense bounded detector in the principal Eisenstein Weil sixfold component]
 \label{proposition-prop-r20}
+Let \(\omega\) be a primitive cube root of unity, so \(\omega^2+\omega+1=0\), \(K=\mathbb Q(\omega)\) and \(\mathcal O_K=\mathbb Z[\omega]\). Complex conjugation sends \(\omega\) to \(\omega^2\), the field norm is \(\operatorname{Nm}(a+b\omega)=a^2-ab+b^2\), and the field trace is \(\operatorname{Tr}(x)=x+\bar x\). The component parametrizes principally polarized abelian sixfolds \((Q,\theta)\) with a compatible \(\mathcal O_K\)-action of signature \((3,3)\); their rational Weil plane is \(\bigwedge_K^6H^1(Q,\mathbb Q)\subset H^6(Q,\mathbb Q)(3)\). The degree of a three-dimensional cycle is \(\int_Q[Z]\theta^3\). The explicit constant in the source proof is \(D_6=110224800\cdot14171760/27\).
+
 In a Zariski dense subset of the principally polarized Eisenstein Weil sixfold component of signature \((3,3)\), there is an effective three-dimensional cycle \(Z\) of polarization degree at most \(D_6\) whose projection to the Weil plane is nonzero.
 \end{proposition}
 
@@ -3887,7 +3922,7 @@ All nine pairwise sums are distinct. The factors are one-dimensional, and the pr
 The isotropic quotient is a finite isogeny correspondence, so it preserves dimension and gives a dense image in a principal component. A unimodular Eisenstein Hermitian lattice of signature \((3,3)\) is \(U^{\oplus3}\): apply Meyer's theorem to obtain a primitive isotropic vector, use unimodularity to find a partner of pairing one, and use \(\operatorname{Tr}(\mathcal O_K)=\mathbb Z\) to make that partner isotropic. This splits a hyperbolic plane integrally. Repeat in signature \((2,2)\). The final binary lattice has determinant \(-1\), is rationally isotropic, and splits by the same primitive-vector argument. This is the dimension-six version of the component check in R12; Meyer's theorem is [PetersSterk, Corollary 3.3.4]. Hence the principal component is the one asserted in the proposition.
 \end{proof}
 
-\begin{proposition}[R13b: closed threshold loci in a complex family]
+\begin{proposition}[Closed loci for bounded cycle complexity]
 \label{proposition-r13b}
 Let \(f:X\to S\) be smooth and projective, with relatively ample \(L\), over
 a complex scheme of finite type. Fix a flat rational degree-\(2r\) Betti
@@ -3896,6 +3931,7 @@ section \(t\). For \(C\in\mathbb Z_{\geq1}\), the set
 is the set of complex points of a Zariski-closed subset of \(S\).
 If a single degree bound \(D\) for the two integral numerators holds on a
 Zariski-dense subset, then a uniform complexity bound holds everywhere.
+For a rational cohomology class \(t\) of codimension \(r\) on a polarized variety \((X,H)\), \(c_H(t)\) is the minimum of \(\max(N,\deg_HZ^+,\deg_HZ^-)\) over positive integers \(N\) and effective integral codimension-\(r\) cycles with \([Z^+]-[Z^-]=Nt\) in the indicated realization; it is infinite if no such representation exists. Here \(\deg_HZ=\int_X[Z]H^{\dim X-r}\). Flatness of \(t\) means that it is a section of the Betti cohomology local system of the smooth projective family.
 \end{proposition}
 
 
@@ -3918,7 +3954,7 @@ the resulting proper class loci has closed image. A dense subset of
 that image forces the image to be all of \(S\).
 \end{proof}
 
-\begin{proposition}[P07: an explicit six-surface certificate]
+\begin{proposition}[A six-surface Weil-class certificate]
 \label{proposition-prop-p07}
 \emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
 
@@ -3929,6 +3965,8 @@ One has
  -[Z_{-\omega,-\omega}]-[Z_{-\omega^2,-1}]-[Z_{-\omega^2,-\omega^2}].
 \end{align*}
 Consequently \(c_\theta(w)\leq24\). More generally, for integers \(a,b,m\) with \(m>0\), the class \((aw+bRw)/m\) has a representative with multiplier \(3m\) and each numerator degree at most \(24(|a|+|b|)\). These certificates specialize with the same bounds at every good place.
+The fixed product is \(E=\mathbb C/\mathbb Z[\omega]\), \(A=E^4=B\times B\) with \(B=E^2\), product principal polarization \(\theta\), and \(\eta(a)=\operatorname{diag}(a,a,\bar a,\bar a)\). The graph \(\Gamma_h\) of \(h:B\to B\) is taken in this ordered product. Good fibres refer to good reduction of the marked action and polarization, with a prime-to-characteristic cohomology realization.
+For a rational cohomology class \(t\) of codimension \(r\) on a polarized variety \((X,H)\), \(c_H(t)\) is the minimum of \(\max(N,\deg_HZ^+,\deg_HZ^-)\) over positive integers \(N\) and effective integral codimension-\(r\) cycles with \([Z^+]-[Z^-]=Nt\) in the indicated realization; it is infinite if no such representation exists. Here \(\deg_HZ=\int_X[Z]H^{\dim X-r}\). Here \(w=e_W[\Gamma_1]\), with \(R=\eta(\omega)^*\), \(S=\eta(\sqrt{-3})^*\) and \(e_W=(9+S)(2-R-R^2)/54\). Put \(\theta_i=\operatorname{pr}_i^*[0_E]\). For the Eisenstein units used here, define \(D_{ij}(a)=[x_j=ax_i]-\theta_i-\theta_j\), with the divisor pulled back to \(E^4\); set \(P=D_{13}(1)\), \(Q=D_{13}(\omega)\), \(U=D_{24}(1)\) and \(V=D_{24}(\omega)\). The surface \(Z_{a,b}\) is the diagonal graph \(\{(x,y,ax,by):x,y\in E\}\). These conventions give the source identities \(RP=-P-Q\), \(RQ=P\), \(RU=-U-V\) and \(RV=U\).
 \end{proposition}
 
 
@@ -3940,7 +3978,7 @@ The projector kills the non-cross even terms and the odd terms in \([\Gamma_1]\)
 for the six indicated surfaces and use \(D(\omega^2)=-D(1)-D(\omega)\) and \(D(-a)=-D(a)\). Constant and linear terms cancel; the remaining expression is \(PU-PV-QU-2QV\). Each side contains three degree-eight surfaces. Pullback by the polarization-preserving automorphism defining \(R\) preserves this bound; taking signed integral linear combinations proves the general assertion. All identities arise from divisor classes and endomorphisms defined over a number field, and hence commute with good specialization.
 \end{proof}
 
-\begin{theorem}[R31]
+\begin{theorem}[A finite local criterion for algebraicity]
 \label{theorem-thm-r31}
 Fix the arithmetic polarized model and flat class of B04, and fix a
 numerator degree bound \(D\). Let \(b\) be a positive integer divisible by
@@ -3956,9 +3994,9 @@ Then the generic class is algebraic. More precisely, some one of these
 representatives lifts with its own multiplier \(N_p\) unchanged and with
 both degrees at most \(D\).
 
-Under Dirichlet GRH it is sufficient to provide these local certificates
+It is sufficient to provide these local certificates
 for every good rational prime \(p\equiv a\pmod3\) up to \(X(b)\), for either
-fixed choice \(a\in\{1,2\}\).
+fixed choice \(a\in\{1,2\}\). Here the arithmetic model is a smooth projective family \(\mathcal X\to U\) over a good open subset of the ring of integers of a number field, with extending polarization and a specified compatible flat rational class \(t\) in codimension \(r\). The integer \(b_D\) has the property established by the arithmetic bounded-cycle result: away from it, each local pair of numerator degrees at most \(D\) representing any positive multiple of \(t\) lifts with that multiple and those bounds unchanged. The explicit prime bound is \(X(b)=\max\{\exp(14),4\log b+4\}\), with natural logarithm.
 \end{theorem}
 
 
@@ -3973,14 +4011,10 @@ class, at most \(X(b)\), not dividing \(b\). It is good by the definition
 of \(b\), and its assumed certificate again satisfies B04.
 \end{proof}
 
-\begin{theorem}[R40: an exact local minimum from finite intersection data]
+\begin{theorem}[Computing a local cycle minimum from intersection numbers]
 \label{theorem-thm-r40}
-Under the stated input convention and the cited Tate input, there is a
-terminating algorithm that returns \(c_H(t)\) and a representative
-attaining it in one fixed prime-to-characteristic realization. Under
-the supplied identification of numerical and homological equivalence
-in each realization under consideration, the same algorithm returns
-the simultaneous-realization minimum.
+Let \(X/\mathbb F_q\) be an explicitly presented abelian fourfold with polarization \(H\), and fix an actual rational cycle input \(t=([Z_0^+]-[Z_0^-])/n_0\), where \(n_0>0\) and \(Z_0^\pm\) are effective integral surfaces. Supply a valid positive integer bound \(C\geq c_H(t)\) and the bounded Hilbert parameterization of effective surfaces of \(H\)-degree at most \(C\). Under this stated input convention, there is a terminating algorithm returning \(c_H(t)\) and a representative attaining it in one fixed prime-to-characteristic \(\ell\)-adic realization. The same algorithm returns the simultaneous minimum for the prime-to-characteristic \(\ell\)-adic realizations. For any additional realization under consideration, the source requirement identifying numerical and homological equivalence in that realization is retained for the simultaneous conclusion.
+For a rational cohomology class \(t\) of codimension \(r\) on a polarized variety \((X,H)\), \(c_H(t)\) is the minimum of \(\max(N,\deg_HZ^+,\deg_HZ^-)\) over positive integers \(N\) and effective integral codimension-\(r\) cycles with \([Z^+]-[Z^-]=Nt\) in the indicated realization; it is infinite if no such representation exists. Here \(\deg_HZ=\int_X[Z]H^{\dim X-r}\). The finite parameterization \(\mathcal Q_C\) is the single-cycle parameter space constructed by the bounded-effective-pair result before taking its square; the input consists of exact algebraic data and a rational cycle, rather than a numerical approximation to an arbitrary Tate vector.
 \end{theorem}
 
 
@@ -4088,16 +4122,16 @@ rational cycle throughout; no oracle for rationality of an arbitrary
 \(\ell\)-adic Tate vector has been introduced.
 \end{proof}
 
-\begin{theorem}[R11: explicit extraction cost]
+\begin{theorem}[An explicit extraction bound on a Weil plane]
 \label{theorem-r11}
 Let \(t\ne0\) be a rational vector of \(W\), choose \(\delta\in\mathbb Z_{>0}\)
-such that \(\delta t\) is integral, and put \(T=t^2>0\). Under the hypothesis
-of R10, the integer
+such that \(\delta t\) is integral, and put \(T=t^2>0\). Under the detecting-cycle hypothesis below, the integer
 \[C_4(\delta,T;D_0)=531441\,\delta D_0^4
               \bigl(1+4\lceil\sqrt T\rceil\bigr)
  \qquad(\text{R11.1})\]
 bounds the multiplier and the two effective numerator degrees of an
 algebraic representative of \(t\).
+Here \(K=\mathbb Q(\omega)\), \(\omega^2+\omega+1=0\), \(\mathcal O_K=\mathbb Z[\omega]\), and \(\sqrt{-3}=\omega-\omega^2\). An Eisenstein Weil fourfold has a compatible \(\mathcal O_K\) action \(\eta\) of signature \((2,2)\); its rational Weil plane is the determinant subspace \(W=\bigwedge_K^4H^1(A,\mathbb Q)\), whose two lines after splitting \(K\) are the fourth exterior powers of the two eigenspaces. Compatibility means that the polarization Rosati involution acts on \(K\) by conjugation. The fourfold is principally polarized by \(\theta\), the pairing is \((x,y)=\int_Axy\), and integrality is in its integral cohomology lattice. The detecting-cycle hypothesis is the existence of an effective surface \(Z\) of \(\theta\)-degree at most \(D_0\) with \(e_W[Z]\ne0\), where \(e_W=(9+\eta(\sqrt{-3})^*)(2-R-R^2)/54\) and \(R=\eta(\omega)^*\). The two generators used in extraction are \(u=54e_W[Z]\) and \(Ru\).
 \end{theorem}
 
 
@@ -4121,7 +4155,7 @@ the two Weil generators is cleared by \(\Delta\), followed by the
 denominator \(\delta\) of the desired class.
 \end{proof}
 
-\begin{lemma}[R45: an effective finite output for the local minimum]
+\begin{lemma}[Computing generic and exceptional local cycle minima]
 \label{lemma-cor-r45}
 For an explicitly presented arithmetic Eisenstein Weil fourfold,
 with an extending polarization, a specified good-reduction model,
@@ -4131,6 +4165,7 @@ on the geometric fibers of that good model is computable as a generic
 integer \(C_0\) together with a finite table of exceptional values.
 The procedure terminates under the cited theorem inputs and the
 explicit family bound of R24. No bound for its running time is asserted.
+For a rational cohomology class \(t\) of codimension \(r\) on a polarized variety \((X,H)\), \(c_H(t)\) is the minimum of \(\max(N,\deg_HZ^+,\deg_HZ^-)\) over positive integers \(N\) and effective integral codimension-\(r\) cycles with \([Z^+]-[Z^-]=Nt\) in the indicated realization; it is infinite if no such representation exists. Here \(\deg_HZ=\int_X[Z]H^{\dim X-r}\). Here the generic target is specified as an exact rational Betti vector in a supplied Betti marking of the Weil plane, and the good model gives its compatible specialized classes at the chosen geometric places. The generic integer is \(C_0=c_{H_{\overline K}}(t_{\overline K})\); the finite table is indexed by the exceptional geometric places of that specified model, after the finite field extension allowed in the statement. An Eisenstein Weil fourfold has \(K=\mathbb Q(\omega)\), \(\omega^2+\omega+1=0\), and compatible signature-\((2,2)\) multiplication. More precisely, the supplied Betti marking consists of a finite simplicial complex \(K_0\), an explicit semialgebraic homeomorphism \(h_0:|K_0|\to X(\mathbb C)\) whose simplex images are specified over the real algebraic numbers, and a rational \(4\)-cocycle representing \(t\).
 \end{lemma}
 
 
@@ -4164,12 +4199,13 @@ descent has a well-defined specialization at an unmarked smaller-field
 place.
 \end{proof}
 
-\begin{theorem}[R13c: pointwise algebraicity implies a family bound]
+\begin{theorem}[A uniform family bound from pointwise algebraicity]
 \label{theorem-r13c}
-In the setting of R13b, suppose that \(t_s\) is rationally algebraic for
+Let \(f:X\to S\) be smooth projective over a complex scheme of finite type, with relatively ample \(L\) and a flat rational degree-\(2r\) Betti section \(t\). Suppose that \(t_s\) is rationally algebraic for
 every \(s\in S(\mathbb C)\). Then there is an integer \(C\) such that
 \[c_{L_s}(t_s)\leq C\qquad\text{for every }s\in S(\mathbb C).\]
 The assertion does not provide a numerical value of \(C\).
+For a rational cohomology class \(t\) of codimension \(r\) on a polarized variety \((X,H)\), \(c_H(t)\) is the minimum of \(\max(N,\deg_HZ^+,\deg_HZ^-)\) over positive integers \(N\) and effective integral codimension-\(r\) cycles with \([Z^+]-[Z^-]=Nt\) in the indicated realization; it is infinite if no such representation exists. Here \(\deg_HZ=\int_X[Z]H^{\dim X-r}\).
 \end{theorem}
 
 
@@ -4192,13 +4228,16 @@ finitely many bounds, using that the loci are nested. This yields the
 claimed bound on the whole base.
 \end{proof}
 
-\begin{theorem}[R21]
+\begin{theorem}[A uniform cycle bound for Eisenstein Weil sixfolds]
 \label{theorem-thm-r21}
 Let \((Q,\theta)\) be a principally polarized Eisenstein Weil sixfold of signature \((3,3)\), and let \(\tau\ne0\) belong to its rational Weil plane. Suppose \(\delta\tau\) is integral, and write
 \[U=-\int_Q\tau^2>0.\]
 There are effective integral three-cycles \(Z^+,Z^-\) and an integer \(N\geq1\) with
 \[[Z^+]-[Z^-]=N\tau,\qquad
-N,\deg_\theta Z^+,\deg_\theta Z^-\leq C_6(\delta,U).\]
+N,\deg_\theta Z^+,\deg_\theta Z^-\leq C_6(\delta,U).\] Here \(K=\mathbb Q(\omega)\) with \(\omega^2+\omega+1=0\), the compatible \(\mathcal O_K\) action has signature \((3,3)\), and the rational Weil plane is \(\bigwedge_K^6H^1(Q,\mathbb Q)\). The positive integer \(\delta\) clears the integral cohomology lattice. The constant recovered from the detecting-cycle bound and the displayed proof is
+\[D_6=\frac{110224800\cdot14171760}{3^3},\qquad
+C_6(\delta,U)=\delta D_6^4\left(51\,656\,065\,200+531\,540\,910\,908\lceil\sqrt U\rceil\right).\]
+The degree of a three-cycle is \(\deg_\theta Z=\int_Q[Z]\theta^3\).
 \end{theorem}
 
 
@@ -4266,9 +4305,11 @@ Their sum, with \(\lceil\sqrt U\rceil\) in the second term, is exactly [eq:C6] a
 Finally pass to a finite level cover trivializing the Weil monodromy, as in R13a. Its determinant character takes values in \(\mathcal O_K^\times=\mu_6\), so a cover of degree at most six suffices. Fix \(\tau\) on that cover. The integers \(\delta\) and the norm \(U\) are constant. The bounded-class locus of R13b is closed, contains the dense Prym-quotient image, and therefore is the whole component. This proves the bound at every point, not just a general point.
 \end{proof}
 
-\begin{proposition}[W02]
+\begin{proposition}[Replacing low-degree surfaces by abelian surfaces]
 \label{proposition-w02}
-Every irreducible surface in \(E^4\) of degree at most fourteen has the class of an effective integral sum of translates of abelian surfaces of the same degree. The same conclusion holds for every irreducible surface of degree at most twenty-two with nonzero Weil projection.
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(\mathcal O_K=\mathbf Z[\omega]\), \(E=\mathbf C/\mathbf Z[\omega]\), and \(A=E^4=B\times B\) with \(B=E^2\). Write \(\lambda\) for the product principal polarization on \(B\) and \(\theta=p_1^*\lambda+p_2^*\lambda\) on \(A\). The Weil plane \(W\subset H^4(A,\mathbf Q)\) is for the mixed action \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\); its complexification is the sum of the two top exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). The degree of a surface cycle \(Z\) is \(\deg_\theta Z=\int_A\theta^2[Z]\).
+
+Every irreducible surface in \(E^4\) of degree at most fourteen has the class of an effective integral sum of translates of abelian surfaces of the same degree. The same conclusion holds for every irreducible surface of degree at most twenty-two with nonzero Weil projection. Here the asserted equality is equality of rational cohomology classes, and Weil projection means the component in \(W\).
 \end{proposition}
 
 
@@ -4299,16 +4340,13 @@ under this splitting: the equality holds first over the generic point of \(C\) a
 Every replacement is an equality of homological classes by the matrix interpretation. It is effective with integral multiplicities, and equality of classes preserves its ambient \(\theta\)-degree. This proves both assertions.
 \end{proof}
 
-\begin{theorem}[R12: an explicit detecting-degree bound]
+\begin{theorem}[An explicit detecting-degree bound on the Eisenstein component]
 \label{theorem-r12}
-On the principal integral Eisenstein component of signature \((2,2)\),
-put
-\[D_0=132269760.\]
-For every fixed flat rational Weil class \(t\), the bound (R11.1) holds
-throughout that component after trivializing its finite Weil monodromy.
-It therefore holds at every good geometric reduction of every arithmetic
-member, with the same extended polarization and class. This is an upper
-bound; it is not the least complexity at a general member.
+Let \(K=\mathbf Q(\omega)\) with \(\omega^2+\omega+1=0\), \(\mathcal O_K=\mathbf Z[\omega]\), and \(E=\mathbf C/\mathcal O_K\). On the connected component of principally polarized abelian fourfolds with integral \(\mathcal O_K\) action of signature \((2,2)\) containing the mixed-action product \(E^4\), put \(D_0=132269760\). After a connected finite étale cover trivializes the rank-two Weil local system, let \(t\ne0\) be a fixed flat rational Weil class, choose \(\delta\in\mathbf Z_{>0}\) with \(\delta t\) integral, and put \(T=\int t^2>0\). There are a positive integer \(N\) and effective integral surface cycles \(Z^\pm\) with
+\[[Z^+]-[Z^-]=Nt,\qquad
+N,\deg_\theta Z^+,\deg_\theta Z^-\le
+531441\,\delta D_0^4\bigl(1+4\lceil\sqrt T\rceil\bigr)\]
+at every point of that component. The same bound holds at every good geometric reduction of every arithmetic member, with the same extended polarization and compatible class, using actual specialized cycles. The bound is an upper bound; the source does not identify it with the least complexity. The zero target is represented by \(N=1\) and the zero cycles.
 \end{theorem}
 
 
@@ -4339,7 +4377,7 @@ is given in the proof of R20 below.
 Schoen's \(r=0\) construction in [Schoen1988, Theorem~2.0 and pp.~12--13,
 paragraph immediately before (2.3)] represents the primitive
 character subspace by combinations of components lying over
-\(|K_X|=\mathbb P^2\subset\operatorname{Sym}^4X\).
+\(|K_X|=\mathbf P^2\subset\operatorname{Sym}^4X\).
 The map
 \[f:C^4\longrightarrow B,\qquad
  f=P\circ\operatorname{Abel},\quad
@@ -4411,8 +4449,19 @@ uses actual cycles and consequently holds simultaneously in all
 compatible realizations.
 \end{proof}
 
-\begin{theorem}[V03: exact complexity of the primitive class]
+\begin{theorem}[Exact complexity of the primitive graph class]
 \label{theorem-v03}
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(\mathcal O_K=\mathbf Z[\omega]\), \(E=\mathbf C/\mathbf Z[\omega]\), and \(A=E^4=B\times B\) with \(B=E^2\). Write \(\lambda\) for the product principal polarization on \(B\) and \(\theta=p_1^*\lambda+p_2^*\lambda\) on \(A\). The Weil plane \(W\subset H^4(A,\mathbf Q)\) is for the mixed action \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\); its complexification is the sum of the two top exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). The degree of a surface cycle \(Z\) is \(\deg_\theta Z=\int_A\theta^2[Z]\).
+
+For \(a\in\mathcal O_K\), let \(\Gamma_a\subset B\times B\) be the graph of scalar multiplication by \(a\), and set
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=\tfrac12t_*.\]
+At a good geometric reduction, the same notation denotes the specialized graph classes and polarization.
+
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), write
+\[c_H(t)=\min_{[Z^+]-[Z^-]=Nt}\max\{N,\deg_H Z^+,\deg_H Z^-\},\qquad
+\deg_H Z=H^{g-r}\cdot Z,\]
+where \(N\) is a positive integer and \(Z^\pm\) are effective integral cycles; put \(c_H(t)=\infty\) when there is no such representative. The equality is in the specified cohomological realization; the simultaneous version requires the same pair of cycles in every specified compatible realization.
+
 For the product principal polarization,
 \[c_{\mathbb C}(t_0)=16.\]
 The same exact value holds at every geometric good reduction of residue
@@ -4502,9 +4551,20 @@ all compatible realizations. The lower bound in one fixed realization
 already proves the simultaneous statement.
 \end{proof}
 
-\begin{theorem}[P09: the exact minimum over $\mathbb C$]
+\begin{theorem}[Exact complexity of the doubled graph class]
 \label{theorem-thm-p09}
 \emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
+
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(\mathcal O_K=\mathbf Z[\omega]\), \(E=\mathbf C/\mathbf Z[\omega]\), and \(A=E^4=B\times B\) with \(B=E^2\). Write \(\lambda\) for the product principal polarization on \(B\) and \(\theta=p_1^*\lambda+p_2^*\lambda\) on \(A\). The Weil plane \(W\subset H^4(A,\mathbf Q)\) is for the mixed action \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\); its complexification is the sum of the two top exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). The degree of a surface cycle \(Z\) is \(\deg_\theta Z=\int_A\theta^2[Z]\).
+
+For \(a\in\mathcal O_K\), let \(\Gamma_a\subset B\times B\) be the graph of scalar multiplication by \(a\), and set
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=\tfrac12t_*.\]
+At a good geometric reduction, the same notation denotes the specialized graph classes and polarization.
+
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), write
+\[c_H(t)=\min_{[Z^+]-[Z^-]=Nt}\max\{N,\deg_H Z^+,\deg_H Z^-\},\qquad
+\deg_H Z=H^{g-r}\cdot Z,\]
+where \(N\) is a positive integer and \(Z^\pm\) are effective integral cycles; put \(c_H(t)=\infty\) when there is no such representative. The equality is in the specified cohomological realization; the simultaneous version requires the same pair of cycles in every specified compatible realization.
 
 The class \(t_*\) is a nonzero Weil class and \(c_\theta(t_*)=16\).
 \end{theorem}
@@ -4521,7 +4581,7 @@ The four graphs in [eq:tstar] have degree eight, giving \(N=1\) and both numerat
 which is impossible. All degrees are even, so a degree bound fifteen is the same as fourteen. Every multiplier is excluded below sixteen, proving the assertion.
 \end{proof}
 
-\begin{theorem}[R43: computing the generic minimum from a marked class]
+\begin{theorem}[Computing a minimum from an explicit Betti marking]
 \label{theorem-thm-r43}
 Let \(X/K\) be an explicitly presented smooth projective fourfold,
 with an explicit ample integral line bundle \(H\) and an embedding
@@ -4538,6 +4598,12 @@ target with the compatible realizations of B02, this supplies the
 actual global cycle needed in the simultaneous specialization
 argument. In the Weil-type setting, R24 may provide \(C\) when its
 fixed lattice and polarization data are explicit.
+
+Here an explicit Betti marking is the proof's data \((K_0,h_0,\tau)\): a finite simplicial complex \(K_0\), an explicitly specified semialgebraic homeomorphism \(h_0:|K_0|\to X(\mathbf C)\) whose simplex images have descriptions over the real algebraic numbers, and a rational degree-four cocycle \(\tau\) representing \(h_0^*t\). The supplied presentation permits the field, equation and semialgebraic operations used in the proof. Surface-cycle degrees and \(c_H\) use the effective-difference convention below.
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), write
+\[c_H(t)=\min_{[Z^+]-[Z^-]=Nt}\max\{N,\deg_H Z^+,\deg_H Z^-\},\qquad
+\deg_H Z=H^{g-r}\cdot Z,\]
+where \(N\) is a positive integer and \(Z^\pm\) are effective integral cycles; put \(c_H(t)=\infty\) when there is no such representative. The equality is in the specified cohomological realization; the simultaneous version requires the same pair of cycles in every specified compatible realization.
 \end{theorem}
 
 
@@ -4634,9 +4700,13 @@ chosen universal fibers give equations for a representative attaining
 the minimum.
 \end{proof}
 
-\begin{lemma}[C04]
+\begin{lemma}[Degree bounds for a transported CM representative]
 \label{lemma-cor-cm-certificate}
-Use the transport data above, and fix \(H\) on \(A_0\) and symmetric ample \(L\) on \(B_0\). Suppose
+Use the specified good-reduction transport data: \(A_0\) and \(B_0\) are abelian varieties of dimensions \(g\) and \(d\) over the geometric residue field, \(B_0\) is the selected good reduction of the CM abelian variety carrying the rational codimension-\(r\) class \(\kappa\), and \(\kappa_0\) is its specified compatible specialization. The selected rational homomorphism
+\[b\in\operatorname{Hom}(A_0,B_0)\otimes_{\mathbf Z}\mathbf Q\]
+satisfies \(b^*\kappa_0=\gamma_0\). An integer \(m\ge1\) clears its denominator, so \(h=mb:A_0\to B_0\) is an actual homomorphism. Retain the source range \(0\le r\le\min(g,d)\).
+
+Fix an ample integral divisor \(H\) on \(A_0\) and a symmetric ample integral divisor \(L\) on \(B_0\). Suppose
 \[q\kappa=[Z^+]-[Z^-],\qquad q\geq1,\]
 where \(Z^\pm\) are effective and their specialized \(L\)-degrees are at most \(D\). With \(h=mb\) and
 \[K_h=\beta(d,r)\binom dr\frac{H^{g-r}(h^*L)^r}{L^d},\]
@@ -4648,6 +4718,15 @@ c_H(\gamma_0)\leq\max\{qm^{2r},\lceil K_hD\rceil\}.
 \end{equation}
 The exact numerator degrees are
 \[D_h^\pm=\deg\bigl(Z_0^\pm\cdot h_*H^{g-r}\bigr).\]
+
+Here \(Z_0^\pm\) are the specialized cycles and
+\[\beta(d,r)=\begin{cases}\dfrac{d^d}{r^r(d-r)^{d-r}},&0<r<d,\\[3pt]1,&r=0\text{ or }r=d.\end{cases}\]
+The effective cycles \(Y^\pm\) are refined pullbacks by \(h\) of translates of \(Z_0^\pm\) chosen to meet the pullback properly. Their class difference is
+\[[Y^+]-[Y^-]=qh^*\kappa_0=qm^{2r}b^*\kappa_0=qm^{2r}\gamma_0.\]
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), write
+\[c_H(t)=\min_{[Z^+]-[Z^-]=Nt}\max\{N,\deg_H Z^+,\deg_H Z^-\},\qquad
+\deg_H Z=H^{g-r}\cdot Z,\]
+where \(N\) is a positive integer and \(Z^\pm\) are effective integral cycles; put \(c_H(t)=\infty\) when there is no such representative. The equality is in the specified cohomological realization; the simultaneous version requires the same pair of cycles in every specified compatible realization.
 \end{lemma}
 
 
@@ -4660,8 +4739,10 @@ Descend the finitely many cycles to a number field and extend the selected place
 The asserted degrees follow from the proposition. The translated cycles need not be rationally equivalent to the untranslated refined pullbacks; their homological classes are exactly what the complexity definition requires.
 \end{proof}
 
-\begin{theorem}[B02: corrected form of sketch Lemma~2.5]
+\begin{theorem}[Bounded specialization and generic representability]
 \label{theorem-b02}
+Use the chapter's polarized arithmetic model \(X\to U\) with polarization \(L\), codimension \(r\), and compatible target \(t\). Here \(U\) is the given noetherian integral one-dimensional good-place base, its generic field \(K\) has the fixed embedding into \(\mathbf C\), and \(t_\ell\) is the given lisse \(\ell\)-adic target with specialization \(t_{\ell,v}\) at \(v\). The scheme \(H_D\) parameterizes pairs of effective codimension-\(r\) cycles of \(L\)-degree at most \(D\), and \(H_{N,D}(t_\ell)\subset H_D\) is the open-and-closed class locus defined by \(\operatorname{cl}_\ell(Z^+-Z^-)=Nt_\ell\).
+
 Fix \(N\geq1\) and \(D\geq0\). The following conditions are equivalent:
 
 \begin{enumerate}
@@ -4676,7 +4757,7 @@ Fix \(N\geq1\) and \(D\geq0\). The following conditions are equivalent:
 \end{enumerate}
 
 The equivalence also holds when the local condition requires the same pair
-of cycles to realize all compatible specializations of \(t\).
+of cycles to realize all compatible specializations of \(t\). The map \(\operatorname{cl}_B\) is the rational Betti cycle-class map for the fixed complex embedding. The simultaneous clause retains the source's compatibility assumptions for all specified realizations.
 \end{theorem}
 
 
@@ -4706,8 +4787,15 @@ the target equality in every chosen realization. This constructs one pair
 of cycles, rather than unrelated choices for different \(\ell\).
 \end{proof}
 
-\begin{lemma}[R41: a finite description of the entire local function]
+\begin{lemma}[A finite description of the local minimum function]
 \label{lemma-cor-r41}
+Use the chapter's polarized arithmetic model \(X\to U\) with polarization \(L\), codimension \(r\), and compatible target \(t\). Here \(U\) is the given noetherian integral one-dimensional good-place base, its generic field \(K\) has the fixed embedding into \(\mathbf C\), and \(t_\ell\) is the given lisse \(\ell\)-adic target with specialization \(t_{\ell,v}\) at \(v\). The scheme \(H_D\) parameterizes pairs of effective codimension-\(r\) cycles of \(L\)-degree at most \(D\), and \(H_{N,D}(t_\ell)\subset H_D\) is the open-and-closed class locus defined by \(\operatorname{cl}_\ell(Z^+-Z^-)=Nt_\ell\).
+
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), write
+\[c_H(t)=\min_{[Z^+]-[Z^-]=Nt}\max\{N,\deg_H Z^+,\deg_H Z^-\},\qquad
+\deg_H Z=H^{g-r}\cdot Z,\]
+where \(N\) is a positive integer and \(Z^\pm\) are effective integral cycles; put \(c_H(t)=\infty\) when there is no such representative. The equality is in the specified cohomological realization; the simultaneous version requires the same pair of cycles in every specified compatible realization.
+
 Fix an arithmetic abelian fourfold with its extending polarization and
 a compatible target class. Suppose that an actual generic rational
 cycle representing the target, its exact generic minimum \(C_0<\infty\),
@@ -4715,7 +4803,7 @@ and the integer \(b_{C_0-1}\) of B04 have been computed. Suppose also that
 the required bounded parameter spaces and universal families are
 explicit at the remaining good places. Then the function
 \(v\mapsto c_v(t_v)\) on geometric good reductions is computable as the
-constant value \(C_0\) together with a finite table of exceptions.
+constant value \(C_0\) together with a finite table of exceptions. Here \(C_0\) is the generic Betti minimum and \(b_D\) is the nonzero integer supplied by the generic-flatness argument for the fixed finite parameter scheme \(H_D\): outside its prime divisors, a bounded represented class in a geometric special fibre is represented in the geometric generic fibre with the same degree bounds. The stated algorithm retains the given computability assumptions for these data.
 \end{lemma}
 
 
@@ -4740,9 +4828,13 @@ together with the constant outside the listed places, give the asserted
 finite description.
 \end{proof}
 
-\begin{proposition}[C06]
+\begin{proposition}[Scaling ambiguity in CM transport]
 \label{proposition-prop-cm-noncanonical}
-Assume \(r>0\) and \(\gamma_0\ne0\). A valid transport pair \((b,\kappa)\) does not determine an intrinsic ``denominator at \(p\).'' Even the least integral denominator of the selected homomorphism can be made arbitrarily large at one fixed reduction place, without changing \(\gamma_0\).
+Use the specified good-reduction transport data: \(A_0\) and \(B_0\) are abelian varieties of dimensions \(g\) and \(d\) over the geometric residue field, \(B_0\) is the selected good reduction of the CM abelian variety carrying the rational codimension-\(r\) class \(\kappa\), and \(\kappa_0\) is its specified compatible specialization. The selected rational homomorphism
+\[b\in\operatorname{Hom}(A_0,B_0)\otimes_{\mathbf Z}\mathbf Q\]
+satisfies \(b^*\kappa_0=\gamma_0\). An integer \(m\ge1\) clears its denominator, so \(h=mb:A_0\to B_0\) is an actual homomorphism. Retain the source range \(0\le r\le\min(g,d)\).
+
+Assume \(r>0\) and \(\gamma_0\ne0\). A valid transport pair \((b,\kappa)\) does not determine an intrinsic ``denominator at \(p\).'' Even the least integral denominator of the selected homomorphism can be made arbitrarily large at one fixed reduction place, without changing \(\gamma_0\). More explicitly, \((b/M,M^{2r}\kappa)\) has the same pullback class \(\gamma_0\) for every positive integer \(M\). Independently, replacing \(m\) by \(Mm\) replaces \(h\) by \([M]h\) and multiplies the displayed multiplier \(qm^{2r}\) and exact pullback-degree costs by \(M^{2r}\).
 \end{proposition}
 
 
@@ -4754,8 +4846,16 @@ Then \(b_M^*\kappa_M=\gamma_0\). Since \(r>0\) and \(\gamma_0\ne0\), the homomor
 There is a second ambiguity even with \((b,\kappa)\) fixed: replace a denominator-clearing integer \(m\) by \(Mm\). Then the integral homomorphism becomes \([M]h\). The multiplier \(qm^{2r}\) and each exact generic translated-pullback degree are multiplied by \(M^{2r}\). This follows from the cohomological multiplication formula and [eq:cm-exact-degree], including when \(p\mid M\).
 \end{proof}
 
-\begin{theorem}[B03: eventual constancy or cofinite divergence]
+\begin{theorem}[Eventual constancy and cofinite divergence of local minima]
 \label{theorem-b03}
+Use the chapter's polarized arithmetic model \(X\to U\) with polarization \(L\), codimension \(r\), and compatible target \(t\). Here \(U\) is the given noetherian integral one-dimensional good-place base, its generic field \(K\) has the fixed embedding into \(\mathbf C\), and \(t_\ell\) is the given lisse \(\ell\)-adic target with specialization \(t_{\ell,v}\) at \(v\). The scheme \(H_D\) parameterizes pairs of effective codimension-\(r\) cycles of \(L\)-degree at most \(D\), and \(H_{N,D}(t_\ell)\subset H_D\) is the open-and-closed class locus defined by \(\operatorname{cl}_\ell(Z^+-Z^-)=Nt_\ell\).
+
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), write
+\[c_H(t)=\min_{[Z^+]-[Z^-]=Nt}\max\{N,\deg_H Z^+,\deg_H Z^-\},\qquad
+\deg_H Z=H^{g-r}\cdot Z,\]
+where \(N\) is a positive integer and \(Z^\pm\) are effective integral cycles; put \(c_H(t)=\infty\) when there is no such representative. The equality is in the specified cohomological realization; the simultaneous version requires the same pair of cycles in every specified compatible realization.
+
+Write \(c_\eta\) for the geometric generic Betti minimum, \(c_\ell(v)\) for the minimum on \(X_{\overline{k(v)}}\) in the fixed \(\ell\)-adic realization, and \(c_{\mathrm{all}}(v)\) for the minimum using one pair of cycles in every specified compatible realization.
 If \(c_\eta=C_0<\infty\), then \(c_\ell(v)\leq C_0\) for all \(v\in U\), and
 \[c_\ell(v)=c_{\rm all}(v)=C_0\]
 outside a finite subset of \(U\), with the simultaneous assertion under the
@@ -4780,9 +4880,13 @@ and gives \(c_{\rm all}(v)\leq C_0\). The inequalities
 if \(c_\eta=\infty\), every \(F_C\) is a proper closed subset of \(U\), hence finite.
 \end{proof}
 
-\begin{theorem}[P13: exact complexity at every geometric good reduction]
+\begin{theorem}[Exact complexity sixteen at every geometric good reduction]
 \label{theorem-thm-p13}
 \emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
+
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(E=\mathbf C/\mathbf Z[\omega]\), \(B=E^2\) and \(A=B\times B=E^4\). The polarization \(\theta\) is the product principal polarization and the Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). Write \(W=\bigwedge_K^4 H^1(A,\mathbf Q)\) for the rational Weil plane. For \(a\in\mathbf Z[\omega]\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\), and
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=t_*/2.\]
+At a geometric good reduction the same notation denotes the specialized polarization, action and classes, after the extension over which they are defined. For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class.
 
 For the specified product polarization and class \(t_*\),
 \[c_\theta(t_{*,v})=16\]
@@ -4829,8 +4933,12 @@ In all cases a \(z\)-nonzero integral component has degree at least eight: use t
 a contradiction. The upper graph certificate attains sixteen. This argument uses only algebraic intersection numbers and a prime-to-characteristic realization; its upper identity comes from global cycles and holds simultaneously in all realizations.
 \end{proof}
 
-\begin{proposition}[V04: the self-intersection norm does not determine complexity]
+\begin{proposition}[Unbounded complexity with fixed self-intersection]
 \label{proposition-v04}
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(E=\mathbf C/\mathbf Z[\omega]\), \(B=E^2\) and \(A=B\times B=E^4\). The polarization \(\theta\) is the product principal polarization and the Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). Write \(W=\bigwedge_K^4 H^1(A,\mathbf Q)\) for the rational Weil plane. For \(a\in\mathbf Z[\omega]\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\), and
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=t_*/2.\]
+At a geometric good reduction the same notation denotes the specialized polarization, action and classes, after the extension over which they are defined. For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class.
+
 On this one fixed complex polarized product there are rational algebraic
 Weil classes of self-intersection \(6\) whose least complexities are
 unbounded.
@@ -4864,8 +4972,10 @@ Thus this unboundedness keeps the variety, polarization, and norm fixed;
 the rational lattice denominators account for it.
 \end{proof}
 
-\begin{proposition}[B04: one-prime criterion]
+\begin{proposition}[A one-prime certificate outside a fixed bad integer]
 \label{proposition-b04}
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class. Let \(K\) be the source number field, let \(U\) be the open of \(\operatorname{Spec}\mathcal O_K\) on which the smooth projective polarized model \((X,L)\) and the compatible class section \(t_\ell\) are defined, with \(\ell\) invertible. Let \(t\) be its corresponding rational Betti class on the geometric generic fibre. The projective finite-type scheme \(H_D\to U\) parameterizes all pairs of effective codimension-\(r\) cycles of \(L\)-degree at most \(D\), as in201.18; \(H_{N,D}(t_\ell)\) is its open-and-closed class locus. Write \(c_\eta\) for the geometric generic minimum and \(c_\ell(v)\) for the minimum in the indicated local \(\ell\)-adic realization.
+
 For each \(D\) there is a nonzero integer \(b_D\), depending only on the
 polarized model, codimension, and the chosen finite parameterization
 \(H_D\), such that the following holds. If \(v\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  b_D\) and effective cycles
@@ -4889,8 +4999,12 @@ fiber and use the comparison argument of B02. The integer \(N\) and degree
 bounds have not changed.
 \end{proof}
 
-\begin{proposition}[C18]
+\begin{proposition}[Constant exact transport costs on the fixed Eisenstein product]
 \label{proposition-prop-t9-constant}
+A transport certificate \((N,D^+,D^-)\) records the positive multiplier and the two effective numerator degrees; its cost is their maximum. Identity marking means \(B=A\), \(b=h=\operatorname{id}\) and denominator-clearing integer \(m=1\). Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(E=\mathbf C/\mathbf Z[\omega]\), \(B=E^2\) and \(A=B\times B=E^4\). The polarization \(\theta\) is the product principal polarization and the Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). Write \(W=\bigwedge_K^4 H^1(A,\mathbf Q)\) for the rational Weil plane. For \(a\in\mathbf Z[\omega]\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\), and
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=t_*/2.\]
+At a geometric good reduction the same notation denotes the specialized polarization, action and classes, after the extension over which they are defined. For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class.
+
 For the product \(A=E^4\) of Section~[sec:local-weil], the same fixed CM point and identity marking give transport certificates
 \[(N,D^+,D^-)=(1,16,16)\quad\hbox{for }t_*,
 \qquad (N,D^+,D^-)=(2,16,16)\quad\hbox{for }t_0=t_*/2\]
@@ -4905,9 +5019,13 @@ Z^-=\Gamma_\omega+\Gamma_{-\omega}\]
 have degree sixteen each and represent \(t_*\) with multiplier one. Hence the actual transport data may be chosen as \(B=A\), \(b=h=\operatorname{id}\), \(m=1\), and \(\kappa=t_*\). The same two cycles represent \(2t_0\), yielding the second certificate. Theorem~\ref{theorem-thm-p13} gives the matching lower bound for \(t_*\), and V06 gives it for \(t_0\) at every good place, including characteristics two and three.
 \end{proof}
 
-\begin{lemma}[P12: exact polarization dependence]
+\begin{lemma}[Exact polarization scaling of the graph-class complexity]
 \label{lemma-cor-p12}
 \emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
+
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(E=\mathbf C/\mathbf Z[\omega]\), \(B=E^2\) and \(A=B\times B=E^4\). The polarization \(\theta\) is the product principal polarization and the Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). Write \(W=\bigwedge_K^4 H^1(A,\mathbf Q)\) for the rational Weil plane. For \(a\in\mathbf Z[\omega]\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\), and
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=t_*/2.\]
+At a geometric good reduction the same notation denotes the specialized polarization, action and classes, after the extension over which they are defined. For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class.
 
 For every integer \(k\geq1\),
 \[c_{\theta^{\otimes k}}(t_*)=16k^2\]
@@ -4920,8 +5038,10 @@ over \(\mathbb C\) and at every geometric good reduction. Over \(\mathbb C\), fo
 Surface degrees are multiplied by \(k^2\). The proofs above excluded every positive multiplier with both original degrees below sixteen, whereas the multiplier-one graph certificate attains sixteen. For the second assertion, Lemma~[lem:P08] gives \(|z(T)|\leq\deg_\theta(T)/8\) by \(a+b\geq2\sqrt{ab}\) and \(c\geq2\sqrt{ab}\), followed by additivity. A difference representing \(NMt_*\) therefore requires \(D\geq8\sqrt3 NM\). The upper graph certificate is multiplied by \(M\).
 \end{proof}
 
-\begin{proposition}[R23]
+\begin{proposition}[A fourfold-to-sixfold Weil-class construction with controlled contraction]
 \label{proposition-prop-r23}
+Let \((A,H)\) be the Eisenstein Weil fourfold with integral \(\mathbf Z[\omega]\) action and \(d=\chi(H)\ge1\) as in201.39. On \(E^2\) take the mixed action of \(K=\mathbf Q(\omega)\), coordinate-fibre classes \(\theta_1,\theta_2\), \(H'=\theta_1+d\theta_2\), and the product polarization \(H_0=H+H'\) on \(A\times E^2\). Weil planes mean the top \(K\)-exterior powers of rational first cohomology. The fixed divisor for contraction is \(D=[G]-[F_1]-[F_2]\), where \(G\) is the graph of the identity on \(E\) and \(F_i\) are the coordinate fibres; contraction is \(\Gamma\mapsto p_{A*}(\Gamma\cdot p_{E^2}^*D)\). Squares denote the indicated top intersection pairings.
+
 For every \(t\) in the fourfold Weil plane there is a class \(\Gamma\) in the sixfold Weil plane of \(A\times E^2\) such that
 \[-\Gamma^2=t^2,\]
 and \(3\delta\Gamma\) is integral whenever \(\delta t\) is integral. Contraction against a fixed divisor on \(E^2\) sends \(\Gamma\) to \(t\). If \(N\Gamma\) has an effective-difference representative with both \(H_0\)-degrees at most \(C\), then \(Nt\) has such a representative with both \(H\)-degrees at most \(C\).
@@ -4965,8 +5085,10 @@ For the last inequalities, \(3H^2H'\) is one nonnegative summand in \((H+H')^3\)
 Now expand the intersection of \(X^+-X^-\) with \(D^+-D^-\). Its positive side is the sum of the \(X^+D^+\) and \(X^-D^-\) terms, and its negative side consists of the other two terms. Each degree is at most \((2/3+1/3)C=C\). The represented class is \(Nt\) by the contraction calculation, and no multiplier has been added.
 \end{proof}
 
-\begin{proposition}[B05: descent without increasing complexity]
+\begin{proposition}[Descent of effective representatives without increasing complexity]
 \label{proposition-b05}
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class. Here \((X,L)\) is the smooth projective polarized variety of the bounded-cycle parameter construction, \(t\) is the indicated rational codimension-\(r\) Betti class and \(N\ge1\) is the fixed multiplier.
+
 Let \(X,L\) be defined over an algebraically closed subfield \(k\subset\mathbb C\).
 A pair of complex effective cycles of degrees at most \(D\) whose rational
 Betti difference is \(Nt\) can be replaced by a pair defined over \(k\) with
@@ -4987,8 +5109,12 @@ the constant cohomology sheaf of \(X\), hence the two points give the same
 gives the rational Betti equality.
 \end{proof}
 
-\begin{theorem}[V06: the primitive minimum at every good reduction]
+\begin{theorem}[Exact primitive-class complexity at every geometric good reduction]
 \label{theorem-v06}
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(E=\mathbf C/\mathbf Z[\omega]\), \(B=E^2\) and \(A=B\times B=E^4\). The polarization \(\theta\) is the product principal polarization and the Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). Write \(W=\bigwedge_K^4 H^1(A,\mathbf Q)\) for the rational Weil plane. For \(a\in\mathbf Z[\omega]\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\), and
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=t_*/2.\]
+At a geometric good reduction the same notation denotes the specialized polarization, action and classes, after the extension over which they are defined. For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class.
+
 The exact equality
 \[c_\theta(t_*/2)=16\]
 holds at every geometric good reduction, including characteristics two
@@ -5206,8 +5332,13 @@ the earlier exclusion of larger multipliers, parity of degrees, and
 the global upper bound, this proves the exact value sixteen.
 \end{proof}
 
-\begin{theorem}[R24]
+\begin{theorem}[An explicit uniform complexity bound for Eisenstein Weil fourfolds]
 \label{theorem-thm-r24}
+For a rational codimension-\(r\) class \(t\) on a polarized \(g\)-dimensional variety \((X,H)\), \(c_H(t)\) is the least value of \(\max\{N,\deg_H Z^+,\deg_H Z^-\}\) over integers \(N\ge1\) and effective integral cycles with \([Z^+]-[Z^-]=Nt\) in the stated realization; it is \(\infty\) when no such triple exists. Here \(\deg_H Z=\int_Z c_1(H)^{g-r}\). Under the simultaneous convention the same pair realizes every stated compatible class. Here \(K=\mathbf Q(\omega)\) with \(\omega^2+\omega+1=0\), and \(\mathcal O_K=\mathbf Z[\omega]\). The Weil plane of an abelian \(2n\)-fold is \(\bigwedge_K^{2n}H^1(-,\mathbf Q)\) for its balanced \(K\)-action. The exact constant and function recovered from 201.11 and 201.25 are
+\[D_6=\frac{110224800\cdot14171760}{27},\qquad
+C_6(\delta,U)=\delta D_6^4\bigl(51656065200+531540910908\lceil\sqrt U\rceil\bigr).\]
+The denominator \(m\) and the isogeny \(h:A\times E^2\to Q\) are those constructed from the fixed polarized lattice in 201.39: \(H'=\theta_1+d\theta_2\) on the mixed-action surface, \(H_0=H+H'\), \(h^*\theta_Q=m^2H_0\), and \(\deg h=e=m^{12}d^2\).
+
 Fix a compatible polarized Eisenstein Weil lattice of signature \((2,2)\) with integral \(\mathcal O_K\) action. Let
 \[d=\chi(H),\qquad e=m^{12}d^2,\]
 where \(m\) is the explicitly constructible lattice denominator of Proposition~[prop:R22]. For a nonzero rational Weil vector \(t\), choose \(\delta\geq1\) with \(\delta t\) integral and put \(T=t^2>0\). Then, at every member of this family,
@@ -5228,11 +5359,16 @@ Theorem~\ref{theorem-thm-r21} produces a representative with multiplier and nume
 All lattice quantities are fixed in the family, and the norm and denominator of a flat Weil vector are fixed after the finite monodromy cover of R13a. For an arithmetic member, descend the resulting complex cycles by B05 and specialize their effective closures. The intersection degree and all cycle-class comparisons are preserved. This gives one rational cycle in all realizations at every geometric good reduction, including primes dividing the displayed multiplier. No prime-distribution input is required for this bound.
 \end{proof}
 
-\section{Grothendieck's Albanese equivalence and his conjectures on algebraic cycles}
+\section{Grothendieck's Albanese equivalence and algebraic cycles}
 \label{section-grothendieck-s-albanese-equivalence-and--11}
+
+\noindent
+Results library, Chapter 198. This chapter compares Albanese equivalence, algebraic equivalence and the cycle-class maps on smooth projective varieties. Results 198.1–198.4 describe the Albanese quotient, torsion and primitive pairings; 198.5 constructs higher-dimensional examples from the specified threefold input. Results 198.6–198.8 use explicit maps through products of Jacobians to produce scalar factorizations and integral minimal-class multiples. The external inputs are cited to Grothendieck, Bloch, Scavia–Suzuki, Oort–Ueno, Beauville, Oort, Alexeev–Donagi–Farkas–Izadi–Ortega and Fulton's specialization theorem; complete years are not available in the supplied bibliographic locators. The stated Stacks connections are Chow Homology and Weil Cohomology Theories, without individual tags supplied for these results. The chapter connects the cycle constructions of 189–197 with the Hodge-index and Lefschetz discussions of 199–200; a later explicit scalar-index definition is also used to make 198.3 readable.
 
 \begin{theorem}[Universal range modulo algebraic equivalence]
 \label{theorem-thm-range}
+For a smooth projective complex variety \(X\), put \(A^r(X)=(\operatorname{CH}^r(X)/\operatorname{CH}^r(X)_{\mathrm{alg}})\otimes_{\mathbb Z}\mathbb Q\), the group of codimension-\(r\) cycles modulo algebraic equivalence with rational coefficients. Let \(\operatorname{cl}:A^r(X)\to H^{2r}(X,\mathbb Q(r))\) be the rational cycle class map, and put \(G^r(X)=\ker(\operatorname{cl})\), the rational Griffiths group. Products are induced by intersection of cycles, \(L\) acts by intersection with an ample divisor class, and \(\deg\) is the degree of a zero-cycle. In the last part, \(\mathop{\mathrm{rad}}(q)\) is the radical of the displayed pairing restricted to \(P^m_L(X)\), and \(G^m(X)\) is regarded as a subgroup of \(A^m(X)\).
+
 The following assertions hold.
 
 \begin{enumerate}
@@ -5265,9 +5401,12 @@ In codimensions \(0,1,n\), the positive assertions in part~(ii) follow respectiv
 For every \(2\leq r\leq n-1\), put \(Y=V\times\mathbb P^{n-3}\). Its \(G^r(Y)\) contains \(G^2(V)t^{r-2}\), an infinite-dimensional rational vector space. All those classes are numerically trivial because they are homologically trivial. Thus the cycle map is not injective, algebraic and numerical equivalence do not coincide rationally, and \(A^r(Y)\) is infinite-dimensional. A finitely generated abelian group modulo torsion has finite-dimensional rationalization, so the integral finite-generation assertion fails as well.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Bloch torsion classes of Albanese-kernel correspondences]
 \label{lemma-lem-torsion}
-If \(k\) is algebraically closed of positive characteristic, then
+Let \(k\) be algebraically closed of characteristic \(p>0\), let \(X/k\) be smooth projective and connected, and let \(\ell\) be a prime different from \(p\). Write \(\operatorname{CH}^i(X)\) for integral codimension-\(i\) cycles modulo rational equivalence and \(\operatorname{CH}^i(X)[\ell^\infty]\) for its \(\ell\)-primary torsion subgroup. Let \(N^i(X)\) be the subgroup of finite sums \(\sum_j(W_j)_*\nu_j\), where \(T_j/k\) is smooth projective and connected, \(W_j\in\operatorname{CH}^i(T_j\times X)\), and \(\nu_j\in\operatorname{CH}_0(T_j)^0\) is a degree-zero zero-cycle class satisfying \(\operatorname{alb}_{T_j}(\nu_j)=0\) in \(\operatorname{Alb}(T_j)(k)\). For Bloch's torsion cycle map
+\[\lambda_X^i:\operatorname{CH}^i(X)[\ell^\infty]
+\longrightarrow H^{2i-1}_{\mathrm{\acute et}}(X,\mathbb Q_\ell/\mathbb Z_\ell(i)),\]
+one has
 \[\lambda_X^i\bigl(N^i(X)\cap\operatorname{CH}^i(X)[\ell^\infty]\bigr)=0.\]
 \end{lemma}
 
@@ -5301,10 +5440,13 @@ It follows that each \(\nu_{j,s}\) has order prime to \(\ell\), and therefore so
 Bloch's Proposition~3.8 [Bloch, pp.~117--118] says that \(\lambda\) commutes with specialization; its proof permits a valuation ring with algebraically closed fraction and residue fields. Smooth proper base change gives an isomorphism on the displayed \(\mathbb Q_\ell/\mathbb Z_\ell\) cohomology. Consequently the specialization of \(\lambda_X^i(z)\) is \(\lambda_{X_s}^i(z_s)=0\), and \(\lambda_X^i(z)=0\). Geometric base change returns this conclusion to the original algebraically closed field \(k\).
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians, part 2}
-\label{section-hodge-conjecture-weil-classes-mumford-s--12}
+\section{Weil sixfold sources, Prym detectors and deformation obstructions}
+\label{section-weil-sixfold-sources-prym-detectors-and--12}
 
-\begin{theorem}[SF-03: the Gaussian principal Prym sixfold bound]
+\noindent
+Results library, Chapter 216. This chapter connects actual Weil sixfold sources with equivariant semiregularity, cyclic Prym constructions, polarized transfer and explicit division bounds. The isogeny interface in 216.1 and the balanced CM construction in 216.15 preserve the latter’s precise stated Markman assumptions. Units 216.2, 216.5 and 216.13 calculate cyclic coefficient fields, split Hermitian data and the Gaussian principal-Prym detector bound, while 216.17–216.18 transfer detectors with their exact polarization factors. The standard-factor arguments 216.3–216.4, 216.10 and 216.16 retain the actual quotient covers, exact fields and minimal-source comparison classes from chapters 202 and 213. The local obstruction results 216.7, 216.9, 216.12 and 216.14 retain their omitted module presentation as an explicit extraction fault, and 216.11 records the elliptic-chain semiregularity defect. Units 216.19–216.21 give the exact Gaussian and Eisenstein division constants and lattice denominators, continuing the detector and complexity calculations of chapter 201. External inputs include Mumford (1974), Schoen (1988 and 1998), van Geemen (1996), Lange–Ortega (2011), and the precisely identified deformation and dominance inputs recorded in the rows. The supplied Stacks context includes Derived Categories of Varieties, Picard Schemes of Curves, Weil Cohomology Theories, Commutative Algebra, Deformation Problems, Deformation Theory, Moduli Stacks, and Chow Homology and Chern Classes; tag 02SU supplies the stated projection-formula input without a whole-result identification.
+
+\begin{theorem}[Effective detector degree for Gaussian Prym sixfolds]
 \label{theorem-sf-03}
 Let \(C\to X\) be an etale cyclic-four cover with \(g(X)=4\), deck
 generator \(\sigma\), and
@@ -5317,7 +5459,7 @@ integral principal Prym polarization. Then
 threefold in \(B\) has \(\Xi\)-degree at most
 \[D_{G,6}=121\,993\,819\,950\,101\,299\,200.\]
 The same bound holds on every fibre of the connected principal Prym
-Weil component dominated by these covers.
+Weil component dominated by these covers. Here the cover is connected, \(J(C)\) is its Jacobian, and \(\operatorname{Nm}_{C/X}\) is the norm homomorphism of Jacobians; the superscript \(0\) denotes the identity component. The Prym \(B\) is the identity component of the kernel of the norm to \(C/\langle\sigma^2\rangle\). The Gaussian action is \(K=\mathbb Q(i)\), with \(i\) acting as \(\sigma\) on \(B\), and its rational Weil plane \(W_K\subset H^6(B,\mathbb Q)\) is the sum of the two conjugate top exterior lines. A detecting integral effective threefold has nonzero cohomological pairing with a Weil vector, equivalently nonzero Weil component as used in the proof. Its \(\Xi\)-degree is \(\int_Z\Xi^3\).
 \end{theorem}
 
 
@@ -5397,8 +5539,12 @@ input, Theorem~D/Lemma~Dom of the division attack, extends this same
 integer bound to the whole component.
 \end{proof}
 
-\begin{proposition}[SF-04: a fixed split-polarization transfer]
+\begin{proposition}[Detector transfer through a fixed polarization isometry]
 \label{proposition-sf-04}
+For a complex Weil sixfold \(A\) with imaginary quadratic field \(K\) acting with signature \((3,3)\), write \(W_K(A)\subset H^6(A,\mathbf Q)\) for the rational Weil plane. Its complexification is \(\bigwedge^6H^1(A,\mathbf C)_\sigma\oplus\bigwedge^6H^1(A,\mathbf C)_{\bar\sigma}\) for the two embeddings of \(K\). Write \(e_W\) for the orthogonal projection to this plane for the middle cup-product pairing. For an integral compatible polarization \(L\), degrees of threefold cycles mean \(\deg_L Z=\int_Zc_1(L)^3\). A detector is an integral threefold \(Y\subset A\) with \(e_W[Y]\ne0\), and \(\delta_W(A,L)\) is the least degree of such a detector, with value infinity when there is none.
+
+The Gaussian source constant is \(D_{G,6}=121\,993\,819\,950\,101\,299\,200\), for the principal Prym sixfold \(B=\operatorname{Prym}(C\to C/\langle\sigma^2\rangle)\) of a connected étale cyclic-four cover \(C\to X\) with \(g(X)=4\) and deck generator \(\sigma\), polarized by \(\Xi\) with \(\Theta_C|_B=2\Xi\). The Gaussian field is \(K=\mathbf Q(i)\); for the cubic source it is \(K=\mathbf Q(\omega)\) with \(\omega^2+\omega+1=0\), and the source polarization has type \((1^3,3^3)\). The symbol \(D_{E,6}\) denotes the source's designated cubic detector bound. The spaces \(V_{\rm source}\) and \(V_{\rm target}\) below are the rational spans of the two integral polarized \(K\)-lattices.
+
 Fix a polarized Weil sixfold lattice with rational Hermitian space
 isometric to the Gaussian source of SF-03 or the cubic source just
 described. Choose one rational \(K\)-linear isometry
@@ -5431,8 +5577,12 @@ terminates by this classification, after which \(m\) is an exact
 integer.
 \end{proof}
 
-\begin{proposition}[SF-05: both maximal-order Gaussian principal types]
+\begin{proposition}[The two Gaussian principal polarization types]
 \label{proposition-sf-05}
+For a complex Weil sixfold \(A\) with imaginary quadratic field \(K\) acting with signature \((3,3)\), write \(W_K(A)\subset H^6(A,\mathbf Q)\) for the rational Weil plane. Its complexification is \(\bigwedge^6H^1(A,\mathbf C)_\sigma\oplus\bigwedge^6H^1(A,\mathbf C)_{\bar\sigma}\) for the two embeddings of \(K\). Write \(e_W\) for the orthogonal projection to this plane for the middle cup-product pairing. For an integral compatible polarization \(L\), degrees of threefold cycles mean \(\deg_L Z=\int_Zc_1(L)^3\). A detector is an integral threefold \(Y\subset A\) with \(e_W[Y]\ne0\), and \(\delta_W(A,L)\) is the least degree of such a detector, with value infinity when there is none.
+
+The Gaussian source constant is \(D_{G,6}=121\,993\,819\,950\,101\,299\,200\), for the principal Prym sixfold \(B=\operatorname{Prym}(C\to C/\langle\sigma^2\rangle)\) of a connected étale cyclic-four cover \(C\to X\) with \(g(X)=4\) and deck generator \(\sigma\), polarized by \(\Xi\) with \(\Theta_C|_B=2\Xi\).
+
 For an integral maximal \(\mathbf Z[i]\) action compatible with a
 principal polarization, a balanced rank-\(2n\) Gaussian Hermitian
 lattice has exactly two possible isometry types:
@@ -5497,8 +5647,12 @@ is preserved by the \(K\)-isogeny and reduced images lower degree.
 Putting \(n=3\) gives the stated factor eight.
 \end{proof}
 
-\begin{theorem}[SF-06: an explicit Gaussian sixfold division constant]
+\begin{theorem}[An explicit Gaussian sixfold division bound]
 \label{theorem-sf-06}
+For a complex Weil sixfold \(A\) with imaginary quadratic field \(K\) acting with signature \((3,3)\), write \(W_K(A)\subset H^6(A,\mathbf Q)\) for the rational Weil plane. Its complexification is \(\bigwedge^6H^1(A,\mathbf C)_\sigma\oplus\bigwedge^6H^1(A,\mathbf C)_{\bar\sigma}\) for the two embeddings of \(K\). Write \(e_W\) for the orthogonal projection to this plane for the middle cup-product pairing. For an integral compatible polarization \(L\), degrees of threefold cycles mean \(\deg_L Z=\int_Zc_1(L)^3\). A detector is an integral threefold \(Y\subset A\) with \(e_W[Y]\ne0\), and \(\delta_W(A,L)\) is the least degree of such a detector, with value infinity when there is none.
+
+For \(0\ne t\in W_K(A)\), the division complexity is \(c_t=\min\max\{N,\deg_L Z^+,\deg_L Z^-\}\), where \(N\in\mathbf Z_{\ge1}\), the \(Z^\pm\) are effective integral threefold cycles, and \(Nt=[Z^+]-[Z^-]\) in rational cohomology. An effective integral cycle may have several components with nonnegative integer multiplicities. The integer \(\delta\ge1\) clears the integral cohomology denominator of \(t\).
+
 Let a polarized Gaussian Weil sixfold have integral \(\mathbf Z[i]\)
 action and an effective threefold detector of degree at most \(D\).
 For \(0\ne t\in W\), with \(\delta t\) integral and
@@ -5548,8 +5702,12 @@ The stated ceiling produces an integer bound. No coefficient in
 the cycle group is divided.
 \end{proof}
 
-\begin{theorem}[SF-07: an explicit Eisenstein sixfold division constant]
+\begin{theorem}[An explicit Eisenstein sixfold division bound]
 \label{theorem-sf-07}
+For a complex Weil sixfold \(A\) with imaginary quadratic field \(K\) acting with signature \((3,3)\), write \(W_K(A)\subset H^6(A,\mathbf Q)\) for the rational Weil plane. Its complexification is \(\bigwedge^6H^1(A,\mathbf C)_\sigma\oplus\bigwedge^6H^1(A,\mathbf C)_{\bar\sigma}\) for the two embeddings of \(K\). Write \(e_W\) for the orthogonal projection to this plane for the middle cup-product pairing. For an integral compatible polarization \(L\), degrees of threefold cycles mean \(\deg_L Z=\int_Zc_1(L)^3\). A detector is an integral threefold \(Y\subset A\) with \(e_W[Y]\ne0\), and \(\delta_W(A,L)\) is the least degree of such a detector, with value infinity when there is none.
+
+For \(0\ne t\in W_K(A)\), the division complexity is \(c_t=\min\max\{N,\deg_L Z^+,\deg_L Z^-\}\), where \(N\in\mathbf Z_{\ge1}\), the \(Z^\pm\) are effective integral threefold cycles, and \(Nt=[Z^+]-[Z^-]\) in rational cohomology. An effective integral cycle may have several components with nonnegative integer multiplicities. The integer \(\delta\ge1\) clears the integral cohomology denominator of \(t\). Here \(W=W_K(A)\) and the source symbol \(D_{E,6}\) denotes its designated degree bound for the cubic family with polarization type \((1^3,3^3)\).
+
 For a polarized Eisenstein Weil sixfold with integral
 \(\mathbf Z[\omega]\) action, \(\omega^2+\omega+1=0\), a detector of
 degree at most \(D\) gives
@@ -5589,8 +5747,12 @@ The multiplier is bounded by
 All coefficients are integral and the claimed ceiling is safe.
 \end{proof}
 
-\begin{proposition}[SF-04a: an explicit Gaussian lattice denominator]
+\begin{proposition}[An explicit Gaussian lattice denominator]
 \label{proposition-sf-04a}
+For a complex Weil sixfold \(A\) with imaginary quadratic field \(K\) acting with signature \((3,3)\), write \(W_K(A)\subset H^6(A,\mathbf Q)\) for the rational Weil plane. Its complexification is \(\bigwedge^6H^1(A,\mathbf C)_\sigma\oplus\bigwedge^6H^1(A,\mathbf C)_{\bar\sigma}\) for the two embeddings of \(K\). Write \(e_W\) for the orthogonal projection to this plane for the middle cup-product pairing. For an integral compatible polarization \(L\), degrees of threefold cycles mean \(\deg_L Z=\int_Zc_1(L)^3\). A detector is an integral threefold \(Y\subset A\) with \(e_W[Y]\ne0\), and \(\delta_W(A,L)\) is the least degree of such a detector, with value infinity when there is none.
+
+The Gaussian source constant is \(D_{G,6}=121\,993\,819\,950\,101\,299\,200\), for the principal Prym sixfold \(B=\operatorname{Prym}(C\to C/\langle\sigma^2\rangle)\) of a connected étale cyclic-four cover \(C\to X\) with \(g(X)=4\) and deck generator \(\sigma\), polarized by \(\Xi\) with \(\Theta_C|_B=2\Xi\). Here \(K=\mathbf Q(i)\), \(\theta=c_1(L)\) is the given integral compatible ample polarization, and the conductor \(f\) in the second assertion is a positive integer. Splitness means that the rational Hermitian space is the orthogonal sum of three hyperbolic planes.
+
 Let \((A,\theta)\) be a Gaussian Weil sixfold with integral maximal-order
 \(\mathbf Z[i]\) action, split rational Hermitian form, and
 \[\Delta=\chi(\theta)=\int_A\theta^6/6!.\]
@@ -5611,7 +5773,7 @@ rational maximal isotropic \(K\)-subspace and intersect it with
 rank three. Since \(\mathbf Z[i]\) is a principal ideal domain, it is
 a direct summand and its basis extends to an integral basis of
 \(\Lambda\). In this basis the Hermitian matrix is
-\[H=\begin{pmatrix}0&B\\B^*&C\end{pmatrix},\qquad
+\[H=\begin{pmatrix}0&B\\ B^*&C\end{pmatrix},\qquad
  B\in M_3(\mathbf Z[i]),\quad C=C^*.\]
 Here \(B\) is invertible over \(K\). Put \(b=\det B\). The determinant
 of the underlying integral alternating polarization is \(\Delta^2\),
@@ -5650,11 +5812,16 @@ and use its upper bound. Scaling the Hermitian form by \(f^2\) does
 not change its determinant class, so splitness is preserved.
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians, part 3}
-\label{section-hodge-conjecture-weil-classes-mumford-s--13}
+\section{Effective Weil detectors and restrictions on actual finite-cover sources}
+\label{section-effective-weil-detectors-and-restriction-13}
 
-\begin{theorem}[HD-E6: an effective bound for every integral Eisenstein sixfold datum]
+\noindent
+Results library, Chapter 224. This chapter combines integral Weil-detector constructions with representation bounds for actual finite-cover sources. Units 224.1–224.4 give compensation, CM-seed transfer and quadratic division bounds, retaining their exact higher-dimensional and deformation prerequisites. The ordinary, spin, exceptional and orthogonal character results culminate in the source exclusions 224.59–224.76, with each original field, transitivity, polarization and partner condition retained separately. Units 224.26–224.27 keep one complete extraction when bounding maximal alternating layers, while 224.67 gives finite catalogue and scalar-order bounds with its stated descent interface. The Gaussian Prym calculations 224.66, 224.73 and 224.77 retain the actual norm-fibre degree and yield the principal-fourfold detector bound, followed by the exact division constant in 224.80. Units 224.28 and 224.78 transfer cyclic and finite-group determinant lines through one Fermat Jacobian; Aoki’s CM isogeny theorem (1989) and van Hoften–Sempliner’s CM Hodge theorem (2026) discharge precisely the latter’s all-powers Hodge premise. The chapter continues chapters 202 and 214–223, using the cited Schoen (1988 and 1998), Mumford, Serre, Shioda–Katsura, Milne (2020) and finite-character inputs, with missing selected constants, exact source interfaces and certificate files recorded at their uses. Its supplied Stacks context includes Moduli Stacks, Picard Schemes of Curves, Weil Cohomology Theories, Commutative Algebra, and Chow Homology and Chern Classes; tag 02SU supports the stated projection-formula step without a whole-result identification.
+
+\begin{theorem}[An effective detector bound for integral Eisenstein sixfold data]
 \label{theorem-hd-e6}
+For an abelian variety of dimension \(2n\) with the stated balanced imaginary quadratic action, the rational Weil plane \(W_K(A)\) has complexification \(\bigwedge^{2n}H^1(A,\mathbb C)_\sigma\oplus\bigwedge^{2n}H^1(A,\mathbb C)_{\bar\sigma}\). The symbol \(e_W\) denotes its middle-cup-product orthogonal projector. An integral detector is a reduced irreducible \(n\)-dimensional subvariety \(Y\) with \(e_W[Y]\ne0\); \(\delta_W(A,L)\) is the least degree \(\int_Yc_1(L)^n\) of such a detector. The proofs may first construct an effective integral detecting cycle and then choose a detecting component. The division complexity \(c_t\) is the minimum of \(\max\{N,\deg_L Z^+,\deg_L Z^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). These are the supplied Theorem W conventions recovered by the team's statement-level context reading. Here \(\omega\) is a primitive cube root of unity and \(\mathbf Z[\omega]\) is the maximal order. The higher-dimensional source bound is \(D_8(x)=(4G^8x)^8B_0\), the increasing function printed explicitly in the HD-E6b proof, retaining its D-G34-07 source constants; the selected source constants \(G\) and \(B_0\) remain those of that input. The original D-G34-01--07 prerequisites are retained.
+
 Let \((A,L)\) be an abelian sixfold of Weil type for
 \(K=\mathbf Q(\omega)\), with signature \((3,3)\) and integral
 \(\mathbf Z[\omega]\) action preserving the polarization. Let \(\Delta\)
@@ -5752,8 +5919,10 @@ of the compensation argument of Schoen (1998), Proposition~10,
 printed pp.~332--333, with dimensions raised by two.
 \end{proof}
 
-\begin{proposition}[HD-COMP: an effective contraction from a split family]
+\begin{proposition}[Effective contraction from a higher-dimensional split Weil bound]
 \label{proposition-hd-comp}
+For an abelian variety of dimension \(2n\) with the stated balanced imaginary quadratic action, the rational Weil plane \(W_K(A)\) has complexification \(\bigwedge^{2n}H^1(A,\mathbb C)_\sigma\oplus\bigwedge^{2n}H^1(A,\mathbb C)_{\bar\sigma}\). The symbol \(e_W\) denotes its middle-cup-product orthogonal projector. An integral detector is a reduced irreducible \(n\)-dimensional subvariety \(Y\) with \(e_W[Y]\ne0\); \(\delta_W(A,L)\) is the least degree \(\int_Yc_1(L)^n\) of such a detector. The proofs may first construct an effective integral detecting cycle and then choose a detecting component. The division complexity \(c_t\) is the minimum of \(\max\{N,\deg_L Z^+,\deg_L Z^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). These are the supplied Theorem W conventions recovered by the team's statement-level context reading. The polarization product is \(\chi(L)=\int_Ac_1(L)^{2n}/(2n)!\). Compatibility of the imaginary quadratic action uses its conjugation involution relative to the polarization. The function \(D_{n+1}\) remains the assumed higher-dimensional bound in this statement, with exactly its stated numerical or existential status.
+
 Let \(K\) be imaginary quadratic with class number one, write
 \(\mathcal O_K=\mathbf Z[\tau]\), and let \((A,L)\) have dimension \(2n\),
 signature \((n,n)\), and integral compatible \(\mathcal O_K\) action.
@@ -5829,8 +5998,10 @@ This proves the assertion without dividing a cycle or supposing
 that \(Z\) itself is a pure Weil cycle.
 \end{proof}
 
-\begin{theorem}[HD-CM6: an explicit split-sixfold bound]
+\begin{theorem}[An explicit detector bound for split maximal-order Weil sixfolds]
 \label{theorem-hd-cm6}
+For an abelian variety of dimension \(2n\) with the stated balanced imaginary quadratic action, the rational Weil plane \(W_K(A)\) has complexification \(\bigwedge^{2n}H^1(A,\mathbb C)_\sigma\oplus\bigwedge^{2n}H^1(A,\mathbb C)_{\bar\sigma}\). The symbol \(e_W\) denotes its middle-cup-product orthogonal projector. An integral detector is a reduced irreducible \(n\)-dimensional subvariety \(Y\) with \(e_W[Y]\ne0\); \(\delta_W(A,L)\) is the least degree \(\int_Yc_1(L)^n\) of such a detector. The proofs may first construct an effective integral detecting cycle and then choose a detecting component. The division complexity \(c_t\) is the minimum of \(\max\{N,\deg_L Z^+,\deg_L Z^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). These are the supplied Theorem W conventions recovered by the team's statement-level context reading. The source integers are \(L\) and \(d=4mL^2\) from SF-QC01; \(D_{\rm CM}(m)\) is the supplied detector bound of SF-QC05. Their original choices and the Perry deformation input retain their stated source status. The conductor \(f_t\) specifies the acting order \(\mathbf Z+f_t\mathcal O_K\).
+
 Let \(K=\mathbf Q(\sqrt{-m})\) have class number one, and define the
 integers \(L,d=4mL^2\) as in SF-QC01. Let \((A,\theta)\) be a split
 Weil sixfold with integral compatible maximal-order action, and
@@ -5851,7 +6022,7 @@ isogeny degree is not being used as an uncontrolled parameter.
 The source of SF-QC05 is \(J\times\widehat J\), identified with
 \(J^2\) by its principal polarization, with
 \(h=3(d\Theta_x+\Theta_y)\) and
-\[u=\begin{pmatrix}0&-1\\d&0\end{pmatrix},\qquad u^2=-d.\]
+\[u=\begin{pmatrix}0&-1\\ d&0\end{pmatrix},\qquad u^2=-d.\]
 Choose an integral symplectic basis \(a_1,a_2,a_3,b_1,b_2,b_3\)
 of \(H_1(J,\mathbf Z)\), and use its vectors in the first factor
 as a \(K\)-basis of the full rational homology. The second-factor
@@ -5894,7 +6065,7 @@ The target lattice is free over \(\mathcal O_K\) by the
 class-number-one hypothesis. Intersect a maximal rational
 isotropic subspace with it and extend a basis of that saturated
 rank-three submodule to an integral basis. Its Hermitian matrix
-is \(\bigl(\begin{smallmatrix}0&B\\B^*&C\end{smallmatrix}\bigr)\),
+is \(\bigl(\begin{smallmatrix}0&B\\ B^*&C\end{smallmatrix}\bigr)\),
 with \(\operatorname{Nm}(\det B)=\Delta\). The explicit substitution
 in SF-04a changes this matrix to \(U^3\) and has all denominators
 dividing \(2\Delta\) in both directions. That algebraic calculation
@@ -5916,8 +6087,10 @@ relative to these specified polarizations and preserves detection.
 Monotonicity in \(\Delta\) gives the conductor assertion.
 \end{proof}
 
-\begin{proposition}[HD-U: a uniform symmetric integral projector]
+\begin{proposition}[An explicit integral projector and quadratic Weil division bound]
 \label{proposition-hd-u}
+For an abelian variety of dimension \(2n\) with the stated balanced imaginary quadratic action, the rational Weil plane \(W_K(A)\) has complexification \(\bigwedge^{2n}H^1(A,\mathbb C)_\sigma\oplus\bigwedge^{2n}H^1(A,\mathbb C)_{\bar\sigma}\). The symbol \(e_W\) denotes its middle-cup-product orthogonal projector. An integral detector is a reduced irreducible \(n\)-dimensional subvariety \(Y\) with \(e_W[Y]\ne0\); \(\delta_W(A,L)\) is the least degree \(\int_Yc_1(L)^n\) of such a detector. The proofs may first construct an effective integral detecting cycle and then choose a detecting component. The division complexity \(c_t\) is the minimum of \(\max\{N,\deg_L Z^+,\deg_L Z^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). These are the supplied Theorem W conventions recovered by the team's statement-level context reading. The integer \(\delta>0\) clears the denominators of the specified rational class in integral cohomology. The quantity \(T=(-1)^n\int_A t^2\) is the positive self-pairing stated below, and \(Q=\operatorname{Nm}_{K/\mathbb Q}(a)\). The action is compatible with the specified polarization as used in the proof's pullback-degree calculation.
+
 Let \((A,\theta,K)\) have dimension \(2n\) and signature \((n,n)\),
 and suppose \(a\in K\) acts by an integral endomorphism and
 \(a/\bar a\) is not a root of unity. If an effective integral
@@ -5973,11 +6146,11 @@ used by HD-WQ are integral; none of these numerical simplifications
 divides an effective cycle.
 \end{proof}
 
-\begin{proposition}[HD-G06: the two principal Gaussian lattice types]
+\begin{proposition}[Principal Gaussian lattices and uniform detector degrees]
 \label{proposition-hd-g06}
 \emph{In its source, before it:} Throughout this section \(\pi:C\to X\) is a connected etale cyclic cover of degree four, \(g(X)=3\), and \(\sigma\) generates its deck group.
 
-The principal Prym component in HD-G04 has even Gaussian Hermitian
+The Gaussian field is \(K=\mathbb Q(i)\) with maximal order \(\mathbb Z[i]\). Write \(U=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) for the Hermitian hyperbolic plane and \(I_{2,2}=\operatorname{diag}(1,1,-1,-1)\). A Gaussian Hermitian lattice is even when all its norms are even integers. The elliptic curve \(E\) in the balanced CM construction has Gaussian multiplication, with opposite embeddings on the two pairs of factors. For a polarized Weil fourfold, \(\delta_W\) is the least polarization degree of an integral effective detecting surface, whose cohomology class has nonzero component in the rational Weil plane. With polarization \(\xi\), its degree is \(\int_Z\xi^2\). The principal Prym component is the one arising from the connected étale cyclic-four covers of genus-three curves in HD-G01--04, and \(D_{\mathrm{Pr}}=914\,248\,581\,120\). The principal Prym component in HD-G04 has even Gaussian Hermitian
 lattice \(U\oplus U\). The balanced CM point \(E^2\times E^2\) with product
 principal polarization has the odd lattice \(I_{2,2}\). For every
 principally polarized Gaussian Weil fourfold with integral maximal-order
@@ -6039,8 +6212,12 @@ cycle, and one reduced component detects. Its degree is at most
 unbounded isogeny transport and no appeal to the core index \(J\).
 \end{proof}
 
-\begin{lemma}[HD-COMP4: numerical fourfold bounds beyond the principal case]
+\begin{lemma}[Fourfold detector bounds for arbitrary polarization types]
 \label{lemma-hd-comp4}
+For a complex polarized Weil variety \((A,L,K)\) of dimension \(2n\) and signature \((n,n)\), \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational plane whose complexification is \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\oplus\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-cup-product orthogonal projector. A detector is an integral \(n\)-dimensional subvariety \(Y\) with \(e_W[Y]\ne0\); its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree, with value infinity for an empty set. Put \(\Delta=\chi(L)=\int_Ac_1(L)^{2n}/(2n)!\). In this result \(n=2\). An integral compatible maximal-order action means the stated \(\mathcal O_K\) action on the polarized fourfold, with complex conjugation as Rosati involution on \(K\).
+
+The Gaussian source constant is \(D_{G,6}=121\,993\,819\,950\,101\,299\,200\), for the principal Prym sixfold in SF-03.
+
 For compatible integral maximal-order actions the following hold on
 every fixed fourfold polarization datum, without a determinant
 restriction:
@@ -6078,8 +6255,12 @@ Weil projection. The displayed functions are increasing, so
 \(I\Delta\le f^8\Delta\) proves the stated bounds.
 \end{proof}
 
-\begin{lemma}[HD-U6: a fully explicit split-sixfold division bound]
+\begin{lemma}[Explicit split-sixfold and compensated division bounds]
 \label{lemma-hd-u6}
+For a complex polarized Weil variety \((A,L,K)\) of dimension \(2n\) and signature \((n,n)\), \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational plane whose complexification is \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\oplus\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-cup-product orthogonal projector. A detector is an integral \(n\)-dimensional subvariety \(Y\) with \(e_W[Y]\ne0\); its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree, with value infinity for an empty set. Put \(\Delta=\chi(L)=\int_Ac_1(L)^{2n}/(2n)!\).
+
+For a nonzero rational Weil class \(t\), \(c_t\) is the minimum of \(\max\{N,\deg_L Z^+,\deg_L Z^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles satisfying \(Nt=[Z^+]-[Z^-]\) in rational cohomology. The positive integer \(\delta\) clears the integral denominator of \(t\), and \(T=(-1)^n\int_A t^2>0\). Here \(m\) is positive and squarefree, \(\mathcal O_K=\mathbf Z[\tau]\), \(\operatorname{Nm}=\operatorname{Nm}_{K/\mathbf Q}\), and the source integer is \(d=4mL^2\) with the selected \(L\) from SF-QC01. The first bound has \(n=3\); the compensated fourfold bound has \(n=2\). The full Perry deformation premise, including its stated preprint status and hypotheses, is retained as in HD-CM6.
+
 For every class-number-one field \(K=\mathbf Q(\sqrt{-m})\),
 with \(d\) as in HD-CM6, polarization product \(\Delta\), and fixed
 integral order containing \(\mathbf Z+f\mathcal O_K\), the split
@@ -6107,8 +6288,10 @@ integral multiplier come from HD-U, so the numerical upper bounds
 do not introduce rational cycles.
 \end{proof}
 
-\begin{lemma}[HD-CM4: all fourfold determinants by compensation]
+\begin{lemma}[Fourfold CM detector bounds by compensation]
 \label{lemma-hd-cm4}
+For a complex polarized Weil variety \((A,L,K)\) of dimension \(2n\) and signature \((n,n)\), \(W_K(A)\subset H^{2n}(A,\mathbf Q)\) is the rational plane whose complexification is \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\oplus\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-cup-product orthogonal projector. A detector is an integral \(n\)-dimensional subvariety \(Y\) with \(e_W[Y]\ne0\); its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree, with value infinity for an empty set. Put \(\Delta=\chi(L)=\int_Ac_1(L)^{2n}/(2n)!\). Here \(n=2\), \(K=\mathbf Q(\sqrt{-m})\) with \(m\) positive and squarefree, and \(\mathcal O_K=\mathbf Z[\tau]\). The symbol \(d=4mL^2\) retains the selected integer \(L\) of SF-QC01, and \(D_{\rm CM}(m)\) retains the source's designated CM detector bound. The conductor \(f_t\) is the positive integer in the integral order \(\mathbf Z+f_t\mathcal O_K\). The Perry premise and its stated preprint status are retained from HD-CM6.
+
 For every class-number-one imaginary quadratic \(K\), the same
 explicit \(d\) and \(c_K=1+\operatorname{Nm}(\tau)\) give, on every
 fourfold determinant and integral maximal-order polarization datum,
@@ -6128,8 +6311,10 @@ The conductor statement uses the fourfold lattice index
 \(I\le f_t^8\) in the same pushforward argument.
 \end{proof}
 
-\begin{lemma}[HD-E6b: a fixed nonmaximal order]
+\begin{lemma}[Eisenstein sixfold detectors for a fixed nonmaximal order]
 \label{lemma-hd-e6b}
+For a polarized abelian variety \((A,L)\) of dimension \(2n\) with balanced imaginary-quadratic action by \(K\), let \(W=W_K(A)\) be the rational Weil plane whose complexification is the sum of the two top exterior-power lines \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\) and \(\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-pairing orthogonal projector. A detector is an integral \(n\)-dimensional subvariety with nonzero projected cycle class; its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree. For a rational Weil class \(t\), division complexity \(c_t\) is the minimum of \(\max\{N,\deg_LZ^+,\deg_LZ^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). Here \(n=3\), \(K=\mathbf Q(\omega)\) with \(\omega^2+\omega+1=0\), the signature is \((3,3)\), and the integral \(R_f\)-action is compatible with the specified polarization. The fixed positive integer \(f\) is the conductor, and \(\Delta\) is the product of the polarization elementary divisors. Retain the D-G34-01--07 prerequisites of HD-E6. The increasing source function is \(D_8(x)=(4G^8x)^8B_0\), with the same designated constants \(G,B_0\) as in that input.
+
 If the sixfold datum above has an integral action only of
 \(R_f=\mathbf Z+f\mathbf Z[\omega]\), the bound
 \[\delta_W(A,L)\le2D_8(f^{24}\Delta^2)\]
@@ -6152,9 +6337,13 @@ Thus \(2D_8((I\Delta)^2)\le2D_8(f^{24}\Delta^2)\), as required.
 No claim independent of an unbounded conductor is made.
 \end{proof}
 
-\begin{lemma}[HD-G04a: an effective supplier component detects after projection]
+\begin{lemma}[An effective supplier surface detects after projection]
 \label{lemma-hd-g04a}
 \emph{In its source, before it:} Throughout this section \(\pi:C\to X\) is a connected etale cyclic cover of degree four, \(g(X)=3\), and \(\sigma\) generates its deck group.
+
+Let \(C\to X\) be a connected étale cyclic cover of degree four with \(g(X)=3\) and deck generator \(\sigma\), so \(g(C)=9\). Put \(J=\operatorname{Jac}(C)\), \(B=\ker(\operatorname{Nm}_{C/(C/\langle\sigma^2\rangle)})^0\) and \(P=\ker(\operatorname{Nm}_{C/X})^0\). The variety \(B\) has dimension four and the natural integral Gaussian action; the Jacobian polarization satisfies \(\Theta|_B=2\xi\) for its principal polarization \(\xi\). The variety \(P\) has dimension six. Write \(W_4(C)\) for the Abel image of effective divisors of degree four, and identify \(\operatorname{Pic}^4(C)\) with its Jacobian torsor using a chosen degree-four line bundle when transporting \(\Theta\). The line bundle \(K_X\) is canonical. A connected component \(T_0\) of its norm fibre is a translate of \(P\).
+
+For a polarized abelian variety \((A,L)\) of dimension \(2n\) with balanced imaginary-quadratic action by \(K\), let \(W=W_K(A)\) be the rational Weil plane whose complexification is the sum of the two top exterior-power lines \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\) and \(\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-pairing orthogonal projector. A detector is an integral \(n\)-dimensional subvariety with nonzero projected cycle class; its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree. For a rational Weil class \(t\), division complexity \(c_t\) is the minimum of \(\max\{N,\deg_LZ^+,\deg_LZ^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). Here the Weil plane is that of the fourfold \(B\), and its detecting cycles are surfaces. The map \(1-\sigma^2:J\to B\) is the actual homomorphism induced by the deck involution, and a star denotes proper pushforward of cycles.
 
 Some irreducible surface component \(Y\) of
 \(W_4(C)\cap T_0\), for one connected norm-fibre component \(T_0\),
@@ -6196,9 +6385,13 @@ The Weil projector is orthogonal for the middle pairing on this
 primitive summand, so the nonzero pairing is precisely detection.
 \end{proof}
 
-\begin{theorem}[HD-G04: an explicit detector bound on the principal Prym component]
+\begin{theorem}[An explicit detector bound on the Gaussian principal Prym component]
 \label{theorem-hd-g04}
 \emph{In its source, before it:} Throughout this section \(\pi:C\to X\) is a connected etale cyclic cover of degree four, \(g(X)=3\), and \(\sigma\) generates its deck group.
+
+Let \(C\to X\) be a connected étale cyclic cover of degree four with \(g(X)=3\) and deck generator \(\sigma\), so \(g(C)=9\). Put \(J=\operatorname{Jac}(C)\), \(B=\ker(\operatorname{Nm}_{C/(C/\langle\sigma^2\rangle)})^0\) and \(P=\ker(\operatorname{Nm}_{C/X})^0\). The variety \(B\) has dimension four and the natural integral Gaussian action; the Jacobian polarization satisfies \(\Theta|_B=2\xi\) for its principal polarization \(\xi\). The variety \(P\) has dimension six. Write \(W_4(C)\) for the Abel image of effective divisors of degree four, and identify \(\operatorname{Pic}^4(C)\) with its Jacobian torsor using a chosen degree-four line bundle when transporting \(\Theta\). The line bundle \(K_X\) is canonical. A connected component \(T_0\) of its norm fibre is a translate of \(P\).
+
+For a polarized abelian variety \((A,L)\) of dimension \(2n\) with balanced imaginary-quadratic action by \(K\), let \(W=W_K(A)\) be the rational Weil plane whose complexification is the sum of the two top exterior-power lines \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\) and \(\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-pairing orthogonal projector. A detector is an integral \(n\)-dimensional subvariety with nonzero projected cycle class; its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree. For a rational Weil class \(t\), division complexity \(c_t\) is the minimum of \(\max\{N,\deg_LZ^+,\deg_LZ^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). Here \(S_{\rm Pr}\) is the connected principally polarized Gaussian Weil-fourfold component containing these cyclic Pryms, with its fixed integral \(\mathbf Z[i]\)-action, and \(\delta_W\) is measured with \(\xi\).
 
 For the Gaussian principal Prym component \(S_{\mathrm{Pr}}\), with
 polarization \(\xi\) and integral \(\mathbf Z[i]\) action,
@@ -6234,8 +6427,10 @@ Lemma~Dom together with the Chow argument) extends the same integer
 bound to the whole component.
 \end{proof}
 
-\begin{theorem}[HD-WQ: fixed quadratic multiplication removes a Gram factor]
+\begin{theorem}[Quadratic division bounds from fixed quadratic multiplication]
 \label{theorem-hd-wq}
+For a polarized abelian variety \((A,L)\) of dimension \(2n\) with balanced imaginary-quadratic action by \(K\), let \(W=W_K(A)\) be the rational Weil plane whose complexification is the sum of the two top exterior-power lines \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\) and \(\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-pairing orthogonal projector. A detector is an integral \(n\)-dimensional subvariety with nonzero projected cycle class; its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree. For a rational Weil class \(t\), division complexity \(c_t\) is the minimum of \(\max\{N,\deg_LZ^+,\deg_LZ^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). Retain all of the supplied Theorem W projector hypotheses. Here \(a\in K\) acts integrally, \([a]^*\) is its pullback action, \(R\) is the positive absolute value of the source's integral projector denominator, and \(\kappa\) is its specified degree mass: the integral detecting class \(y=R e_W[Y]\) has effective positive and negative representatives of degree at most \(\kappa D\). The positive integer \(\delta\) clears the denominators of \(t\) in integral cohomology. The source's chosen integral action and \(H>0\) condition remain in force.
+
 Use the setting and projector data of the supplied Theorem~W, with
 \(R\) replaced by its absolute value and \(\kappa\) its stated integral
 degree mass. Put
@@ -6267,7 +6462,7 @@ The Rosati adjoint and the two eigenvalues give
 \[A+A^\dagger=s\operatorname{id},\qquad
  A^\dagger A=q^2\operatorname{id}.\]
 Consequently the Gram matrix is exactly
-\[G=d\begin{pmatrix}1&s/2\\s/2&q^2\end{pmatrix}.\]
+\[G=d\begin{pmatrix}1&s/2\\ s/2&q^2\end{pmatrix}.\]
 This fixed shape is the point that permits cancelling a common
 factor from the original Cramer calculation.
 Let \(b_j=\langle\delta t,y_j\rangle\in\mathbf Z\), with the positive
@@ -6290,8 +6485,10 @@ the common factor was removed from the integer Gram formula before
 the cycles were assembled.
 \end{proof}
 
-\begin{theorem}[HD-G05: an integral Gaussian fourfold division constant]
+\begin{theorem}[An integral Gaussian fourfold division constant]
 \label{theorem-hd-g05}
+For a polarized abelian variety \((A,L)\) of dimension \(2n\) with balanced imaginary-quadratic action by \(K\), let \(W=W_K(A)\) be the rational Weil plane whose complexification is the sum of the two top exterior-power lines \(\bigwedge^{2n}H^1(A,\mathbf C)_\sigma\) and \(\bigwedge^{2n}H^1(A,\mathbf C)_{\bar\sigma}\). Write \(e_W\) for its middle-pairing orthogonal projector. A detector is an integral \(n\)-dimensional subvariety with nonzero projected cycle class; its degree is \(\int_Yc_1(L)^n\). The quantity \(\delta_W(A,L)\) is the least such degree. For a rational Weil class \(t\), division complexity \(c_t\) is the minimum of \(\max\{N,\deg_LZ^+,\deg_LZ^-\}\) over positive integers \(N\) and effective integral \(n\)-cycles with \(Nt=[Z^+]-[Z^-]\). Here \(n=2\), \(K=\mathbf Q(i)\), and every degree is computed with the given principal polarization \(\xi\). The class \(t\) is a nonzero rational Weil class and \(\delta>0\) is an integer with \(\delta t\) integral. The source-component value is \(D_{\rm Pr}=914\,248\,581\,120\) from HD-G04.
+
 Let \((A,\xi,\mathbf Z[i])\) be a principally polarized Gaussian Weil
 fourfold possessing a detector of degree at most the integer \(D\).
 For \(\delta t\) integral and \(T=\int t^2>0\), put \(h=\lceil\sqrt T\rceil\).
@@ -8104,14 +8301,16 @@ More precisely, the successive intersections are local complete intersections in
 \section{Grothendieck's Hodge-index route after sign-only purity}
 \label{section-grothendieck-s-hodge-index-route-after-s-17}
 
-\begin{proposition}[SN-12: a concrete counterexample to the literal U-02 wording]
+\noindent
+Results library, Chapter 199. This chapter follows the algebraic Hodge-index and Lefschetz route after the source's sign-only purity input, and keeps track of the exact positivity and algebraicity maps. Results 199.1–199.5 state the critical Lefschetz criteria; 199.6–199.9 apply CM-Hodge and finite-field positivity inputs. The CM-Hodge premise in 199.6–199.7 is discharged by van Hoften–Sempliner (2026), Theorem I of hexagon:2610.00259v2, with the supplied Milne consequences and their stated scopes retained. Results 199.10–199.16 examine concrete representation interfaces, diamond projectors and Bessel periods, while 199.17 gives binomial matrices for integral Lefschetz-order indices. The external locators also include Kleiman and Milne, while complete source definitions of several named Lean interfaces and IF-02 are absent and explicitly recorded. The stated tagless Stacks connection for the order calculations is Commutative Algebra; the chapter follows 198 and leads to the local Lefschetz and cycle restrictions in 200.
+
+\begin{proposition}[A simple CM fourfold with classes beyond divisor products]
 \label{proposition-sn-12}
-With the supplied 032 theorem, there is a simple complex CM abelian
+There is a simple complex CM abelian
 fourfold with algebraic codimension-two classes that are not generated by
-divisors. Thus the predecessor's literal U-02 sentence
+divisors. Thus the sentence
 ``Every algebraic class on an arbitrary CM abelian variety is a Lefschetz
-class'' is false, even though the intended Q2c positivity question is
-closed by SN-11.
+class'' is false, while the index positivity assertion of the preceding theorem holds. Here an algebraic class is a rational cohomology class of an algebraic cycle, and a Lefschetz class is a class in the rational subalgebra generated by divisor classes. A simple abelian variety has no proper nonzero abelian subvariety; a CM abelian fourfold has an action by a commutative semisimple rational algebra of dimension eight. The algebraicity input is the CM Hodge theorem of van Hoften and Sempliner, Theorem I.
 \end{proposition}
 
 

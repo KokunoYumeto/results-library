@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,11 +26,18 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{topology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 51 of them, from 14 papers. Some of them are statements of Grothendieck from his manuscripts (Montpellier archive), with this project's reconstruction of the precise statement and of the proof; each says so beside it, with its cote. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Effective and ineffective lifts of Mulmuley's rank-three algebra, after Forsberg}
+\section{Effective and ineffective lifts of Mulmuley’s rank-three algebra, after Forsberg}
 \label{section-effective-and-ineffective-lifts-of-mulmu-1}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 716. This chapter separates signed Laurent coefficients from their occupied supports and studies when associative algebra structures lift to nonnegative positive and negative multiplicities. The effective-lift theorem (thm:lifts-main) records five specified rank-three constructions and their cancellation counts, while thm:no-bottom-main and the bottom-support obstructions distinguish unrestricted support changes from rescalings or shifts of a fixed basis. The obstruction thm:nonliftable-main uses the output relation attributed to Forsberg (2015), and thm:minimal-basis-rank-main identifies basis rank three as the first obstruction. The dimension criterion (prop:criterion) reduces effectivity to associative dimension tables, coefficientwise domination and parity, while prop:unimodality corrects the displayed rank-three normalization of Mulmuley (2008). The word-descent and rank-four minor results retain the dimension bound attributed to Blasiak, Mulmuley, and Sohoni (2013), with missing generator displays and certificate inputs explicitly recorded. Further results treat adelic support, the measured defect transform, monomial symmetries and local systems, split Higgs coefficients, and the simple-pole obstruction for fixed trace representations. The checked Stacks comparisons concern Commutative Algebra and Categories, with additional new placements in Fields, Topology, Cohomology of Schemes, and The Trace Formula; supplied placements that identified only general background are corrected at the level of the complete result. The chapter continues the finite-algebra and trace distinctions of chapters 0703 and 0711 and is continued by the later split-zero and module-structure chapters.
+
+\begin{proposition}[Monomial local systems and finite covers]
 \label{proposition-prop-cover-local-system}
+For a commutative ring \(R\), let \(R_0=R\sqcup\{\tau\}\) be the semiring obtained by adjoining a new additive zero \(\tau\): it is an additive identity and a multiplicative absorbing element, while operations on the old elements of \(R\) are unchanged. Thus the old ring zero \(0_R\) is distinct from absence \(\tau\). The support map \(R_0\to\mathbb B=\{0,1\}\) sends \(\tau\) to \(0\) and every old ring element to \(1\), with join as Boolean addition and meet as multiplication.
+
+Use local systems on a connected space in the category stated in the source, with compatible isomorphisms as morphisms. A monomial transition has one invertible scalar in each row and column. For a loop, its induced permutation has cycles; a cycle of length \(r\) whose scalar multipliers have product \(w\) contributes \(t^r-w\) to the ordinary characteristic polynomial, and the determinant of \(1-tA\) is the product of \(1-wt^r\) over these cycles. A degree-\(n\) covering local system means a locally constant \(n\)-element sheet system with its associated finite cover.
+
 In the usual local-system category of a connected space, rank \(n\) local
 systems with monomial transition maps are equivalent to degree \(n\) finite
 covering local systems equipped with a rank-one local system on the cover.
@@ -1187,21 +1194,19 @@ it does not silently assert that every arbitrarily chosen
 completion of a tower is compatible.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 1}
-\label{section-les-derivateurs-categories-localizers-as-6}
+\section{Finite coefficient diagrams and realization of finiteness obstructions}
+\label{section-finite-coefficient-diagrams-and-realizat-6}
 
-\begin{lemma}[The coefficient matrices and their controlled homotopies]
+\noindent
+Results library, Chapter 599. This chapter constructs finite categorical models for finite homotopy-coherent coefficient data over a connected base. Lemma 599.1 represents the specified maps and higher homotopies by finite retractive categories and carries them through tensor products and finite homotopy colimits. Lemma 599.2 realizes integral group-ring matrices with controlled degree-m chain homotopies. Theorem 599.3 combines these constructions with the parity monoids and alternating-projector calculation in chapter 592 to realize prescribed reduced projective classes as Wall finiteness obstructions. The proof invokes Wall’s (1965) finite-domination criterion and extends the background of the Stacks chapters Topology, Simplicial Methods and More on Algebra; the source’s separate question label D1 is documented as an unresolved source reference in the corresponding row.
+
+\begin{lemma}[Realizing group-ring matrices with controlled nullhomotopies]
 \label{lemma-d-coefficient-matrices}
-Let \(K\) be a finite connected CW complex of dimension \(k\), with
-fundamental group \(\pi\), and take \(m>k+1\), \(m\geq3\).
-Put \(Y=K\vee\bigvee_{j=1}^N S^m\), as a retractive space over \(K\).
-Every endomorphism of the free \(\mathbb Z\pi\)-module on the sphere
-cells is represented by a map \(Y\to Y\) in the derived retractive
-homotopy category. In particular, for \(q=1-e\), choose coefficient maps representing
-\(e\) and \(q\) and one derived nullhomotopy for each of \(eq=0\) and
-\(qe=0\). These two nullhomotopies have finite coefficient
-representatives, including their specified over-\(K\) homotopies.
-Their cellular chain homotopies in degree \(m\) can be taken zero.
+Let \(K\) be a finite connected CW complex of dimension \(k\), choose a base point, and write \(\pi=\pi_1(K)\). Let \(m\) be an integer with \(m>k+1\) and \(m\geq3\). Form \(Y\) by wedging \(K\) with a finite family of \(N\) copies of \(S^m\) at that base point. Regard \(Y\) as a retractive space \(K\xrightarrow{i}Y\xrightarrow{r}K\), where \(i\) is the inclusion and \(r\) collapses the spheres, so \(ri=\operatorname{id}_K\). A map under and derived-over \(K\) fixes the section and is equipped with a specified homotopy \(rf\simeq r\) relative to that section; homotopies between such maps include the corresponding coherence over \(K\).
+
+Let \(E=(\mathbb Z\pi)^N\) be the free group-ring module on the sphere cells, using a fixed consistent left or right module convention. Every \(\mathbb Z\pi\)-linear endomorphism of \(E\) is represented by a map \(Y\to Y\) in the derived retractive homotopy category over \(K\).
+
+In particular, let \(e:E\to E\) be idempotent, \(e^2=e\), and put \(q=1_E-e\). Choose coefficient maps representing \(e\) and \(q\), and choose one derived nullhomotopy for each of \(eq=0\) and \(qe=0\), where the zero retractive map is \(ir:Y\to Y\). Both specified nullhomotopies have finite coefficient representatives, including their specified over-\(K\) homotopies and coherence: their maps and parameter homotopies can be represented by finite CW coefficient data with finitely many interval parameters. Their induced cellular chain-homotopy components out of degree \(m\) can be taken to be zero.
 \end{lemma}
 
 
@@ -1690,17 +1695,15 @@ The preceding argument verifies the hypotheses and derives the particular
 counterexample. Replacing \(C_2\) by any group gives the final assertion.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 2}
-\label{section-les-derivateurs-categories-localizers-as-8}
+\section{Finite-category models and size obstructions for the complex projective plane}
+\label{section-finite-category-models-and-size-obstruct-8}
 
-\begin{lemma}[Integral recognition of a retracted subspace]
+\noindent
+Results library, Chapter 600. This chapter studies finite categories whose nerve realizations have the homotopy type of the complex projective plane, counting all morphisms including identities. Its lower-bound arguments combine rational cup products, minimal ideals, retracts and precise support-graph budgets; results 600.4 and 600.17 give successive global bounds, while more specialized statements retain their original corner and state restrictions. Results 600.63 and 600.68 give actual act-cone comparisons, and result 600.81 repeats the sharp three-state minimum retained in 592.494. The explicit acyclic constructions in 600.36, 600.70, 600.87 and 600.91 have five objects with successively smaller morphism counts; their supplied proofs describe integral homology, primitive cup squares and simple-connectivity certificates. The proofs invoke Quillen (1973), Theorem A, and Hatcher (2002), Proposition 4C.3, while the categorical and module arguments extend the background of the Stacks chapters Categories, Simplicial Methods, Homological Algebra, Derived Categories and Topology. This chapter continues the finite-monoid and collage calculations of chapters 592 and 597, with historical computation reports retained at the level actually checked in this cleanup.
+
+\begin{lemma}[Recognizing a projective-plane retract from relative products or rational homology]
 \label{lemma-cp2-a-retract-relative-products}
-Let \(i:Y\hookrightarrow X\) be a CW-subcomplex inclusion with a
-continuous retraction \(r:X\to Y\), and suppose \(X\simeq\mathbb{C}P^2\).
-If every product of positive-degree integral relative cohomology
-classes in \(H^*(X,Y;\mathbb Z)\) is zero, then \(i\) is a homotopy
-equivalence. The same conclusion holds if \(i\) is a rational
-homology equivalence.
+Let \(i:Y\hookrightarrow X\) be the inclusion of a CW subcomplex and let \(r:X\to Y\) be a continuous retraction, so \(r\circ i=\operatorname{id}_Y\). Suppose \(X\simeq\mathbb{CP}^2\). If every cup product of positive-degree classes in \(H^*(X,Y;\mathbb Z)\) is zero, then \(i\) is a homotopy equivalence. The same conclusion holds under the alternative assumption that \(i\) induces isomorphisms on rational homology in every degree.
 \end{lemma}
 
 
@@ -1733,10 +1736,13 @@ in degrees two and four to be integral isomorphisms. The same
 Whitehead argument applies.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 3}
-\label{section-les-derivateurs-categories-localizers-as-9}
+\section{Finite monoid classifying spaces and finite simply connected CW types}
+\label{section-finite-monoid-classifying-spaces-and-fin-9}
 
-\begin{theorem}[R9 Theorems 1.1 and 1.2]
+\noindent
+Results library, Chapter 603. This chapter connects bounded integral homology of finite-monoid classifying spaces with finite simply connected CW homotopy type. Its K-theoretic nilpotence argument and finite-group comparison results support the monoid equivalences and the obstruction from nontrivial fundamental group. The realization direction explicitly uses Ben-Bassat’s Theorem C (2026), as cited in the supplied proof. The final result gives the real projective plane as a counterexample to a finite-fundamental-group criterion and states the corrected simple-connectivity criterion. These results extend the contextual background of the Stacks chapters Topology and Simplicial Methods; the specialized K-theory assertions are not assigned an unsupported equivalent tag.
+
+\begin{theorem}[Maps from finite groups into cohomologically bounded spaces have trivial finite fundamental-group image]
 \label{theorem-cp2-c-finite-group-maps}
 \emph{In its source, before it:} In this subsection, a finite monoid is regarded as a category with one object.
 
@@ -1792,10 +1798,13 @@ conjugates the induced group homomorphism and does not change either
 conclusion.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 4}
-\label{section-les-derivateurs-categories-localizers-as-10}
+\section{Finite monoids, collage obstructions and the projective-plane minimum}
+\label{section-finite-monoids-collage-obstructions-and--10}
 
-\begin{lemma}[Relative classes in a cofiber annihilate extending classes]
+\noindent
+Results library, Chapter 608. This chapter gives finite-monoid and two-object-category obstructions for complex projective-plane homotopy type. It develops actual induced-biset comparisons, minimal-group and band quotients, rational cup-product obstructions, local-algebra Tor constraints and finite actor-image classifications. It distinguishes analytical reductions and historical finite-search completions, and preserves their chosen source orientations and precise state bounds. The chapter proves minimum monoid order 23 with two ordinary isomorphism classes and supplies a two-object 22-morphism construction; those conclusions are separate from lower bounds for arbitrary categories. Finite CW type, bounded rational homology and low-degree comparison are not interchanged. Its contextual Stacks background is Categories, Simplicial Methods, Homological Algebra and Derived Categories.
+
+\begin{lemma}[Relative cofiber classes annihilate every degree-two class]
 \label{lemma-cp2-a-cofiber-relative-annihilator}
 \emph{In its source, before it:} All cohomology in this subsection has rational coefficients.
 
@@ -2157,21 +2166,21 @@ because its nerve has finitely many simplices in each degree.
 Apply the connected assertion to its finitely many components.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 5}
-\label{section-les-derivateurs-categories-localizers-as-13}
+\section{Totality, affine exactness and cyclic attachment obstructions}
+\label{section-totality-affine-exactness-and-cyclic-att-13}
+
+\noindent
+Results library, Chapter 612. This chapter compares totality of set-action categories with exactness of abelian and ring-module colimits, using affine equalizers, derived-colimit obstructions, strict ordered predimension categories and repaired cyclic attachments. It gives explicit finite witnesses, stabilizer and inverse-limit criteria, and distinguishes conditional local attachment lemmas, selected constructions and claims about all admissible repaired AKR constructions. Missing standing definitions of the last construction are recorded at the affected results. The chapter extends the contextual material of the Stacks project in Categories, Homological Algebra and Simplicial Methods; its compact inverse-limit criterion generalizes Topology tag0A2R, and Categories tag002P supplies the general colimit presentation used in the zero normal form. Author-year references actually supplied include Gabriel and Ulmer (1971), Isbell and Mitchell (1973, 1976), Adamek, Koubek and Reiterman (1981), Goerss and Jardine (2009), Evans, Hubicka and Nesetril (2019), and Hubicka and Nesetril (2019). Historical finite computations remain historical check reports.
 
 \begin{theorem}[Compact inverse limits and finite-pattern Ramsey]
 \label{theorem-cd-compact-ramsey}
-Let \(A\) be a small nonempty category with common successors. The following
-are equivalent.
+Let \(A\) be a small nonempty category with common successors: any two objects admit arrows to one common target. The following conditions are equivalent.
 
 \begin{enumerate}
 \item
-  Every contravariant diagram \(X:A^{\mathrm{op}}\to
-  \mathrm{CompHaus}\) of nonempty compact Hausdorff spaces has a nonempty
-  strict inverse limit.
+  Every contravariant diagram \(X:A^{\mathrm{op}}\to\mathrm{CompHaus}\) of nonempty compact Hausdorff spaces and continuous maps has a nonempty strict inverse limit.
 \item
-  \(A\) has the finite-pattern morphism Ramsey property.
+  For any objects \(p,q\), any finite subset \(S\subseteq A(p,q)\), and any positive integer \(c\), there is an object \(r\) such that every colouring \(\chi:A(p,r)\to\{1,\ldots,c\}\) admits an arrow \(g:q\to r\) for which \(\chi\) is constant on \(gS=\{gf:f\in S\}\).
 \end{enumerate}
 
 No bound on the hom-sets is assumed.
@@ -2246,15 +2255,12 @@ over all such entourages is exactly the equality condition. Compactness
 therefore supplies a point satisfying every equation. This proves (1).
 \end{proof}
 
-\begin{theorem}[Totality guarantees compact convex limits]
+\begin{theorem}[Totality does not force compact convex inverse limits]
 \label{theorem-cc-convex-counterexample}
-There is a nonempty connected quasi-filtered small category \(A\) and
-a contravariant diagram of nonempty finite-dimensional compact convex
-sets, with continuous affine transition maps, whose strict inverse
-limit is empty. One may take \(A=K^*\) as above, or the countable
-category \(A=\mathcal C_\delta\), which is total by
-Theorem~[A:predimension-total]. Thus the proposed implication
-fails even under totality.
+Let \(\mathcal C_\delta\) have the nonempty finite ordered \(3\)-uniform hypergraphs with \(\delta(U)=2|U|-3|E(U)|>0\) for every nonempty induced vertex subset, and increasing induced embeddings whose images \(B\) are strictly closed: \(\delta(U)>\delta(B)\) whenever \(B\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\) lies in the target. Use one representative on each finite ordered vertex set. There is a nonempty connected quasi-filtered small category \(A\) and a contravariant diagram of nonempty finite-dimensional compact convex sets with continuous affine transition maps and empty strict inverse limit. One may take the countable category \(A=\mathcal C_\delta\), which is total, or the source's fixed repaired AKR union \(A=K^*\). Here total means that every connected component of the category of elements of every covariant set-valued action is weakly contractible. An explicit diagram is as follows. Let \(V\) be the singleton, \(W\) the ordered three-point single-edge object, and \(v_i:V\to W\) its three point maps. For \(P_X=A(V,X)\) and \(E_X=A(W,X)\), set
+\[\mathcal C(X)=\left\{(\phi_1,\phi_2)\in[-1,1]^{2P_X}:\ 
+\phi_1(gv_2)-\phi_1(gv_1)+\phi_2(gv_3)-\phi_2(gv_1)\geq1\text{ for every }g\in E_X\right\}.\]
+For \(u:X\to Y\), the map \(\mathcal C(Y)\to\mathcal C(X)\) restricts each function along \(P_X\to P_Y\), \(v\mapsto uv\). These sets are nonempty compact convex sets, but the diagram has no compatible family. Thus totality does not guarantee nonempty inverse limits of such compact convex diagrams.
 \end{theorem}
 
 
@@ -2310,13 +2316,11 @@ the corresponding properties and totality of \(\mathcal C_\delta\)
 are proved in Theorem~[A:predimension-total].
 \end{proof}
 
-\begin{lemma}[The proposed compact strengthening of totality]
+\begin{lemma}[Totality does not force compact inverse-limit existence or finite-pattern Ramsey]
 \label{lemma-cd-unresolved}
-Totality does not imply either equivalent compact-limit or
-finite-pattern Ramsey condition of Theorem~\ref{theorem-cd-compact-ramsey}.
-In particular there is a countable total category with common
-successors admitting a contravariant diagram of nonempty compact
-Hausdorff spaces whose inverse limit is empty.
+A category is total if each connected component of the category of elements of every covariant set-valued functor has weakly contractible nerve. For \(X:A\to\mathbf{Set}\), this category has objects \((a,x)\), \(x\in X(a)\), and arrows \(f:(a,x)\to(b,y)\) satisfying \(X(f)x=y\). Write \(B\) for nerve realization. Totality implies neither the condition that every contravariant diagram of nonempty compact Hausdorff spaces and continuous maps have a nonempty strict inverse limit, nor its equivalent finite-pattern morphism Ramsey condition. The latter asks, for each finite \(S\subseteq A(p,q)\) and finite number of colours, for a target \(r\) such that every colouring of \(A(p,r)\) is constant on \(gS\) for some \(g:q\to r\).
+
+In particular there is a countable total category with common successors and a contravariant diagram of nonempty compact Hausdorff spaces with empty inverse limit. A witness is a countable skeleton of the following category. Let \(\mathcal C_\delta\) have nonempty finite linearly ordered three-uniform hypergraphs \(X\) with \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\). Here \(E_X(U)\) is the induced edge set. A substructure \(B\leq X\) is strong if it is induced and \(\delta_X(U)>\delta_X(B)\) for every \(B\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq X\); arrows are increasing induced embeddings with strong image. Let \(V\) be the singleton and \(W\) the ordered three-vertex one-edge object, with increasing vertex embeddings \(v_1,v_2,v_3:V\to W\).
 \end{lemma}
 
 

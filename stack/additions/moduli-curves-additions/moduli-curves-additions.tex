@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,23 +26,28 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{moduli-curves-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 20 of them, from 5 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
-\label{section-grothendieck-s-conformal-surgery-thesis--1}
+\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
+\label{section-conformal-surgery-algebraic-reconstructi-1}
 
-\begin{theorem}[The four-point groupoid of 67/089]
+\noindent
+Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
+
+\begin{theorem}[Four-point curves and their Klein-group quotient groupoid]
 \label{theorem-a-fourpoint-groupoid}
 \emph{In its source, before it:} All statements in this subsection that use an octahedron assume that the characteristic is different from~2.
 
-Let \(k\) be algebraically closed of characteristic different from~2.
-For a four-element set \(I\), let \(V(I)\) be its canonical Klein group of
-double transpositions and let \(J(I)=V(I)\setminus\{1\}\).
-Let \(Z(J)\) be the projective line with its three labelled distinct
-points indexed by \(J\), and write \(Z(J)^*\) for the complement of those
-points. There is an equivalence between the groupoid of four-point
-curves \((X,I\hookrightarrow X)\), with bijections of \(I\) allowed, and
-the groupoid of \((I,\zeta)\) with \(\zeta\in Z(J(I))^*\).
-This remains true in characteristic~5. The construction retains
-\(V(I)\) and does not attempt to recover it from a bare six-point set.
+Let \(k\) be an algebraically closed field of characteristic different from \(2\). For a four-element set \(I\), let \(V(I)\subset\operatorname{Sym}(I)\) be the canonical Klein four group consisting of the identity and the three double transpositions, and put \(J(I)=V(I)\setminus\{1\}\). Let \(Z(J)\) be a projective line with three distinct labelled points indexed by a three-element set \(J\), and let \(Z(J)^*\) be the complement of those points. A bijection of label sets induces the unique projective isomorphism preserving the three labelled points.
+
+There is an equivalence between the following groupoids:
+
+\begin{enumerate}
+\item
+  Four-pointed genus-zero curves \((X,I\hookrightarrow X)\) over \(k\), where \(X\simeq\mathbb P^1_k\) and the four points are distinct; arrows are projective isomorphisms together with compatible bijections of \(I\).
+\item
+  Pairs \((I,\zeta)\) with \(\zeta\in Z(J(I))^*(k)\); an arrow is a bijection \(\sigma:I\to I'\) whose induced projective map \(Z(J(I))\to Z(J(I'))\) carries \(\zeta\) to \(\zeta'\).
+\end{enumerate}
+
+The equivalence sends a four-point curve to the common image of its four marks in \(X/V(I)\), whose three branch points are labelled by the nontrivial stabilizers. This remains valid in characteristic \(5\). It retains the specified \(V(I)\)-action and does not reconstruct it from an unlabelled six-point set.
 \end{theorem}
 
 
@@ -88,11 +93,11 @@ hold, so the larger stabilizer of the unlabelled six-point set is
 irrelevant.
 \end{proof}
 
-\begin{proposition}[The stack and coarse space in Lead L7]
+\begin{proposition}[Unordered four-point curves and their coarse quotient (Stacks 0DUR input)]
 \label{proposition-a-unordered-stack}
 \emph{In its source, before it:} All statements in this subsection that use an octahedron assume that the characteristic is different from~2.
 
-Put \(R=\mathbb Z[1/2,i]\), and
+Here a genus-zero curve over an \(R\)-scheme means a smooth proper curve with geometrically connected genus-zero fibres, and the unordered divisor is finite étale of degree four over that scheme. The group \(V_4\subset\mathfrak S_4\) is the Klein four group consisting of the identity and the three double transpositions. Put \(R=\mathbb Z[1/2,i]\), and
 \(U=\operatorname{Spec}R[\lambda,\lambda^{-1},(1-\lambda)^{-1}]\).
 The stack of genus-zero curves with an unordered finite étale
 degree-four divisor is
@@ -164,10 +169,9 @@ these ordered charts and their descent data, giving its claimed
 interpretation.
 \end{proof}
 
-\begin{proposition}[The genuine local statement]
+\begin{proposition}[Local plumbing coordinates and their normal tensor lines]
 \label{proposition-a-plumbing}
-\textbf{Status: Known, with the comparison explicitly limited to germs..}~
-For a stable complex curve \(Y\) and a multicurve \(\Gamma\) representing
+Let \(Y\) be a stable nodal complex curve and write \(p_e^+,p_e^-\) for the two preimages of node \(e\) in its normalization; the tangent lines below are the tangent lines of these smooth branches. The Dehn-twist quotient identifies markings differing by twists around the disjoint vanishing curves corresponding to the nodes. For a stable complex curve \(Y\) and a multicurve \(\Gamma\) representing
 its nodes, choose holomorphic coordinates \(z_e,w_e\) near the two
 branches of each node and local parameters \(u\) for the pointed
 normalization. For sufficiently small \(t_e\), the equations

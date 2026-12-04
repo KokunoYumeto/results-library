@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,11 +26,16 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{functors-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 8 of them, from 3 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
-\label{section-grothendieck-s-conformal-surgery-thesis--1}
+\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
+\label{section-conformal-surgery-algebraic-reconstructi-1}
 
-\begin{theorem}[The exact module version of scan~039]
+\noindent
+Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
+
+\begin{theorem}[Formal and ordinary additive-group actions on arbitrary tensor modules]
 \label{theorem-c-module-actions}
+Let \(K\) be a commutative \(\mathbb Q\)-algebra. An operator \(u\) on a \(K\)-module is locally nilpotent if every vector is killed by some power of \(u\). Its exponential is \(\exp(u)m=\sum_{j\ge0}u^j(m)/j!\), a finite sum for each \(m\). For a commutative \(K\)-algebra \(R\), put \(M_R=M\otimes_KR\) and \(u_R=u\otimes1\). The ordinary additive group has \(\mathbb G_a(R)=(R,+)\), and the formal additive group has \(\widehat{\mathbb G}_a(R)=(\operatorname{Nil}(R),+)\), the nilpotent elements with addition. Here \(\operatorname{Aut}(\mathcal M)(R)=\operatorname{Aut}_R(M_R)\), and the displayed homomorphisms are natural families of group actions by \(R\)-linear automorphisms. A globally nilpotent endomorphism has one power zero on the whole module.
+
 For any \(K\)-module \(M\), let \(\mathcal M(R)=M\otimes_K R\) and
 \(\widehat{\mathbb G}_a(R)=\operatorname{Nil}(R)\). Natural \(R\)-linear additive-group actions on \(\mathcal M\) satisfy
 \begin{align*}
@@ -54,8 +59,12 @@ For an ordinary action the same evaluation over \(K[t]\) gives, for each \(m\), 
 For nonnecessity, take \(K=\mathbb Q[x]\) and \(M=\bigoplus_{n\geq0}K/(x-n)\). Distinct summands have zero \(K\)-linear Hom, so every endomorphism is diagonal by scalars in \(\mathbb Q\). A locally nilpotent diagonal endomorphism is zero. This \(M\) is not finitely generated, but the stated restricted map is still bijective. In contrast, for \(K=\mathbb Q\), \(M=\mathbb Q[x]\), differentiation is locally nilpotent but not globally nilpotent, and its action is translation of polynomials. This verifies the needed correction without asserting finite generation to be necessary.
 \end{proof}
 
-\begin{theorem}[Exact images, fibers, and bijectivity criteria]
+\begin{theorem}[Exact images and fibres of exponential maps for module functors]
 \label{theorem-c-functor-criterion}
+Work over a commutative \(\mathbb Q\)-algebra \(K\). An \(\mathcal O\)-module functor \(\mathcal M\) assigns an \(R\)-module \(\mathcal M(R)\) to each commutative \(K\)-algebra \(R\), with functorial semilinear transition maps; \(\mathcal O(R)=R\). Let \(E\) be the ring of natural endomorphisms \(u=(u_R)\) with every \(u_R\) \(R\)-linear. Let \(H\) be the additive group of natural families of \(R\)-bilinear maps \(\operatorname{Nil}(R)\times\mathcal M(R)\to\mathcal M(R)\), and define
+\[\delta:E\to H,\qquad\delta(u)_R(\lambda,m)=\lambda u_R(m).\]
+The cokernel is \(H/\delta(E)\). Formal actions are natural homomorphisms from \((\operatorname{Nil}(R),+)\) to the \(R\)-linear automorphisms of \(\mathcal M(R)\); ordinary actions use every \(\lambda\in R\). For \(u\in E\), the formal exponential is \(\bar e_{u,R}(\lambda)=\sum_{j\ge0}\lambda^ju_R^j/j!\), finite because \(\lambda\) is nilpotent. The ordinary exponential \(e_u\) uses the same formula for all scalars when one power \(u^r\) is zero in \(E\). A unipotent operator has nilpotent difference from the identity, and its finite logarithm is \(\sum_{j\ge1}(-1)^{j+1}(U-1)^j/j\).
+
 For an arbitrary \(\mathcal O\)-module functor:
 
 \begin{enumerate}
@@ -80,8 +89,12 @@ To justify that the logarithms used here form an additive natural map, note that
 For an ordinary action in the image, \(u^r=0\) supplies the uniform exponent, and its logarithm is \(\lambda u_R\), so the tests are necessary. If they hold, put \(u_R=\log\rho_R(1)\). This defines a natural endomorphism \(u\in E\), and \(u^r=0\) because logarithm is a polynomial without constant term in \(\rho(1)-1\). Scalar linearity with parameter \(1\) gives \(\log\rho_R(\lambda)=\lambda u_R\), proving sufficiency. Finally evaluation at \(1\) followed by the logarithm recovers \(u\), proving injectivity.
 \end{proof}
 
-\begin{proposition}[Universal bijectivity in the question on scan~044]
+\begin{proposition}[Two explicit failures of exponential bijectivity for module functors]
 \label{proposition-c-functor-counterexamples}
+Work over a commutative \(\mathbb Q\)-algebra \(K\). An \(\mathcal O\)-module functor \(\mathcal M\) assigns an \(R\)-module \(\mathcal M(R)\) to each commutative \(K\)-algebra \(R\), with functorial semilinear transition maps; \(\mathcal O(R)=R\). Let \(E\) be the ring of natural endomorphisms \(u=(u_R)\) with every \(u_R\) \(R\)-linear. Let \(H\) be the additive group of natural families of \(R\)-bilinear maps \(\operatorname{Nil}(R)\times\mathcal M(R)\to\mathcal M(R)\), and define
+\[\delta:E\to H,\qquad\delta(u)_R(\lambda,m)=\lambda u_R(m).\]
+The cokernel is \(H/\delta(E)\). Formal actions are natural homomorphisms from \((\operatorname{Nil}(R),+)\) to the \(R\)-linear automorphisms of \(\mathcal M(R)\); ordinary actions use every \(\lambda\in R\). For \(u\in E\), the formal exponential is \(\bar e_{u,R}(\lambda)=\sum_{j\ge0}\lambda^ju_R^j/j!\), finite because \(\lambda\) is nilpotent. The ordinary exponential \(e_u\) uses the same formula for all scalars when one power \(u^r\) is zero in \(E\). A unipotent operator has nilpotent difference from the identity, and its finite logarithm is \(\sum_{j\ge1}(-1)^{j+1}(U-1)^j/j\). Here \(R_{\mathrm{red}}=R/\operatorname{Nil}(R)\) and \(\Omega_{R/\mathbb Q}\) is the module of Kähler differentials, with universal derivation \(d:R\to\Omega_{R/\mathbb Q}\).
+
 Both maps asked about on cote~68, scan~044, fail to be bijective for general module functors. The manuscript poses a question here, not an assertion of bijectivity.
 
 \begin{enumerate}
@@ -104,8 +117,12 @@ For the formal restriction, use \(R=\mathbb Q[\varepsilon]/(\varepsilon^2)\). He
 \(\rho_R(\varepsilon)-1=\varepsilon u_R\), since \(\varepsilon^2=0\). The second component of \(\varepsilon u_R(1,0)\) is zero, whereas that of \((\rho_R(\varepsilon)-1)(1,0)\) is \(d\varepsilon\). This contradiction proves the claim. The obstruction is the failure of the logarithmic parameter map to lie in the image of \(\delta\); its scalar linearity also fails, for example \(d(t\varepsilon)\ne t\,d\varepsilon\) over \(\mathbb Q[t,\varepsilon]/(\varepsilon^2)\).
 \end{proof}
 
-\begin{theorem}[A structural base-extension criterion, including internal Hom]
+\begin{theorem}[Base-extension criteria for additive actions, including arbitrary internal Hom]
 \label{theorem-c-functor-basechange}
+Work over a commutative \(\mathbb Q\)-algebra \(K\). An \(\mathcal O\)-module functor \(\mathcal M\) assigns an \(R\)-module \(\mathcal M(R)\) to each commutative \(K\)-algebra \(R\), with functorial semilinear transition maps; \(\mathcal O(R)=R\). Let \(E\) be the ring of natural endomorphisms \(u=(u_R)\) with every \(u_R\) \(R\)-linear. Let \(H\) be the additive group of natural families of \(R\)-bilinear maps \(\operatorname{Nil}(R)\times\mathcal M(R)\to\mathcal M(R)\), and define
+\[\delta:E\to H,\qquad\delta(u)_R(\lambda,m)=\lambda u_R(m).\]
+The cokernel is \(H/\delta(E)\). Formal actions are natural homomorphisms from \((\operatorname{Nil}(R),+)\) to the \(R\)-linear automorphisms of \(\mathcal M(R)\); ordinary actions use every \(\lambda\in R\). For \(u\in E\), the formal exponential is \(\bar e_{u,R}(\lambda)=\sum_{j\ge0}\lambda^ju_R^j/j!\), finite because \(\lambda\) is nilpotent. The ordinary exponential \(e_u\) uses the same formula for all scalars when one power \(u^r\) is zero in \(E\). A unipotent operator has nilpotent difference from the identity, and its finite logarithm is \(\sum_{j\ge1}(-1)^{j+1}(U-1)^j/j\). The canonical scalar-extension map for an \(R\)-algebra \(S\) sends \(m\otimes s\) to \(s\) times the transition image of \(m\). For \(P_R=P\otimes_KR\) and \(Q_R=Q\otimes_KR\), the internal-Hom functor uses the natural extension of each \(R\)-linear map \(P_R\to Q_R\) to \(S\).
+
 Let \(\mathcal M\) be an arbitrary \(\mathcal O\)-module functor over the commutative \(\mathbb Q\)-algebra \(K\).
 
 \begin{enumerate}
@@ -147,8 +164,12 @@ Finally, if \(S=R[t]/(t^{n+1})\), then \(S\) is finite free over \(R\), and adju
 The second equality only uses a finite direct sum, which Hom commutes with for every \(P_R\); it assumes no finite presentation. Finite direct sums also commute with arbitrary products, proving the product-functor assertion. Tensor-product functors satisfy both comparisons by associativity of tensor product. If \(P\) is finitely generated, each \(P_R\) is finitely generated and Hom from it commutes also with the direct sum \(Q_R\otimes_RR[t]=\bigoplus_{j\ge0}Q_Rt^j\): the images of finitely many generators occupy finitely many summands. This proves the last statement.
 \end{proof}
 
-\begin{proposition}[The formal unipotence and parameter-division obstructions occur]
+\begin{proposition}[Separate formal-action obstructions from unipotence and parameter division]
 \label{proposition-c-functor-separate-obstructions}
+Work over a commutative \(\mathbb Q\)-algebra \(K\). An \(\mathcal O\)-module functor \(\mathcal M\) assigns an \(R\)-module \(\mathcal M(R)\) to each commutative \(K\)-algebra \(R\), with functorial semilinear transition maps; \(\mathcal O(R)=R\). Let \(E\) be the ring of natural endomorphisms \(u=(u_R)\) with every \(u_R\) \(R\)-linear. Let \(H\) be the additive group of natural families of \(R\)-bilinear maps \(\operatorname{Nil}(R)\times\mathcal M(R)\to\mathcal M(R)\), and define
+\[\delta:E\to H,\qquad\delta(u)_R(\lambda,m)=\lambda u_R(m).\]
+The cokernel is \(H/\delta(E)\). Formal actions are natural homomorphisms from \((\operatorname{Nil}(R),+)\) to the \(R\)-linear automorphisms of \(\mathcal M(R)\); ordinary actions use every \(\lambda\in R\). For \(u\in E\), the formal exponential is \(\bar e_{u,R}(\lambda)=\sum_{j\ge0}\lambda^ju_R^j/j!\), finite because \(\lambda\) is nilpotent. The ordinary exponential \(e_u\) uses the same formula for all scalars when one power \(u^r\) is zero in \(E\). A unipotent operator has nilpotent difference from the identity, and its finite logarithm is \(\sum_{j\ge1}(-1)^{j+1}(U-1)^j/j\).
+
 The distinct tests in Theorem~\ref{theorem-c-functor-criterion} cannot in general be omitted.
 
 \begin{enumerate}

@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -2080,10 +2080,13 @@ This is a nonzero polynomial over \(k_0\) of degree at most
 Jacobian criterion therefore proves smoothness.
 \end{proof}
 
-\section{Hodge conjecture, Weil classes, Mumford's classes, the 1964 programme, Jacobians}
-\label{section-hodge-conjecture-weil-classes-mumford-s--11}
+\section{Effective bounds and exact complexities of Weil classes}
+\label{section-effective-bounds-and-exact-complexities--11}
 
-\begin{lemma}[V02: small surfaces and their odd correspondences]
+\noindent
+Results library, Chapter 201. This chapter gives explicit algebraic-cycle bounds and exact degree complexities for Weil classes on abelian fourfolds and sixfolds. The graph-cycle constructions and period estimates in 201.26–35 lead to sharp complexity values, while the Hilbert-scheme searches and arithmetic specialization in 201.18–24 and 201.33–38 give finite procedures and eventual local constancy under the stated effective-input assumptions. The sixfold construction in 201.39 and the bound in 201.53 continue the cycle constructions of chapters 199–200 and supply an explicit polarization and isogeny for transporting fourfold classes, and the chapter records the resulting denominator and degree costs. The CM Hodge-conjecture and Dirichlet-GRH premises whose exact scopes are covered by van Hoften–Sempliner (2026, Theorem I) and Alpöge (2026) are removed with individual citations; broader realization and arithmetic-input premises remain stated. The relevant Stacks Project inputs are in Chow Homology, Varieties, Crystalline Cohomology, and Weil Cohomology Theories, including graph-correspondence pullback and pushforward in tag 0FG5; no matching tag for an entire quantitative bound is established by this review. Missing initial coordinate normalizations, arithmetic presentations, and supplied-program certificates are recorded at the affected units.
+
+\begin{lemma}[Surfaces of product degree at most six]
 \label{lemma-v02}
 Let \(E\) be any elliptic curve over an algebraically closed field.
 Every irreducible surface \(V\subset E^4\) of product-polarization degree
@@ -2096,7 +2099,7 @@ one nonzero odd component. In the latter case it is described by a
 rank-one matrix \(U\in M_2(\operatorname{End}(E))\) with
 \[T_U=\sum_{i,j}\deg U_{ij}\leq2,
  \qquad \deg_\theta V=2(1+T_U).\]
-Here degree zero is assigned to a zero endomorphism.
+Here degree zero is assigned to a zero endomorphism. Here \(B=E^2\), \(\theta=\sum_{i=1}^4\operatorname{pr}_i^*[0_E]\), and \(\deg_\theta V=\int_V\theta^2\). The odd correspondence components are the \(H^1(B)\otimes H^3(B)\) and \(H^3(B)\otimes H^1(B)\) components. Endomorphisms are geometric, their degree includes inseparable degree, and matrix rank is the dimension of the image of the corresponding homomorphism \(E^2\to E^2\).
 \end{lemma}
 
 
@@ -2136,7 +2139,7 @@ those factors and write the two projections from the parameter \(E^2\) as
 \[f=\begin{pmatrix}1&0\\ a&b\end{pmatrix},\qquad
  g=\begin{pmatrix}0&1\\ c&d\end{pmatrix}.\]
 The remaining-coordinate matrix is
-\(h=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\), of rank
+\(h=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\), of rank
 at most one and norm sum at most two. The entries \(b,c\) cannot both be
 nonzero: the budget would make them units and \(a=d=0\), giving rank two.
 If \(b=c=0\), both projections have at most curve image, and \(V\) is a
@@ -2156,15 +2159,17 @@ transpose. These formulas follow from \(f_*g^*\) on \(H^1\) and duality on
 has zero pullback on \(H^3\). All degrees include inseparable degree.
 \end{proof}
 
-\begin{proposition}[W03]
+\begin{proposition}[Low-degree abelian surfaces in the product]
 \label{proposition-w03}
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(\mathcal O_K=\mathbf Z[\omega]\), \(E=\mathbf C/\mathbf Z[\omega]\), and \(A=E^4=B\times B\) with \(B=E^2\). Write \(\lambda\) for the product principal polarization on \(B\) and \(\theta=p_1^*\lambda+p_2^*\lambda\) on \(A\). The Weil plane \(W\subset H^4(A,\mathbf Q)\) is for the mixed action \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\); its complexification is the sum of the two top exterior powers of the \(K\)-eigenspaces in \(H^1(A,\mathbf C)\). The degree of a surface cycle \(Z\) is \(\deg_\theta Z=\int_A\theta^2[Z]\).
+
 A nonzero-Weil abelian surface of degree at most twenty-two is a graph, or transposed graph, of an isogeny \(h:E^2\to E^2\) with
 \[\deg h\in\{1,3,4\},\qquad
 \sum_{i,j}\operatorname{Nm}(h_{ij})\leq10-\deg h.\]
 An abelian surface of degree at most fourteen either has a coordinate-pair projection of degree one or has degree fourteen and, up to permutation of coordinates, is
 \[E\times\{(s x,2u x):x\in E\}\times\{0\},
 \qquad \operatorname{Nm}(s)=3,\quad u\in\mathcal O_K^\times.\]
-Translations do not change these class assertions. The latter surfaces have zero Weil projection and must be included in a complete catalog.
+Translations do not change these class assertions. The latter surfaces have zero Weil projection and must be included in a complete catalog. Here \(\operatorname{Nm}\) is the field norm \(K\to\mathbf Q\); on an Eisenstein endomorphism of \(E\) it equals the endomorphism degree. A transposed graph is the image of a graph under exchange of the two fixed \(B\) factors.
 \end{proposition}
 
 
@@ -2178,9 +2183,11 @@ For the second assertion, the surface lattice is saturated in \(\mathcal O_K^4\)
 after multiplication by a unit and coordinate permutation. The two coefficients are coprime, so this is the asserted embedded product. Its fourth coordinate is constant, giving zero Weil projection. Conversely these products have pair degrees three and four and thus degree fourteen, verifying the exception exactly.
 \end{proof}
 
-\begin{lemma}[Low-degree geometric reductions used in P13]
+\begin{lemma}[Graph and curve projections of low-degree surfaces]
 \label{lemma-lem-lowdegree-geometry}
 \emph{In its source, before it:} Degrees in this section mean \(\deg_\theta V=\int_V\theta^2\) for a surface; no factorial is divided out.
+
+Let \(E\) be the elliptic curve in the given product model, over \(\mathbf C\) or at the selected geometric reduction, let \(B=E^2\), and give \(B\times B\) the product principal polarization \(\theta=p_1^*\lambda+p_2^*\lambda\), where \(\lambda\) is the product polarization on \(B\). For \(u\in\operatorname{End}(E)\) put \(\mathrm N(u)=\deg u\), with \(\mathrm N(0)=0\); degrees include inseparable degrees.
 
 Let \(V\subset E^2\times E^2\) be an integral surface of degree at most fourteen.
 If both projections dominate, then \(V\) is a translate of a graph or transpose graph of an isogeny \(h:E^2\to E^2\) of degree \(d\in\{1,2\}\), and
@@ -2192,7 +2199,7 @@ If a projection has image a curve \(C\), its middle Künneth component is \([C]\
 \begin{equation}
  \deg_\theta V\geq2\deg_\lambda(C)\deg_\lambda(F).
 \end{equation}
-A point image contributes zero to \(z\).
+A point image contributes zero to \(z\). The middle Künneth component is the component in \(H^2(B)\otimes H^2(B)\) in the chosen realization. The symbols \(W\) and \(z\) are the mixed-action Weil plane and its specified period coordinate from the product construction.
 \end{lemma}
 
 
@@ -2203,8 +2210,10 @@ Resolution of surfaces and the surface Hodge index theorem apply in every charac
 For a curve image, normalize \(C\) and take the closure of \(V\) over its smooth open part in \(\widetilde C\times E^2\). This is an integral Cartier divisor in a smooth threefold, flat over \(\widetilde C\), and maps birationally onto \(V\). Its fiber divisor has constant class \([F]\). In the Künneth decomposition of its first Chern class, the term \(1\otimes[F]\) pushes to \([C]\otimes[F]\); the other terms push into bidegrees \((3,1)\) and \((4,0)\) and do not contribute to \(W\). The mixed intersection equals \(\deg_\lambda(C)\deg_\lambda(F)\), proving the inequality. This construction introduces no generic multiplicity.
 \end{proof}
 
-\begin{proposition}[R22]
+\begin{proposition}[An explicit isogeny to a principally polarized Weil sixfold]
 \label{proposition-prop-r22}
+Put \(K=\mathbf Q(\omega)\), \(\mathcal O_K=\mathbf Z[\omega]\), with \(\omega^2+\omega+1=0\), and \(E=\mathbf C/\mathcal O_K\). On the auxiliary \(E^2\) the mixed action is \(k\mapsto\operatorname{diag}(k,\bar k)\), and \(\theta_1,\theta_2\) are the pullbacks of the principal polarizations of its two elliptic factors.
+
 Let \((A,H)\) be an Eisenstein Weil fourfold of signature \((2,2)\) with integral \(\mathcal O_K\) action. Set
 \[d=\chi(H)=H^4/4!\in\mathbb Z_{>0}.\]
 There is an explicit terminating rational-linear-algebra procedure, using a search for isotropic vectors, which produces a rational Hermitian isometry and an integer \(m\geq1\) defining an isogeny
@@ -2214,7 +2223,7 @@ to a principally polarized Eisenstein Weil sixfold. On \(E^2\) use the mixed \(K
 h^*\theta_Q=m^2H_0,\qquad
 e:=\deg h=m^{12}d^2.
 \end{equation}
-The matrix, \(m\), and \(e\) depend only on the fixed polarized Weil lattice, not on the point of its period domain.
+The matrix, \(m\), and \(e\) depend only on the fixed polarized Weil lattice, not on the point of its period domain. A rational Hermitian isometry here is an isometry of the fixed \(K\)-vector spaces with their polarization Hermitian forms; after clearing its integral-lattice denominators, the proof constructs the actual isogeny \(h\) by the integral lattice map \(m\iota\).
 \end{proposition}
 
 
@@ -2247,8 +2256,12 @@ Choose \(m>0\) clearing the entries of \(\iota\) relative to the two integral la
 The construction uses only the fixed lattice and its forms. No bound asserting that \(m\) is small in terms of \(d\) alone is needed or claimed.
 \end{proof}
 
-\begin{lemma}[V05: all small nonzero-Weil surfaces are abelian]
+\begin{lemma}[Low-degree surfaces with nonzero Weil projection are abelian graphs]
 \label{lemma-v05}
+Let \(\omega\) be a primitive cube root of unity, \(K=\mathbf Q(\omega)\), \(E=\mathbf C/\mathbf Z[\omega]\), \(B=E^2\) and \(A=B\times B=E^4\). The polarization \(\theta\) is the product principal polarization and the Weil action is \(\eta(k)=\operatorname{diag}(k,k,\bar k,\bar k)\). Write \(W=\bigwedge_K^4 H^1(A,\mathbf Q)\) for the rational Weil plane. For \(a\in\mathbf Z[\omega]\), \(\Gamma_a\subset B\times B\) is the graph of scalar multiplication by \(a\), and
+\[t_*=[\Gamma_1]+[\Gamma_{-1}]-[\Gamma_\omega]-[\Gamma_{-\omega}],\qquad t_0=t_*/2.\]
+At a geometric good reduction the same notation denotes the specialized polarization, action and classes, after the extension over which they are defined. Weil projection is the component in \(W\) under the projector \(e_W=(9+S)(2-R-R^2)/54\), where \(R=\eta(\omega)^*\) and \(S=\eta(\sqrt{-3})^*\); at good reductions use the same endomorphism correspondence.
+
 In every characteristic, an irreducible surface \(V\subset E^4\) of
 product-polarization degree at most \(14\) with nonzero Weil projection
 is a translate of an abelian surface isomorphic to \(E^2\). More precisely,
@@ -2409,11 +2422,18 @@ Self-adjointness of \(F\) and nondegeneracy yield
 \(c^2=\deg(f)\lambda\), which proves the square-class assertion.
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--14}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-14}
 
-\begin{lemma}[A smooth root cover makes a generated polarization very ample]
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+
+\begin{lemma}[A smooth prime-to-characteristic root cover makes a generated polarization very ample]
 \label{lemma-lem-oc-kummer-very-ample}
+The root-cover algebra is the tensor product of the displayed cyclic \(\mathcal O_S\)-algebras. A direct summand in the conclusion means the splitting induced by the \(\mathcal O_S\) summand of \(\rho_*\mathcal O_X\), followed by projection formula and finite pushforward.
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 Let \(S\) be a smooth projective connected surface over an algebraically closed field of characteristic \(p\). Let \(L\) be ample and generated by global sections, and choose an integer \(q>1\), prime to \(p\), such that \(L^q\) is very ample. Then there is a smooth projective connected surface \(X\), a finite flat map \(\rho:X\to S\) of degree prime to \(p\), and a very ample line bundle \(A=\rho^*L\). Moreover \(H^1(S,L^{-1})\) is a direct summand of \(H^1(X,A^{-1})\).
 \end{lemma}
 
@@ -2441,8 +2461,12 @@ Consequently the displayed projective morphism is a closed immersion on each of 
 Finally \(\rho_*\mathcal O_X\) is a direct sum of negative powers of \(L\), with one summand \(\mathcal O_S\). Projection formula and the finiteness of \(\rho\) put \(H^1(S,L^{-1})\) as a direct summand in \(H^1(X,A^{-1})\).
 \end{proof}
 
-\begin{lemma}[The positive-section Tango construction, with its signs fixed]
+\begin{lemma}[Positive-section Tango iteration with explicit normalized eigensheaves]
 \label{lemma-lem-oc-positive-tango-iteration}
+The symbol \(\mathbf P_B(V)\) uses the quotient convention stated below, and \(\mathcal O_P(1)\) is its quotient line bundle. Divisors in line-bundle expressions mean their associated invertible sheaves. The nowhere-zero condition is exactly the local condition on \(df\) divided by an equation of \(2D\) in the statement; no weaker vanishing-order hypothesis replaces it.
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 Let \(B\) be a smooth projective connected variety over an algebraically closed field of characteristic two. Suppose that an effective ample divisor \(D\) and a rational function \(f\) satisfy the following stronger form of the Tango condition: \(df\), divided locally by an equation of \(2D\), is a regular nowhere-zero differential. Let \(k>2\) be odd, suppose \(D=kN\) for an effective divisor \(N\), and put \(T=\mathcal O_B(D)\).
 There is a smooth projective connected variety \(\widetilde B\) of dimension \(\dim B+1\), a morphism \(g:\widetilde B\to B\), and a smooth section \(E\) of \(g\), with the following properties:
 
@@ -2463,7 +2487,7 @@ There is a smooth projective connected variety \(\widetilde B\) of dimension \(\
   The divisor \(\widetilde D=(k-1)E+g^*N\) is ample and effective, and a rational function \(\widetilde f\) on \(\widetilde B\) satisfies the same nowhere-zero Tango condition with \(\widetilde D\).
 \item
   For every prime \(\ell\ne2\), pullback identifies
-  \(H^1_{\text{ét}}(B,\mathbf Q_\ell)\) with \(H^1_{\text{ét}}(\widetilde B,\mathbf Q_\ell)\).
+  \(H^1_{\mathrm{\acute et}}(B,\mathbf Q_\ell)\) with \(H^1_{\mathrm{\acute et}}(\widetilde B,\mathbf Q_\ell)\).
 \end{enumerate}
 \end{lemma}
 
@@ -2514,11 +2538,15 @@ Every geometric fibre of \(g\) has affine equation \(T^k=(S-c)^2\) and one smoot
 \[(\mathcal O(E)|_E)^k\simeq\mathcal O_B(D)=\mathcal O_B(kN),\]
 so its restriction to \(E\) is numerically ample. The effective divisor \(E\) therefore has nonnegative degree on every curve, including curves contained in \(E\); it is nef. For an irreducible subvariety \(Z\subset\widetilde B\) of dimension \(d\), its image under \(g\) has dimension \(d\) or \(d-1\). In the first case \((g^*N)^d\cdot Z>0\); in the second case \(E(g^*N)^{d-1}\cdot Z>0\), by the positive fibre degree. All other mixed terms are nonnegative. Nakai--Moishezon now proves that \((k-1)E+g^*N\) is ample.
 
-Finally the finite normalization of a geometric fibre has one-point geometric fibres. Proper base change therefore identifies its constant-sheaf cohomology with that of \(\mathbf P^1\), so its \(H^1_{\text{ét}}\) is zero. Proper base change again gives \(g_*\mathbf Q_\ell=\mathbf Q_\ell\) and \(R^1g_*\mathbf Q_\ell=0\), and the Leray edge gives the asserted \(H^1\) isomorphism. One may apply this first to \(\mathbf Z/\ell^n\) and pass to the usual inverse limit. The exact source, inspected in a retypesetting of the original text with retained original pagination, is [SGA4III1973, Expos\'e~XII, Theorem~5.1 and Corollary~5.2, original pp.~88--89].
+Finally the finite normalization of a geometric fibre has one-point geometric fibres. Proper base change therefore identifies its constant-sheaf cohomology with that of \(\mathbf P^1\), so its \(H^1_{\mathrm{\acute et}}\) is zero. Proper base change again gives \(g_*\mathbf Q_\ell=\mathbf Q_\ell\) and \(R^1g_*\mathbf Q_\ell=0\), and the Leray edge gives the asserted \(H^1\) isomorphism. One may apply this first to \(\mathbf Z/\ell^n\) and pass to the usual inverse limit. The exact source, inspected in a retypesetting of the original text with retained original pagination, is [SGA4III1973, Exposé~XII, Theorem~5.1 and Corollary~5.2, original pp.~88--89].
 \end{proof}
 
-\begin{proposition}[The differential of the left-kernel map]
+\begin{proposition}[The differential rank of an alternating left-kernel map]
 \label{proposition-prop-root-dual-kernel-differential}
+The left kernel is the annihilator of the image of \(M_s\), and the tangent spaces are identified using the projective quotient lines as in the proof. The alternating form \(B_\ell\) is precisely the displayed composition with \(b\).
+
+Source-authored status: Proved; complete direct proof and independent mathematical audit passed.
+
 Let \(k\) have characteristic two, let \(V,W\) have the same finite dimension
 \(h\), and let \(b:\Lambda^2V\to W\) be a linear map, regarded as an
 alternating bilinear map. Set \(M_s(t)=b(s,t)\). On the open subset
@@ -2552,8 +2580,12 @@ the map \(t\mapsto B_{\ell_s}(t,-)\). Its source is \(V/ks\) because
 line does not change the rank of the form. This proves the equality.
 \end{proof}
 
-\begin{lemma}[A conditional birational kernel map]
+\begin{lemma}[Birationality of the alternating kernel map from a maximal-rank form]
 \label{lemma-cor-root-dual-kernel-birational}
+Use unit 28: \(k\) has characteristic two, \(b:\bigwedge^2V\to W\) with \(\dim V=\dim W=h\), \(M_s(t)=b(s,t)\), and \(\mathcal U\subset\mathbf P(V)\) is the rank-\((h-1)\) locus. The map \(\kappa\) sends \([s]\) to the left-kernel line \([\ell_s]\), and \(B_\ell(v,w)=\ell(b(v,w))\).
+
+Source-authored status: Proved; complete direct proof and independent mathematical audit passed.
+
 In the setting of Proposition~\ref{proposition-prop-root-dual-kernel-differential},
 suppose that \(h\) is odd and that \(B_{\ell_s}\) has rank \(h-1\) at one
 point of \(\mathcal U\). Then \(\kappa\) is birational.
@@ -2573,8 +2605,12 @@ cofactor linear algebra gives the same unique radical line. No
 Pfaffian formula for \(M_s\) itself is required.
 \end{proof}
 
-\begin{proposition}[A generated ample Raynaud polarization with nonvanishing]
+\begin{proposition}[A generated ample Raynaud polarization with an explicit very ample power]
 \label{proposition-prop-oc-generated-raynaud}
+Use the exact Tango curve, root \(N\) and \(T=N^{p+1}\) of unit 27. The ruled surface parametrizes one-dimensional quotients of the displayed extension; its positive section has \(\mathcal O_P(E_0)=\mathcal O_P(1)\). The cyclic cover has degree \(\ell=p+1\) and the normalized line bundle \(L\) is defined explicitly in the proof.
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 For every prime \(p\), the curve in Lemma~[lem:OC-generated-Tango-root] yields an explicitly specified smooth projective connected surface \(S\) and an ample globally generated line bundle \(L\) such that
 \[H^1(S,L^{-1})\ne0.\]
 Moreover \(L^{(p+1)^2}\) is very ample.
@@ -2644,12 +2680,16 @@ In the present situation \(2g-2=p\ell\deg N\), whereas
 Hence both \(F\) and \(F\otimes M=\mathcal O_P(p\ell-1)\otimes\pi^*N^{\ell^2+p}\) are very ample, in particular globally generated. For a cyclic cover, this implies \(\psi^*F\) is very ample: sections of \(F\) recover the embedded base, and the index-one sections \(H^0(P,F\otimes M)\) recover the cyclic coordinate on a neighbourhood of every point, since \(F\otimes M\) is generated. On affine charts this is a surjection onto the cyclic algebra, and properness gives a closed immersion. Thus the explicit power \(L^q\) is very ample, as asserted.
 \end{proof}
 
-\begin{proposition}[An explicit generated Tango threefold]
+\begin{proposition}[An explicit generated Tango threefold with very ample power 445]
 \label{proposition-prop-oc-tango-threefold}
+The construction uses the algebraically closed characteristic-two base and the positive-section normalized iteration of unit 7. Equalities between an effective divisor and a line-bundle expression in the proof mean the stated associated divisor class with its chosen effective representative. The initial curve and both odd cover degrees are fixed in the statement.
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 In characteristic two there is an explicitly specified smooth projective threefold \(R\) and an ample globally generated line bundle \(L\) such that
 \[H^1(R,L^{-2})\ne0,\qquad
  L^{445}\ \hbox{is very ample},\qquad
- \dim H^1_{\text{ét}}(R,\mathbf Q_3)=842.\]
+ \dim H^1_{\mathrm{\acute et}}(R,\mathbf Q_3)=842.\]
 The construction starts with \(C:y^2+y=x^{843}\) and applies Lemma~\ref{lemma-lem-oc-positive-tango-iteration} first with \(k=21\) and then with \(k=5\).
 \end{proposition}
 
@@ -2705,13 +2745,17 @@ The normalized algebra summands are
 Every \(F_2\otimes K_j'\) has relative degree at least \(176\) and base exponent at least \(445\). They are globally generated and \(F_2\) is very ample. The same finite-algebra coordinate argument proves that \(L^{445}\) is very ample.
 
 The final assertion follows twice from the last part of Lemma~\ref{lemma-lem-oc-positive-tango-iteration}:
-\[H^1_{\text{ét}}(R,\mathbf Q_3)\simeq H^1_{\text{ét}}(S,\mathbf Q_3)
-                      \simeq H^1_{\text{ét}}(C,\mathbf Q_3),\]
+\[H^1_{\mathrm{\acute et}}(R,\mathbf Q_3)\simeq H^1_{\mathrm{\acute et}}(S,\mathbf Q_3)
+                      \simeq H^1_{\mathrm{\acute et}}(C,\mathbf Q_3),\]
 whose dimension is \(2g(C)=842\).
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A free complete-intersection threefold for the regular permutation action]
 \label{lemma-lem-de-free-ci}
+In the source construction \(\Gamma\) is finite, \(W_0\) is the permutation space with coordinates indexed by \((h,j)\) for \(h\in\Gamma\), \(D=\dim W_0\), and \(P_\alpha\) span the norm linear system described in the proof. The threefold \(Y\) is cut out by \(D-4\) chosen general members. The bound \(D-4>\dim B\) is used for the projective nonfree locus \(B\).
+
+Source-authored status: Proved under stated hypotheses
+
 \(Y\) is a smooth connected projective complete-intersection threefold, the \(\Gamma\)-action on \(Y\) is free, and \(H^1(Y,\mathcal O_Y)=0\).
 \end{lemma}
 
@@ -2726,9 +2770,13 @@ for a scalar \(a\). The \(L_g\) are pairwise nonassociate. Reduction modulo \(L_
 The incidence proof of Bertini now applies on the free locus: imposing a hypersurface and its vanishing derivative gives the expected codimension because values and tangent directions are separated. Successive independent general members meet transversally there. Since \(D-4>\dim B\), their common zero locus avoids \(B\). It is therefore a smooth complete intersection of dimension three. The usual Koszul resolution of a positive-degree complete intersection in projective space gives \(H^0(Y,\mathcal O_Y)=k\) and \(H^1(Y,\mathcal O_Y)=0\). The first equality proves connectedness. No averaging by \(|\Gamma|\), semisimplicity, or tame-action hypothesis has entered the argument.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}[Three-theta jets and exact two-point rank bounds on a principal surface]
 \label{theorem-thm-ppav-three-theta-jets}
 \emph{In its source, before it:} We work in this subsection over an algebraically closed field \(k\) of characteristic two. All jet maps in this subsection are \(k\)-linear evaluation maps.
+
+Use the smooth-theta setup of unit 36 over the algebraically closed characteristic-two field: \(A\) is a nonproduct principally polarized surface with smooth symmetric genus-two theta divisor, \(L=\mathcal O_A(3\Theta)\) and \(W=H^0(A,L)\). First jets are values modulo \(\mathfrak m^2\), and second jets are values modulo \(\mathfrak m^3\). No ordinarity assumption is made until item 3.
+
+Source-authored status: Proved under stated hypotheses
 
 With the data just specified, the following assertions hold.
 
@@ -2848,8 +2896,12 @@ formula gives \(\Theta\cdot[2]^*\Theta=4\Theta^2=8\).
 This proves finiteness and the last assertion.
 \end{proof}
 
-\begin{lemma}[A multiroot cover amplifies coherent kernels and preserves first Betti number]
+\begin{lemma}[A threefold root cover amplifies coherent cohomology while preserving first Betti number]
 \label{lemma-lem-oc-threefold-multiroot}
+The characteristic-two threefold \((R,L)\) is the two-stage positive-section Tango construction of unit 48, with root indices \(21\) and \(5\), initial curve \(y^2+y=x^{843}\) and \(H^1(R,L^{-2})\ne0\). Here \(A=\rho^*L\) and the coefficient field \(K\) in the proof is a finite extension of \(\mathbf Q_3\) containing the required roots of unity.
+
+Source-authored status: Proved; independently audited by the root and reduction-descent agents.
+
 For \((R,L)\) in Proposition~\ref{proposition-prop-oc-tango-threefold}, choose \(843\) sufficiently general sections \(b_i\) of \(L^{445}\), of which the first eight define a closed immersion into \(\mathbf P^7\). The simultaneous root cover
 \[\rho:X=\operatorname{Spec}_R
   \left(\bigotimes_{i=1}^{843}\bigoplus_{a_i=0}^{444}L^{-a_i}\right)
@@ -2857,7 +2909,7 @@ For \((R,L)\) in Proposition~\ref{proposition-prop-oc-tango-threefold}, choose \
  \qquad y_i^{445}=b_i,\]
 is smooth projective connected of degree \(445^{843}\), the line bundle \(A=\rho^*L\) is very ample, and
 \[h^1(X,A^{-1})\geq843,
- \qquad \dim H^1_{\text{ét}}(X,\mathbf Q_3)=842.\]
+ \qquad \dim H^1_{\mathrm{\acute et}}(X,\mathbf Q_3)=842.\]
 \end{lemma}
 
 
@@ -2883,14 +2935,18 @@ Its summand is \(j_!\mathcal L_\chi\), where \(\mathcal L_\chi\) is a lisse rank
 The open set \(U\) is affine, since the removed effective divisor is ample, and it is smooth of dimension three. Artin affine vanishing and Poincaré duality yield
 \[H^1(R,j_!\mathcal L_\chi)=H_c^1(U,\mathcal L_\chi)
    \simeq H^5(U,\mathcal L_\chi^\vee(3))^\vee=0.\]
-The exact primary statements are [SGA4III1973, Expos\'e~XIV, Theorem~3.1 and Corollary~3.2, original p.~160; Expos\'e~XVIII, Theorem~3.2.5 and formula~(3.2.6.2), original pp.~585--587]. They apply first with finite coefficient lattices; \(445\) is a unit at \(3\), so the character decomposition and passage to \(K\) preserve the assertion. Finite proper base change gives no higher direct images for \(\rho\). All nontrivial characters therefore contribute zero to \(H^1\), and
-\[H^1_{\text{ét}}(X,K)=H^1_{\text{ét}}(R,K).\]
+The exact primary statements are [SGA4III1973, Exposé~XIV, Theorem~3.1 and Corollary~3.2, original p.~160; Exposé~XVIII, Theorem~3.2.5 and formula~(3.2.6.2), original pp.~585--587]. They apply first with finite coefficient lattices; \(445\) is a unit at \(3\), so the character decomposition and passage to \(K\) preserve the assertion. Finite proper base change gives no higher direct images for \(\rho\). All nontrivial characters therefore contribute zero to \(H^1\), and
+\[H^1_{\mathrm{\acute et}}(X,K)=H^1_{\mathrm{\acute et}}(R,K).\]
 This proves the stated Betti number.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The general three-theta discriminant divisor has one ordinary node]
 \label{lemma-cor-ppav-discriminant-one-node}
 \emph{In its source, before it:} We work in this subsection over an algebraically closed field \(k\) of characteristic two. All jet maps in this subsection are \(k\)-linear evaluation maps.
+
+Here \(C\) is a smooth genus-two curve over the algebraically closed characteristic-two geometric base, \(A=\operatorname{Jac}(C)\), and \(\Theta\) is its principal theta divisor. The linear system \(|3\Theta|\) has projective dimension eight. The point-jet ranks used below are the exact conclusions of unit 61; no ordinarity premise is added.
+
+Source-authored status: Proved under stated hypotheses
 
 The discriminant of singular divisors in \(|3\Theta|\) is irreducible
 of dimension seven. Its general member is integral and has exactly
@@ -2925,8 +2981,14 @@ total intersection multiplicity at most one. This contradiction
 proves integrality.
 \end{proof}
 
-\begin{lemma}[Irreducibility and separation from the two source factors]
+\begin{lemma}[The pair and triple collision incidence divisors]
 \label{lemma-lem-ss-level3-collision-incidence}
+Over an algebraically closed field of characteristic two let \(E:y^2+y=x^3\), \(X=E^2\), and \(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\). Choose \(\omega^2+\omega+1=0\), put \(i(x,y)=(x+1,y+x+\omega)\), \(b=1+i\) and \(\phi=\left(\begin{smallmatrix}1&b\\-b^\dagger&1\end{smallmatrix}\right)\). Its kernel is \(K=\{(-bT,T):T\in E[3]\}\). In the tensor basis \((1,x,y)\otimes(1,x,y)\) write \(S=(s_{ij})\), \(D(s)=\det S\) and \(Q(s)=s^{[2]t}(J_3\otimes J_3)s\), where \(J_3\) reverses the three basis entries. The norm map sends a source section curve in \(|L|\) to its image divisor in \(|L^3|\); its pullback of the hyperplane bundle has degree nine. A relative Hasse divisor is the determinant-zero divisor of relative coherent Frobenius.
+
+For \(0\ne g\in K\), \(R_g\) is the image in \(\mathbf P H^0(X,L)\) of sections vanishing at some \(P,P+g\) with a common translated tangent line. For \(0,g,h\) distinct in \(K\), \(T_{g,h}\) is the image of the incidence of sections vanishing at \(P,P+g,P+h\). These are the actual pair-tangency and triple-identification images.
+
+Source-authored status (retained verbatim): ``Proved under stated hypotheses''
+
 Each \(R_g\) has one possible divisorial component arising from its
 main incidence, and no additional divisorial component from the
 exceptional jet locus. Each \(T_{g,h}\) is an irreducible incidence
@@ -2993,8 +3055,14 @@ three planes would coincide. This gives an invertible \(S\) in the
 coefficient fibre. Hence neither incidence image equals \(D\).
 \end{proof}
 
-\begin{lemma}[A smooth source exists in every nonflex contact slice]
+\begin{lemma}[The source discriminant on the local contact system]
 \label{lemma-lem-ss-uniform-source-smoothness}
+Over an algebraically closed field of characteristic two let \(E:y^2+y=x^3\), \(X=E^2\) and \(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\). Let \(K\subset E^2(k)\) be a finite odd-order subgroup with injective coordinate projections, and fix \(0\ne g=(g_1,g_2)=((a,b),(c,d))\in K\). Put \(P=(O,O)\) and \(Q=g\). In affine coordinates \((x,y)\) and \((z,w)\) set \(X_1=x+a\), \(Y_1=y+b\), \(Z_1=z+c\), \(\ell=w+c^2z+d^2\), and \(P_1=Y_1+a^2X_1\). The contact linear system \(\Lambda\simeq\mathbf P^4\) has homogeneous coefficient coordinates \((F,T,U,v,h)\) and section \(s=(T+hX_1)\ell+FP_1+vX_1+UX_1Z_1\). Its cubic \(\mathcal Q=(q=0)\) is given by the Frobenius-form matrix in these ordered variables,
+\[A_q=\begin{pmatrix}0&1&0&0&a^4+a\\1&0&0&0&0\\0&0&1&0&0\\0&0&0&0&1\\0&0&c^4+c&1&0\end{pmatrix},\qquad q=(F,T,U,v,h)^{[2]}A_q(F,T,U,v,h)^t.\]
+The five equivalent value-map functions are \(X_1,Y_1,\ell,X_1z,X_1\ell\). All section coefficients use the tensor basis \((1,x,y)\otimes(1,x,y)\). For this nonflex local-contact and source-smoothness calculation, \(g_2\notin E[3]\). The affine slice used in the local-contact proof is \(h=1\); its root-removed coefficient operator is \(M(s)\).
+
+Source-authored status (retained verbatim): ``Proved under stated hypotheses''
+
 The restriction to \(\Lambda\) of the reduced source discriminant has
 exactly four forced hyperplane factors, with multiplicities
 \[F^3T^3h^3v^2,\]
@@ -3151,8 +3219,14 @@ Cartier-value opens of the preceding lemma. Irreducibility of \(q\)
 makes this intersection nonempty, proving the final assertion.
 \end{proof}
 
-\begin{lemma}[The contact cubic and its evaluation map]
+\begin{lemma}[The contact cubic and its actual value map]
 \label{lemma-lem-ss-contact-cubic-evaluation}
+Over an algebraically closed field of characteristic two let \(E:y^2+y=x^3\), \(X=E^2\) and \(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\). Let \(K\subset E^2(k)\) be a finite odd-order subgroup with injective coordinate projections, and fix \(0\ne g=(g_1,g_2)=((a,b),(c,d))\in K\). Put \(P=(O,O)\) and \(Q=g\). In affine coordinates \((x,y)\) and \((z,w)\) set \(X_1=x+a\), \(Y_1=y+b\), \(Z_1=z+c\), \(\ell=w+c^2z+d^2\), and \(P_1=Y_1+a^2X_1\). The contact linear system \(\Lambda\simeq\mathbf P^4\) has homogeneous coefficient coordinates \((F,T,U,v,h)\) and section \(s=(T+hX_1)\ell+FP_1+vX_1+UX_1Z_1\). Its cubic \(\mathcal Q=(q=0)\) is given by the Frobenius-form matrix in these ordered variables,
+\[A_q=\begin{pmatrix}0&1&0&0&a^4+a\\1&0&0&0&0\\0&0&1&0&0\\0&0&0&0&1\\0&0&c^4+c&1&0\end{pmatrix},\qquad q=(F,T,U,v,h)^{[2]}A_q(F,T,U,v,h)^t.\]
+The five equivalent value-map functions are \(X_1,Y_1,\ell,X_1z,X_1\ell\). All section coefficients use the tensor basis \((1,x,y)\otimes(1,x,y)\).
+
+Source-authored status (retained verbatim): ``Proved under stated hypotheses''
+
 The cubic \(\mathcal Q\) is smooth. It contains no projective plane.
 Its intersection with every projective hyperplane is an integral
 cubic surface. For each \(0\ne j\in K\), the locus where the two value
@@ -3227,8 +3301,14 @@ shows that the third point has no \(K\)-difference with either of the
 first two unless it is \(Q\). This proves both remaining assertions.
 \end{proof}
 
-\begin{lemma}[The moving discriminant spans the contact coefficient space]
+\begin{lemma}[The span of the moving contact discriminant]
 \label{lemma-lem-de-a4-contact-discriminant-span}
+Over an algebraically closed field of characteristic two let \(E:y^2+y=x^3\), \(X=E^2\) and \(L=\mathcal O_E(3O)\boxtimes\mathcal O_E(3O)\). Fix any two nonzero points \(g_1=(a,b)\) and \(g_2=(c,d)\) of \(E\), and write \(g=(g_1,g_2)\). Put \(P=(O,O)\) and \(Q=g\). In affine coordinates \((x,y)\) and \((z,w)\) set \(X_1=x+a\), \(Y_1=y+b\), \(Z_1=z+c\), \(\ell=w+c^2z+d^2\), and \(P_1=Y_1+a^2X_1\). The contact linear system \(\Lambda\simeq\mathbf P^4\) has homogeneous coefficient coordinates \((F,T,U,v,h)\) and section \(s=(T+hX_1)\ell+FP_1+vX_1+UX_1Z_1\). Its cubic \(\mathcal Q=(q=0)\) is given by the Frobenius-form matrix in these ordered variables,
+\[A_q=\begin{pmatrix}0&1&0&0&a^4+a\\1&0&0&0&0\\0&0&1&0&0\\0&0&0&0&1\\0&0&c^4+c&1&0\end{pmatrix},\qquad q=(F,T,U,v,h)^{[2]}A_q(F,T,U,v,h)^t.\]
+The five equivalent value-map functions are \(X_1,Y_1,\ell,X_1z,X_1\ell\). All section coefficients use the tensor basis \((1,x,y)\otimes(1,x,y)\).
+
+Source-authored status (retained verbatim): ``Proved; root and monodromy full independent proof/code audits passed.''
+
 Keep the homogeneous contact space \(\Lambda=\mathbf P^4_{[F:T:U:v:h]}\)
 of [eq:ss-contact-linear-system], for any two nonzero points
 \(g_1=(a,b)\) and \(g_2=(c,d)\) of \(E:y^2+y=x^3\).
@@ -3336,8 +3416,12 @@ of the singular-source locus in every other hyperplane is therefore
 a nonempty open.
 \end{proof}
 
-\begin{lemma}[The exceptional ranks of the mixed Cartier tensor]
+\begin{lemma}[The dimension of the rank-deficient mixed fixed-vector incidence]
 \label{lemma-lem-mixed-degree-one-exceptional-ranks-candidate}
+Work geometrically in characteristic two with \(a\ne0\), \(E_a:y^2+xy=x^3+a\), \(E_0:y^2+y=x^3\), \(X_a=E_a\times E_0\), and \(L=\mathcal O_{E_a}(3O)\boxtimes\mathcal O_{E_0}(3O)\). On \(P=\mathbf P H^0(X_a,L)=\mathbf P^8\), use the tensor basis from \((1,x,y)\) on both factors. Write \(S=(s_{ij})_{0\le i,j\le2}\), let \(s\) be its lexicographically ordered coefficient vector and put \(D(s)=\det S\). Superscript \([2]\) means entrywise squaring. Put \(R_o=\begin{pmatrix}1&0&a\\ 0&0&a\\ 0&a&a\end{pmatrix}\), \(J=(\delta_{i,2-j})_{0\le i,j\le2}\) and \(R=R_o\otimes J\). Define \(M_o(u)=\begin{pmatrix}u_0&a u_2&a u_1\\ u_2&u_1&u_0\\ 0&u_2&u_1+u_2\end{pmatrix}\) and \(M_0(u)=\begin{pmatrix}u_1&u_0&0\\ u_2&0&u_0\\ 0&u_2&u_1\end{pmatrix}\). For their coefficient matrices \(M_{o,i},M_{0,j}\), set \(M(w)=\sum w_{ij}M_{o,i}\otimes M_{0,j}\) and \(A(w)=RM(w)\). Both \(s\) and \(v\) are vectors in the affine nine-dimensional tensor coefficient space, identified with \(3\times3\) matrices in the fixed ordering.
+
+Source-authored status (retained verbatim): ``Proved under stated hypotheses''
+
 For the alternating matrix \(A(w)\) above put
 \[\mathcal Z=\{(s,v):v\ne0,\ A(R^{-t}v^{[2]})s=v\}.\]
 The part of \(\mathcal Z\) where the \(3\times3\) matrix \(v\) has
@@ -3433,6 +3517,9 @@ matrix rank at most two.
 
 \begin{lemma}[A cubic containing a Frobenius-defined smooth sixfold]
 \label{lemma-lem-polar-third-derivative-lang-candidate}
+For a vector \(x\), \(x^{[2]}\) denotes coordinatewise squaring. The alternating polar three-form of a homogeneous cubic is its constant third directional derivative \((u,v,w)\mapsto D_uD_vD_w f\). Stability is the geometric-invariant-theory stability used in the supplied proof for the indicated special linear action.
+
+Source status: Proved under stated hypotheses.
 Let \(k\) be algebraically closed of characteristic two, let \(V=k^9\), and
 let \(f\) be a homogeneous cubic on \(V\). Suppose that on an open subset
 of \(V\) there are three rational vector-valued functions \(k_i(x^{[2]})\)
@@ -3477,6 +3564,9 @@ stabilizer. This includes the case of zero polar form.
 
 \begin{lemma}[The polar tensor for every genus-two curve of two-rank zero]
 \label{lemma-lem-p-rank-zero-genus-two-polar-stable-candidate}
+The Coble cubic is the Heisenberg-invariant cubic associated with the Jacobian's complete three-theta embedding in \(\mathbf P^8\), as specified in the source. Its alternating polar form is the constant third directional derivative; stability is geometric-invariant-theory stability for the indicated special linear group.
+
+Source status: Proved under stated hypotheses.
 Let \(C\) be a smooth genus-two curve over an algebraically closed field
 of characteristic two, and suppose its Jacobian has two-rank zero.
 In the complete three-theta embedding of its Jacobian, the alternating
@@ -3564,6 +3654,9 @@ stabilizer has nonzero Lie algebra. This contradicts
 
 \begin{lemma}[The two-rank-one polar tensor]
 \label{lemma-lem-p-rank-one-genus-two-polar-stable-candidate}
+The Coble cubic is the Heisenberg-invariant cubic associated with the Jacobian's complete three-theta embedding in \(\mathbf P^8\), as specified in the source. Its alternating polar form is the constant third directional derivative; stability is geometric-invariant-theory stability for the indicated special linear group.Here the special linear action is that on the nine-dimensional space of the complete three-theta embedding.
+
+Source status: Proved under stated hypotheses.
 Let \(C\) be a smooth genus-two curve over an algebraically closed field
 of characteristic two. If its Jacobian has two-rank one, the alternating
 polar three-form of its Coble cubic is stable.
@@ -3638,6 +3731,7 @@ every nonstable Cartan tensor has a positive-dimensional stabilizer.
 
 \begin{proposition}[A uniform reduced Pfaffian counterexample]
 \label{proposition-prop-abstract-birational-pfaffian-height-two}
+Source status: Proved; independent audits passed..
 Let \(k\) have characteristic two, let \(m\ge2\), and put \(N=2m+1\).
 There is an \(N\)-by-\(N\) alternating matrix \(B(x)\) of linear
 forms in \(x_0,\ldots,x_{2m}\) with the following properties:
@@ -3713,6 +3807,17 @@ than merely exhibiting a subset of its support.
 
 \begin{lemma}[The reciprocal contraction also attains its maximum]
 \label{lemma-cor-abstract-pfaffian-common-incidence}
+Let \(k\) have characteristic two, \(m\ge2\) and \(N=2m+1\). Pair the indices \(1,\ldots,2m\) as \((1,2),\ldots,(2m-1,2m)\), and let \(i^*\) denote the partner of \(i\). The matrix \(B(\lambda)\) and the mutually inverse rational maps \(\sigma,\tau\) are defined by the following exact coordinate formulas from the preceding proposition: \[\begin{aligned}
+ B_{0i}=B_{i0}&=x_i &&(1\le i\le2m),\\
+ B_{2j-1,2j}=B_{2j,2j-1}&=x_0 &&(1\le j\le m-1),\\
+ B_{2m-1,2m}=B_{2m,2m-1}&=x_1,
+ \end{aligned}                                                   \qquad(\text{PH2.1})\] \[\sigma_0=x_0x_1,\qquad
+ \sigma_i=x_1x_{i^*}\ (1\le i\le2m-2),\qquad
+ \sigma_i=x_0x_{i^*}\ (i=2m-1,2m).                               \qquad(\text{PH2.3})\] \[\tau_0=y_0^2,\qquad
+ \tau_i=y_0y_{i^*}\ (1\le i\le2m-2),\qquad
+ \tau_i=y_2y_{i^*}\ (i=2m-1,2m).                                \qquad(\text{PH2.4})\]
+
+Source status: Proved; independent audits passed..
 The example arises from an alternating bilinear map
 \(\beta:\Lambda^2k^N\to k^N\). Its section contractions
 \(M_s=\beta(s,-)\) have generic rank \(N-1\), and the actual
@@ -3748,8 +3853,11 @@ The two birational maps (PH2.3)--(PH2.5) therefore identify
 the left-kernel map of \(M_s\) with \(\tau\).
 \end{proof}
 
-\begin{lemma}[What persists in an actual deformation]
+\begin{lemma}[Openness for reduced Cartier cross determinants (Stacks 0C0E)]
 \label{lemma-cor-ss-product-two-axis-reduced-deformation-open}
+Work over an algebraically closed field \(k\) of characteristic two with \(E:y^2+y=x^3\), origin \(O\) at infinity, and \(M_E=\mathcal O_E(3O)\). The relative Cartier convention is the coefficient-of-\(x\) projection in the relative basis \(1,x\), with the indicated invariant differential. Target coordinates are on the relative Frobenius twist. On \(B=E\times E\), use coordinates \((x,y)\) and \((z,w)\) on the two factors, put \(M=M_E\boxtimes M_E\), and use invariant volume \(dx\wedge dz\). The relative product Cartier map is denoted \(C_{\rm rel}\). Its target bases are \((1,X,Y)\) and \((1,Z,W)\). Both degree-zero twists are nontrivial: \(P_1=\mathcal O_E((a,b)-O)\) and \(P_2=\mathcal O_E((c,d)-O)\), with \(b^2+b=a^3\) and \(d^2+d=c^3\). The functional coefficient space is the full space of three-by-three matrices in the displayed target bases. The cross matrix is the tensor sum of the two twisted elliptic coefficient matrices of677, as written explicitly in683.The specified product point in the actual family has these two nontrivial twists; all neighbourhood and open assertions are within that given family.
+
+Source status: Proved; independent audits passed..
 Suppose a family of polarized abelian surfaces with a degree-zero
 twist specializes to the above product data. On a neighborhood
 where the three nine-dimensional spaces in the relative cross
@@ -3781,6 +3889,9 @@ or every chosen odd-torsion section meets such a product point.
 \label{lemma-cor-de-odd-principal-cube-kernel-birational}
 \emph{In its source, before it:} All Cartier maps in this subsection are relative.
 
+Work geometrically over an algebraically closed field \(k\) of characteristic two. For a line bundle \(L\), the map \(\phi_L(a)\) means \(t_a^*L\otimes L^{-1}\in\operatorname{Pic}^0\). Superscript \((2)\) denotes relative Frobenius twist. Invariant volume forms identify relative Cartier targets with the displayed twisted line bundles. Nonordinary means geometric two-rank zero or one.The relative coherent Frobenius of a smooth divisor \(Y\subset A\) acts on \(H^1(Y,\mathcal O_Y)/\operatorname{im}H^1(A,\mathcal O_A)\). Its unit Lang local system on the Frobenius-bijective open is the sheaf of Frobenius-fixed vectors over \(\mathbf F_2\). A sharp divisor is one on this maximal-rank open.Here \(\beta(s,t)=C_{\rm rel}(st\omega_A)/\omega_A'\) has target \(H^0(A^{(2)},L^{(2)})\), and the alternating dual form is \(B_\lambda(s,t)=\lambda\beta(s,t)\).
+
+Source status: Proved; complete root and reduction/descent audits passed..
 For every fixed nonordinary principally polarized abelian surface
 \((A,\Theta)\) and every odd \(d\ge1\), set
 \(L=\mathcal O_A(3d\Theta)\), \(h=9d^2\), and define \(\beta\)
@@ -3812,6 +3923,9 @@ Corollary~\ref{lemma-cor-root-dual-kernel-birational}.
 \label{theorem-thm-de-lang-polar-irreducible}
 \emph{In its source, before it:} Assume that \(A\) has generic rank \(N-1\).
 
+Work geometrically over an algebraically closed field \(k\) of characteristic two. For a line bundle \(L\), the map \(\phi_L(a)\) means \(t_a^*L\otimes L^{-1}\in\operatorname{Pic}^0\). Superscript \((2)\) denotes relative Frobenius twist. Invariant volume forms identify relative Cartier targets with the displayed twisted line bundles. Nonordinary means geometric two-rank zero or one.Retain the original odd-dimensional alternating Cartier-pencil setup. Let \(W\) have odd dimension \(N\), and let \(B(\lambda)\) be its alternating matrix of linear forms, of generic rank \(N-1\). Define the coefficient-square-root matrix \(A(y)\) by the exact identity \(B(y^{[2]})=A(y)^{[2]}\). Divide the submaximal Pfaffian vector of \(A\) by its full common homogeneous factor to obtain a primitive homogeneous radical vector \(\sigma=(\sigma_i)\) of degree \(e\), so \(\gcd_i\sigma_i=1\) and \(A\sigma=0\). The reduced polar is \(q(y)=\sum_i y_i\sigma_i(y)^2\), of degree \(2e+1\). The actual Euler Lang equation is \(B(y^{[2]})s=y\), with \(s^ty=0\) and scaling \((s,y)\mapsto(as,a^{-1}y)\). These formulas are the DE-LP2--DE-LP4 conventions used in the complete proof; the Frobenius-bijective open in section space is denoted \(U\).
+
+Source status: Proved; full independent proof audits passed..
 In the setting above, suppose that the geometric Lang image on
 \(U\) has no invariant covector. Then the reduced polynomial
 \(q\) in (DE-LP4) is irreducible over \(k\).
@@ -3844,6 +3958,9 @@ exists, as claimed. The linear case \(e=0\) is included.
 
 \begin{lemma}[A Heisenberg rational map between the two projective spaces is dominant]
 \label{lemma-lem-prime-heisenberg-projective-dominance}
+Work geometrically over an algebraically closed field \(k\) of characteristic two. For a line bundle \(L\), the map \(\phi_L(a)\) means \(t_a^*L\otimes L^{-1}\in\operatorname{Pic}^0\). Superscript \((2)\) denotes relative Frobenius twist. Invariant volume forms identify relative Cartier targets with the displayed twisted line bundles. Nonordinary means geometric two-rank zero or one.Let \(p\) be an odd prime, put \(m=(p-1)/2\), and take the \(p\)-dimensional Schrödinger representation \(W\) with basis \(e_i\) indexed by \(\mathbf Z/p\). Choose a primitive \(p\)th root \(\zeta\); the Heisenberg generators act by shift \(e_i\mapsto e_{i+1}\) and clock \(e_i\mapsto\zeta^i e_i\). The central weights on \(W\) and \(W^{(2)}\) are one and two. For the alternating equivariant tensor, use \(\beta(e_i,e_j)=c_{i-j}e_{(i+j)/2}^{(2)}\), with \(c_0=0\) and \(c_a=c_{-a}\). Its two contractions are \(B_y(i,j)=c_{i-j}y_{(i+j)/2}\) and \(M_s(k,j)=c_{2(k-j)}s_{2k-j}\).
+
+Source status: Proved; independent audits passed..
 Every Heisenberg-equivariant rational map
 \[\kappa:\mathbf P((W^{(2)})^*)\dashrightarrow
                               \mathbf P(W)             \qquad(\text{PHR9})\]
@@ -3908,6 +4025,9 @@ compose arbitrary rational maps through their indeterminacy loci.
 
 \begin{theorem}[Dual corank one forces a birational radical map in prime dimension]
 \label{theorem-thm-prime-heisenberg-birational-radical}
+Work geometrically over an algebraically closed field \(k\) of characteristic two. For a line bundle \(L\), the map \(\phi_L(a)\) means \(t_a^*L\otimes L^{-1}\in\operatorname{Pic}^0\). Superscript \((2)\) denotes relative Frobenius twist. Invariant volume forms identify relative Cartier targets with the displayed twisted line bundles. Nonordinary means geometric two-rank zero or one.Let \(p\) be an odd prime, put \(m=(p-1)/2\), and take the \(p\)-dimensional Schrödinger representation \(W\) with basis \(e_i\) indexed by \(\mathbf Z/p\). Choose a primitive \(p\)th root \(\zeta\); the Heisenberg generators act by shift \(e_i\mapsto e_{i+1}\) and clock \(e_i\mapsto\zeta^i e_i\). The central weights on \(W\) and \(W^{(2)}\) are one and two. For the alternating equivariant tensor, use \(\beta(e_i,e_j)=c_{i-j}e_{(i+j)/2}^{(2)}\), with \(c_0=0\) and \(c_a=c_{-a}\). Its two contractions are \(B_y(i,j)=c_{i-j}y_{(i+j)/2}\) and \(M_s(k,j)=c_{2(k-j)}s_{2k-j}\).The listed primes PHR4 are \(3,5,7,11,13,17\).
+
+Source status: Proved; independent audits passed..
 For any odd prime \(p\), suppose the nonzero tensor (PHR1)
 has generic dual rank \(p-1\). Its maximal-Pfaffian radical map
 \[\kappa:\mathbf P((W^{(2)})^*)\dashrightarrow
@@ -3953,6 +4073,9 @@ No height-three assertion is made.
 \label{proposition-prop-de-five-evaluation-fibre-dichotomy}
 \emph{In its source, before it:} Throughout this subsection, \(k\) is algebraically closed of characteristic two, \(A/k\) is an abelian surface, and \(L\) is an ample globally generated line bundle of type \((1,5)\).
 
+Work geometrically over an algebraically closed field \(k\) of characteristic two. For a line bundle \(L\), the map \(\phi_L(a)\) means \(t_a^*L\otimes L^{-1}\in\operatorname{Pic}^0\). Superscript \((2)\) denotes relative Frobenius twist. Invariant volume forms identify relative Cartier targets with the displayed twisted line bundles. Nonordinary means geometric two-rank zero or one.Let \(L\) be ample and globally generated of type \((1,5)\) on the abelian surface \(A\). Put \(B=A^{(2)}\), \(F_A=F_{A/k}\), \(H=L^{(2)}\), \(\mathcal G=F_{A*}L\) and \(W=H^0(A,L)\), of dimension five. On the open where \(W\otimes\mathcal O_B\to\mathcal G\) is surjective, \(\psi_B\) is its kernel-line map, and \(\psi=\psi_BF_A\) on its inverse-image open \(U_A\). These are the EF5 conventions.
+
+Source status: Proved; full independent proof audits passed..
 The map \(\psi\) has positive-dimensional generic fibres if
 and only if \(A\) contains an elliptic curve \(E\) with
 \(L\cdot E=2\). Equivalently, \(\psi\) is generically finite

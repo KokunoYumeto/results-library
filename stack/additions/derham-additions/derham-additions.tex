@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -2799,11 +2799,18 @@ This argument concerns the original summands, not every
 possible nonzero edge at an arbitrary finite pole bound.
 \end{proof}
 
-\section{inertia characters, Frobenius ranks, good reduction, PD triples and their automorphisms}
-\label{section-inertia-characters-frobenius-ranks-good--4}
+\section{Divided-power triples, inertia characters and Frobenius monodromy}
+\label{section-divided-power-triples-inertia-characters-4}
 
-\begin{theorem}
+\noindent
+Results library, Chapter 229. This chapter relates divided-power triples, finite-level inertia characters of Barsotti–Tate groups, and Frobenius unit local systems in positive characteristic. The exact three-power elliptic range is given in 229.167 and the minimal-cyclotomic comparison bound in 229.324, alongside higher-ramification constructions and obstructions. Hypersurface monodromy appears in 229.176 and 229.186, while 229.330, 229.335, 229.546, 229.554 and 229.762 treat surface ranks and full images in the specified polarization families. The proofs use the source Fontaine comparison dictionary, generic-Hom bounds of Bondarko (2006), Tate torsion uniformization (1995), and the transvection classification of Kantor–Seress (2001), with precise source locators retained in the affected units. The chapter extends the Stacks project chapters Commutative Algebra, Divided Power Algebra, Crystalline Cohomology, Étale Cohomology, Fundamental Groups of Schemes, Algebraic Curves, Varieties, More on Morphisms and Duality for Schemes through the particular tag inputs recorded in its rows. Its cross-references continue the library companion results; source dependencies outside this package are explicitly marked. The missing initial B.4 comparison class, absent certificate artifacts and the explicit arbitrary-field projection fault in 229.161 are recorded at their affected statements.
+
+\begin{theorem}[Kähler de Rham cohomology of reduced locally planar affine complex curves]
 \label{theorem-thm-de-curves}
+Here \(b_1\) is the first Betti number of the analytic curve. At a completed planar singularity \(f(x,y)=0\), the Milnor and Tjurina numbers are \(\mu_x=\dim_{\mathbf C}\mathbf C[[x,y]]/(f_x,f_y)\) and \(\tau_x=\dim_{\mathbf C}\mathbf C[[x,y]]/(f,f_x,f_y)\). The cohomology is that of the ordinary Kähler complex, computed by global sections on this affine curve.
+
+Source-authored status: Proved under stated hypotheses
+
 Let \(C\) be a reduced affine complex curve with locally planar singularities. For its ordinary Kähler de Rham complex,
 \[\dim_{\mathbb C}H^1(\Omega_C^\bullet)
        =b_1(C^{\mathrm{an}})+\sum_{x\in C_{\mathrm{sing}}}(\mu_x-\tau_x),
@@ -2829,9 +2836,13 @@ We verify global surjectivity of \(d:\Gamma\Omega_C^1\to\Gamma\Omega_C^2\); surj
 is exact and \(H^2=0\). Taking dimensions subtracts \(\sum\tau_x\) and gives the formula.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Lubin–Tate tangent-lattice equality and an integral full-lattice counterexample]
 \label{proposition-prop-de-lt}
 \emph{In its source, before it:} Throughout this subsection \(\Omega^\vee=\Hom_{\mathbb Z_p}(\Omega,\mathbb Z_p)\), with its induced \(A\)-module structure; it is not the \(A\)-linear dual.
+
+The coefficient ring \(A\), special-fibre identification and invariant \(\alpha(A)\) are those of the referenced Lubin--Tate question. In the proof \(\pi\) is the acting or base uniformizer as explicitly distinguished, \(E(u)\) its Eisenstein relation, \(f\) the residue-embedding cycle length and \(q=p^f\). The comparison is the normalized Frobenius-equivariant multiplication by \(c(u)=h(u)/g(u)\) displayed in the proof, with its covariant-to-contravariant change retained.
+
+Source-authored status: Proved under stated hypotheses
 
 With the normalization of the crystalline comparison in the question,
 \[\alpha(A)=0\]
@@ -2875,8 +2886,12 @@ The factors with \(n\geq2\) are units of \(R\): writing
 and the image of \(\pi_{\rm base}^{p}\) is nonzero. Hence \(g(\pi)\notin R\), while all the remaining factors and \(h(\pi)\) are units of \(R\). It follows that \(c(\pi)^{-1}R\ne R\). Dualizing preserves inequality of the two full lattices, proving the assertion for the contravariant crystal \(D^*(G)\) as well.
 \end{proof}
 
-\begin{lemma}[Norm factorization and the actual ordinary differential]
+\begin{lemma}[The norm factorization of the toral pencil]
 \label{lemma-lem-de-a3-positive-norm-pencil-candidate}
+Work over an algebraically closed field of characteristic two. Let \(B\) be a mixed abelian surface (of \(2\)-rank one), \(H=M^{3d}\) ample with positive ordinary polarization index, \(T=B^{(2)}\), \(L=H^{(2)}\), and \(b=h^0(B,H)\). Factor relative Frobenius as \(B\xrightarrow{\rho}C=B/\mu_2\xrightarrow{\nu}T\), with \(H=\rho^*J\) and \(\nu\) an \(\alpha_2\)-torsor. Write \(\rho_*\mathcal O_B=\mathcal O_C\oplus Q\), \(E_0=\nu_*J\) and \(E_1=E_0P=\nu_*(JQ)\), with \(P,Q\) the nontrivial two-torsion line bundles and a fixed trivialization of \(P^2\). For a general pair \(s_0,s_1\) with disjoint zero schemes \(Z_i\), put \(D=(s_0\wedge s_1=0)\), let \(R_0\subset E_0|_D\) be their common line, and put \(A=R_0^2\). Its squared pencil sections are \(a_0,a_1\), with divisors \(2Z_0,2Z_1\). The determinant-curve cokernel is \(R_s=\omega_D A^{-1}\), with \(p_a(D)=b+1\) and \(\deg A=b\). Sharpness means that the first and stable Cartier ranks are both \(b-2\).
+
+Source-authored status (retained verbatim): ``Proved; complete independent root and reduction/descent proof audits passed.''
+
 With the same general pair, the norm of the \(\alpha_2\)-quotient
 \(\nu:C\to T\) gives a section
 \[\sigma\in H^0(D,R_sP)\]

@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -24,20 +24,30 @@
 \label{section-introduction}
 
 \noindent
-This chapter is a suggested addition beside Chapter \ref{homology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 161 of them, from 22 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
+This chapter is a suggested addition beside Chapter \ref{homology-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 158 of them, from 22 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's collars and cones, and Elliott's integer-valued polynomial conjectures}
-\label{section-grothendieck-s-collars-and-cones-and-ell-1}
+\section{Definable collars, concordances and algebraic reconstruction}
+\label{section-definable-collars-concordances-and-algeb-1}
 
-\begin{proposition}
+\noindent
+Results library, Chapter 734. This chapter collects definable and piecewise-linear collar, cone, stratification and concordance results together with algebraic reconstruction and integer-valued polynomial results. The intrinsic partition theorem (result-14) distinguishes singular-locus saturation from conical local triviality, while result-44 compares finite parameter families of PL and definable concordances over a real closed field. The strict-collar and rigid-cone equivalences retain their specified presentations, and the unrestricted tube theorem identifies the components that remain after those presentations are forgotten. These arguments use the definable triangulation and Hauptvermutung results of Shiota (2010), the collar construction of Brown (1962), and the stated topological concordance and surgery inputs. The algebraic sequence studies epimorphisms, forest resolutions, divided powers, analysers and integer-valued polynomials, continuing the freeness results of chapter 0732 and the work cited to Bhargava (1997) and Elliott (2011). Its Stacks Project comparisons concern Commutative Algebra, Homological Algebra, Divided Power Algebra, More on Algebra and Examples; ingredient results are distinguished from the whole conclusions. The chapter continues the geometric and categorical questions of chapters 0702 and 0710.
+
+\begin{proposition}[Syzygy invariants for the nonflat forest example]
 \label{proposition-prop-forest-syzygy-invariants}
-For the preceding inclusion, put \(D=S/R\) and use the modules and
-maps of Theorem~[result-20]. Then
+Let \(S=\mathbb F_2[x_v,y_v:v]/(x_v^2,y_v^2,y_v-x_vy_{v0}y_{v1}:v)\), where \(v=(j,w)\) indexes countably many full binary trees, \(j\geq1\), and \(w\) is a finite binary word with children \(v0,v1\). Give \(x_v\) degree \(-1\) and \(y_v\) degree \(1\), and put \(R=\bigoplus_{d\leq0}S_d\), \(D=S/R\) as an \(R\)-module, and \(Q(X)=X^4+X^2\). Set \(b_i=X^i\) for \(i<4\) and \(b_i=Q(X)X^{i-4}\) for \(i\geq4\). Let
+\[\mathcal F=S[X]=\bigoplus_{i\geq0}Sb_i,\qquad E=\bigoplus_{i<4}Db_i,\]
+and let \(\varepsilon:\mathcal F\to E\) be reduction modulo \(R\) on the four low summands and zero on all other summands. Its kernel is \(\Omega(R,S)=\{f\in S[X]:f(R)\subseteq R\}\).
+For \(q\geq0\), define
+\[U_q=\operatorname{Tor}_q^R(\mathcal F,\mathcal F),\quad
+ V_q=\operatorname{Tor}_q^R(\mathcal F,E)\oplus\operatorname{Tor}_q^R(E,\mathcal F),\quad W_q=\operatorname{Tor}_q^R(E,E),\]
+with \(a_q=(\operatorname{Tor}_q(1,\varepsilon),\operatorname{Tor}_q(\varepsilon,1))\) and \(b_q=(\operatorname{Tor}_q(\varepsilon,1),-\operatorname{Tor}_q(1,\varepsilon))\). Put \(Z_q=\ker a_q\), \(T_q=\operatorname{coker}b_q\) and \(K_1=\ker b_1/\operatorname{im}a_1\).
+
+The transgressions \(\delta_q:Z_q\to T_{q+1}\) for \(q=0,1\) use the following convention. Take functorial free resolutions \(P=P_\bullet(\mathcal F)\) and \(P'=P_\bullet(E)\), free on the underlying elements in degree zero and successively on the elements of each kernel, and the induced map \(u=P_\bullet(\varepsilon)\). Let \(\mathcal T_0=\operatorname{Tot}(P\otimes_RP)\), \(\mathcal T_1=\operatorname{Tot}(P\otimes_RP')\oplus\operatorname{Tot}(P'\otimes_RP)\) and \(\mathcal T_2=\operatorname{Tot}(P'\otimes_RP')\), with vertical differential \(d=d_1\otimes1+(-1)^a1\otimes d_2\) on bidegree \((a,b)\). Set \(h_0=(1\otimes u,u\otimes1)\) and \(h_1=(u\otimes1,-1\otimes u)\). For a vertical cycle \(z\in\mathcal T_{0,q}\) representing a class in \(Z_q\), choose \(w\in\mathcal T_{1,q+1}\) with \(dw=(-1)^{q+1}h_0z\) and set
+\[\delta_q[z]=[(-1)^{q+1}h_1w]\pmod{\operatorname{im}b_{q+1}}.\]
+Finally put \(K_2=T_2/\operatorname{im}\delta_1\); here \(Z_0=\mathcal F\otimes_R\mathcal F=S[X,Y]\).
+For this forest inclusion,
 \[K_1=K_2=0,\qquad T_1\simeq D^{16}.\]
-The obstruction map records, up to its stipulated sign, the sixteen
-low-low coefficients modulo \(R\). Both polynomial substitutions have
-zero obstruction. No vanishing of \(\operatorname{Tor}_q^R(S,S)\)
-is required for this calculation.
+Under this identification the obstruction \(\delta_0\) records, up to its stipulated transgression sign, the sixteen coefficients of \(b_i(X)b_j(Y)\) with \(0\leq i,j<4\), reduced modulo \(R\). For every \(f\in\Omega(R,S)\), both \(f(X+Y)\) and \(f(XY)\) have zero obstruction. No vanishing of \(\operatorname{Tor}_q^R(S,S)\) is required.
 \end{proposition}
 
 
@@ -70,15 +80,12 @@ Ordinary \(R\)-polynomials have low-low coefficients in \(R\).
 Therefore both substitutions have zero obstruction, as claimed.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[A nonzero flat-coefficient Tor obstruction]
 \label{lemma-cor-flat-cusp-nonzero-tor-obstruction}
-For the cusp with \(a=1\) in the preceding proof, the value module is
+Let \(k=\mathbb F_q\subset l\) with \(l\) infinite, put \(V=l[[t]]\), \(K=l((t))\), \(R=k+tV\), and \(P=X^q-X\). Let \(\operatorname{Int}(R)=\{F\in K[X]:F(R)\subseteq R\}\) and let \(E\) be the image of \(K[X]\to\{f:R\to K/R\}\) by evaluation modulo \(R\). Then, as an \(R\)-module,
 \[E=\bigoplus_{i<q}(K/R)X^i\ \oplus\!
-   \bigoplus_{i<q,j\ge1}(K/t^{1-j}V)X^iP^j.\]
-The universal obstruction \(K_2=\operatorname{Tor}_2^R(E,E)\) is
-nonzero. Its nonzero class is the double connecting lift of
-\(\beta\otimes1-1\otimes\beta\in V\otimes_RV\) from the exact
-sequence \(0\to V\to K\to K/V\to0\).
+   \bigoplus_{i<q,j\geq1}(K/t^{1-j}V)X^iP^j.\]
+The flat-coefficient obstruction \(K_2:=\operatorname{Tor}_2^R(E,E)\) is nonzero. For any \(\beta\in l\setminus k\), its nonzero class is obtained by lifting \(\beta\otimes1-1\otimes\beta\in V\otimes_RV\) through the two connecting homomorphisms associated to \(0\to V\to K\to K/V\to0\), and then through the split inclusion of the \(P\)-summand \(K/V\) into \(E\). Its nonvanishing is independent of the common connecting sign convention.
 \end{lemma}
 
 
@@ -93,16 +100,26 @@ connecting convention already fixed in the universal theorem;
 nonvanishing is independent of that sign.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[The full bivariate flat-coefficient obstruction]
 \label{lemma-cor-full-bivariate-flat-obstruction}
-Under the flat epic coefficient hypothesis, evaluation modulo
-\(C/R\) induces a map
-\(\lambda:\operatorname{Tor}_1^R(E,E)\to\operatorname{App}(R^2,C/R)\)
-through the chosen connecting map. There is an exact sequence
+For a unital inclusion \(R\subset S\) of commutative rings, put
+\[\Omega_n(R,S)=\{F\in S[X_1,\ldots,X_n]:F(R^n)\subseteq R\},\qquad \Omega(R,S)=\Omega_1(R,S).\]
+The polynomial tensor map is
+\[\theta_n:\Omega(R,S)^{\otimes_R n}\longrightarrow\Omega_n(R,S),
+ \quad f_1\otimes\cdots\otimes f_n\longmapsto\prod_{j=1}^{n}f_j(X_j).\]
+For \(d\geq1\), let \(D_d(R)\) be the ideal generated by all products \(\prod_{0\leq i<j\leq d}(r_j-r_i)\) with \(r_0,\ldots,r_d\in R\), and write \((R:_S D_d(R))=\{s\in S:sD_d(R)\subseteq R\}\).Put \(C=\bigcup_{d\geq1}(R:_S D_d(R))\), let \(\mathcal F=C[X]\), and define
+\[E=\operatorname{im}\bigl(\mathcal F\to\operatorname{App}(R,C/R)\bigr),
+ \qquad F\longmapsto(r\mapsto F(r)+R),\]
+where \(\operatorname{App}\) denotes the module of all functions. Suppose that \(R\to C\) is flat and is an epimorphism of commutative rings. Write \(\Omega=\Omega(R,S)=\ker(\mathcal F\to E)\). Let \(\partial:C[X,Y]\mathchar\numexpr"3000+\symAMSa*"100+"10\relax \operatorname{Tor}_1^R(E,E)\) be the connecting map from the flat-coefficient exact sequence
+\[0\to\operatorname{Tor}_2^R(E,E)\to\Omega\otimes_R\Omega
+ \xrightarrow{\theta_2}C[X,Y]\xrightarrow{\partial}\operatorname{Tor}_1^R(E,E)\to0,\]
+obtained from \(0\to\Omega\to\mathcal F\to E\to0\) with a consistent connecting sign convention. Evaluation modulo \(R\) factors through \(\partial\) and defines
+\[\lambda:\operatorname{Tor}_1^R(E,E)\to\operatorname{App}(R^2,C/R),
+ \qquad \lambda(\partial F)(a,b)=F(a,b)+R.\]
+There is an exact sequence
 \[0\to\operatorname{Tor}_2^R(E,E)\to\Omega^{\otimes_R2}
-                \to\Omega_2\to\ker\lambda\to0.\]
-Thus the full bivariate tensor map is an isomorphism exactly when
-\(\operatorname{Tor}_2^R(E,E)=0\) and \(\lambda\) is injective.
+    \xrightarrow{\theta_2}\Omega_2(R,S)\to\ker\lambda\to0.\]
+Thus the full bivariate tensor map is an isomorphism if and only if \(\operatorname{Tor}_2^R(E,E)=0\) and \(\lambda\) is injective.
 \end{lemma}
 
 
@@ -118,31 +135,24 @@ surjectivity for every bivariate integer-valued polynomial.
 
 \begin{lemma}[The explicit flat-coefficient Tor sequence]
 \label{lemma-result-49}
-For an arbitrary unital inclusion \(R\subset S\), let
-\(C=\bigcup_d(R:_S D_d(R))\), put \(Q=C/R\), and define
-\[E=\left\{\left(r\longmapsto\sum_i c_i r^i+R\right):
-                    (c_i)\in\bigoplus_{i\ge0}C\right\}
-       \subset\operatorname{App}(R,Q).\]
-Assume that \(R\to C\) is flat and epic, and write \(A=\Omega(R,S)\).
+For a unital inclusion \(R\subset S\) of commutative rings, put
+\[\Omega_n(R,S)=\{F\in S[X_1,\ldots,X_n]:F(R^n)\subseteq R\},\qquad \Omega(R,S)=\Omega_1(R,S).\]
+The polynomial tensor map is
+\[\theta_n:\Omega(R,S)^{\otimes_R n}\longrightarrow\Omega_n(R,S),
+ \quad f_1\otimes\cdots\otimes f_n\longmapsto\prod_{j=1}^{n}f_j(X_j).\]
+For \(d\geq1\), let \(D_d(R)\) be the ideal generated by all products \(\prod_{0\leq i<j\leq d}(r_j-r_i)\) with \(r_0,\ldots,r_d\in R\), and write \((R:_S D_d(R))=\{s\in S:sD_d(R)\subseteq R\}\).Set \(C=\bigcup_{d\geq1}(R:_S D_d(R))\), \(Q=C/R\) as an \(R\)-module, and
+\[E=\{(r\mapsto\sum_i c_ir^i+R):(c_i)\in\bigoplus_{i\geq0}C\}
+ \subseteq\operatorname{App}(R,Q),\]
+where \(\operatorname{App}\) denotes all functions. Let \(\mathcal F=C[X]\), let \(\varepsilon:\mathcal F\to E\) be evaluation modulo \(R\), and put \(A=\ker\varepsilon=\Omega(R,S)\). Assume \(R\to C\) is flat and is an epimorphism of commutative rings.
 There is a canonical exact sequence
-\[0\longrightarrow\operatorname{Tor}_2^R(E,E)
- \longrightarrow A\otimes_R A\xrightarrow{\theta_2}C[X,Y]
- \xrightarrow{\partial}\operatorname{Tor}_1^R(E,E)
- \longrightarrow0.\]
-Here \(\partial\) is the explicit map \(\delta_0\) of
-[equation-61]: represent the coefficient polynomial by
-\(z\in\mathcal T_{0,0}\), choose \(w\in\mathcal T_{1,1}\) with
-\(dw=-h_0z\), and take the class of \(-h_1w\).
-Thus the two operations exist uniquely precisely when
-\(\operatorname{Tor}_2^R(E,E)=0\) and
-\[\partial\!\left(\sum_{i,j\ge0}\binom{i+j}{i}a_{i+j}X^iY^j\right)=0,
- \qquad
- \partial\!\left(\sum_{i\ge0}a_iX^iY^i\right)=0\]
-for every finite coefficient vector \((a_i)\) in \(C\) with
-\(\sum_i a_i r^i\in R\) for every \(r\in R\); missing coefficients are
-zero. If only flatness is initially assumed, epicness is an additional
-necessary condition, and epicness together with these displayed tests
-is sufficient. This criterion concerns the two binary operations.
+\[0\to\operatorname{Tor}_2^R(E,E)\to A\otimes_R A
+ \xrightarrow{\theta_2}C[X,Y]\xrightarrow{\partial}\operatorname{Tor}_1^R(E,E)\to0.\]
+The sign of \(\partial\) is specified as follows. Choose the functorial free resolutions \(P=P_\bullet(\mathcal F)\) and \(Q'=P_\bullet(E)\), free on underlying elements in degree zero and on elements of successive kernels, and let \(u=P_\bullet(\varepsilon)\). Set \(\mathcal T_0=\operatorname{Tot}(P\otimes_RP)\), \(\mathcal T_1=\operatorname{Tot}(P\otimes_RQ')\oplus\operatorname{Tot}(Q'\otimes_RP)\) and \(\mathcal T_2=\operatorname{Tot}(Q'\otimes_RQ')\). Use differential \(d=d_1\otimes1+(-1)^a1\otimes d_2\) in bidegree \((a,b)\), and \(h_0=(1\otimes u,u\otimes1)\), \(h_1=(u\otimes1,-1\otimes u)\). Represent a coefficient polynomial by \(z\in\mathcal T_{0,0}\), choose \(w\in\mathcal T_{1,1}\) with \(dw=-h_0z\), and take \(\partial[z]=[-h_1w]\).
+
+The two standard polynomial operations exist uniquely if and only if \(\operatorname{Tor}_2^R(E,E)=0\) and
+\[\partial\left(\sum_{i,j\geq0}\binom{i+j}{i}a_{i+j}X^iY^j\right)=0,
+ \qquad \partial\left(\sum_{i\geq0}a_iX^iY^i\right)=0\]
+for every finite coefficient vector \((a_i)\) in \(C\) satisfying \(\sum_i a_ir^i\in R\) for all \(r\in R\), with missing coefficients zero. If only flatness is initially assumed, epicness is an additional necessary condition, and epicness together with these tests is sufficient. This criterion concerns the two binary operations.
 \end{lemma}
 
 
@@ -3463,17 +3473,17 @@ also identifies its space as
 projective calculation.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 1}
-\label{section-les-derivateurs-categories-localizers-as-7}
+\section{Finite-category models and size obstructions for the complex projective plane}
+\label{section-finite-category-models-and-size-obstruct-7}
 
-\begin{lemma}[Two-dimensional local module pairs]
+\noindent
+Results library, Chapter 600. This chapter studies finite categories whose nerve realizations have the homotopy type of the complex projective plane, counting all morphisms including identities. Its lower-bound arguments combine rational cup products, minimal ideals, retracts and precise support-graph budgets; results 600.4 and 600.17 give successive global bounds, while more specialized statements retain their original corner and state restrictions. Results 600.63 and 600.68 give actual act-cone comparisons, and result 600.81 repeats the sharp three-state minimum retained in 592.494. The explicit acyclic constructions in 600.36, 600.70, 600.87 and 600.91 have five objects with successively smaller morphism counts; their supplied proofs describe integral homology, primitive cup squares and simple-connectivity certificates. The proofs invoke Quillen (1973), Theorem A, and Hatcher (2002), Proposition 4C.3, while the categorical and module arguments extend the background of the Stacks chapters Categories, Simplicial Methods, Homological Algebra, Derived Categories and Topology. This chapter continues the finite-monoid and collage calculations of chapters 592 and 597, with historical computation reports retained at the level actually checked in this cleanup.
+
+\begin{lemma}[Tor obstructions for pairs of two-dimensional modules over local rational algebras]
 \label{lemma-cp2-a-local-two-by-two}
-Let \(A\) be a finite-dimensional local rational algebra and let
-\(W,V\) be right and left modules of dimension two. They cannot have
-\[(\dim\operatorname{Tor}_0^A(W,V),\ldots,
-   \dim\operatorname{Tor}_3^A(W,V))=(1,0,1,0).\]
-Nor can they have bounded Tor with tensor dimension two,
-zero first Tor, and nonzero second Tor.
+Let \(A\) be a finite-dimensional local \(\mathbb Q\)-algebra, let \(W\) be a right \(A\)-module and \(V\) a left \(A\)-module, both of dimension two over \(\mathbb Q\). Their Tor groups cannot satisfy
+\[\bigl(\dim_{\mathbb Q}\operatorname{Tor}_0^A(W,V),\ldots,\dim_{\mathbb Q}\operatorname{Tor}_3^A(W,V)\bigr)=(1,0,1,0).\]
+They also cannot simultaneously have \(\operatorname{Tor}_j^A(W,V)=0\) for all sufficiently large \(j\), \(\dim_{\mathbb Q}(W\otimes_A V)=2\), \(\operatorname{Tor}_1^A(W,V)=0\), and \(\operatorname{Tor}_2^A(W,V)\ne0\).
 \end{lemma}
 
 
@@ -3511,19 +3521,15 @@ kernel of the zero third differential. Hence third Tor is
 nonzero, a contradiction.
 \end{proof}
 
-\begin{lemma}[The five-dimensional two-by-two alternatives]
+\begin{lemma}[Two-dimensional module pairs over a five-dimensional algebra]
 \label{lemma-cp2-a-five-algebra-two-by-two}
-Let \(A\) be a nonlocal rational algebra of dimension five,
-\(\dim W=\dim V=2\), and suppose its Tor is bounded,
-\(\operatorname{Tor}_1(W,V)=0\), and
-\(\dim\operatorname{Tor}_2(W,V)=1\).
-If the tensor dimension is one, there is no such pair.
-If it is two, the only remaining case in the classification
-of Lemma~[A:nonlocal-five-target] is the zero-composite
-three-vertex line algebra, with
-\[V=S_1\oplus S_3,\qquad W=T_1\oplus T_3.\]
-The two-dimensional space of balanced forms for this pair
-has a basis consisting of matrices of rank one.
+Let \(A\) be a nonlocal five-dimensional \(\mathbb Q\)-algebra, let \(W\) be a right \(A\)-module and \(V\) a left \(A\)-module with \(\dim_{\mathbb Q}W=\dim_{\mathbb Q}V=2\), and suppose
+\[\operatorname{Tor}_n^A(W,V)=0\text{ for all sufficiently large }n,\qquad
+\operatorname{Tor}_1^A(W,V)=0,\qquad
+\dim_{\mathbb Q}\operatorname{Tor}_2^A(W,V)=1.\]
+There is no such pair with \(\dim_{\mathbb Q}(W\otimes_A V)=1\). If \(\dim_{\mathbb Q}(W\otimes_A V)=2\), the only remaining algebra and module pair are the radical-square-zero three-vertex line algebra and
+\[V\cong S_1\oplus S_3,\qquad W\cong T_1\oplus T_3.\]
+Explicitly, this algebra has orthogonal idempotents \(e_1,e_2,e_3\) with sum \(1\), arrows \(a\in e_1Ae_2\) and \(b\in e_2Ae_3\), and all products of arrows zero, in particular \(ab=0\). The left simple \(S_i\) and right simple \(T_i\) are the one-dimensional modules supported at vertex \(i\). A balanced form is a bilinear map \(\beta:W\times V\to\mathbb Q\) satisfying \(\beta(wa,v)=\beta(w,av)\) for \(w\in W\), \(v\in V\) and \(a\in A\). The two-dimensional space of balanced forms for the displayed pair has a basis of forms whose matrices have rank one.
 \end{lemma}
 
 
@@ -3568,13 +3574,11 @@ follow by summing the independently checked literal
 \texttt{monoid/certificates/five\_dimensional\_pairs.json}.
 \end{proof}
 
-\begin{lemma}[Exact projectivity test]
+\begin{lemma}[Projectivity of the rational trivial modules of a finite monoid]
 \label{lemma-cp2-a-projectivity-test}
 \emph{In its source, before it:} Throughout this subsection, \(B\mathcal C\) denotes the realization of the ordinary nerve.
 
-For the preceding \(M,e,G\), the trivial left \(\mathbb QM\)-module is
-projective if and only if \(Me=G\). The trivial right module is
-projective if and only if \(eM=G\).
+Let \(M\) be a finite monoid, \(K\) its minimal nonempty two-sided ideal, and \(e\in K\) an idempotent. Write \(G=eMe\), the maximal subgroup with identity \(e\). The trivial left \(\mathbb QM\)-module \(\mathbb Q\) is projective if and only if \(Me=G\). The trivial right \(\mathbb QM\)-module is projective if and only if \(eM=G\). In either trivial module every monoid element acts as the identity.
 \end{lemma}
 
 
@@ -3602,12 +3606,9 @@ Hence an invariant vector must be zero and cannot have augmentation
 one. This proves the left assertion. Opposition proves the right.
 \end{proof}
 
-\begin{lemma}[A two-dimensional module over a small local algebra]
+\begin{lemma}[Eventual Tor vanishing with a small module over a small local algebra]
 \label{lemma-cp2-a-local-three-small-module}
-Let \(A\) be a local rational algebra with \(\dim A\leq3\).
-If one of two finite modules \(W,V\) has dimension at most
-two, eventual vanishing of \(\operatorname{Tor}^A_j(W,V)\)
-implies \(\operatorname{Tor}^A_2(W,V)=0\).
+Let \(A\) be a finite-dimensional local unital \(\mathbb Q\)-algebra with \(\dim_{\mathbb Q}A\leq3\). Let \(W\) be a finite-dimensional right \(A\)-module and \(V\) a finite-dimensional left \(A\)-module, and assume that at least one of \(W,V\) has rational dimension at most two. If \(\operatorname{Tor}^A_j(W,V)=0\) for all sufficiently large \(j\), then \(\operatorname{Tor}^A_2(W,V)=0\).
 \end{lemma}
 
 
@@ -3630,13 +3631,13 @@ vanishing with a nonzero degree-two group. These
 cases exhaust the possible dimensions.
 \end{proof}
 
-\begin{lemma}[The local rank-two additive obstruction]
+\begin{lemma}[A local four-dimensional algebra cannot realize the rank-two Tor pattern]
 \label{lemma-cp2-a-local-four-rank-two}
-Let \(A\) be local of dimension four, with
-\(\dim V=2\) and \(\dim W\leq3\). There is no module
-pair with bounded Tor, tensor dimension two,
-\(\operatorname{Tor}_1(W,V)=0\) and
-\(\operatorname{Tor}_2(W,V)\ne0\).
+Let \(A\) be a local unital \(\mathbb Q\)-algebra of rational dimension four, \(W\) a finite-dimensional right \(A\)-module with \(\dim_{\mathbb Q}W\leq3\), and \(V\) a left \(A\)-module with \(\dim_{\mathbb Q}V=2\). It is impossible to have simultaneously
+\[\operatorname{Tor}^A_j(W,V)=0\text{ for all sufficiently large }j,\qquad
+\dim_{\mathbb Q}(W\otimes_A V)=2,\qquad
+\operatorname{Tor}^A_1(W,V)=0,\qquad
+\operatorname{Tor}^A_2(W,V)\ne0.\]
 \end{lemma}
 
 
@@ -3661,16 +3662,15 @@ degrees because \(V\) is not projective. This contradicts
 boundedness.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 2}
-\label{section-les-derivateurs-categories-localizers-as-8}
+\section{Excess bounds and support reductions for finite projective-plane categories}
+\label{section-excess-bounds-and-support-reductions-for-8}
 
-\begin{lemma}[A nonlocal algebra of dimension at most four]
+\noindent
+Results library, Chapter 604. For a connected finite category with k objects and n morphisms including identities, this chapter studies the excess n\ensuremath{-}(2k\ensuremath{-}1). It gives flag-complex budgets, the eight-excess obstruction for acyclic and arbitrary supports, and reductions at the ninth-excess threshold. Supporting results describe categorical minimal ideals, actual orbit and corner comparisons, affine and rectangular-band acts, and rational cup-product obstructions. The final algebraic lemmas relate eventual Tor vanishing to low-dimensional nonlocal algebras and express the homology of a category between two extremes through augmentation kernels. Acyclic support means a partial order on objects and permits nontrivial endomorphism monoids. The chapter extends the contextual background of the Stacks chapters Categories, Topology, Simplicial Methods and Homological Algebra.
+
+\begin{lemma}[Nonlocal rational algebras of dimension at most four have persistent second Tor]
 \label{lemma-cp2-a-high-small-tor}
-For a nonlocal finite-dimensional \(\mathbb Q\)-algebra \(A\) with
-\(\dim A\leq4\) and finite-dimensional modules \(W_A,{}_A V\),
-nonzero \(\operatorname{Tor}_2^A(W,V)\) forces nonzero Tor in
-arbitrarily high degrees. If a finite monoid \(N\) has more
-than one element, its algebra \(\mathbb QN\) is nonlocal.
+Let \(A\) be a finite-dimensional associative unital \(\mathbb Q\)-algebra with \(\dim_{\mathbb Q}A\leq4\), and assume that \(A\) is not local. Let \(W\) be a finite-dimensional right \(A\)-module and \(V\) a finite-dimensional left \(A\)-module. If \(\operatorname{Tor}_2^A(W,V)\ne0\), then \(\operatorname{Tor}_j^A(W,V)\ne0\) for arbitrarily large integers \(j\). Moreover, for every finite monoid \(N\) with more than one element, the monoid algebra \(\mathbb QN\) is nonlocal.
 \end{lemma}
 
 
@@ -3730,10 +3730,13 @@ idempotent is nontrivial. A local algebra has no such
 idempotent. Thus \(\mathbb QN\) is nonlocal.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 3}
-\label{section-les-derivateurs-categories-localizers-as-9}
+\section{Graph models and nineteen-morphism category obstructions}
+\label{section-graph-models-and-nineteen-morphism-categ-9}
 
-\begin{lemma}[A small left act of the four-element rectangular band]
+\noindent
+Results library, Chapter 607. This chapter refines the nineteen-morphism search using directed graph realizations, actual graph comparisons for small corners, strong-component reductions and star or linear-profile obstructions. Its results preserve distinctions between finite corner monoids, finite acts and unrestricted hom-sets, and between rational homology-and-ring obstructions and actual homotopy exclusions. Particular nineteen-morphism profiles remain separate from the more general lemmas that imply them. Several results control binary and ternary stalks, exact endpoint orbits, and augmentation modules at small strong pairs. The chapter continues the eighteen-morphism results without claiming that every nineteen-morphism composition problem is completed. Its contextual Stacks background is Categories, Topology, Simplicial Methods, Homological Algebra and Derived Categories.
+
+\begin{lemma}[Small left P5 acts without a global fixed point]
 \label{lemma-cp2-a-three-state-p5-left-module}
 Let \(P_5=(\{0,1\}\times\{0,1\})^1\), with
 \(e_{ij}e_{k\ell}=e_{i\ell}\), and put \(R=\mathbb QP_5\).
@@ -3767,10 +3770,13 @@ multiplication, and its two displayed images are independent.
 Both terms on the left are projective.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 4}
-\label{section-les-derivateurs-categories-localizers-as-10}
+\section{Finite monoids, collage obstructions and the projective-plane minimum}
+\label{section-finite-monoids-collage-obstructions-and--10}
 
-\begin{lemma}[Tor persistence through algebra dimension three]
+\noindent
+Results library, Chapter 608. This chapter gives finite-monoid and two-object-category obstructions for complex projective-plane homotopy type. It develops actual induced-biset comparisons, minimal-group and band quotients, rational cup-product obstructions, local-algebra Tor constraints and finite actor-image classifications. It distinguishes analytical reductions and historical finite-search completions, and preserves their chosen source orientations and precise state bounds. The chapter proves minimum monoid order 23 with two ordinary isomorphism classes and supplies a two-object 22-morphism construction; those conclusions are separate from lower bounds for arbitrary categories. Finite CW type, bounded rational homology and low-degree comparison are not interchanged. Its contextual Stacks background is Categories, Simplicial Methods, Homological Algebra and Derived Categories.
+
+\begin{lemma}[Eventual Tor vanishing over rational algebras of dimension at most three]
 \label{lemma-cp2-a-three-dimensional-bounded-tor}
 Let \(A\) be a finite-dimensional unital rational algebra with
 \(\dim_{\mathbb Q}A\leq3\), and let \(W,V\) be finite right and left
@@ -3813,16 +3819,19 @@ Free summands give zero positive Tor. Eventual vanishing again
 implies the required degree-two vanishing.
 \end{proof}
 
-\begin{proposition}[The four forced faithful targets]
+\begin{proposition}[Four labelled faithful targets forced by two balanced row profiles]
 \label{proposition-cp2-a-forced-three-row-hulls-thirteen}
-Among labelled faithful actor images with minimal band \(3\times2\),
-balanced row values \((0,0,1)\), order at most thirteen, and all four
-profiles
-\[p_i=((i,i,2),(0,1)),\qquad
- r_i=((2,2,i),(1,0)),\qquad i=0,1,\]
-there are exactly four targets. They have orders \(11,12,13,13\).
-Their full row augmentation modules have projective dimension
-at most one over their contracted rational algebras.
+Let \(I=\{0,1,2\}\), \(J=\{0,1\}\) and \(t=(0,0,1)\). Let \(\mathcal T\) be the \(24\) pairs \((\sigma,\tau)\) of transformations of \(I,J\) satisfying
+\[t_{\sigma(i)}-t_{\sigma(0)}=(\tau(1)-\tau(0))t_i\quad(i\in I),
+\qquad
+(\sigma,\tau)(\sigma',\tau')=(\sigma\circ\sigma',\tau'\circ\tau).\]
+Tuples below list transformation values in the displayed orders. Let \(H_0\) consist of all six constant pairs, the identity pair, and
+\[p_i=((i,i,2),(0,1)),\qquad r_i=((2,2,i),(1,0)),\qquad i=0,1.\]
+Among labelled submonoids of \(\mathcal T\) containing \(H_0\) and of order at most thirteen, exactly four occur: \(H_0\), \(H_0\cup\{s\}\), and \(H_0\cup\{x_\epsilon,y_\epsilon\}\) for \(\epsilon=0,1\), where
+\[s=((1,0,2),(0,1)),\quad
+x_\epsilon=((0,0,1),(\epsilon,\epsilon)),\quad
+y_\epsilon=((1,1,0),(1-\epsilon,1-\epsilon)).\]
+Their orders are \(11,12,13,13\), respectively; no isomorphism quotient is taken in this count. For each target \(H\), let \(K\) be its six constant pairs, put \(A=\mathbb QH/\mathbb QK\), and let \(V=\ker(\mathbb QI\to\mathbb Q)\) with the induced left row action. Then \(\operatorname{pd}_A V\leq1\).
 \end{proposition}
 
 
@@ -3885,15 +3894,12 @@ the last two cases are not themselves obstructions; the explicit
 length-one presentations supply the proof.
 \end{proof}
 
-\begin{lemma}[The three-by-four module dimensions]
+\begin{lemma}[A five-dimensional algebra obstruction for three-by-four modules]
 \label{lemma-cp2-a-five-dimensional-three-four-target}
-Let \(A\) be a five-dimensional unital rational algebra, \(V\) a
-three-dimensional left module and \(W\) a four-dimensional right
-module. They cannot satisfy
-\[\dim\operatorname{Tor}^A_j(W,V)=
+Let \(A\) be a five-dimensional unital \(\mathbb Q\)-algebra, \(V\) a three-dimensional left \(A\)-module and \(W\) a four-dimensional right \(A\)-module. They cannot satisfy
+\[\dim_{\mathbb Q}\operatorname{Tor}^A_j(W,V)=
  \begin{cases}1,&j=0,2,\\0,&j=1\text{ or }j\geq3.\end{cases}\]
-Consequently a monoid with minimal band \(4\times5\) and five
-outside elements cannot have type \(\mathbf{CP}^2\).
+Consequently, if a monoid \(M\) has rectangular minimal ideal \(K=I\times J\) with \(|I|=4\), \(|J|=5\), multiplication \((i,j)(i',j')=(i,j')\), and \(|M\setminus K|=5\), then \(BM\) is not homotopy equivalent to \(\mathbb{CP}^2\).
 \end{lemma}
 
 
@@ -3980,7 +3986,7 @@ these dimensions, and the contracted algebra has dimension
 five. A projective plane would require the excluded pattern.
 \end{proof}
 
-\begin{lemma}[Local-algebra facts]
+\begin{lemma}[Local-algebra tensor and Tor facts]
 \label{lemma-a-local-target-facts}
 \emph{In its source, before it:} The argument in this subsection is specific to the projective-plane target. Throughout, algebras and modules in this subsection are finite dimensional over \(\mathbb Q\), and all modules are unital.
 
@@ -4020,13 +4026,11 @@ resolution with \(D\) makes every differential zero, proving
 nonvanishing in every positive degree.
 \end{proof}
 
-\begin{lemma}[Nonlocal algebras through dimension four]
+\begin{lemma}[Unbounded Tor over a nonlocal algebra of dimension at most four]
 \label{lemma-a-nonlocal-four}
 \emph{In its source, before it:} The argument in this subsection is specific to the projective-plane target. Throughout, algebras and modules in this subsection are finite dimensional over \(\mathbb Q\), and all modules are unital.
 
-If \(A\) is nonlocal and \(\dim_{\mathbb Q}A\leq4\), then
-\(\operatorname{Tor}_2^A(W,V)\ne0\) implies nonzero Tor in
-arbitrarily high degrees.
+Let \(A\) be a nonlocal unital \(\mathbb Q\)-algebra with \(\dim_{\mathbb Q}A\le4\), and let \(W\) be a right \(A\)-module and \(V\) a left \(A\)-module. If \(\operatorname{Tor}_2^A(W,V)\ne0\), then \(\operatorname{Tor}_n^A(W,V)\ne0\) for arbitrarily large integers \(n\).
 \end{lemma}
 
 
@@ -4090,11 +4094,9 @@ Tor of the two matching simples in unbounded degrees.
 Direct sums and the displayed shift finish the proof.
 \end{proof}
 
-\begin{lemma}[A literal projectivity certificate]
+\begin{lemma}[A group left ideal gives the signed projective-module certificate]
 \label{lemma-cp2-a-permutation-source-projective-character}
-In the preceding proposition, it suffices to exhibit an
-idempotent \(f\in T\) such that \(G=fTf\) is a group with
-identity \(f\) and \(Tf=G\).
+Let \(M\) be a monoid with rectangular minimal band \(K=\{x_{ij}:i,j\in\{0,1\}\}\), \(x_{ij}x_{kl}=x_{il}\). Suppose every element of \(T=M\setminus K\) acts by a permutation on the two minimal rows. Then \(T\) is a submonoid; let \(\chi:T\to\{1,-1\}\) be the sign of that row permutation, and let \(\mathbb Q_\chi\) be the one-dimensional left \(\mathbb QT\)-module on which \(t\) acts by \(\chi(t)\). A sufficient certificate for projectivity of \(\mathbb Q_\chi\) is an idempotent \(f\in T\) such that \(G=fTf\) is a group with identity \(f\) and \(Tf=G\).
 \end{lemma}
 
 
@@ -4110,16 +4112,16 @@ signed eigenvector identities are finite literal table
 equations and supply a separate checkable witness.
 \end{proof}
 
-\begin{lemma}[A small local summand cannot supply the target]
+\begin{lemma}[A four-dimensional local algebra cannot realize the small target Tor pattern]
 \label{lemma-a-local-four-small-target}
 \emph{In its source, before it:} The argument in this subsection is specific to the projective-plane target. Throughout, algebras and modules in this subsection are finite dimensional over \(\mathbb Q\), and all modules are unital.
 
-Let \(A\) be local of dimension four. There are no nonzero modules
-\(\dim V\leq2\), \(\dim W\leq5\) satisfying
-\[\bigl(\dim\operatorname{Tor}_0,
-       \dim\operatorname{Tor}_1,
-       \dim\operatorname{Tor}_2,
-       \dim\operatorname{Tor}_3\bigr)=(1,0,1,0).\]
+Let \(A\) be a four-dimensional local associative unital algebra over \(\mathbb Q\). There are no nonzero finite-dimensional left \(A\)-module \(V\) and right \(A\)-module \(W\) with \(\dim_{\mathbb Q}V\leq2\) and \(\dim_{\mathbb Q}W\leq5\) for which
+\[\bigl(\dim_{\mathbb Q}\operatorname{Tor}^A_0(W,V),
+\dim_{\mathbb Q}\operatorname{Tor}^A_1(W,V),
+\dim_{\mathbb Q}\operatorname{Tor}^A_2(W,V),
+\dim_{\mathbb Q}\operatorname{Tor}^A_3(W,V)\bigr)=(1,0,1,0).\]
+Here local means that \(A\) modulo its Jacobson radical is a division algebra.
 \end{lemma}
 
 
@@ -4161,26 +4163,17 @@ two-dimensional kernel of the third. This contradicts
 \(\operatorname{Tor}_3=0\).
 \end{proof}
 
-\begin{lemma}[The nonlocal five-dimensional alternatives needed here]
+\begin{lemma}[Five-dimensional nonlocal algebras have three exceptional Tor types]
 \label{lemma-a-nonlocal-five-target}
 \emph{In its source, before it:} The argument in this subsection is specific to the projective-plane target. Throughout, algebras and modules in this subsection are finite dimensional over \(\mathbb Q\), and all modules are unital.
 
-Let \(A\) be nonlocal of dimension five. Either nonzero
-\(\operatorname{Tor}_2(W,V)\) persists in arbitrarily high
-degrees for all finite module pairs, or \(A\) is one of the
-following types:
+Let \(A\) be a five-dimensional nonlocal associative unital \(\mathbb Q\)-algebra; nonlocal means that \(A/J\) is not a division algebra, where \(J\) is its Jacobson radical. Either, for every finite-dimensional right \(A\)-module \(W\) and left \(A\)-module \(V\), nonzero \(\operatorname{Tor}^A_2(W,V)\) implies nonzero \(\operatorname{Tor}^A_j(W,V)\) in arbitrarily high degrees \(j\), or \(A\) is isomorphic to one of the following types:
 
-\begin{enumerate}
-\item
-  \(B\times\mathbb Q\) with \(B\) a four-dimensional local algebra;
-\item
-  the radical-square-zero algebra of the directed line on
-  three vertices;
-\item
-  the two-vertex algebra with basis \(e_1,e_2,a,b,c\),
-  \(a\in e_1Ae_2\), \(b\in e_2Ae_1\), \(ab=c\ne0\), \(ba=0\),
-  and \(cJ=Jc=0\).
-\end{enumerate}
+(1) \(B\times\mathbb Q\), with \(B\) a four-dimensional local \(\mathbb Q\)-algebra.
+
+(2) The path algebra over \(\mathbb Q\) of \(1\to2\to3\), modulo all paths of length two.
+
+(3) The two-vertex algebra with basis \(e_1,e_2,a,b,c\), orthogonal idempotents \(e_1+e_2=1\), \(a\in e_1Ae_2\), \(b\in e_2Ae_1\), \(ab=c\ne0\), \(ba=0\), radical \(J=\langle a,b,c\rangle\) and \(cJ=Jc=0\).
 \end{lemma}
 
 
@@ -4263,33 +4256,26 @@ the two tensor factors. These cases exhaust the
 two-arrow configurations and prove the alternatives.
 \end{proof}
 
-\section{Indexed}
-\label{section-indexed-11}
+\section{Short opposite resolutions and finite-monoid collage obstructions}
+\label{section-short-opposite-resolutions-and-finite-mo-11}
 
-\begin{lemma}[A short original augmentation or scalar columns]
+\noindent
+Results library, Chapter 597. This chapter studies two-object categories formed from finite monoids and a finite biset, using rational homology and degree-two cup products to obstruct the homotopy type of the complex projective plane. Result 597.1 gives fourth-homology vanishing for principal minimal right-core orbits, and 597.3 extends projective row coefficients to vanishing of all degree-two products for arbitrary nonempty bisets. Result 597.2 exhausts opposite monoids of order at most five, with the identity-adjoined two-by-two rectangular band as the stated exception. Results 597.4–597.6 apply the short-resolution and scalar-column alternatives to the six-five-eight size profile without identifying an action image with an original monoid. The proofs use elementary finite-monoid structure, rational projective resolutions and the earlier collage comparison results in chapter 592; the extracted units supply no additional author-and-year literature citation. The chapter extends the categorical and homological background of the Stacks chapters Categories, Simplicial Methods and Homological Algebra.
+
+\begin{lemma}[Monoids of order at most five: short resolutions or scalar columns]
 \label{lemma-cp2-a-original-opposite-through-five-pd-or-scalar-columns}
-Let \(N\) be an original finite monoid with \(|N|\le5\).
-Unless the entire original monoid is
-\(P_5=1\sqcup K_{2,2}\), its classifying space is
-rationally acyclic and at least one of the following holds:
+Let \(N\) be a finite monoid with \(|N|\leq5\). Write \(P_5=\{1\}\sqcup K_{2,2}\) for the monoid obtained by adjoining a new identity to the rectangular band \(K_{2,2}=\{0,1\}\times\{0,1\}\), whose multiplication is \((i,j)(k,l)=(i,l)\). If the entire monoid \(N\) is not isomorphic to \(P_5\), then its classifying space \(BN\), the realization of the nerve of its one-object category, satisfies \(H_i(BN;\mathbb Q)=0\) for every \(i>0\), and at least one of the following holds.
 
-\begin{enumerate}
-\item
-  The trivial right \(\mathbb QN\)-module has a
-  finite projective resolution of length at most one.
-\item
-  Its proper original minimal ideal is a trivial
-  right-zero band with two or three elements, and every
-  original right action on its columns is identity or constant.
-\end{enumerate}
+(1) The trivial right \(\mathbb QN\)-module \(\mathbb Q\), on which every element of \(N\) acts as the identity, admits a projective resolution of length at most one.
 
-These alternatives are not asserted to be disjoint.
-All ideal parameters and column actions are original.
+(2) The minimal nonempty two-sided ideal \(K\) of \(N\) is proper and is a right-zero band with two or three elements, meaning \(xy=y\) for \(x,y\in K\). For every \(n\in N\), the actual right-multiplication map \(K\to K\), \(x\mapsto xn\), is either the identity or a constant map.
+
+The alternatives need not be disjoint. The minimal ideal and its actions belong to \(N\) itself.
 \end{lemma}
 
 
 \begin{proof}
-\par\noindent\textit{Original opposite monoids through order five.}
+\textbf{Original opposite monoids through order five}
 
 \begin{lemma}[A short original augmentation or scalar columns]
 Let \(N\) be an original finite monoid with \(|N|\le5\).
@@ -10334,12 +10320,15 @@ No state-action census, numerical profile completion,
 or physical inventory is changed.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 5}
-\label{section-les-derivateurs-categories-localizers-as-14}
+\section{Strong homogeneous categories, exact colimits and locally free monoid actions}
+\label{section-strong-homogeneous-categories-exact-coli-14}
 
-\begin{theorem}[Lead 1]
+\noindent
+Results library, Chapter 609. This chapter studies exact colimits and homotopy comparisons through strong homogeneous presentations and their smooth automorphism actions. It continues the colimit and predimension results of Chapter596, giving standalone coinvariant, duality and compactness criteria. The rational cocycle examples in609.30 show that exactness over every prime field does not force rational exactness; the version with a total index category remains open in that result. The intrinsic group criterion in609.88 relates free-monoid comparisons to degreewise orbit nerves and distinguishes these from monoid coinvariant congruences. Results609.99–114 develop bounded cuts, locally cyclic stabilizers, coherent tree models, their transgression sequence and finite-orbit hulls, while retaining the precise limitations of each construction. The chapter extends the contextual Stacks chapters Categories, Commutative Algebra, Homological Algebra and Simplicial Methods. Background cited in the supplied proofs includes Moore (2013), Zucker (2016), Evans, Hubi\v{c}ka and Ne\v{s}etřil (2019,2021), Lück (2005) and Nucinkis (2004); historical computations and certificate claims are retained as reported evidence.
+
+\begin{theorem}[Categorical colimits as smooth group coinvariants]
 \label{theorem-a-coinvariants}
-In setting (S), let \(R\) be a unital ring. Write \(\mathcal I_M\) for
+Work in the following strong Fraïssé framework. Let \(M\) be the strong homogeneous limit and \(G=\operatorname{Aut}(M)\) with the topology of pointwise convergence. Let \(A_M\) have the nonempty finite strong subsets of \(M\) as objects and all strong embeddings as arrows, and let \(A\) be the equivalent category of nonempty finite strong structures. These subsets are cofinal among finite subsets and directed under inclusion; every strong embedding between them extends to an element of \(G\). Write \(G_B\) for the pointwise stabilizer of \(B\). A \(G\)-set or \(R[G]\)-module is smooth if each element has an open stabilizer. Let \(R\) be a unital ring. Write \(\mathcal I_M\) for
 the directed poset of nonempty finite strong subsets of \(M\), with
 inclusions. For \(V:A_M\to R\text{-}\mathrm{Mod}\) put
 \(S_RV=\operatorname{colim}_{B\in\mathcal I_M}V(B)\). This is a smooth
@@ -10390,9 +10379,9 @@ coinvariants to an objectwise short exact sequence. Coinvariants are
 right exact, so preserving monomorphisms is exactly their exactness.
 \end{proof}
 
-\begin{theorem}[E.1; Proved: the obstruction subgroup and the closure]
+\begin{theorem}[The inverse-limit obstruction subgroup and closure of the image]
 \label{theorem-e-obstruction}
-For every small inverse index and every such \(d\), there is a natural isomorphism
+Let \(d:X\to Y\) be a compatible family of continuous homomorphisms between inverse diagrams of topological abelian groups over a small inverse index. Put \(K_a=\ker d_a\), \(I_a=d_a(X_a)\subseteq Y_a\), and let \(d_\infty:\lim X\to\lim Y\) be the induced map. A compatible element \(y\in\lim Y\) is levelwise solvable if \(y_a\in I_a\) for every index \(a\). Limits carry their subspace topologies in products; \(\lim^i\) denotes right derived limits of the underlying abstract abelian-group diagrams. For every small inverse index and every such \(d\), there is a natural isomorphism
 \[\frac{\lim I}{\operatorname{im} d_\infty}
  \ \cong\ \ker\bigl(\lim{}^1K\longrightarrow\lim{}^1X\bigr).\]
 The class of a levelwise solution \(y\) is zero if and only if \(d_\infty x=y\) has a solution. In general there is no natural map from \emph{all} of \(\lim^1K\) into \(\operatorname{coker} d_\infty\); the displayed kernel is the subgroup that canonically embeds in that cokernel.
@@ -10437,21 +10426,21 @@ is surjective by recursion, and its cokernel computes \(\lim^1X\). This proves t
 For a directed set with a countable cofinal subset, recursively dominate its enumerated elements to obtain a cofinal increasing sequence. Restriction to this sequence identifies ordinary limits, with their subspace topologies, and all derived limits. For the latter, the derived cofinality comparison of Roos resolutions applies: for each object the category of sequence positions above it is a nonempty tail and hence has contractible nerve. This verifies the homological hypothesis of the comparison, rather than using ordinary cofinality alone.
 \end{proof}
 
-\begin{theorem}[C.1; Proved: the bar--cobar duality]
+\begin{theorem}[Bar–cobar duality for derived colimits and inverse limits]
 \label{theorem-c-duality}
-For every small category \(A\), every \(M:A\to\mathrm{Ab}\), and every integer \(i\geq0\), there is a natural isomorphism of abstract abelian groups
-\[\lim_{A^{\mathrm{op}}}^{i}M^\vee\ \cong\ \Hom_{\mathbb Z}(L_i\colim_A M,\mathbb T).\]
+Write \(\mathbf{Ab}\) for abelian groups, \(\mathbb T=\mathbb R/\mathbb Z\), and \(D^\vee=\operatorname{Hom}_{\mathbb Z}(D,\mathbb T)\) for the Pontryagin dual of a discrete abelian group \(D\), with its compact pointwise-convergence topology. Objectwise duality reverses arrows. The symbols \(L_i\operatorname{colim}\) and \(\lim^i\) denote derived functors in the indicated module or underlying abstract abelian-group categories. For every small category \(A\), every \(M:A\to\mathbf{Ab}\), and every integer \(i\geq0\), there is a natural isomorphism of abstract abelian groups
+\[\lim_{A^{\mathrm{op}}}^{i}M^\vee\ \cong\ \Hom_{\mathbb Z}(L_i\operatorname{colim}_A M,\mathbb T).\]
 For \(M:A\to\mathbb F_p\text{-}\mathrm{Mod}\) the analogous duality is
 \[\lim_{A^{\mathrm{op}}}^{i}\Hom_{\mathbb F_p}(M,\mathbb F_p)
- \cong\Hom_{\mathbb F_p}(L_i\colim_A M,\mathbb F_p),\]
-where the dual groups carry their profinite vector-space topologies. For a \(\mathbb Q\)-module diagram, the first displayed formula holds with \(L_i\colim_A\) computed in \(\mathbb Q\)-modules and with the Pontryagin dual of its underlying additive group. These statements include empty and disconnected \(A\).
+ \cong\Hom_{\mathbb F_p}(L_i\operatorname{colim}_A M,\mathbb F_p),\]
+where the dual groups carry their profinite vector-space topologies. For a \(\mathbb Q\)-module diagram, the first displayed formula holds with \(L_i\operatorname{colim}_A\) computed in \(\mathbb Q\)-modules and with the Pontryagin dual of its underlying additive group. These statements include empty and disconnected \(A\).
 \end{theorem}
 
 
 \begin{proof}
 Write the unnormalized simplicial replacement as
 \[C_n(A;M)=\bigoplus_{a_0\xrightarrow{f_1}\cdots\xrightarrow{f_n}a_n}M(a_0).\]
-Its zeroth face applies \(M(f_1)\), its intermediate faces compose adjacent arrows, and its last face deletes the last arrow. The alternating face map is the differential. This complex computes \(L_*\colim_A M\). One justification that does not assume the groups \(M(a)\) are projective is to use the simplicial resolution by the evaluation--induction adjunction: an induced diagram \(\mathbb Z[A(a,-)]\otimes M(a)\) is colimit-acyclic, because its standard replacement is the chain complex of the contractible category \(a/A\) with the specified constant coefficient group. The resulting acyclic resolution computes the derived functor. Equivalently, resolve every \(M(a)\) by free groups and compare the two filtrations of the double complex.
+Its zeroth face applies \(M(f_1)\), its intermediate faces compose adjacent arrows, and its last face deletes the last arrow. The alternating face map is the differential. This complex computes \(L_*\operatorname{colim}_A M\). One justification that does not assume the groups \(M(a)\) are projective is to use the simplicial resolution by the evaluation--induction adjunction: an induced diagram \(\mathbb Z[A(a,-)]\otimes M(a)\) is colimit-acyclic, because its standard replacement is the chain complex of the contractible category \(a/A\) with the specified constant coefficient group. The resulting acyclic resolution computes the derived functor. Equivalently, resolve every \(M(a)\) by free groups and compare the two filtrations of the double complex.
 
 Applying \(\Hom_{\mathbb Z}(-,\mathbb T)\) turns this direct-sum complex into
 \[C^n(A^{\mathrm{op}};M^\vee)=\prod_{a_0\to\cdots\to a_n}M(a_0)^\vee.\]
@@ -10460,13 +10449,13 @@ This is the Roos cobar complex, with precisely its usual transition maps. In deg
 Since \(\mathbb T\) is injective as an abelian group, dualization is exact and identifies cohomology with the dual of homology. This proves the first formula, including naturality. Over \(\mathbb F_p\) the same argument uses the exact vector-space dual and the product topology. Every profinite \(\mathbb F_p\)-vector space is the continuous dual of a discrete vector space. For \(\mathbb Q\), the integral and rational bar complexes of a rational diagram coincide after forgetting scalars. Its compact dual is generally a solenoidal compact group, not a vector-space dual with the discrete topology. No comparison with such a discrete dual is being asserted.
 \end{proof}
 
-\begin{theorem}[C.2; Proved: exactness is the compact torsor property]
+\begin{theorem}[Exact colimits and compact torsor lifting]
 \label{theorem-c-torsors}
-For every small category \(A\), the following conditions are equivalent:
+Let \(\mathbf{Ab}\) denote abelian groups and \(\mathbb T=\mathbb R/\mathbb Z\). A compact torsor diagram on \(A^{\mathrm{op}}\) consists of a compact Hausdorff abelian-group diagram \(K\) and a contravariant diagram \(T\) of nonempty compact Hausdorff spaces, each \(T(a)\) with a continuous simply transitive \(K(a)\)-action, whose transition maps are continuous and equivariant for those of \(K\). All derived limits below are those of the underlying abstract group diagrams. For every small category \(A\), the following conditions are equivalent:
 
 \begin{enumerate}
 \item
-  \(\colim_A:\mathrm{Ab}^A\to\mathrm{Ab}\) is exact;
+  \(\operatorname{colim}_A:\mathbf{Ab}^A\to\mathbf{Ab}\) is exact;
 \item
   \(\lim_{A^{\mathrm{op}}}\) takes objectwise surjective morphisms of compact Hausdorff abelian diagrams to surjections;
 \item
@@ -10480,7 +10469,7 @@ Replacing compact abelian groups by profinite \(\mathbb F_p\)-vector spaces give
 
 
 \begin{proof}
-Pontryagin duality is an exact contravariant equivalence between discrete abelian groups and compact Hausdorff abelian groups; in particular, a monomorphism of discrete groups dualizes to a continuous surjection. The coend description, or degree zero in Theorem~\ref{theorem-c-duality}, identifies the dual of a colimit with the limit of the dual diagram. Thus (i) and (ii) are equivalent. Theorem~\ref{theorem-c-duality}, the fact that \(\mathbb T\) is a cogenerator, and the criterion \(L_1\colim=0\) for exactness give (i)\(\Leftrightarrow\)(iii).
+Pontryagin duality is an exact contravariant equivalence between discrete abelian groups and compact Hausdorff abelian groups; in particular, a monomorphism of discrete groups dualizes to a continuous surjection. The coend description, or degree zero in Theorem~\ref{theorem-c-duality}, identifies the dual of a colimit with the limit of the dual diagram. Thus (i) and (ii) are equivalent. Theorem~\ref{theorem-c-duality}, the fact that \(\mathbb T\) is a cogenerator, and the criterion \(L_1\operatorname{colim}=0\) for exactness give (i)\(\Leftrightarrow\)(iii).
 
 For the torsor assertion, choose a point \(t_a\in T(a)\) for each object of a torsor diagram under \(K\). The simply transitive compact action identifies \(T(a)\) homeomorphically with \(K(a)\) by \(x\mapsto x+t_a\): the orbit map is a continuous bijection from a compact space to a Hausdorff space. For \(f:a\to b\) there is a unique
 \[c_f=T(f)t_b-t_a\in K(a).\]
@@ -10493,9 +10482,9 @@ Conversely, any degree-one cocycle \(c_f\in K(a)\) defines a compact torsor diag
 The cocycle equation is precisely the functoriality equation, and each map is continuous. Thus every class in \(\lim^1K\) occurs, and it is zero exactly when its torsor has a section. This proves (iii)\(\Leftrightarrow\)(iv). The same proof works in the two specified dual coefficient categories, which are closed under kernels. For example, a point in the limit of a quotient diagram has a torsor of lifts under its kernel, explaining (ii) directly in terms of (iv).
 \end{proof}
 
-\begin{proposition}[C.3; Proved and Refuted: finite vector torsors]
+\begin{proposition}[Finite vector torsors detect exactness when hom-sets are finite]
 \label{proposition-c-finite-tests}
-Fix a prime \(p\). If \(A\) has finite hom-sets, exactness of \(\colim_A\) over \(\mathbb F_p\) is equivalent to the assertion that every torsor diagram under \emph{finite} \(\mathbb F_p\)-vector spaces has nonempty limit. The forward implication holds for every small category. The converse is false without the hom-set hypothesis, even for a nonempty connected category satisfying condition I.
+Let \(A\) be a small category. A finite \(\mathbb F_p\)-vector torsor diagram on \(A^{\mathrm{op}}\) has nonempty finite affine spaces under a contravariant diagram of finite \(\mathbb F_p\)-vector spaces, with affine equivariant transition maps. Condition I means that every span admits a commuting-square completion. Fix a prime \(p\). If \(A\) has finite hom-sets, exactness of \(\operatorname{colim}_A\) over \(\mathbb F_p\) is equivalent to the assertion that every torsor diagram under \emph{finite} \(\mathbb F_p\)-vector spaces has nonempty limit. The forward implication holds for every small category. The converse is false without the hom-set hypothesis, even for a nonempty connected category satisfying condition I.
 \end{proposition}
 
 
@@ -10511,15 +10500,15 @@ Let \(k=\mathbb F_p\), let \(P=k[\mathbb Q]\) be the left regular module, and de
 It is injective: on each coset of \(\mathbb Z\subset\mathbb Q\), a finitely supported translation-invariant coefficient function is zero. Its map on coinvariants is zero, and \(P\) is representable. Hence \(T_1(\operatorname{coker} D)=k\ne0\). The same construction works over every nonzero unital coefficient ring. Condition I holds because the category is a group. This proves the failure of the proposed unrestricted converse.
 \end{proof}
 
-\begin{theorem}[E.4; Proved: the compact regime]
+\begin{theorem}[Exactness and closed-image lifting for compact abelian diagrams]
 \label{theorem-e-compact}
-For a small category \(A\), the following are equivalent:
+Write \(\mathbf{Ab}\) for abelian groups. For a morphism \(d:X\to Y\) of compact Hausdorff abelian \(A^{\mathrm{op}}\)-diagrams with continuous transition maps and homomorphisms, put \(I_a=d_a(X_a)\) and \(d_\infty:\lim X\to\lim Y\). A compatible \(y\in\lim Y\) is levelwise solvable when \(y_a\in I_a\) for every \(a\), and globally solvable when \(y=d_\infty x\). Limits carry their product-subspace topologies; derived limits refer to the underlying abstract groups. For a small category \(A\), the following are equivalent:
 
 \begin{enumerate}
 \item
   every levelwise solvable element for every morphism of compact Hausdorff abelian \(A^{\mathrm{op}}\)-diagrams is globally solvable;
 \item
-  \(\colim_A:\mathrm{Ab}^A\to\mathrm{Ab}\) is exact.
+  \(\operatorname{colim}_A:\mathbf{Ab}^A\to\mathbf{Ab}\) is exact.
 \end{enumerate}
 
 For every such compact morphism, \(\operatorname{im} d_\infty\) is closed. Consequently any levelwise solvable element that is not globally solvable lies outside the closure of the image. If \(A\) is directed, every positive derived limit of every compact Hausdorff abelian diagram vanishes, with no countability assumption and no assumption on the transition maps.
@@ -10530,7 +10519,7 @@ For every such compact morphism, \(\operatorname{im} d_\infty\) is closed. Conse
 Images and kernels of continuous maps of compact Hausdorff groups are compact and closed. Thus \(I\) is a compact group diagram and \(X\to I\) is objectwise surjective. The equivalence is precisely the lifting assertion in Theorem~\ref{theorem-c-torsors}, applied to \(X\to I\); conversely apply it to every objectwise surjective map. The space \(\lim X\) is compact, and \(\lim Y\) is Hausdorff, so its continuous image is closed. If \(A\) is directed, filtered colimits of discrete abelian groups are exact. Pontryagin duality in Theorem~\ref{theorem-c-duality} gives all the asserted vanishing. This concerns the derived limits of the underlying abstract groups; it is stronger than a mere statement that the topological limit functor preserves surjections.
 \end{proof}
 
-\begin{theorem}[E.5; Refuted: surjective towers can be replaced by arbitrary directed indices]
+\begin{theorem}[A surjective complete system over omega-one with zero inverse limit]
 \label{theorem-e-uncountable}
 There is an inverse system of complete metrizable abelian groups over the directed ordinal \(\omega_1\), with surjective transitions, and an objectwise surjective morphism to the constant finite group \(\mathbb F_2\), for which the source limit is zero. Thus the levelwise solvable element \(1\) is outside the closure of the global image, although the index is directed and hence exact.
 \end{theorem}
@@ -10546,17 +10535,17 @@ We prove \(\lim X=0\), including the support point that can fail for other direc
 The image in \(\lim Y=\mathbb F_2\) is the closed zero subgroup; \(1\) is levelwise solvable and has nonzero obstruction in \(\lim^1\ker d_\alpha\). This is the standard support construction behind [Bergman2011, Corollary 8 and its preceding argument], here written out for this explicit system. The countable-upper-bound property of \(\omega_1\) is essential to this particular proof. We do not infer that supports automatically form a subsystem for an arbitrary directed index.
 \end{proof}
 
-\begin{theorem}[C.5; Proved: the profinite test]
+\begin{theorem}[Profinite diagrams test exactness over every prime field]
 \label{theorem-c-profinite}
-For every small category \(A\), the following are equivalent:
+Write \(\mathbf{Ab}\) for abelian groups and \(T_i(M)=L_i\operatorname{colim}_A M\). A profinite abelian diagram on \(A^{\mathrm{op}}\) takes values in compact totally disconnected abelian groups with continuous homomorphisms; derived limits are computed for its underlying abstract abelian groups. An objectwise torsion diagram has every element of each group of finite order, with no uniform exponent or finiteness assumption on the groups. For every small category \(A\), the following are equivalent:
 
 \begin{enumerate}
 \item
   \(\lim^1_{A^{\mathrm{op}}}K=0\) for every profinite abelian diagram \(K\);
 \item
-  \(\colim_A\) is exact over \(\mathbb F_p\) for every prime \(p\);
+  \(\operatorname{colim}_A\) is exact over \(\mathbb F_p\) for every prime \(p\);
 \item
-  every objectwise torsion diagram \(M:A\to\mathrm{Ab}\) has \(T_i(M)=0\) for every \(i>0\);
+  every objectwise torsion diagram \(M:A\to\mathbf{Ab}\) has \(T_i(M)=0\) for every \(i>0\);
 \item
   \(\lim^i_{A^{\mathrm{op}}}K=0\) for every profinite abelian diagram and every \(i>0\).
 \end{enumerate}
@@ -10569,18 +10558,20 @@ The Pontryagin duals of profinite abelian groups are exactly the discrete torsio
 Assume (ii). The integral bar complex of an \(\mathbb F_p\)-module diagram is its field bar complex, so all its positive homology groups vanish. For a \(p\)-primary torsion diagram, filter by the subfunctors \(M[p^n]\). Their successive quotients are killed by \(p\). Closure of acyclic diagrams under extensions, followed by filtered unions, proves acyclicity of the \(p\)-primary part. The full torsion diagram is the direct sum of these parts. Direct sums, filtered colimits, and the bar differential commute, and these colimits are exact in abelian groups. This proves (iii).
 \end{proof}
 
-\begin{proposition}[E.6; Proved: the model obstructions and their gaps]
+\begin{proposition}[Three explicit inverse-limit obstructions and their metric gaps]
 \label{proposition-e-models}
-The two specified model cases have the following operators and obstruction groups.
+For an inverse-diagram morphism \(d:X\to Y\), write \(K=\ker d\) and \(d_\infty:\lim X\to\lim Y\) for the induced map. Derived limits below are computed on the underlying abelian groups. The following three systems have the indicated operators and obstruction groups.
 
 \begin{enumerate}
 \item
-  On the tower indexed by positive integers, take \(X_n=\mathbb Z\) with identity transitions, \(Y_n=\mathbb Z/2^n\mathbb Z\) with reduction maps, and \(d_n\) reduction. Then \(d_\infty:\mathbb Z\to\mathbb Z_2\) has dense proper image, every finite-level equation is solvable, and
+  On the tower indexed by positive integers, take \(X_n=\mathbb Z\) with identity transitions, \(Y_n=\mathbb Z/2^n\mathbb Z\) with reduction maps, and \(d_n\) reduction. Then \(d_\infty:\mathbb Z\to\mathbb Z_2\), where \(\mathbb Z_2\) is the ring of \(2\)-adic integers, has dense proper image, every finite-level equation is solvable, and
   \[\lim{}^1(2^n\mathbb Z)\cong\mathbb Z_2/\mathbb Z.\]
 \item
-  Over \({\mathcal C_\delta}^{\mathrm{op}}\) take \(d_X=D_X^\vee:k^{P_X\,2}\to k^{E_X}\) from Proposition~\ref{proposition-c-explicit-torsor}, for \(k=\mathbb F_p\), and the constant compatible right-hand side one. Every \(d_X\) is surjective, but the limit map is the zero map \(k^2\to k\). Its cokernel and the kernel-diagram obstruction group are both \(k\). In the discrete metric on \(k\), the distance of one from the limit image is one. Replacing \(k\) by \(\mathbb T\) and the right-hand side by \(0\ne\theta\) gives the same statements with obstruction group \(\mathbb T\); its distance from zero is positive for any fixed compatible metric on \(\mathbb T\).
+  Let \(\mathcal C_\delta\) be the category of nonempty finite linearly ordered \(3\)-uniform hypergraphs \(X\) such that \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\), where \(E_X(U)\) denotes the hyperedges contained in \(U\). A morphism is an increasing induced embedding \(f:X\to Y\) whose image is strong: \(\delta_Y(U)>\delta_Y(fX)\) whenever \(fX\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq Y\). Let \(V\) be the singleton structure, \(W\) the ordered three-vertex structure with its one hyperedge, and \(v_i:V\to W\) its three vertex embeddings in increasing order. Put \(P_X=\mathcal C_\delta(V,X)\) and \(E_X=\mathcal C_\delta(W,X)\). For \(k=\mathbb F_p\), with \(p\) prime, the inverse diagrams on \(\mathcal C_\delta^{\mathrm{op}}\) have values \(k^{P_X}\times k^{P_X}\) and \(k^{E_X}\), transitions given by restriction along postcomposition, and maps
+  \[d_X(s,t)(g)=s(gv_2)-s(gv_1)+t(gv_3)-t(gv_1)\qquad(g\in E_X).\]
+  Take the constant compatible right-hand side one. Every \(d_X\) is surjective, but the limit map is the zero map \(k^2\to k\). Its cokernel and the kernel-diagram obstruction group \(\lim^1 K\) are both \(k\). In the discrete metric on \(k\), the distance of one from the limit image is one. Replacing \(k\) by \(\mathbb T=\mathbb R/\mathbb Z\) in these function groups and equations, and the right-hand side by \(0\ne\theta\in\mathbb T\), gives the same statements with obstruction group \(\mathbb T\); its distance from zero is positive for any fixed compatible metric on \(\mathbb T\).
 \item
-  The system of Theorem~\ref{theorem-e-uncountable} has zero levelwise gap and limit gap one in \(\mathbb F_2\), but its index is exact. Its obstruction belongs to \(\ker(\lim^1K\to\lim^1X)\) and contains the injected copy of \(\mathbb F_2\) supplied by the connecting map. We do not identify all of \(\lim^1K\) with \(\mathbb F_2\).
+  For each \(\alpha<\omega_1\), let \(S_\alpha\) consist of the injections \(\alpha\to\mathbb N\) whose images have infinite complement, with restriction maps for \(\alpha\leq\beta\). Let \(X_\alpha=\mathbb F_2^{(S_\alpha)}\) be the discrete free vector space of finite-support functions, let \(Y_\alpha=\mathbb F_2\) be constant, and let \(d_\alpha\) be augmentation. The transitions on \(X\) are induced by restriction of the injections. This system has surjective transitions and surjective \(d_\alpha\), but \(\lim X=0\). Thus the right-hand side one has zero levelwise gap and limit gap one in the discrete metric on \(\mathbb F_2\), although its directed index is exact for colimits of abelian groups. Its obstruction lies in \(\ker(\lim^1K\to\lim^1X)\); the connecting map injects a copy of \(\mathbb F_2\) into that group. No identification of all of \(\lim^1K\) with \(\mathbb F_2\) is asserted.
 \end{enumerate}
 \end{proposition}
 
@@ -10591,9 +10582,9 @@ For (a), the kernel tower consists of inclusions \(2^{n+1}\mathbb Z\hookrightarr
 For (b), all assertions, including nonzero cocycle representatives, were proved in Proposition~\ref{proposition-c-explicit-torsor}; representable duals have zero first derived limits, so here the full kernel obstruction group is indeed the cokernel. The assertions in (c) follow from the proved exact sequence and the explicit zero limit. This locates precisely the failure of the tower hypotheses. An obstruction outside the closure in the compact regime requires a nonexact index; outside that regime it may instead reflect failure of countable cofinality, completeness, or dense transition assumptions.
 \end{proof}
 
-\begin{theorem}[E.7; Known and independently reproved: countable derived-limit dichotomy]
+\begin{theorem}[Countable derived limits are zero or uncountable]
 \label{theorem-e-gray}
-Let \(I\) be a directed set with a countable cofinal subset, and let \(A:I^{\mathrm{op}}\to\mathrm{Ab}\) be a diagram of countable abelian groups. Then \(\lim^1_I A\) is zero or uncountable. In particular a nonzero finite \(\lim^1\) of a diagram of finite abelian groups cannot occur on a directed index. For arbitrary directed indices the latter assertion also follows from compact duality, since finite groups are compact.
+Let \(I\) be a directed set with a countable cofinal subset, and let \(A:I^{\mathrm{op}}\to\mathbf{Ab}\) be a diagram of countable abelian groups. Then \(\lim^1_I A\) is zero or uncountable. In particular a nonzero finite \(\lim^1\) of a diagram of finite abelian groups cannot occur on a directed index. For arbitrary directed indices the latter assertion also follows from compact duality, since finite groups are compact.
 \end{theorem}
 
 
@@ -10611,16 +10602,18 @@ After passage to a subsequence there is a strict drop at each step. The surjecti
 The source was opened: [Gray1966, p.~242, unnumbered Proposition and the parenthetical refinement following its proof] proves the needed countable-system assertion and states the uncountability refinement for abelian groups. It is also explicitly stated as [Schochet2003, Proposition 3.5]. The proof above spells out the six-term-sequence refinement in the abelian case.
 \end{proof}
 
-\begin{proposition}[C.7; Proved: the rational-only obstruction]
+\begin{proposition}[All-prime exactness leaves only a rational obstruction]
 \label{proposition-c-rational-gate}
-Assume \(A\) has common successors and is exact over \(\mathbb F_p\) for every prime. Then it is quasi-filtered. For every objectwise torsion-free \(M:A\to\mathrm{Ab}\), each \(T_i(M)\), \(i>0\), is uniquely divisible. For every finite parallel family its augmentation ideal satisfies \(I=0\) or \(I=\mathbb Z\). Consequently rational exactness and integral exactness are equivalent under the all-prime hypothesis.
+For a unital ring \(R\), exactness over \(R\) means that the colimit functor on covariant diagrams of left \(R\)-modules is exact; write \(T_i=L_i\operatorname{colim}\) for its left-derived functors. For arrows \(f_0,\ldots,f_m:p\to q\), an affine equalizer over \(R\) is a finite sum \(t=\sum_h r_h[h:q\to z]\) at one target, with \(\sum_h r_h=1_R\) and all \(tf_i\) equal. Let \(A\) be a small category with common successors, exact over \(\mathbb F_p\) for every prime \(p\). Then \(A\) is quasi-filtered. Here quasi-filtered means that objects have common successors, spans have commuting-square completions, and each parallel pair has an integral affine equalizer. For every objectwise torsion-free diagram \(M:A\to\mathbf{Ab}\), each \(T_i(M)\) for \(i>0\) is uniquely divisible. Given any finite parallel family \(f_0,\ldots,f_m:p\to q\), put
+\[P=\mathbb Z[A(q,-)],\quad E=\mathbb Z[A(p,-)]^m,\quad
+D:P\to E,\quad D([h])=([hf_i]-[hf_0])_{i=1}^m.\]
+Let \(I\subseteq\mathbb Z\) be the ideal generated by the augmentations of all elements in all values of \(\ker D\), where augmentation sums coefficients. Then \(I=0\) or \(I=\mathbb Z\). Under the all-prime hypothesis, rational exactness and integral exactness are equivalent.
 
-If a family has \(I=0\), define the subfunctor
+If this family has \(I=0\), define
 \[S(r)=\{s\in\mathbb Q\otimes P(r):D(r)s\in E(r)\}.\]
-Then augmentation gives isomorphisms
-\[\colim_A S\cong\mathbb Q,\qquad
- \colim_A (\operatorname{coker} D)_{\mathrm{tor}}\cong\mathbb Q/\mathbb Z.\]
-If hom-sets are finite, the torsion cokernel at each individual target has only finitely many prime divisors. Thus the possible failure is necessarily distributed among unboundedly many targets.
+Augmentation gives \(\operatorname{colim}_A S\cong\mathbb Q\), and the corresponding quotient construction gives
+\[\operatorname{colim}_A(\operatorname{coker}D)_{\mathrm{tor}}\cong\mathbb Q/\mathbb Z,\]
+where the subscript denotes pointwise torsion. If hom-sets are finite, each individual target's torsion cokernel has only finitely many prime divisors, so a possible failed family is necessarily distributed among unboundedly many targets.
 \end{proposition}
 
 
@@ -10629,29 +10622,29 @@ Condition I and IV were proved above. For an objectwise torsion-free diagram the
 \[0\longrightarrow M\xrightarrow{p}M\longrightarrow M/pM\longrightarrow0\]
 is exact. All positive derived colimits of its last term vanish by Theorem~\ref{theorem-c-profinite}. The long exact sequence says multiplication by \(p\) is bijective on \(T_i(M)\) for every \(i>0\). This holds for every prime, proving unique divisibility.
 
-Put \(J=\operatorname{im} D\) and \(C=\operatorname{coker} D\). Right exactness applied to \(\ker D\to P\to J\) gives \(\colim J=\mathbb Z/I\), because the colimit of a representable is \(\mathbb Z\). The induced map \(\colim J\to\colim E=\mathbb Z^k\) is zero. As \(E\) is projective, the long exact sequence gives
+Put \(J=\operatorname{im} D\) and \(C=\operatorname{coker} D\). Right exactness applied to \(\ker D\to P\to J\) gives \(\operatorname{colim} J=\mathbb Z/I\), because the colimit of a representable is \(\mathbb Z\). The induced map \(\operatorname{colim} J\to\operatorname{colim} E=\mathbb Z^k\) is zero. As \(E\) is projective, the long exact sequence gives
 \[T_1(C)\cong\mathbb Z/I.\]
 The torsion subfunctor \(C_{\mathrm{tor}}\) is acyclic. The sequence \(0\to C_{\mathrm{tor}}\to C\to C/C_{\mathrm{tor}}\to0\) therefore injects \(T_1(C)\) into the rational vector space \(T_1(C/C_{\mathrm{tor}})\). A nonzero finite cyclic group cannot embed in a rational vector space. Thus \(I=0\) or \(\mathbb Z\). If rational exactness holds, each finite family has a rational kernel element of augmentation one, which after clearing denominators makes \(I\ne0\); therefore \(I=\mathbb Z\). The affine criterion proves integral exactness. Its converse is immediate by restriction of scalars.
 
 We prove the saturation assertions without presuming exactness on non-torsion diagrams. The quotient \(S/P\) is torsion and is a subfunctor of \((\mathbb Q\otimes P)/P\). Exactness on torsion diagrams makes
-\[\colim(S/P)\longrightarrow\colim((\mathbb Q\otimes P)/P)=\mathbb Q/\mathbb Z\]
-injective. Also \(T_1(S/P)=0\), so \(\mathbb Z=\colim P\to\colim S\) is injective. Comparing the two short exact sequences shows that augmentation identifies \(\colim S\) with a subgroup of \(\mathbb Q\) containing \(\mathbb Z\).
+\[\operatorname{colim}(S/P)\longrightarrow\operatorname{colim}((\mathbb Q\otimes P)/P)=\mathbb Q/\mathbb Z\]
+injective. Also \(T_1(S/P)=0\), so \(\mathbb Z=\operatorname{colim} P\to\operatorname{colim} S\) is injective. Comparing the two short exact sequences shows that augmentation identifies \(\operatorname{colim} S\) with a subgroup of \(\mathbb Q\) containing \(\mathbb Z\).
 
-Exactness on torsion diagrams implies exactness over \(\mathbb Z/p^m\mathbb Z\). Its affine criterion supplies \(t\in P(r)\) with \(D(t)\in p^mE(r)\) and \(\operatorname{aug} t\equiv1\pmod {p^m}\). Then \(t/p^m\in S(r)\). Its augmentation, together with the integers, generates \(1/p^m\) in \(\colim S\subset\mathbb Q\). Varying \(p,m\) proves \(\colim S=\mathbb Q\) and \(\colim(S/P)=\mathbb Q/\mathbb Z\).
+Exactness on torsion diagrams implies exactness over \(\mathbb Z/p^m\mathbb Z\). Its affine criterion supplies \(t\in P(r)\) with \(D(t)\in p^mE(r)\) and \(\operatorname{aug} t\equiv1\pmod {p^m}\). Then \(t/p^m\in S(r)\). Its augmentation, together with the integers, generates \(1/p^m\) in \(\operatorname{colim} S\subset\mathbb Q\). Varying \(p,m\) proves \(\operatorname{colim} S=\mathbb Q\) and \(\operatorname{colim}(S/P)=\mathbb Q/\mathbb Z\).
 
 Finally write \(K_{\mathbb Q}=\ker(\mathbb Q\otimes D)\) and \(K=\ker D\). There is an exact sequence of torsion diagrams
 \[0\longrightarrow K_{\mathbb Q}/K\longrightarrow S/P
    \longrightarrow C_{\mathrm{tor}}\longrightarrow0.\]
-The last map sends the class of \(s\) to the class of \(Ds\); its kernel is exactly \((P+K_{\mathbb Q})/P=K_{\mathbb Q}/K\). Because \(I=0\), every element of \(K_{\mathbb Q}\) has augmentation zero. The induced map from \(\colim(K_{\mathbb Q}/K)\) into \(\colim(S/P)\subset\mathbb Q/\mathbb Z\) is both injective (torsion exactness) and zero. Thus the last colimit is \(\mathbb Q/\mathbb Z\). The finite-target assertion is the elementary finite-matrix torsion bound.
+The last map sends the class of \(s\) to the class of \(Ds\); its kernel is exactly \((P+K_{\mathbb Q})/P=K_{\mathbb Q}/K\). Because \(I=0\), every element of \(K_{\mathbb Q}\) has augmentation zero. The induced map from \(\operatorname{colim}(K_{\mathbb Q}/K)\) into \(\operatorname{colim}(S/P)\subset\mathbb Q/\mathbb Z\) is both injective (torsion exactness) and zero. Thus the last colimit is \(\mathbb Q/\mathbb Z\). The finite-target assertion is the elementary finite-matrix torsion bound.
 \end{proof}
 
-\begin{proposition}[Dense subgroups and compact averaging]
+\begin{proposition}[Dense subgroups preserve smooth coinvariants and compact approximation gives rational exactness]
 \label{proposition-a-averaging}
-Let \(G\) be any nonarchimedean topological group and \(\Gamma\leq G\) a
-dense subgroup. For every smooth module \(N\), the quotient maps give a
-natural equality \(N_\Gamma=N_G\). If \(G\) has an increasing sequence of
-compact subgroups with dense union, smooth rational coinvariants are
-exact. Thus Lead 5(a) holds in setting (S).
+Let \(G\) be a nonarchimedean topological group, meaning that open subgroups form an identity-neighborhood basis, and let \(\Gamma\leq G\) be dense. For every smooth module \(N\) (each vector has open stabilizer), the canonical quotient maps identify
+\[N_\Gamma=N_G,\]
+where \(N_H\) is the quotient by the submodule generated by \(hn-n\) for \(h\in H\) and \(n\in N\). If \(G\) has an increasing sequence of compact subgroups whose union is dense, coinvariants are exact on smooth rational \(G\)-modules.
+
+Use the following strong homogeneous presentation. A structure \(M\) is the union of its nonempty finite strong substructures; these form a cofinal directed poset under inclusion, and every strong embedding between them extends to an automorphism of \(M\). The strong-embedding category \(A\) has these finite structures as objects and all strong embeddings as arrows. Give \(\operatorname{Aut}(M)\) the pointwise-convergence topology, with pointwise stabilizers of finite strong sets as an identity-neighborhood basis. A small category is total if every connected component of the category of elements of every covariant set-valued functor has weakly contractible nerve; its objects are pairs \((a,x)\), and an arrow \((a,x)\to(b,y)\) is an arrow \(f:a\to b\) carrying \(x\) to \(y\). Consequently, for a strong homogeneous presentation of such a group, the categorical colimit functor on covariant rational module diagrams over \(A\) is exact.
 \end{proposition}
 
 
@@ -10674,16 +10667,16 @@ colimits preserve injections, and the first assertion identifies this
 quotient with \(N_G\).
 \end{proof}
 
-\begin{proposition}[C.8; Proved: the torsor and its nonzero cocycle]
+\begin{proposition}[An explicit finite-dimensional dual diagram has a nontrivial torsor and first derived limit]
 \label{proposition-c-explicit-torsor}
-Let \(A=\mathcal C_\delta\), \(P_X=A(V,X)\), \(E_X=A(W,X)\), and let \(k=\mathbb F_p\). Define \(D_X:k[E_X]\to k[P_X]^2\) by
-\[D_X[g]=([gv_2]-[gv_1],\ [gv_3]-[gv_1]),\qquad Q=\operatorname{coker} D.\]
-The following contravariant diagram consists of finite-dimensional \(k\)-vector spaces:
-\[K(X)=\left\{(s,t)\in k^{P_X}\times k^{P_X}:
- s(gv_2)-s(gv_1)+t(gv_3)-t(gv_1)=0\ (g\in E_X)\right\}.\]
-Its transitions are restriction along postcomposition of embeddings. It is \(\Hom_k(Q,k)\) and satisfies \(\lim^1K\cong k\). Replacing the right-hand side zero in its defining equations by one gives a nonempty torsor \(T(X)\) under \(K(X)\) at each object, and \(\lim T=\emptyset\).
+Let \(\mathcal C_\delta\) be the category of nonempty finite linearly ordered three-uniform hypergraphs \(X\) for which \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\), where \(E_X(U)\) consists of the edges contained in \(U\). A strong substructure \(F\leq X\) is induced and satisfies \(\delta_X(U)>\delta_X(F)\) for every \(F\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq X\). Arrows are increasing induced embeddings with strong image. For a finite subset of the limit, the same strongness inequality is required for every finite proper extension in the limit. Let \(M_0\) be its countable homogeneous strong limit, \(G=\operatorname{Aut}(M_0)\) with the topology of pointwise convergence, and \(G_F\) the pointwise stabilizer of a finite strong subset \(F\), with \(F=\emptyset\) allowed. Put \(A=\mathcal C_\delta\), let \(V\) be the singleton structure, and let \(W\) be the ordered three-vertex single-edge structure with its three singleton embeddings \(v_1,v_2,v_3:V\to W\) in increasing order. Set \(P_X=A(V,X)\) and \(E_X=A(W,X)\). For a prime \(p\) and \(k=\mathbb F_p\), define
+\[D_X:k[E_X]\to k[P_X]^2,\qquad
+D_X[g]=([gv_2]-[gv_1],[gv_3]-[gv_1]),\qquad Q=\operatorname{coker}D.\]
+The contravariant diagram
+\[K(X)=\{(s,t)\in k^{P_X}\times k^{P_X}:s(gv_2)-s(gv_1)+t(gv_3)-t(gv_1)=0\ \text{for every }g\in E_X\}\]
+has finite-dimensional values, with transitions given by restriction along postcomposition of embeddings. It is \(\operatorname{Hom}_k(Q,k)\) and has \(\lim^1K\cong k\). Replacing the displayed right-hand side by \(1\) gives a nonempty torsor \(T(X)\) under the additive group \(K(X)\) at every object, but \(\lim T=\emptyset\).
 
-Over \(\mathbb Z\), use the same \(D\), \(Q\) and equations with values in \(\mathbb T\). Then \(K=\Hom_{\mathbb Z}(Q,\mathbb T)\) and \(\lim^1K\cong\mathbb T\). For each nonzero \(\theta\in\mathbb T\), the equations with right-hand side \(\theta\) give a torsor without a compatible point.
+Over \(\mathbb Z\), use the same free-module map \(D\) and cokernel \(Q\), and use functions with values in \(\mathbb T=\mathbb R/\mathbb Z\) in these equations. Then \(K=\operatorname{Hom}_{\mathbb Z}(Q,\mathbb T)\) and \(\lim^1K\cong\mathbb T\). For every nonzero \(\theta\in\mathbb T\), replacing the right-hand side by \(\theta\) gives a torsor diagram without a compatible point.
 \end{proposition}
 
 
@@ -10701,18 +10694,14 @@ Then \(c_{gf}=c_f+K(f)c_g\). The connecting map for
 identifies its class with \(1\in k\) or \(\theta\in\mathbb T\), since the map of ordinary limits \(k^2\to k\) (respectively \(\mathbb T^2\to\mathbb T\)) is zero. This both computes the class and proves it is nonzero.
 \end{proof}
 
-\begin{proposition}[The finite-index obstruction]
+\begin{proposition}[Finite-index open inclusions and finite automorphisms obstruct exactness]
 \label{proposition-a-finite-index}
-In setting (S), if \(V\leq U\leq G\) are open and \([U:V]=m<\infty\),
-there is an injective morphism of smooth \(R[G]\)-modules
+Use the following strong homogeneous presentation. A structure \(M\) is the union of its nonempty finite strong substructures; these form a cofinal directed poset under inclusion, and every strong embedding between them extends to an automorphism of \(M\). The strong-embedding category \(A\) has these finite structures as objects and all strong embeddings as arrows. Give \(\operatorname{Aut}(M)\) the pointwise-convergence topology, with pointwise stabilizers of finite strong sets as an identity-neighborhood basis. A small category is total if every connected component of the category of elements of every covariant set-valued functor has weakly contractible nerve; its objects are pairs \((a,x)\), and an arrow \((a,x)\to(b,y)\) is an arrow \(f:a\to b\) carrying \(x\) to \(y\). For a unital ring \(R\), exactness over \(R\) means that the colimit functor on covariant diagrams of left \(R\)-modules is exact; write \(T_i=L_i\operatorname{colim}\) for its left-derived functors. For arrows \(f_0,\ldots,f_m:p\to q\), an affine equalizer over \(R\) is a finite sum \(t=\sum_h r_h[h:q\to z]\) at one target, with \(\sum_h r_h=1_R\) and all \(tf_i\) equal. Here quasi-filtered means that objects have common successors, spans have commuting-square completions, and each parallel pair has an integral affine equalizer. Put \(G=\operatorname{Aut}(M)\). If \(V\leq U\leq G\) are open and \([U:V]=m<\infty\), there is an injective map of smooth left \(R[G]\)-modules
 \[R[G/U]\longrightarrow R[G/V],\qquad
- [gU]\longmapsto\sum_{uV\in U/V}[guV].\]
-It induces multiplication by \(m\) on coinvariants. In particular,
-exactness over \(\mathbb F_p\) requires \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  m\). Exactness over all
-prime fields implies (Fin). If a finite member of the class has an
-automorphism of order \(m>1\), it has no affine equalizer with the identity
-over any ring in which \(m\) is not a unit. Hence integral exactness,
-quasi-filteredness, and totality each imply (Rig).
+[gU]\longmapsto\sum_{uV\in U/V}[guV].\]
+It induces multiplication by \(m\) on coinvariants, the quotients by all relations \(gn-n\). Consequently exactness of \(A\) over \(\mathbb F_p\) requires \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  m\), and exactness over every prime field implies that no proper finite-index inclusion of open subgroups exists (Fin).
+
+If a finite object \(X\) has an automorphism of order \(m>1\), that automorphism and \(\operatorname{id}_X\) have no affine equalizer over a ring in which \(m\) is not a unit. Hence integral exactness, quasi-filteredness, and totality each imply rigidity of every finite object (Rig).
 \end{proposition}
 
 
@@ -10735,84 +10724,7 @@ fails. The implication from totality to quasi-filteredness is the
 all-action criterion audited in the background returns.
 \end{proof}
 
-\begin{theorem}[An all-ring obstruction throughout the sparse range]
-\label{theorem-d-nonexact}
-\emph{In its source, before it:} Throughout this section \(k\geq2\) and \(a,b\geq1\) are integers, \(\delta(U)=a|U|-b|E(U)|\), and \(\mathcal C(k,a,b)\) has the objects and strong embeddings specified in the question.
-
-For \(b<(k-1)a\) and every nonzero unital ring \(R\),
-\(\mathcal C(k,a,b)\) is not exact over \(R\). More precisely, for the
-\(W\) of Lemma~[D:atom], its singleton maps
-\(v_1,\ldots,v_n:V\to W\) have no affine equalizer over \(R\).
-Writing \(P_T^R=R[\mathcal C(k,a,b)(T,-)]\), the natural map
-\[D_W:P_W^R\longrightarrow(P_V^R)^{n-1},\qquad
- [g]\longmapsto([gv_i]-[gv_1])_{i=2}^n
- \qquad(\text{D2})\]
-is objectwise injective and
-\(T_1(\operatorname{coker}D_W)\cong R\).
-\end{theorem}
-
-
-\begin{proof}
-Two distinct strong copies of \(W\) in a target \(X\) intersect in a
-strong proper subset of either copy: apply restriction from
-Proposition~[D:closure] to the two strong images. Hence their
-intersection has at most one vertex.
-Distinct arrows have distinct images because \(W\) is ordered.
-Their sets of original \(k\)-edges are therefore disjoint.
-For any \(r>0\) distinct such copies, let \(v\) be the number of vertices
-in their union. Positivity of the induced union gives
-\[av>b\,r|E(W)|=r(an-d)\geq\tfrac12anr.\]
-If every union vertex belonged to at least two copies, incidence
-counting would give \(nr\geq2v\), a contradiction. Thus some vertex
-is private to exactly one copy.
-
-Apply this observation to the nonzero support of a coefficient
-vector in \(P_W^R(X)\). At a private vertex, one component of its
-image under (D2) has exactly the coefficient of that copy or its
-negative. This is nonzero in every nonzero coefficient ring.
-Thus \(D_W(X)\) is injective. This is a natural map, since arrows act
-by postcomposition on both free modules.
-
-A covariant representable free module is projective, and its colimit
-is \(R\): its category of elements has initial object the identity.
-On colimits each \(v_i\) induces the identity of \(R\), so
-\(\operatorname{colim}D_W=0:R\to R^{n-1}\).
-The projective presentation
-\(0\to P_W^R\to(P_V^R)^{n-1}\to Q_R\to0\) therefore gives
-\(T_1(Q_R)=\ker(0)=R\). In particular an affine equalizer would
-be an element of \(\ker D_W(X)\) of augmentation one, impossible.
-\end{proof}
-
-\begin{theorem}[C.9; Refuted: objectwise dimensions determine the first derived limit]
-\label{theorem-c-dimensions}
-For every prime \(p\) there are two diagrams \(F,F':{\mathcal C_\delta}^{\mathrm{op}}\to\mathbb F_p\text{-}\mathrm{Mod}\), finite dimensional at every object, with
-\[\dim F(X)=\dim F'(X)\quad\text{for all }X,
- \qquad \dim\lim^1F=1,\quad \dim\lim^1F'=0.\]
-More generally, for any small category \(A\), any unital ring \(R\), and any objectwise injective map
-\[D:\bigoplus_{j=1}^{m}R[A(p_j,-)]\longrightarrow
-       \bigoplus_{i=1}^{n}R[A(q_i,-)],\]
-let \(B:R^m\to R^n\) be its induced augmentation map. Then
-\[T_1(\operatorname{coker} D)=\ker B,\qquad
- T_i(\operatorname{coker} D)=0\ (i\geq2),\qquad
- \colim_A\operatorname{coker} D=\operatorname{coker} B.\]
-Here \(B\) is a morphism of left \(R\)-modules; for a noncommutative \(R\) its entries act on a coordinate on the right.
-\end{theorem}
-
-
-\begin{proof}
-Take \(F=\Hom_k(Q,k)\) from Proposition~\ref{proposition-c-explicit-torsor}. Choose \((\alpha,\beta,\gamma)=(1,1,1)\) if \(p\ne3\) and \((1,1,2)\) if \(p=3\). All three entries and their sum are nonzero. Define
-\[D'':k[A(W,-)]\to k[A(V,-)],\qquad
- [g]\mapsto\alpha[gv_1]+\beta[gv_2]+\gamma[gv_3].\]
-The private-vertex proof makes it injective. Its augmentation is the nonzero scalar \(\alpha+\beta+\gamma\), so its cokernel has zero first derived colimit. Put
-\[Q'=k[A(V,-)]\oplus\operatorname{coker} D'',\qquad F'=\Hom_k(Q',k).\]
-Both \(Q(X)\) and \(Q'(X)\) have dimension \(2|P_X|-|E_X|\). The above projective resolutions and duality give the claimed derived-limit dimensions. The cocycle of the nonzero class is exactly \(c_f\) in Proposition~\ref{proposition-c-explicit-torsor}; it is attached to \(F\), while no nonzero class exists for \(F'\).
-
-For the general formula, the assumed injection followed by its cokernel is a projective resolution of length one. The colimit of each representable free module is \(R\), with its basis embeddings all identified: the element category \(p/A\) has initial object \(\mathrm{id}_p\). If
-\[D_{p_j}[\mathrm{id}_{p_j}]=\sum_{i,h:q_i\to p_j}b_{ijh}[h],\]
-then \(B\) sends \((r_j)_j\) to \((\sum_{j,h}r_jb_{ijh})_i\). Applying colimit to the resolution proves every formula. In particular sizes of the objectwise matrices do not determine the kernel of their augmentation map.
-\end{proof}
-
-\begin{proposition}[The discrete case of Lead 1]
+\begin{proposition}[Exact coinvariants for discrete groups]
 \label{proposition-a-discrete}
 For a discrete group \(H\) and a nonzero unital commutative ring \(R\),
 coinvariants on all \(R[H]\)-modules are exact if and only if \(H\) is
@@ -10839,16 +10751,16 @@ and coinvariants by a locally finite group are the filtered colimit
 of these exact functors.
 \end{proof}
 
-\begin{proposition}[C.11; Proved: an explicit degree-two cobar class]
+\begin{proposition}[An explicit circle-valued degree-two exit cocycle]
 \label{proposition-c-exit-cocycle}
-Use the category and composition convention of Theorem~[C:exit]. For each \(x\) choose a coset section \(s_x:G/H_x\to G\) with \(s_x(H_x)=1\). Define the integer \(n_x(g,z)\) by
+Let \(G=F(a,b)\) be the free group, \(c=(ab)^{-1}\), and \(H_0=\langle a\rangle\), \(H_1=\langle b\rangle\), \(H_\infty=\langle c\rangle\). Let \(X\) have objects \(0,1,\infty,U\), with \(X(U,U)=G\), \(X(x,U)=G/H_x\) for \(x=0,1,\infty\), identity endomorphisms at those three objects, and all other hom-sets empty. Cosets are \(gH_x\) and composition is \(h\circ(gH_x)=hgH_x\), \(h\circ g=hg\). Let \(\mathbb T=\mathbb R/\mathbb Z\), and let \(\Delta\) denote a constant diagram. For each \(x\) choose a coset section \(s_x:G/H_x\to G\) with \(s_x(H_x)=1\). Define the integer \(n_x(g,z)\) by
 \[s_x(gz)^{-1}g s_x(z)=\gamma_x^{\,n_x(g,z)},
  \qquad (\gamma_0,\gamma_1,\gamma_\infty)=(a,b,c).\]
 For each \(\theta\in\mathbb T\) there is a normalized degree-two cocycle \(\omega_\theta\) with value
 \(\theta n_\infty(g,z)\) on \(\infty\xrightarrow zU\xrightarrow gU\), and value zero on all other nondegenerate two-simplices. The map
 \[\mathbb T\longrightarrow\lim^2_{X^{\mathrm{op}}}\Delta\mathbb T,
  \qquad \theta\longmapsto[\omega_\theta]\]
-is an isomorphism. There is no single group-theoretic generator of \(\mathbb T\); the requested ``generating cocycle'' is therefore properly a family indexed by \(\theta\), or the integral generator whose scalar multiples are this family.
+is an isomorphism. There is no single group-theoretic generator of \(\mathbb T\); the requested ``generating cocycle'' is therefore properly a family indexed by \(\theta\), or the integral generator whose scalar multiples are this family. Here \(\lim^2\) is the second right-derived limit of the indicated contravariant abelian-group diagram.
 \end{proposition}
 
 
@@ -10869,9 +10781,12 @@ For a direct cohomological description, the cone-attachment cobar complex has it
 with isomorphism the sum of coordinates. Its degree-one kernel is zero. The vector \((0,0,\theta)\) is represented in the full cobar complex by \(\omega_\theta\), and it maps to \(\theta\) under this quotient. This verifies both derived limits and their agreement with the bar duality. The code certificate checks the displayed boundary identity in freely reduced words and the integral cellular boundary matrix.
 \end{proof}
 
-\begin{proposition}[C.12; Proved: nonconstant coefficients detect degree one]
+\begin{proposition}[Degree-one obstructions from nonconstant exit coefficients]
 \label{proposition-c-exit-nonconstant}
-The category \(X\) is not quasi-filtered and is not exact over any nonzero ring. It satisfies none of (CH), (CC), (CT). For its constant compact coefficients the first nonzero positive derived limit occurs in degree two; for an explicit nonconstant compact abelian diagram it already occurs in degree one.
+Let \(G=F(a,b)\) be the free group, \(c=(ab)^{-1}\), and \(H_0=\langle a\rangle\), \(H_1=\langle b\rangle\), \(H_\infty=\langle c\rangle\). Let \(X\) have objects \(0,1,\infty,U\), with \(X(U,U)=G\), \(X(x,U)=G/H_x\) for \(x=0,1,\infty\), identity endomorphisms at those three objects, and all other hom-sets empty. Cosets are \(gH_x\) and composition is \(h\circ(gH_x)=hgH_x\), \(h\circ g=hg\). Let \(\mathbb T=\mathbb R/\mathbb Z\), and let \(\Delta\) denote a constant diagram. The category \(X\) is not quasi-filtered and its colimit functor on covariant module diagrams is not exact over any nonzero ring. In particular, the pair \(\operatorname{id}_U,a\) has no integral affine post-equalizer. There are contravariant diagrams on \(X\) of nonempty compact Hausdorff spaces, of nonempty compact convex spaces with continuous affine maps, and of compact abelian torsors, each with empty limit; these witness the source properties (CH), (CC), and (CT) failing.
+For constant circle coefficients, \(\lim^1_{X^{\mathrm{op}}}\Delta\mathbb T=0\) and \(\lim^2_{X^{\mathrm{op}}}\Delta\mathbb T=\mathbb T\). An explicit nonconstant compact abelian diagram \(K\) has \(K(x)=0\) at the three puncture objects and \(K(U)=\mathbb T^{G/H_0}\) with the contravariant permutation action dual to left translation; the maps to the puncture values are unique. It satisfies \(\lim^1_{X^{\mathrm{op}}}K\cong\mathbb T\). For \(0\ne\theta\in\mathbb T\), a corresponding nontrivial torsor is a point at each puncture and
+\[T(U)=\{f\in\mathbb T^G:f(ga)-f(g)=\theta\text{ for every }g\in G\},\]
+with the same contravariant translation convention. Thus a positive derived limit is detected first in degree two by the constant circle diagram, and already in degree one by nonconstant compact coefficients.
 \end{proposition}
 
 
@@ -10890,7 +10805,7 @@ For (CC), take at \(U\) the compact convex space of probability measures on the 
 The four disjoint cylinders partition the boundary, so their total mass would be both one and two. Hence the diagram has empty limit. Its spaces are compact convex subsets of the continuous dual of the real Banach space of continuous boundary functions, with the weak-star topology, and its transition maps are continuous affine maps. This establishes (CC)'s failure without merely quoting nonamenability.
 \end{proof}
 
-\begin{theorem}[The signed averaging criterion]
+\begin{theorem}[Invariant signed averaging for smooth coinvariants]
 \label{theorem-a-signed-averaging}
 Let \(G\) be a nonarchimedean topological group, \(H\leq G\) a closed
 co-precompact subgroup, and \(X=\widehat{G/H}\) the completion for the
@@ -10972,35 +10887,13 @@ and the first part applies. The passage through \(\ell\) does not
 preserve positivity; positivity is not needed in this argument.
 \end{proof}
 
-\begin{theorem}[With corrections: Lead 12]
+\begin{theorem}[The orbit-category dictionary with its module variances]
 \label{theorem-b-orbit-dictionary}
-Assume (S) and (SA), let \(R\) be a commutative ring, and let \(\mathcal P\) be the conjugacy-invariant
-collection of subgroups \(G_B\) for nonempty finite strong \(B\).
-Let \(\mathcal O_{\mathcal P}\) be the full category of smooth
-transitive \(G\)-sets \(G/G_B\) and \(G\)-equivariant maps. Then
-\[A^{\mathrm{op}}\simeq\mathcal O_{\mathcal P}.\]
-Thus a covariant \(R\)-module diagram on \(A\) is a contravariant
-(right) \(\mathcal O_{\mathcal P}\)-module. With \(\underline R\)
-denoting the constant \emph{covariant} (left) module,
-\[\operatorname{colim}_A V
- \cong V\otimes_{\mathcal O_{\mathcal P}}\underline R,\qquad
- T_i(V)\cong
- \operatorname{Tor}^{\mathcal O_{\mathcal P}}_i
-       (V,\underline R).\]
-Exactness is flatness of this constant left module. This is an
-orbit-category homology statement, but it is not, without changing
-variance and checking the collection, the usual Bredon
-homological-dimension-zero assertion about the constant right
-module.
-
-There is a contractible simplicial \(G\)-space \(X_A\), with open
-isotropy groups from \(\mathcal P\), whose orbit space is naturally
-\(B(A^{\mathrm{op}})\), hence homeomorphic to \(BA\). Its \(H\)-fixed
-space is the nerve of the category of finite strong embeddings
-whose image is fixed pointwise by \(H\). It is a classifying space
-for a subgroup family only when the corresponding fixed spaces
-are contractible for every member of that family; this extra
-condition is not supplied merely by specifying a collection.
+Let \(M\) be a strong Fraïssé limit whose nonempty finite strong substructures form a cofinal directed family among its finite subsets, and let \(A_M\) have those substructures as objects and all strong embeddings as arrows. Assume every such embedding extends to an element of \(G=\operatorname{Aut}(M)\), equipped with the pointwise-convergence topology. Write \(G_B\) for the pointwise stabilizer of \(B\). Put \(A=A_M\) and assume strong amalgamation: spans of strong embeddings admit amalgams whose two images intersect exactly in the base. Let \(R\) be a commutative ring, and let \(\mathcal P\) consist of the pointwise stabilizers \(G_B\) of nonempty finite strong \(B\). Let \(\mathcal O_{\mathcal P}\) be the full category of smooth transitive \(G\)-sets \(G/G_B\) and equivariant maps. Then \(A^{\mathrm{op}}\simeq\mathcal O_{\mathcal P}\). Under this equivalence a covariant \(R\)-module diagram \(V\) on \(A\) is a contravariant right \(\mathcal O_{\mathcal P}\)-module. For the constant covariant left module \(\underline R\),
+\[\operatorname{colim}_A V\cong V\otimes_{\mathcal O_{\mathcal P}}\underline R,\qquad
+ L_i\operatorname{colim}_A V\cong\operatorname{Tor}^{\mathcal O_{\mathcal P}}_i(V,\underline R).\]
+Thus exactness of colimits is flatness of this constant left module. Identifying it with the usual Bredon homological-dimension-zero assertion for a constant right module requires a separate variance and subgroup-collection comparison.
+Explicitly, let \(\mathcal D\) have objects strong embeddings \(e:B\to M\) and arrows \((C,e_C)\to(B,e_B)\) given by strong \(f:B\to C\) with \(e_Cf=e_B\). The simplicial \(G\)-space \(X_A=|N\mathcal D|\), with \(G\) acting by postcomposition, is contractible, has open isotropy groups in \(\mathcal P\), and has orbit space naturally \(B(A^{\mathrm{op}})\), homeomorphic to \(BA\). For a subgroup \(H\leq G\), its fixed space is the nerve realization of the subcategory of embeddings whose images are fixed pointwise by \(H\). To identify this as a classifying space for a subgroup family, the corresponding fixed spaces must be contractible for every member of that family; specifying the collection alone does not supply that condition.
 \end{theorem}
 
 
@@ -11069,17 +10962,12 @@ simplicial case has been proved directly. No local compactness
 of a Fraïssé automorphism group is being assumed.
 \end{proof}
 
-\begin{lemma}[A compact torsor witnessing the all-prime failure]
+\begin{lemma}[A compact torsor obstruction invisible to all profinite tests]
 \label{lemma-c4-compact-obstruction}
-For \(A=\mathcal A_2(\mathbb Q)\) there is a diagram \(C:A\to\mathrm{Ab}\)
-that is finitely generated at each object and satisfies
-\[T_1(C)\cong\mathbb Z,
- \qquad
- \lim_{A^{\mathrm{op}}}^{1} C^\vee\cong\mathbb R/\mathbb Z.\]
-Every profinite abelian diagram on \(A^{\mathrm{op}}\) has vanishing
-first derived limit, while the displayed compact diagram does not.
-A nonzero element of \(\mathbb R/\mathbb Z\) gives an objectwise
-nonempty compact torsor diagram with empty inverse limit.
+Let \(A=\mathcal A_2(\mathbb Q)\) be the category of nonempty finite linearly ordered sets \(S\) equipped with a rational \(2\)-cocycle on the full simplex \(\Delta^S\), with increasing injections preserving cocycles. There is a covariant abelian-group diagram \(C\) on \(A\), finitely generated at each object, such that
+\[L_1\operatorname{colim}_A C\cong\mathbb Z,\qquad
+ \lim_{A^{\mathrm{op}}}^{1}C^\vee\cong\mathbb R/\mathbb Z.\]
+Here \(C^\vee(X)=\operatorname{Hom}_{\mathbb Z}(C(X),\mathbb R/\mathbb Z)\) is the compact Pontryagin dual of the discrete group \(C(X)\), and \(\lim^1\) denotes the first derived limit. Every contravariant profinite abelian-group diagram on \(A\) has vanishing first derived limit, whereas this compact abelian diagram does not. A nonzero element of \(\mathbb R/\mathbb Z\) gives a compact torsor diagram under \(C^\vee\) which is nonempty at every object and has empty inverse limit.
 \end{lemma}
 
 
@@ -11120,73 +11008,13 @@ exactness and the profinite test theorem imply vanishing on every
 profinite abelian diagram, as claimed.
 \end{proof}
 
-\begin{proposition}[And Refuted: the expansion spectral sequence]
-\label{proposition-d-expansion}
-\emph{In its source, before it:} Throughout this section \(k\geq2\) and \(a,b\geq1\) are integers, \(\delta(U)=a|U|-b|E(U)|\), and \(\mathcal C(k,a,b)\) has the objects and strong embeddings specified in the question.
-
-Suppose \(u:A^*\to\mathcal C_\delta\) is any Ramsey expansion
-category with finite hom-sets and common successors, and let \(R\)
-be a nonzero unital ring. Then \(\operatorname{colim}_{A^*}\) is
-exact and \(u\) is not homotopy final. The proposed description of
-\(T_1(Q_R)\) as the image of first comma homology under the stated
-spectral sequence is false: every term \(E^2_{1,0}\) of that
-spectral sequence is zero, so it cannot be \(T_1(Q_R)\cong R\).
-\end{proposition}
-
-
-\begin{proof}
-Ramsey gives integral affine equalizers, hence exactness over \(R\).
-If \(u\) were homotopy final, for every \(R\)-module diagram \(V\) on
-\(\mathcal C_\delta\) the natural comparison of derived colimits
-\[\mathop{\rm Lcolim}_{A^*}u^*V\longrightarrow
- \mathop{\rm Lcolim}_{\mathcal C_\delta}V\]
-would be a quasi-isomorphism: the two-sided bar comparison has
-contractible comma categories \(X/u\) as its fibers. Exactness on
-\(A^*\) would force \(T_1(V)=0\), contradicting (D2).
-
-Here is the correctly typed spectral sequence. Its coefficient
-is a diagram \(F:A^*\to R\text{-}\mathrm{Mod}\), and
-\[(L_q u_!F)(X)=H_q(u/X,F\circ\pi_X),
- \qquad
- E^2_{p,q}=T_p^{\mathcal C_\delta}(L_q u_!F)
- \Longrightarrow T_{p+q}^{A^*}(F).
- \qquad(\text{D3})\]
-The comma objects are arrows \(u(a^*)\to X\), and
-\(\pi_X:u/X\to A^*\) sends them to \(a^*\). This is \(u/X\), whereas
-homotopy finality above uses \(X/u\). The left Kan functor \(u_!\)
-preserves projectives, because its right adjoint \(u^*\) is exact;
-therefore the projective-complex construction gives (D3).
-It is a first-quadrant homological spectral sequence, with
-\(d_r:E^r_{p,q}\to E^r_{p-r,q+r-1}\). No differential enters or
-leaves \((1,0)\) for \(r\geq2\). Its abutment in total degree one is
-zero, hence
-\[T_1^{\mathcal C_\delta}(u_!F)=0
-                       \quad\text{for every }F.\]
-Consequently \(Q_R\) is not isomorphic to \(u_!F\) for any \(F\).
-Taking \(F=u^*Q_R\) does not change this: the counit
-\(u_!u^*Q_R\to Q_R\) cannot be an isomorphism.
-The degree-one five-term sequence instead relates
-\(T_2(u_!F)\) and \(\operatorname{colim} L_1u_!F\) before the zero
-abutment; it has no edge map producing the claimed nonzero
-\(T_1(Q_R)\). This corrects the third clause of FE-4 without
-presupposing that a particular orientation construction is
-precompact.
-\end{proof}
-
-\begin{proposition}[Module injectivization preserves derived colimits]
+\begin{proposition}[Derived-colimit invariance under module injectivization]
 \label{proposition-g-moduleinjectivization}
 \emph{In its source, before it:} In this section \(A=\mathcal C_\delta\), \(M_0\) is its ordered strong Fraïssé limit, \(G=\operatorname{Aut}(M_0)\), and \(I\) is the directed poset of nonempty finite strong subsets of \(M_0\).
 
-Let \(J\) be any total category and let \(R\) be a ring. For a
-diagram \(N:J\to R\text{-}\mathrm{Mod}\) put
-\[K(a)=\{x\in N(a):N(f)x=0\text{ for some }f:a\to b\},
- \qquad N^{\mathrm{inj}}(a)=N(a)/K(a).\]
-Then \(K\) is a subfunctor, all transition maps of
-\(N^{\mathrm{inj}}\) are injective, and the quotient induces
-\[L_i\colim_JN\ \cong\ L_i\colim_JN^{\mathrm{inj}}
- \qquad(i\ge0).
- \qquad(\text{G.16})\]
-No finite-hom-set or finite-generation assumption is needed.
+Let \(J\) be a total category, meaning that every connected component of \(\operatorname{El}_J(L)\) is weakly contractible for every covariant set-valued functor \(L\). Here \(\operatorname{El}_J(L)\) has objects \((a,x)\) and arrows \(f:(a,x)\to(b,y)\) with \(L(f)x=y\). Let \(R\) be a ring and \(N:J\to R\text{-}\mathrm{Mod}\) a covariant diagram of left modules. Put
+\[K(a)=\{x\in N(a):N(f)x=0\text{ for some }f:a\to b\},\qquad N^{\mathrm{inj}}(a)=N(a)/K(a).\]
+Then \(K\) is a subfunctor, every transition of \(N^{\mathrm{inj}}\) is injective, and the quotient induces \(L_i\operatorname{colim}_J N\cong L_i\operatorname{colim}_J N^{\mathrm{inj}}\) for every \(i\ge0\). No finite-hom-set or finite-generation assumption is imposed.
 \end{proposition}
 
 
@@ -11209,7 +11037,7 @@ Every term has the form \(R[L]\) for a set action \(L\) on \(J\).
 Its colimit bar complex is the chain complex of
 \(\operatorname{El}_J(L)\), with coefficients \(R\). By totality all its
 components are weakly contractible, so
-\(L_i\colim_JR[L]=0\) for \(i>0\).
+\(L_i\operatorname{colim}_JR[L]=0\) for \(i>0\).
 Consequently the homology of the simplicial colimit of this
 resolution computes all the derived colimits of \(N\).
 
@@ -11231,23 +11059,13 @@ on colimits is injective. The resulting simplicial colimit
 complexes are isomorphic, proving (G.16).
 \end{proof}
 
-\begin{proposition}[Bounded dimensions are acyclic on every total index]
+\begin{proposition}[Acyclicity of uniformly bounded module diagrams]
 \label{proposition-g-boundedcoefficients}
 \emph{In its source, before it:} In this section \(A=\mathcal C_\delta\), \(M_0\) is its ordered strong Fraïssé limit, \(G=\operatorname{Aut}(M_0)\), and \(I\) is the directed poset of nonempty finite strong subsets of \(M_0\).
 
-Let \(J\) be total, let \(k\) be any field, and let
-\(N:J\to k\text{-}\mathrm{Mod}\) satisfy
-\(\dim_kN(a)\le d\) for one finite integer \(d\) and every \(a\).
-Then \(L_i\colim_JN=0\) for all \(i>0\).
-Moreover the kernel of \(N(a)\to\colim_JN\) is exactly \(K(a)\)
-from Proposition~\ref{proposition-g-moduleinjectivization}.
-
-If instead every \(N(a)\) is a finitely generated free abelian
-group and their ranks have one finite uniform bound, the same
-acyclicity conclusion holds, and \(\colim_JN\) is torsion-free.
-In particular the abelianization of every uniformly bounded
-finite-rank free-monoid diagram is acyclic over every total
-index, even without the Fraïssé hypotheses of this part.
+Let \(J\) be total, meaning that every connected component of every covariant set-action category of elements is weakly contractible. Let \(k\) be any field and let \(N:J\to k\text{-}\mathrm{Mod}\) satisfy \(\dim_kN(a)\le d\) for one finite integer \(d\) and every object \(a\). Then \(L_i\operatorname{colim}_J N=0\) for every \(i>0\), and
+\[\ker\bigl(N(a)\to\operatorname{colim}_J N\bigr)=\{x\in N(a):N(f)x=0\text{ for some }f:a\to b\}.\]
+If instead every \(N(a)\) is a finitely generated free abelian group and the ranks have one finite uniform bound, its positive derived colimits also vanish and its ordinary colimit is torsion-free. In particular, the abelianization diagram of every uniformly bounded finite-rank free-monoid diagram has vanishing positive derived colimits over every total index category; no Fraïssé hypothesis is required.
 \end{proposition}
 
 
@@ -11298,24 +11116,18 @@ The degree-one universal-coefficient sequence also gives
 is torsion-free. This proves all assertions.
 \end{proof}
 
-\begin{proposition}[Free-monoid tests pass to action components]
+\begin{proposition}[Free-monoid comparison tests descend to action components and final targets]
 \label{proposition-g-actioninheritance}
 \emph{In its source, before it:} In this section \(A=\mathcal C_\delta\), \(M_0\) is its ordered strong Fraïssé limit, \(G=\operatorname{Aut}(M_0)\), and \(I\) is the directed poset of nonempty finite strong subsets of \(M_0\).
 
-Let \(A\) be a nonempty connected small category in \(\mathcal F\),
-let \(L:A\to\mathrm{Set}\) be any covariant set action, and let \(B\) be
-a nonempty connected component of \(\operatorname{El}_A(L)\).
-Then \(B\in\mathcal F\). No finiteness of hom-sets or of the
-sets \(L(a)\) is required. More generally, if \(u:A\to D\) is
-an ordinary final functor, then \(D\in\mathcal F\).
+Write \(\mathbf{FreeMon}\) for free monoids and arbitrary monoid homomorphisms, \(\mathbf{Mon}\) for monoids, \(BM\) for the realization of the one-object monoid nerve, and \(M_{\mathrm{ab}}\) for the universal abelian group of a monoid. A small category \(J\) belongs to \(\mathcal F\) if, for every \(M:J\to\mathbf{FreeMon}\), the canonical cocone map
+\[q_M:\operatorname{hocolim}_{J}BM\longrightarrow B(\operatorname{colim}^{\mathbf{Mon}}_{J}M)\]
+is a weak equivalence. Let \(A\) be a nonempty connected small category in \(\mathcal F\), let \(L:A\to\mathbf{Set}\) be a covariant set-valued functor, and let \(B\) be a nonempty connected component of its category of elements. The latter has objects \((a,l)\) with \(l\in L(a)\) and arrows \(f:(a,l)\to(a',l')\) satisfying \(L(f)l=l'\). Then \(B\in\mathcal F\), without any finiteness assumption on hom-sets or on \(L(a)\). More generally, if \(u:A\to D\) is an ordinary final functor, meaning that each comma category \(d/u\) is nonempty and connected, then \(D\in\mathcal F\).
 
-There is a separate degreewise assertion, not requiring
-\(A\in\mathcal F\): fix \(i>0\) and a commutative ring \(R\).
-If
-\[L_i\colim_A\bigl(R\otimes_{\mathbb Z}M_{\mathrm{ab}}\bigr)=0
- \quad\text{for every }M:A\to\mathrm{FreeMon},\]
-then the same assertion holds with \(B\) in place of \(A\).
-The zero ring is allowed.
+Separately, let \(A\) be a nonempty connected small category, let \(L\) and \(B\) be as above, fix \(i>0\) and a commutative ring \(R\), and do not assume \(A\in\mathcal F\). If
+\[L_i\operatorname{colim}_{A}(R\otimes_{\mathbb Z}M_{\mathrm{ab}})=0
+\quad\text{for every }M:A\to\mathbf{FreeMon},\]
+then the corresponding assertion holds over \(B\). The zero ring is allowed.
 \end{proposition}
 
 
@@ -11325,7 +11137,7 @@ a morphism in its category of elements cannot leave its
 connected component. We replace \(L\) by this subfunctor,
 so that \(\operatorname{El}_A(L)=B\); some fibers may be empty.
 Write \(p:B\to A\) for the projection. Given
-\(N:B\to\mathrm{FreeMon}\), define the induced free-monoid diagram
+\(N:B\to\mathbf{FreeMon}\), define the induced free-monoid diagram
 \[M(a)=\mathop{*}_{l\in L(a)}N(a,l).
  \qquad(\text{AI.1})\]
 For \(f:a\to a'\), its restriction to the \(l\)th factor is the
@@ -11337,10 +11149,10 @@ the trivial monoid.
 The universal property of free products identifies cocones
 from \(M\) to a fixed monoid with cocones from \(N\) to that
 monoid. Consequently there is a specified natural isomorphism
-\[\colim_A^{\mathrm{Mon}}M\cong\colim_B^{\mathrm{Mon}}N.
+\[\operatorname{colim}_A^{\mathbf{Mon}}M\cong\operatorname{colim}_B^{\mathbf{Mon}}N.
  \qquad(\text{AI.2})\]
 At each \(a\) the natural map of pointed simplicial sets
-\[W(a):=\bigvee_{l\in L(a)}\mathrm B N(a,l)
+\[W(a):=\mathop{\vee}_{l\in L(a)}\mathrm B N(a,l)
        \longrightarrow \mathrm B M(a)
  \qquad(\text{AI.3})\]
 is a weak equivalence. Indeed each factor is the
@@ -11357,9 +11169,11 @@ needed.
 
 The pointed bar construction gives a natural homotopy
 pushout square
-\[\xymatrix{\mathrm B B \ar[r] \ar[d]_{\mathrm Bp} &
- \operatorname{hocolim}_{B}\mathrm B N \ar[d] \\
- \mathrm B A \ar[r] & \operatorname{hocolim}_A W.}
+\[\begin{array}{ccc}
+\mathrm B B&\longrightarrow&\operatorname{hocolim}_{B}\mathrm B N\\
+{\scriptstyle\mathrm Bp}\downarrow&&\downarrow\\
+\mathrm B A&\longrightarrow&\operatorname{hocolim}_{A}W
+\end{array}
  \qquad(\text{AI.4})\]
 To verify it, before identifying basepoints use the
 unpointed coproduct
@@ -11399,42 +11213,30 @@ the comparison property on \(A\).
 
 For the degreewise assertion, (AI.1) gives the natural
 isomorphism
-\[R\otimes M_{\mathrm{ab}}(a)
- \cong\bigoplus_{l\in L(a)} R\otimes N_{\mathrm{ab}}(a,l).\]
+\[R\otimes M_{{\mathrm{ab}}}(a)
+ \cong\bigoplus_{l\in L(a)} R\otimes N_{{\mathrm{ab}}}(a,l).\]
 The ordinary bar chain complexes computing the two derived
 colimits are isomorphic: in each degree the summands are
 indexed by a chain in \(A\) and its starting element of \(L\),
 equivalently by a chain in \(B\), with the same coefficient
 and the same faces. Thus, in every degree \(i\ge0\),
-\[L_i\colim_A(R\otimes M_{\mathrm{ab}})
- \cong L_i\colim_B(R\otimes N_{\mathrm{ab}}).\]
+\[L_i\operatorname{colim}_A(R\otimes M_{{\mathrm{ab}}})
+ \cong L_i\operatorname{colim}_B(R\otimes N_{{\mathrm{ab}}}).\]
 This proof of the degreewise implication does not use
 contractibility or totality, and also covers \(R=0\).
 \end{proof}
 
-\begin{proposition}[Positive integral stabilization]
+\begin{proposition}[Finite rational diagrams admit strictly positive integral stabilization]
 \label{proposition-g-positive-matrix-stabilization}
 \emph{In its source, before it:} In this section \(A=\mathcal C_\delta\), \(M_0\) is its ordered strong Fraïssé limit, \(G=\operatorname{Aut}(M_0)\), and \(I\) is the directed poset of nonempty finite strong subsets of \(M_0\).
 
-Let \(J\) be a small category with finite hom-sets and a degree
-function \(d:\operatorname{Ob}J\to\mathbb N\) such that every
-nonidentity arrow strictly increases degree and there are
-only finitely many objects of each bounded degree. Let
-\(N:J\to\mathbb Q\text{-}\mathrm{Mod}\) have finite-dimensional values.
-There is a diagram \(L:J\to\mathrm{Ab}\) of finite-rank free abelian
-groups, with a specified basis at every object, such that
-\[L\otimes_{\mathbb Z}\mathbb Q\cong\underline{\mathbb Q}\oplus N
- \qquad(\text{PM.1})\]
-naturally, and every nonidentity transition matrix of \(L\) has
-strictly positive integer entries. If all transitions of \(N\)
-are injective, those of \(L\) can also be chosen injective.
+Let \(J\) be a small category with finite hom-sets and a degree function \(d:\operatorname{Ob}J\to\mathbb N\) such that every nonidentity arrow strictly raises degree and only finitely many objects have degree at most any fixed bound. Let \(N:J\to\mathbb Q\text{-}\mathrm{Mod}\) have finite-dimensional values. There is a covariant diagram \(L:J\to\mathbf{Ab}\) of finite-rank free abelian groups, with a specified basis at each object, such that
+\[L\otimes_{\mathbb Z}\mathbb Q\cong\underline{\mathbb Q}\oplus N\]
+naturally, where \(\underline{\mathbb Q}\) is the constant diagram, and every nonidentity transition matrix of \(L\) has strictly positive integer entries. If every transition of \(N\) is injective, all transitions of \(L\) may also be chosen injective.
 
-In particular there is such an injective strictly-positive-matrix
-diagram on \(\mathcal C_\delta\) for which
-\[T_1(L)\otimes\mathbb Q\cong\mathbb Q.\]
-This is a statement about positive integer matrices. It does
-not assert that they can be realized by a functor to free
-monoids.
+Let \(\mathcal C_\delta\) be the category of nonempty finite linearly ordered three-uniform hypergraphs \(X\) for which \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\), where \(E_X(U)\) consists of the edges contained in \(U\). A strong substructure \(F\leq X\) is induced and satisfies \(\delta_X(U)>\delta_X(F)\) for every \(F\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq X\). Arrows are increasing induced embeddings with strong image. For a finite subset of the limit, the same strongness inequality is required for every finite proper extension in the limit. Let \(M_0\) be its countable homogeneous strong limit, \(G=\operatorname{Aut}(M_0)\) with the topology of pointwise convergence, and \(G_F\) the pointwise stabilizer of a finite strong subset \(F\), with \(F=\emptyset\) allowed. In particular there is such an injective diagram with strictly positive nonidentity transition matrices on \(\mathcal C_\delta\), using its skeleton for the degree function \(d(B)=|B|\), for which
+\[\bigl(L_1\operatorname{colim}_{\mathcal C_\delta}L\bigr)\otimes_{\mathbb Z}\mathbb Q\cong\mathbb Q.\]
+This asserts a realization by positive integer matrices, without asserting a functorial realization by words in free monoids.
 \end{proposition}
 
 
@@ -11484,12 +11286,12 @@ relations. Rationalizing gives (PM.1). If \(N(f)\) is injective,
 
 For the final assertion, take the rational cokernel diagram
 \(Q=\operatorname{coker}(P_W^{\mathbb Q}\to(P_V^{\mathbb Q})^2)\) of
-Theorem~\ref{theorem-d-nonexact} for \(\mathcal C_\delta\). Its values are finite
+Theorem~[D:nonexact] for \(\mathcal{C}_{\delta}\). Its values are finite
 dimensional and \(T_1(Q)=\mathbb Q\). Replace it by its injectivization
 \(Q^{\mathrm{inj}}\). Proposition~\ref{proposition-g-moduleinjectivization}
-applies because \(\mathcal C_\delta\) is total and preserves every derived
+applies because \(\mathcal{C}_{\delta}\) is total and preserves every derived
 colimit. The quotient values remain finite dimensional, and
-all transition maps are injective. A skeleton of \(\mathcal C_\delta\)
+all transition maps are injective. A skeleton of \(\mathcal{C}_{\delta}\)
 meets the degree hypotheses with \(d(B)=|B|\): it has finitely
 many isomorphism types of each bounded size, finite hom-sets,
 and rigidity makes every equal-size endomorphism the identity.
@@ -11497,19 +11299,21 @@ Apply the construction to \(N=Q^{\mathrm{inj}}\).
 
 Rational tensor product commutes with the bar complex and
 its homology. The constant rational diagram has zero positive
-derived colimits because \(\mathcal C_\delta\) is total. Thus (PM.1)
+derived colimits because \(\mathcal{C}_{\delta}\) is total. Thus (PM.1)
 gives \(T_1(L)\otimes\mathbb Q=T_1(Q^{\mathrm{inj}})=\mathbb Q\).
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 6}
-\label{section-les-derivateurs-categories-localizers-as-15}
+\section{Exactness and obstructions for cocycle and ordered-vector categories}
+\label{section-exactness-and-obstructions-for-cocycle-a-15}
 
-\begin{proposition}[An integral free-valued diagram with torsion colimit]
+\noindent
+Results library, Chapter 610. This chapter continues Chapter609 with explicit tests for rational exactness, prime-field obstructions and categorical colimit constructions. The ordered-vector results610.2–3 and610.9–16 distinguish integral and characteristic-two obstructions from rational exactness, using natural orders and averaging through a category with a distinguished ordered basis. The cocycle results identify when filtered or assembled categories become integrally exact, including arbitrary transition functors and increasing cocycle degrees. In contrast, the edge-cover construction610.12 preserves one fixed all-ring affine obstruction under its specified filtered transitions. The supplied Ramsey argument cites Hubi\v{c}ka and Ne\v{s}etřil (2019), Theorem4.46; historical computations remain reported evidence. Contextual Stacks chapters are Categories, Homological Algebra and Simplicial Methods, and the whole-result duplicate assembly theorems refer back to Chapter596.
+
+\begin{proposition}[A free-valued diagram with an element of order two in its colimit]
 \label{proposition-a-ordered-vector-integral-torsion}
-There is a diagram \(M:\mathcal V^{<}_2\to\mathrm{Ab}\) whose values are
-finite-rank free abelian groups and whose colimit contains an element
-of order exactly two. This assertion remains valid whether the empty
-punctured zero-dimensional vector space is included or omitted.
+Let \(\mathcal V^{<}_2\) have as objects the sets of nonzero vectors of finite positive-dimensional \(\mathbb F_2\)-vector spaces, each equipped with an arbitrary linear order, and as arrows the restrictions of injective linear maps that preserve the given orders. Write \(\mathbf{Ab}\) for the category of abelian groups. There is a covariant diagram \(M:\mathcal V^{<}_2\to\mathbf{Ab}\) whose values are finite-rank free abelian groups and whose colimit contains an element of order exactly two. One such diagram is obtained as follows. For an object \(B\), let \(\mathcal T(B)\) be the finite set of natural binary orders determined by ordered bases of its underlying vector space: compare coefficient vectors at the largest index where they differ, with \(0<1\), and omit zero. These auxiliary orders need not be the given order of \(B\). Restriction along an arrow \(a:B\to C\) gives \(r_a:\mathcal T(C)\to\mathcal T(B)\). Set
+\[N(B)=\mathbb Z^{\mathcal T(B)},\qquad N(a)(f)=f\circ r_a,\qquad M(B)=N(B)/\mathbb Z\mathbf1_B,\]
+where \(\mathbf1_B\) is the constant function one. The assertion remains valid whether the empty punctured zero-dimensional vector space is included or omitted.
 \end{proposition}
 
 
@@ -11659,26 +11463,17 @@ Write \(x_j=\sum_l r_{jl}c_{jl}\delta\) with \(c_{jl}:q\to s_j\). Then
 has augmentation \(1_R\) and satisfies \(t\delta=0\). Thus \(t\alpha=t\beta\) in \(\operatorname{Aff}_R(A)\). Combined with common successors, this is filteredness. If \(A\) is empty, both conditions are vacuously satisfied: its colimit functor has the zero module as its only value.
 \end{proof}
 
-\section{Les Derivateurs / categories: localizers, asphericity, finite categories and monoids, gluing, part 7}
-\label{section-les-derivateurs-categories-localizers-as-18}
+\section{Totality, affine exactness and cyclic attachment obstructions}
+\label{section-totality-affine-exactness-and-cyclic-att-18}
 
-\begin{proposition}[Universal membership of the column module in the proposed resolving class]
+\noindent
+Results library, Chapter 612. This chapter compares totality of set-action categories with exactness of abelian and ring-module colimits, using affine equalizers, derived-colimit obstructions, strict ordered predimension categories and repaired cyclic attachments. It gives explicit finite witnesses, stabilizer and inverse-limit criteria, and distinguishes conditional local attachment lemmas, selected constructions and claims about all admissible repaired AKR constructions. Missing standing definitions of the last construction are recorded at the affected results. The chapter extends the contextual material of the Stacks project in Categories, Homological Algebra and Simplicial Methods; its compact inverse-limit criterion generalizes Topology tag0A2R, and Categories tag002P supplies the general colimit presentation used in the zero normal form. Author-year references actually supplied include Gabriel and Ulmer (1971), Isbell and Mitchell (1973, 1976), Adamek, Koubek and Reiterman (1981), Goerss and Jardine (2009), Evans, Hubicka and Nesetril (2019), and Hubicka and Nesetril (2019). Historical finite computations remain historical check reports.
+
+\begin{proposition}[An integral column module outside the permutation resolving class]
 \label{proposition-a-p1-torsion}
-For a small category \(A\), let \(\mathcal R_A\) be the smallest class of
-covariant integral modules containing every \(\mathbb Z[H]\), for
-\(H:A\to\mathrm{Set}\), and closed under extensions, kernels of
-epimorphisms between members, arbitrary direct sums, direct summands,
-filtered colimits, and \(F\mapsto F\otimes_{\mathbb Z}\mathbb Z[H]\).
-Every member of \(\mathcal R_A\) is objectwise torsion-free.
-There is a finite filtered category \(A\) and three parallel arrows
-\(a_0,a_1,a_2:p\to q\) for which
-\[Q_a=\operatorname{coker}\bigl(P_q\longrightarrow P_p^2,
-             \ t\longmapsto(t(a_1-a_0),t(a_2-a_0))\bigr)
- \notin\mathcal R_A.\]
-Thus the first proposed target of approach P1 cannot work uniformly,
-even for filtered categories. This does not refute P1's alternative
-of finding a different module with the same \(T_1\), and it is not a
-separator between totality and exactness.
+A covariant integral module on a small category \(A\) is a functor \(A\to\mathbf{Ab}\). Write \(P_x=\mathbb Z[A(x,-)]\), with postcomposition action, and \(T_i=L_i\operatorname{colim}_A\). Let \(\mathcal R_A\) be the smallest class of such modules containing every permutation module \(\mathbb Z[H]\), for a covariant set-valued functor \(H:A\to\mathrm{Set}\), and closed under extensions, kernels of epimorphisms between members, arbitrary direct sums, direct summands, filtered colimits, and \(F\mapsto F\otimes_{\mathbb Z}\mathbb Z[H]\), all operations objectwise. Every member of \(\mathcal R_A\) is objectwise torsion-free. There is a finite filtered category \(A\) and three parallel arrows \(a_0,a_1,a_2:p\to q\) for which
+\[Q_a=\operatorname{coker}\bigl(P_q\longrightarrow P_p^2,\quad t\longmapsto(t(a_1-a_0),t(a_2-a_0))\bigr)\notin\mathcal R_A.\]
+Thus the proposal that these column modules always lie in the specified resolving class fails even for filtered categories. This does not refute the alternative of finding a different module with the same \(T_1\), and it does not separate totality from exactness.
 \end{proposition}
 
 
@@ -11747,22 +11542,11 @@ evaluation at \(t\), so \(T_1(Q_a)=0\) in this example; no nonexactness is
 being inferred from its objectwise torsion.
 \end{proof}
 
-\begin{proposition}[Rational direct membership in P1]
+\begin{proposition}[Rational and torsion-free integral column modules outside the resolving class]
 \label{proposition-b-p1-rational}
-There is a small filtered category \(A\) and a triple
-\(a_0,a_1,a_2:p\to q\) such that its rational column module
-\[Q_a=\operatorname{coker}\bigl(
- \mathbb Q[A(q,-)]\longrightarrow\mathbb Q[A(p,-)]^2,\quad
- t\longmapsto(t(a_1-a_0),t(a_2-a_0))\bigr)\]
-does not belong to the smallest class of rational diagrams containing
-all permutation modules and closed under extensions, kernels of
-epimorphisms, arbitrary direct sums, direct summands, filtered colimits,
-and tensoring with permutation modules. This strengthens the integral
-torsion obstruction: all values of this example are rational vector
-spaces. It does not refute the alternative in P1 of using another
-module with the same \(T_1\). Moreover, the same category and triple
-give an integral column module with torsion-free values which lies
-outside the original integral resolving class.
+For \(k=\mathbb Q\) or \(\mathbb Z\) and a small category \(A\), let \(\mathcal R_{A,k}\) be the smallest class of covariant \(k\)-module diagrams containing every permutation module \(k[H]\) for \(H:A\to\mathrm{Set}\) and closed under extensions, kernels of epimorphisms between members, arbitrary direct sums, direct summands, filtered colimits, and objectwise tensoring over \(k\) with permutation modules. Write \(T_i=L_i\operatorname{colim}_A\). There is a small filtered category \(A\) and a triple \(a_0,a_1,a_2:p\to q\) such that the rational column module
+\[Q_{a,\mathbb Q}=\operatorname{coker}\bigl(\mathbb Q[A(q,-)]\longrightarrow\mathbb Q[A(p,-)]^2,\quad t\longmapsto(t(a_1-a_0),t(a_2-a_0))\bigr)\]
+does not belong to \(\mathcal R_{A,\mathbb Q}\). All values are rational vector spaces. For the same category and triple, the integral column module \(Q_{a,\mathbb Z}\) defined by the identical presentation over \(\mathbb Z\) has torsion-free values but does not belong to \(\mathcal R_{A,\mathbb Z}\). Both examples have \(T_i(Q_{a,k})=0\) for \(i>0\). These assertions refute direct membership and do not refute the alternative of using a different module with the same \(T_1\).
 \end{proposition}
 
 
@@ -11819,7 +11603,8 @@ unique. The object \(t\) makes \(A\) filtered.
 Set \(R=\mathbb Q[z,z^{-1}]\), using \(z\) to represent the action of
 \(\sigma\). At \(v\), the domain of the column presentation is \(R^2\) and
 each of its two target factors is \(R\). The presentation matrix is
-\[D=\begin{pmatrix}z-1&z^2-1\\z^2-1&z-1\end{pmatrix}.\]
+\[D=\begin{pmatrix}z-1&z^2-1\\
+z^2-1&z-1\end{pmatrix}.\]
 The sum and difference bases diagonalize it over \(R\), giving entries
 \((z-1)(z+2)\) and \(-z(z-1)\). Since \(-z\) is a unit,
 \[Q_a(v)\cong R/((z-1)(z+2))\oplus R/(z-1).\]
@@ -11834,7 +11619,7 @@ takes value \(-6\) on \((z-1,z-1)\). Thus \(\xi\ne0\).
 The column module fails~[B:P1-rational-invariant] for \(n=1\),
 whereas the entire specified resolving class satisfies it. Hence it
 does not belong to that class. Since \(t\) is terminal,
-\(\colim_A Q_a=Q_a(t)=\mathbb Q^2\) and \(T_i(Q_a)=0\) for \(i>0\).
+\(\operatorname{colim}_A Q_a=Q_a(t)=\mathbb Q^2\) and \(T_i(Q_a)=0\) for \(i>0\).
 This example concerns direct membership only, not the main implication.
 
 \textit{Proved integral strengthening.}
@@ -11870,17 +11655,11 @@ in P1's full resolving class, although all its higher colimits
 vanish because \(t\) is terminal.
 \end{proof}
 
-\begin{lemma}[The triple implication, Part B.1]
+\begin{lemma}[A minimal triple obstruction in a total predimension category]
 \label{lemma-b-triple-question}
-In the total category \(\mathcal C_\delta\) of Theorem~[A:main],
-the three ordinary point arrows \(v_1,v_2,v_3:V\to W\) have no
-affine equalizer over any nonzero unital ring. In particular, for
-integral coefficients,
-\[T_1\!\left(\operatorname{coker}
-  \left(P_W\longrightarrow P_V^2,\quad
-   t\longmapsto(t(v_2-v_1),t(v_3-v_1))\right)\right)\cong\mathbb Z.\]
-Three is the smallest possible obstructing ordinary family size
-in a total category.
+Let \(\mathcal C_\delta\) have as objects the nonempty finite linearly ordered \(3\)-uniform hypergraphs \(X\) with \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\), where \(E_X(U)\) is the set of hyperedges contained in \(U\). Arrows are increasing induced embeddings \(f:X\to Y\) satisfying \(\delta_Y(U)>\delta_Y(fX)\) whenever \(fX\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq Y\). Let \(V\) be the one-point object, \(W\) the ordered three-point object with its one hyperedge, and \(v_i:V\to W\) the three vertex embeddings. A category is total if every connected component of the category of elements of every covariant set-valued functor has weakly contractible nerve. An affine equalizer over a unital ring \(R\) is a finite sum of postcomposing arrows with coefficients summing to one whose composites with the specified parallel arrows all coincide. The category \(\mathcal C_\delta\) is total, but \(v_1,v_2,v_3\) have no affine equalizer over any nonzero unital ring. With \(P_X=\mathbb Z[\mathcal C_\delta(X,-)]\) and \(T_1=L_1\operatorname{colim}_{\mathcal C_\delta}\), one has
+\[T_1\!\left(\operatorname{coker}\left(P_W\longrightarrow P_V^2,\quad t\longmapsto(t(v_2-v_1),t(v_3-v_1))\right)\right)\cong\mathbb Z.\]
+Three is the smallest possible obstructing ordinary parallel-family size in a total category: every ordinary pair has an integral affine equalizer.
 \end{lemma}
 
 
@@ -11895,9 +11674,9 @@ their column obstruction while totality annihilates the row
 obstruction.
 \end{proof}
 
-\begin{theorem}[Protected first-stage cycles and a split-monic quotient]
+\begin{theorem}[Protected first-stage cycles and pointwise split injections]
 \label{theorem-c-protected-cycles}
-In any repaired AKR Construction C.1, let \(P_+\) and \(P_-\) be the fresh
+Fix the source's repaired AKR Construction C.1, written \(K^*=\bigcup_m K_m\), with its prescribed admissible parameter and target choices. Its initial objects are a singleton \(V\) and a three-point set \(W\), with point maps \(v_1,v_2,v_3:V\to W\). Stages are extended fully by fresh disjoint-sum and quasi-filter targets; arrows are the prescribed injections and equality is equality of their underlying maps. For an object \(X\), define the binary graph \(G_X\) to have vertices \(K^*(V,X)\) and edges \(K^*(W,X)\), with edge \(c\) directed from \(cv_1\) to \(cv_2\). Put \(K(X)=H_1(G_X;\mathbb Z)=\ker(\mathbb Z[K^*(W,X)]\xrightarrow{v_2-v_1}\mathbb Z[K^*(V,X)])\). The source's counting parameters satisfy \(3/2<a_m\leq2\); the ratios \(a_m/a_1\) below are those of the fixed construction. In any repaired AKR Construction C.1, let \(P_+\) and \(P_-\) be the fresh
 first-stage quasi-filter targets for \((v_1,v_2)\) and \((v_2,v_1)\).
 Write \(s_+,s_-\) for their respective numbers of quasi-filter maps.
 In the binary graph \(G_{P_\pm}\), let \(S_\pm\) be the \(s_\pm\) vertices
@@ -12100,27 +11879,23 @@ a maximal forest. Thus \(M(g)\) is injective with free cokernel and,
 over \(\mathbb Z\), is split injective.
 \end{proof}
 
-\begin{proposition}[Bounded finite coefficients]
+\begin{proposition}[Uniformly bounded finite coefficients have vanishing derived colimits]
 \label{proposition-a-uniform-finite-coefficients}
-Let \(A\) be a nonempty connected small quasi-filtered category, and
-let \(M:A\to\mathrm{Ab}\) satisfy \(|M(a)|\leq N\) for every object \(a\), for
-one finite integer \(N\). Then \(T_1^A(M)=0\). If \(A\) is total, then
-\(T_i^A(M)=0\) for every \(i>0\).
+Write \(\mathbf{Ab}\) for abelian groups. Integral exactness of a small category \(A\) means exactness of \(\operatorname{colim}_A:\mathbf{Ab}^A\to\mathbf{Ab}\). Totality means that every connected component of the category of elements of every covariant set-valued functor on \(A\) has weakly contractible nerve. Quasi-filteredness means that any two objects have a common successor, every span has a commuting-square completion (condition I), and every parallel pair \(f,g:P\to Q\) has an integral affine equalizer (condition IV): a finite sum \(t=\sum_h n_h[h:Q\to S]\) with \(\sum_h n_h=1\) and \(tf=tg\). For a covariant abelian-group diagram \(M\) write \(T_i^A(M)=L_i\operatorname{colim}_A M\). Let \(A\) be a nonempty connected small quasi-filtered category, and suppose \(|M(a)|\leq N\) for every object \(a\), for one finite integer \(N\). Then \(T_1^A(M)=0\). If \(A\) is total, then \(T_i^A(M)=0\) for every \(i>0\).
 
-Consequently, a prime-field column module \(Q_a\) with nonzero first
-derived colimit over a quasi-filtered category must have unbounded
-dimensions as the object varies.
+Consequently a prime-field column module with nonzero first derived colimit over a quasi-filtered category must have unbounded dimensions as the object varies. Here, for a finite parallel family \(a_0,\ldots,a_m:P\to Q\) and a prime \(p\), the column module is
+\[Q_a=\operatorname{coker}\bigl(\mathbb F_p[A(Q,-)]\longrightarrow\mathbb F_p[A(P,-)]^m,\quad t\longmapsto(t(a_i-a_0))_{i=1}^m\bigr).\]
 \end{proposition}
 
 
 \begin{proof}
 Define \(B\) to have the same objects as \(A\) and the typed hom-sets
 \[B(a,b)=\operatorname{im}\bigl(A(a,b)\longrightarrow
-              \Hom_{\mathrm{Ab}}(M(a),M(b))\bigr).\]
+              \Hom_{\mathbf{Ab}}(M(a),M(b))\bigr).\]
 Composition is composition of homomorphisms. The quotient functor
 \(u:A\to B\) is the identity on objects and surjective on every
 hom-set, and \(M=u^*\overline M\) for a functor
-\(\overline M:B\to\mathrm{Ab}\). Conditions I and IV descend along \(u\):
+\(\overline M:B\to\mathbf{Ab}\). Conditions I and IV descend along \(u\):
 lift an ordinary span or parallel pair, solve the corresponding
 problem in \(A\), and apply \(u\). Furthermore
 \[|B(a,b)|\leq N^{|M(a)|}\leq N^N.\]
@@ -12234,27 +12009,19 @@ affine equalization is Isbell--Mitchell's exactness criterion
 [IsbellMitchell1976, Theorem~3.1 and Proposition~3.3].
 \end{proof}
 
-\begin{lemma}[The row calculation used below]
+\begin{lemma}[Derived-colimit identities for a row of arrow differences]
 \label{lemma-b-row-audit}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-Let \(a_0,\ldots,a_k:p\to q\) be a finite family of ordinary arrows in
-an arbitrary small category, and let \(z_i=a_i-a_0\) for \(1\leq i\leq k\).
-Put
-\[d:P_q^k\longrightarrow P_p,\qquad
- (t_i)\longmapsto\sum_i t_i z_i,\qquad K=\ker d,\]
-and let \(H\) be \(A(p,-)\) modulo all relations \(ca_i\sim ca_0\).
-Then \(\mathbb Z[H]=\operatorname{coker}d\) canonically, and
-\begin{align*}
- T_1(\mathbb Z[H])&\cong
- \operatorname{coker}(\operatorname{colim}K\xrightarrow{\epsilon^k}\mathbb Z^k),\\
- T_2(\mathbb Z[H])&\cong
- \ker(\operatorname{colim}K\xrightarrow{\epsilon^k}\mathbb Z^k),\\
- T_j(\mathbb Z[H])&\cong T_{j-2}(K)\quad(j\geq3).
-\end{align*}
-Consequently, for total \(A\), \(\epsilon^k\) is an isomorphism and \(K\)
-is colimit-acyclic. For \(k=1\) the module
-\(J_i=P_qz_i\subseteq P_p\) is colimit-acyclic and has zero colimit.
+Let \(A\) be an arbitrary small category. Write \(P_t=\mathbb Z[A(t,-)]\) for the free covariant representable and \(T_i=L_i\operatorname{colim}_A\). For a finite parallel family \(a_0,\ldots,a_k:p\to q\), put \(z_i=a_i-a_0\) and
+\[d:P_q^k\to P_p,\qquad(t_i)\mapsto\sum_i t_i z_i,\qquad K=\ker d.\]
+Let \(H\) be the quotient set action of \(A(p,-)\) by the equivalence relations generated by \(ca_i\sim ca_0\) for all arrows \(c\) out of \(q\). Then \(\mathbb Z[H]\cong\operatorname{coker}d\) canonically. Coordinatewise augmentation induces \(\epsilon^k:\operatorname{colim}_A K\to\mathbb Z^k\), and
+\[\begin{aligned}
+T_1(\mathbb Z[H])&\cong\operatorname{coker}(\epsilon^k),\\
+T_2(\mathbb Z[H])&\cong\ker(\epsilon^k),\\
+T_j(\mathbb Z[H])&\cong T_{j-2}(K)\quad(j\ge3).
+\end{aligned}\]
+If \(A\) is total, meaning that every component of every covariant set-action category of elements is weakly contractible, then \(\epsilon^k\) is an isomorphism and \(T_i(K)=0\) for \(i>0\). In this total case, when \(k=1\), the image module \(J_1=P_q(a_1-a_0)\subseteq P_p\) has both zero colimit and vanishing positive derived colimits.
 \end{lemma}
 
 
@@ -12278,23 +12045,7 @@ case, the same two exact sequences give
 
 \begin{proposition}[Fieldwise detection of integral exactness]
 \label{proposition-a-fieldwise}
-For every small category \(A\), including the empty category and categories
-with several components, the following conditions are equivalent:
-
-\begin{enumerate}
-\item
-  \(\colim_A:\mathrm{Ab}^A\to\mathrm{Ab}\) is exact;
-\item
-  \(\colim_A:(\mathbb Q\text{-}\mathrm{Mod})^A\to\mathbb Q\text{-}\mathrm{Mod}\)
-  is exact and, for every prime \(p\), the functor
-  \(\colim_A:(\mathbb F_p\text{-}\mathrm{Mod})^A\to\mathbb F_p\text{-}\mathrm{Mod}\)
-  is exact.
-\end{enumerate}
-
-No totality hypothesis is needed. Consequently, Parts A.1 and A.2 taken
-together ask equivalent universal questions. A negative answer to A.1
-necessarily gives a failure over \(\mathbb Q\) or over at least one prime field,
-although the obstructing diagram need not remain the same after reduction.
+For every small category \(A\), including the empty category and categories with several connected components, the following are equivalent: the covariant colimit functor on abelian-group diagrams is exact; and the covariant colimit functor on rational vector-space diagrams is exact and, for every prime \(p\), the covariant colimit functor on \(\mathbb F_p\)-vector-space diagrams is exact. No totality hypothesis is required. Thus the integral universal exactness question is equivalent to the combined rational and all-prime-field questions, as stated in Parts A.1 and A.2 of the source. Failure of integral exactness necessarily gives failure over \(\mathbb Q\) or at least one prime field, although the obstructing diagram need not be preserved by reduction. In the proof, \(T_i=L_i\operatorname{colim}_A\).
 \end{proposition}
 
 
@@ -12318,13 +12069,13 @@ base change is flat.
 
 We recall the three closure facts used here. A direct sum or filtered
 colimit of acyclic diagrams is acyclic because the bar complex commutes
-with these operations and both operations are exact in \(\mathrm{Ab}\). If
+with these operations and both operations are exact in \(\mathbf{Ab}\). If
 \(0\to U\to V\to W\to0\) is objectwise exact, the bar complexes form a
 short exact sequence; their long exact homology sequence shows closure
 under extensions and under kernels of epimorphisms between acyclic
 diagrams.
 
-Let \(M:A\to\mathrm{Ab}\) be arbitrary. For each prime \(p\), its \(p\)-primary
+Let \(M:A\to\mathbf{Ab}\) be arbitrary. For each prime \(p\), its \(p\)-primary
 torsion subfunctor is the union of \(M[p^n]\), where
 \(M[p^n](a)=\{m:p^nm=0\}\). The quotient
 \(M[p^n]/M[p^{n-1}]\) is an \(\mathbb F_p\)-module diagram. Induction on \(n\),
@@ -12333,7 +12084,7 @@ The full torsion subfunctor \(M_{\mathrm{tor}}\) is their direct sum and
 is therefore acyclic. Put \(M_{\mathrm{tf}}=M/M_{\mathrm{tor}}\).
 It is objectwise torsion free, so the natural map
 \[M_{\mathrm{tf}}\longrightarrow\mathbb Q\otimes_{\mathbb Z} M_{\mathrm{tf}}\]
-is a monomorphism in \(\mathrm{Ab}^A\). Its cokernel is objectwise torsion:
+is a monomorphism in \(\mathbf{Ab}^A\). Its cokernel is objectwise torsion:
 each element is a finite rational linear combination, and a common
 denominator kills its class. Both the middle diagram and this cokernel
 are acyclic. Closure under kernels of epimorphisms makes
@@ -12345,18 +12096,9 @@ exactness of the right-exact colimit functor.
 
 \begin{proposition}[Protected chains supported on two arrow images]
 \label{proposition-c-protected-two-images}
-Let \(P(X)\subseteq K(X)\subseteq C_1(G_X;\mathbb Z)\) be the subgroup
-freely generated by the protected cycles in
-Theorem~\ref{theorem-c-protected-cycles}. For any two arrows
-\(f:Y\to X\) and \(g:Z\to X\), let \(U\subseteq G_X\) be the union of
-their image subgraphs. Then
-\[P(X)\cap C_1(U;\mathbb Z)
-       = f_\#P(Y)+g_\#P(Z).
- \qquad(\text{PI})\]
-The same assertion holds with coefficients in an arbitrary abelian
-group. Thus a protected-cycle combination whose edge support lies in
-the union uses only protected cells factoring through one of those
-two arrows.
+In the source's fixed repaired AKR construction C.1, write \(K_m\) for its finite stages and \(K^*=\bigcup_mK_m\). The initial objects are the singleton \(V\) and a three-point object \(W\), with point maps \(v_1,v_2,v_3:V\to W\). For each object \(X\), let \(G_X\) have vertices \(K^*(V,X)\) and a directed edge \(b\) from \(bv_1\) to \(bv_2\) for each \(b:W\to X\); put \(K(X)=H_1(G_X;\mathbb Z)\) and \(H(X)=\pi_0(G_X)\). Let \(P_+\) and \(P_-\) be the fresh first-stage quasi-filter targets for \((v_1,v_2)\) and \((v_2,v_1)\). Their graphs have unique circular components, with integral cycles \(\kappa_\pm\) chosen to have edge-augmentation one. For each \(X\), let \(P(X)\subseteq K(X)\subseteq C_1(G_X;\mathbb Z)\) be the subgroup freely generated by \(b_\#\kappa_\pm\) for the distinct typed arrows \(b:P_\pm\to X\). A protected cell is a two-cell attached along one such marked cycle, and it factors through an arrow when its indexing typed arrow does. For any arrows \(f:Y\to X\) and \(g:Z\to X\), let \(U\subseteq G_X\) be the union of their image subgraphs. Then
+\[P(X)\cap C_1(U;\mathbb Z)=f_\#P(Y)+g_\#P(Z).\]
+The same equality holds with coefficients in any abelian group, using the subgroup generated by the same protected cycles with those coefficients. Thus a protected-cycle combination supported on edges of the two-image union uses only protected cells factoring through at least one of these two arrows.
 \end{proposition}
 
 
@@ -12397,15 +12139,13 @@ uses that changing sign preserves a nonzero coefficient, so it works
 for coefficients in any abelian group.
 \end{proof}
 
-\begin{proposition}[Lead 1]
+\begin{proposition}[The binary-kernel surjection is a canonical isomorphism]
 \label{proposition-b-lead1}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-Let \(A\) be total and \(a_0,a_1,a_2:p\to q\). Put
-\(K_i=\ker(P_q\xrightarrow{z_i}P_p)\) and \(L=K_1\cap K_2\).
-Then the surjection in TOTEX B.1 is a canonical isomorphism
-\[T_1\bigl(P_q/(K_1+K_2)\bigr)\ \cong\
- \mathbb Z/\epsilon(L).\]
+Let \(A\) be a small total category, meaning that every connected component of the category of elements of every covariant set action is weakly contractible. Let \(a_0,a_1,a_2:p\to q\). Put \(P_t(X)=\mathbb Z[A(t,X)]\), \(z_i=[a_i]-[a_0]\) for \(i=1,2\), and let \(P_q\xrightarrow{z_i}P_p\) send \([h]\) to \([ha_i]-[ha_0]\). Set \(K_i=\ker(z_i)\) and \(L=K_1\cap K_2\subseteq P_q\). Let \(\epsilon(L)\subseteq\mathbb Z\) be the image of \(\operatorname{colim}_A L\) under coefficient-sum augmentation, and write \(T_1=L_1\operatorname{colim}_A\). The canonical surjection of the source's binary-kernel presentation is an isomorphism
+\[T_1\bigl(P_q/(K_1+K_2)\bigr)\cong\mathbb Z/\epsilon(L).\]
+Explicitly, augmentation identifies \(\operatorname{colim}(K_1+K_2)\) with \(\mathbb Z^2/\epsilon(L)(1,-1)\); its augmentation kernel is \(T_1(P_q/(K_1+K_2))\), and the displayed isomorphism sends the class of \((m,-m)\) to \(m\bmod\epsilon(L)\).
 \end{proposition}
 
 
@@ -12446,7 +12186,7 @@ represented by \(u_2\), whose augmentation is \(-\epsilon(u_1)\).
 Using \(t\mapsto[(-tz_1,0)]\) makes the two specified isomorphisms agree.
 \end{proof}
 
-\begin{lemma}[Ordered finite graphs are exact]
+\begin{lemma}[Ordered finite graphs have exact abelian colimits]
 \label{lemma-og-exact}
 Let \(\mathcal G\) have one representative of each finite linearly
 ordered simple graph as objects and increasing induced graph
@@ -12469,10 +12209,9 @@ Ramsey property for copies is exactly the morphism Ramsey property
 used in Theorem~\ref{theorem-og-ramsey-exact}. That theorem applies.
 \end{proof}
 
-\begin{lemma}[The compact assertion implies integral exactness]
+\begin{lemma}[Compact inverse-limit existence implies exact abelian colimits]
 \label{lemma-cd-compact-exact}
-A nonempty small category with common successors satisfying either
-condition of Theorem~[CD:compact-Ramsey] has exact abelian colimits.
+For a unital ring \(R\), \(R\)-exactness means exactness of the colimit functor on covariant diagrams of left \(R\)-modules; exact abelian colimits mean \(R=\mathbb Z\). Write \(T_i=L_i\operatorname{colim}\). An \(R\)-affine arrow \(p\to q\) is a finitely supported sum \(\sum_f r_f[f]\in R[A(p,q)]\) with coefficient sum one; composition extends ordinary composition bilinearly. An affine equalizer of parallel arrows \(f_i:p\to q\) is an affine \(t:q\to s\) with all \(tf_i\) equal. Let \(A\) be a nonempty small category with common successors. Suppose either of the following equivalent conditions holds: every contravariant diagram of nonempty compact Hausdorff spaces and continuous maps has a nonempty strict inverse limit; or \(A\) has the finite-pattern morphism Ramsey property. The latter means that for any objects \(p,q\), finite \(S\subseteq A(p,q)\) and positive integer \(c\), there is an object \(r\) such that every \(c\)-colouring of \(A(p,r)\) is constant on \(gS\) for some \(g:q\to r\). Then \(A\) has exact abelian colimits. No bound on hom-sets is required.
 \end{lemma}
 
 
@@ -12498,18 +12237,12 @@ this property make \(\operatorname{Aff}_{\mathbb Z}(A)\) filtered. The exactness
 [IsbellMitchell1976, Theorem~3.1 and Proposition~3.3] applies.
 \end{proof}
 
-\begin{lemma}[Both coefficient implications, Part A.2]
+\begin{lemma}[One total predimension category fails exactness over every nonzero ring]
 \label{lemma-a-coefficients}
-The same category \(\mathcal C_\delta\) has nonexact colimits over
-every nonzero unital coefficient ring \(R\). In particular the
-implication from totality to exactness is false over \(\mathbb Q\) and over
-\(\mathbb F_p\) for each prime \(p\), with one category and one triple
-working simultaneously for all these coefficients. Explicitly, put
-\[D_R:R[\mathcal C_\delta(W,-)]\longrightarrow
-       R[\mathcal C_\delta(V,-)]^2,
- \qquad g\longmapsto(gv_2-gv_1,gv_3-gv_1).\]
-Then \(D_R\) is injective, \(Q_R=\operatorname{coker}D_R\) has
-projective dimension exactly one, and \(T_1(Q_R)\cong R\).
+Let \(\mathcal C_\delta\) have nonempty finite linearly ordered three-uniform hypergraphs \(X\) with \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\). Here \(E_X(U)\) is the induced edge set. A substructure \(B\leq X\) is strong if it is induced and \(\delta_X(U)>\delta_X(B)\) for every \(B\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq X\); arrows are increasing induced embeddings with strong image. Let \(V\) be the singleton and \(W\) the ordered three-vertex one-edge object, with increasing vertex embeddings \(v_1,v_2,v_3:V\to W\). For a unital ring \(R\), \(R\)-exactness means exactness of the colimit functor on covariant diagrams of left \(R\)-modules; exact abelian colimits mean \(R=\mathbb Z\). Write \(T_i=L_i\operatorname{colim}\). An \(R\)-affine arrow \(p\to q\) is a finitely supported sum \(\sum_f r_f[f]\in R[A(p,q)]\) with coefficient sum one; composition extends ordinary composition bilinearly. An affine equalizer of parallel arrows \(f_i:p\to q\) is an affine \(t:q\to s\) with all \(tf_i\) equal. A category is total if each connected component of the category of elements of every covariant set-valued functor has weakly contractible nerve. For \(X:A\to\mathbf{Set}\), this category has objects \((a,x)\), \(x\in X(a)\), and arrows \(f:(a,x)\to(b,y)\) satisfying \(X(f)x=y\). Write \(B\) for nerve realization. The category \(\mathcal C_\delta\) is total and has nonexact colimits over every nonzero unital ring \(R\). Thus totality implies neither rational exactness nor exactness over any prime field, with the same category and the same triple of arrows witnessing all these failures. Specifically,
+\[D_R:R[\mathcal C_\delta(W,-)]\longrightarrow R[\mathcal C_\delta(V,-)]^2,
+\qquad[g]\longmapsto([gv_2]-[gv_1],[gv_3]-[gv_1])\]
+is objectwise injective, and \(Q_R=\operatorname{coker}D_R\) has projective dimension exactly one and \(T_1(Q_R)\cong R\).
 \end{lemma}
 
 
@@ -12523,23 +12256,13 @@ The totality proof concerns the underlying category and is
 independent of \(R\).
 \end{proof}
 
-\begin{proposition}[Lead 2]
+\begin{proposition}[Affine annihilation characterizes exactness under the span-square axiom]
 \label{proposition-b-lead2}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-Let \(A\) satisfy I; neither connectedness nor nonemptiness is required
-in this proposition. The following are equivalent:
+For a unital ring \(R\), \(R\)-exactness means exactness of the colimit functor on covariant diagrams of left \(R\)-modules; exact abelian colimits mean \(R=\mathbb Z\). Write \(T_i=L_i\operatorname{colim}\). An \(R\)-affine arrow \(p\to q\) is a finitely supported sum \(\sum_f r_f[f]\in R[A(p,q)]\) with coefficient sum one; composition extends ordinary composition bilinearly. An affine equalizer of parallel arrows \(f_i:p\to q\) is an affine \(t:q\to s\) with all \(tf_i\) equal. Condition I means that every span admits a commuting-square completion. The quasi-filtered condition used here consists of this square property and integral affine equalizers for parallel pairs; in a nonempty connected category it also gives common successors. Let \(A\) be a small category satisfying I; it may be empty or disconnected. Then exactness of \(\operatorname{colim}_A:\mathbf{Ab}^A\to\mathbf{Ab}\) is equivalent to the following: for every \(p,r\in A\) and every \(z\in\mathbb Z[A(p,r)]\) of augmentation zero, some integral affine arrow \(t:r\to s\) satisfies \(tz=0\).
 
-\begin{enumerate}
-\item
-  \(\operatorname{colim}_A:\mathrm{Ab}^A\to\mathrm{Ab}\) is exact;
-\item
-  for every \(p,r\in A\) and every \(z\in\mathbb Z[A(p,r)]\)
-  with \(\operatorname{aug}z=0\), some affine \(t:r\to s\) satisfies \(tz=0\).
-\end{enumerate}
-
-For every small \(A\), every such \(p,r,z\), and
-\(L_z=\ker(P_r\xrightarrow{t\mapsto tz}P_p)\), one has canonically
+For every small category \(A\), without assuming I, put \(P_x=\mathbb Z[A(x,-)]\). For each such \(z\) define \(P_rz\) as the image of \(P_r\to P_p\), \(t\mapsto tz\), and let \(L_z\) be its kernel. If \(\epsilon(L_z)\subseteq\mathbb Z\) is the ideal generated by the augmentations of elements in all values of \(L_z\), then canonically
 \[T_1(P_p/P_rz)\cong\mathbb Z/\epsilon(L_z).\]
 \end{proposition}
 
@@ -12574,17 +12297,11 @@ The empty category gives the zero functor and satisfies both conditions
 vacuously.
 \end{proof}
 
-\begin{proposition}[All-ring consequence of the known counting invariant]
+\begin{proposition}[Every admissible repaired construction has an all-coefficient difference-column obstruction]
 \label{proposition-c-akr-all-rings}
-For every admissible choice in the repaired AKR Construction C.1, for
-every nonzero unital commutative ring \(R\), and for every object \(X\) of
-\(K^*\), the \(R\)-linear map
-\[R[K^*(W,X)]\longrightarrow R[K^*(V,X)]^2,\qquad
- t\longmapsto\bigl(t(v_2-v_1),t(v_3-v_1)\bigr)\]
-is injective. In particular, the three initial point maps have no
-\(R\)-affine equalizer. The same injectivity holds for finitely supported
-coefficients in an arbitrary abelian group, with the evident meaning
-of the two differences.
+Let \(K^*\) denote the fixed repaired AKR Construction C.1 of the source. It starts with the singleton \(V\), a three-point object \(W\), and its point maps \(v_1,v_2,v_3:V\to W\). Its finite concrete objects have injective arrows, with arrows identified when their underlying functions agree. The stages adjoin fresh maximal cyclic quasi-filter targets for parallel pairs and fresh disjoint-sum targets; they retain all old hom-sets and close under composition. The assertion concerns this specified construction and its admissible parameter choices. For a unital ring \(R\), \(R\)-exactness means exactness of the colimit functor on covariant diagrams of left \(R\)-modules; exact abelian colimits mean \(R=\mathbb Z\). Write \(T_i=L_i\operatorname{colim}\). An \(R\)-affine arrow \(p\to q\) is a finitely supported sum \(\sum_f r_f[f]\in R[A(p,q)]\) with coefficient sum one; composition extends ordinary composition bilinearly. An affine equalizer of parallel arrows \(f_i:p\to q\) is an affine \(t:q\to s\) with all \(tf_i\) equal. For every admissible choice of that construction, every nonzero unital commutative ring \(R\), and every object \(X\) of \(K^*\), the map
+\[R[K^*(W,X)]\longrightarrow R[K^*(V,X)]^2,\qquad t\longmapsto\bigl(t(v_2-v_1),t(v_3-v_1)\bigr)\]
+is injective. Hence the three initial point maps have no \(R\)-affine equalizer. The same injectivity holds for finitely supported coefficients in an arbitrary abelian group: the two differences use addition and subtraction of its coefficients.
 \end{proposition}
 
 
@@ -12651,26 +12368,18 @@ for every specified ring. In particular, it applies to
 \(\mathbb Q\) and every \(\mathbb F_p\) simultaneously.
 \end{proof}
 
-\begin{proposition}[Lead 3]
+\begin{proposition}[A finite difference column gives exact derived-colimit obstruction formulas]
 \label{proposition-b-lead3}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-For every small category \(A\), every integer \(k\geq0\) and every family
-\(a_0,\ldots,a_k:p\to q\), put
-\[d^{\mathrm t}:P_q\longrightarrow P_p^k,
- \quad t\longmapsto(tz_i)_{i=1}^k,
- \qquad Q_a=\operatorname{coker}d^{\mathrm t},
- \quad L=\ker d^{\mathrm t}.\]
-Then canonically
-\begin{align*}
- T_1(Q_a)&\cong\mathbb Z/\epsilon(L),\\
- T_2(Q_a)&\cong\ker(\operatorname{colim}L\to\mathbb Z),\\
- T_i(Q_a)&\cong T_{i-2}(L)\qquad(i\geq3).
-\end{align*}
-If objects in the component of \(q\) have common successors, the family
-has an affine equalizer if and only if \(T_1(Q_a)=0\).
-In the covariant-module presentation, \(Q_a\) has \(k\) generators \(x_i\)
-at \(p\) and one relation \(\sum_i(a_i-a_0)x_i=0\) at \(q\).
+For a unital ring \(R\), \(R\)-exactness means exactness of the colimit functor on covariant diagrams of left \(R\)-modules; exact abelian colimits mean \(R=\mathbb Z\). Write \(T_i=L_i\operatorname{colim}\). An \(R\)-affine arrow \(p\to q\) is a finitely supported sum \(\sum_f r_f[f]\in R[A(p,q)]\) with coefficient sum one; composition extends ordinary composition bilinearly. An affine equalizer of parallel arrows \(f_i:p\to q\) is an affine \(t:q\to s\) with all \(tf_i\) equal. Let \(A\) be any small category, let \(k\geq0\) be an integer, and let \(a_0,\ldots,a_k:p\to q\). Put \(P_x=\mathbb Z[A(x,-)]\), \(z_i=a_i-a_0\), and
+\[d^{\mathrm t}:P_q\to P_p^k,\qquad t\mapsto(tz_i)_{i=1}^k,
+\qquad Q_a=\operatorname{coker}d^{\mathrm t},\quad L=\ker d^{\mathrm t}.\]
+Let \(\epsilon(L)\) be the ideal of coefficient-sum augmentations of elements in all values of \(L\). Then canonically
+\[T_1(Q_a)\cong\mathbb Z/\epsilon(L),\qquad
+T_2(Q_a)\cong\ker(\operatorname{colim}_A L\to\mathbb Z),\qquad
+T_i(Q_a)\cong T_{i-2}(L)\quad(i\geq3),\]
+where the map to \(\mathbb Z\) is augmentation. If the objects in the connected component of \(q\) have common successors, the family has an integral affine equalizer if and only if \(T_1(Q_a)=0\). As a covariant module diagram, \(Q_a\) is presented by \(k\) generators \(x_i\) at \(p\) and one relation \(\sum_{i=1}^k(a_i-a_0)x_i=0\) at \(q\).
 \end{proposition}
 
 
@@ -12694,17 +12403,11 @@ Lemma~\ref{lemma-b-row-audit}; no identification of these two cokernels is
 being used when \(k>1\).
 \end{proof}
 
-\begin{proposition}[The precise assertions of Lead 4]
+\begin{proposition}[Set-colimit equality is affinely equalizable, while abelian-colimit equality detects exactness]
 \label{proposition-b-lead4}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-Suppose \(A\) is nonempty and connected and satisfies I and IV. For
-\(M:A\to\mathrm{Ab}\) and \(\alpha,\beta\in M(q)\), equality of their
-classes in \(\operatorname{colim}^{\mathrm{Set}}_A UM\) implies that
-an affine \(t:q\to s\) satisfies \(t\alpha=t\beta\) in \(M(s)\).
-Moreover \(A\) is exact if and only if, for every such \(M,q,\alpha,\beta\),
-equality in \(\operatorname{colim}^{\mathrm{Ab}}_A M\) implies the
-same affine equalizability.
+For a unital ring \(R\), \(R\)-exactness means exactness of the colimit functor on covariant diagrams of left \(R\)-modules; exact abelian colimits mean \(R=\mathbb Z\). Write \(T_i=L_i\operatorname{colim}\). An \(R\)-affine arrow \(p\to q\) is a finitely supported sum \(\sum_f r_f[f]\in R[A(p,q)]\) with coefficient sum one; composition extends ordinary composition bilinearly. An affine equalizer of parallel arrows \(f_i:p\to q\) is an affine \(t:q\to s\) with all \(tf_i\) equal. Condition I means that every span admits a commuting-square completion. The quasi-filtered condition used here consists of this square property and integral affine equalizers for parallel pairs; in a nonempty connected category it also gives common successors. Let \(A\) be nonempty and connected and satisfy I and IV, where IV means integral affine equalization of every parallel pair. Let \(M:A\to\mathbf{Ab}\), let \(U M\) be its underlying set diagram, and let \(\alpha,\beta\in M(q)\). Equality of their classes in \(\operatorname{colim}^{\mathbf{Set}}_A U M\) implies the existence of an integral affine \(t:q\to s\) with \(M(t)\alpha=M(t)\beta\), where \(M\) is extended linearly to affine arrows. Moreover \(A\) has exact abelian colimits if and only if equality in \(\operatorname{colim}^{\mathbf{Ab}}_A M\) always implies the same affine equalizability, for every \(M,q,\alpha,\beta\).
 \end{proposition}
 
 
@@ -12730,17 +12433,12 @@ so the affine category equalizes every parallel pair. Common
 successors and Proposition~\ref{proposition-b-lead2}'s argument prove exactness.
 \end{proof}
 
-\begin{proposition}[The initial triple remains unequalized]
+\begin{proposition}[The three singleton-to-edge maps admit no affine equalizer in either predimension category]
 \label{proposition-a-predimension-triple}
-Let \(V\) be one point, let \(W\) be the ordered three-point single-edge
-hypergraph, and let \(v_1,v_2,v_3:V\to W\) be its three point arrows.
-In either category of Proposition~[A:predimension-quasi], this
-triple has no affine post-equalizer over any nonzero unital ring \(R\).
-For
-\[D:R[A(W,-)]\longrightarrow R[A(V,-)]^2,
- \qquad D(g)=(gv_2-gv_1,gv_3-gv_1),
- \qquad Q=\operatorname{coker}D,\]
-one has \(T_1^A(Q)\cong R\). In particular neither category is exact.
+Let \(\mathcal C_\delta\) have nonempty finite linearly ordered three-uniform hypergraphs \(X\) with \(\delta_X(U)=2|U|-3|E_X(U)|>0\) for every nonempty vertex subset \(U\). Here \(E_X(U)\) is the induced edge set. A substructure \(B\leq X\) is strong if it is induced and \(\delta_X(U)>\delta_X(B)\) for every \(B\mathchar\numexpr"3000+\symAMSb*"100+"28\relax  U\subseteq X\); arrows are increasing induced embeddings with strong image. Let \(V\) be the singleton and \(W\) the ordered three-vertex one-edge object, with increasing vertex embeddings \(v_1,v_2,v_3:V\to W\). Let \(\mathcal C_\delta^{\mathrm{cl}}\) be its full subcategory consisting of objects in which every singleton and every hyperedge's three-vertex subset is strong. The source's term \(d\)-closed refers to this strict strongness convention. For a unital ring \(R\), \(R\)-exactness means exactness of the colimit functor on covariant diagrams of left \(R\)-modules; exact abelian colimits mean \(R=\mathbb Z\). Write \(T_i=L_i\operatorname{colim}\). An \(R\)-affine arrow \(p\to q\) is a finitely supported sum \(\sum_f r_f[f]\in R[A(p,q)]\) with coefficient sum one; composition extends ordinary composition bilinearly. An affine equalizer of parallel arrows \(f_i:p\to q\) is an affine \(t:q\to s\) with all \(tf_i\) equal. In either category \(A=\mathcal C_\delta\) or \(\mathcal C_\delta^{\mathrm{cl}}\), the three maps \(v_1,v_2,v_3:V\to W\) have no affine post-equalizer over any nonzero unital ring \(R\). For
+\[D:R[A(W,-)]\to R[A(V,-)]^2,\qquad
+D[g]=([gv_2]-[gv_1],[gv_3]-[gv_1]),\qquad Q=\operatorname{coker}D,\]
+one has \(T_1^A(Q)\cong R\). Neither category is exact over \(R\).
 \end{proposition}
 
 
@@ -12767,36 +12465,23 @@ precludes any nonzero, hence any augmentation-one, simultaneous
 equalizer of the three arrows.
 \end{proof}
 
-\begin{proposition}[An exact cycle-space test for one attachment]
+\begin{proposition}[Exact colimit kernel for adjoining one maximal target]
 \label{proposition-c-attachment-cycle-test}
-Let \(A'\) be obtained from \(A\) by adjoining one new maximal object \(Z\)
-with identity endomorphism only. Suppose a family
-\(\alpha_i:T_i\to Z\) (\(i\in I\), possibly infinite) generates all incoming
-arrows: every \(b:X\to Z\), \(X\in A\), can be written
-\(\alpha_i c\) with \(c:X\to T_i\) in \(A\). For any covariant functor
-\(F':A'\to\mathrm{Ab}\), write \(F=F'|_A\) and
-\(Q=\operatorname{colim}_A F\). Define homomorphisms
-\[a:\bigoplus_{i\in I}F(T_i)\longrightarrow F'(Z),\quad
-   (x_i)\longmapsto\sum_i F'(\alpha_i)x_i,
- \qquad
- b:\bigoplus_{i\in I}F(T_i)\longrightarrow Q,\quad
-   (x_i)\longmapsto\sum_i[x_i].\]
-Then, canonically,
-\[\operatorname{colim}_{A'}F'
-   \cong (Q\oplus F'(Z))/\{(b(x),-a(x)):x\in\bigoplus_iF(T_i)\},\]
-\[\ker(Q\to\operatorname{colim}_{A'}F')=b(\ker a).\]
-For the AKR action
-\(H=h_V/(cv_1\sim cv_2)\), put
-\(K(X)=\ker(\mathbb Z[A(W,X)]\xrightarrow{,v_2-v_1,}
-\mathbb Z[A(V,X)])\). Thus \(K(X)\) is the integral cycle group of the
-graph whose vertices are \(V\)-arrows and whose edges are \(W\)-arrows,
-with edge \(c\) directed from \(cv_1\) to \(cv_2\). For a quasi-filter
-attachment all \(T_i=T\). Its old-to-new map on \(H_2(B\operatorname{El}H)\)
-is injective if and only if
-\[\sum_i\alpha_i\kappa_i=0\ \text{in }K(Z)
+Let \(A'\) be obtained from \(A\) by adjoining one new object \(Z\), with no arrows from \(Z\) to \(A\) and with \(A'(Z,Z)=\{1_Z\}\), while retaining the old category fully. Suppose a family \(\alpha_i:T_i\to Z\) indexed by a possibly infinite set \(I\) generates all incoming arrows: every \(b:X\to Z\) with \(X\in A\) is \(\alpha_i c\) for some old arrow \(c:X\to T_i\). For a covariant abelian-group diagram \(F':A'\to\mathbf{Ab}\), put \(F=F'|_A\), \(Q=\operatorname{colim}_A F\), and define
+\[a:\bigoplus_{i\in I}F(T_i)\to F'(Z),\quad (x_i)\mapsto\sum_iF'(\alpha_i)x_i,\qquad
+ b:\bigoplus_{i\in I}F(T_i)\to Q,\quad (x_i)\mapsto\sum_i[x_i].\]
+All these sums have finite support. Canonically,
+\[\operatorname{colim}_{A'}F'\cong(Q\oplus F'(Z))/\{(b(x),-a(x)):x\in\bigoplus_iF(T_i)\},\qquad
+ \ker(Q\to\operatorname{colim}_{A'}F')=b(\ker a).\]
+For the binary application, fix \(V,W\in A\) and arrows \(v_1,v_2:V\to W\). On either category \(B=A\) or \(A'\), put
+\[H_B(X)=B(V,X)/(cv_1\sim cv_2\text{ for }c:W\to X),\qquad
+ K_B(X)=\ker\bigl(\mathbb Z[B(W,X)]\xrightarrow{v_2-v_1}\mathbb Z[B(V,X)]\bigr).\]
+The quotient uses the generated equivalence relation, with postcomposition action. The group \(K_B(X)\) is the integral cycle group of the graph with vertices \(B(V,X)\) and edges \(c\in B(W,X)\) directed from \(cv_1\) to \(cv_2\). The category of elements \(\operatorname{El}_B H_B\) has objects \((X,h)\) and arrows \(d\) with \(H_B(d)h=h'\). For a category \(\mathcal C\), \(B\mathcal C=|N\mathcal C|\) denotes the geometric realization of its nerve. When all \(T_i=T\), as for a quasi-filter attachment, the induced map
+\[H_2(B\operatorname{El}_A H_A;\mathbb Z)\to H_2(B\operatorname{El}_{A'}H_{A'};\mathbb Z)\]
+is injective if and only if, for every finitely supported family \(\kappa_i\in K_A(T)\),
+\[\sum_iK_{A'}(\alpha_i)\kappa_i=0\text{ in }K_{A'}(Z)
  \quad\Longrightarrow\quad
- \left[\sum_i\kappa_i\right]=0\ \text{in }\operatorname{colim}_A K\]
-for every finitely supported family \(\kappa_i\in K(T)\).
+ \sum_i[\kappa_i]=0\text{ in }\operatorname{colim}_A K_A.\]
 \end{proposition}
 
 
@@ -12834,18 +12519,13 @@ is precisely the kernel on \(H_2\). Applying the first part with
 \(F'=K\) proves the criterion.
 \end{proof}
 
-\begin{lemma}[A strengthened normal form for zero classes]
+\begin{lemma}[Zero colimit classes have a finite parallel-difference normal form]
 \label{lemma-b-zero-normal-form}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-Let \(A\) be a nonempty category in which every pair of objects has a
-common successor, and let \(F:A\to\mathrm{Ab}\). For \(\kappa\in F(s)\),
-its colimit class is zero if and only if there are an ordinary arrow
-\(u:s\to y\), finitely many ordinary parallel pairs
-\(e_j,e'_j:x_j\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  y\), and \(k_j\in F(x_j)\), such that
-\[F(u)\kappa=\sum_j\bigl(F(e_j)-F(e'_j)\bigr)k_j\quad\hbox{in }F(y).\]
-In particular Lead 5(ii) holds; its condition I can be weakened to
-common successors.
+Let \(A\) be a nonempty category in which every pair of objects has a common successor, and let \(F:A\to\mathbf{Ab}\). For \(\kappa\in F(s)\), its class in \(\operatorname{colim}_A F\) is zero if and only if there are an ordinary arrow \(u:s\to y\), finitely many ordinary parallel pairs \(e_j,e'_j:x_j\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  y\) and elements \(k_j\in F(x_j)\) such that
+\[F(u)\kappa=\sum_j\bigl(F(e_j)-F(e'_j)\bigr)k_j\quad\text{in }F(y).\]
+The empty sum is allowed. Common successors suffice; no commuting-square condition on spans is required.
 \end{lemma}
 
 
@@ -12876,30 +12556,21 @@ summand on the right has zero colimit class, and an arrow preserves
 that class. The empty sum is allowed.
 \end{proof}
 
-\begin{proposition}[Lead 5(i), (iii), and (iv)]
+\begin{proposition}[Triple equalizers, zero-class normal forms and the mixed-cycle quotient]
 \label{proposition-b-lead5}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-Let \(A\) be total and let \(a_0,a_1,a_2:p\to q\).
-Use \(z_i,K_i,K,L\) as in Lemma~\ref{lemma-b-row-audit} and
-Proposition~\ref{proposition-b-lead1}, and put
-\(K_3=\ker(P_q\xrightarrow{a_2-a_1}P_p)\).
-Choose affine pair equalizers \(\rho_1\in K_1(s)\),
-\(\rho_2\in K_2(s)\) and \(\rho_3\in K_3(s)\) at a common object \(s\).
-Then
-\[\kappa=(\rho_1-\rho_3,\rho_3-\rho_2)\in K(s)\]
-has zero class in \(\operatorname{colim}K\).
-If an affine \(t:s\to r\) kills \(\kappa\), then
-\(t\rho_1=t\rho_2=t\rho_3\) is an affine equalizer of the triple.
-Such a \(t\) exists whenever the finitely many pairs in a normal form of
-Lemma~\ref{lemma-b-zero-normal-form} have a common affine equalizer.
-In particular, a normal form with at most one summand implies the
-existence of such a \(t\).
-Finally the natural morphism
-\[\psi:K_1\oplus K_2\oplus K_3\longrightarrow K,
- \qquad(k_1,k_2,k_3)\longmapsto(k_1-k_3,k_2+k_3)\]
-has kernel canonically isomorphic to \(L\), and
-\[T_1(K/\operatorname{im}\psi)\cong\mathbb Z/\epsilon(L).\]
+A category \(A\) is total if every connected component of the category of elements of every covariant set-valued functor on \(A\) has weakly contractible nerve. Let \(A\) be total and let \(a_0,a_1,a_2:p\to q\). Put \(P_x=\mathbb Z[A(x,-)]\), with postcomposition action, and \(T_i=L_i\operatorname{colim}_A\). Write \(z_i=a_i-a_0\) for the induced maps \(P_q\to P_p\), \(i=1,2\), and set
+\[K_i=\ker(P_q\xrightarrow{z_i}P_p)\ (i=1,2),\quad
+ K_3=\ker(P_q\xrightarrow{a_2-a_1}P_p),\quad
+ L=K_1\cap K_2,\]
+\[K=\ker\bigl(P_q^2\to P_p,\ (t_1,t_2)\mapsto t_1z_1+t_2z_2\bigr).\]
+Let \(\epsilon\) denote coefficient-sum augmentation, and let \(\epsilon(L)\) be the image of \(\operatorname{colim}_A L\to\operatorname{colim}_A P_q=\mathbb Z\). An affine arrow is a finite integral linear combination of ordinary arrows with fixed source and target and coefficient sum one. Choose affine pair equalizers \(\rho_i\in K_i(s)\), \(i=1,2,3\), at a common object \(s\), and put
+\[\kappa=(\rho_1-\rho_3,\rho_3-\rho_2)\in K(s),\qquad
+ \psi:K_1\oplus K_2\oplus K_3\to K,\quad
+ (k_1,k_2,k_3)\mapsto(k_1-k_3,k_2+k_3),\quad I=\operatorname{im}\psi.\]
+A normal form for the zero colimit class of \(\kappa\) means ordinary arrows \(u:s\to y\), \(e_j,e'_j:x_j\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  y\), and finitely many \(k_j\in K(x_j)\) such that \(K(u)\kappa=\sum_j(K(e_j)-K(e'_j))k_j\) in \(K(y)\); the empty sum is allowed. The class of \(\kappa\) in \(\operatorname{colim}_A K\) is zero. If an affine arrow \(t:s\to r\) kills \(\kappa\), then \(t\rho_1=t\rho_2=t\rho_3\) is an affine equalizer of the triple. Such a \(t\) exists whenever the finitely many pairs in a normal form have a common affine equalizer. In particular, a normal form with at most one summand suffices; individual pair equalization alone does not assert simultaneous equalization of an arbitrary finite list. The kernel of \(\psi\) is canonically \(L\), via \(\ell\mapsto(\ell,-\ell,\ell)\), and
+\[T_1(K/I)\cong\mathbb Z/\epsilon(L).\]
 \end{proposition}
 
 
@@ -12955,18 +12626,15 @@ The three two-colour cycle groups give respectively
 \(\mathbb Z\), not just an analogy over a field.
 \end{proof}
 
-\begin{proposition}[Pointwise free split injections do not suffice for acyclicity]
+\begin{proposition}[Split free abelian diagrams can have nonzero derived colimits]
 \label{proposition-c-split-monic-counterexample}
-There exists a small nonempty connected quasi-filtered category \(A\)
-and a covariant functor \(Q:A\to\mathrm{Ab}\) such that every \(Q(X)\) is
-finitely generated free abelian, every \(Q(g)\) is split injective with
-free abelian cokernel, and nevertheless
-\[T_1(Q)\cong\mathbb Z,\qquad T_i(Q)=0\quad(i\geq2).\]
-One may take any repaired AKR category \(A=K^*\) and
-\[Q=\operatorname{coker}\bigl(D:P_W\longrightarrow P_V^2\bigr),
- \qquad D(t)=\bigl(t(v_2-v_1),t(v_3-v_1)\bigr).\]
-Thus pointwise freeness and split injectivity do not by themselves
-close the cycle-module colimit obstruction.
+A category is quasi-filtered here if any two objects have a common successor, every span has a commuting-square completion, and every parallel pair has an integral affine post-equalizer. There exists a small nonempty connected quasi-filtered category \(A\) and a covariant functor \(Q:A\to\mathbf{Ab}\) such that every \(Q(X)\) is finitely generated free abelian and every \(Q(g)\) is split injective with free abelian cokernel, but
+\[T_1(Q)\cong\mathbb Z,\qquad T_i(Q)=0\quad(i\geq2),\]
+where \(T_i=L_i\operatorname{colim}_A\). The source's repaired AKR Construction C.1 produces categories \(K^*=\bigcup_mK_m\) with initial singleton \(V\), three-point set \(W\) and its point maps \(v_1,v_2,v_3:V\to W\), using the prescribed full stage extensions by fresh disjoint-sum and repaired quasi-filter targets and their injection maps. One may take any admissible repaired AKR category \(A=K^*\) and
+\[P_x=\mathbb Z[A(x,-)],\qquad
+ Q=\operatorname{coker}(D:P_W\to P_V^2),\quad
+ D(t)=(t(v_2-v_1),t(v_3-v_1)).\]
+Thus pointwise freeness and split injectivity do not suffice for colimit acyclicity. The splittings are individual existence statements, not a compatible family.
 \end{proposition}
 
 
@@ -13010,14 +12678,13 @@ claimed transition property while retaining the nonzero derived
 colimit calculated above.
 \end{proof}
 
-\begin{lemma}[The same obstruction with free groups and free-factor maps]
+\begin{lemma}[Free-factor diagrams with nonzero derived colimit of abelianization]
 \label{lemma-c-free-group-counterexample}
-For the same quasi-filtered category \(A=K^*\) there is a covariant
-functor \(\Gamma:A\to\mathrm{Grp}\) such that every \(\Gamma(X)\) is a
-finitely generated free group and every transition map identifies its
-source with a free factor of its target, but the abelianization
-functor \(\Gamma_{\rm ab}:A\to\mathrm{Ab}\) has
-\(T_1(\Gamma_{\rm ab})\cong\mathbb Z\).
+A category is quasi-filtered here if any two objects have a common successor, every span has a commuting-square completion, and every parallel pair has an integral affine post-equalizer. The source's repaired AKR Construction C.1 produces categories \(K^*=\bigcup_mK_m\) with initial singleton \(V\), three-point set \(W\) and its point maps \(v_1,v_2,v_3:V\to W\), using the prescribed full stage extensions by fresh disjoint-sum and repaired quasi-filter targets and their injection maps. For any admissible repaired AKR category \(A=K^*\), which is small, nonempty, connected and quasi-filtered, there is a covariant functor \(\Gamma:A\to\mathrm{Grp}\) whose values are finitely generated free groups and whose transition maps identify their sources with free factors, but
+\[T_1(\Gamma_{\mathrm{ab}})\cong\mathbb Z,\]
+where \(\Gamma_{\mathrm{ab}}\) is objectwise abelianization and \(T_1=L_1\operatorname{colim}_A\) on abelian-group diagrams. Explicitly, \(\Gamma(X)\) has generators \(x_{v,1},x_{v,2}\) for \(v\in A(V,X)\) and, for every \(h\in A(W,X)\), the relation
+\[x_{hv_2,1}\,x_{hv_1,1}^{-1}\,x_{hv_3,2}\,x_{hv_1,2}^{-1}=1.\]
+Arrows act by postcomposition on these indices. No compatible choices of free bases or retractions are required.
 \end{lemma}
 
 
@@ -13052,18 +12719,22 @@ are required. Finally the preceding proposition computes the stated
 nonzero derived colimit of its abelianization.
 \end{proof}
 
-\begin{lemma}[What the mixed-cycle obstruction says]
+\begin{lemma}[A nonzero mixed-cycle class obstructs restricted normal forms]
 \label{lemma-b-mixed-cycle-obstruction}
 \emph{In its source, before it:} All categories in this subsection are small.
 
-Under the hypotheses of Proposition~\ref{proposition-b-lead5}, suppose the triple
-has no affine equalizer. Its class \([\kappa]\) in
-\(\operatorname{colim}I\) is the nonzero generator of
-\(\ker(\operatorname{colim}I\to\operatorname{colim}K)
-\cong\mathbb Z/\epsilon(L)\).
-It cannot have a normal form in which every \(k_j\) belongs to \(I(x_j)\),
-and it cannot have a normal form whose pairs have a common affine
-equalizer. In particular every one-term normal form is impossible.
+A category \(A\) is total if every connected component of the category of elements of every covariant set-valued functor on \(A\) has weakly contractible nerve. Let \(A\) be total and let \(a_0,a_1,a_2:p\to q\). Put \(P_x=\mathbb Z[A(x,-)]\), with postcomposition action, and \(T_i=L_i\operatorname{colim}_A\). Write \(z_i=a_i-a_0\) for the induced maps \(P_q\to P_p\), \(i=1,2\), and set
+\[K_i=\ker(P_q\xrightarrow{z_i}P_p)\ (i=1,2),\quad
+ K_3=\ker(P_q\xrightarrow{a_2-a_1}P_p),\quad
+ L=K_1\cap K_2,\]
+\[K=\ker\bigl(P_q^2\to P_p,\ (t_1,t_2)\mapsto t_1z_1+t_2z_2\bigr).\]
+Let \(\epsilon\) denote coefficient-sum augmentation, and let \(\epsilon(L)\) be the image of \(\operatorname{colim}_A L\to\operatorname{colim}_A P_q=\mathbb Z\). An affine arrow is a finite integral linear combination of ordinary arrows with fixed source and target and coefficient sum one. Choose affine pair equalizers \(\rho_i\in K_i(s)\), \(i=1,2,3\), at a common object \(s\), and put
+\[\kappa=(\rho_1-\rho_3,\rho_3-\rho_2)\in K(s),\qquad
+ \psi:K_1\oplus K_2\oplus K_3\to K,\quad
+ (k_1,k_2,k_3)\mapsto(k_1-k_3,k_2+k_3),\quad I=\operatorname{im}\psi.\]
+A normal form for the zero colimit class of \(\kappa\) means ordinary arrows \(u:s\to y\), \(e_j,e'_j:x_j\mathchar\numexpr"3000+\symAMSa*"100+"13\relax  y\), and finitely many \(k_j\in K(x_j)\) such that \(K(u)\kappa=\sum_j(K(e_j)-K(e'_j))k_j\) in \(K(y)\); the empty sum is allowed. Suppose the triple has no integral affine equalizer. Since \(\kappa=\psi(\rho_1,-\rho_2,\rho_3)\), it defines a class in \(\operatorname{colim}_A I\). This class is the nonzero generator of
+\[\ker\bigl(\operatorname{colim}_A I\to\operatorname{colim}_A K\bigr)\cong\mathbb Z/\epsilon(L).\]
+It has no normal form in which every coefficient \(k_j\) belongs to \(I(x_j)\), and no normal form whose pairs have a common affine equalizer. In particular, a normal form with at most one summand is impossible. The quotient notation allows \(\epsilon(L)=0\); no finiteness of this cyclic group is asserted.
 \end{lemma}
 
 

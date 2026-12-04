@@ -1,5 +1,5 @@
 % AI-written extension chapter, assembled by script (stacks_format_library/extensions_cut/cut_from_library.py,
-% main 84594201) from the project's results library v0 (https://kokunoyumeto.github.io/results-library/);
+% main 84594201) from the project's results library v1 (https://kokunoyumeto.github.io/results-library/);
 % statements and proofs as the research runs wrote them. A staging draft; a cleanup by GPT-6 Astra (OpenAI),
 % ChatGPT Pro mode, follows. Original text and proofs: CC0-1.0. The Stacks project's own text is neither
 % modified nor copied here. Provenance and checks: RECORDS.jsonl beside this file.
@@ -26,11 +26,16 @@
 \noindent
 This chapter is a suggested addition beside Chapter \ref{sites-section-phantom}: results of this project's AI research runs that the project's sorting run placed beside that chapter, 4 of them, from 4 papers. Their statements and proofs are as the runs wrote them, with each paper's notation written out; a reference to a statement outside this chapter is given in brackets by the source paper's own name for it. Each result's producing model, its relation to the Stacks project and its checks are recorded in RECORDS.jsonl beside this file. The chapter is AI-written, is not part of the Stacks project, and has not been checked by human experts.
 
-\section{Grothendieck's conformal surgery, thesis questions, and algebra Verification of cotes 66, 67, and 68}
-\label{section-grothendieck-s-conformal-surgery-thesis--1}
+\section{Conformal surgery, algebraic reconstruction and cohomological comparison}
+\label{section-conformal-surgery-algebraic-reconstructi-1}
 
-\begin{proposition}[Arbitrary nondegenerate topoi need not have points]
+\noindent
+Results library, Chapter 735. This chapter develops conformal surgery and categorical reconstruction alongside algebraic-cycle, étale-cohomological and descent questions from Grothendieck’s cotes66–68. The cap-energy and exact-image results (C:A2b-energy and C:A2b-image), graph-radius theorem (A:graph-radius-domain) and full-cap comparisons retain the geometric data needed for inverse constructions, continuing chapter0710 and the collar analysis of chapter0733. The algebraic sequence treats nilpotent exponential and logarithm, filtered operations, differential operators, monoid filtrations and exact criteria for transported functor structures. The cycle results compare numerical and homological equivalence in the stated fourfold classes, isolate the precise primitive-positivity criterion, and give explicit failures of tau-triviality and rational triviality on elliptic products. Further results identify the supported-cohomology obstruction to comparison, prove closed-point properness over henselian local bases, and give counterexamples for full fundamental-group specialization, Picard scheme representability, unrestricted descent and local Hurewicz. The arguments use the works cited to Ahlfors and Bers (1960), Mondello (2011), Mumford (1969), Ceresa and Collino (1983), Rond (2005), Gabber (1994), and Haine, Holzschuh and Wolf (2024), with the source’s specific dependency omissions retained in the individual records. Geometric Stacks comparisons concern Algebraic Curves, Moduli of Curves, Morphisms of Schemes, More on Morphisms, More on Morphisms of Stacks, Algebraic Spaces, Properties of Algebraic Spaces, Picard Schemes of Curves, Chow Homology and Chern Classes, Weil Cohomology Theories, Étale Cohomology and Fundamental Groups of Schemes. The remaining placements concern Commutative Algebra, Categories, Functors and Morphisms, Descent, Sites and Sheaves, Smoothing Ring Maps and The Trace Formula; tagged ingredients are distinguished from the complete results built from them.
+
+\begin{proposition}[A nondegenerate sheaf topos without points]
 \label{proposition-b-pointless}
+The order on the regular-open Boolean algebra is inclusion, and its joins are least upper bounds in that order. The notation \(\operatorname{Sh}(B)\) denotes sheaves of sets on the specified site. A geometric point is a geometric morphism from the category of sets; its inverse-image functor preserves finite limits and all colimits.
+
 Let \(B\) be the complete Boolean algebra of regular open subsets of \(\mathbb R\), where \(U\) is regular open if \(U=\operatorname{int}\overline U\). Regard \(B\) as a site whose covers of \(U\) are families with join \(U\). The Grothendieck topos \(\operatorname{Sh}(B)\) is nondegenerate and has no geometric point \(\operatorname{Set}\to\operatorname{Sh}(B)\). In particular it has no set-valued fibre functor that preserves finite limits and all colimits.
 \end{proposition}
 
@@ -39,11 +44,11 @@ Let \(B\) be the complete Boolean algebra of regular open subsets of \(\mathbb R
 Barr [BBarr1974, Introduction, p.~265] gives the construction for every complete atomless Boolean algebra. We verify all features for this explicit \(B\). Meets and joins are
 \[\bigwedge_\alpha U_\alpha=\operatorname{int}\!\bigcap_\alpha U_\alpha,
  \qquad
- \bigvee_\alpha U_\alpha=\operatorname{int}\overline{\bigcup_\alpha U_\alpha},
+ \operatorname{sup}_\alpha U_\alpha=\operatorname{int}\overline{\bigcup_\alpha U_\alpha},
  \qquad \neg U=\operatorname{int}(\mathbb R\setminus U).\]
 These are regular open, and give the complete Boolean operations; finite meets distribute over arbitrary joins. Every nonempty regular open contains a nonempty bounded interval properly, so \(B\) has no atoms. It is a set and \(\emptyset\ne\mathbb R\), so its sheaf topos exists and is nondegenerate: its subterminal-object frame is \(B\).
 
-A geometric point's inverse-image functor would induce a frame homomorphism \(h:B\to\{0,1\}\), preserving arbitrary joins and finite meets. Boolean complements are consequently preserved. Put \(b=\bigvee\{U:h(U)=0\}\). Join preservation gives \(h(b)=0\), so \(a=\neg b\) is nonzero. If \(0<c<a\), either \(h(c)=0\), forcing \(c\le b\) and hence \(c=0\), or \(h(c)=1\). In the latter case \(h(\neg c)=0\), hence \(\neg c\le b\) and \(a\le c\), again a contradiction. Thus \(a\) would be an atom, which does not exist. This excludes a point. A finite-limit- and colimit-preserving functor from a Grothendieck topos to sets has the right adjoint required for a geometric point, and the same subterminal argument directly excludes it as well. The obstruction is infinite: no finite atomless Boolean algebra exists, so no finite enumeration is presented as a certificate for this example.
+A geometric point's inverse-image functor would induce a frame homomorphism \(h:B\to\{0,1\}\), preserving arbitrary joins and finite meets. Boolean complements are consequently preserved. Put \(b=\operatorname{sup}\{U:h(U)=0\}\). Join preservation gives \(h(b)=0\), so \(a=\neg b\) is nonzero. If \(0<c<a\), either \(h(c)=0\), forcing \(c\le b\) and hence \(c=0\), or \(h(c)=1\). In the latter case \(h(\neg c)=0\), hence \(\neg c\le b\) and \(a\le c\), again a contradiction. Thus \(a\) would be an atom, which does not exist. This excludes a point. A finite-limit- and colimit-preserving functor from a Grothendieck topos to sets has the right adjoint required for a geometric point, and the same subterminal argument directly excludes it as well. The obstruction is infinite: no finite atomless Boolean algebra exists, so no finite enumeration is presented as a certificate for this example.
 \end{proof}
 
 \section{Projective semimodules over inverse semirings, after Faul, Goswami, Joubert and Manuell}
