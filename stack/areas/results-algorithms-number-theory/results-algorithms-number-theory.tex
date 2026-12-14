@@ -46,16 +46,16 @@ by exact integer and rational arithmetic.
 \textbf{Arithmetic conditions on the prime support}
 This section derives every arithmetic condition used by the certificates.
 
-\begin{proposition}[Giuga's reduction]
+\begin{proposition}[Giuga's reduction]\label{theorem-thm-main-prop-reduction}
 A composite $n$ satisfies [eq:giuga] if and only if it is a product
 of distinct odd primes and, for every $p\mid n$,
-\begin{equation}
+\begin{equation}\label{theorem-thm-main-eq-local}
  p\mid n/p-1,\qquad p-1\mid n-1.
 \end{equation}
 Equivalently, $p^2(p-1)\mid n-p$ for every $p\mid n$.
 Its prime support $P$ is normal, meaning that $q\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  p-1$ for distinct
 $p,q\in P$. There is an integer $v\geq1$ such that
-\begin{equation}
+\begin{equation}\label{theorem-thm-main-eq-value}
  \sigma(P):=\sum_{p\in P}\frac1p=v+\frac1n.
 \end{equation}
 \end{proposition}
@@ -73,18 +73,18 @@ divide the odd integer \(n-1\). Hence \(n\) is odd.
 Conversely, the same calculation gives the desired residue modulo each
 \(p\mid n\), and squarefreeness gives [eq:giuga] by the Chinese
 remainder theorem. As \(n-1=p(n/p-1)+(p-1)\), the second condition of
-[eq:local] is equivalent to \(p-1\mid n/p-1\). Multiplying by \(p\)
+(\ref{theorem-thm-main-eq-local}) is equivalent to \(p-1\mid n/p-1\). Multiplying by \(p\)
 and using \(\gcd(p,p-1)=1\) proves the equivalent combined divisibility.
 If \(q\mid p-1\) for \(p,q\mid n\), then \(q\mid n-1\) as well as \(q\mid n\),
 which is impossible. Finally, modulo each \(p\mid n\), exactly one term
 of \(\sum_{q\mid n}n/q\) survives, and it is 1. Thus
 \(n\mid\sum n/p-1\). The quotient is a positive integer, since the sum
 has at least two positive integer terms, and division by \(n\) gives
-[eq:value].~\ensuremath{\square}
+(\ref{theorem-thm-main-eq-value}).~\ensuremath{\square}
 
-\begin{lemma}[The congruence modulo eight]
+\begin{lemma}[The congruence modulo eight]\label{theorem-thm-main-lem-mod8}
 For an odd squarefree Giuga number with $m$ prime factors and value $v$
-as in [eq:value], one has $m-v\equiv1\pmod8$.
+as in (\ref{theorem-thm-main-eq-value}), one has $m-v\equiv1\pmod8$.
 \end{lemma}
 
 Let \(r\) count the prime factors that are 3 modulo 4. Since \(n/p\equiv1
@@ -92,7 +92,7 @@ Let \(r\) count the prime factors that are 3 modulo 4. Since \(n/p\equiv1
 all prime factors. Quadratic reciprocity pairs the symbols for every
 unordered pair of distinct primes, giving
 \(1=(-1)^{\binom r2}\). Thus \(\binom r2\) is even.
-Reduce [eq:value] in \(\mathbb Z/8\mathbb Z\); denominators are odd and hence
+Reduce (\ref{theorem-thm-main-eq-value}) in \(\mathbb Z/8\mathbb Z\); denominators are odd and hence
 invertible. Every odd element is its own inverse, so
 \(v\equiv\sum p-n\pmod8\). Write \(p=1+2a_p\). Expansion of the product
 gives
@@ -110,7 +110,7 @@ characteristic-vector congruence. It also appears in
 The next form of the crossing argument is
 [Hughes2026, Lemma 15].
 
-\begin{lemma}[The second crossing]
+\begin{lemma}[The second crossing]\label{theorem-thm-main-lem-crossing}
 Suppose every normal set of odd primes with reciprocal sum greater
 than one has at least $M$ members. Let $q_M$ be the $M$th odd prime.
 Every normal set with reciprocal sum greater than two has at least
@@ -125,7 +125,7 @@ Every remaining reciprocal is strictly smaller than \(1/q\).
 If there are \(t\) remaining terms, then \(t/q>1-1/q\), so the integer
 \(t\) is at least \(q\). Hence the full set has at least \(M+q_M\) members.~\ensuremath{\square}
 
-\begin{lemma}
+\begin{lemma}\label{theorem-thm-main-lem-three}
 If $3\mid n$ for a counterexample, its value $v$ is even and at least
 two. In particular a counterexample of value one has no prime factor 3.
 \end{lemma}
@@ -140,7 +140,7 @@ Therefore \(v\) is even; its positivity gives \(v\geq2\).~\ensuremath{\square}
 This section explains the finite certificates and why their numerical
 inequalities imply bounds for arbitrarily large prime sets.
 
-\begin{lemma}[Edge prices]
+\begin{lemma}[Edge prices]\label{theorem-thm-main-lem-prices}
 Let $E$ be the edge set of a finite graph on $U$, let $I\subseteq U$
 be independent, let $w_p\in\mathbb R$, and let $y_e\geq0$. Put
 \[
@@ -164,15 +164,15 @@ part is \(T\). Put \(h=1-\sigma(S)\), so \(\sigma(T)>h\). For \(C\geq b\), let
 \par\noindent\textit{Corollary.} 
 With the preceding notation, arbitrary nonnegative edge prices give:
 \begin{align}
- |T|&>Ch-D(C/p-1,y),\\
+ |T|&>Ch-D(C/p-1,y),\label{theorem-thm-main-eq-count}\\
  \sum_{p\in T}\log p&\geq\mu h+\nu K-
- D(\mu/p+\nu-\log p,y),
+ D(\mu/p+\nu-\log p,y),\label{theorem-thm-main-eq-product}
 \end{align}
 where the second inequality assumes $|T|\geq K$, $\mu,\nu\geq0$,
 and $\mu/C+\nu\leq\log C$.
 If every member of $T$ is below $C$, and $|T|\geq K$, then for
 every $\lambda\geq0$,
-\begin{equation}
+\begin{equation}\label{theorem-thm-main-eq-maxcount}
  h+\lambda K < \sum_{p\in T}(1/p+\lambda)
  \leq D(1/p+\lambda,y).
 \end{equation}
@@ -180,12 +180,12 @@ every $\lambda\geq0$,
 
 The weight \(C/p-1\) is nonpositive for \(p\geq C\), so the price lemma
 applied inside \(U\) bounds \(C\sigma(T)-|T|\). The strict inequality
-\(\sigma(T)>h\) proves [eq:count]. The function
+\(\sigma(T)>h\) proves (\ref{theorem-thm-main-eq-count}). The function
 \(\mu/x+\nu-\log x\) decreases for positive \(x\) and is nonpositive
 at \(C\), hence also beyond \(C\). Its sum over \(T\) is therefore at
 most the price bound inside \(U\). Use \(\sigma(T)>h\), \(|T|\geq K\),
-and the nonnegativity of \(\mu,\nu\) to obtain [eq:product].
-For [eq:maxcount], all vertices of \(T\) lie in \(U\), so apply
+and the nonnegativity of \(\mu,\nu\) to obtain (\ref{theorem-thm-main-eq-product}).
+For (\ref{theorem-thm-main-eq-maxcount}), all vertices of \(T\) lie in \(U\), so apply
 the price lemma directly and use the same two inequalities.~\ensuremath{\square}
 
 These are weak-duality inequalities, in the form used by
@@ -194,6 +194,7 @@ An optimizer is only a device for finding edge prices. To verify
 a proposed choice, choose an integer scale \(Q\), replace each \(w_p\)
 by an integer \(W_p\geq Qw_p\), use integer prices \(Y_e\), and compute
 \begin{equation}
+\label{theorem-thm-main-eq-integerdual}
  D_Q=\sum_eY_e+\sum_p\max(0,W_p-\sum_{e\ni p}Y_e).
 \end{equation}
 Then \(D(w,Y/Q)\leq D_Q/Q\). The certificates use \(Q=10^{12}\),
@@ -206,6 +207,7 @@ We use the rational-series approach of [Hughes2026, Section 4.3].
 No floating-point logarithm enters the verification. For \(0\leq z\leq1/3\)
 and \(J\geq1\),
 \begin{equation}
+\label{theorem-thm-main-eq-logseries}
  0\leq 2\operatorname{arctanh}z-
  2\sum_{j=0}^{J-1}\frac{z^{2j+1}}{2j+1}
  \leq \frac{9}{4(2J+1)3^{2J+1}}.
@@ -218,8 +220,8 @@ choose \(2^e\leq p<2^{e+1}\) and set
 \(z=1/3\) bounds \(\log2\). The checker uses \(J=36\) and scale \(10^{30}\),
 rounding each positive multiplication and division down for lower
 bounds and up for upper bounds, and adding the explicit remainder
-in (\ref{example-eq-logseries}). This proves both enclosures before they
-are used in [eq:integerdual].
+in (\ref{theorem-thm-main-eq-logseries}). This proves both enclosures before they
+are used in (\ref{theorem-thm-main-eq-integerdual}).
 
 \textbf{Factor count and product size}
 This section reproduces the stronger count and digit bounds before
@@ -242,12 +244,12 @@ $\{5,7,13\}$&17&325078&8131123524808659&8135\\
 
 The fourth column means \(\lfloor ChQ\rfloor-D_Q\), with
 \(Q=10^{12}\), so dividing by \(Q\) gives a rigorous lower bound in
-[eq:count]. In particular every normal odd-prime set with
+(\ref{theorem-thm-main-eq-count}). In particular every normal odd-prime set with
 reciprocal sum above one has at least 8,135 members.
 
 The 8,135th odd prime is 83,341, as verified by the same sieve.
-Lemma~[lem:crossing] gives 91,476 factors when \(v\geq2\).
-When \(v=1\), Lemma~\ref{lemma-lem-mod8} gives \(m\equiv2\pmod8\); the
+Lemma~\ref{theorem-thm-main-lem-crossing} gives 91,476 factors when \(v\geq2\).
+When \(v=1\), Lemma~\ref{theorem-thm-main-lem-mod8} gives \(m\equiv2\pmod8\); the
 least such integer at least 8,135 is 8,138. This proves the
 factor-count assertion of Theorem~\ref{theorem-thm-main}.
 
@@ -279,7 +281,7 @@ the normal-set bound.
 First suppose \(v\geq2\). Then \(n\) has at least 91,476 distinct
 odd prime factors; the sieve gives only 27,707 odd primes below
 321,289. Thus \(P(n)\geq321289\). We may therefore
-assume \(v=1\). Lemma~\ref{lemma-lem-three} gives \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n\).
+assume \(v=1\). Lemma~\ref{theorem-thm-main-lem-three} gives \(3\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n\).
 
 For each of the prefixes \(\emptyset,\{5\},\{5,7\}\) with cuts
 \(7,13,17\), respectively, take all compatible tail primes below
@@ -295,7 +297,7 @@ Consequently none of these three cases can contain a
 counterexample all of whose prime factors are below 321,289.
 The only remaining prefix is \(S=\{5,7,13\}\).
 
-\begin{lemma}[Forcing from the slack]
+\begin{lemma}[Forcing from the slack]\label{theorem-thm-main-lem-forcing}
 For integer vertex weights $W_p$ and nonnegative integer edge prices
 $Y_e$, put
 \[
@@ -324,16 +326,17 @@ Use \(Q=10^{15}\), \(C=321143\), \(K=8135\) and
 \[W_p=\left\lceil Q(1/p+\lambda)\right\rceil,
  \qquad A=\left\lfloor Q(h+\lambda K)\right\rfloor.\]
 A counterexample with all prime factors below \(C\) satisfies
-\(\sum W_px_p>A\) by [eq:maxcount] and the already-proved
+\(\sum W_px_p>A\) by (\ref{theorem-thm-main-eq-maxcount}) and the already-proved
 \(|T|\geq8135\).
 The exact certificate gives
 \begin{equation}
+\label{theorem-thm-main-eq-slacknumbers}
  \begin{split}
  |U|&=15859,\qquad A=632283780219780,\\
  D&=632284537163612,\qquad \Delta=756943831.
  \end{split}
 \end{equation}
-Apply Lemma~\ref{lemma-lem-forcing}, then propagate every forced equation
+Apply Lemma~\ref{theorem-thm-main-lem-forcing}, then propagate every forced equation
 \(x_p+x_q=1\). This fixes 15,838 vertices. Among them, 8,124 are
 selected. Including the prefix primes other than 5, their product
 is 1 modulo 5.
@@ -359,7 +362,7 @@ All seven \(a\) are 3 modulo 5. In either choice the selected product
 is 3 modulo 5, because \((2a+1)(6a+1)\equiv2\cdot4\equiv3\pmod5\).
 Consequently
 \[\frac n5\equiv1\cdot3^7\equiv2\pmod5.\]
-This contradicts [eq:local] at 5. Ignoring any additional
+This contradicts (\ref{theorem-thm-main-eq-local}) at 5. Ignoring any additional
 edges between these components can only enlarge the set of choices,
 so no further independence assumption is needed in this last step.
 This proves the intermediate lower bound \(P(n)\geq321143\).
@@ -379,6 +382,7 @@ The Korselt condition at 13 gives \(455u\equiv1\pmod{12}\),
 hence \(u\equiv11\pmod{12}\). By the Chinese remainder theorem these
 three requirements are exactly
 \begin{equation}
+\label{theorem-thm-main-eq-foresttarget}
  (|T|\bmod8,\ u\bmod780)=(7,731).
 \end{equation}
 Every prime in the tail is a unit modulo 780.
@@ -386,6 +390,7 @@ Every prime in the tail is a unit modulo 780.
 Let \(U\) contain every prime \(17\leq p<C\) compatible with the prefix.
 Keep the weights and threshold
 \begin{equation}
+\label{theorem-thm-main-eq-forestweight}
  \begin{split}
  Q&=10^{15},\qquad L=6400000000,\qquad W_p=\lceil Q/p\rceil+L,\\
  A&=\lfloor264Q/455\rfloor+8135L=632283780219780.
@@ -393,9 +398,9 @@ Keep the weights and threshold
 \end{equation}
 Since \(\sigma(T)>264/455\), every possible counterexample satisfies
 \(\sum_{p\in T}W_p>A\). It therefore suffices to prove an upper bound
-of \(A\) for the sets satisfying (\ref{example-eq-foresttarget}).
+of \(A\) for the sets satisfying (\ref{theorem-thm-main-eq-foresttarget}).
 
-\begin{lemma}[Exact residue calculation on a forest]
+\begin{lemma}[Exact residue calculation on a forest]\label{theorem-thm-main-lem-forestdp}
 Let $F$ be any forest on $U$ whose edges are incompatible prime pairs.
 Assign each vertex $p$ the label $(1,p\bmod780)$ in
 $H=(\mathbb Z/8\mathbb Z)\times(\mathbb Z/780\mathbb Z)^\times$, written additively for purposes
@@ -436,19 +441,20 @@ The verifier reconstructs the complete vertex set by an integer sieve,
 checks \(p\mid q-1\) on every edge \(p<q\), rejects duplicate edges and
 checks acyclicity by joining components. No output of a graph optimizer
 is assumed. The group \(H\) has \(8\varphi(780)=1536\) elements.
-The exact recurrence of Lemma~\ref{lemma-lem-forestdp} gives, at the target
-(\ref{example-eq-foresttarget}),
+The exact recurrence of Lemma~\ref{theorem-thm-main-lem-forestdp} gives, at the target
+(\ref{theorem-thm-main-eq-foresttarget}),
 \begin{equation}
+\label{theorem-thm-main-eq-forestresult}
  \max\sum_{p\in T}W_p=632282868511269
  = A-911708511 < A.
 \end{equation}
-This contradicts [eq:forestweight] and proves the intermediate
+This contradicts (\ref{theorem-thm-main-eq-forestweight}) and proves the intermediate
 bound \(P(n)\geq321169\). The next section imposes additional full local
 conditions to reach the bound in Theorem~\ref{theorem-thm-main}.
 
 \textbf{A second exact recurrence and a cardinality check}
 The same exclusion has a sparse verification using the nonnegative
-slack of Lemma~\ref{lemma-lem-forcing}. Put integer prices on the forest edges
+slack of Lemma~\ref{theorem-thm-main-lem-forcing}. Put integer prices on the forest edges
 and recompute \(d,Z,R,D\) from those edges. For an independent-set
 indicator \(x\), its exact cost is
 \[D-\sum_pW_px_p=
@@ -464,7 +470,7 @@ recurrence. All costs are nonnegative, so any partial state of cost
 exceeding \(\Delta=D-A-1\) can be discarded permanently. For the supplied
 prices,
 \[D=632294051041231,\qquad \Delta=10270821450.\]
-No state with target (\ref{example-eq-foresttarget}) survives. This is a second
+No state with target (\ref{theorem-thm-main-eq-foresttarget}) survives. This is a second
 integer computation of the exclusion. Recomputing \(D,Z,R\) from the retained
 forest is essential for the displayed identity.
 
@@ -472,6 +478,7 @@ The same weights can also justify a more restrictive count modulus in
 further searches. For a genuine tail of size \(t\),
 \(D\geq\sum W_px_p>264Q/455+Lt\). Thus the exact inequality
 \begin{equation}
+\label{theorem-thm-main-eq-exactcount}
  455D\leq264Q+8143\cdot455L
 \end{equation}
 forces \(t<8143\). Together with \(t\geq8135\) and \(t\equiv7\pmod8\) it
@@ -485,7 +492,7 @@ We now take \(C=321289\). The noncritical prefixes are still excluded,
 and the high-value case still needs more primes than lie below \(C\).
 For the critical prefix, the edge prices on the enlarged forest below give the cardinality dual bound
 \[D=632332103546712.\]
-It satisfies (\ref{example-eq-exactcount}). Hence any counterexample below this
+It satisfies (\ref{theorem-thm-main-eq-exactcount}). Hence any counterexample below this
 cutoff has exactly 8,135 tail primes and 8,138 prime factors in total.
 
 For this section remove the cardinality bonus from the vertex weights:
@@ -493,7 +500,7 @@ For this section remove the cardinality bonus from the vertex weights:
  A=\lfloor264\cdot10^{15}/455\rfloor=580219780219780.\]
 A genuine tail still has integer weight greater than \(A\).
 
-\begin{lemma}[Forcing by conditional maxima]
+\begin{lemma}[Forcing by conditional maxima]\label{theorem-thm-main-lem-conditional}
 Let a weighted forest be a subgraph of the full incompatibility graph.
 Let $M_p(b)$ be its maximum independent-set weight with vertex $p$
 selected exactly when $b=1$. If every genuine support has weight greater
@@ -546,6 +553,7 @@ Relative to the forest in Section~7, it adds the isolated vertices
 Each new leaf \(q\) has integer edge price \(\lceil Q/q\rceil+L\).
 The exact calculation gives
 \begin{equation}
+\label{theorem-thm-main-eq-residualbudget}
  M=580239380926697,\qquad
  B=M-A-1=19600706916.
 \end{equation}
@@ -628,6 +636,7 @@ are pairwise coprime. Their combined modulus and target are
 Every changed vertex is a unit modulo \(m\). Relative to the baseline
 \(B_0\), the required product ratio is
 \begin{equation}
+\label{theorem-thm-main-eq-residualratio}
  R=293241362296591\pmod m.
 \end{equation}
 Both parts of each local condition are retained: the period \(H\) includes
@@ -685,13 +694,13 @@ support below 321,289 and completes the proof of Theorem~\ref{theorem-thm-main}.
 \label{proposition-prop-reduction}
 The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A composite \(n\) satisfies the Giuga--Agoh congruence if and only if it is a product
 of distinct odd primes and, for every \(p\mid n\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-reduction-eq-local}
  p\mid n/p-1,\qquad p-1\mid n-1.
 \end{equation}
 Equivalently, \(p^2(p-1)\mid n-p\) for every \(p\mid n\).
 Its prime support \(P\) is normal, meaning that \(q\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  p-1\) for distinct
 \(p,q\in P\). There is an integer \(v\geq1\) such that
-\begin{equation}
+\begin{equation}\label{proposition-prop-reduction-eq-value}
  \sigma(P):=\sum_{p\in P}\frac1p=v+\frac1n.
 \end{equation}
 \end{proposition}
@@ -711,14 +720,14 @@ divide the odd integer \(n-1\). Hence \(n\) is odd.
 Conversely, the same calculation gives the desired residue modulo each
 \(p\mid n\), and squarefreeness gives [eq:giuga] by the Chinese
 remainder theorem. As \(n-1=p(n/p-1)+(p-1)\), the second condition of
-[eq:local] is equivalent to \(p-1\mid n/p-1\). Multiplying by \(p\)
+(\ref{proposition-prop-reduction-eq-local}) is equivalent to \(p-1\mid n/p-1\). Multiplying by \(p\)
 and using \(\gcd(p,p-1)=1\) proves the equivalent combined divisibility.
 If \(q\mid p-1\) for \(p,q\mid n\), then \(q\mid n-1\) as well as \(q\mid n\),
 which is impossible. Finally, modulo each \(p\mid n\), exactly one term
 of \(\sum_{q\mid n}n/q\) survives, and it is 1. Thus
 \(n\mid\sum n/p-1\). The quotient is a positive integer, since the sum
 has at least two positive integer terms, and division by \(n\) gives
-[eq:value].
+(\ref{proposition-prop-reduction-eq-value}).
 \end{proof}
 
 \begin{lemma}[The congruence modulo eight]
@@ -762,15 +771,15 @@ Therefore \(v\) is even; its positivity gives \(v\geq2\).
 \label{lemma-cor-prices}
 The Giuga--Agoh congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\). For a candidate let \(P\) be its prime support, \(\omega(n)=|P|\), \(P(n)=\max P\), \(\sigma(P)=\sum_{p\in P}1/p\), and \(v=\sigma(P)-1/n\). A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Fix the support \(S\) below a cut \(b\), let \(T=P\setminus S\), and put \(h=1-\sigma(S)\). For \(C\ge b\), \(U\) is the set of primes \(b\le p<C\) compatible with \(S\). Let \(D(w,y)=\sum_e y_e+\sum_{p\in U}\max(0,w_p-\sum_{e\ni p}y_e)\). With the preceding notation, arbitrary nonnegative edge prices give:
 \begin{align}
- |T|&>Ch-D(C/p-1,y),\\
+ |T|&>Ch-D(C/p-1,y),\label{lemma-cor-prices-eq-count}\\
  \sum_{p\in T}\log p&\geq\mu h+\nu K-
  D(\mu/p+\nu-\log p,y),
-\end{align}
+\label{lemma-cor-prices-eq-product}\end{align}
 where the second inequality assumes \(|T|\geq K\), \(\mu,\nu\geq0\),
 and \(\mu/C+\nu\leq\log C\).
 If every member of \(T\) is below \(C\), and \(|T|\geq K\), then for
 every \(\lambda\geq0\),
-\begin{equation}
+\begin{equation}\label{lemma-cor-prices-eq-maxcount}
  h+\lambda K < \sum_{p\in T}(1/p+\lambda)
  \leq D(1/p+\lambda,y).
 \end{equation}
@@ -780,12 +789,12 @@ every \(\lambda\geq0\),
 \begin{proof}
 The weight \(C/p-1\) is nonpositive for \(p\geq C\), so the price lemma
 applied inside \(U\) bounds \(C\sigma(T)-|T|\). The strict inequality
-\(\sigma(T)>h\) proves [eq:count]. The function
+\(\sigma(T)>h\) proves (\ref{lemma-cor-prices-eq-count}). The function
 \(\mu/x+\nu-\log x\) decreases for positive \(x\) and is nonpositive
 at \(C\), hence also beyond \(C\). Its sum over \(T\) is therefore at
 most the price bound inside \(U\). Use \(\sigma(T)>h\), \(|T|\geq K\),
-and the nonnegativity of \(\mu,\nu\) to obtain [eq:product].
-For [eq:maxcount], all vertices of \(T\) lie in \(U\), so apply
+and the nonnegativity of \(\mu,\nu\) to obtain (\ref{lemma-cor-prices-eq-product}).
+For (\ref{lemma-cor-prices-eq-maxcount}), all vertices of \(T\) lie in \(U\), so apply
 the price lemma directly and use the same two inequalities.
 \end{proof}
 
@@ -795,7 +804,7 @@ the price lemma directly and use the same two inequalities.
 We use the rational-series approach of [Hughes2026, Section 4.3].
 No floating-point logarithm enters the verification. For \(0\leq z\leq1/3\)
 and \(J\geq1\),
-\begin{equation}
+\begin{equation}\label{example-eq-logseries-eq-logseries}
  0\leq 2\operatorname{arctanh}z-
  2\sum_{j=0}^{J-1}\frac{z^{2j+1}}{2j+1}
  \leq \frac{9}{4(2J+1)3^{2J+1}}.
@@ -808,8 +817,8 @@ choose \(2^e\leq p<2^{e+1}\) and set
 \(z=1/3\) bounds \(\log2\). The checker uses \(J=36\) and scale \(10^{30}\),
 rounding each positive multiplication and division down for lower
 bounds and up for upper bounds, and adding the explicit remainder
-in (\ref{example-eq-logseries}). This proves both enclosures before they
-are used in [eq:integerdual].
+in (\ref{example-eq-logseries-eq-logseries}). This proves both enclosures before they
+are used in (\ref{theorem-thm-main-eq-integerdual}).
 \end{example}
 
 
@@ -831,8 +840,8 @@ choose \(2^e\leq p<2^{e+1}\) and set
 \(z=1/3\) bounds \(\log2\). The checker uses \(J=36\) and scale \(10^{30}\),
 rounding each positive multiplication and division down for lower
 bounds and up for upper bounds, and adding the explicit remainder
-in (\ref{example-eq-logseries}). This proves both enclosures before they
-are used in [eq:integerdual].
+in (\ref{example-eq-logseries-eq-logseries}). This proves both enclosures before they
+are used in (\ref{theorem-thm-main-eq-integerdual}).
 
 \begin{example}[Factor-count and product-size certificate conclusions]
 \label{example-bounds-normal-8135}
@@ -861,7 +870,7 @@ The fourth column means \(\lfloor ChQ\rfloor-D_Q\), with
 reciprocal sum above one has at least 8,135 members.
 
 The 8,135th odd prime is 83,341, as verified by the same sieve.
-Lemma~[lem:crossing] gives 91,476 factors when \(v\geq2\).
+Lemma~\ref{theorem-thm-main-lem-crossing} gives 91,476 factors when \(v\geq2\).
 When \(v=1\), Lemma~\ref{lemma-lem-mod8} gives \(m\equiv2\pmod8\); the
 least such integer at least 8,135 is 8,138. This proves the
 factor-count assertion of Theorem~\ref{theorem-thm-main}.
@@ -959,13 +968,13 @@ A counterexample with all prime factors below \(C\) satisfies
 \(\sum W_px_p>A\) by [eq:maxcount] and the already-proved
 \(|T|\geq8135\).
 The exact certificate gives
-\begin{equation}
+\begin{equation}\label{example-lem-forcing-eq-slacknumbers}
  \begin{split}
  |U|&=15859,\qquad A=632283780219780,\\
  D&=632284537163612,\qquad \Delta=756943831.
  \end{split}
 \end{equation}
-Apply Lemma~\ref{lemma-lem-forcing}, then propagate every forced equation
+Apply Lemma~\ref{example-lem-forcing-lem-forcing}, then propagate every forced equation
 \(x_p+x_q=1\). This fixes 15,838 vertices. Among them, 8,124 are
 selected. Including the prefix primes other than 5, their product
 is 1 modulo 5.
@@ -1023,7 +1032,7 @@ Consequently none of these three cases can contain a
 counterexample all of whose prime factors are below 321,289.
 The only remaining prefix is \(S=\{5,7,13\}\).
 
-\begin{lemma}[Forcing from the slack]
+\begin{lemma}[Forcing from the slack]\label{example-lem-forcing-lem-forcing}
 For integer vertex weights $W_p$ and nonnegative integer edge prices
 $Y_e$, put
 \[
@@ -1061,7 +1070,7 @@ The exact certificate gives
  D&=632284537163612,\qquad \Delta=756943831.
  \end{split}
 \end{equation}
-Apply Lemma~\ref{lemma-lem-forcing}, then propagate every forced equation
+Apply Lemma~\ref{example-lem-forcing-lem-forcing}, then propagate every forced equation
 \(x_p+x_q=1\). This fixes 15,838 vertices. Among them, 8,124 are
 selected. Including the prefix primes other than 5, their product
 is 1 modulo 5.
@@ -1133,14 +1142,14 @@ so that \(u\equiv1\pmod5\) and \(u\equiv3\pmod{13}\).
 The Korselt condition at 13 gives \(455u\equiv1\pmod{12}\),
 hence \(u\equiv11\pmod{12}\). By the Chinese remainder theorem these
 three requirements are exactly
-\begin{equation}
+\begin{equation}\label{example-eq-foresttarget-eq-foresttarget}
  (|T|\bmod8,\ u\bmod780)=(7,731).
 \end{equation}
 Every prime in the tail is a unit modulo 780.
 
 Let \(U\) contain every prime \(17\leq p<C\) compatible with the prefix.
 Keep the weights and threshold
-\begin{equation}
+\begin{equation}\label{example-eq-foresttarget-eq-forestweight}
  \begin{split}
  Q&=10^{15},\qquad L=6400000000,\qquad W_p=\lceil Q/p\rceil+L,\\
  A&=\lfloor264Q/455\rfloor+8135L=632283780219780.
@@ -1148,7 +1157,7 @@ Keep the weights and threshold
 \end{equation}
 Since \(\sigma(T)>264/455\), every possible counterexample satisfies
 \(\sum_{p\in T}W_p>A\). It therefore suffices to prove an upper bound
-of \(A\) for the sets satisfying (\ref{example-eq-foresttarget}).
+of \(A\) for the sets satisfying (\ref{example-eq-foresttarget-eq-foresttarget}).
 
 \begin{lemma}[Exact residue calculation on a forest]Let $F$ be any forest on $U$ whose edges are incompatible prime pairs.
 Assign each vertex $p$ the label $(1,p\bmod780)$ in
@@ -1190,13 +1199,13 @@ The verifier reconstructs the complete vertex set by an integer sieve,
 checks \(p\mid q-1\) on every edge \(p<q\), rejects duplicate edges and
 checks acyclicity by joining components. No output of a graph optimizer
 is assumed. The group \(H\) has \(8\varphi(780)=1536\) elements.
-The exact recurrence of Lemma~\ref{lemma-lem-forestdp} gives, at the target
-(\ref{example-eq-foresttarget}),
-\begin{equation}
+The exact recurrence of Lemma~\ref{example-eq-foresttarget-lem-forestdp} gives, at the target
+(\ref{example-eq-foresttarget-eq-foresttarget}),
+\begin{equation}\label{example-eq-foresttarget-eq-forestresult}
  \max\sum_{p\in T}W_p=632282868511269
  = A-911708511 < A.
 \end{equation}
-This contradicts [eq:forestweight] and proves the intermediate
+This contradicts (\ref{example-eq-foresttarget-eq-forestweight}) and proves the intermediate
 bound \(P(n)\geq321169\). The next section imposes additional full local
 conditions to reach the bound in Theorem~\ref{theorem-thm-main}.
 
@@ -1218,14 +1227,14 @@ recurrence. All costs are nonnegative, so any partial state of cost
 exceeding \(\Delta=D-A-1\) can be discarded permanently. For the supplied
 prices,
 \[D=632294051041231,\qquad \Delta=10270821450.\]
-No state with target (\ref{example-eq-foresttarget}) survives. This is a second
+No state with target (\ref{example-eq-foresttarget-eq-foresttarget}) survives. This is a second
 integer computation of the exclusion. Recomputing \(D,Z,R\) from the retained
 forest is essential for the displayed identity.
 
 The same weights can also justify a more restrictive count modulus in
 further searches. For a genuine tail of size \(t\),
 \(D\geq\sum W_px_p>264Q/455+Lt\). Thus the exact inequality
-\begin{equation}
+\begin{equation}\label{example-eq-foresttarget-eq-exactcount}
  455D\leq264Q+8143\cdot455L
 \end{equation}
 forces \(t<8143\). Together with \(t\geq8135\) and \(t\equiv7\pmod8\) it
@@ -1264,9 +1273,9 @@ Keep the weights and threshold
 \end{equation}
 Since \(\sigma(T)>264/455\), every possible counterexample satisfies
 \(\sum_{p\in T}W_p>A\). It therefore suffices to prove an upper bound
-of \(A\) for the sets satisfying (\ref{example-eq-foresttarget}).
+of \(A\) for the sets satisfying (\ref{example-eq-foresttarget-eq-foresttarget}).
 
-\begin{lemma}[Exact residue calculation on a forest]
+\begin{lemma}[Exact residue calculation on a forest]\label{example-eq-foresttarget-lem-forestdp}
 Let $F$ be any forest on $U$ whose edges are incompatible prime pairs.
 Assign each vertex $p$ the label $(1,p\bmod780)$ in
 $H=(\mathbb Z/8\mathbb Z)\times(\mathbb Z/780\mathbb Z)^\times$, written additively for purposes
@@ -1307,13 +1316,13 @@ The verifier reconstructs the complete vertex set by an integer sieve,
 checks \(p\mid q-1\) on every edge \(p<q\), rejects duplicate edges and
 checks acyclicity by joining components. No output of a graph optimizer
 is assumed. The group \(H\) has \(8\varphi(780)=1536\) elements.
-The exact recurrence of Lemma~\ref{lemma-lem-forestdp} gives, at the target
-(\ref{example-eq-foresttarget}),
+The exact recurrence of Lemma~\ref{example-eq-foresttarget-lem-forestdp} gives, at the target
+(\ref{example-eq-foresttarget-eq-foresttarget}),
 \begin{equation}
  \max\sum_{p\in T}W_p=632282868511269
  = A-911708511 < A.
 \end{equation}
-This contradicts [eq:forestweight] and proves the intermediate
+This contradicts (\ref{example-eq-foresttarget-eq-forestweight}) and proves the intermediate
 bound \(P(n)\geq321169\). The next section imposes additional full local
 conditions to reach the bound in Theorem~\ref{theorem-thm-main}.
 
@@ -1335,7 +1344,7 @@ recurrence. All costs are nonnegative, so any partial state of cost
 exceeding \(\Delta=D-A-1\) can be discarded permanently. For the supplied
 prices,
 \[D=632294051041231,\qquad \Delta=10270821450.\]
-No state with target (\ref{example-eq-foresttarget}) survives. This is a second
+No state with target (\ref{example-eq-foresttarget-eq-foresttarget}) survives. This is a second
 integer computation of the exclusion. Recomputing \(D,Z,R\) from the retained
 forest is essential for the displayed identity.
 
@@ -1443,7 +1452,7 @@ forest is essential for the displayed identity.
 A prime set is normal when no distinct members \(p,q\) satisfy \(p\mid q-1\); its incompatibility graph joins exactly such pairs. Let \(U\) be the compatible primes \(17\le p<321169\) for \(\{5,7,13\}\), \(Q=10^{15}\), \(L=6400000000\), \(W_p=\lceil Q/p\rceil+L\), and \(A=\lfloor264Q/455\rfloor+8135L\). The residue label is cardinality modulo 8 and product modulo 780, with required label \((7,731)\). Here \(D\) is an integer upper bound for the weight of an independent tail, and \(t=|T|\), with \(\sigma(T)=\sum_{p\in T}1/p>264/455\). The same weights can also justify a more restrictive count modulus in
 further searches. For a genuine tail of size \(t\),
 \(D\geq\sum W_px_p>264Q/455+Lt\). Thus the exact inequality
-\begin{equation}
+\begin{equation}\label{example-eq-exactcount-eq-exactcount}
  455D\leq264Q+8143\cdot455L
 \end{equation}
 forces \(t<8143\). Together with \(t\geq8135\) and \(t\equiv7\pmod8\) it
@@ -1533,7 +1542,7 @@ Relative to the forest in Section~7, it adds the isolated vertices
 \[(199,321187),\quad(1487,321193),\quad(17,321199),\quad(160619,321239).\]
 Each new leaf \(q\) has integer edge price \(\lceil Q/q\rceil+L\).
 The exact calculation gives
-\begin{equation}
+\begin{equation}\label{example-lem-conditional-eq-residualbudget}
  M=580239380926697,\qquad
  B=M-A-1=19600706916.
 \end{equation}
@@ -1615,7 +1624,7 @@ are pairwise coprime. Their combined modulus and target are
 \[m=338960167706160,\qquad u\equiv316500930514333\pmod m.\]
 Every changed vertex is a unit modulo \(m\). Relative to the baseline
 \(B_0\), the required product ratio is
-\begin{equation}
+\begin{equation}\label{example-lem-conditional-eq-residualratio}
  R=293241362296591\pmod m.
 \end{equation}
 Both parts of each local condition are retained: the period \(H\) includes
@@ -1684,7 +1693,7 @@ For this section remove the cardinality bonus from the vertex weights:
  A=\lfloor264\cdot10^{15}/455\rfloor=580219780219780.\]
 A genuine tail still has integer weight greater than \(A\).
 
-\begin{lemma}[Forcing by conditional maxima]
+\begin{lemma}[Forcing by conditional maxima]\label{example-lem-conditional-lem-conditional}
 Let a weighted forest be a subgraph of the full incompatibility graph.
 Let $M_p(b)$ be its maximum independent-set weight with vertex $p$
 selected exactly when $b=1$. If every genuine support has weight greater
@@ -2069,7 +2078,7 @@ and single-deletion minimality. His witness with maximum 321,169
 has 8,138 members and a 40,750-digit product, but cofactor 2 at 5
 [Hughes2026, Section 4.4 and Table 2]. We use a different
 exchange to lower that maximum. Put
-\begin{equation}
+\begin{equation}\label{example-eq-witness-eq-witness}
  W=(G\setminus\{52163\})\cup
  \{104327,312979,321073,321109\}.
 \end{equation}
@@ -2094,7 +2103,7 @@ without 3, with at least 8,138 members and reciprocal sum above one,
 has maximum smaller than 321,109. In the critical case the positive
 integer margin \(\lfloor Q(h+\lambda K)\rfloor-D_Q\) is 8,752,646
 at scale \(Q=10^{12}\); the other three cases are already excluded
-by their stronger cutoff. The witness (\ref{example-eq-witness})
+by their stronger cutoff. The witness (\ref{example-eq-witness-eq-witness})
 attains that minimum and also satisfies the additional tests just
 listed. The passage from 321,109 to 321,143 therefore uses an
 arithmetic condition that this relaxation cannot detect.
@@ -2132,7 +2141,7 @@ without 3, with at least 8,138 members and reciprocal sum above one,
 has maximum smaller than 321,109. In the critical case the positive
 integer margin \(\lfloor Q(h+\lambda K)\rfloor-D_Q\) is 8,752,646
 at scale \(Q=10^{12}\); the other three cases are already excluded
-by their stronger cutoff. The witness (\ref{example-eq-witness})
+by their stronger cutoff. The witness (\ref{example-eq-witness-eq-witness})
 attains that minimum and also satisfies the additional tests just
 listed. The passage from 321,109 to 321,143 therefore uses an
 arithmetic condition that this relaxation cannot detect.
@@ -2342,7 +2351,7 @@ having order exactly \(r^b\) in every field component of
 \(\mathcal D_p\), with \(U^{r^{b-1}}=Z\).
 Moreover, for each
 \(c\in(\mathbb Z/r\mathbb Z)^\times\),
-\begin{equation}
+\begin{equation}\label{theorem-thm-fixed-wild-cm-eq-fixed-wild-equivariance}
  \sigma_c(U)=U^{\omega_b(c)},\qquad \sigma_c(Z)=Z^c,
 \end{equation}
 where \(\omega_b(c)\) is the unique lift modulo \(r^b\) of
@@ -2419,7 +2428,7 @@ Either assertion implies a prime \(\ell\ne p,r\) such that
 \[\ell\equiv1\pmod r,\qquad p^{(\ell-1)/r}\not\equiv1\pmod\ell,\]
 with \(\ell\ll r^2\log^2(rp)\). A completely explicit, less sharp
 bound is
-\begin{equation}
+\begin{equation}\label{theorem-thm-kummer-eq-bound}
  \ell\le \left(4r(2r-3)\log r+4(r-1)^2\log p
              +\frac52r(r-1)+5\right)^2.
 \end{equation}
@@ -2709,6 +2718,7 @@ Write them as \(\theta_{k_1},\ldots,\theta_{k_m}\) and put
 \[Q=\prod_{i=1}^m f_{k_i}.\]
 Then
 \begin{equation}
+\label{theorem-thm-almost-all-small-tate-eq-tate-logarithmic-conductor-budget}
  \log Q\le m\log N(K)
  =O_C(\log P\log\log P),\qquad 3^m\ge\sqrt P.
 \end{equation}
@@ -2738,7 +2748,7 @@ of exceptional primes is
 \[O\!\left(
  \frac{P/3^m+\sqrt P\log(2Q)}{\log P}\right)
  =O_C(\sqrt P\log\log P)\]
-by [eq:tate-logarithmic-conductor-budget]. This counts
+by (\ref{theorem-thm-almost-all-small-tate-eq-tate-logarithmic-conductor-budget}). This counts
 all primes in the interval, so it also bounds the exceptions
 among \(p\equiv-1\pmod9\).
 
@@ -2768,14 +2778,14 @@ such that the following holds for all sufficiently large \(P\)
 (the threshold may depend on \(a_0\)).
 Let \(1\leq D\leq(\log P)^{a_0}\) be an integer.
 Except for
-\begin{equation}
+\begin{equation}\label{theorem-thm-aa-12r-eq-aa-12r-exceptions}
  O\!\left(
        \frac{\sqrt P\,D^3\log^2(PD)}{\log P}
     \right)
 \end{equation}
 primes \(p\in(P/2,P]\), every prime \(r\leq D\) simultaneously has
 a rational prime \(\ell\) satisfying
-\begin{equation}
+\begin{equation}\label{theorem-thm-aa-12r-eq-aa-12r-aux}
  \ell\leq C_0r^2\log^2(Pr),\qquad
  \ell\equiv1\pmod{12r},\qquad
  p^{(\ell-1)/r}\not\equiv1\pmod\ell.
@@ -2813,6 +2823,7 @@ then
 Since \(\log B_r=O_{a_0}(\log\log P)\) and
 \(r\log r\geq2\log2\), this implies, uniformly in this range,
 \begin{equation}
+\label{theorem-thm-aa-12r-eq-aa-many-primes}
  k_r\log r\geq2\log P
 \end{equation}
 once \(P\) is large enough. Any fixed sufficiently large absolute
@@ -2842,7 +2853,7 @@ The left side is nonnegative. Each bad prime
 \(P/2\) for sufficiently large \(P\).
 Moreover
 \(\log M_r\leq\vartheta(B_r)\ll B_r\), and
-[eq:aa-many-primes] gives \(2P/r^{k_r}\leq2/P\).
+(\ref{theorem-thm-aa-12r-eq-aa-many-primes}) gives \(2P/r^{k_r}\leq2/P\).
 Thus the number of bad primes for this \(r\) is
 \[O\!\left(
  \frac{\sqrt P(B_r+\log P)}{\log P}\right)
@@ -2974,6 +2985,7 @@ For \(x\ge2\), define
        \Lambda_K(\mathfrak a)(1-N\mathfrak a/x).\]
 Mellin inversion and a contour shift give
 \begin{equation}
+\label{proposition-prop-fixed-strip-hn-am-eq-fixed-strip-weighted-primes}
  W_K(x)=\frac{x}{2}
        +O_{\theta,\sigma}\bigl(x^\sigma
                          (\log|D_K|+n_K)\bigr).
@@ -2999,7 +3011,7 @@ absolutely convergent Dirichlet series.
 The horizontal integrals vanish because the kernel is
 \(O(|t|^{-2})\). Only the pole at \(s=1\) is crossed, with
 residue \(x/2\). The integral on the new line is bounded
-by the error in [eq:fixed-strip-weighted-primes],
+by the error in (\ref{proposition-prop-fixed-strip-hn-am-eq-fixed-strip-weighted-primes}),
 because the displayed logarithmic factor is integrable
 against \(|(\sigma+it)(\sigma+1+it)|^{-1}\).
 
@@ -3012,7 +3024,7 @@ at most
 The remaining terms come from prime ideals of norm a
 rational prime. A given rational prime contributes at
 most \(n_K\log x\). Thus, when the error in
-[eq:fixed-strip-weighted-primes] is at most \(x/4\)
+(\ref{proposition-prop-fixed-strip-hn-am-eq-fixed-strip-weighted-primes}) is at most \(x/4\)
 and \(n_K\sqrt x\log x\le x/8\), there are at least
 \[\frac{x}{8n_K\log x}\]
 rational primes at most \(x\) having a residue-degree-one
@@ -3076,13 +3088,13 @@ soundness at most \(1/8\).
 Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\).
 
 For these fields \(F,K,E\),
-\begin{equation}
+\begin{equation}\label{lemma-lem-affine-eq-zetaidentity}
  \zeta_E(z)=\zeta_K(z)
        \left(\frac{\zeta_F(z)}{\zeta_{\mathbb Q}(z)}\right)^{r-1}
 \end{equation}
 as meromorphic functions, including their ramified Euler factors.
 Moreover, for a nontrivial character \(\chi\) of \(\operatorname{Gal}(E/K)\),
-\begin{equation}
+\begin{equation}\label{lemma-lem-affine-eq-onehecke}
  L_K(z,\chi)=\frac{\zeta_F(z)}{\zeta_{\mathbb Q}(z)}.
 \end{equation}
 Here \(L_K\) is the finite-order Hecke \(L\)-function identified with
@@ -3317,7 +3329,7 @@ For \(S\geq1\), put
 Then \(\operatorname{Re}\Phi_{f_S}(\beta+i\gamma)\geq0\)
 for every \(0\leq\beta\leq1\) and \(\gamma\in\mathbb R\).
 Moreover,
-\begin{equation}
+\begin{equation}\label{lemma-lem-strip-positive-triangle-eq-triangle-pole}
  \Phi_{f_S}(1)=\frac S2+1-\frac{1-e^{-S}}{S}.
 \end{equation}
 \end{lemma}
@@ -3356,7 +3368,7 @@ zero count \(O(\log D_J+n_J\log(|\gamma|+3))\).
 Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm. The absolute discriminant is positive. For the proof set \(f_S(t)=e^{-|t|/2}(1-|t|/S)_+\) and \(T_J(f)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)(N\mathfrak a)^{-1/2}f(\log N\mathfrak a)\).
 
 For this fixed nonnegative smooth function \(w\) and every number field \(J\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-averaged-window-eq-averaged-window-bound}
  \int_1^{e^S}\frac{\Psi_J(x)}{x^2}
        \left(1-\frac{\log x}{S}\right)dx
  \leq\frac{c_w}{2}(S+\log D_J)+O_w(n_J)
@@ -3387,6 +3399,7 @@ Consequently
 If \(\Lambda_J(\mathfrak a)\) denotes the ideal von Mangoldt
 function, then
 \begin{equation}
+\label{proposition-prop-averaged-window-eq-harmonic-prime-bound}
  \begin{split}
  T_J(f_S)
  &=\sum_{N\mathfrak a\leq e^S}
@@ -3417,7 +3430,7 @@ rational von Mangoldt coefficient; Chebyshev's bound
 \(\psi_{\mathbb Q}(x)\ll x\) and partial summation then suffice.
 It follows that the integral in (averaged-window inequality in GRH-P026)
 equals \(c_wT_J(f_S)+O_w(n_J)\). Equation
-[eq:harmonic-prime-bound] proves the proposition.
+(\ref{proposition-prop-averaged-window-eq-harmonic-prime-bound}) proves the proposition.
 \end{proof}
 
 \begin{lemma}[Turán bound for tests positive throughout the strip]
@@ -3429,7 +3442,7 @@ Suppose
 \[\operatorname{Re}\Phi_f(\beta+i\gamma)\geq0
  \quad(0<\beta<1,\ \gamma\in\mathbb R).\]
 Then \(f(0)\geq0\), and
-\begin{equation}
+\begin{equation}\label{lemma-lem-strip-positive-barrier-eq-strip-positive-pole-bound}
  0\leq\Phi_f(1)\leq Sf(0),
  \qquad
  \Phi_f(0)+\Phi_f(1)\leq2Sf(0).
@@ -3496,7 +3509,7 @@ even if the abelian zero sum \(Z_K(f)\) is known exactly.
 Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Put \(n=r-1\), let \(P\) be the permutation character on the \(r\) roots, let \(\rho=P-1\), and let \(Q_0\) be the regular character of \(G/N\) inflated to \(G\). Thus \((Q_0,\rho)\) takes values \((n,n)\) at the identity, \((n,-1)\) at nonidentity translations and \((0,0)\) outside \(N\). Put \(L(s)=L(s,\rho)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\) and \(\Psi_L=\Psi_F-\Psi_{\mathbb Q}\). The symbol \(L\) in \(\Psi_L\) denotes this Artin factor, not another field. Fix \(w\in C_c^\infty((1,2))\) with \(w\ge0\) and \(c_w=\int_1^2w(t)dt>0\). For a number field \(J\) of degree \(n_J\) and absolute discriminant \(D_J\), put \(\Psi_J(x)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)w(N\mathfrak a/x)\), where \(\Lambda_J(\mathfrak p^k)=\log N\mathfrak p\) and is zero otherwise. Here \(N\mathfrak a\) is absolute ideal norm.
 
 For every integer \(m\geq1\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-all-tensor-powers-eq-all-tensor-powers}
  \rho^{\otimes m}=u_m Q_0+v_m\rho,\qquad
  u_m=\frac{n^{m-1}+(-1)^m}{r},\qquad
  v_m=\frac{n^m-(-1)^m}{r}.
@@ -3544,7 +3557,7 @@ The pointwise nonnegative functions in
 generated by \(\operatorname{Reg}_G\) and \(Q_0-\rho\).
 All inequalities obtained by applying \(\mathcal P\) to this cone
 are exactly
-\begin{equation}
+\begin{equation}\label{proposition-prop-full-tensor-cone-eq-full-tensor-interval}
  -\frac{\Psi_K}{n}\leq\Psi_L\leq\Psi_K.
 \end{equation}
 Moreover, after fixing the nonnegative mass outside \(N\), every
@@ -3603,7 +3616,7 @@ Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=
 
 Let \(\psi\) be any finite-order rational Dirichlet character.
 If \(d=\operatorname{ord}_r(p)>1\), then its twist satisfies
-\begin{equation}
+\begin{equation}\label{proposition-prop-rational-twist-conductor-eq-twist-conductor-floor}
  a_p(\rho\otimes\psi)\geq n,
  \qquad \mathfrak f(\rho\otimes\psi)\geq p^n,
 \end{equation}
@@ -3647,7 +3660,7 @@ Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=
 Let \(B=\mathbb Q(\zeta_M)\), and use complete Artin local factors
 for the characters \(\psi\) of \(\operatorname{Gal}(B/\mathbb Q)\).
 Then
-\begin{equation}
+\begin{equation}\label{proposition-prop-twist-compositum-identity-eq-twist-compositum}
  \prod_{\psi}L(s,\rho\otimes\psi)
  =\frac{\zeta_{FB}(s)}{\zeta_B(s)}.
 \end{equation}
@@ -3688,7 +3701,7 @@ does not shorten the full Galois orbit of the order-\(r\) character
 Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. Put \(d=\operatorname{ord}_r(p)\) and \(L(s)=\zeta_F(s)/\zeta_{\mathbb Q}(s)\). Retain the inherited high-valuation condition \(v_r(p^d-1)>1\); equivalently \(p^{r-1}\equiv1\pmod{r^2}\). This is the assumption used at the prime \(r\) in the supplied proof.
 
 For \(\operatorname{Re}z>1\),
-\begin{equation}
+\begin{equation}\label{lemma-lem-kummer-detector-local-eq-kummer-detector-euler}
  \frac{\zeta_K(z)}{L(z)}
  =(1-p^{-dz})^{-(r-1)/d}
    \prod_{\ell\ \mathrm{auxiliary}}
@@ -3745,7 +3758,7 @@ All operations are justified by absolute convergence in
 Let \(p\ne r\) be primes, with \(r\) odd, and put \(F=\mathbb Q(p^{1/r})\), \(K=\mathbb Q(\zeta_r)\) and \(E=K(p^{1/r})\), where \(\zeta_r\) is a primitive \(r\)th root of unity. Write \(\zeta_L(s)\) for the Dedekind zeta function of a number field \(L\). In \(G=\operatorname{Gal}(E/\mathbb Q)\simeq\mathbb F_r\mathchar\numexpr"2000+\symAMSb*"100+"6F\relax \mathbb F_r^\times\), the subgroup \(N=\operatorname{Gal}(E/K)\) consists of translations and \(H=\operatorname{Gal}(E/F)\) is the multiplicative complement. An admissible auxiliary prime is a prime \(\ell\ne p,r\) with \(\ell\equiv1\pmod r\) and \(p^{(\ell-1)/r}\not\equiv1\pmod\ell\). Here \(\Phi_n\) is the \(n\)th cyclotomic polynomial, \(\operatorname{ord}_r(p)\) is the multiplicative order of \(p\) modulo \(r\), and \(v_r\) is the exponent of \(r\) in a nonzero integer. For a compactly supported test \(f\) on \(\mathbb R\), write \(\Phi_f(s)=\int_{\mathbb R}f(t)e^{(s-1/2)t}dt\). The positive-part notation is \(a_+=\max(a,0)\). When a support radius is specified, \(S>0\). Zero sums count all nontrivial zeros with multiplicity. Put \(d=\operatorname{ord}_r(p)\) and retain \(v_r(p^d-1)>1\) as in GRH-P038. The test \(f\) is real, even, continuous and supported on \([-S,S]\), with convergence sufficient for the explicit formula. The source calls \(\mathcal E_f\) its zero excess; the extraction omits that zero-side definition. Its proof identifies \(\mathcal E_f\) with \(2(T_K(f)+T_{\mathbb Q}(f)-T_F(f)-P_p(f))\), where \(T_J(f)=\sum_{\mathfrak a}\Lambda_J(\mathfrak a)(N\mathfrak a)^{-1/2}f(\log N\mathfrak a)\) and \(P_p(f)=(r-1)\log p\sum_{m\ge1}p^{-dm/2}f(dm\log p)\).
 
 One has the unconditional identity
-\begin{equation}
+\begin{equation}\label{proposition-prop-kummer-exact-zero-excess-eq-kummer-exact-zero-excess}
  \mathcal E_f
  =2r\sum_{\ell\ \mathrm{auxiliary}}\log\ell
       \sum_{\substack{k\geq1\\ r\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k}}
@@ -3826,7 +3839,7 @@ For an integer \(n\), let \(G(n)\) be one if \(n\) is a nonzero \(r\)th
 power modulo every \(\ell\in\mathcal L\), and zero otherwise.
 The empty product is interpreted as one. Using rational Dirichlet GRH, uniformly in
 \(r,B,x\ge2\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-auxiliary-character-sieve-eq-auxiliary-sieve-log-sum}
  \sum_{n\le x}\Lambda(n)G(n)\log(x/n)
  =\frac{x}{r^m}+O\!\left(\sqrt{x}\log(2M)\right),
 \end{equation}
@@ -3837,7 +3850,7 @@ For \(P\ge4\), let \(E_r(P,B)\) count primes \(p\in(P/2,P]\) with
 \[\ell\equiv1\pmod r,
  \qquad p^{(\ell-1)/r}\not\equiv1\pmod\ell.\]
 Then
-\begin{equation}
+\begin{equation}\label{proposition-prop-auxiliary-character-sieve-eq-auxiliary-exception-bound}
  E_r(P,B)\ll
  \frac{P/r^m+\sqrt P\log(2M)}{\log P},
 \end{equation}
@@ -3846,7 +3859,7 @@ again with an absolute implied constant.
 For the cubic hard congruence, define
 \(G^-(n)=1_{n\equiv-1\pmod9}G(n)\) with \(r=3\), and put \(Q=9M\).
 The corresponding exact main term is
-\begin{equation}
+\begin{equation}\label{proposition-prop-auxiliary-character-sieve-eq-cubic-hard-sieve-log-sum}
  \sum_{n\le x}\Lambda(n)G^-(n)\log(x/n)
  =\frac{x}{6\cdot3^m}+O\!\left(\sqrt{x}\log(2Q)\right).
 \end{equation}
@@ -4209,7 +4222,7 @@ Suppose a linear combination
 \[\sum_{m\leq x}w_m|1-f(m)|\leq\varepsilon S_0,
  \qquad 0\leq\varepsilon<1.\]
 Then its coefficient norm \(U=\sum_{\psi\ne1}|c_\psi|\) obeys
-\begin{equation}
+\begin{equation}\label{proposition-prop-absolute-untwisting-cost-eq-untwisting-l1-necessary}
  U\geq
  \frac{(1-\varepsilon)S_0}
  {C_A n\sqrt x\log(2pr)}.
@@ -4653,6 +4666,7 @@ The integer \(\Phi_d(p)E_d\) is divisible by \(p^d-1\):
 each proper cyclotomic factor of \(X^d-1\) divides some
 \(X^{d/\ell}-1\). Consequently
 \begin{equation}
+\label{lemma-lem-projected-primary-root-extraction-eq-cofactor-cyclotomic-projection}
  P(v)^{\Phi_d(p)}=1,
  \qquad P(v)^M\text{ has }r\text{-power order dividing }r^a.
 \end{equation}
@@ -5000,6 +5014,7 @@ and
  d_K\bigl(r\log r+(r-1)\log p\bigr).\]
 Consequently
 \begin{equation}
+\label{proposition-prop-tangaux-eq-tangdisc}
  (\log D_K+d_K)+r^{-1}(\log D_M+d_M)
    =O(r(1+\log p))=O(B).
 \end{equation}
@@ -5021,6 +5036,7 @@ Although the statement of OpenAI's Lemma~11.2 fixes a different width,
 its displayed proof establishes precisely this implication for a fixed
 width. Applying it to \(K\) and \(M\), with their indicated weights, yields
 \begin{equation}
+\label{proposition-prop-tangaux-eq-tangdifference}
  \Psi_K(x)-r^{-1}\Psi_M(x)
  =(1-r^{-1})c_wx+O_w(Bx^{31/32}).
 \end{equation}
@@ -5038,12 +5054,13 @@ primes, the remaining positive terms lie over rational primes at most
 \(\sqrt{2x}\). For any prime ideal, the sum over eligible exponents is
 at most \(\|w\|_\infty\log(2x)\). Hence
 \begin{equation}
+\label{proposition-prop-tangaux-eq-tangnop}
  \Psi_K(x)-r^{-1}\Psi_M(x)
  \leq C_wr\sqrt{x}\log(2x).
 \end{equation}
 Put \(x=TB^{32}\) with \(T\) an absolute constant. After division by \(x\),
-the error in [eq:tangdifference] is \(O_w(T^{-1/32})\), whereas
-the right side of [eq:tangnop] is
+the error in (\ref{proposition-prop-tangaux-eq-tangdifference}) is \(O_w(T^{-1/32})\), whereas
+the right side of (\ref{proposition-prop-tangaux-eq-tangnop}) is
 \(O_w(T^{-1/2}(1+\log T))\), uniformly in \(B\). For sufficiently large
 fixed \(T\), both are less than \(c_w/4\), contradicting the main term
 \((1-r^{-1})c_w\geq c_w/2\). Thus \(\ell<2TB^{32}\).
@@ -7201,6 +7218,7 @@ of that product is the discriminant. The three possible root
 counts \(0,1,3\) therefore give the identity
 \begin{equation}
  F(m)=\frac{2+\lambda(D_m)-N_m}{3}.
+\label{proposition-prop-cubic-fourier-norm-eq-cubic-indicator}
 \end{equation}
 
 Each \(x\in\mathbb F_p\) is a root for exactly one parameter,
@@ -7211,7 +7229,7 @@ the equation \(y^2=x^2-c\) has \(p-1\) solutions, by the bijection
 \((x,y)\mapsto(x-y,x+y)\) with pairs of product \(c\).
 It follows that
 \[\sum_m\lambda(-4-27m^2)=-\lambda(-27)=1.\]
-Summing [eq:cubic-indicator] proves the asserted count.
+Summing (\ref{proposition-prop-cubic-fourier-norm-eq-cubic-indicator}) proves the asserted count.
 Also \(F(0)=0\), since \(X^3+X\) has the root zero, so this count gives
 the stated mean on \(\mathbb F_p^\times\).
 
@@ -7262,7 +7280,7 @@ group. Thus \(\eta^3=1\) would force \(\eta=1\), and
 \(\eta^3=\lambda\) would force \(\eta=\lambda\); both are excluded.
 All the required characters are therefore nontrivial, and
 \[|S_N|\le2\sqrt p.\]
-The constant term in [eq:cubic-indicator] has zero sum
+The constant term in (\ref{proposition-prop-cubic-fourier-norm-eq-cubic-indicator}) has zero sum
 against \(\psi\). Consequently
 \[|\widehat F(\chi)|
    =\frac{|S_D-S_N|}{3(p-1)}
@@ -7289,7 +7307,7 @@ For an integer \(K\ge4\), put
  \mathcal S_K=\{q>K+3:q\text{ prime},\ q\mid N(k)
                       \text{ for some }1\le k\le K\}.\]
 Then
-\begin{equation}
+\begin{equation}\label{lemma-lem-tate-large-prime-norms-eq-tate-large-prime-count}
  |\mathcal S_K|\ge\left(\frac12-o(1)\right)K
  \qquad(K\longrightarrow\infty).
 \end{equation}
@@ -7303,6 +7321,7 @@ divides at most two of the values; if it divides two, then
 \begin{proof}
 Stirling's formula gives
 \begin{equation}
+\label{lemma-lem-tate-large-prime-norms-eq-tate-norm-product-size}
  \sum_{k=1}^K\log N(k)
  =2\log K!+\sum_{k=1}^K\log(1+3/k+9/k^2)
  =2K\log K-2K+O(\log K).
@@ -7317,6 +7336,7 @@ exactly two roots modulo every \(q^a\) in the split case.
 Set \(L_q=\lfloor\log N(K)/\log q\rfloor\). For
 \(q\equiv1\pmod3\),
 \begin{equation}
+\label{lemma-lem-tate-large-prime-norms-eq-tate-small-prime-valuation}
  \sum_{k=1}^K v_q(N(k))
  \le2\sum_{a=1}^{L_q}\left(\frac K{q^a}+1\right)
  \le\frac{2K}{q-1}+2L_q.
@@ -7334,8 +7354,9 @@ valuation is zero, while for \(k=3u\) one has
 \(N(k)=9(u^2+u+1)\) and \(v_3(u^2+u+1)\le1\).
 Thus the total logarithmic contribution from primes at most
 \(K+3\) is at most \(K\log K+o(K\log K)\). Subtracting this
-from [eq:tate-norm-product-size] gives
+from (\ref{lemma-lem-tate-large-prime-norms-eq-tate-norm-product-size}) gives
 \begin{equation}
+\label{lemma-lem-tate-large-prime-norms-eq-tate-large-prime-mass}
  \sum_{q>K+3}\log q\sum_{k=1}^K v_q(N(k))
  \ge K\log K+o(K\log K).
 \end{equation}
@@ -7352,7 +7373,7 @@ force \(a+b=q-3\), hence \(q\le2K+3\).
 
 A prime occurring once consequently contributes at most
 \(\log N(K)<2\log(K+3)\) to
-[eq:tate-large-prime-mass]; one occurring twice contributes
+(\ref{lemma-lem-tate-large-prime-norms-eq-tate-large-prime-mass}); one occurring twice contributes
 at most \(2\log(2K+3)\). Therefore
 \[2|\mathcal S_K|\log(2K+3)
  \ge K\log K+o(K\log K),\]
@@ -7367,7 +7388,7 @@ Put \(N(k)=k^2+3k+9\). A primitive cubic Dirichlet character means a primitive c
 For every positive integer \(k\), there is a primitive cubic
 Dirichlet character \(\theta_k\) of conductor \(f_k\mid N(k)\)
 such that, for every prime \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  N(k)\),
-\begin{equation}
+\begin{equation}\label{lemma-lem-tate-cyclic-character-eq-tate-global-character-test}
  h_k(Y):=Y^3-(k+3)Y^2+kY+1
  \text{ is irreducible over }\mathbb F_p
  \quad\Longleftrightarrow\quad\theta_k(p)\ne1.
@@ -7401,12 +7422,13 @@ faithful on that group, proving
 
 Finally, direct expansion gives
 \begin{equation}
+\label{lemma-lem-tate-cyclic-character-eq-tate-eisenstein-translation}
  h_k\!\left(Z+\frac{k+3}{3}\right)
  =Z^3-\frac{N(k)}3Z-\frac{(2k+3)N(k)}{27}.
 \end{equation}
 If \(q\ne3\) and \(v_q(N(k))=1\), the identity
 \((2k+3)^2=4N(k)-27\) implies \(q\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax 2k+3\).
-All denominators in [eq:tate-eisenstein-translation]
+All denominators in (\ref{lemma-lem-tate-cyclic-character-eq-tate-eisenstein-translation})
 are \(q\)-adic units, and the translated polynomial is Eisenstein
 over \(\mathbb Q_q\). Thus \(q\) is totally ramified in \(L_k\),
 so \(q\mid\operatorname{disc}(L_k)\) and \(q\mid f_k\).
@@ -8102,6 +8124,7 @@ is an odd primitive character of conductor exactly \(M\), and
 \(\psi(p)=1\). The factors \(\tau\eta\) and \(\nu\) have coprime
 orders. In particular,
 \begin{equation}
+\label{proposition-prop-jacobi-wild-subfield-eq-cm-character-kernel}
  \ker\psi\subseteq\ker\nu,
 \end{equation}
 where \(\nu\) is inflated to \(G\).
@@ -8732,10 +8755,10 @@ entries in \(\{0,\ldots,r-1\}\), put
 Then, with \(\zeta_n=e^{2\pi i/n}\),
 \begin{align}
  T_{A,B}(z)&=\sum_{j\bmod r}
-       \zeta_n^{(A+rj)\cdot B}S_{A+rj}(z),\\
+       \zeta_n^{(A+rj)\cdot B}S_{A+rj}(z),\label{lemma-lem-theta-fixed-fourier-eq-theta-fourier-forward}\\
  S_{A+rj}(z)&=r^{-g}\sum_{B\bmod r}
        \zeta_n^{-(A+rj)\cdot B}T_{A,B}(z).
-\end{align}
+\label{lemma-lem-theta-fixed-fourier-eq-theta-fourier-inverse}\end{align}
 Thus the \(r^{2g}\) recognized theta constants at zero determine the
 standard level-\(n\) theta-null point by a fixed invertible linear
 transformation over \(\mathbb Q(\zeta_n)\). For \(g=3,r=4\), this has
@@ -8803,10 +8826,11 @@ nonzero scalar arising from choices of trivialization,
  s_i(x+y)s_j(x-y)
    &=\sum_{\eta\in E}
        t_{i+j+n\eta}(x)t_{i-j+n\eta}(y),
-\\
+\label{proposition-prop-fixed-theta-complete-atlas-eq-theta-product-addition}\\
  s_i(z)s_j(z)
    &=\sum_{\eta\in E}
        v_{i-j+n\eta}t_{i+j+n\eta}(z).
+\label{proposition-prop-fixed-theta-complete-atlas-eq-theta-multiplication-matrix}
 \end{align}
 The scalars do not affect any of the kernels or projective maps below.
 For the analytic standard bases these formulas follow directly by
@@ -8828,7 +8852,7 @@ This is also the explicit level-forgetting morphism of
 [Mumford1967, \S6, Step~II, p.~85]. No square root is needed.
 The inverse is \([X_i]\mapsto[X_{-i}]\).
 
-Next use [eq:theta-multiplication-matrix] to form the matrix
+Next use (\ref{proposition-prop-fixed-theta-complete-atlas-eq-theta-multiplication-matrix}) to form the matrix
 \[M:\operatorname{Sym}^2(k^G)\longrightarrow k^H,
  \qquad
  X_iX_j\longmapsto
@@ -9845,27 +9869,29 @@ For a finite set of primes \(P\), write \(\sigma(P)=\sum_{p\in P}p^{-1}\), \(n_P
 
 
 \noindent
-\textit{Argument.} \texttt{for\ name,deleted,added,minimal,cofactors\ in\ specs:}
-\texttt{\ assert\ deleted\ in\ g\ and\ not\ (g\ \&\ added)}
-\texttt{\ v=sorted((g-\{deleted\})\textbar{}added)}
-\texttt{\ assert\ len(v)==8138\ and\ 3\ not\ in\ v\ and\ set(v)\textless{}=prime\_set}
-\texttt{\ assert\ not\ bc.graph\_edges(v),\ ’Normality\ must\ hold\ in\ the\ full\ graph’}
-\texttt{\ total=sum((F(1,p)\ for\ p\ in\ v),F(0))}
-\texttt{\ n=prod(v);r3=sum(p\%4==3\ for\ p\ in\ v)}
-\texttt{\ assert\ total\textgreater{}1\ and\ (total\textless{}1+F(1,max(v)))==minimal}
-\texttt{\ assert\ r3==4032\ and\ sum(v)\%8==(1+n)\%8\ and\ n\%12==1}
-\texttt{\ for\ p,residue\ in\ cofactors.items():assert\ (n//p)\%p==residue}
-\texttt{\ if\ minimal:}
-\texttt{\ assert\ (n-5)\%(25*4)==0\ and\ (n-7)\%(49*6)==0}
-\texttt{\ assert\ (n-13)\%(169*12)!=0}
-\texttt{\ witnesses.append(\{’name’:name,’delete\_from\_greedy’:deleted,’add’:sorted(added),}
-\texttt{\ ’cardinality’:len(v),’maximum’:max(v),’normal’:True,}
-\texttt{\ ’reciprocal\_excess\_floor\_scaled\_10e18’:bc.floor\_frac((total-1)*10**18),}
-\texttt{\ ’strict\_single\_deletion\_minimal’:minimal,’primes\_3\_mod\_4’:r3,}
-\texttt{\ ’sum\_mod8’:sum(v)\%8,’product\_mod8’:n\%8,’product\_mod12’:n\%12,}
-\texttt{\ ’cofactor\_residues’:cofactors,}
-\texttt{\ ’prime\_sha256’:hashlib.sha256(’,’.join(map(str,v)).encode()).hexdigest()\})}
-\texttt{\ print(json.dumps(\{’cutoff’:321169,’noncritical\_cases’:results,}
+\textit{Argument.} \begin{verbatim}
+for name,deleted,added,minimal,cofactors in specs:
+        assert deleted in g and not (g & added)
+        v=sorted((g-{deleted})|added)
+        assert len(v)==8138 and 3 not in v and set(v)<=prime_set
+        assert not bc.graph_edges(v), 'Normality must hold in the full graph'
+        total=sum((F(1,p) for p in v),F(0))
+        n=prod(v);r3=sum(p%4==3 for p in v)
+        assert total>1 and (total<1+F(1,max(v)))==minimal
+        assert r3==4032 and sum(v)%8==(1+n)%8 and n%12==1
+        for p,residue in cofactors.items():assert (n//p)%p==residue
+        if minimal:
+            assert (n-5)%(25*4)==0 and (n-7)%(49*6)==0
+            assert (n-13)%(169*12)!=0
+        witnesses.append({'name':name,'delete_from_greedy':deleted,'add':sorted(added),
+            'cardinality':len(v),'maximum':max(v),'normal':True,
+            'reciprocal_excess_floor_scaled_10e18':bc.floor_frac((total-1)*10**18),
+            'strict_single_deletion_minimal':minimal,'primes_3_mod_4':r3,
+            'sum_mod8':sum(v)%8,'product_mod8':n%8,'product_mod12':n%12,
+            'cofactor_residues':cofactors,
+            'prime_sha256':hashlib.sha256(','.join(map(str,v)).encode()).hexdigest()})
+    print(json.dumps({'cutoff':321169,'noncritical_cases':results,
+\end{verbatim}
 
 \bibliography{results-algorithms-number-theory}
 \bibliographystyle{amsalpha}

@@ -8,6 +8,29 @@
 % from the AMS symbol fonts that the Stacks class loads; script letters are written as calligraphic ones.
 
 \input{preamble}
+% characters of the code blocks, declared for pdfLaTeX
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2039}{\guilsinglleft{}}
+\DeclareUnicodeCharacter{203A}{\guilsinglright{}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{21AA}{\ensuremath{\hookrightarrow}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{22A2}{\ensuremath{\vdash}}
+\DeclareUnicodeCharacter{25B8}{\ensuremath{\triangleright}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
 
 \begin{document}
 
@@ -1174,6 +1197,7 @@ The quadratic product bound gives \(K\ge\operatorname{vc}(H)\). If \(K\ge\operat
 
 Choose the distinct minimum-cover centers \(C\) from the minimum-product argument in Proposition~\ref{proposition-prop-maxgainproducts}. There is exactly one retained product per center \(h\in C\), with old center form a positive multiple of \(h\) and old leaf form \(L_h\). Its support outside \(C\) is exactly \(N_H(h)\setminus C\), and is nonempty by minimality of \(C\). Expanding the actual retained products gives the following context property:
 \begin{equation}
+\label{proposition-prop-oneproductcover-eq-oneproductcontext}
  w\in\operatorname{supp}(D)\setminus C\quad\Longrightarrow\quad
  w\in\operatorname{supp}(L_h)\subseteq\operatorname{supp}(D)\text{ for some }h\in C.
 \end{equation}
@@ -1181,9 +1205,9 @@ Indeed, perturbing a leaf input contributes its center, which lies in \(C\). An 
 
 The star case is settled by adding its center to \(C\). Suppose for contradiction that \(\operatorname{vc}(G)>|C|+1\). Every two-element cover \(W\) of \(E\) must then be disjoint from \(C\), since otherwise adding its other vertex would suffice. It is enough to find \(h\in C\) with
 \[N_H(h)\setminus C\subseteq W:\]
-then \((C\setminus\{h\})\cup W\) covers \(H\) and all of \(E\), hence \(G\), with \(|C|+1\) vertices. Two consequences of~[eq:oneproductcontext] will supply such an \(h\).
+then \((C\setminus\{h\})\cup W\) covers \(H\) and all of \(E\), hence \(G\), with \(|C|+1\) vertices. Two consequences of~(\ref{proposition-prop-oneproductcover-eq-oneproductcontext}) will supply such an \(h\).
 
-First, if \(\emptyset\ne\operatorname{supp}(D)\setminus C\subseteq W\), choose any outside context variable and its center in~[eq:oneproductcontext]. Second, suppose \(W=\{v,w\}\), \(w\in\operatorname{supp}(D)\), and \(\operatorname{supp}(D)\subseteq N_G(v)\). The selected center \(h\) for \(w\) has no other outside neighbor \(z\): otherwise \(h,w,v,z\) form a four-cycle. These vertices are distinct because \(h\in C\), \(v,w,z\notin C\), and \(v\) is not its own neighbor. This again gives the required center.
+First, if \(\emptyset\ne\operatorname{supp}(D)\setminus C\subseteq W\), choose any outside context variable and its center in~(\ref{proposition-prop-oneproductcover-eq-oneproductcontext}). Second, suppose \(W=\{v,w\}\), \(w\in\operatorname{supp}(D)\), and \(\operatorname{supp}(D)\subseteq N_G(v)\). The selected center \(h\) for \(w\) has no other outside neighbor \(z\): otherwise \(h,w,v,z\) form a four-cycle. These vertices are distinct because \(h\in C\), \(v,w,z\notin C\), and \(v\) is not its own neighbor. This again gives the required center.
 
 For the triangle case, \(\operatorname{supp}(D)=\{x_1,x_2\}\cup Y_3\). If \(Y_3\) is empty, take \(W=\{x_1,x_2\}\) and use the first consequence. If \(Y_3\) is nonempty, at least one of \(Y_1,Y_2\) is empty; say \(Y_2=\emptyset\). Then \(W=\{x_3,x_1\}\) covers \(E\), and the whole support of \(D\) lies in \(N_G(x_3)\). The second consequence applies with \(v=x_3,w=x_1\). The other case is symmetric.
 
@@ -1235,6 +1259,7 @@ the bound is two. Both bounds are attained by abstract expressions of the stated
 \begin{proof}
 Work with Boolean support functions, so positive coefficients can be replaced by one and squares folded into affine contexts. A safe conjunction of \(t\) nontrivial affine-linear clauses witnessing \(r\) matching edges needs \(t\ge2^r\): each clause meets every witnessed edge and can reject at most one of their independent endpoint transversals. Constants and zero expressions only reduce the counts. We use the identity
 \begin{equation}
+\label{lemma-lem-literalproducts-eq-fourclauseidentity}
  xp\vee zq\vee xzr=(x\vee z)(x\vee q)(z\vee p)(p\vee q\vee r),
 \end{equation}
 which follows by evaluating the four pairs of truth values of \(x,z\).
@@ -1247,11 +1272,11 @@ There are at most five clauses, so at most two matching witnesses. The remaining
 For one comparable pair, write \(x=g_1=UV\), \(g_2=xW\), \(z=g_3=XY\), allowing \(W=1\) for a square. Folding nested products gives
 \[F=x(A\vee WB)\vee zC\vee xz(\delta\vee\eta W),
  \qquad \delta,\eta\in\{0,1\}.\]
-Use~[eq:fourclauseidentity] with \(p=A\vee WB\), \(q=C\), \(r=\delta\vee\eta W\). Its four factors expand into at most \(4,2,4,2\) linear clauses, respectively. For the third count use \(p=(A\vee W)(A\vee B)\). The last factor is one if \(\delta=1\), a single clause \(A\vee C\vee W\) if \(\delta=0,\eta=1\), and otherwise \((A\vee W\vee C)(A\vee B\vee C)\). Thus there are at most twelve clauses.
+Use~(\ref{lemma-lem-literalproducts-eq-fourclauseidentity}) with \(p=A\vee WB\), \(q=C\), \(r=\delta\vee\eta W\). Its four factors expand into at most \(4,2,4,2\) linear clauses, respectively. For the third count use \(p=(A\vee W)(A\vee B)\). The last factor is one if \(\delta=1\), a single clause \(A\vee C\vee W\) if \(\delta=0,\eta=1\), and otherwise \((A\vee W\vee C)(A\vee B\vee C)\). Thus there are at most twelve clauses.
 
 For a fork, write \(g_1=UV\), \(g_2=g_1W\), \(g_3=g_1X\), again allowing one for repeated products. The output has the form
 \[F=UV(A\vee WB\vee XC\vee\delta WX).\]
-Apply~[eq:fourclauseidentity] to the last three terms and distribute the disjunction with \(A\). There are at most four clauses inside the parentheses, hence at most six overall. For a join, \(x=g_1=UV\), \(z=g_2=WX\), \(g_3=xz\), and
+Apply~(\ref{lemma-lem-literalproducts-eq-fourclauseidentity}) to the last three terms and distribute the disjunction with \(A\). There are at most four clauses inside the parentheses, hence at most six overall. For a join, \(x=g_1=UV\), \(z=g_2=WX\), \(g_3=xz\), and
 \[F=xA\vee zB\vee xzC=(x\vee z)(x\vee B)(z\vee A)(A\vee B\vee C).\]
 The respective clause counts are \(4,2,2,1\), totaling nine. Each dependent type therefore has fewer than sixteen clauses and cannot witness four matching edges. This exhausts all three-element ancestry orders, including repeated signals and zero forms.
 
@@ -1361,7 +1386,7 @@ If two expressions have respectively \(a,b\) linear clauses, their disjunction h
 
 In the fork, \(xQ=x\), so the mixed terms involving \(x\) enter its affine context. The output becomes
 \[F=xP\vee QZ,\qquad Z=WB\vee XC\vee\delta WX,\]
-with \(P,B,C\) affine-linear and \(\delta\in\{0,1\}\). Identity~[eq:fourclauseidentity] gives at most four clauses for \(Z\). The displayed factorization therefore gives at most \(2+2\cdot4+4=14\) clauses for \(F\).
+with \(P,B,C\) affine-linear and \(\delta\in\{0,1\}\). Identity~(\ref{lemma-lem-literalproducts-eq-fourclauseidentity}) gives at most four clauses for \(Z\). The displayed factorization therefore gives at most \(2+2\cdot4+4=14\) clauses for \(F\).
 
 In the chain, mixed products reduce to \(xW,xWX,QWX\). Hence
 \[F=xP\vee QZ,\quad P=P_0\vee\delta W\vee\eta WX,
@@ -1370,7 +1395,7 @@ The expression \(P\) has at most two clauses: a \(W\) term absorbs \(WX\), and o
 
 For the join put \(y=WX\). After folding absorbed terms, write
 \[F=xP\vee yR\vee xyS,\qquad R=B\vee AC,\qquad S=C\vee\delta.\]
-Identity~[eq:fourclauseidentity] gives factors \(x\vee y\), \(x\vee R\), \(y\vee P\), and \(P\vee R\vee S\). These have at most \(4,4,2,1\) linear clauses: use \(R=(B\vee A)(B\vee C)\) and the absorption \(P\vee R\vee S=P\vee B\vee C\vee\delta\). The total is eleven.
+Identity~(\ref{lemma-lem-literalproducts-eq-fourclauseidentity}) gives factors \(x\vee y\), \(x\vee R\), \(y\vee P\), and \(P\vee R\vee S\). These have at most \(4,4,2,1\) linear clauses: use \(R=(B\vee A)(B\vee C)\) and the absorption \(P\vee R\vee S=P\vee B\vee C\vee\delta\). The total is eleven.
 
 Each case has fewer than sixteen clauses, whereas four matching witnesses require sixteen distinct clauses by the independent-transversal bound. Zero forms, constants, shared variables and repeated factors only remove clauses or witnesses. This proves the assertion for the exact templates displayed.
 \end{proof}
@@ -1561,15 +1586,16 @@ Now \(g=UV\). An unaffected second high is an old product of at most three facto
 \[f=DE\vee gD,\]
 where \(D\) has at most two old factors, \(DE\) at most three, and \(D\) is a subproduct of \(DE\). Empty products and zero old parts are allowed. Expansion and absorption give
 \begin{equation}
+\label{proposition-prop-paththreeproducts-eq-pathmixed}
  F=gL\vee DEM\vee gDM\vee qgD.
 \end{equation}
 If \(D=1\), a positive \(q\) or constant in \(L\) or \(M\) makes \(g\) safe, so all \(g\)-terms have at most one witness while \(EM\) has at most two. Otherwise \(q=0\) and the two \(g\)-based cubics each have at most one. Four total witnesses would force \(EM\) to attain four-factor equality. Its context \(M\) is then a nonsingleton transversal. The outside witness of \(gM\) can only be the other path arm, while that of \(gL\) is the disjoint remaining isolated edge. Both factors \(U,V\) meet these two disjoint edges, so neither is singleton. The safe cubic \(UVM\) would have an exact missing-edge witness with all three factors nonsingleton, contrary to the cubic singleton lemma.
 
-Suppose \(D\) is nonempty. If it has two factors, \(q=0\), and \(M\) has no positive constant, regroup~[eq:pathmixed] as
+Suppose \(D\) is nonempty. If it has two factors, \(q=0\), and \(M\) has no positive constant, regroup~(\ref{proposition-prop-paththreeproducts-eq-pathmixed}) as
 \[(DM)E\vee gL\vee g(DM).\]
 Here \(DM\) and \(g\) have at most three and two factors, and \(E\) is one old factor or a unit/zero degeneration. Lemma~\ref{lemma-lem-pathindependentpair} applies.
 
-In every remaining case put \(A_0=gL\), \(B_0=DEM\), and let \(C_0\) combine the last two terms in~[eq:pathmixed]. The first has at most one witness and the second at most two. The witnesses of \(C_0\) are those of a safe product of at most four old factors: it is \(gD\) if \(q>0\) or \(M\) has a positive constant, and otherwise it is \(gDM\) with \(D\) a single factor.
+In every remaining case put \(A_0=gL\), \(B_0=DEM\), and let \(C_0\) combine the last two terms in~(\ref{proposition-prop-paththreeproducts-eq-pathmixed}). The first has at most one witness and the second at most two. The witnesses of \(C_0\) are those of a safe product of at most four old factors: it is \(gD\) if \(q>0\) or \(M\) has a positive constant, and otherwise it is \(gDM\) with \(D\) a single factor.
 
 If \(C_0\) witnesses two edges, four-factor equality confines all factors of \(g\) and \(D\) to their four endpoints. Both \(A_0\) and \(B_0\) contain such confined factors. Neither can witness an outside edge except possibly the same other path arm. Thus their whole union has at most three witnesses. Consequently four witnesses would require \(B_0\) to witness two, and \(A_0,C_0\) to witness the two distinct remaining edges.
 
@@ -6161,6 +6187,7 @@ In every surviving family, each private product is true on an isolated target in
 \begin{proof}
 Proposition~\ref{proposition-prop-essentialvisibleoperands} gives exactly three private products and three visible additions, all essential after whole-carrier erasure. Each high is an original private-product output. Each private operand is a raw earlier product or an original degree-one signal with a nonzero old base and actual earlier insertion contributions; original ancestry survives. For three distinct high occurrences the contribution is
 \begin{equation}
+\label{proposition-prop-allvisibleoriginalinventory-eq-allvisibleinventoryframe}
  Y=gL\vee hN\vee fM\vee q_{12}gh\vee q_{13}gf\vee q_{23}hf.
 \end{equation}
 Every direct context has its actual old-linear, scalar or zero type. With repeated highs the same occurrence formula applies, retaining square contributions from distinct occurrences. Grouping equal Boolean values in the calculations below never merges their original nodes.
@@ -6172,7 +6199,7 @@ We will also use a direct original-product charge. If a degree-one selected low 
 \emph{The remaining raw-first affected case.}
 We first establish an auxiliary calculation with the actual three distinct products
 \[g=UV,\qquad h=B(A\vee g),\qquad f=g(C\vee h).\]
-The actual nonzero low \(b_0\) of the \(h\) occurrence lies in \(C\), and \(b_0N\) is \(H\)-supported. Here \(L,N\) are old linear or zero, since \(g,h\) have original minimum degree two; \(M\) may also be scalar. Expansion of~[eq:allvisibleinventoryframe] gives
+The actual nonzero low \(b_0\) of the \(h\) occurrence lies in \(C\), and \(b_0N\) is \(H\)-supported. Here \(L,N\) are old linear or zero, since \(g,h\) have original minimum degree two; \(M\) may also be scalar. Expansion of~(\ref{proposition-prop-allvisibleoriginalinventory-eq-allvisibleinventoryframe}) gives
 \[Y=Q\vee gR,\quad Q=ABN,\quad
  R=L\vee B(N\vee M\vee r)\vee C(M\vee q_{13}),\quad
  r=q_{12}\vee q_{13}\vee q_{23}.\]
@@ -8998,7 +9025,7 @@ or assert a unique witness or a first-true product.
 
 Order the product nodes topologically as \(g,h,f\), write \(g=UV\), and write
 the exact three-occurrence contribution as
-\begin{equation}
+\begin{equation}\label{proposition-prop-nonrawsevenzerocross-eq-nonrawsevenframe}
  Y=gL\vee hN\vee fM\vee q_{12}gh\vee q_{13}gf\vee q_{23}hf,
  \qquad q_{ij}\in\{0,1\}.
 \end{equation}
@@ -9040,7 +9067,7 @@ low has degree one. The selected frame is quadratic in the three
 independent insertion symbols. An individual squared symbol would
 repeat a variable from its nonzero old low in the quadratic part,
 contradicting squarefreeness. This gives
-[eq:nonrawsevenframe]. The contexts are old homogeneous linear
+(\ref{proposition-prop-nonrawsevenzerocross-eq-nonrawsevenframe}). The contexts are old homogeneous linear
 forms and are globally nonzero: follow the selected continuation from
 the original visible cut to its first retained multiplication; the
 complete nonzero opposite homogeneous factor appears in its direct
@@ -9060,6 +9087,7 @@ carrying insertion \(i\), let \(E\) be its full homogeneous base, and let
 \(L_i\) be that occurrence's full context. There is a nonzero old form \(B\)
 such that
 \begin{equation}
+\label{proposition-prop-nonrawsevenzerocross-eq-nonrawsevenanchor}
  EB\text{ is supported on }H\text{-edges},\qquad B\subseteq L_i.
 \end{equation}
 Indeed, \(W\) is not an input variable. It is a retained linear addition
@@ -9087,7 +9115,7 @@ Lemma~\ref{lemma-lem-independentproducts} to the two old quadratics, their
 actual contexts and the two low forms: the required mixed inclusions
 and old products are exactly the positive-cross identities.
 For \(Z=B(A\vee X)\) and \(q=0\), the terms are \(XL,ABN,XBN\).
-Choose \(k\in L\) from [eq:nonrawsevenanchor] for the actual
+Choose \(k\in L\) from (\ref{proposition-prop-nonrawsevenzerocross-eq-nonrawsevenanchor}) for the actual
 \(A\vee X\) operand. Apply Lemma~\ref{lemma-lem-independentproducts} to
 \(UV\) and \(BN\), with contexts \(L,A\) and low forms \(a_0,k\).
 Its inclusions are \(a_0\subseteq A\) and \(k\subseteq L\); its required
@@ -9600,7 +9628,7 @@ Order the product nodes topologically as \(g,h,f\). Suppose
 \[g=UV,\qquad h=(A\vee g)(B\vee g),\]
 and, up to interchanging the two final input sides, \(f\) has one of the
 following original operand types:
-\begin{equation}
+\begin{equation}\label{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddleforms}
 \begin{array}{c|l}
 1&f=CD,\\
 2&f=(C\vee g)D,\\
@@ -9615,7 +9643,7 @@ its compatible positive occurrence coefficients and all original
 low/context identities. The optional extra \(g\) coefficient remains
 recorded even when Boolean absorption removes it from a displayed
 value. Keep the complete actual contribution
-\begin{equation}
+\begin{equation}\label{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddleframe}
  Y=gL\vee hN\vee fM\vee q_{12}gh\vee q_{13}gf\vee q_{23}hf,
  \qquad q_{ij}\in\{0,1\},
 \end{equation}
@@ -9639,7 +9667,7 @@ product nodes does not impose an unproved order on unrelated cuts.
 Every original private product has minimum degree two, since its two
 inputs have minimum degree one. Its selected low therefore has degree
 one. The independent-symbol selected frame has the form
-[eq:doublemiddleframe]; an individual squared insertion symbol
+(\ref{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddleframe}); an individual squared insertion symbol
 would give a square from its nonzero old low in the quadratic part.
 All three full contexts \(L,N,M\) are old homogeneous linear forms and
 are globally nonzero. Indeed, follow a visible cut on a selected
@@ -9665,6 +9693,7 @@ Proposition~\ref{proposition-prop-oldfactors} allows a safe old quadratic at mos
 one missing witness. Booleanly \(h=AB\vee g\), so \(gh=g\). Safety of the
 positive output therefore forces
 \begin{equation}
+\label{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddleqzero}
  q_{12}=0.
 \end{equation}
 This uses no general unsafe-high assertion about the other nodes.
@@ -9677,7 +9706,7 @@ opposite homogeneous input. Then \(EB_0\) is supported on \(H\)-edges and
 \(B_0\) is contained in the full context \(L_i\) of that occurrence. The
 homogeneous selected low of occurrence \(i\) is contained in \(E\).
 This is the actual selected-path argument of
-[eq:nonrawsevenanchor]; it does not assert an anchor for an
+(\ref{proposition-prop-nonrawsevenzerocross-eq-nonrawsevenanchor}); it does not assert an anchor for an
 algebraically invented base.
 
 A nonzero actual direct context contains the entire opposite factor
@@ -9753,6 +9782,7 @@ has at most one target, a path arm. If \(gL\) and \(hN\) have different
 targets, their full contexts are the two different leaves, contradicting
 the two-product charge. Consequently
 \begin{equation}
+\label{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddledirect}
  D_0=gL\vee hN\quad\hbox{has at most one target, a path arm.}
 \end{equation}
 
@@ -9788,7 +9818,7 @@ factors occur in every term.
 \medskip\noindent\textbf{Mandatory factors and bare cubic crosses.}
 For the second final form let \(E=D\), and for the third let \(E=C\).
 This is a mandatory old factor of \(f\), so every contribution containing
-\(f\) contains \(E\). By [eq:doublemiddleqzero], every other
+\(f\) contains \(E\). By (\ref{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddleqzero}), every other
 contribution belongs to \(D_0\) and has only a path-arm target under the
 contrary inequality.
 
@@ -9810,14 +9840,14 @@ positive cross makes the bare cubic safe; no ordinary degree is
 changed or inferred from them.
 
 \medskip\noindent\textbf{First final form: \(f=CD\).}
-Using \(h=AB\vee g\) and [eq:doublemiddleqzero], the contribution
+Using \(h=AB\vee g\) and (\ref{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddleqzero}), the contribution
 is the direct union \(gL\vee hN\vee fM\) together with the present
 members of
 \[Q=gCD,\qquad R=ABCD.\]
 More precisely, \(q_{13}\) gives \(Q\) and \(q_{23}\) gives \(Q\vee R\).
 Both are safe old quartics when present. The original high \(f=CD\)
 has two target potentials, so the extension of
-[eq:doublemiddledirect] shows that the entire direct union has
+(\ref{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddledirect}) shows that the entire direct union has
 at most one target, a path arm.
 
 If neither present quartic has two targets, they contribute at most
@@ -9864,6 +9894,7 @@ factors. Shared-factor confinement rules out four targets.
 
 It remains to consider \(q_{13}=q_{23}=0\), when
 \begin{equation}
+\label{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddlethirdzero}
  Y=D_0\vee CDM\vee ABCM\vee gCM.
 \end{equation}
 If either quartic has two targets, full \(C,M\) are confined. Every term
@@ -9906,7 +9937,7 @@ This uses only the first old quadratic and its two target potentials.
 The contribution becomes
 \[Y=D_0\vee gM\vee CDM\vee ABCM.\]
 The safe cubic \(gM\) has an actual direct context. The extension of
-[eq:doublemiddledirect] shows that \(D_0\vee gM\) has at most
+(\ref{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddledirect}) shows that \(D_0\vee gM\) has at most
 one target, a path arm. The old cubic \(CDM\) has at most one and the
 old quartic \(Q=ABCM\) has at most two. If \(Q\) has at most one, the
 total is at most three. If it has two, full \(C,M\) are confined, and
@@ -9915,7 +9946,7 @@ is the at-most-one arm already established, so shared-factor
 confinement again rules out all four targets. Both original values
 of \(\varepsilon\) have been covered.
 
-The four cases exhaust exactly [eq:doublemiddleforms]. Every
+The four cases exhaust exactly (\ref{proposition-prop-doubleaffectedmiddlerow-eq-doublemiddleforms}). Every
 initial actual pair coefficient was retained until it was individually
 forced to zero or its term was shown target-free. No original node
 was merged, no gate was created by expansion, no minimum degree was
@@ -10097,6 +10128,7 @@ All six full old forms are nonzero; repetitions are allowed. The exact
 output contribution is
 \begin{equation}
  Y=gL\vee hN\vee fM\vee qgh\vee rgf\vee shf.
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentframe}
 \end{equation}
 Here \(q=q_{12}\), \(r=q_{13}\) and \(s=q_{23}\) record the actual absence or
 positivity of the original cross coefficients. None is initially assumed
@@ -10113,6 +10145,7 @@ contains \(b_0\). Positive \(q\) gives
 \begin{equation}
  a_0\subseteq N,\qquad b_0\subseteq L,\qquad
  a_0b_0\text{ is supported on }H.
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentmixed}
 \end{equation}
 Positive \(r\) gives \(a_0\subseteq M\), \(c_0\subseteq L\), and \(a_0c_0\)
 old. Positive \(s\) gives \(b_0\subseteq M\), \(c_0\subseteq N\), and
@@ -10128,6 +10161,7 @@ Proposition~\ref{proposition-prop-nonrawsevenzerocross} gives, in this exact set
 \begin{equation}
  |\mathcal P(g)|\ge2,\qquad |\mathcal P(h)|\ge2,\qquad
  |\mathcal P(f)|\ge2.
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentpotential}
 \end{equation}
 This makes no exclusive, injective or first-true allocation. A safe old
 quadratic has at most one missing witness, so neither \(g\) nor \(h\) is
@@ -10191,6 +10225,7 @@ By B2, each of \(gL,hN\) has at most one target, a path arm. Different
 targets would yield the two opposite leaf contexts. Consequently
 \begin{equation}
  D_0=gL\vee hN\quad\text{has at most one target, which is a path arm.}
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentdirect}
 \end{equation}
 
 For any actual recipient operand with old base \(E\) carrying insertion
@@ -10218,13 +10253,14 @@ below identifies its actual low, recipient or mixed-coefficient source.
 Define the actual positive subfamily
 \begin{equation}
  Y_0=D_0\vee f(M\vee rg\vee sh).
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentlastfamily}
 \end{equation}
 We show that \(Y_0\) cannot witness all four targets under the contrary
 cover inequality, irrespective of the actual value of \(q\). This does
 not delete \(q\)'s original gate or coefficient:
-[eq:allvisibleindependentlastfamily] is a safe positive subfamily
+(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentlastfamily}) is a safe positive subfamily
 of the original \(Y\), using all original data and the potential necessity
-[eq:allvisibleindependentpotential] from that original circuit.
+(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentpotential}) from that original circuit.
 
 If a safe expression \(Z\) has a conjunctive normal form with at most seven
 positive linear clauses, then \(D_0\vee Z\) cannot witness all four.
@@ -10256,7 +10292,7 @@ realization of \(Y_0\), both crosses must be target-free. The remaining
 \(fM\) has at most six clauses, again impossible with \(D_0\).
 
 In \(GG\), \(g\Rightarrow f\); positive \(r\) would make \(g\) itself safe,
-contrary to [eq:allvisibleindependentpotential]. Hence \(r=0\),
+contrary to (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentpotential}). Hence \(r=0\),
 and \(4+2\le6\) clauses exclude the cell for either \(s\).
 
 The \(GH\) cell has \(4+2\le6\) clauses unless \(r=s=1\); B5 below proves
@@ -10277,6 +10313,7 @@ For \(f=(C\vee g)(D\vee h)\), the exact Boolean expansions
  A_g&=gL\vee gD,\qquad A_h=hN\vee hC,\qquad
  Q=CDM,\qquad R=gh.
 \end{aligned}
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentgh}
 \end{equation}
 The term \(R\) is safe because the two actual positive last-high crosses
 supply it, even if \(q=0\). Every displayed term is safe.
@@ -10324,6 +10361,7 @@ Absorption gives
  A_g&=gL\vee gM,\qquad A_h=hN\vee hC,\qquad
  Q=CDM,\qquad R=gh.
 \end{aligned}
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentgj}
 \end{equation}
 All terms are safe, and the \(h/f\) cross supplies \(R\). The two actual
 \(g\)-recipient bases \(C,D\) contain \(a_0\), and \(a_0L\) is old.
@@ -10370,17 +10408,18 @@ supplied by \(Y_0\). In particular, \(R\) is globally safe and nonempty on
 at least one target. As a safe old quartic it has at most two.
 
 Because \(q\) is positive, the actual low and context identities
-[eq:allvisibleindependentmixed] and
+(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentmixed}) and
 Lemma~\ref{lemma-lem-independentproducts} give
 \begin{equation}
  |\mathcal W(gL\vee hN\vee R)|\le2.
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentbase}
 \end{equation}
 We first exclude two targets of \(R\), then analyze its only possible
 single target. At no point is \(q\) deleted from the original circuit.
 
 \medskip\noindent\textbf{B8. Two targets of \(R\) are impossible.}
 Suppose \(R\) has two targets.
-Equation~[eq:allvisibleindependentbase] confines both direct cubics
+Equation~(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentbase}) confines both direct cubics
 to that pair. Full \(U,V,A,B\) are the four distinct transversals of its
 matching quartet \(W\).
 
@@ -10443,7 +10482,7 @@ Therefore \(R\) cannot have two target witnesses.
 We use an original-cross observation for the single-target case.
 Suppose \(R=gh\) witnesses a target \(uv\), \(g\) contains \(u^2\), and
 \(h\) contains \(v^2\). Choose \(k\) in nonzero \(a_0\) and \(\ell\) in
-nonzero \(b_0\). By [eq:allvisibleindependentmixed],
+nonzero \(b_0\). By (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentmixed}),
 \(k\in N\), \(\ell\in L\), and \(k\ell\) is an \(H\)-edge. Safety of
 \(gL\) gives \(u\ell\in E(G)\) and \(\ell\ne u\); safety of \(hN\)
 gives \(vk\in E(G)\) and \(k\ne v\). Also \(k\ne\ell\).
@@ -10466,15 +10505,16 @@ We now know that \(R\) has exactly one target \(e\). The Boolean identity
 \(R=gh\) gives
 \begin{equation}
  \mathcal P(g)\cap\mathcal P(h)=\{e\}.
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentintersection}
 \end{equation}
 Each potential set has at least two members. Choose an extra target
-for each high; by [eq:allvisibleindependentintersection], those
+for each high; by (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentintersection}), those
 extras must be different.
 
 First let \(e\) be a path arm, say \(xy\). If one high, say \(g\), also
 has \(xz\), both its old factors contain \(x\) by the old-neighborhood
 two-arm observation, so \(x^2\) occurs in \(g\). The other high \(h\)
-cannot have \(xz\) by [eq:allvisibleindependentintersection];
+cannot have \(xz\) by (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentintersection});
 therefore it has an isolated target, say \(ab\). Each factor of \(h\)
 meets \(ab\). Neither factor can contain \(x\): choosing \(x\) from that
 factor, an isolated endpoint from the other, and \(x^2\) from \(g\) would
@@ -10498,7 +10538,7 @@ contrary to B4. This excludes a path-arm single target.
 
 Now let \(e\) be an isolated edge, relabeled \(ab\). If one high has
 \(cd\) as an additional potential, the other cannot have \(cd\) by
-[eq:allvisibleindependentintersection] and must have a path arm.
+(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentintersection}) and must have a path arm.
 If an endpoint \(t\) of \(ab\) occurred in a factor of each high,
 selecting \(t\) twice and a variable from each other's extra edge would
 give an independent set: \(cd\) and the path arm are disjoint and have
@@ -10509,10 +10549,11 @@ isolated direct target, which is impossible.
 
 Thus neither high has \(cd\). Their extra potentials must be the two
 different path arms; neither can have both by
-[eq:allvisibleindependentintersection]. After exchanging \(y,z\),
+(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentintersection}). After exchanging \(y,z\),
 the exact remaining potential sets are
 \begin{equation}
  \mathcal P(g)=\{ab,xy\},\qquad \mathcal P(h)=\{ab,xz\}.
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentexception}
 \end{equation}
 Neither high has \(cd\) as a target potential, and neither contains
 \(x^2\), since that would make it true on both arms. The amplified
@@ -10526,7 +10567,7 @@ assignments. We have not confined the full supports of \(U,V,A,B\) in
 the one-target case.
 
 \medskip\noindent\textbf{B11. Full direct contexts avoid the other isolated endpoints.}
-Under [eq:allvisibleindependentexception], \(L\) contains neither
+Under (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentexception}), \(L\) contains neither
 \(c\) nor \(d\). Suppose, for example, that \(c\in L\). Restrict \(g\) to
 the four variables \(W=\{a,b,x,y\}\). Each of its two restricted old
 factors is nonzero, since \(g\) is true on both \(ab\) and \(xy\). The
@@ -10543,15 +10584,15 @@ old-neighborhood property, or makes it singleton, and the resulting
 polynomial is safe on the full graph \(G\) because all its variables
 lie in \(W\). No new circuit or retained frame is created.
 
-Positive \(q\) and [eq:allvisibleindependentmixed] now imply that
+Positive \(q\) and (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentmixed}) now imply that
 both \(a_0,b_0\) avoid \(c,d\). Consequently, an actual final input base
 receiving either earlier insertion cannot be a full singleton \(\{c\}\)
 or \(\{d\}\): it contains the corresponding nonzero original low.
 
 \medskip\noindent\textbf{B12. The final missing edge forces an impossible old cubic.}
 On \(cd\), both \(g,h\) are false by
-[eq:allvisibleindependentexception]. Thus the complete
-contribution [eq:allvisibleindependentframe] reduces there to
+(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentexception}). Thus the complete
+contribution (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentframe}) reduces there to
 \(CDM\): all direct terms and all crosses with \(g\) or \(h\) vanish, and
 each affected final operand reduces to its old base. Hence the safe
 old cubic \(CDM\) witnesses \(cd\).
@@ -10567,7 +10608,7 @@ so all alternatives are already excluded. In \(OG\) or \(OJ\), the only
 unaffected base is \(D\), a mandatory factor of the entire original
 high \(f\). If full \(D=\{c\}\) or \(\{d\}\), \(f\) can be true only on
 the single target \(cd\), contrary to its two distinct target potentials
-in [eq:allvisibleindependentpotential]. Thus the final two forms
+in (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisibleindependentpotential}). Thus the final two forms
 are excluded as well.
 
 This uses actual full supports, actual original low inclusions, the
@@ -10610,6 +10651,7 @@ positive contribution is actual; zero and positive coefficients are not
 reclassified by support absorption.
 The original contribution is
 \begin{equation}
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisiblesingleframe}
  Y=gL\vee hN\vee fM\vee qgh\vee rgf\vee shf,
 \end{equation}
 where \(q=q_{12},r=q_{13},s=q_{23}\) record original absence or positivity.
@@ -10644,7 +10686,7 @@ by its two potentials and the old-quadratic bound.
 For any support expression \(W\), write \(\mathcal P(W)\) for the set of
 target edge assignments on which it is true. If \(W\) is safe these are
 its missing witnesses. Every positive summand of
-[eq:allvisiblesingleframe] is safe.
+(\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisiblesingleframe}) is safe.
 
 \medskip\noindent\textbf{C2. Full-support and actual-cover preliminaries.}
 A nonzero old form cannot contain both \(y,z\): its \(H\)-neighborhood
@@ -10765,6 +10807,7 @@ product charge gives \(K+2\); no other singleton meets two target edges.
 Apply the obstruction to \(E=A,F=B,J_0=N\), using C3 and the actual
 \(A/L\) anchor. We obtain
 \begin{equation}
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisiblesinglemiddlebound}
  |\mathcal P(hN)|\le1.
 \end{equation}
 All auxiliary expressions here are support expressions, not newly
@@ -10782,7 +10825,7 @@ Restricting \(g\) to \(W=T\setminus\{a,b\}\), where \(b\) has no neighbors,
 shows that \(g\) has at most one potential outside \(ab\). Since \(A=\{a\}\),
 \(h\) outside \(ab\) is just \(gB\). The union of potentials of \(g,h\) has at
 most two target edges. Both highs are false on each of the other two,
-so [eq:allvisiblesingleframe] forces the same safe old cubic
+so (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisiblesingleframe}) forces the same safe old cubic
 \(CDM\) to witness both, impossible. Thus \(Q\) has no \(ab\) target and
 \(R\) alone witnesses it.
 
@@ -10828,7 +10871,7 @@ edge, their combined potentials omit \(cd\). Then \(A\), and hence
 \(\alpha\), avoid \(c,d\). The actual \(N\) contains \(b\), and \(\beta N\) old
 makes \(\beta[T]\) empty. The final-edge test excludes \(cd\).
 These exhaust \(W\). Consequently \(hN\) has no isolated target; together
-with [eq:allvisiblesinglemiddlebound], it has at most one target,
+with (\ref{proposition-prop-allvisiblethreeproductcover-eq-allvisiblesinglemiddlebound}), it has at most one target,
 always a path arm.
 
 \medskip\noindent\textbf{C6. At most one arm from the two direct terms.}
@@ -10844,6 +10887,7 @@ forcing \(\beta[T]\) empty from \(\beta N\) old. The final-edge test would
 exclude \(cd\). Hence \(hN\) is target-free whenever \(gL\) has a target.
 We have proved
 \begin{equation}
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisiblesingledirect}
  D_0=gL\vee hN\quad\text{has at most one target, a path arm.}
 \end{equation}
 
@@ -10889,6 +10933,7 @@ Also \(\beta\subseteq L\), and safety of \(gL\) with \(y^2\) makes \(L\),
 and hence \(\beta\), avoid every isolated endpoint. The final-edge test
 contradicts the four witnesses. Therefore
 \begin{equation}
+\label{proposition-prop-allvisiblethreeproductcover-eq-allvisiblesinglefirstcrosszero}
  q=0.
 \end{equation}
 This is a derived restriction on the actual coefficient, not deletion
@@ -11118,7 +11163,7 @@ Let the first two original products be independent old quadratics
 \(g=UV\) and \(h=AB\). Up to interchanging the final input sides and exchanging
 the two independent highs together with their exact original data,
 suppose the third product has one of the following original operand forms:
-\begin{equation}
+\begin{equation}\label{proposition-prop-independentmiddlerow-eq-independentmiddleforms}
 \begin{array}{c|l}
 \mathrm{OG}&f=(C\vee g)D,\\
 \mathrm{OJ}&f=D(C\vee g\vee h),\\
@@ -11136,7 +11181,7 @@ degree, gate deletion or node identification is inferred from Boolean
 idempotence or absorption. An old base need not be an available standalone
 wire.
 Keep the complete exact three-occurrence contribution
-\begin{equation}
+\begin{equation}\label{proposition-prop-independentmiddlerow-eq-independentmiddleframe}
 Y=gL\vee hN\vee fM\vee qgh\vee rgf\vee shf,
 \qquad q,r,s\in\{0,1\},
 \end{equation}
@@ -11182,6 +11227,7 @@ in \(J\). A private high need not be safe; let \(\mathcal P(g)\),
 which each high is true. Suppose for contradiction that \(\operatorname{vc}(G)>K+2\).
 Proposition~\ref{proposition-prop-nonrawsevenzerocross} gives
 \begin{equation}
+\label{proposition-prop-independentmiddlerow-eq-independentmiddlepotentials}
  |\mathcal P(g)|\ge2,\qquad |\mathcal P(h)|\ge2,
  \qquad |\mathcal P(f)|\ge2.
 \end{equation}
@@ -11244,6 +11290,7 @@ amplified singleton rule, each of \(gL,hN\) has at most one target, a path
 arm; different targets would give the two opposite leaf contexts.
 Consequently
 \begin{equation}
+\label{proposition-prop-independentmiddlerow-eq-independentmiddledirect}
  D_0=gL\vee hN\quad\text{has at most one target, a path arm.}
 \end{equation}
 
@@ -11272,13 +11319,14 @@ source.
 \medskip\noindent\textbf{4. The safe last-high subfamily.}
 Define the actual positive subfamily
 \begin{equation}
+\label{proposition-prop-independentmiddlerow-eq-independentmiddlesubfamily}
  Y_0=D_0\vee f(M\vee rg\vee sh).
 \end{equation}
 We first show that \(Y_0\) cannot witness all four targets under the
 contrary inequality, irrespective of \(q\). This does not delete \(q\)'s
 original gate or coefficient. It is a safe positive subfamily of \(Y\),
 using all the original data and the potential necessity
-[eq:independentmiddlepotentials] from that original circuit.
+(\ref{proposition-prop-independentmiddlerow-eq-independentmiddlepotentials}) from that original circuit.
 
 If a safe expression \(Z\) has a positive linear CNF with at most seven
 clauses, then \(D_0\vee Z\) cannot witness all four. If \(D_0\) has no
@@ -11407,13 +11455,14 @@ and has at least one, but at most two, targets.
 The actual positive-\(q\) identities and
 Lemma~\ref{lemma-lem-independentproducts} give
 \begin{equation}
+\label{proposition-prop-independentmiddlerow-eq-independentmiddlecrossbound}
  |\mathcal W(gL\vee hN\vee R)|\le2.
 \end{equation}
 We exclude two targets of \(R\) and then its only possible single target.
 At no point is \(q\) deleted from the original circuit.
 
 \medskip\noindent\textbf{8. Two targets of \(R\).}
-Suppose \(R\) has two targets. Bound~[eq:independentmiddlecrossbound]
+Suppose \(R\) has two targets. Bound~(\ref{proposition-prop-independentmiddlerow-eq-independentmiddlecrossbound})
 confines both direct cubics to that pair, and the full \(U,V,A,B\) are
 the four distinct transversals of its matching quartet.
 If the pair is \(ab,cd\), both \(g,h\) are false on both path arms. Each
@@ -11496,11 +11545,12 @@ hence into \(Y_0\).
 We now know that \(R\) has exactly one target \(e\). Its global safety and
 \(R=gh\) imply
 \begin{equation}
+\label{proposition-prop-independentmiddlerow-eq-independentmiddleintersection}
  \mathcal P(g)\cap\mathcal P(h)=\{e\}.
 \end{equation}
 Each potential set has at least two members. Choose one extra target
 for each high; they are different by
-[eq:independentmiddleintersection].
+(\ref{proposition-prop-independentmiddlerow-eq-independentmiddleintersection}).
 First suppose \(e\) is a path arm, say \(xy\).
 If one high, say \(g\), also has \(xz\), both its old factors contain \(x\)
 by the old-neighborhood two-arm observation, so \(g\) contains \(x^2\).
@@ -11537,9 +11587,10 @@ give an isolated direct target, impossible.
 
 Consequently neither high has \(cd\). Their extra potentials must be
 the two different path arms; neither high can have both, by
-[eq:independentmiddleintersection]. After exchanging \(y,z\), the
+(\ref{proposition-prop-independentmiddlerow-eq-independentmiddleintersection}). After exchanging \(y,z\), the
 exact remaining potential sets are
 \begin{equation}
+\label{proposition-prop-independentmiddlerow-eq-independentmiddleremainingpotentials}
  \mathcal P(g)=\{ab,xy\},\qquad
  \mathcal P(h)=\{ab,xz\}.
 \end{equation}
@@ -11552,7 +11603,7 @@ specified target assignments. They do not confine the full supports of
 \(U,V,A,B\) in this single-target case.
 
 \medskip\noindent\textbf{11. Full contexts avoid the other isolated endpoints.}
-Under [eq:independentmiddleremainingpotentials], \(L\) contains
+Under (\ref{proposition-prop-independentmiddlerow-eq-independentmiddleremainingpotentials}), \(L\) contains
 neither \(c\) nor \(d\). Suppose, for example, that \(c\in L\).
 Restrict \(g\) to \(W_0=\{a,b,x,y\}\). Its two restricted old factors are
 nonzero, since it is true on both \(ab\) and \(xy\).
@@ -11575,7 +11626,7 @@ it contains the corresponding nonzero original low.
 
 \medskip\noindent\textbf{12. The final missing edge.}
 On \(cd\) both \(g,h\) are false. Thus the complete contribution
-[eq:independentmiddleframe] reduces to \(CDM\): the direct terms
+(\ref{proposition-prop-independentmiddlerow-eq-independentmiddleframe}) reduces to \(CDM\): the direct terms
 and every cross with \(g\) or \(h\) vanish, and every affected final operand
 reduces to its old base. The safe old cubic \(CDM\) witnesses \(cd\).
 Part 2 makes at least one of the full \(C,D,M\) a singleton \(\{c\}\) or
@@ -11585,7 +11636,7 @@ nonzero low inclusion. Both bases are affected in GG, GH and GJ,
 exhausting their alternatives. In OG and OJ, the only unaffected base
 is \(D\), a mandatory factor of the entire original \(f\). If it is a full
 singleton \(\{c\}\) or \(\{d\}\), \(f\) can be true on only the one target
-\(cd\), contrary to [eq:independentmiddlepotentials]. Thus these
+\(cd\), contrary to (\ref{proposition-prop-independentmiddlerow-eq-independentmiddlepotentials}). Thus these
 last two forms are also impossible.
 This argument uses full original supports, the global four-edge list
 and original-context charges. It requires neither an optimal \(H\)-cover
@@ -12675,6 +12726,7 @@ degree test used below, including the inactive-zero relaxation.
 Keep the three insertion occurrences distinct, even when their high
 values agree. The raw-cut output is
 \begin{equation}
+\label{theorem-thm-all-visible-matching-eq-all-visible-output}
  F_H\vee\mathop{\vee}_{j=1}^3 h_j\bigl(q_j\vee L_j\bigr)
        \vee\mathop{\vee}_{1\le i<j\le3}p_{ij}h_ih_j.
 \end{equation}
@@ -12689,6 +12741,7 @@ the old squarefree quadratic output. The \(L_j\) are full raw contexts.
 If one meets \(T\), Lemma~\ref{lemma-lem-full-context-replacement} identifies
 \(a_j\) with a singleton centre \(c_j\) and gives
 \begin{equation}
+\label{theorem-thm-all-visible-matching-eq-all-visible-full-context}
                   \mathop{\mathrm{supp}}(L_j)\cap T=N_H(c_j)\cap T.
 \end{equation}
 
@@ -12716,6 +12769,7 @@ If the centre-side context misses \(A\cap T\), it contains an unselected
 outside isolate. The corresponding high must then be safe, by the same
 false-positive argument. Hence every pair satisfies the necessary condition
 \begin{equation}
+\label{theorem-thm-all-visible-matching-eq-all-visible-pair-safety}
  p_{ij}\ \Longrightarrow\ n_i\vee n_j\vee\neg u_i\vee\neg u_j.
 \end{equation}
 This condition preserves full contexts when their restrictions vanish;
@@ -12769,16 +12823,16 @@ The three port kinds, three pair coefficients, old edges, source selectors
 and all support choices remain variables. Neighbourhood selectors impose
 the old-form condition, with a separate empty-or-singleton alternative.
 Impose all four-cycle prohibitions, the low/context and pair incidences
-following [eq:all-visible-output], and exact equality
-[eq:all-visible-full-context] on active outside vertices whenever
+following (\ref{theorem-thm-all-visible-matching-eq-all-visible-output}), and exact equality
+(\ref{theorem-thm-all-visible-matching-eq-all-visible-full-context}) on active outside vertices whenever
 \(n_j=1\). A quadratic port selects a product with a whole earlier-product
 operand. For an unsafe port with \(n_j=1\), impose that its centre is \(h\)
 in the first two placements, and prohibit it in the two-centre placement.
-Finally impose [eq:all-visible-pair-safety] for each pair.
+Finally impose (\ref{theorem-thm-all-visible-matching-eq-all-visible-pair-safety}) for each pair.
 
 For each of the \(2^{|A|}\) active assignments, compute every product and
 high by two-way Boolean equivalences, and require
-[eq:all-visible-output] to equal the graph function of the variable
+(\ref{theorem-thm-all-visible-matching-eq-all-visible-output}) to equal the graph function of the variable
 old graph together with the four missing edges. The unsafe variables are
 exact disjunctions of the high values over all matching-independent
 assignments supported on \(S\). Thus the finite system tests all inputs,
@@ -12793,7 +12847,7 @@ The single true unit variable supplies constants. Source and witness
 selections use an at-least-one clause and all pairwise at-most-one clauses.
 These rules give a deterministic finite construction of the three systems.
 
-\begin{lemma}
+\begin{lemma}\label{theorem-thm-all-visible-matching-lem-all-visible-finite}
 The three systems just defined are unsatisfiable.
 \end{lemma}
 
@@ -12827,7 +12881,7 @@ edges and supports from the actual circuit. The full-context identities,
 unsafe-centre restriction and pair-safety condition were proved above,
 and the truth equations hold because the circuit represents \(G\).
 This gives a satisfying assignment to one of the three finite systems,
-contradicting Lemma~\ref{lemma-lem-all-visible-finite}.~\ensuremath{\square}
+contradicting Lemma~\ref{theorem-thm-all-visible-matching-lem-all-visible-finite}.~\ensuremath{\square}
 
 The theorem does not settle a two-visible hidden quadratic join, unequal
 higher hidden input minima, or other numerical residuals.
@@ -13239,6 +13293,7 @@ after its original position.
 
 Write the two actual source values as \(g_0,g_1\). The raw-cut identity is
 \begin{equation}
+\label{proposition-prop-matching-attachment-two-quadratic-eq-quadratic-attachment-output}
  F_H\ \vee\ g_0(q_0\vee L_0)\ \vee\ g_1(q_1\vee L_1)
        \ \vee\ p g_0g_1.
 \end{equation}
@@ -13260,6 +13315,7 @@ For a pair include the chosen low support in the opposite context.
 If \(L_j\) meets \(A\cap T\), full-context replacement makes \(B_j\) a
 singleton centre \(c_j\) and gives
 \begin{equation}
+\label{proposition-prop-matching-attachment-two-quadratic-eq-quadratic-attachment-neighbourhood}
  \operatorname{supp}L_j\cap A\cap T=N_H(c_j)\cap A\cap T.
 \end{equation}
 Include this centre as a representative. Each raw operand is represented
@@ -13285,7 +13341,7 @@ simultaneously, including their possible coincidences.
 
 Evaluate all four private operations at every Boolean input on \(A\).
 Whole values are shared, and affected raw operands use the selected
-actual source values. Require~[eq:quadratic-attachment-output]
+actual source values. Require~(\ref{proposition-prop-matching-attachment-two-quadratic-eq-quadratic-attachment-output})
 to equal \(f_{G[A]}\) at every input.
 
 Let \(I\subseteq A\) be independent in \(G[A]\). If a represented context
@@ -13357,7 +13413,7 @@ within each system order vertices, positions, ports, operands and
 Boolean input masks increasingly. This gives a deterministic finite
 construction with six graphs and two operation words.
 
-\begin{lemma}
+\begin{lemma}\label{proposition-prop-matching-attachment-two-quadratic-lem-quadratic-attachment-finite}
 All twelve systems just defined are unsatisfiable.
 \end{lemma}
 
@@ -13417,7 +13473,7 @@ The raw-cut identity supplies the exact output, and the old-factor,
 full-context, independent-input and cover arguments prove every
 remaining constraint. Thus the circuit induces a satisfying assignment
 to the system for its active graph and operation word. This contradicts
-Lemma~\ref{lemma-lem-quadratic-attachment-finite}.
+Lemma~\ref{proposition-prop-matching-attachment-two-quadratic-lem-quadratic-attachment-finite}.
 \end{proof}
 
 \begin{theorem}[Two deleted products and three additions force a K-plus-one cover]
@@ -13445,7 +13501,7 @@ statements in [EarlierGraph]. All contexts are the full raw contexts
 of the selected quadratic frame. In particular, no optimality assumption
 on that frame is implicit in a cover replacement.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-thm-two-products-three-additions-cover-thm-two-products-three-additions-cover}
 Suppose exactly four edges of $G$ are missing from $H$, and canonical
 minimum-degree extraction followed by pruning deletes at most two
 product gates and at most three addition gates. Then
@@ -13459,7 +13515,7 @@ coefficients and repeated operands are unrestricted.
 The proof will follow after treating each possible number of visible
 cuts. All intermediate values retain their original degree labels.
 
-\begin{lemma}[Singleton contexts and their retained products]
+\begin{lemma}[Singleton contexts and their retained products]\label{theorem-thm-two-products-three-additions-cover-lem-singleton-context-products}
 Suppose two safe old cubics $UVL,UVM$ witness distinct missing edges.
 They have the form $xy,xz$, and the full supports of $L,M$ are
 $\{y\},\{z\}$, respectively. A linear insertion with singleton full
@@ -13492,7 +13548,7 @@ retained product. More generally, replacing the centres of the \(r\ge1\)
 products reached by one port by its full context \(T\) preserves the
 \(H\)-cover and changes its size by at most \(|T|-r\).~\ensuremath{\square}
 
-\begin{proposition}[All additions visible]
+\begin{proposition}[All additions visible]\label{theorem-thm-two-products-three-additions-cover-prop-allvisibletwocover}
 Suppose $H\ne\emptyset$, exactly four edges of $G$ are missing from
 $H$, and at most two products and three additions are deleted. If all
 deleted additions are visible, then $\tau(G)\le K+1$.
@@ -13552,7 +13608,7 @@ cubic at most one. The only remaining pattern is
 \[gL_1\vee gL_2\vee gCM,\qquad\beta=0.\]
 Four distinct witnesses force the first two to be \(xy_1,xy_2\) and
 the quartic to witness an induced two-matching \(F\) disjoint from them
-as an edge set. Lemma~\ref{lemma-lem-singleton-context-products} gives
+as an edge set. Lemma~\ref{theorem-thm-two-products-three-additions-cover-lem-singleton-context-products} gives
 \(L_i=\{y_i\}\). Equality in the four-factor bound makes \(U,V,C,M\)
 the four full two-point transversals of \(F\). Since \(U,V\) meet at \(x\),
 the new edges \(xy_i\) force \(y_i\) outside the endpoints of \(F\); inside
@@ -13613,7 +13669,7 @@ These cases exhaust the surviving original operands. Zero values and
 visible quadratic aliases remove terms or replace them by a whole
 earlier product; they add no case and no gate. This proves the bound.~\ensuremath{\square}
 
-\begin{proposition}[One hidden unequal-degree sum]
+\begin{proposition}[One hidden unequal-degree sum]\label{theorem-thm-two-products-three-additions-cover-cor-hiddenunequalany}
 Suppose exactly two products and three additions are deleted, exactly
 two additions are visible, and the hidden addition has unequal original
 input minimum degrees. If $H\ne\emptyset$ and four edges are
@@ -13662,7 +13718,7 @@ The first new edge forces \(U,V\) to be adjacent transversals meeting
 at \(x\), and \(L=\{y\}\) with \(y\) outside \(F\). Indeed, two disjoint
 transversals cannot be simultaneously hit by a pair meeting \(F\) in
 only one vertex; and once \(U,V\) both contain \(x\), the proof of
-Lemma~\ref{lemma-lem-singleton-context-products} makes \(L\) a singleton.
+Lemma~\ref{theorem-thm-two-products-three-additions-cover-lem-singleton-context-products} makes \(L\) a singleton.
 The complementary pair \(D,M\) meets at the matching mate \(z\) of \(x\).
 The other new edge is \(zw\), with \(A=\{w\}\) outside \(F\).
 Thus \(M\) covers \(F\) and \(zw\). Choose \(y\) on the \(g\) port set and
@@ -13679,7 +13735,7 @@ the two cubics to have distinct witnesses. Both \(M_j\) are singletons,
 and their compatible centre choices cover every term at cost at most
 \(K\). This exhausts all original unequal-degree possibilities.~\ensuremath{\square}
 
-\begin{proposition}[Reduction of a hidden equal-degree sum]
+\begin{proposition}[Reduction of a hidden equal-degree sum]\label{theorem-thm-two-products-three-additions-cover-prop-hiddenequalpure}
 Under the same four-missing-edge and two-visible inventory, a hidden
 addition with equal original input minima must have original minimum
 one. After full-current erasure its full surviving value is a pure
@@ -13737,7 +13793,7 @@ three missing witnesses. Thus no private contribution survives in \(Q\),
 as asserted. All arguments concern the full current values, not only
 their lowest-degree parts.~\ensuremath{\square}
 
-\begin{proposition}[A pure private linear sum]
+\begin{proposition}[A pure private linear sum]\label{theorem-thm-two-products-three-additions-cover-prop-independentlinearglobal}\label{theorem-thm-two-products-three-additions-cover-prop-dependentlinearglobal}
 A useful private computation consisting of two products, two visible
 cuts inserting their values, and one hidden pure sum $S=A+B$ of old
 linear forms has at most three missing edges. Original ancestry,
@@ -13841,7 +13897,7 @@ The one-visible-cut cover bound permits an arbitrary retained
 quadratic frame [EarlierGraph]. Gate counts and minimum degrees
 in its hypotheses refer to the original circuit.
 
-\begin{proposition}
+\begin{proposition}\label{theorem-thm-two-products-three-additions-cover-prop-onevisibletwocover}
 Let $G$ be finite, simple and four-cycle-free, and let a positive
 variable-input circuit compute $P\in\mathcal S(G)$ with nonempty
 quadratic support $H$. Suppose exactly four edges are missing from
@@ -13886,6 +13942,7 @@ retained product outside \(R\). These at most \(K-|R|\) vertices,
 together with \(\operatorname{supp}(L)\), cover \(H\) and every missing
 edge. Indeed, the latter edges must activate \(L\). Therefore
 \begin{equation}
+\label{theorem-thm-two-products-three-additions-cover-eq-onevisible-two-context-cover}
  \tau(G)\le K-|R|+|\operatorname{supp}(L)|.
 \end{equation}
 If \(|\operatorname{supp}(L)|\le2\), this proves the proposition.
@@ -13957,6 +14014,7 @@ quartics sharing \(L\) and two other old factors force
 
 Consider a safe expression
 \begin{equation}
+\label{theorem-thm-two-products-three-additions-cover-eq-onevisible-two-grid}
                          T(A\vee B)(C\vee D)L,
 \end{equation}
 where \(A,B,C,D\) are old and \(T\) is old or \(1\).
@@ -13987,12 +14045,13 @@ The four-cycle alternative is forbidden. A triangle of missing
 edges is also impossible: the fixed old support meeting all
 three contains two triangle vertices, a forbidden pair with
 the third vertex as common neighbour. Thus all four missing
-witnesses in~[eq:onevisible-two-grid] share a vertex.
+witnesses in~(\ref{theorem-thm-two-products-three-additions-cover-eq-onevisible-two-grid}) share a vertex.
 
 \textit{A mixed grid.}
 
 A safe expression
 \begin{equation}
+\label{theorem-thm-two-products-three-additions-cover-eq-onevisible-two-mixed}
                          (AB\vee C)(D\vee E)L
 \end{equation}
 cannot supply four distinct missing witnesses. Its terms are
@@ -14107,25 +14166,25 @@ factor bound. The mixed form is excluded above. The grid form,
 if it supplies all four missing edges, makes them a star.
 Choose one centre for each retained quadratic product and add
 that star's centre. These at most \(K+1\) vertices cover \(G\).
-Together with~[eq:onevisible-two-context-cover], this
+Together with~(\ref{theorem-thm-two-products-three-additions-cover-eq-onevisible-two-context-cover}), this
 completes every case.~\ensuremath{\square}
 
-\emph{Proof of Theorem~\ref{theorem-thm-two-products-three-additions-cover}.} Lemma~\ref{lemma-lem-fivelost-2} requires at least five deleted gates when
+\emph{Proof of Theorem~\ref{theorem-thm-two-products-three-additions-cover-thm-two-products-three-additions-cover}.} Lemma~\ref{lemma-lem-fivelost-2} requires at least five deleted gates when
 four edges are missing. The two budgets therefore force exactly two
 products and three additions. With no visible cut, full-current
 quadratic-carrier erasure leaves only the quadratic output, which
 cannot witness a missing edge.
 
 If all three additions are visible,
-Proposition~\ref{proposition-prop-allvisibletwocover-2} gives the required cover.
+Proposition~\ref{theorem-thm-two-products-three-additions-cover-prop-allvisibletwocover} gives the required cover.
 If exactly two are visible, there is one hidden addition. Unequal
 original input minima give the cover by
-Proposition~\ref{proposition-cor-hiddenunequalany}. Equal original minima
-reduce, by Proposition~\ref{proposition-prop-hiddenequalpure-2}, to the pure
-old linear sum in Proposition~\ref{proposition-prop-independentlinearglobal-2},
+Proposition~\ref{theorem-thm-two-products-three-additions-cover-cor-hiddenunequalany}. Equal original minima
+reduce, by Proposition~\ref{theorem-thm-two-products-three-additions-cover-prop-hiddenequalpure}, to the pure
+old linear sum in Proposition~\ref{theorem-thm-two-products-three-additions-cover-prop-independentlinearglobal},
 which covers both product ancestries; those cases cannot have four
 missing edges. Finally, with one visible addition,
-Proposition~\ref{proposition-prop-onevisibletwocover-2} gives \(\tau(G)\le K+1\).
+Proposition~\ref{theorem-thm-two-products-three-additions-cover-prop-onevisibletwocover} gives \(\tau(G)\le K+1\).
 These cases exhaust the three original additions.
 \end{proof}
 
@@ -14423,7 +14482,7 @@ By Lemma~\ref{lemma-lem-quadratic-equality-structure}, its retained products are
 stars with distinct centres forming a minimum \(H\)-cover \(Z\). Write
 \(K=|Z|=\tau(H)\) and \(T=V(G)\setminus Z\).
 
-\begin{theorem}[No hidden sum of two linear minima]
+\begin{theorem}[No hidden sum of two linear minima]\label{theorem-thm-matching-no-linear-hidden-sum-thm-matching-no-linear-hidden-sum}
 Assume $G[T]$ consists of three disjoint edges and isolated vertices,
 $|E(G)\setminus E(H)|=4$, and $\tau(G)=K+3$.  If exactly three products
 and three additions of $\mathcal C$ are deleted by extraction and pruning,
@@ -14447,8 +14506,8 @@ Write the matching as \(M=\{01,23,45\}\) and its endpoint set as
 \(N_h=N_H(h)\cap T\). A \emph{partial transversal} of \(M\) contains at
 most one endpoint of each matching edge.
 
-\begin{proposition}[Attachment exclusion]
-In the setting of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum}, suppose
+\begin{proposition}[Attachment exclusion]\label{theorem-thm-matching-no-linear-hidden-sum-prop-matching-attachment-linear-exclusion}
+In the setting of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum-thm-matching-no-linear-hidden-sum}, suppose
 the fourth missing edge is $hz$, where $h\in Z$, $z\in T$, and $N_h$
 is a nonempty partial transversal of $M$ containing no outside isolate.
 If $z\in S$, suppose its matching partner belongs to $N_h$; otherwise
@@ -14495,6 +14554,7 @@ raw output context. A quadratic port contributes its high unconditionally.
 Writing \(g_j\) for the computed high and interpreting a set of variables as
 their disjunction, the restricted output has the form
 \begin{equation}
+\label{theorem-thm-matching-no-linear-hidden-sum-eq-attachment-output}
  f_{hN_h}\ \vee\!\mathop{\vee}_{j\text{ linear}}(g_j\wedge L_j)
  \ \vee\!\mathop{\vee}_{j\text{ quadratic}}g_j
  \ \vee\ (c\wedge g_0\wedge g_1).
@@ -14555,6 +14615,7 @@ in \(Z\) by it and add one endpoint of each still-uncovered matching edge.
 The result covers \(H\), \(M\), and \(hz\), the last because \(h\) remains.
 Its size is at most \(K+2\), a contradiction. Hence the necessary condition is
 \begin{equation}
+\label{theorem-thm-matching-no-linear-hidden-sum-eq-attachment-cover-condition}
  g_j\text{ unsafe},\quad L_j^S\ne\emptyset
  \quad\Longrightarrow\quad
  c_j=h\ \text{ or }\ L_j^S\text{ contains a complete edge of }M.
@@ -14603,8 +14664,8 @@ addition, leave all source choices, port kinds, graph edges, raw supports,
 whole-operand choices, augmentation flags, centres and pair selectors free,
 subject to the conditions just specified. Evaluate all private gates by
 their exact Boolean operations on every active assignment. Require
-[eq:attachment-output] to equal \(f_{G[A]}\) on all \(2^{|A|}\) inputs,
-and impose [eq:attachment-cover-condition] on the twenty-seven
+(\ref{theorem-thm-matching-no-linear-hidden-sum-eq-attachment-output}) to equal \(f_{G[A]}\) on all \(2^{|A|}\) inputs,
+and impose (\ref{theorem-thm-matching-no-linear-hidden-sum-eq-attachment-cover-condition}) on the twenty-seven
 independent matching inputs. This gives twenty-four Boolean systems.
 
 Here and below the conversion to clauses is completely specified by the
@@ -14621,7 +14682,7 @@ The finite graphs, orders, support choices and truth inputs above determine
 all remaining clauses. Every original circuit supplies a satisfying
 assignment by the preceding reductions, zero padding and witness selection.
 
-\begin{lemma}[Attachment finite verification]
+\begin{lemma}[Attachment finite verification]\label{theorem-thm-matching-no-linear-hidden-sum-lem-attachment-finite-verification}
 All twenty-four systems are unsatisfiable.  The exact refutations have
 $224\,403$ clause additions in total.
 \end{lemma}
@@ -14646,17 +14707,17 @@ not a realization of the four-missing-edge hypothesis. An independent
 necessary-model formulation with explicit outside-neighbour representatives
 also gives \(864\) refutations, and is included with the verification material.~\ensuremath{\square}
 
-\emph{Proof of Proposition~\ref{proposition-prop-matching-attachment-linear-exclusion}.} The symmetry reduction covers every possible nonempty partial transversal
+\emph{Proof of Proposition~\ref{theorem-thm-matching-no-linear-hidden-sum-prop-matching-attachment-linear-exclusion}.} The symmetry reduction covers every possible nonempty partial transversal
 and both possible locations of \(z\). The private-gate, zero-padding and
 bounded-witness constructions map every proposed original circuit to one
-of the twenty-four systems. Lemma~\ref{lemma-lem-attachment-finite-verification}
+of the twenty-four systems. Lemma~\ref{theorem-thm-matching-no-linear-hidden-sum-lem-attachment-finite-verification}
 excludes all of them.~\ensuremath{\square}
 
 \textbf{Deriving the attachment}
 We now remove the explicit attachment hypothesis. The deduction uses
 clause counts and the full contexts of the retained stars.
 
-\begin{lemma}[Three products and a linear-minimum sum]
+\begin{lemma}[Three products and a linear-minimum sum]\label{theorem-thm-matching-no-linear-hidden-sum-lem-three-products-linear-sum-cnf}
 Consider a Boolean directed acyclic circuit over positive-clause boundary
 inputs, using at most three AND gates and two OR gates.  Give boundary
 inputs formal minimum degree one; AND adds degrees and OR takes their
@@ -14688,6 +14749,7 @@ Every earlier product and every such boundary has at most \(k+1\) clauses.
 A later product output uses at most \(3-k\) further product nodes, hence at
 most \(4-k\) boundary incidences. Its number of clauses is at most
 \begin{equation}
+\label{theorem-thm-matching-no-linear-hidden-sum-eq-attachment-six-clause-bound}
                  (k+1)(4-k)\le6\qquad(k=1,2).
 \end{equation}
 Whole earlier products and shared subcomputations are allowed. If there
@@ -14707,15 +14769,15 @@ clause. The designated later OR can use only \(Q\) and old clauses,
 possibly reusing \(Q\). It therefore has the form \(u\vee L'\) or is
 itself an old clause. If the output is one of these sums, it has at most
 four clauses. If the output is a later product, apply
-[eq:attachment-six-clause-bound]. This proves the bound in every
+(\ref{theorem-thm-matching-no-linear-hidden-sum-eq-attachment-six-clause-bound}). This proves the bound in every
 case, including inhomogeneous formal degree-one inputs.
 
 Finally, freshen boundary occurrences and substitute their original
 positive clauses afterward. This cannot increase a clause count and
 also permits constant and repeated boundary values.~\ensuremath{\square}
 
-\begin{lemma}[Two visible cuts are necessary]
-Under the hypotheses of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum},
+\begin{lemma}[Two visible cuts are necessary]\label{theorem-thm-matching-no-linear-hidden-sum-lem-matching-linear-sum-two-cuts}
+Under the hypotheses of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum-thm-matching-no-linear-hidden-sum},
 the presence of a deleted original sum with two minima one implies that
 exactly two deleted additions are visible.
 \end{lemma}
@@ -14730,7 +14792,7 @@ formal input minima are one. If it disappears after erasure or zero
 propagation, at most one other useful OR remains. A zero restricted
 boundary can be freshened and then substituted to zero.
 
-Lemma~\ref{lemma-lem-three-products-linear-sum-cnf} gives at most six clauses
+Lemma~\ref{theorem-thm-matching-no-linear-hidden-sum-lem-three-products-linear-sum-cnf} gives at most six clauses
 for the high. A linear output context adds at most one clause and a
 quadratic context adds none. A nonzero independent-symbol square
 coefficient is impossible: substituting the nonzero old linear low would
@@ -14744,9 +14806,9 @@ contained in that choice. Every implicate meets all three edges, so the
 clause must equal that choice. The eight choices are distinct. The
 bound of seven is therefore impossible.~\ensuremath{\square}
 
-\begin{lemma}[Two high sources cannot supply the matching alone]
+\begin{lemma}[Two high sources cannot supply the matching alone]\label{theorem-thm-matching-no-linear-hidden-sum-lem-matching-two-highs-cnf}
 In the two-visible-cut setting of
-Lemma~\ref{lemma-lem-matching-linear-sum-two-cuts}, the disjunction of any
+Lemma~\ref{theorem-thm-matching-no-linear-hidden-sum-lem-matching-linear-sum-two-cuts}, the disjunction of any
 nonempty subset of the high sources, restricted to $S$, has a CNF with
 at most six clauses.
 \end{lemma}
@@ -14763,7 +14825,7 @@ If only a distinct later \(w\) is selected, the hidden addition after \(u\)
 has raw or \(u\)-augmented raw operands. It cannot have a whole product
 operand, since its original input minima are one. Hence it is an old
 clause \(L\) or \(u\vee L\). Products may still use whole earlier products.
-The insertion estimate [eq:attachment-six-clause-bound] gives at
+The insertion estimate (\ref{theorem-thm-matching-no-linear-hidden-sum-eq-attachment-six-clause-bound}) gives at
 most six clauses for \(w\).
 
 If both sources are selected, use the Boolean identity
@@ -14776,11 +14838,11 @@ ancestors with \(u\). After setting these occurrences to zero, the hidden
 addition collapses to one old clause; zero products can be discarded.
 The two outputs are now conjunctions of old clauses, computed with at
 most the original three product nodes in total. The two-root bound in
-the proof of Lemma~\ref{lemma-lem-three-products-linear-sum-cnf} gives six
+the proof of Lemma~\ref{theorem-thm-matching-no-linear-hidden-sum-lem-three-products-linear-sum-cnf} gives six
 clauses. Coincident sources reduce to the single-source case.~\ensuremath{\square}
 
-\begin{lemma}[An exceptional partial context]
-In the setting of Lemma~\ref{lemma-lem-matching-linear-sum-two-cuts}, some
+\begin{lemma}[An exceptional partial context]\label{theorem-thm-matching-no-linear-hidden-sum-lem-matching-exceptional-context}
+In the setting of Lemma~\ref{theorem-thm-matching-no-linear-hidden-sum-lem-matching-linear-sum-two-cuts}, some
 visible high is unsafe on $M$ and has a nonempty outside context that is
 a partial transversal of $M$.
 \end{lemma}
@@ -14819,12 +14881,12 @@ The old quadratic contribution vanishes on \(S\). Consequently the
 disjunction of the safe source highs is exactly the three-matching
 function: it contains every matching edge and no independent input.
 There are at most two sources, so
-Lemma~\ref{lemma-lem-matching-two-highs-cnf} gives at most six clauses, in
+Lemma~\ref{theorem-thm-matching-no-linear-hidden-sum-lem-matching-two-highs-cnf} gives at most six clauses, in
 contradiction to the eight required clauses. The exceptional context
 must therefore exist.~\ensuremath{\square}
 
-\begin{proposition}[The necessary attachment]
-Under the hypotheses of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum},
+\begin{proposition}[The necessary attachment]\label{theorem-thm-matching-no-linear-hidden-sum-prop-matching-attachment-leaf-gate}
+Under the hypotheses of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum-thm-matching-no-linear-hidden-sum},
 if a deleted sum has both original minima one, there is a centre $h\in Z$
 such that the fourth missing edge is $hz$, with $z\in T$; $N_h$ is a
 nonempty partial matching transversal containing no outside isolate; and
@@ -14852,10 +14914,10 @@ contained in \(S\), the same replacement at \(c\) would cover \(H\) and \(M\)
 with at most \(K+2\) vertices, while \(h\) remains and covers \(hz\). This
 is again impossible.~\ensuremath{\square}
 
-\emph{Proof of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum}.} Assume such a sum exists. Lemma~\ref{lemma-lem-matching-linear-sum-two-cuts}
+\emph{Proof of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum-thm-matching-no-linear-hidden-sum}.} Assume such a sum exists. Lemma~\ref{theorem-thm-matching-no-linear-hidden-sum-lem-matching-linear-sum-two-cuts}
 gives exactly two visible cuts and the one hidden sum. Proposition~
-\ref{proposition-prop-matching-attachment-leaf-gate} gives precisely the hypotheses of
-Proposition~\ref{proposition-prop-matching-attachment-linear-exclusion}, a contradiction.
+\ref{theorem-thm-matching-no-linear-hidden-sum-prop-matching-attachment-leaf-gate} gives precisely the hypotheses of
+Proposition~\ref{theorem-thm-matching-no-linear-hidden-sum-prop-matching-attachment-linear-exclusion}, a contradiction.
 This proves the stated exclusion without an assumption about the location
 of the fourth missing edge or the original order and sharing of the highs.~\ensuremath{\square}
 
@@ -14942,6 +15004,7 @@ rectangle is contained in the four-cycle-free graph \(H\). Choose
 one centre for each of these \(K-|I|\) products. Together with
 \(L_0\cup M_0\), these centres cover \(H\), using at most
 \begin{equation}
+\label{proposition-prop-twowitnesscover-2-eq-two-context-product-cover}
                          K-|I|+|L_0\cup M_0|
 \end{equation}
 vertices. If \(|L_0\cup M_0|\le3\), this is at most \(K+2\) because
@@ -14996,7 +15059,7 @@ the full transversals of the two remaining edges. Thus
 \(\mathop{\mathrm{supp}}(M)\) has two vertices and covers those edges.
 
 Both ports are linear, so apply
-[eq:two-context-product-cover] and its subsequent case
+(\ref{proposition-prop-twowitnesscover-2-eq-two-context-product-cover}) and its subsequent case
 analysis to \(L_0=\mathop{\mathrm{supp}}(L)\) and \(M_0=\mathop{\mathrm{supp}}(M)\). The resulting
 cover has at most \(K+2\) vertices and covers \(H\). It also contains
 both context supports, which cover all four missing edges.
@@ -15012,6 +15075,7 @@ For \(A=(a_{ij})\in\operatorname{Mat}_n(\mathbb C)\), let \(S_k(A)\) be the sum 
 \begin{proof}
 Write \(s=\sum_{ij}a_{ij}\), \(r_i=\sum_j a_{ij}\) and \(c_j=\sum_i a_{ij}\). Counting ordered pairs of entries in distinct rows and columns gives
 \begin{equation}
+\label{proposition-prop-elementary-eq-s2}
  2S_2=s^2-\sum_i r_i^2-\sum_jc_j^2+\sum_{ij}a_{ij}^2.
 \end{equation}
 On \(s=0\) write uniquely \(A=B+u\mathbf 1^{\mathsf T}+\mathbf 1v^{\mathsf T}\), where \(B\) has zero row and column sums and \(\sum u_i=\sum v_j=0\). Then
@@ -15436,6 +15500,7 @@ The Lie algebra of the linear stabilizer of \(I\) consists exactly of scalar end
 \begin{proof}
 Use coordinates \(x_0,\ldots,x_{14}\) for the first fifteen entries of \(A\) in row order, and set the last entry to \(-\sum_{i=0}^{14}x_i\). Put \(q_2=2S_2|_H\) and \(q_3=6S_3|_H\). These are integer polynomials of degrees two and three. If \(T=(t_{ij})\) belongs to the Lie algebra of the stabilizer, its associated linear vector field satisfies
 \begin{equation}
+\label{theorem-thm-scheme-torus-four-eq-ideal-linear-system}
  \sum_{i,j=0}^{14}t_{ij}x_j\partial_iq_2=c_2q_2,
  \qquad
  \sum_{i,j=0}^{14}t_{ij}x_j\partial_iq_3=c_3q_3+q_2\sum_{j=0}^{14}\ell_jx_j.
@@ -15445,7 +15510,7 @@ Indeed the degree-two part of \(I\) is spanned by \(q_2\), and its degree-three 
 Here is an exact finite rank certificate for this system, including the specification of every matrix entry. Rows are the degree-two monomials followed by the degree-three monomials, each listed as a lexicographically ordered nondecreasing index tuple. There are \(120+680=800\) rows, of which \(780\) are nonzero. Columns first list \(t_{ij}\) in row order, then \(c_2,c_3,\ell_0,\ldots,\ell_{14}\). In the row \(x^\alpha\) of degree \(e\), the \(t_{ij}\) entry is
 \[(\alpha_i+1-\delta_{ij})[x^{\alpha+e_i-e_j}]q_e
  \quad\text{if }\alpha_j>0,\]
-and zero otherwise. The remaining columns are the negative coefficient vectors of \(q_2\), \(q_3\), and \(x_jq_2\) in their respective degrees. The formulas [eq:S2] and [eq:S3] specify the integer coefficients of \(q_2,q_3\); direct rook enumeration gives the same polynomials, with \(72\) and \(222\) nonzero terms.
+and zero otherwise. The remaining columns are the negative coefficient vectors of \(q_2\), \(q_3\), and \(x_jq_2\) in their respective degrees. The formulas (\ref{proposition-prop-elementary-eq-s2}) and [eq:S3] in result \href{https://kokunoyumeto.github.io/results-library/c/0683/index.html\#e-closing-up-pvsnp-lem-embedding}{683.3} of the results library specify the integer coefficients of \(q_2,q_3\); direct rook enumeration gives the same polynomials, with \(72\) and \(222\) nonzero terms.
 
 The \emph{Order-four linear-stabilizer certificate} at the workbench lists \(241\) row indices and \(241\) column indices whose square minor has determinant \(88\) modulo \(101\). Its verifier recovers the polynomial coefficients independently by finite differences of integer evaluations, reconstructs the matrix and evaluates this determinant by modular elimination. For precision, the coefficient recovery rule for a homogeneous polynomial \(q\) of degree \(e=|\alpha|\) is
 \[[x^\alpha]q=\frac1{\prod_i\alpha_i!}
@@ -15691,7 +15756,7 @@ For all \(n\ge2\),
 \[2n-3\le\mathop{\mathrm{LS}}(n)\le\left\lfloor\frac{n^2-1}{2}\right\rfloor,
  \qquad
  \mathop{\mathrm{LS}}(n+m)\ge\mathop{\mathrm{LS}}(n)+\mathop{\mathrm{LS}}(m).\]
-A real permanent level space has dimension at most \(2n-2\). The level condition is equivalent to vanishing of all positive-degree rook sums, or of the first \(n\) rook cumulants. Their connected-partition formula and their complete doubly centered degree-five and degree-six expansions are given in Propositions~\ref{proposition-prop-connected} and [prop:contraction-coefficients]. Moreover \(\lim_{n\to\infty}\mathop{\mathrm{LS}}(n)/n=\sup_{n\ge1}\mathop{\mathrm{LS}}(n)/n\), with infinity allowed.
+A real permanent level space has dimension at most \(2n-2\). The level condition is equivalent to vanishing of all positive-degree rook sums, or of the first \(n\) rook cumulants. Their connected-partition formula and their complete doubly centered degree-five and degree-six expansions are given in Propositions~\ref{proposition-prop-connected} and result \href{https://kokunoyumeto.github.io/results-library/c/0683/index.html\#e-closing-up-pvsnp-connected-contraction-coefficients}{683.5} of the results library. Moreover \(\lim_{n\to\infty}\mathop{\mathrm{LS}}(n)/n=\sup_{n\ge1}\mathop{\mathrm{LS}}(n)/n\), with infinity allowed.
 \end{remark}
 
 
@@ -15787,6 +15852,7 @@ raw output context. A quadratic port contributes its high unconditionally.
 Writing \(g_j\) for the computed high and interpreting a set of variables as
 their disjunction, the restricted output has the form
 \begin{equation}
+\label{proposition-prop-matching-attachment-linear-exclusion-eq-attachment-output}
  f_{hN_h}\ \vee\!\mathop{\vee}_{j\text{ linear}}(g_j\wedge L_j)
  \ \vee\!\mathop{\vee}_{j\text{ quadratic}}g_j
  \ \vee\ (c\wedge g_0\wedge g_1).
@@ -15847,6 +15913,7 @@ in \(Z\) by it and add one endpoint of each still-uncovered matching edge.
 The result covers \(H\), \(M\), and \(hz\), the last because \(h\) remains.
 Its size is at most \(K+2\), a contradiction. Hence the necessary condition is
 \begin{equation}
+\label{proposition-prop-matching-attachment-linear-exclusion-eq-attachment-cover-condition}
  g_j\text{ unsafe},\quad L_j^S\ne\emptyset
  \quad\Longrightarrow\quad
  c_j=h\ \text{ or }\ L_j^S\text{ contains a complete edge of }M.
@@ -15895,8 +15962,8 @@ addition, leave all source choices, port kinds, graph edges, raw supports,
 whole-operand choices, augmentation flags, centres and pair selectors free,
 subject to the conditions just specified. Evaluate all private gates by
 their exact Boolean operations on every active assignment. Require
-[eq:attachment-output] to equal \(f_{G[A]}\) on all \(2^{|A|}\) inputs,
-and impose [eq:attachment-cover-condition] on the twenty-seven
+(\ref{proposition-prop-matching-attachment-linear-exclusion-eq-attachment-output}) to equal \(f_{G[A]}\) on all \(2^{|A|}\) inputs,
+and impose (\ref{proposition-prop-matching-attachment-linear-exclusion-eq-attachment-cover-condition}) on the twenty-seven
 independent matching inputs. This gives twenty-four Boolean systems.
 
 Here and below the conversion to clauses is completely specified by the
@@ -15913,7 +15980,7 @@ The finite graphs, orders, support choices and truth inputs above determine
 all remaining clauses. Every original circuit supplies a satisfying
 assignment by the preceding reductions, zero padding and witness selection.
 
-\begin{lemma}[Attachment finite verification]
+\begin{lemma}[Attachment finite verification]\label{proposition-prop-matching-attachment-linear-exclusion-lem-attachment-finite-verification}
 All twenty-four systems are unsatisfiable.  The exact refutations have
 $224\,403$ clause additions in total.
 \end{lemma}
@@ -15941,7 +16008,7 @@ also gives \(864\) refutations, and is included with the verification material.~
 \emph{Proof of Proposition~\ref{proposition-prop-matching-attachment-linear-exclusion}.} The symmetry reduction covers every possible nonempty partial transversal
 and both possible locations of \(z\). The private-gate, zero-padding and
 bounded-witness constructions map every proposed original circuit to one
-of the twenty-four systems. Lemma~\ref{lemma-lem-attachment-finite-verification}
+of the twenty-four systems. Lemma~\ref{proposition-prop-matching-attachment-linear-exclusion-lem-attachment-finite-verification}
 excludes all of them.
 \end{proof}
 
@@ -15969,7 +16036,7 @@ Over \(\mathbb C\), for p-by-q matrices let S\_j be the jth rook sum, the sum of
 
 
 \begin{proof}
-Fix \(X\in L\), put \(m=p-1\) and \(k=q-1\), and let \(B\) be its bottom-right \(m\times k\) block. Polarizing [eq:S2] with a matrix supported in the first row and having row sum zero shows that the column sums below the first row are all equal, say to \(\beta\). Polarizing with a matrix supported below the first entry in the first column and having column sum zero shows that all row sums of \(B\) are equal. Consequently every column sum of \(B\) is \(\beta\), every row sum is \(k\beta/m\), the sum below the first entry is \(\beta\), and the first row of \(X\) sums to \(-q\beta\).
+Fix \(X\in L\), put \(m=p-1\) and \(k=q-1\), and let \(B\) be its bottom-right \(m\times k\) block. Polarizing (\ref{proposition-prop-elementary-eq-s2}) with a matrix supported in the first row and having row sum zero shows that the column sums below the first row are all equal, say to \(\beta\). Polarizing with a matrix supported below the first entry in the first column and having column sum zero shows that all row sums of \(B\) are equal. Consequently every column sum of \(B\) is \(\beta\), every row sum is \(k\beta/m\), the sum below the first entry is \(\beta\), and the first row of \(X\) sums to \(-q\beta\).
 
 If \(m=1\) or \(k=1\), these conditions already make every entry of \(B\) equal to \(\beta/m\). Otherwise polarize \(S_3\) with one hook matrix whose first row outside its first entry is \((a_j)_{j=1}^k\), and another whose first column below its first entry is \((b_i)_{i=1}^m\), with \(\sum_i b_i=0\). The coefficient linear in each of these matrices and in \(X\) is
 \[\sum_{i,j}a_jb_i\left(\sum_{h,\ell}B_{h\ell}-\sum_\ell B_{i\ell}-\sum_h B_{hj}+B_{ij}\right).\]
@@ -16065,6 +16132,7 @@ not necessary to expand \(H\) or to assume its integer lift homogeneous:
 For an exponent vector \(\gamma\) of total degree \(pD\), its coefficient
 in \(\Delta(g)\) is
 \begin{equation}
+\label{theorem-countshared-thm-uniform-space-countshared-eq-delta-entry}
  \frac{[x^\gamma]H^{p(p-1)}
    -\mathbf1_{p\mid\gamma}
         \bigl([x^{\gamma/p}]H^{p-1}\bigr)^p}{p}\pmod p.
@@ -16076,7 +16144,7 @@ This formula uses the coefficients of the collected polynomial
 \(H^{p-1}\), regardless of how the circuit represents it.
 
 Repeated squaring makes circuits of size \(O(s+\log p)\) for the two
-powers in [countshared:eq:delta-entry]. A coefficient at a gate
+powers in (\ref{theorem-countshared-thm-uniform-space-countshared-eq-delta-entry}). A coefficient at a gate
 is computed recursively modulo \(p^2\). At a product gate, use
 \[[x^\alpha](AB)=\sum_{0\le\beta\le\alpha}
                   [x^\beta]A\,[x^{\alpha-\beta}]B,\]
@@ -16110,7 +16178,7 @@ at total degree \(pD\). The number of monomials is
 Evaluate the circuit in this truncated ring modulo \(p^2\) and compute
 the powers by repeated squaring. Even ordinary quadratic-time
 convolution of coefficient arrays has the same exponential form.
-Equation~[countshared:eq:delta-entry] forms \(\Delta(g)\),
+Equation~(\ref{theorem-countshared-thm-uniform-space-countshared-eq-delta-entry}) forms \(\Delta(g)\),
 and its coefficient array supplies the \(W\times W\) matrix of \(T\).
 Iterating the matrix-vector product \(W\) times takes at most a
 polynomial in \(W\) arithmetic operations, again within the displayed
@@ -16171,11 +16239,12 @@ If \(A\) is quadratic, all gates downstream from \(a\) are quadratic additions, 
 \[P=P_2+cQ\]
 for a positive integer \(c\). If \(A\) is linear, the only products downstream from \(a\) that can survive extraction multiply two linear carriers. No such product can have both factors depend on \(a\): replacing \(a\) by \(A\) would then place a positive multiple of \(A^2\) in \(P_2\), including a square of a variable, whereas \(P_2\) has only squarefree edge monomials. Consequently the output depends linearly on \(Q\), and
 \begin{equation}
+\label{theorem-thm-single-deleted-addition-eq-single-insertion}
  P=P_2+QL
 \end{equation}
 for a positive linear form \(L\). Moreover \(P_2-AL\) has nonnegative coefficients. Every vertex in the support of \(A\) is therefore adjacent in \(H\) to every vertex in the support of \(L\).
 
-The circuit producing \(Q\) uses only deleted products and boundary wires of \(C_2\), together with variable inputs. Its boundary wires are homogeneous of degree one or two. A linear boundary wire with at least two variables is the output of an addition that belongs to \(C_2\). Such a wire has a common neighbour in \(H\): follow a path from it to the first quadratic product in \(C_2\), and take any variable in the other factor. Positivity puts every corresponding cross product in \(P_2\). The two factors have disjoint supports, since a shared variable would produce a square. The same common-neighbour property holds for the context \(L\) in [eq:single-insertion], by the preceding paragraph.
+The circuit producing \(Q\) uses only deleted products and boundary wires of \(C_2\), together with variable inputs. Its boundary wires are homogeneous of degree one or two. A linear boundary wire with at least two variables is the output of an addition that belongs to \(C_2\). Such a wire has a common neighbour in \(H\): follow a path from it to the first quadratic product in \(C_2\), and take any variable in the other factor. Positivity puts every corresponding cross product in \(P_2\). The two factors have disjoint supports, since a shared variable would produce a square. The same common-neighbour property holds for the context \(L\) in (\ref{theorem-thm-single-deleted-addition-eq-single-insertion}), by the preceding paragraph.
 
 If there are no missing edges, the matching conclusion is immediate and \(d=0\). Otherwise let \(uv\) be a missing edge. Its exact-support monomial in \(P\) must come from \(QL\) or \(cQ\). No quadratic boundary wire can be a factor of \(Q\): such a factor has only edges of \(H\) as monomial supports, and would put an edge of \(H\) inside the two-element support \(\{u,v\}\). Hence the entire extra term \(R=P-P_2\) is, up to a positive scalar, a product of positive linear forms. Each factor whose support has at least two vertices has a common neighbour in \(H\).
 
@@ -16721,7 +16790,7 @@ Let \(\omega\) be a primitive cube root of unity, put \(u=(1,\omega,\omega^2)^{\
 \[L=\left\{
  \begin{pmatrix}u a^{\mathsf T}&x\\ y^{\mathsf T}&0\end{pmatrix}
  :a,x,y\in W\right\}.\]
-The three parameters are independent, so \(\dim L=6\). Write \(D=ua^{\mathsf T}\). It has zero row and column sums. The full matrix has row sums \((x_1,x_2,x_3,0)\) and column sums \((y_1,y_2,y_3,0)\), and its total sum is zero. Thus [eq:S2] reduces to
+The three parameters are independent, so \(\dim L=6\). Write \(D=ua^{\mathsf T}\). It has zero row and column sums. The full matrix has row sums \((x_1,x_2,x_3,0)\) and column sums \((y_1,y_2,y_3,0)\), and its total sum is zero. Thus (\ref{proposition-prop-elementary-eq-s2}) reduces to
 \[2S_2(A)=\sum_{i,j\le3}D_{ij}^2
        =\left(\sum_i u_i^2\right)\left(\sum_j a_j^2\right)=0.\]
 
@@ -16823,7 +16892,7 @@ Every square minor of the complex character table of a finite abelian group \(A\
 
 
 \begin{proof}
-The case \(|A|=1\) is immediate. A group of prime order \(p\) is cyclic, and its character table is \((\zeta^{ij})_{0\le i,j<p}\) up to ordering. Chebotarëv's theorem says exactly that every square minor of this matrix is nonzero; we use the statement and proof in Frenkel~[Frenkel, unnumbered theorem, p.~1]. The composite-order case is Proposition~[prop:composite-minor].
+The case \(|A|=1\) is immediate. A group of prime order \(p\) is cyclic, and its character table is \((\zeta^{ij})_{0\le i,j<p}\) up to ordering. Chebotarëv's theorem says exactly that every square minor of this matrix is nonzero; we use the statement and proof in Frenkel~[Frenkel, unnumbered theorem, p.~1]. The composite-order case is Proposition~\href{https://kokunoyumeto.github.io/results-library/c/0683/index.html\#e-closing-up-pvsnp-prop-composite-minor}{683.8} of the results library.
 \end{proof}
 
 \begin{lemma}[Simultaneous quadratic and cubic power sums bound dimension by one third]
@@ -16849,7 +16918,7 @@ As \(A\perp T\), \(M\ge\dim A+\dim T\ge3\dim A\ge3\dim W\).
 \emph{In its source, before it:} The bar in this section denotes \(s\mapsto-s\).
 
 For \(A=(a_{ij})\in\operatorname{Mat}_n(\mathbb C)\), let \(S_k(A)\) be the sum of products of entries over all k placements in distinct rows and columns, with \(S_0=1\), and let \(J_n\) be the all-ones matrix. A permanent level space is a complex linear subspace L on which \(\operatorname{per}(J_n+A)=n!\) for every A in L. Write \(r_i=\sum_j a_{ij}\) and \(c_j=\sum_i a_{ij}\); doubly centered means all these sums are zero. Let \(G=\operatorname{PSL}_2(\mathbb F_7)\) act on eight-by-eight matrices by simultaneous permutation of rows and columns indexed by \(\mathbb P^1(\mathbb F_7)\). Put \(s=\sqrt{-7}\) and choose the three-dimensional character whose doubled values on the classes of orders 1,2,3,4,7A,7B are \(6,-2,0,2,-1+s,-1-s\), where 7A contains the translation \(r\mapsto r+1\). Let W be the image of the character operator \(A\mapsto2\sum_{g\in G}\chi(g^{-1})gA\), and let \(\bar W\) be its complex conjugate. For \(x\in W\) and \(y\in\bar W\), the form \(S_2(x+y)\) is a nondegenerate pairing between the summands, and
-\begin{equation}
+\begin{equation}\label{proposition-prop-klein-mixed-eq-klein-mixed-four}
  S_4(x+y)=S_4(x)+S_4(y)+\frac{27}{112}S_2(x+y)^2.
 \end{equation}
 Equivalently, in dual coordinates with \(S_2=1792q\) the last coefficient is \(774144q^2\). Every level subspace of \(W\oplus\bar W\) has dimension at most two. If it contains a nonzero vector from either summand, it has dimension one.
@@ -16864,7 +16933,7 @@ Use the bases \(B_1,B_2,B_3\) and \(\bar B_1,\bar B_2,\bar B_3\), with coordinat
  -1+s&6&-1+s\\
  -1-s&-1-s&6
  \end{pmatrix}b.\]
-The displayed matrix has determinant \(56\), so this pairing is nondegenerate. Applying the same recurrence through degree four in the six independent variables gives [eq:klein-mixed-four]. In particular, subtracting the two pure quartics leaves exactly \(27/112\) times the square of the displayed quadratic. This states every input and coefficient of the mixed identity; the same exact calculation also verifies it by exact coefficient arithmetic.
+The displayed matrix has determinant \(56\), so this pairing is nondegenerate. Applying the same recurrence through degree four in the six independent variables gives (\ref{proposition-prop-klein-mixed-eq-klein-mixed-four}). In particular, subtracting the two pure quartics leaves exactly \(27/112\) times the square of the displayed quadratic. This states every input and coefficient of the mixed identity; the same exact calculation also verifies it by exact coefficient arithmetic.
 
 We give two further finite calculations that will be used solely to certify nonzero characteristic-zero quantities. Choose a seventh root \(\zeta\) with \(s=1+2(\zeta+\zeta^2+\zeta^4)\), let \(T\) be the translation on the eight matrix indices, and put
 \[v=\sum_{k=0}^6\zeta^{-k}T^kB_1,\qquad
@@ -16874,6 +16943,7 @@ These are integral matrices over \(\mathbb Z[\zeta]\). Reduce at the homomorphis
  \qquad s\longmapsto14.\]
 All three matrices are nonzero after reduction. Listing the \(168\) fractional linear permutations gives exactly \(24\) distinct projective matrices in the orbit of \(v\). The degree-six rook recurrence gives
 \begin{equation}
+\label{proposition-prop-klein-mixed-eq-klein-sextic-witnesses}
  S_6(av+bw_2)\equiv11a^4b^2,\qquad
  S_6(av+bw_4)\equiv17a^2b^4\pmod{29}.
 \end{equation}
@@ -16883,7 +16953,7 @@ Nonzero reduction proves nonvanishing over \(\mathbb C\). Distinct reduced proje
 
 Now let a level space contain \(0\ne v_0\in W\), and suppose it also contains a vector \(x+y\) with \(x\in W\), \(y\in\bar W\). On their span \(S_2=0\), so the mixed identity says that \(S_4(tv_0+ux)+u^4S_4(y)\) vanishes identically. If \(x\) and \(v_0\) were independent, the restriction of the pure quartic to their projective line would be a constant multiple of \(u^4\). A zero constant would make the line a component of the smooth quartic. A nonzero constant would give contact order four at \([v_0]\). Both are impossible, because \([v_0]\) is an ordinary flex: its tangent has contact order three and every other line through it has contact order one. Hence \(x\) is a multiple of \(v_0\). Subtracting that multiple shows that \(y\) itself lies in the level space. If \(y=0\) there is no extension; suppose otherwise.
 
-The transitive action just proved lets us take \(v_0=v\). The translation eigenvalues on \(W\) are \(\zeta,\zeta^2,\zeta^4\), and those on \(\bar W\) are their inverses. Invariance and nondegeneracy of \(S_2\) pair only reciprocal eigenspaces. The equation \(S_2(v+y)=0\) therefore makes the component of \(y\) in the \(\zeta^{-1}\) eigenspace zero. Its remaining two components lie on the lines of \(w_2,w_4\). The pure quartic, expressed in the three translation eigenvectors of \(\bar W\), has exactly the three cyclic monomials described in the preceding theorem, each with nonzero coefficient. On the plane spanned by \(w_2,w_4\) its restriction is one nonzero monomial involving both coordinates. As \(S_4(y)=0\), \(y\) must lie on one of the two eigenlines. Each is excluded by the nonzero sextic in [eq:klein-sextic-witnesses]. Thus no pure level line has a proper extension. Conjugation gives the same statement for \(\bar W\).
+The transitive action just proved lets us take \(v_0=v\). The translation eigenvalues on \(W\) are \(\zeta,\zeta^2,\zeta^4\), and those on \(\bar W\) are their inverses. Invariance and nondegeneracy of \(S_2\) pair only reciprocal eigenspaces. The equation \(S_2(v+y)=0\) therefore makes the component of \(y\) in the \(\zeta^{-1}\) eigenspace zero. Its remaining two components lie on the lines of \(w_2,w_4\). The pure quartic, expressed in the three translation eigenvectors of \(\bar W\), has exactly the three cyclic monomials described in the preceding theorem, each with nonzero coefficient. On the plane spanned by \(w_2,w_4\) its restriction is one nonzero monomial involving both coordinates. As \(S_4(y)=0\), \(y\) must lie on one of the two eigenlines. Each is excluded by the nonzero sextic in (\ref{proposition-prop-klein-mixed-eq-klein-sextic-witnesses}). Thus no pure level line has a proper extension. Conjugation gives the same statement for \(\bar W\).
 
 Finally, the nondegenerate quadratic form on the six-dimensional direct sum bounds any totally isotropic space by dimension three. If a three-dimensional level space had a nonzero intersection with either summand, the preceding result would exclude it. Otherwise both projections would be isomorphisms, and the space would be the graph of an invertible map \(A:W\to\bar W\). In dual bases its isotropy says \(A^{\mathsf T}=-A\). A skew-symmetric matrix of odd order has zero determinant, since \(\det A=\det(-A)=-\det A\) in characteristic zero. This contradiction excludes dimension three and completes the proof.
 \end{proof}
@@ -16894,7 +16964,7 @@ Finally, the nondegenerate quadratic form on the six-dimensional direct sum boun
 
 For a finite simple graph G, \(f_G\) is one on a Boolean assignment precisely when its selected vertex set contains an edge; \(\tau(G)\) is the minimum vertex-cover size. A monotone circuit has binary AND/OR gates, unnegated variable inputs, and unrestricted sharing, and \(\operatorname{Mon}(f_G)\) is its least gate count. A positive arithmetic circuit uses variable inputs and binary addition and multiplication over \(\mathbb N\), with each gate counted once. Let \(\operatorname{Sup}(G)\) consist of polynomials for which every monomial support contains an edge of G and every edge is the exact support of some monomial. Let \(P_2\) be the homogeneous quadratic part of its output P, and let H have edge uv exactly when \(x_ux_v\) occurs in \(P_2\). Minimum-degree extraction retains the lower-degree operand at an unequal-degree sum, both lowest homogeneous parts at an equal-degree sum, and their product at a product gate, then prunes unused gates; write \(C_2\) for the resulting quadratic circuit. Put \(D=|C|-|C_2|\), \(d=\tau(G)-\tau(H)\), and \(e=|C_2|-(|E(H)|+\tau(H)-1)\). The quadratic frame is optimal when e=0, and the star bound is \(|E(G)|+\tau(G)-1\). Missing witnesses are edges of G absent from H, and private gates are gates removed by extraction and pruning. In this chapter \(\mathcal S(G)\) denotes the same class as \(\operatorname{Sup}(G)\). A visible cut is an unequal-minimum-degree addition whose low operand remains on a route in the selected quadratic computation; its other operand is its high signal. A direct context is the coefficient of an inserted independent high-signal symbol when the selected quadratic frame is expanded. Full-carrier erasure removes off-carrier uses of protected quadratic-output carriers while their whole current values still reach the output additively; it uses Boolean absorption and does not replace a carrier by its quadratic part. Assume exactly four edges are missing, \(\tau(G)=\tau(H)+4\), and the retained quadratic frame is optimal with distinct star centres Z. Its outside graph is four disjoint edges with endpoint set S. For a linear port j write a\_j for its nonzero raw low, \(B_j=\operatorname{supp}(a_j)\cap S\), and L\_j for its full raw context support intersected with S. For x in S let bar(x) be its matching partner, and for a subset L let \(\overline L\) be the set of partners of its vertices. An old form is a retained linear boundary form. Suppose an old raw linear operand \(A\) is augmented by the high from
 cut \(j\). Then \(B_j\subseteq\operatorname{supp}(A)\cap S\) and
-\begin{equation}
+\begin{equation}\label{lemma-lem-seven-raw-support-eq-seven-affected}
  \bigl(\operatorname{supp}(A)\cap S\bigr)\cap\overline{L_j}
  =\emptyset,
  \qquad
@@ -16903,7 +16973,7 @@ cut \(j\). Then \(B_j\subseteq\operatorname{supp}(A)\cap S\) and
 For two nonempty contexts \(L_i,L_j\), either they are equal or their
 intersection has size at most one. For any two linear cuts whose independent-symbol pair
 coefficient is nonzero,
-\begin{equation}
+\begin{equation}\label{lemma-lem-seven-raw-support-eq-seven-pair}
  B_i\subseteq L_j,\qquad B_j\subseteq L_i,
  \qquad L_i\cap\overline{L_j}=\emptyset.
 \end{equation}
@@ -16914,7 +16984,7 @@ Under the same nonzero-pair assumption, when both contexts are nonempty, their s
 \begin{proof}
 The full raw support of an augmented operand contains
 \(\operatorname{supp}(a_j)\), giving the first inclusion. The other
-relations in [eq:seven-affected] are vacuous if \(L_j\) is empty.
+relations in (\ref{lemma-lem-seven-raw-support-eq-seven-affected}) are vacuous if \(L_j\) is empty.
 Otherwise \(a_j\) is the singleton centre \(z_j\) by full-context
 replacement. If \(x\in\operatorname{supp}(A)\cap S\), the old form
 \(A\), containing \(z_j,x\), has an \(H\)-common neighbour \(u\) of its full
@@ -16923,14 +16993,14 @@ support. If \(\bar x\in L_j\), then
 in particular \(u\ne\bar x\) because \(x\bar x\) is missing from \(H\).
 If distinct \(x,y\) lie in both \(A\) and \(L_j\), the four-cycle is
 \(z_j,x,u,y,z_j\). Here \(u\ne z_j\) because \(A\) contains \(z_j\) and
-there is no loop. This proves [eq:seven-affected].
+there is no loop. This proves (\ref{lemma-lem-seven-raw-support-eq-seven-affected}).
 
 For nonempty contexts, both lows are singleton centres. If their
 centres agree, their outside-\(Z\) contexts are the same assigned-star
 neighbour set. If the centres differ, two common context vertices
 would form a four-cycle. A nonzero pair coefficient puts
 \(a_ia_j\) in \(H\) and gives the two raw-support inclusions in
-[eq:seven-pair]; when both contexts are nonempty, their singleton centres are distinct
+(\ref{lemma-lem-seven-raw-support-eq-seven-pair}); when both contexts are nonempty, their singleton centres are distinct
 by squarefreeness. If \(x\in L_i\) and \(\bar x\in L_j\), both are
 nonempty and the cycle is \(z_i,x,\bar x,z_j,z_i\).
 \end{proof}
@@ -17043,7 +17113,7 @@ Consider one of the surviving quadratic output products. Its operands now have t
  B_0(x)\vee\mathop{\vee}_{j\in J}g_j.\]
 The ordinary clauses \(A_0,B_0\) are precisely the supports of the linear lowest parts of its original operands, restricted to \(S\). Erasing quadratic gates and setting the deleted product symbols to zero cannot change those linear parts. Their product has quadratic support in \(H\), so \(A_0\wedge B_0\) is zero on this restriction. Expanding the two operands therefore leaves only terms \(g_i\wedge A_0\), \(g_i\wedge B_0\) and \(g_i\wedge g_j\). Diagonal terms \(g_i\wedge g_i\) equal \(g_i\) and can be represented by the context one.
 
-The rest of the output, after erasing the surviving quadratic products, is a disjunction of variables and \(g_i\)'s. No bare variable can occur: it would accept a singleton input, whereas every graph function of a simple graph rejects singletons. Thus it contributes only \(g_i\) terms. Combine all clauses attached to the same \(g_i\) by disjunction, and retain each unordered pair term at most once. This gives [eq:private-template].
+The rest of the output, after erasing the surviving quadratic products, is a disjunction of variables and \(g_i\)'s. No bare variable can occur: it would accept a singleton input, whereas every graph function of a simple graph rejects singletons. Thus it contributes only \(g_i\) terms. Combine all clauses attached to the same \(g_i\) by disjunction, and retain each unordered pair term at most once. This gives [eq:private-template] in result \href{https://kokunoyumeto.github.io/results-library/c/0683/2/index.html\#e-closing-up-pvsnp-lem-quadratic-erasure}{683.120} of the results library.
 \end{proof}
 
 \begin{theorem}[Nontrivial scalar symmetry in order six forces dimension at most ten]
@@ -17466,6 +17536,7 @@ the same conclusion follows.
 
 We also need one anchored support argument. Suppose
 \begin{equation}
+\label{proposition-prop-quartictwoboundary-2-eq-six-factor-anchored-cover}
              X=gL,\qquad Y=BCD,\qquad Z=gBC
 \end{equation}
 are safe, where \(B,C,D,L\) are nonzero old linear forms,
@@ -17525,7 +17596,7 @@ If neither boundary is affected and \(q=0\), the two terms
 \(gL\) and \(ABM\) have at most two and one missing witnesses,
 respectively. Four are impossible. If neither is affected and
 \(q>0\), both contexts are linear and the terms are
-\(gL,ABM,gAB\). Apply~[eq:six-factor-anchored-cover]
+\(gL,ABM,gAB\). Apply~(\ref{proposition-prop-quartictwoboundary-2-eq-six-factor-anchored-cover})
 with its \(B,C,D\) equal to \(A,B,M\). The inclusion
 \(a\subseteq M\) supplies its anchor, so \(\tau(J)\le2\).
 
@@ -17583,7 +17654,7 @@ direct proof for the optimal frame considered here. Its role is to
 complete the visible-count cases, without importing a numerical
 classification of other circuits.
 
-\begin{lemma}[A single high source]
+\begin{lemma}[A single high source]\label{theorem-thm-optimal-three-matching-exclusion-lem-one-visible-three-product-alternative}
 Consider a single-output Boolean DAG with positive-clause boundary
 inputs, at most three AND gates and at most two OR gates.  Every
 nonzero input of an OR gate is a whole earlier private-gate output.
@@ -17640,7 +17711,7 @@ three independent product nodes joined by the OR tree. This exhausts
 the available operands and gate positions. Substituting actual old
 clauses, including zero restricted values, cannot increase the bound.~\ensuremath{\square}
 
-\begin{proposition}[One visible addition]
+\begin{proposition}[One visible addition]\label{theorem-thm-optimal-three-matching-exclusion-prop-one-visible-optimal-matching}
 Under the graph, frame and gate-inventory hypotheses of
 Theorem~\ref{theorem-thm-matching-no-unequal-higher}, exactly one addition
 cannot be visible.
@@ -17657,7 +17728,7 @@ retained quadratic operands have been erased. Thus each nonzero sum
 input is a whole earlier private node. Products have old-clause or
 whole-private operands, with sharing unchanged.
 
-Apply Lemma~\ref{lemma-lem-one-visible-three-product-alternative}.
+Apply Lemma~\ref{theorem-thm-optimal-three-matching-exclusion-lem-one-visible-three-product-alternative}.
 In its six-clause alternative, the raw output on the six matching
 endpoints is \(hL\) for at most one old linear context \(L\), or simply
 \(h\) for a quadratic cut. The retained quadratic contribution is zero
@@ -17697,7 +17768,7 @@ and centres remain unchanged. The same three products and three
 additions are deleted, now with all additions visible. This contradicts
 Theorem~\ref{theorem-thm-all-visible-matching}.~\ensuremath{\square}
 
-\begin{theorem}[The optimal three-matching profile]
+\begin{theorem}[The optimal three-matching profile]\label{theorem-thm-optimal-three-matching-exclusion-thm-optimal-three-matching-exclusion}
 There is no positive variable-input binary circuit representing a finite
 simple four-cycle-free graph $G$ with all the following properties:
 its quadratic graph $H$ is nonempty; its extracted quadratic frame is
@@ -17716,7 +17787,7 @@ If \(v=0\), the zero-port raw-cut identity leaves exactly the graph
 function of \(H\). Full-current carrier erasure preserves the original
 Boolean output, whereas the two endpoints of a missing edge distinguish
 the functions of \(G\) and \(H\). This is impossible.
-Proposition~\ref{proposition-prop-one-visible-optimal-matching} excludes \(v=1\);
+Proposition~\ref{theorem-thm-optimal-three-matching-exclusion-prop-one-visible-optimal-matching} excludes \(v=1\);
 Corollary~\ref{lemma-cor-matching-two-visible-exclusion} excludes \(v=2\);
 and Theorem~\ref{theorem-thm-all-visible-matching} excludes \(v=3\).~\ensuremath{\square}
 
@@ -17730,7 +17801,7 @@ four-missing-edge inequality.
 \label{lemma-lem-three-private-template}
 \emph{In its source, before it:} Circuits in this section have variable inputs, binary AND and OR gates, and unrestricted reuse of a gate output.
 
-A positive affine clause is a disjunction of a set of unnegated variables, allowing zero and one; a positive CNF is a conjunction of such clauses. A Boolean expression is safe for a graph when it is false on every independent set, and it witnesses an edge when it is true on that edge's two-endpoint assignment. On eight Boolean variables, order three private products \(g_i\) so that each operand is a disjunction of an arbitrary subset of the variables and earlier \(g_j\). Each \(L_i\) is a disjunction of a subset of the variables and an optional constant one. The template output is the disjunction of \(g_i\wedge L_i\) and an arbitrary selected subset of \(g_i\wedge g_j\) for \(i<j\). Empty disjunctions are zero; repeated inputs and sharing are allowed. For \(k=3\) and eight variables, no expression [eq:private-template] equals
+A positive affine clause is a disjunction of a set of unnegated variables, allowing zero and one; a positive CNF is a conjunction of such clauses. A Boolean expression is safe for a graph when it is false on every independent set, and it witnesses an edge when it is true on that edge's two-endpoint assignment. On eight Boolean variables, order three private products \(g_i\) so that each operand is a disjunction of an arbitrary subset of the variables and earlier \(g_j\). Each \(L_i\) is a disjunction of a subset of the variables and an optional constant one. The template output is the disjunction of \(g_i\wedge L_i\) and an arbitrary selected subset of \(g_i\wedge g_j\) for \(i<j\). Empty disjunctions are zero; repeated inputs and sharing are allowed. For \(k=3\) and eight variables, no expression [eq:private-template] in result \href{https://kokunoyumeto.github.io/results-library/c/0683/2/index.html\#e-closing-up-pvsnp-lem-quadratic-erasure}{683.120} of the results library equals
 \[(x_0\wedge x_1)\vee(x_2\wedge x_3)\vee
  (x_4\wedge x_5)\vee(x_6\wedge x_7).\]
 \end{lemma}
@@ -17831,7 +17902,7 @@ Each odd theta characteristic belongs to \(\prod_{j=2}^g(2^j+1)\) maximal famili
 
 
 \begin{proof}
-The Riemann--Mumford relation identifies the set of theta characteristics with the refinements of the Weil pairing on \(V=\operatorname{Pic}^0(C)[2]\), and identifies their parity with the Arf invariant~[Farkas, Section~1]. Lemmas~[lem:arf] and~[lem:witt] therefore prove the dimension assertion.
+The Riemann--Mumford relation identifies the set of theta characteristics with the refinements of the Weil pairing on \(V=\operatorname{Pic}^0(C)[2]\), and identifies their parity with the Arf invariant~[Farkas, Section~1]. Lemmas~\href{https://kokunoyumeto.github.io/results-library/c/0683/index.html\#e-closing-up-pvsnp-lem-arf}{683.6} of the results library and~result \href{https://kokunoyumeto.github.io/results-library/c/0683/index.html\#e-closing-up-pvsnp-lem-witt}{683.7} of the results library therefore prove the dimension assertion.
 
 Fix an isotropic subspace \(W\) of dimension \(g-1\). The refinements vanishing on \(W\) form an affine set under \(W^\perp\). Quotienting this set by translation by \(W\) gives the four refinements of the symplectic plane \(W^\perp/W\). The Arf invariant is unchanged on each \(W\)-coset, and agrees with that of the quotient after splitting off \(g-1\) even planes. Exactly one of the four quotient refinements is odd. Its preimage is the unique odd affine family with direction \(W\). The symplectic group acts transitively on isotropic subspaces of a fixed dimension by extending an isotropic basis to a symplectic basis; uniqueness then makes the odd families a single orbit.
 
@@ -17841,7 +17912,7 @@ ways: after \(i\) choices, their orthogonal complement has dimension \(2g-i\), a
 \(\prod_{i=0}^{g-2}(2^{g-1}-2^i)\) of ordered bases of a fixed \((g-1)\)-space yields
 \[\prod_{i=0}^{g-2}\frac{2^{2g-2i}-1}{2^{g-1-i}-1}
  =(2^g-1)\prod_{j=2}^g(2^j+1).\]
-Each family has \(2^{g-1}\) members. All odd refinements are conjugate under the symplectic group: the splitting argument of Lemma~[lem:witt] leaves \(g-1\) even planes and one odd plane, giving the same normal form. Double counting incidences with the \(2^{g-1}(2^g-1)\) odd refinements gives the final formula.
+Each family has \(2^{g-1}\) members. All odd refinements are conjugate under the symplectic group: the splitting argument of Lemma~\href{https://kokunoyumeto.github.io/results-library/c/0683/index.html\#e-closing-up-pvsnp-lem-witt}{683.7} of the results library leaves \(g-1\) even planes and one odd plane, giving the same normal form. Double counting incidences with the \(2^{g-1}(2^g-1)\) odd refinements gives the final formula.
 \end{proof}
 
 \begin{theorem}[A cubic rook-vanishing dimension bound]
@@ -17852,7 +17923,7 @@ For a \(p\times q\) matrix \(t\), let \(S_k(t)\) be the sum of the permanents of
 
 
 \begin{proof}
-The embedding preserves dimension. Lemmas~\ref{lemma-lem-weighted}--[lem:disjoint] apply with \(M=n^2+2n\) and give \(3\dim L+\dim H\le M\). Since \(\mathbf 1\in H\), its dimension is at least one. This proves the asserted bound.
+The embedding preserves dimension. Lemmas~\ref{lemma-lem-weighted}--result \href{https://kokunoyumeto.github.io/results-library/c/0683/index.html\#e-closing-up-pvsnp-lem-disjoint}{683.4} of the results library apply with \(M=n^2+2n\) and give \(3\dim L+\dim H\le M\). Since \(\mathbf 1\in H\), its dimension is at least one. This proves the asserted bound.
 \end{proof}
 
 \begin{lemma}[One visible cut excludes both remaining seven-deletion profiles]
@@ -18246,6 +18317,7 @@ degree test used below, including the inactive-zero relaxation.
 Keep the three insertion occurrences distinct, even when their high
 values agree. The raw-cut output is
 \begin{equation}
+\label{lemma-lem-all-visible-finite-eq-all-visible-output}
  F_H\vee\mathop{\vee}_{j=1}^3 h_j\bigl(q_j\vee L_j\bigr)
        \vee\mathop{\vee}_{1\le i<j\le3}p_{ij}h_ih_j.
 \end{equation}
@@ -18260,6 +18332,7 @@ the old squarefree quadratic output. The \(L_j\) are full raw contexts.
 If one meets \(T\), Lemma~\ref{lemma-lem-full-context-replacement} identifies
 \(a_j\) with a singleton centre \(c_j\) and gives
 \begin{equation}
+\label{lemma-lem-all-visible-finite-eq-all-visible-full-context}
                   \mathop{\mathrm{supp}}(L_j)\cap T=N_H(c_j)\cap T.
 \end{equation}
 
@@ -18287,6 +18360,7 @@ If the centre-side context misses \(A\cap T\), it contains an unselected
 outside isolate. The corresponding high must then be safe, by the same
 false-positive argument. Hence every pair satisfies the necessary condition
 \begin{equation}
+\label{lemma-lem-all-visible-finite-eq-all-visible-pair-safety}
  p_{ij}\ \Longrightarrow\ n_i\vee n_j\vee\neg u_i\vee\neg u_j.
 \end{equation}
 This condition preserves full contexts when their restrictions vanish;
@@ -18340,16 +18414,16 @@ The three port kinds, three pair coefficients, old edges, source selectors
 and all support choices remain variables. Neighbourhood selectors impose
 the old-form condition, with a separate empty-or-singleton alternative.
 Impose all four-cycle prohibitions, the low/context and pair incidences
-following [eq:all-visible-output], and exact equality
-[eq:all-visible-full-context] on active outside vertices whenever
+following (\ref{lemma-lem-all-visible-finite-eq-all-visible-output}), and exact equality
+(\ref{lemma-lem-all-visible-finite-eq-all-visible-full-context}) on active outside vertices whenever
 \(n_j=1\). A quadratic port selects a product with a whole earlier-product
 operand. For an unsafe port with \(n_j=1\), impose that its centre is \(h\)
 in the first two placements, and prohibit it in the two-centre placement.
-Finally impose [eq:all-visible-pair-safety] for each pair.
+Finally impose (\ref{lemma-lem-all-visible-finite-eq-all-visible-pair-safety}) for each pair.
 
 For each of the \(2^{|A|}\) active assignments, compute every product and
 high by two-way Boolean equivalences, and require
-[eq:all-visible-output] to equal the graph function of the variable
+(\ref{lemma-lem-all-visible-finite-eq-all-visible-output}) to equal the graph function of the variable
 old graph together with the four missing edges. The unsafe variables are
 exact disjunctions of the high values over all matching-independent
 assignments supported on \(S\). Thus the finite system tests all inputs,
@@ -18500,16 +18574,16 @@ The three port kinds, three pair coefficients, old edges, source selectors
 and all support choices remain variables. Neighbourhood selectors impose
 the old-form condition, with a separate empty-or-singleton alternative.
 Impose all four-cycle prohibitions, the low/context and pair incidences
-following [eq:all-visible-output], and exact equality
-[eq:all-visible-full-context] on active outside vertices whenever
+following (\ref{lemma-lem-all-visible-finite-eq-all-visible-output}), and exact equality
+(\ref{lemma-lem-all-visible-finite-eq-all-visible-full-context}) on active outside vertices whenever
 \(n_j=1\). A quadratic port selects a product with a whole earlier-product
 operand. For an unsafe port with \(n_j=1\), impose that its centre is \(h\)
 in the first two placements, and prohibit it in the two-centre placement.
-Finally impose [eq:all-visible-pair-safety] for each pair.
+Finally impose (\ref{lemma-lem-all-visible-finite-eq-all-visible-pair-safety}) for each pair.
 
 For each of the \(2^{|A|}\) active assignments, compute every product and
 high by two-way Boolean equivalences, and require
-[eq:all-visible-output] to equal the graph function of the variable
+(\ref{lemma-lem-all-visible-finite-eq-all-visible-output}) to equal the graph function of the variable
 old graph together with the four missing edges. The unsafe variables are
 exact disjunctions of the high values over all matching-independent
 assignments supported on \(S\). Thus the finite system tests all inputs,
@@ -18524,7 +18598,7 @@ The single true unit variable supplies constants. Source and witness
 selections use an at-least-one clause and all pairwise at-most-one clauses.
 These rules give a deterministic finite construction of the three systems.
 
-\begin{lemma}
+\begin{lemma}\label{lemma-lem-all-visible-finite-lem-all-visible-finite}
 The three systems just defined are unsatisfiable.
 \end{lemma}
 
@@ -18558,7 +18632,7 @@ edges and supports from the actual circuit. The full-context identities,
 unsafe-centre restriction and pair-safety condition were proved above,
 and the truth equations hold because the circuit represents \(G\).
 This gives a satisfying assignment to one of the three finite systems,
-contradicting Lemma~\ref{lemma-lem-all-visible-finite}.~\ensuremath{\square}
+contradicting Lemma~\ref{lemma-lem-all-visible-finite-lem-all-visible-finite}.~\ensuremath{\square}
 
 The theorem does not settle a two-visible hidden quadratic join, unequal
 higher hidden input minima, or other numerical residuals.
@@ -18758,6 +18832,7 @@ after its original position.
 
 Write the two actual source values as \(g_0,g_1\). The raw-cut identity is
 \begin{equation}
+\label{lemma-lem-quadratic-attachment-finite-eq-quadratic-attachment-output}
  F_H\ \vee\ g_0(q_0\vee L_0)\ \vee\ g_1(q_1\vee L_1)
        \ \vee\ p g_0g_1.
 \end{equation}
@@ -18779,6 +18854,7 @@ For a pair include the chosen low support in the opposite context.
 If \(L_j\) meets \(A\cap T\), full-context replacement makes \(B_j\) a
 singleton centre \(c_j\) and gives
 \begin{equation}
+\label{lemma-lem-quadratic-attachment-finite-eq-quadratic-attachment-neighbourhood}
  \operatorname{supp}L_j\cap A\cap T=N_H(c_j)\cap A\cap T.
 \end{equation}
 Include this centre as a representative. Each raw operand is represented
@@ -18804,7 +18880,7 @@ simultaneously, including their possible coincidences.
 
 Evaluate all four private operations at every Boolean input on \(A\).
 Whole values are shared, and affected raw operands use the selected
-actual source values. Require~[eq:quadratic-attachment-output]
+actual source values. Require~(\ref{lemma-lem-quadratic-attachment-finite-eq-quadratic-attachment-output})
 to equal \(f_{G[A]}\) at every input.
 
 Let \(I\subseteq A\) be independent in \(G[A]\). If a represented context
@@ -19017,7 +19093,7 @@ Write the matching as \(M=\{01,23,45\}\) and its endpoint set as
 \(N_h=N_H(h)\cap T\). A \emph{partial transversal} of \(M\) contains at
 most one endpoint of each matching edge.
 
-\begin{proposition}[Attachment exclusion]
+\begin{proposition}[Attachment exclusion]\label{lemma-lem-attachment-finite-verification-prop-matching-attachment-linear-exclusion}
 In the setting of Theorem~\ref{theorem-thm-matching-no-linear-hidden-sum}, suppose
 the fourth missing edge is $hz$, where $h\in Z$, $z\in T$, and $N_h$
 is a nonempty partial transversal of $M$ containing no outside isolate.
@@ -19065,6 +19141,7 @@ raw output context. A quadratic port contributes its high unconditionally.
 Writing \(g_j\) for the computed high and interpreting a set of variables as
 their disjunction, the restricted output has the form
 \begin{equation}
+\label{lemma-lem-attachment-finite-verification-eq-attachment-output}
  f_{hN_h}\ \vee\!\mathop{\vee}_{j\text{ linear}}(g_j\wedge L_j)
  \ \vee\!\mathop{\vee}_{j\text{ quadratic}}g_j
  \ \vee\ (c\wedge g_0\wedge g_1).
@@ -19125,6 +19202,7 @@ in \(Z\) by it and add one endpoint of each still-uncovered matching edge.
 The result covers \(H\), \(M\), and \(hz\), the last because \(h\) remains.
 Its size is at most \(K+2\), a contradiction. Hence the necessary condition is
 \begin{equation}
+\label{lemma-lem-attachment-finite-verification-eq-attachment-cover-condition}
  g_j\text{ unsafe},\quad L_j^S\ne\emptyset
  \quad\Longrightarrow\quad
  c_j=h\ \text{ or }\ L_j^S\text{ contains a complete edge of }M.
@@ -19173,8 +19251,8 @@ addition, leave all source choices, port kinds, graph edges, raw supports,
 whole-operand choices, augmentation flags, centres and pair selectors free,
 subject to the conditions just specified. Evaluate all private gates by
 their exact Boolean operations on every active assignment. Require
-[eq:attachment-output] to equal \(f_{G[A]}\) on all \(2^{|A|}\) inputs,
-and impose [eq:attachment-cover-condition] on the twenty-seven
+(\ref{lemma-lem-attachment-finite-verification-eq-attachment-output}) to equal \(f_{G[A]}\) on all \(2^{|A|}\) inputs,
+and impose (\ref{lemma-lem-attachment-finite-verification-eq-attachment-cover-condition}) on the twenty-seven
 independent matching inputs. This gives twenty-four Boolean systems.
 
 Here and below the conversion to clauses is completely specified by the
@@ -19554,6 +19632,7 @@ Every earlier product and every such boundary has at most \(k+1\) clauses.
 A later product output uses at most \(3-k\) further product nodes, hence at
 most \(4-k\) boundary incidences. Its number of clauses is at most
 \begin{equation}
+\label{lemma-lem-three-products-linear-sum-cnf-eq-attachment-six-clause-bound}
                  (k+1)(4-k)\le6\qquad(k=1,2).
 \end{equation}
 Whole earlier products and shared subcomputations are allowed. If there
@@ -19573,7 +19652,7 @@ clause. The designated later OR can use only \(Q\) and old clauses,
 possibly reusing \(Q\). It therefore has the form \(u\vee L'\) or is
 itself an old clause. If the output is one of these sums, it has at most
 four clauses. If the output is a later product, apply
-[eq:attachment-six-clause-bound]. This proves the bound in every
+(\ref{lemma-lem-three-products-linear-sum-cnf-eq-attachment-six-clause-bound}). This proves the bound in every
 case, including inhomogeneous formal degree-one inputs.
 
 Finally, freshen boundary occurrences and substitute their original
@@ -20316,7 +20395,7 @@ If only a distinct later \(w\) is selected, the hidden addition after \(u\)
 has raw or \(u\)-augmented raw operands. It cannot have a whole product
 operand, since its original input minima are one. Hence it is an old
 clause \(L\) or \(u\vee L\). Products may still use whole earlier products.
-The insertion estimate [eq:attachment-six-clause-bound] gives at
+The insertion estimate [eq:attachment-six-clause-bound] in result \href{https://kokunoyumeto.github.io/results-library/c/0683/3/index.html\#e-closing-up-pvsnp-matching-attachment-finite-verification}{683.164} of the results library gives at
 most six clauses for \(w\).
 
 If both sources are selected, use the Boolean identity
@@ -20647,6 +20726,7 @@ retained product outside \(R\). These at most \(K-|R|\) vertices,
 together with \(\operatorname{supp}(L)\), cover \(H\) and every missing
 edge. Indeed, the latter edges must activate \(L\). Therefore
 \begin{equation}
+\label{proposition-prop-onevisibletwocover-2-eq-onevisible-two-context-cover}
  \tau(G)\le K-|R|+|\operatorname{supp}(L)|.
 \end{equation}
 If \(|\operatorname{supp}(L)|\le2\), this proves the proposition.
@@ -20718,6 +20798,7 @@ quartics sharing \(L\) and two other old factors force
 
 Consider a safe expression
 \begin{equation}
+\label{proposition-prop-onevisibletwocover-2-eq-onevisible-two-grid}
                          T(A\vee B)(C\vee D)L,
 \end{equation}
 where \(A,B,C,D\) are old and \(T\) is old or \(1\).
@@ -20748,12 +20829,13 @@ The four-cycle alternative is forbidden. A triangle of missing
 edges is also impossible: the fixed old support meeting all
 three contains two triangle vertices, a forbidden pair with
 the third vertex as common neighbour. Thus all four missing
-witnesses in~[eq:onevisible-two-grid] share a vertex.
+witnesses in~(\ref{proposition-prop-onevisibletwocover-2-eq-onevisible-two-grid}) share a vertex.
 
 \textit{A mixed grid.}
 
 A safe expression
 \begin{equation}
+\label{proposition-prop-onevisibletwocover-2-eq-onevisible-two-mixed}
                          (AB\vee C)(D\vee E)L
 \end{equation}
 cannot supply four distinct missing witnesses. Its terms are
@@ -20868,7 +20950,7 @@ factor bound. The mixed form is excluded above. The grid form,
 if it supplies all four missing edges, makes them a star.
 Choose one centre for each retained quadratic product and add
 that star's centre. These at most \(K+1\) vertices cover \(G\).
-Together with~[eq:onevisible-two-context-cover], this
+Together with~(\ref{proposition-prop-onevisibletwocover-2-eq-onevisible-two-context-cover}), this
 completes every case.
 \end{proof}
 
@@ -21104,6 +21186,7 @@ cuts; it implies \(\operatorname{supp}(\ell)\subseteq
 If \(f=UV\), or if \(f=V\) and \(c=0\), absorption leaves two safe old
 products. In all remaining cases it leaves
 \begin{equation}
+\label{theorem-thm-two-additions-components-eq-two-additions-three-products}
  X=UL,\qquad Y=VW,\qquad Z=UV,
 \end{equation}
 with the following exact structure: \(U,V\) are old conjunctions,
@@ -21192,7 +21275,7 @@ four-matching on an \(H\)-independent set, as established above, so at least
 four products are deleted. A one-addition profile is impossible because
 it needs at least fifteen deletions. Thus \(D=5\) is impossible, and
 \(D=6\) consists of four products and two additions. The full-context
-cover bound, Proposition~[prop:sixmatchingcover], excludes this
+cover bound, Proposition~\href{https://kokunoyumeto.github.io/results-library/c/0683/3/index.html\#e-closing-up-pvsnp-prop-sixmatchingcover}{683.138} of the results library, excludes this
 case for every value of \(e\). Finally \(D=7\) forces \(e=0\) and is excluded
 by Theorem~\ref{theorem-thm-sevendeletion}. Larger \(D\) contradicts \(e+D\le7\).
 This proves both assertions.
@@ -21289,10 +21372,11 @@ reduces to \(g\), and its square reduces to \(A\vee g\). With a linear
 context these give at most two missing supports; an unconditional
 nonzero linear term is impossible. The sole remaining form is
 \begin{equation}
+\label{proposition-prop-three-missing-optimal-four-eq-three-zero-direct}
  AWL\ \vee\ UVWL,
 \end{equation}
 with nonzero old context \(L\). A quadratic port instead gives only an
-old quadratic and an old cubic. We treat [eq:three-zero-direct]
+old quadratic and an old cubic. We treat (\ref{proposition-prop-three-missing-optimal-four-eq-three-zero-direct})
 after completing the inventory.
 
 \textit{Two products and two additions: two visible ports.}
@@ -21338,6 +21422,7 @@ list, up to operand exchange and zero or repeated inputs, is as follows.
   If \(f=gW\), a cross term absorbs \(fM\), leaving two cubics.
   Without a cross term the remaining form is
   \begin{equation}
+\label{proposition-prop-three-missing-optimal-four-eq-three-direct}
    UVL\ \vee\ UVWM.
   \end{equation}
 \item
@@ -21348,8 +21433,8 @@ list, up to operand exchange and zero or repeated inputs, is as follows.
 This list includes direct reuse, squares, simultaneous affected
 operands and both context degrees. Every augmentation uses the actual
 earlier visible port; no shared network has been expanded into an
-uncharged OR. Only [eq:three-zero-direct] and
-[eq:three-direct] remain.
+uncharged OR. Only (\ref{proposition-prop-three-missing-optimal-four-eq-three-zero-direct}) and
+(\ref{proposition-prop-three-missing-optimal-four-eq-three-direct}) remain.
 
 \paragraph{\texorpdfstring{The form \(AWL\vee UVWL\).}{The form AWL\textbackslash vee UVWL.}}
 
@@ -21860,6 +21945,7 @@ later products have at most \(4-j\) boundary incidences to one output.
 Thus a later source has at most \((j+1)(4-j)\le6\) clauses. With no later
 distinct source the bound is four. For both sources use
 \begin{equation}
+\label{lemma-lem-linear-minimum-two-highs-cnf-eq-linear-minimum-source-absorption}
  u\vee w(u,z)=u\vee w(0,z),
 \end{equation}
 which holds even when the other inputs \(z\) share ancestors with \(u\).
@@ -21909,7 +21995,7 @@ case \(u=BC\), the sum \(Q=A\vee g\vee\epsilon u\) has at most four clauses,
 whereas every other operand has at most two. Thus one \(Q\) operand and
 one other operand give at most six; a repeated \(Q\) operand gives four.
 
-For both sources, apply [eq:linear-minimum-source-absorption].
+For both sources, apply (\ref{lemma-lem-linear-minimum-two-highs-cnf-eq-linear-minimum-source-absorption}).
 If \(Q\) follows \(u\), its \(u\) augmentation disappears, leaving \(q\).
 Both \(u\) and \(w(0,z)\) are now zero or one of the five displayed forms.
 Their disjunction has at most six clauses. If one is \(BC\), it has two
@@ -22248,6 +22334,7 @@ Their coefficients are integral: \((kr)!/(k^rr!)\) counts permutations of \(kr\)
 \[Q(T)=\prod_{k=1}^{R}Q_k(T)\pmod{T^{R+1}}\]
 in a balanced tree. The formal exponential identity gives
 \begin{equation}
+\label{theorem-thm-height-polynomial-space-eq-space-frobenius-reconstruction}
  c_j=[T^j]Q/B^R\qquad(0\le j\le R).
 \end{equation}
 This division is exact because \(P\) has integer coefficients. Factorials and powers in each \(Q_k\) use balanced products and repeated squaring.
@@ -22256,9 +22343,9 @@ For the bit bounds, \(\log_2B\le R\log_2(R+1)\), and each coefficient of one \(Q
 \[O\bigl(R^2d\log p+R\log(R+1)\bigr)\]
 bits. A coefficient of a product of at most \(R\) such factors is a sum of at most \((R+1)^R\) products. Consequently all intermediate coefficients, and the denominator \(B^R\), have at most
 \[O\bigl(R^3d\log p+R^2\log(R+1)\bigr)=2^{\operatorname{poly}(L)}\]
-bits. There are only \(O(\log R)\) polynomial-product stages. Thus [eq:space-frobenius-reconstruction], integer division and reduction modulo \(p^j\) give the same succinct circuit bounds for every desired remainder.
+bits. There are only \(O(\log R)\) polynomial-product stages. Thus (\ref{theorem-thm-height-polynomial-space-eq-space-frobenius-reconstruction}), integer division and reduction modulo \(p^j\) give the same succinct circuit bounds for every desired remainder.
 
-Enumerate \(j=1,\ldots,R\) with a polynomial-length counter. Test the remainder of \(c_j\) modulo \(p^j\) one bit at a time using Lemma~\ref{lemma-lem-implicit-arithmetic-space}. The modulus itself has an exponential number of bits, but its exponent \(j\) has polynomial binary length and its bit circuit uses polynomially many squaring stages. Return the first nonzero remainder's index, or \(\infty\) if all vanish. Lemma~[lem:height-first-frobenius-coefficient] proves correctness. The counters, recursive circuit-evaluation stack and gate-generation workspace are all polynomially bounded.
+Enumerate \(j=1,\ldots,R\) with a polynomial-length counter. Test the remainder of \(c_j\) modulo \(p^j\) one bit at a time using Lemma~\ref{lemma-lem-implicit-arithmetic-space}. The modulus itself has an exponential number of bits, but its exponent \(j\) has polynomial binary length and its bit circuit uses polynomially many squaring stages. Return the first nonzero remainder's index, or \(\infty\) if all vanish. Lemma~\href{https://kokunoyumeto.github.io/results-library/c/0166/index.html\#e-fleet-hard-links-lem-height-first-frobenius-coefficient}{166.12} of the results library proves correctness. The counters, recursive circuit-evaluation stack and gate-generation workspace are all polynomially bounded.
 
 For \(d=3\), use the coefficient-height test directly with \(B_3=2\). Form the homogeneous integral component-circuit lift as above, compute \(a_p\bmod p\) and, if it vanishes, \(a_{p^2}\bmod p^2\). These distinguish heights one, two and infinity. For both powers, evaluate in the polynomial ring truncated at exponent \(p^2\) in each of the three variables. Its array has at most \(p^6\) positions; the scalar modulus is \(p^2\) and the powers require \(O(\log p)\) squaring stages. Balanced convolutions and the polynomial number of original circuit stages again give exponential size and polynomial depth. Hence the same polynomial-space bit evaluator handles this case without a separate crystalline comparison for curves.
 
@@ -22360,6 +22447,7 @@ Nonnegative counting functions are closed under sums and under
 polynomially many products: a witness selects a summand or supplies
 one witness for each factor, respectively. Thus
 \begin{equation}
+\label{theorem-thm-unary-height-eq-unary-count}
  Z_r=N_r^{p-1}\prod_{j=1}^{r-1}
        \bigl(1+(p-1)N_j^{p-1}\bigr)
 \end{equation}
@@ -22460,7 +22548,7 @@ the Frobenius image is zero.
 \label{lemma-eq-wd2}
 Fix the determinant orbit under substitution by \(\mathrm{GL}_{N^2}\) and the integral target point \(z\) indexed by \((k,N)\) in the source. Let \(c_{k,N}(K)\) be the minimum total degree of a polynomial in coefficient coordinates that vanishes on the geometric determinant orbit over \(K\) but is nonzero at \(z\), with value \(\infty\) when no such polynomial exists. For every fixed \(D\), there is an integer matrix \(M_D\) and an integer row
 \(e_D\) such that over every field \(K\),
-\begin{equation}
+\begin{equation}\label{lemma-eq-wd2-eq-wd2}
  c_{k,N}(K)\le D
  \quad\Longleftrightarrow\quad
  \operatorname{rank}_K\begin{pmatrix}M_D\\ e_D\end{pmatrix}
@@ -22483,7 +22571,7 @@ entries. Expand them in that finite monomial basis to form \(M_D\).
 Let \(e_D\) evaluate the original monomials at \(z\). A vector \(v\) of
 coefficients defines a witness precisely if \(M_Dv=0\) and \(e_Dv\ne0\).
 Over any field this is equivalent to \(e_D\) not belonging to the row
-space of \(M_D\), which is (\ref{lemma-eq-wd2}). All coordinates are integral.
+space of \(M_D\), which is (\ref{lemma-eq-wd2-eq-wd2}). All coordinates are integral.
 
 For a general regular \(\mathrm{GL}_r\) representation, its orbit map
 has entries in \(\mathbb Z[g_{ij},\det(g)^{-1}]\). For a fixed \(D\),
@@ -22519,11 +22607,11 @@ The first nonzero residue has index \(h(X)\); if all residues vanish,
 
 
 \begin{proof}
-Lemma~[lem:logarithm-height]
+Lemma~\href{https://kokunoyumeto.github.io/results-library/c/0166/index.html\#e-fleet-hard-links-lem-logarithm-height}{166.19} of the results library
 says that conditional on \(h\ge j\) one has
 \(v_p(a_{p^j})\ge j-1\), with equality exactly when \(h=j\).
 Thus the first nonzero residue has precisely the claimed meaning.
-If all residues vanish, a finite height would exceed [eq:HC1], which is
+If all residues vanish, a finite height would exceed result \href{https://kokunoyumeto.github.io/results-library/c/0166/index.html\#e-fleet-hard-links-eq-hc1}{166.9} of the results library, which is
 impossible. Only precision \(p^j\) is required at the \(j\)th step.
 
 For a circuit implementation, first form the homogeneous components
@@ -22573,6 +22661,7 @@ with negative exponents giving zero. Let \(N_k^*\) be the toric count. The theor
  \equiv p^kN_k^*-(p^k-1)^m\pmod{p^N}.\]
 Consequently Algorithm~29, pp.~602--603, reconstructs it exactly as
 \begin{equation}
+\label{lemma-lem-point-count-bits-space-eq-space-toric-count}
  N_k^*=\frac1{p^k}
  \left[(p^k-1)^{m+1}\operatorname{Tr}(A_N^k)
                          +(p^k-1)^m\right]_{[0,p^N)}.
@@ -22607,21 +22696,22 @@ For \(r\le K\) put
  \quad e_r=r-(p-1)\alpha_r\ge0.\]
 The last expression is the base-\(p\) digit sum of \(r\). Thus
 \begin{equation}
+\label{lemma-lem-point-count-bits-space-eq-space-integral-exponential}
  E_r:=\frac{\pi^r}{r!}
        =(-1)^{\alpha_r}\pi^{e_r}u_r^{-1}\in\mathbb Z_p[\pi].
 \end{equation}
 Compute \(r!\) by a balanced product, the valuation by its logarithmically many floor terms, and \(u_r\) by exact integer division. The factorial has \(O(K\log(K+1))\) bits. Since \(u_r\) is a unit modulo \(p\), its inverse modulo \(p\) is obtained by powering to \(p-2\). Precision doubling
 \[v\longmapsto v(2-u_rv)\]
-then gives its inverse modulo \(p^N\) in \(O(\log N)\) rounds. Formula~[eq:space-integral-exponential] divides by no nonunit in \(R_N\); powers of \(\pi\) reduce using \(\pi^{p-1}=-p\).
+then gives its inverse modulo \(p^N\) in \(O(\log N)\) rounds. Formula~(\ref{lemma-lem-point-count-bits-space-eq-space-integral-exponential}) divides by no nonunit in \(R_N\); powers of \(\pi\) reduce using \(\pi^{p-1}=-p\).
 
 Multiplication of the two formal exponentials gives the finite sum
 \[\theta_r=[z^r]\theta(z)
    =\sum_{j=0}^{\lfloor r/p\rfloor}(-1)^jE_{r-pj}E_j.\]
-Every summand is integral by [eq:space-integral-exponential]; the sum is balanced. This is the coefficient construction underlying Lauder--Wan Lemma~30, p.~604. It avoids a recurrence with \(K\) successive stages. In characteristic two the ring has one basis component and \(\pi=-2\), so the same formulas apply.
+Every summand is integral by (\ref{lemma-lem-point-count-bits-space-eq-space-integral-exponential}); the sum is balanced. This is the coefficient construction underlying Lauder--Wan Lemma~30, p.~604. It avoids a recurrence with \(K\) successive stages. In characteristic two the ring has one basis component and \(\pi=-2\), so the same formulas apply.
 
 For a factor \(\theta(a_jX^j)\), each \(a_j^r\) uses \(O(\log(r+1))\) squaring stages. Multiply the at most \((d+1)^d\) factors in a balanced tree, with coordinate truncation at \(K,dK,\ldots,dK\). Because exponents are nonnegative, a discarded term cannot affect a coefficient inside that rectangle. Its number of positions is
 \[V=(K+1)(dK+1)^m.\]
-Each polynomial multiplication uses a balanced sum of at most \(V\) ring products per coefficient. The matrix entries follow by index selection. Compute \(A_N^k\) by repeated squaring, with balanced dot products, and take its trace by balanced summation. Formula~[eq:space-toric-count] then uses the arithmetic operations of Lemma~\ref{lemma-lem-implicit-arithmetic-space}.
+Each polynomial multiplication uses a balanced sum of at most \(V\) ring products per coefficient. The matrix entries follow by index selection. Compute \(A_N^k\) by repeated squaring, with balanced dot products, and take its trace by balanced summation. Formula~(\ref{lemma-lem-point-count-bits-space-eq-space-toric-count}) then uses the arithmetic operations of Lemma~\ref{lemma-lem-implicit-arithmetic-space}.
 
 \textit{Uniform size and depth.}
 
@@ -22649,7 +22739,7 @@ reductions.
 \begin{proof}
 The coefficient formula, its unit congruent to one, and the preceding
 height test give the first equivalence. Since \(p\mid S\),
-\(S^2/p\equiv0\pmod p\), and [eq:replica-orbits] gives the second.
+\(S^2/p\equiv0\pmod p\), and result \href{https://kokunoyumeto.github.io/results-library/c/0166/index.html\#e-fleet-hard-links-eq-replica-orbits}{166.13} of the results library gives the second.
 The orbit count proves membership. The gadgets constructed below
 satisfy \(p\mid S_\Psi\) and \(v_p(T_{p+1}(\Psi))=1\) for every prime.
 For an arbitrary input \(\Phi\), take its conjunction with \(\Psi\) on
@@ -22761,6 +22851,7 @@ therefore gives
  I(Y_{\overline{\mathbb F}_p})
    =(\mathcal H\bmod p),\qquad
  \mathcal H=\mathcal G\cap R[w],
+\label{theorem-theorem-cd5a500b-eq-wd3}
 \end{equation}
 after scalar extension. The elimination order and persistence of
 leading monomials ensure that no member involving an eliminated
@@ -22770,7 +22861,7 @@ variable suddenly becomes a \(w\)-only polynomial. The same set
 When \(c_0=\infty\), the point \(z\) belongs to the characteristic-zero
 orbit closure, so \(h(z)=0\) in \(\mathbb Q\) for every \(h\in\mathcal H\).
 These equalities already hold in \(R\) and hence in every residue field
-with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  b\). Equation [eq:WD3] gives \(z_p\in Y_p\) and \(c_p=\infty\)
+with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  b\). Equation (\ref{theorem-theorem-cd5a500b-eq-wd3}) gives \(z_p\in Y_p\) and \(c_p=\infty\)
 for all such primes. The finite-\(c_0\) case was proved above.
 \end{proof}
 
@@ -22863,7 +22954,7 @@ Finally, compute
 \[\ell(M^{j-1}g)=
  \sum_{|\beta|=D}(M^{j-1})_{a,\beta}g_\beta\pmod p\]
 and scan \(j=1,\ldots,W\) using a binary counter. Return the first nonzero
-test, or \(\infty\) if all vanish. Lemma~[lem:quasi-matrix-stopping]
+test, or \(\infty\) if all vanish. Lemma~\href{https://kokunoyumeto.github.io/results-library/c/0166/index.html\#e-fleet-hard-links-lem-quasi-matrix-stopping}{166.24} of the results library
 proves correctness. The outer scan does not create a recursion chain of
 length \(W\); every requested power uses divide and conquer. The complete
 stack, counters, exponents and scalar accumulators use \(L^{O(1)}\) space.
@@ -23036,20 +23127,21 @@ Let G have vertices \(0,\ldots,11\) and hub-to-hub paths \((0,1)\), \((0,2,3,4,5
 
 
 \noindent
-\textit{Argument.} import PEqualNP.Outside.L\_meta\_1549
-import PEqualNP.Outside.L\_meta\_615
+\textit{Argument.} \begin{verbatim}
+import PEqualNP.Outside.L_meta_1549
+import PEqualNP.Outside.L_meta_615
 
 /-
-Original contribution, 26 November 2026. The two imported proofs are cited
+Original contribution, 26 November 2026.  The two imported proofs are cited
 and fetched at fixed commits by BUILD.md; they are not included here.
 The literal lower bound is kernel-checked; exact commands and scope are in BUILD.md.
 -/
 
-set\_option maxRecDepth 20000
-set\_option maxHeartbeats 4000000
+set_option maxRecDepth 20000
+set_option maxHeartbeats 4000000
 
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
-open PEqualNP.Outside.L\_meta\_1549\_aux
+open PEqualNP.Outside.L_meta_1549_aux
 
 namespace ClosingTheta
 
@@ -23057,81 +23149,81 @@ open BranchGraph BranchGroupsLean
 
 /-- No two distinct vertices have two distinct common neighbors. -/
 def NoSquare {V : Type*} (G : SimpleGraph V) : Prop :=
-\ensuremath{\forall} a b c d, a \ensuremath{\neq} b \ensuremath{\to} c \ensuremath{\neq} d \ensuremath{\to} G.Adj a c \ensuremath{\to} G.Adj a d \ensuremath{\to}
-G.Adj b c \ensuremath{\to} G.Adj b d \ensuremath{\to} False
+  ∀ a b c d, a ≠ b → c ≠ d → G.Adj a c → G.Adj a d →
+    G.Adj b c → G.Adj b d → False
 
-lemma twin\_group\_star {V : Type*} {[}Fintype V{]} {[}DecidableEq V{]} {[}Nonempty V{]}
-(G : SimpleGraph V) {[}DecidableRel G.Adj{]} (sq : NoSquare G)
-(removed group : Finset V) (twins : TwinGroup G removed group) :
-\ensuremath{\exists} c : V, \ensuremath{\forall} u \ensuremath{\in} group, \ensuremath{\forall} v, v \ensuremath{\notin} removed \ensuremath{\to} G.Adj u v \ensuremath{\to} u = c \ensuremath{\vee} v = c := by
-classical
-by\_cases active : \ensuremath{\exists} u \ensuremath{\in} group, (neighborsAfter G removed u).Nonempty
-\ensuremath{\cdot} obtain \ensuremath{\langle}a, ha, alive\ensuremath{\rangle} := active
-by\_cases second : \ensuremath{\exists} b \ensuremath{\in} group, b \ensuremath{\neq} a \ensuremath{\wedge} (neighborsAfter G removed b).Nonempty
-\ensuremath{\cdot} obtain \ensuremath{\langle}b, hb, different, blive\ensuremath{\rangle} := second
-obtain \ensuremath{\langle}c, hc\ensuremath{\rangle} := alive
-have bc : c \ensuremath{\in} neighborsAfter G removed b := by
-rw {[}\ensuremath{\leftarrow} twins a ha b hb \ensuremath{\langle}c, hc\ensuremath{\rangle} blive{]}
-exact hc
-refine \ensuremath{\langle}c, ?\_\ensuremath{\rangle}
-intro u hu v hv huv
-right
-have vu : v \ensuremath{\in} neighborsAfter G removed u := by simp {[}neighborsAfter, huv, hv{]}
-have va : v \ensuremath{\in} neighborsAfter G removed a := by
-rw {[}\ensuremath{\leftarrow} twins u hu a ha \ensuremath{\langle}v, vu\ensuremath{\rangle} \ensuremath{\langle}c, hc\ensuremath{\rangle}{]}
-exact vu
-have vb : v \ensuremath{\in} neighborsAfter G removed b := by
-rw {[}\ensuremath{\leftarrow} twins a ha b hb \ensuremath{\langle}c, hc\ensuremath{\rangle} blive{]}
-exact va
-by\_contra differentNeighbor
-exact sq a b v c different.symm differentNeighbor
-(Finset.mem\_filter.mp va).2.1
-(Finset.mem\_filter.mp hc).2.1
-(Finset.mem\_filter.mp vb).2.1
-(Finset.mem\_filter.mp bc).2.1
-\ensuremath{\cdot} refine \ensuremath{\langle}a, ?\_\ensuremath{\rangle}
-intro u hu v hv huv
-left
-by\_contra unequal
-exact second \ensuremath{\langle}u, hu, unequal, \ensuremath{\langle}v, by simp {[}neighborsAfter, huv, hv{]}\ensuremath{\rangle}\ensuremath{\rangle}
-\ensuremath{\cdot} refine \ensuremath{\langle}Classical.choice inferInstance, ?\_\ensuremath{\rangle}
-intro u hu v hv huv
-exact (active \ensuremath{\langle}u, hu, \ensuremath{\langle}v, by simp {[}neighborsAfter, huv, hv{]}\ensuremath{\rangle}\ensuremath{\rangle}).elim
+lemma twin_group_star {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (sq : NoSquare G)
+    (removed group : Finset V) (twins : TwinGroup G removed group) :
+    ∃ c : V, ∀ u ∈ group, ∀ v, v ∉ removed → G.Adj u v → u = c ∨ v = c := by
+  classical
+  by_cases active : ∃ u ∈ group, (neighborsAfter G removed u).Nonempty
+  · obtain ⟨a, ha, alive⟩ := active
+    by_cases second : ∃ b ∈ group, b ≠ a ∧ (neighborsAfter G removed b).Nonempty
+    · obtain ⟨b, hb, different, blive⟩ := second
+      obtain ⟨c, hc⟩ := alive
+      have bc : c ∈ neighborsAfter G removed b := by
+        rw [← twins a ha b hb ⟨c, hc⟩ blive]
+        exact hc
+      refine ⟨c, ?_⟩
+      intro u hu v hv huv
+      right
+      have vu : v ∈ neighborsAfter G removed u := by simp [neighborsAfter, huv, hv]
+      have va : v ∈ neighborsAfter G removed a := by
+        rw [← twins u hu a ha ⟨v, vu⟩ ⟨c, hc⟩]
+        exact vu
+      have vb : v ∈ neighborsAfter G removed b := by
+        rw [← twins a ha b hb ⟨c, hc⟩ blive]
+        exact va
+      by_contra differentNeighbor
+      exact sq a b v c different.symm differentNeighbor
+        (Finset.mem_filter.mp va).2.1
+        (Finset.mem_filter.mp hc).2.1
+        (Finset.mem_filter.mp vb).2.1
+        (Finset.mem_filter.mp bc).2.1
+    · refine ⟨a, ?_⟩
+      intro u hu v hv huv
+      left
+      by_contra unequal
+      exact second ⟨u, hu, unequal, ⟨v, by simp [neighborsAfter, huv, hv]⟩⟩
+  · refine ⟨Classical.choice inferInstance, ?_⟩
+    intro u hu v hv huv
+    exact (active ⟨u, hu, ⟨v, by simp [neighborsAfter, huv, hv]⟩⟩).elim
 
-lemma cover\_from\_groups {V : Type*} {[}Fintype V{]} {[}DecidableEq V{]} {[}Nonempty V{]}
-{m : Nat} (G : SimpleGraph V) {[}DecidableRel G.Adj{]} (sq : NoSquare G)
-(label : V \ensuremath{\to} Fin m) (out : Fin m) (branches : Finset (Fin m))
-(labels : \ensuremath{\forall} v, label v = out \ensuremath{\vee} label v \ensuremath{\in} branches)
-(before : \ensuremath{\forall} r \ensuremath{\in} branches, r \textless{} out)
-(independent : \ensuremath{\forall} r, Independent G (bucket label r))
-(twins : \ensuremath{\forall} r \ensuremath{\in} branches, TwinGroup G (below label r) (bucket label r)) :
-\ensuremath{\exists} S : Finset V, S.card \ensuremath{\leq} branches.card \ensuremath{\wedge}
-\ensuremath{\forall} u v, G.Adj u v \ensuremath{\to} u \ensuremath{\in} S \ensuremath{\vee} v \ensuremath{\in} S := by
-classical
-have star (r : {r // r \ensuremath{\in} branches}) :=
-twin\_group\_star G sq (below label r.val) (bucket label r.val) (twins r.val r.property)
-choose center hcenter using star
-let S := Finset.univ.image center
-refine \ensuremath{\langle}S, ?\_, ?\_\ensuremath{\rangle}
-\ensuremath{\cdot} exact (Finset.card\_image\_le).trans (by simp)
-\ensuremath{\cdot} intro u v huv
-have unequal : label u \ensuremath{\neq} label v := by
-intro same
-exact independent (label u) u (by simp {[}bucket{]}) v (by simp {[}bucket, same{]}) huv
-have forward (a b : V) (hab : G.Adj a b) (order : label a \textless{} label b) : a \ensuremath{\in} S \ensuremath{\vee} b \ensuremath{\in} S := by
-have early : label a \ensuremath{\in} branches := by
-rcases labels a with last \textbar{} mem
-\ensuremath{\cdot} rcases labels b with lastb \textbar{} memb
-\ensuremath{\cdot} exact (lt\_irrefl out (by simpa {[}last, lastb{]} using order)).elim
-\ensuremath{\cdot} exact (lt\_asymm (by simpa {[}last{]} using order) (before (label b) memb)).elim
-\ensuremath{\cdot} exact mem
-let r : {r // r \ensuremath{\in} branches} := \ensuremath{\langle}label a, early\ensuremath{\rangle}
-have h := hcenter r a (by simp {[}bucket, r{]}) b (by simpa {[}below{]} using not\_lt\_of\_ge order.le) hab
-have cmem : center r \ensuremath{\in} S := Finset.mem\_image.mpr \ensuremath{\langle}r, Finset.mem\_univ \_, rfl\ensuremath{\rangle}
-exact h.elim (fun e =\textgreater{} Or.inl (by simpa only {[}e{]} using cmem)) (fun e =\textgreater{} Or.inr (by simpa only {[}e{]} using cmem))
-rcases lt\_or\_gt\_of\_ne unequal with order \textbar{} order
-\ensuremath{\cdot} exact forward u v huv order
-\ensuremath{\cdot} exact (forward v u huv.symm order).symm
+lemma cover_from_groups {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    {m : Nat} (G : SimpleGraph V) [DecidableRel G.Adj] (sq : NoSquare G)
+    (label : V → Fin m) (out : Fin m) (branches : Finset (Fin m))
+    (labels : ∀ v, label v = out ∨ label v ∈ branches)
+    (before : ∀ r ∈ branches, r < out)
+    (independent : ∀ r, Independent G (bucket label r))
+    (twins : ∀ r ∈ branches, TwinGroup G (below label r) (bucket label r)) :
+    ∃ S : Finset V, S.card ≤ branches.card ∧
+      ∀ u v, G.Adj u v → u ∈ S ∨ v ∈ S := by
+  classical
+  have star (r : {r // r ∈ branches}) :=
+    twin_group_star G sq (below label r.val) (bucket label r.val) (twins r.val r.property)
+  choose center hcenter using star
+  let S := Finset.univ.image center
+  refine ⟨S, ?_, ?_⟩
+  · exact (Finset.card_image_le).trans (by simp)
+  · intro u v huv
+    have unequal : label u ≠ label v := by
+      intro same
+      exact independent (label u) u (by simp [bucket]) v (by simp [bucket, same]) huv
+    have forward (a b : V) (hab : G.Adj a b) (order : label a < label b) : a ∈ S ∨ b ∈ S := by
+      have early : label a ∈ branches := by
+        rcases labels a with last | mem
+        · rcases labels b with lastb | memb
+          · exact (lt_irrefl out (by simpa [last, lastb] using order)).elim
+          · exact (lt_asymm (by simpa [last] using order) (before (label b) memb)).elim
+        · exact mem
+      let r : {r // r ∈ branches} := ⟨label a, early⟩
+      have h := hcenter r a (by simp [bucket, r]) b (by simpa [below] using not_lt_of_ge order.le) hab
+      have cmem : center r ∈ S := Finset.mem_image.mpr ⟨r, Finset.mem_univ _, rfl⟩
+      exact h.elim (fun e => Or.inl (by simpa only [e] using cmem)) (fun e => Or.inr (by simpa only [e] using cmem))
+    rcases lt_or_gt_of_ne unequal with order | order
+    · exact forward u v huv order
+    · exact (forward v u huv.symm order).symm
 
 end ClosingTheta
 
@@ -23142,126 +23234,126 @@ open PetersenCutTrace PetersenFirstGroup
 
 abbrev Vertex := Fin 12
 
-def edges : List (Vertex \ensuremath{\times} Vertex) :=
-{[}(0,1),(0,2),(2,3),(3,4),(4,5),(5,6),(6,1),
-(0,7),(7,8),(8,9),(9,10),(10,11),(11,1){]}
+def edges : List (Vertex × Vertex) :=
+  [(0,1),(0,2),(2,3),(3,4),(4,5),(5,6),(6,1),
+   (0,7),(7,8),(8,9),(9,10),(10,11),(11,1)]
 
-def thetaF (x : Vertex \ensuremath{\to} Bool) : Bool := edges.any (fun e =\textgreater{} x e.1 \&\& x e.2)
+def thetaF (x : Vertex → Bool) : Bool := edges.any (fun e => x e.1 && x e.2)
 
-lemma noLoops : \ensuremath{\forall} e \ensuremath{\in} edges, e.1 \ensuremath{\neq} e.2 := by decide
+lemma noLoops : ∀ e ∈ edges, e.1 ≠ e.2 := by decide
 
 def graph : SimpleGraph Vertex where
-Adj a b := (a,b) \ensuremath{\in} edges \ensuremath{\vee} (b,a) \ensuremath{\in} edges
-symm := \ensuremath{\langle}fun \_ \_ h =\textgreater{} h.symm\ensuremath{\rangle}
-loopless := \ensuremath{\langle}fun v h =\textgreater{} h.elim (fun he =\textgreater{} noLoops (v,v) he rfl) (fun he =\textgreater{} noLoops (v,v) he rfl)\ensuremath{\rangle}
+  Adj a b := (a,b) ∈ edges ∨ (b,a) ∈ edges
+  symm := ⟨fun _ _ h => h.symm⟩
+  loopless := ⟨fun v h => h.elim (fun he => noLoops (v,v) he rfl) (fun he => noLoops (v,v) he rfl)⟩
 
-instance graphDecidable : DecidableRel graph.Adj := fun a b =\textgreater{}
-inferInstanceAs (Decidable ((a,b) \ensuremath{\in} edges \ensuremath{\vee} (b,a) \ensuremath{\in} edges))
+instance graphDecidable : DecidableRel graph.Adj := fun a b =>
+  inferInstanceAs (Decidable ((a,b) ∈ edges ∨ (b,a) ∈ edges))
 
 lemma noSquareGraph : NoSquare graph := by
-unfold NoSquare
-decide +kernel
+  unfold NoSquare
+  decide +kernel
 
-lemma alternateNeighbors : \ensuremath{\forall} i j : Vertex, graph.Adj i j \ensuremath{\to} \ensuremath{\exists} u v,
-graph.Adj i u \ensuremath{\wedge} graph.Adj j v \ensuremath{\wedge} u \ensuremath{\neq} j \ensuremath{\wedge} v \ensuremath{\neq} i \ensuremath{\wedge} \ensuremath{\neg} graph.Adj u v := by
-decide +kernel
+lemma alternateNeighbors : ∀ i j : Vertex, graph.Adj i j → ∃ u v,
+    graph.Adj i u ∧ graph.Adj j v ∧ u ≠ j ∧ v ≠ i ∧ ¬ graph.Adj u v := by
+  decide +kernel
 
-lemma theta\_graph (x : Vertex \ensuremath{\to} Bool) : thetaF x = true \ensuremath{\leftrightarrow}
-\ensuremath{\exists} u v : Vertex, graph.Adj u v \ensuremath{\wedge} x u = true \ensuremath{\wedge} x v = true := by
-simp only {[}thetaF, List.any\_eq\_true, Bool.and\_eq\_true, Prod.exists{]}
-constructor
-\ensuremath{\cdot} rintro \ensuremath{\langle}u,v,h,hu,hv\ensuremath{\rangle}
-exact \ensuremath{\langle}u,v,Or.inl h,hu,hv\ensuremath{\rangle}
-\ensuremath{\cdot} rintro \ensuremath{\langle}u,v,h,hu,hv\ensuremath{\rangle}
-exact h.elim (fun h =\textgreater{} \ensuremath{\langle}u,v,h,hu,hv\ensuremath{\rangle}) (fun h =\textgreater{} \ensuremath{\langle}v,u,h,hv,hu\ensuremath{\rangle})
+lemma theta_graph (x : Vertex → Bool) : thetaF x = true ↔
+    ∃ u v : Vertex, graph.Adj u v ∧ x u = true ∧ x v = true := by
+  simp only [thetaF, List.any_eq_true, Bool.and_eq_true, Prod.exists]
+  constructor
+  · rintro ⟨u,v,h,hu,hv⟩
+    exact ⟨u,v,Or.inl h,hu,hv⟩
+  · rintro ⟨u,v,h,hu,hv⟩
+    exact h.elim (fun h => ⟨u,v,h,hu,hv⟩) (fun h => ⟨v,u,h,hv,hu⟩)
 
 lemma depends (v : Vertex) : Dep thetaF v := by
-have witnesses : \ensuremath{\forall} v : Vertex, \ensuremath{\exists} w : Vertex,
-thetaF (Function.update (fun i =\textgreater{} decide (i = w)) v true) = true \ensuremath{\wedge}
-thetaF (fun i =\textgreater{} decide (i = w)) = false \ensuremath{\wedge} w \ensuremath{\neq} v := by decide +kernel
-obtain \ensuremath{\langle}w, hy, hn, different\ensuremath{\rangle} := witnesses v
-refine \ensuremath{\langle}fun i =\textgreater{} decide (i = w), ?\_\ensuremath{\rangle}
-have h : decide (v = w) = false := by simp {[}different.symm{]}
-simp only {[}h, Bool.not\_false, hy, hn{]}
-decide
+  have witnesses : ∀ v : Vertex, ∃ w : Vertex,
+      thetaF (Function.update (fun i => decide (i = w)) v true) = true ∧
+      thetaF (fun i => decide (i = w)) = false ∧ w ≠ v := by decide +kernel
+  obtain ⟨w, hy, hn, different⟩ := witnesses v
+  refine ⟨fun i => decide (i = w), ?_⟩
+  have h : decide (v = w) = false := by simp [different.symm]
+  simp only [h, Bool.not_false, hy, hn]
+  decide
 
-lemma nonconstant : \ensuremath{\exists} x y : Vertex \ensuremath{\to} Bool, thetaF x \ensuremath{\neq} thetaF y := dep\_nc (depends 0)
+lemma nonconstant : ∃ x y : Vertex → Bool, thetaF x ≠ thetaF y := dep_nc (depends 0)
 
-lemma restrictions\_nonconstant (v : Vertex) (b : Bool) : \ensuremath{\exists} x y : Vertex \ensuremath{\to} Bool,
-thetaF (Function.update x v b) \ensuremath{\neq} thetaF (Function.update y v b) := by
-have samples : \ensuremath{\forall} (v : Vertex) (b : Bool),
-thetaF (Function.update (fun \_ =\textgreater{} false) v b) = false \ensuremath{\wedge}
-thetaF (Function.update (fun \_ =\textgreater{} true) v b) = true := by decide +kernel
-obtain \ensuremath{\langle}hn,hy\ensuremath{\rangle} := samples v b
-exact \ensuremath{\langle}fun \_ =\textgreater{} false, fun \_ =\textgreater{} true, by rw {[}hn,hy{]}; decide\ensuremath{\rangle}
+lemma restrictions_nonconstant (v : Vertex) (b : Bool) : ∃ x y : Vertex → Bool,
+    thetaF (Function.update x v b) ≠ thetaF (Function.update y v b) := by
+  have samples : ∀ (v : Vertex) (b : Bool),
+      thetaF (Function.update (fun _ => false) v b) = false ∧
+      thetaF (Function.update (fun _ => true) v b) = true := by decide +kernel
+  obtain ⟨hn,hy⟩ := samples v b
+  exact ⟨fun _ => false, fun _ => true, by rw [hn,hy]; decide⟩
 
-lemma cover\_at\_least\_six (S : Finset Vertex)
-(cover : \ensuremath{\forall} u v, graph.Adj u v \ensuremath{\to} u \ensuremath{\in} S \ensuremath{\vee} v \ensuremath{\in} S) : 6 \ensuremath{\leq} S.card := by
-classical
-let left : Fin 6 \ensuremath{\to} Vertex := !{[}0,3,5,7,9,11{]}
-let right : Fin 6 \ensuremath{\to} Vertex := !{[}2,4,6,8,10,1{]}
-have adjacent : \ensuremath{\forall} i, graph.Adj (left i) (right i) := by decide +kernel
-have apart : \ensuremath{\forall} i j : Fin 6, i \ensuremath{\neq} j \ensuremath{\to}
-left i \ensuremath{\neq} left j \ensuremath{\wedge} left i \ensuremath{\neq} right j \ensuremath{\wedge} right i \ensuremath{\neq} left j \ensuremath{\wedge} right i \ensuremath{\neq} right j := by
-decide +kernel
-let pick (i : Fin 6) := if left i \ensuremath{\in} S then left i else right i
-have picked : \ensuremath{\forall} i, pick i \ensuremath{\in} S := by
-intro i
-dsimp {[}pick{]}
-split
-\ensuremath{\cdot} assumption
-\ensuremath{\cdot} exact (cover \_ \_ (adjacent i)).resolve\_left `left i \ensuremath{\notin} S'
-have inj : Function.Injective pick := by
-intro i j h
-by\_contra unequal
-obtain \ensuremath{\langle}hll,hlr,hrl,hrr\ensuremath{\rangle} := apart i j unequal
-dsimp {[}pick{]} at h
-split at h \textless;\textgreater{} split at h \textless;\textgreater{} contradiction
-have subset : Finset.univ.image pick \ensuremath{\subseteq} S := by
-intro v hv
-obtain \ensuremath{\langle}i,\_,rfl\ensuremath{\rangle} := Finset.mem\_image.mp hv
-exact picked i
-have bound := Finset.card\_le\_card subset
-rw {[}Finset.card\_image\_of\_injective \_ inj{]} at bound
-simpa using bound
+lemma cover_at_least_six (S : Finset Vertex)
+    (cover : ∀ u v, graph.Adj u v → u ∈ S ∨ v ∈ S) : 6 ≤ S.card := by
+  classical
+  let left : Fin 6 → Vertex := ![0,3,5,7,9,11]
+  let right : Fin 6 → Vertex := ![2,4,6,8,10,1]
+  have adjacent : ∀ i, graph.Adj (left i) (right i) := by decide +kernel
+  have apart : ∀ i j : Fin 6, i ≠ j →
+      left i ≠ left j ∧ left i ≠ right j ∧ right i ≠ left j ∧ right i ≠ right j := by
+    decide +kernel
+  let pick (i : Fin 6) := if left i ∈ S then left i else right i
+  have picked : ∀ i, pick i ∈ S := by
+    intro i
+    dsimp [pick]
+    split
+    · assumption
+    · exact (cover _ _ (adjacent i)).resolve_left ‹left i ∉ S›
+  have inj : Function.Injective pick := by
+    intro i j h
+    by_contra unequal
+    obtain ⟨hll,hlr,hrl,hrr⟩ := apart i j unequal
+    dsimp [pick] at h
+    split at h <;> split at h <;> contradiction
+  have subset : Finset.univ.image pick ⊆ S := by
+    intro v hv
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hv
+    exact picked i
+  have bound := Finset.card_le_card subset
+  rw [Finset.card_image_of_injective _ inj] at bound
+  simpa using bound
 
-lemma least\_six\_branches {gs : List Gate} {out : Nat} (least : Least 12 thetaF gs out) :
-6 \ensuremath{\leq} (circuitBranchWires (n := 12) gs).card := by
-classical
-have outValid : out \textless{} 12 + gs.length := by
-by\_contra! after
-obtain \ensuremath{\langle}x,y,different\ensuremath{\rangle} := least.ncv nonconstant
-exact different ((vl\_beyond gs x out after).trans (vl\_beyond gs y out after).symm)
-let outWire : Fin (12 + gs.length) := \ensuremath{\langle}out,outValid\ensuremath{\rangle}
-have live := least\_read\_edge\_live least nonconstant depends restrictions\_nonconstant outValid
-let label : Vertex \ensuremath{\to} Fin (12 + gs.length) := firstInputBoundary least.hcl outWire live
-let branches := circuitBranchWires (n := 12) gs
-have computes (x : Vertex \ensuremath{\to} Bool) : vl gs x outWire.val = PetersenScratch.edgeValue graph x := by
-change vl gs x out = \_
-rw {[}least.hev, Bool.eq\_iff\_iff, theta\_graph{]}
-simp only {[}PetersenScratch.edgeValue, decide\_eq\_true\_eq{]}
-have marked (S : Finset Vertex) : vl gs (setInput S) outWire.val = true \ensuremath{\leftrightarrow}
-BranchGraph.containsEdge graph S := by
-change vl gs (setInput S) out = true \ensuremath{\leftrightarrow} \_
-rw {[}least.hev,theta\_graph{]}
-simp only {[}setInput,decide\_eq\_true\_eq,BranchGraph.containsEdge{]}
-tauto
-have independent (r) : BranchGraph.Independent graph (BranchGroupsLean.bucket label r) :=
-firstInputGroup\_independent least.hcl outWire live (predecessors\_nodup least nonconstant)
-graph computes alternateNeighbors r
-have labels (v : Vertex) : label v = outWire \ensuremath{\vee} label v \ensuremath{\in} branches := by
-have stopped := FirstBranchRoute.first\_stops (readEdge gs) outWire (read\_order least.hcl) live (inputWire gs v)
-exact stopped.elim Or.inl (fun h =\textgreater{} Or.inr (in\_circuit\_branches.mpr h))
-have before (r) (member : r \ensuremath{\in} branches) : r \textless{} outWire := by
-obtain \ensuremath{\langle}a,\_,path,\_,\_\ensuremath{\rangle} := in\_circuit\_branches.mp member
-exact lt\_of\_lt\_of\_le (read\_order least.hcl path) (wire\_le\_output least.hcl outWire live a)
-have twins (r) (member : r \ensuremath{\in} branches) : BranchGraph.TwinGroup graph
-(BranchGroupsLean.below label r) (BranchGroupsLean.bucket label r) :=
-circuit\_branch\_class\_twins least.hcl outWire live graph marked r
-(le\_of\_lt (before r member)) (Or.inr (in\_circuit\_branches.mp member)) (independent r)
-obtain \ensuremath{\langle}S,small,cover\ensuremath{\rangle} := cover\_from\_groups graph noSquareGraph label outWire branches
-labels before independent twins
-exact (cover\_at\_least\_six S cover).trans small
+lemma least_six_branches {gs : List Gate} {out : Nat} (least : Least 12 thetaF gs out) :
+    6 ≤ (circuitBranchWires (n := 12) gs).card := by
+  classical
+  have outValid : out < 12 + gs.length := by
+    by_contra! after
+    obtain ⟨x,y,different⟩ := least.ncv nonconstant
+    exact different ((vl_beyond gs x out after).trans (vl_beyond gs y out after).symm)
+  let outWire : Fin (12 + gs.length) := ⟨out,outValid⟩
+  have live := least_read_edge_live least nonconstant depends restrictions_nonconstant outValid
+  let label : Vertex → Fin (12 + gs.length) := firstInputBoundary least.hcl outWire live
+  let branches := circuitBranchWires (n := 12) gs
+  have computes (x : Vertex → Bool) : vl gs x outWire.val = PetersenScratch.edgeValue graph x := by
+    change vl gs x out = _
+    rw [least.hev, Bool.eq_iff_iff, theta_graph]
+    simp only [PetersenScratch.edgeValue, decide_eq_true_eq]
+  have marked (S : Finset Vertex) : vl gs (setInput S) outWire.val = true ↔
+      BranchGraph.containsEdge graph S := by
+    change vl gs (setInput S) out = true ↔ _
+    rw [least.hev,theta_graph]
+    simp only [setInput,decide_eq_true_eq,BranchGraph.containsEdge]
+    tauto
+  have independent (r) : BranchGraph.Independent graph (BranchGroupsLean.bucket label r) :=
+    firstInputGroup_independent least.hcl outWire live (predecessors_nodup least nonconstant)
+      graph computes alternateNeighbors r
+  have labels (v : Vertex) : label v = outWire ∨ label v ∈ branches := by
+    have stopped := FirstBranchRoute.first_stops (readEdge gs) outWire (read_order least.hcl) live (inputWire gs v)
+    exact stopped.elim Or.inl (fun h => Or.inr (in_circuit_branches.mpr h))
+  have before (r) (member : r ∈ branches) : r < outWire := by
+    obtain ⟨a,_,path,_,_⟩ := in_circuit_branches.mp member
+    exact lt_of_lt_of_le (read_order least.hcl path) (wire_le_output least.hcl outWire live a)
+  have twins (r) (member : r ∈ branches) : BranchGraph.TwinGroup graph
+      (BranchGroupsLean.below label r) (BranchGroupsLean.bucket label r) :=
+    circuit_branch_class_twins least.hcl outWire live graph marked r
+      (le_of_lt (before r member)) (Or.inr (in_circuit_branches.mp member)) (independent r)
+  obtain ⟨S,small,cover⟩ := cover_from_groups graph noSquareGraph label outWire branches
+    labels before independent twins
+  exact (cover_at_least_six S cover).trans small
 
 end ClosingTheta
 
@@ -23270,74 +23362,75 @@ namespace ClosingTheta
 open PEqualNP.MetaComplexity.Helpers PEqualNP.MetaComplexity.Helpers.Readers
 open PetersenCutTrace PetersenFirstGroup
 
-lemma parameter\_edges (u v : Vertex) :
-(u.val,v.val) \ensuremath{\in} PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 \ensuremath{\leftrightarrow} (u,v) \ensuremath{\in} edges := by
-revert u v
-decide +kernel
+lemma parameter_edges (u v : Vertex) :
+    (u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 ↔ (u,v) ∈ edges := by
+  revert u v
+  decide +kernel
 
-lemma positive\_lower (C : Circuit) (mono : Monotone2 C)
-(computes : \ensuremath{\forall} x : Vertex \ensuremath{\to} Bool, C.eval (List.ofFn x) = thetaF x) : 18 \ensuremath{\leq} C.size := by
-have coverExists : \ensuremath{\exists} S : Finset Vertex,
-(\ensuremath{\forall} u v : Vertex, (u.val,v.val) \ensuremath{\in} PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 \ensuremath{\to} u \ensuremath{\in} S \ensuremath{\vee} v \ensuremath{\in} S) \ensuremath{\wedge} S.card = 6 := by
-refine \ensuremath{\langle}{0,1,3,5,8,10}, ?\_, by decide\ensuremath{\rangle}
-decide +kernel
-have coverMin : \ensuremath{\forall} S : Finset Vertex,
-(\ensuremath{\forall} u v : Vertex, (u.val,v.val) \ensuremath{\in} PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 \ensuremath{\to} u \ensuremath{\in} S \ensuremath{\vee} v \ensuremath{\in} S) \ensuremath{\to} 6 \ensuremath{\leq} S.card := by
-intro S cov
-apply cover\_at\_least\_six S
-intro u v adjacent
-rcases adjacent with edge \textbar{} edge
-\ensuremath{\cdot} exact cov u v ((parameter\_edges u v).mpr edge)
-\ensuremath{\cdot} exact (cov v u ((parameter\_edges v u).mpr edge)).symm
-have ev (x : Vertex \ensuremath{\to} Bool) : C.eval (List.ofFn x) = true \ensuremath{\leftrightarrow}
-\ensuremath{\exists} u v : Vertex, (u.val,v.val) \ensuremath{\in} PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 \ensuremath{\wedge}
-x u = true \ensuremath{\wedge} x v = true := by
-rw {[}computes{]}
-simp only {[}thetaF,List.any\_eq\_true,Bool.and\_eq\_true,Prod.exists,parameter\_edges{]}
-exact (PEqualNP.Outside.L615Aux.Theta.theta\_exact 0 5 5 6 C.size
-(by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-coverExists coverMin).mp \ensuremath{\langle}C,mono,le\_refl \_,ev\ensuremath{\rangle}
+lemma positive_lower (C : Circuit) (mono : Monotone2 C)
+    (computes : ∀ x : Vertex → Bool, C.eval (List.ofFn x) = thetaF x) : 18 ≤ C.size := by
+  have coverExists : ∃ S : Finset Vertex,
+      (∀ u v : Vertex, (u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 → u ∈ S ∨ v ∈ S) ∧ S.card = 6 := by
+    refine ⟨{0,1,3,5,8,10}, ?_, by decide⟩
+    decide +kernel
+  have coverMin : ∀ S : Finset Vertex,
+      (∀ u v : Vertex, (u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 → u ∈ S ∨ v ∈ S) → 6 ≤ S.card := by
+    intro S cov
+    apply cover_at_least_six S
+    intro u v adjacent
+    rcases adjacent with edge | edge
+    · exact cov u v ((parameter_edges u v).mpr edge)
+    · exact (cov v u ((parameter_edges v u).mpr edge)).symm
+  have ev (x : Vertex → Bool) : C.eval (List.ofFn x) = true ↔
+      ∃ u v : Vertex, (u.val,v.val) ∈ PEqualNP.Outside.L615Aux.Theta.thetaEdges 0 5 5 ∧
+        x u = true ∧ x v = true := by
+    rw [computes]
+    simp only [thetaF,List.any_eq_true,Bool.and_eq_true,Prod.exists,parameter_edges]
+  exact (PEqualNP.Outside.L615Aux.Theta.theta_exact 0 5 5 6 C.size
+    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    coverExists coverMin).mp ⟨C,mono,le_refl _,ev⟩
 
 /-- The literal project proposition, with no unproved circuit bound as a hypothesis. -/
-theorem not\_hasCircuitSize\_seventeen : \ensuremath{\neg} HasCircuitSize 12 thetaF 17 := by
-intro candidate
-obtain \ensuremath{\langle}gs,out,least,bound\ensuremath{\rangle} := exists\_least 12 thetaF 17 nonconstant candidate
-have outValid : out \textless{} 12 + gs.length := by
-by\_contra! after
-obtain \ensuremath{\langle}x,y,different\ensuremath{\rangle} := least.ncv nonconstant
-exact different ((vl\_beyond gs x out after).trans (vl\_beyond gs y out after).symm)
-let embedding : Fin (12 + gs.length) \ensuremath{\hookrightarrow} Nat := \ensuremath{\langle}Fin.val, fun \_ \_ h =\textgreater{} Fin.ext h\ensuremath{\rangle}
-let branches := (circuitBranchWires (n := 12) gs).map embedding
-have six : 6 \ensuremath{\leq} branches.card := by
-simpa only {[}branches,Finset.card\_map{]} using least\_six\_branches least
-have used := least\_wire\_used least nonconstant depends restrictions\_nonconstant
-have doubles (w : Nat) (member : w \ensuremath{\in} branches) :
-\ensuremath{\exists} p q, p \ensuremath{\neq} q \ensuremath{\wedge} Reads gs p w \ensuremath{\wedge} Reads gs q w := by
-obtain \ensuremath{\langle}i,branched,same\ensuremath{\rangle} := Finset.mem\_map.mp member
-have readers := branch\_slots\_of\_read\_edges (in\_circuit\_branches.mp branched)
-exact (show i.val = w from same) \ensuremath{\triangleright} readers
-have budget := branching\_budget least.hcl outValid used branches doubles
-have noNot : \ensuremath{\forall} g \ensuremath{\in} gs, g.op \ensuremath{\neq} GateOp.not := by
-intro g hg hop
-have positive := one\_not\_gate\_positive \ensuremath{\langle}g,hg,hop\ensuremath{\rangle}
-omega
-let C : Circuit := \ensuremath{\langle}gs,out\ensuremath{\rangle}
-have mono : Monotone2 C := by
-intro g hg
-obtain \ensuremath{\langle}hop,hinputs\ensuremath{\rangle} := (clean\_nok 12 gs least.hcl g hg).1
-refine \ensuremath{\langle}?\_,hinputs\ensuremath{\rangle}
-simp only {[}Set.mem\_insert\_iff,Set.mem\_singleton\_iff{]} at hop \ensuremath{\vdash}
-rcases hop with h \textbar{} h \textbar{} h
-\ensuremath{\cdot} exact Or.inl h
-\ensuremath{\cdot} exact Or.inr h
-\ensuremath{\cdot} exact (noNot g hg h).elim
-have computes (x : Vertex \ensuremath{\to} Bool) : C.eval (List.ofFn x) = thetaF x := least.hev x
-have lower := positive\_lower C mono computes
-change 18 \ensuremath{\leq} gs.length at lower
-omega
+theorem not_hasCircuitSize_seventeen : ¬ HasCircuitSize 12 thetaF 17 := by
+  intro candidate
+  obtain ⟨gs,out,least,bound⟩ := exists_least 12 thetaF 17 nonconstant candidate
+  have outValid : out < 12 + gs.length := by
+    by_contra! after
+    obtain ⟨x,y,different⟩ := least.ncv nonconstant
+    exact different ((vl_beyond gs x out after).trans (vl_beyond gs y out after).symm)
+  let embedding : Fin (12 + gs.length) ↪ Nat := ⟨Fin.val, fun _ _ h => Fin.ext h⟩
+  let branches := (circuitBranchWires (n := 12) gs).map embedding
+  have six : 6 ≤ branches.card := by
+    simpa only [branches,Finset.card_map] using least_six_branches least
+  have used := least_wire_used least nonconstant depends restrictions_nonconstant
+  have doubles (w : Nat) (member : w ∈ branches) :
+      ∃ p q, p ≠ q ∧ Reads gs p w ∧ Reads gs q w := by
+    obtain ⟨i,branched,same⟩ := Finset.mem_map.mp member
+    have readers := branch_slots_of_read_edges (in_circuit_branches.mp branched)
+    exact (show i.val = w from same) ▸ readers
+  have budget := branching_budget least.hcl outValid used branches doubles
+  have noNot : ∀ g ∈ gs, g.op ≠ GateOp.not := by
+    intro g hg hop
+    have positive := one_not_gate_positive ⟨g,hg,hop⟩
+    omega
+  let C : Circuit := ⟨gs,out⟩
+  have mono : Monotone2 C := by
+    intro g hg
+    obtain ⟨hop,hinputs⟩ := (clean_nok 12 gs least.hcl g hg).1
+    refine ⟨?_,hinputs⟩
+    simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hop ⊢
+    rcases hop with h | h | h
+    · exact Or.inl h
+    · exact Or.inr h
+    · exact (noNot g hg h).elim
+  have computes (x : Vertex → Bool) : C.eval (List.ofFn x) = thetaF x := least.hev x
+  have lower := positive_lower C mono computes
+  change 18 ≤ gs.length at lower
+  omega
 
-\#print axioms not\_hasCircuitSize\_seventeen
-\#print axioms cover\_from\_groups
+#print axioms not_hasCircuitSize_seventeen
+#print axioms cover_from_groups
+\end{verbatim}
 
 \section{Charged circuit sizes in the PEqualNP programme: theta graphs and cycles with leaves, after jiaxun530 and fengqiaoqu}
 \label{section-library-0689}
@@ -23822,6 +23915,7 @@ branching carriers \(b(v)\) are distinct singleton carriers.
 Let \(A\) consist of the marked roots in \(S\) whose two cycle neighbors
 are outside \(S\). We first prove
 \begin{equation}
+\label{theorem-thm-spaced-leaves-eq-collective-leaf-budget}
                               q\ge |S|+|A|.
 \end{equation}
 
@@ -23883,7 +23977,7 @@ Every selected marked root outside \(A\) contributes to at least one
 \[\sum_i x_i-|A|\le\sum_i b_i
  \le\sum_i c_i-\sum_i k_i+2\sum_i x_i-r.\]
 Rearranging yields \(|S|+|A|\ge r+\sum_i k_i=\tau(G)\).
-Together with~[eq:collective-leaf-budget], this proves
+Together with~(\ref{theorem-thm-spaced-leaves-eq-collective-leaf-budget}), this proves
 \(g\ge n+\tau(G)-1=m+\tau(G)-1\).
 
 The cover-star construction attains this number. If a charged circuit
@@ -24286,6 +24380,7 @@ For every leaf \(\ell\), deleting \(\ell\) leaves a smaller graph in
 \(x_\ell=0\) would save one gate and minimality would give
 \(C_+(G)\ge1+(m-1)+\tau-1=m+\tau-1\). Consequently
 \begin{equation}
+\label{proposition-prop-unicyclic-reduction-eq-critical-leaf}
                          \tau(G-\ell)=\tau-1
 \end{equation}
 for every leaf. In particular no vertex has two leaf neighbors: a cover
@@ -24299,7 +24394,7 @@ edges. A minimum cover of \(G\) may be chosen to contain \(p\), by exchanging
 \(\ell\) for \(p\). Removing \(p\) from it covers \(H\), whereas adjoining \(p\)
 to any cover of \(H\) covers \(G\). Thus \(\tau(H)=\tau-1\).
 The two cofactors at \(\ell\) are \(F_{G-\ell}\) and \(x_p\mathbin{\vee}F_H\).
-By minimality, [eq:critical-leaf], and the free-input equality,
+By minimality, (\ref{proposition-prop-unicyclic-reduction-eq-critical-leaf}), and the free-input equality,
 both have positive complexity at least \(m+\tau-3\).
 Both are nonconstant. Lemma~\ref{lemma-lem-binary-elimination} saves two gates
 for at least one of them, giving the forbidden bound \(m+\tau-1\) for \(G\).
@@ -24310,7 +24405,7 @@ or degree three with two leaf children. Both possibilities were excluded.
 Hence all off-cycle vertices are individual pendant leaves at cycle
 roots; subcubicity permits at most one at each root. The exact cycle
 bound excludes zero leaves. One leaf is excluded by
-[eq:critical-leaf]: a minimum cycle cover containing its prescribed
+(\ref{proposition-prop-unicyclic-reduction-eq-critical-leaf}): a minimum cycle cover containing its prescribed
 root exists by rotation, so adjoining that leaf does not increase the
 cover number.
 
@@ -24327,7 +24422,7 @@ marked root is left. The decrease in cover number is
   +\left\lfloor\frac{b-1}{2}\right\rfloor
   -\left\lfloor\frac{a+b-1}{2}\right\rfloor,\]
 which equals one exactly when both \(a,b\) are odd, and zero otherwise.
-Equation~[eq:critical-leaf] forces every consecutive-root arc to
+Equation~(\ref{proposition-prop-unicyclic-reduction-eq-critical-leaf}) forces every consecutive-root arc to
 be odd. This proves the description of a smallest counterexample.
 The equivalence follows by minimality in one direction and inclusion
 of the subclass in \(\mathcal U\) in the other.
@@ -24527,6 +24622,7 @@ No comparison between \(W_0\) and \(W_t\) is needed.
 
 Starting with \(i=1\), maintain
 \begin{equation}
+\label{lemma-lem-general-marked-path-eq-marked-path-scan}
  L_i=W_i,\qquad W_{i-1}\ne W_i.
 \end{equation}
 If \(i=t\), this contradicts \(L_t\ne W_t\). Suppose \(i<t\).
@@ -24535,7 +24631,7 @@ of \(v_{i+1}\), so \(L_{i+1}\) is one of them. It cannot be \(W_i\):
 that gate would first-create \(v_iv_{i+1}\) and both pendant edges,
 while \(v_i\) has the distinct incident-edge creation \(W_{i-1}\).
 The local common-cut obstruction excludes this. Hence
-\(L_{i+1}=W_{i+1}\), and~[eq:marked-path-scan] advances by one.
+\(L_{i+1}=W_{i+1}\), and~(\ref{lemma-lem-general-marked-path-eq-marked-path-scan}) advances by one.
 
 If \(W_{i+1}=W_i\), then \(i+1<t\), because \(W_{t-1}\ne W_t\).
 The pendant creation \(L_i=W_i\) cannot also first-create the
@@ -24545,7 +24641,7 @@ edge \(v_{i+2}v_{i+3}\): neither endpoint is a cycle neighbor of
 consumptions of \(v_{i+2}\) are now \(W_i\) and \(W_{i+2}\).
 Its pendant creation cannot be \(W_i\), which already first-creates
 the pendant edge at the nonadjacent root \(v_i\). Thus
-\(L_{i+2}=W_{i+2}\), and~[eq:marked-path-scan] advances by two.
+\(L_{i+2}=W_{i+2}\), and~(\ref{lemma-lem-general-marked-path-eq-marked-path-scan}) advances by two.
 
 The index always increases and remains at most \(t\). It eventually
 reaches \(t\), giving the endpoint contradiction. This excludes every
@@ -24592,6 +24688,7 @@ All pendant edges together with \(d_i\) disjoint internal path
 edges on each arc form a matching of the same size. This also
 applies when \(r=1\) or \(r=N\). Consequently
 \begin{equation}
+\label{theorem-thm-zero-extra-branch-odd-arcs-eq-odd-arcs-cover-number}
  n=m=N+r,\qquad \tau(G)=r+\sum_i d_i=\frac{N+r}{2}.
 \end{equation}
 
@@ -24619,6 +24716,7 @@ to \(S\). Since the complement of \(S\) is independent, its \(N-|S|\)
 vertices are incident with \(2(N-|S|)\) distinct cycle edges.
 Hence
 \begin{equation}
+\label{theorem-thm-zero-extra-branch-odd-arcs-eq-selected-cycle-edges}
                          h=2|S|-N.
 \end{equation}
 On an odd marked arc, membership in \(S\) changes across each mixed
@@ -24667,9 +24765,9 @@ marked root at both ends: its bordering arcs are distinct cyclic
 arcs, and no selected component crosses that root.
 
 In every case, either the whole-cycle estimate applies or
-[eq:selected-cycle-edges] gives
+(\ref{theorem-thm-zero-extra-branch-odd-arcs-eq-selected-cycle-edges}) gives
 \(|S|\ge(N+r)/2=\tau(G)\). Finally, \(q=|S|\) and
-[eq:odd-arcs-cover-number] imply
+(\ref{theorem-thm-zero-extra-branch-odd-arcs-eq-odd-arcs-cover-number}) imply
 \[g=n-1+q\ge m+\tau(G)-1.\]
 \end{proof}
 
@@ -24835,7 +24933,7 @@ satisfies \(q>|S|+|A|\).
 
 
 \begin{proof}
-As in~[eq:odd-arcs-cover-number], a matching consisting
+As in~(\ref{theorem-thm-zero-extra-branch-odd-arcs-eq-odd-arcs-cover-number}), a matching consisting
 of all pendant edges and alternating internal path edges, and
 a cover containing all roots and alternating internal vertices,
 give
@@ -24990,6 +25088,7 @@ Put \(n=r+s+L-1\) and \(m=r+s+L=n+1\). The graph has minimum degree
 two, and its only cycles are the two given ones, so it has no four-cycle.
 Its cover number is
 \begin{equation}
+\label{theorem-thm-barbell-eq-barbell-cover}
  \tau(G)=\left\lceil\frac r2\right\rceil+
          \left\lceil\frac s2\right\rceil+
          \left\lfloor\frac{L-1}{2}\right\rfloor.
@@ -24999,7 +25098,7 @@ sets and the internal path on \(L-1\) vertices. Each cycle requires its
 ceiling half-size, and the internal path requires its floor half-size.
 For equality, choose minimum cycle covers containing both hubs and a
 minimum cover of the internal path. The hubs cover both attachment edges
-(or the joining edge if \(L=1\)). This proves~[eq:barbell-cover].
+(or the joining edge if \(L=1\)). This proves~(\ref{theorem-thm-barbell-eq-barbell-cover}).
 It implies \(2\tau(G)\le m\) if either cycle is even, and always
 \(2\tau(G)\le m+1\).
 
@@ -25021,6 +25120,7 @@ a cover, so \(m=Q\le2|S|\le n\), impossible. Otherwise let \(c\ge1\)
 be the number of nontrivial components of the induced forest.
 Then \(|A|=|I|+c\), and therefore
 \begin{equation}
+\label{theorem-thm-barbell-eq-barbell-slots}
                          m+c\le2\tau(G).
 \end{equation}
 If either cycle is even this contradicts \(2\tau(G)\le m\).
@@ -25031,7 +25131,7 @@ would alternate around an odd cycle. Those two edges lie in different
 components of \(G[S]\). If they were connected, the entire joining path
 would lie in \(S\), including an internal degree-two vertex with both
 neighbors selected. That contradicts minimality. Hence \(c\ge2\), and
-[eq:barbell-slots] gives \(m+2\le2\tau(G)\le m+1\), again
+(\ref{theorem-thm-barbell-eq-barbell-slots}) gives \(m+2\le2\tau(G)\le m+1\), again
 impossible. Positive size is consequently at least
 \(n+\tau(G)=m+\tau(G)-1\) throughout the stated range.
 
@@ -25225,6 +25325,7 @@ In particular, for the cycle \(0,1,\ldots,7,0\) with additional edges
 The graph has \(n=2k+2\) vertices and \(2k+2\) edges. Its induced cycle has
 cover number \(k\). Thus every normalized circuit satisfies
 \begin{equation}
+\label{theorem-thm-leaves-eq-leafbudget}
                    g\ge3k+1+t,
 \end{equation}
 where \(t\) counts NOT gates.
@@ -25247,10 +25348,10 @@ A star with \(d\) assigned edges costs \(d\) gates: \(d-1\) OR gates on its
 neighbors and one AND with its center. Joining the \(|S|\) stars uses
 \(|S|-1\) further gates, for a total \(|E|+|S|-1\).
 This gives upper bounds \(3k+1\) and \(3k+2\) in the two cases.
-Equation~[eq:leafbudget] settles the same-parity case.
+Equation~(\ref{theorem-thm-leaves-eq-leafbudget}) settles the same-parity case.
 
 Now suppose the roots have opposite parity, and normalize a circuit of
-at most \(3k+1\) gates. Equation~[eq:leafbudget] forces exactly
+at most \(3k+1\) gates. Equation~(\ref{theorem-thm-leaves-eq-leafbudget}) forces exactly
 \(3k+1\) gates and \(t=0\), so this normalized circuit is positive.
 Let \(S\) be the eligible \emph{cycle} vertices. Every cycle edge has
 endpoints of degree at least two. Lemma~\ref{lemma-lem-carrier} therefore
@@ -25547,7 +25648,7 @@ normalized positive circuit for \(F_G\) has \(n+\tau(G)-1\) gates. Its eligible
 set \(S\) is a minimum cover, its branching wires are precisely \(b(v)\) for
 \(v\in S\), and each has exactly two consumers and singleton support
 \(\{v\}\). Moreover every \(v\in S\) satisfies
-\begin{equation}
+\begin{equation}\label{lemma-lem-slots-eq-slots}
  |N(v)\setminus S|+\mathbf 1_{N(v)\cap S\ne\emptyset}\le2.
 \end{equation}
 \end{lemma}
@@ -25578,7 +25679,7 @@ ineligible and has degree at least two, every carrier of that neighbor
 is a cut carrier, and Lemma~\ref{lemma-lem-carrier} forbids this.
 Take all neighbors outside \(S\), and one neighbor inside \(S\) if any exists.
 Any two in this list include an ineligible vertex, so their meeting gates
-are distinct. At most two such gates exist, proving~[eq:slots].
+are distinct. At most two such gates exist, proving~(\ref{lemma-lem-slots-eq-slots}).
 \end{proof}
 
 \begin{lemma}[Minimum covers of a simple theta graph]
@@ -25631,7 +25732,7 @@ The incidence budget and Lemma~\ref{lemma-lem-carrier} give
 cover from Lemma~\ref{lemma-lem-slots}. Let \(I\) be the edge set of \(G[S]\), let
 \(A\) be its nonisolated vertices, and let \(Q\) count edges crossing from \(S\)
 to its complement. Because \(S\) is a cover, \(m=Q+|I|\). Summing
-[eq:slots] over \(S\) gives
+(\ref{lemma-lem-slots-eq-slots}) over \(S\) gives
 \[Q+|A|\le2|S|.\]
 If \(I\) is nonempty, the forest in Lemma~\ref{lemma-lem-thetacovers} has fewer
 edges than nonisolated vertices. Hence
@@ -25715,7 +25816,7 @@ The bit length of \(x_0\) is at most \(\frac{8}{1-\eta}\log_2M+O(1)\), the const
 \begin{remark}[Statement; no proof was located in the run's text: Constants in the asserted prime-ideal estimates]
 \label{proposition-prop-pit}
 For a number field K, \(n_K=[K:\mathbb Q]\), \(d_K\) is its absolute discriminant, and \(\pi_K(x)\) counts its nonzero prime ideals of norm at most x; \(\pi(x)\) counts rational primes and \(\operatorname{Li}(x)=\int_2^x dt/\log t\). The asserted analytic-input theorem is: Hu's effective Chebotarev corollary gives \((\mathrm P_{\eta})\) for each \(\eta\in(7/8,1)\), and \((\mathrm Z_{\theta})\) for \(\theta\in[1/2,1)\) implies \((\mathrm P_{\eta})\) for every \(\eta\in(\theta,1)\). In {(a)} one may take \(C_0=2c(\eta-7/8)\), where \(c(\varepsilon)\) is the constant of [Hu, Corollary~9.6]. In {(b)}, for every number field \(K\) and every \(x>2\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-pit-eq-pittheta}
  \bigl|\pi_K(x)-\operatorname{Li}(x)\bigr|\le c_1\,x^{\theta}\Bigl(\frac{\log d_K}{1-\theta}+n_K\log x\Bigr),
 \end{equation}
 with the absolute constant \(c_1\) of [FSW, Theorem~1.1].
@@ -25828,6 +25929,7 @@ Write \(p_1,\ldots,p_4\) for the private products in topological order, and mark
 
 Temporarily replace each high-input occurrence by an independent symbol of weight equal to the minimum degree of its low operand. The exact quadratic frame has weighted degree two. A weight-two symbol has only a scalar context; a weight-one symbol has a linear context or a second weight-one symbol. The square of one symbol cannot occur, since substituting its nonzero old linear low part would give a square in the squarefree quadratic polynomial, and positive coefficients cannot cancel it. Thus, on the restriction, the output has the form
 \begin{equation}
+\label{proposition-prop-threevisible-2-eq-threevisibleform}
  \mathop{\vee}_{i=1}^3 g_iL_i\ \vee\!
  \mathop{\vee}_{1\leq i<j\leq3:\,\delta_{ij}=1}g_ig_j,
  \qquad \delta_{ij}\in\{0,1\},
@@ -25836,7 +25938,7 @@ where \(g_i\) are the marked products, repetitions allowed, and each \(L_i\) is 
 
 Every nonzero nonconstant \(L_i\) contains an isolated variable or both endpoints of a matching edge. In fact, such a direct context comes from perturbing an assigned center \(h\in Z\) and contains the nonempty set \(S=N_H(h)\cap T\). If the context contained no isolate and no complete matching pair, then \(S\) would meet exactly \(|S|\) different matching edges. Replace \(h\) in \(Z\) by \(S\), and add one endpoint of each remaining missing edge. This covers \(H\): old edges from \(h\) into \(T\) meet \(S\), and old edges between \(h\) and another center meet the other center. It also covers the four missing edges, with at most \(|Z|-1+|S|+4-|S|=|Z|+3\) vertices. This contradicts \(d=4\).
 
-If the three cuts select at most two distinct product nodes, collect the terms in [eq:threevisibleform] with the same high value. A repeated square is Booleanly that value and hence has constant context one. Unions of permitted contexts are still permitted. The resulting function belongs to the two-high-signal class excluded in Proposition~\ref{proposition-prop-fiveproductseven-2}, whose proof permits fewer than five products and does not require the restricted signals to be nonzero or distinct. Thus it remains to consider three distinct marked products.
+If the three cuts select at most two distinct product nodes, collect the terms in (\ref{proposition-prop-threevisible-2-eq-threevisibleform}) with the same high value. A repeated square is Booleanly that value and hence has constant context one. Unions of permitted contexts are still permitted. The resulting function belongs to the two-high-signal class excluded in Proposition~\ref{proposition-prop-fiveproductseven-2}, whose proof permits fewer than five products and does not require the restricted signals to be nonzero or distinct. Thus it remains to consider three distinct marked products.
 
 Every original private product is ancestral to a marked product. Its first entry into the selected subgraph must be along the high-input edge of a visible cut: entry through a product, an equal-degree sum, or a cut's low input would make the private node selected already. The last of the four topologically ordered products must therefore itself be marked. Consequently the three marked index sets are exactly
 \[\{1,2,4\},\qquad \{1,3,4\},\qquad \{2,3,4\}.\]
@@ -26401,9 +26503,9 @@ Suppose \(k=4\). Then \(g\) has at most five old factors and one product remains
  \qquad W(L\vee M\vee c)\vee AM.\]
 Their CNFs use at most \(2(t+1)\) clauses, hence at most \(r+2(t+1)\leq11\) including \(u\).
 
-In every other case \(f=AB\), \(AB\vee gB\), or \(AB\vee g\), including zero old parts. A safe product with at most seven clauses has at most two matching witnesses, and a safe cubic has at most one. For \(f=AB,c=0\), this immediately bounds the union by three. For \(c=1\), put \(P=gL\), \(Q=ABM\), and \(R=gAB\). If \(R\) has no edge witness, the union has at most three. Otherwise Lemma~[lem:cubicrigidity] implies that a \(Q\)-witness not witnessed by \(R\) would force the direct context \(M\) to be a singleton, which is forbidden. Thus \(Q\) adds no witness outside \(R\). If \(P\) has at most one witness the union has at most three; if it has two, Lemma~\ref{lemma-lem-sharedfiveconfinement-2} confines all \(R\)-witnesses to those two.
+In every other case \(f=AB\), \(AB\vee gB\), or \(AB\vee g\), including zero old parts. A safe product with at most seven clauses has at most two matching witnesses, and a safe cubic has at most one. For \(f=AB,c=0\), this immediately bounds the union by three. For \(c=1\), put \(P=gL\), \(Q=ABM\), and \(R=gAB\). If \(R\) has no edge witness, the union has at most three. Otherwise Lemma~\href{https://kokunoyumeto.github.io/results-library/c/0693/index.html\#e-fleet-hard-links-lem-cubicrigidity}{693.13} of the results library implies that a \(Q\)-witness not witnessed by \(R\) would force the direct context \(M\) to be a singleton, which is forbidden. Thus \(Q\) adds no witness outside \(R\). If \(P\) has at most one witness the union has at most three; if it has two, Lemma~\ref{lemma-lem-sharedfiveconfinement-2} confines all \(R\)-witnesses to those two.
 
-For \(f=AB\vee gB,c=1\), absorption gives \(g(L\vee B)\vee ABM\), with at most three witnesses. For \(c=0\), use \(P=gL\), \(Q=ABM\), \(R=gBM\). An outside \(Q\)-witness would make \(B,M\) true on an \(R\)-edge; Lemma~[lem:cubicrigidity] then makes the direct context \(M\) a two-element transversal of those edges. This is forbidden. The same confinement and counting argument applies. Finally, for \(f=AB\vee g\) the output is \(g(L\vee M)\vee ABM\) when \(c=0\), and \(g\vee ABM\) when \(c=1\); both have at most three witnesses. This completes \(k=4\).
+For \(f=AB\vee gB,c=1\), absorption gives \(g(L\vee B)\vee ABM\), with at most three witnesses. For \(c=0\), use \(P=gL\), \(Q=ABM\), \(R=gBM\). An outside \(Q\)-witness would make \(B,M\) true on an \(R\)-edge; Lemma~\href{https://kokunoyumeto.github.io/results-library/c/0693/index.html\#e-fleet-hard-links-lem-cubicrigidity}{693.13} of the results library then makes the direct context \(M\) a two-element transversal of those edges. This is forbidden. The same confinement and counting argument applies. Finally, for \(f=AB\vee g\) the output is \(g(L\vee M)\vee ABM\) when \(c=0\), and \(g\vee ABM\) when \(c=1\); both have at most three witnesses. This completes \(k=4\).
 
 For \(k=1,2,3\) we use the included finite certificates. Topologically order the \(k\) ancestors of \(g\) first, ending in \(g\), and the remaining products ending in \(f\). Before the first cut, each product input is an old linear clause or one earlier private-product output. After that cut it is one earlier private-product output or a clause \(A\vee ag\), where \(A\) is old linear and \(a\in\{0,1\}\). Adding a proper private ancestor to an old clause would require another deleted addition; both available additions are already visible cuts. The full-carrier erasure excludes quadratic-carrier inputs.
 

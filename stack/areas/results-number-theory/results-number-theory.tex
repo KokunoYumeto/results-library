@@ -79,7 +79,7 @@ For a nonempty finite set \(\mathcal P\) of odd primes, put \(B=\prod_{\ell\in\m
 \[W(\mathcal P)=\varphi(B)\sum_{\ell\in\mathcal P}\frac1{\ell-1}
  =\sum_{\ell\in\mathcal P}\prod_{j\in\mathcal P\setminus\{\ell\}}(j-1).\]
 Every \(N\in\mathcal F(\mathcal P)\) has a prime factor strictly below
-\begin{equation}
+\begin{equation}\label{theorem-theorem-opn-general-eq-opn-generalc}
  C(\mathcal P)=\exp\!\left(10^6 W(\mathcal P)(1+\log L)\right).
 \end{equation}
 Here \(L\) is the source's prime-size parameter, whose defining equation is also absent from this extraction.
@@ -305,14 +305,14 @@ assume \(A_0+D_0\ge0\) and \(A_\ell+D_\ell\ge0\), and put
  \qquad(0\le x\le1),
 \end{align*}
 with \(\operatorname{Ein}(0)=0\). Suppose
-\begin{equation}
+\begin{equation}\label{proposition-prop-high-density-eq-high-density-tests}
  (1-\kappa_\ell)c+\widehat Z_\ell/g\ge0,\qquad
  cv/u>\mathcal M_\ell(1).
 \end{equation}
 For any rational partition \(0=x_0<x_1<\cdots<x_m=1\), the conclusion of
 Proposition~\ref{proposition-prop-grid} remains valid on replacing
 \(\mathcal H_\ell(g)\) in its formula by
-\begin{equation}
+\begin{equation}\label{proposition-prop-high-density-eq-high-density-grid}
  \mathcal H_\ell^{\rm dens}(g)
  =\frac{v}{\kappa_\ell g}
  \sum_{j=0}^{m-1}
@@ -349,7 +349,7 @@ nonnegativity of \(A_\ell+D_\ell\). The combined errors from these two
 applications are at most
 \[\frac{x}{g}\{C_\ell(e^c-1)-A_\ell^*c\}.\]
 For the primes \(y<p<z\) in the class \(1\pmod B\), expand \(p^\delta-1\)
-in its positive power series and apply [eq:tailmoments]
+in its positive power series and apply (\ref{lemma-lem-moments-eq-tailmoments})
 term by term. This gives
 \[\sum_{\substack{y<p<z\\ p\equiv1\ (B)}}
        \frac{p^\delta-1}{p}
@@ -365,6 +365,7 @@ Finally, since \(\log z\ge\log Y\),
 by the same convexity inequality. Adding the density terms and all
 errors proves the explicit moment bound
 \begin{equation}
+\label{proposition-prop-high-density-eq-high-density-moment}
  \sum_{p<z}\frac{\rho_\ell(p)}p(p^\delta-1)
  \le (1+\kappa_\ell)\operatorname{Ein}(c)
        +(1-\kappa_\ell)\operatorname{Ein}(cx)+\widehat Z_\ell x/g
@@ -379,7 +380,7 @@ Differentiation gives
  =(1-\kappa_\ell)\frac{e^{cx}-1}{x}+\widehat Z_\ell/g,\]
 with continuous value \((1-\kappa_\ell)c+\widehat Z_\ell/g\) at zero.
 The quotient increases, as its positive power series shows.
-Thus [eq:high-density-tests] makes \(\mathcal M_\ell\) nondecreasing
+Thus (\ref{proposition-prop-high-density-eq-high-density-tests}) makes \(\mathcal M_\ell\) nondecreasing
 and \(\Xi_\ell\) positive and nonincreasing throughout \([0,1]\).
 The Rankin argument now gives
 \[G_\ell(t^{1/u})\ge V_\ell(t^{1/v})^{-1}
@@ -394,7 +395,7 @@ Proposition~\ref{proposition-prop-grid}, the remaining high integral is
  =\frac vg\int_0^1\frac{x^{\kappa_\ell-1}}{\Xi_\ell(x)}\,dx.\]
 On \([x_j,x_{j+1}]\) the reciprocal denominator is at most
 \(1/\Xi_\ell(x_{j+1})\). Integrating the power exactly yields
-[eq:high-density-grid]. The integral converges at zero because
+(\ref{proposition-prop-high-density-eq-high-density-grid}). The integral converges at zero because
 \(\kappa_\ell>0\) and \(\Xi_\ell(0)>0\). This proves the stated replacement.
 \end{proof}
 
@@ -560,7 +561,7 @@ The low integral runs from \(ug\) to \(vg\) after \(s=\log t\) and is exactly
 The high integral is unchanged. Its progression-product error is bounded by \(\epsilon_B(y)\); the weaker grid hypothesis does not require \(y\ge Y^v\). The first term of
 [eq:count] is integrated over the whole range \([y,\infty)\), once.
 This proves the upper bound \(U_\ell^{\rm grid}\) for the reciprocal sum.
-Summing contradicts [eq:abundance]. This is an exclusion at a fixed
+Summing contradicts (\ref{proposition-prop-structure-eq-abundance}). This is an exclusion at a fixed
 threshold; no monotonicity assertion about the finite grid is needed.
 \end{proof}
 
@@ -575,7 +576,7 @@ The following limits and formulas hold:
  &=\frac{-\gamma-\log\ell/(\ell-1)
        -\displaystyle\sum_{\chi\ne\chi_0}(L'/L)(1,\chi)}
        {\varphi}
-       -\sum_{p\ne\ell}R_p,\\
+       -\sum_{p\ne\ell}R_p,\label{proposition-prop-ap-limiting-constants-eq-ap-c-infinity}\\
  R_p&=
  \begin{cases}
  \log p/[p(p-1)],&f_p=1,\\
@@ -583,7 +584,7 @@ The following limits and formulas hold:
  \end{cases}\notag\\
  \mathfrak c_0
  &=\lim_{x\to\infty}\left(\sum_{p\le x}\frac{\log p}{p}-\log x\right)
- =-\gamma-\sum_p\frac{\log p}{p(p-1)},\\
+ =-\gamma-\sum_p\frac{\log p}{p(p-1)},\label{proposition-prop-ap-limiting-constants-eq-all-c-infinity}\\
  K_{\infty,\ell}
  &=\lim_{x\to\infty}(\log x)
        \prod_{\substack{p<x\\ p\equiv1\pmod\ell}}(1-1/p)^\varphi
@@ -592,7 +593,7 @@ The following limits and formulas hold:
        \prod_{\chi\ne\chi_0}L(1,\chi)^{-1}
        \prod_{\substack{p\ne\ell\\ f_p>1}}
           (1-p^{-f_p})^{-\varphi/f_p}.
-\end{align}
+\label{proposition-prop-ap-limiting-constants-eq-ap-k-infinity}\end{align}
 The sums and the final product converge absolutely. The character
 products are positive real numbers, with nonreal characters paired
 with their conjugates.
@@ -610,11 +611,12 @@ More precisely,
  \mathcal S_\ell(x)-\frac{\log x}{\varphi}-\mathfrak c_\ell
  &=\frac{\Delta_1(x)}x-
        \int_x^\infty\frac{\Delta_1(t)}{t^2}\,dt,
-\\
+\label{proposition-prop-ap-limiting-constants-eq-weighted-exact-remainder}\\
  \mathcal A_\ell(x)-\frac{\log\log x}{\varphi}-M_\ell
  &=\frac{\Delta_1(x)}{x\log x}-
        \int_x^\infty
        \frac{\Delta_1(t)(\log t+1)}{t^2\log^2t}\,dt.
+\label{proposition-prop-ap-limiting-constants-eq-reciprocal-exact-remainder}
 \end{align}
 Thus an Abelian limit is not being used to infer an ordinary limit.
 
@@ -622,6 +624,7 @@ For \(\Re s>1\), the values \(\chi(p)\), as \(\chi\) varies, comprise
 the \(f_p\)-th roots of unity, each repeated \(\varphi/f_p\) times.
 Consequently
 \begin{equation}
+\label{proposition-prop-ap-limiting-constants-eq-character-product-by-orders}
  \prod_\chi L(s,\chi)
  =\prod_{p\ne\ell}(1-p^{-f_ps})^{-\varphi/f_p}.
 \end{equation}
@@ -638,14 +641,14 @@ Since
                          +\frac{\log\ell}{\ell^s-1},\]
 the constant term at \(s=1+t\), \(t\downarrow0\), of the left-hand
 side after subtracting \(1/(\varphi t)\) is the first term on the
-right of [eq:ap-C-infinity]. On the other hand,
+right of (\ref{proposition-prop-ap-limiting-constants-eq-ap-c-infinity}). On the other hand,
 \[\sum_{p\equiv1\pmod\ell}\frac{\log p}{p^{1+t}}
    =t\int_1^\infty \mathcal S_\ell(x)x^{-t-1}\,dx
    =\frac1{\varphi t}+\mathfrak c_\ell+o(1).\]
 Splitting the integral at a fixed large endpoint justifies the last
-error term. This proves [eq:ap-C-infinity].
+error term. This proves (\ref{proposition-prop-ap-limiting-constants-eq-ap-c-infinity}).
 The same argument applied to \(-\zeta'/\zeta\) proves
-[eq:all-C-infinity]; existence of its ordinary limit follows
+(\ref{proposition-prop-ap-limiting-constants-eq-all-c-infinity}); existence of its ordinary limit follows
 also by combining the two reduced classes modulo three.
 
 For the product formula put
@@ -654,7 +657,7 @@ For the product formula put
  \qquad
  T_\ell=\sum_{p\equiv1\pmod\ell}\sum_{j\ge2}\frac1{jp^j}.\]
 Both converge absolutely at \(s=1\), and
-[eq:character-product-by-orders] implies
+(\ref{proposition-prop-ap-limiting-constants-eq-character-product-by-orders}) implies
 \[\prod_{p\equiv1\pmod\ell}(1-p^{-s})^{-\varphi}
   =\frac{(1-\ell^{-s})\zeta(s)
          \prod_{\chi\ne\chi_0}L(s,\chi)}{Q_\ell(s)}.\]
@@ -673,7 +676,7 @@ constant terms now yields
 Here the sum of character logarithms denotes the real logarithm of
 their positive product. The logarithm of the limit defining
 \(K_{\infty,\ell}\) equals \(-\varphi(M_\ell+T_\ell)\), proving
-[eq:ap-K-infinity]. Strict and non-strict prime cutoffs have
+(\ref{proposition-prop-ap-limiting-constants-eq-ap-k-infinity}). Strict and non-strict prime cutoffs have
 the same limit.
 \end{proof}
 
@@ -760,10 +763,10 @@ is \(\log|L|\), independently of any choice of logarithm branch.
 \emph{In its source, before it:} Euler's form is \[N=q^\alpha\prod_{p\ne q}p^{a_p},\qquad q\equiv\alpha\equiv1\pmod4, \qquad a_p\equiv0\pmod2.\] Here and throughout a product indexed by \(p\mid N\) runs over distinct prime factors; \(q\) is the \emph{special prime}.
 
 For every nonempty finite set \(\mathcal P\) of odd primes, every \(N\in\mathcal F(\mathcal P)\) has a prime factor below
-\begin{equation}
+\begin{equation}\label{theorem-thm-general-eq-generalc}
  C(\mathcal P)=\exp\!\left(4\cdot10^6h\varphi(B)(1+\log L)\right).
 \end{equation}
-The same analytic inputs as in Theorem~\ref{theorem-thm-numeric} suffice; no prime enumeration is needed for [eq:generalC]. Thus a bound \(\exp\{O(h\varphi(B)\log L)\}\) has an absolute, effective implied constant.
+The same analytic inputs as in Theorem~\ref{theorem-thm-numeric} suffice; no prime enumeration is needed for (\ref{theorem-thm-general-eq-generalc}). Thus a bound \(\exp\{O(h\varphi(B)\log L)\}\) has an absolute, effective implied constant.
 Here \(h=|\mathcal P|\), \(B=\prod_{\ell\in\mathcal P}\ell\), and \(\varphi\) is Euler's totient function; \(L\) is the source upper prime-size parameter.
 \end{theorem}
 
@@ -774,12 +777,13 @@ Put \(w=1+\log L\), \(Y=(eL)^{40}\) and \(g=10^5h\varphi(B)\log Y\). Take \(u=3\
  \le10^4(1+\log k)^3(s+1)^2e^{-s/2}.\]
 For example, each coefficient in [eq:EHP] is bounded by \(10^3(1+\log k)^3\), the terms \(e^{-s}\) and \(e^{-2s/3}\) are at most \(e^{-s/2}\), and the displayed factor \((s+1)^2\) absorbs \(s^2,s,1,s^{-1}\). The first range of \(R_1\) has \(k<4\cdot10^5\) and is bounded by the same coefficient; the other two ranges are bounded using \(\log\log k\le1+\log k\). Integration gives
 \begin{equation}
+\label{theorem-thm-general-eq-crudeerror}
  \epsilon_k(e^s)\le\eta_k(e^s)
  \le10^5(1+\log k)^3(s+5)^2e^{-s/2}.
 \end{equation}
 The first inequality follows termwise from [eq:tails], since \((1+s)/s^2\le1\) and \(1/s\le1\).
 
-Since \(h\le L\), \(\log B\le L\log L\). For \(k=\ell\le L\) and \(s=40w\), [eq:crudeerror] gives \(L\eta_\ell(Y)<1\). To check this without an asymptotic convention, the upper bound is
+Since \(h\le L\), \(\log B\le L\log L\). For \(k=\ell\le L\) and \(s=40w\), (\ref{theorem-thm-general-eq-crudeerror}) gives \(L\eta_\ell(Y)<1\). To check this without an asymptotic convention, the upper bound is
 \[10^5w^3(40w+5)^2e^{-19w-1}<1\quad(w\ge1+\log3).\]
 Its logarithmic derivative is \(3/w+80/(40w+5)-19<0\), and its value at \(1+\log3\) is less than \(10^{-7}\). Similarly, using \(1+\log B\le2Lw\) and \(s=960w\) gives \(L\eta_B(Y^{24})<1\); the same derivative test, now with the term \(-476w\), verifies the endpoint with a still larger margin. Thus
 \[(\ell-1)\epsilon_\ell(Y)<1,\quad \eta_\ell(Y)<1,
@@ -791,7 +795,7 @@ Because \(\varphi(B)\ge L-1\), the expression in Proposition~\ref{proposition-pr
 All remaining small corrections in [eq:U] can be bounded directly: \(1+e^{(2/u-1)g}<2\), both factors containing \(\log^{-2}y\) are below two, \((1-e^{-g})^{-(\ell-1)}<2\), and \(e^{(\ell-1)e}<3\). Since \(\varphi(B)\ge2\), the square bracket in [eq:U] is at most
 \[2\cdot24\cdot23+12\cdot24\frac{\varphi(B)}{\ell-1}
  \le696\varphi(B).\]
-The second term of \(U_\ell(e^g)\) is consequently at most \(8352\varphi(B)\log Y/g=.08352/h\). The first term is below \(.01/h\): indeed it equals \((3/2)e^{-2g/3}\), while \(g\ge2\cdot10^5h\log Y\). Therefore \(\sum_\ell U_\ell(e^g)<.1\), whereas \(T(e^g)>1/2\). The criterion applies and \(g=4\cdot10^6h\varphi(B)(1+\log L)\) is exactly the exponent in [eq:generalC].
+The second term of \(U_\ell(e^g)\) is consequently at most \(8352\varphi(B)\log Y/g=.08352/h\). The first term is below \(.01/h\): indeed it equals \((3/2)e^{-2g/3}\), while \(g\ge2\cdot10^5h\log Y\). Therefore \(\sum_\ell U_\ell(e^g)<.1\), whereas \(T(e^g)>1/2\). The criterion applies and \(g=4\cdot10^6h\varphi(B)(1+\log L)\) is exactly the exponent in (\ref{theorem-thm-general-eq-generalc}).
 \end{proof}
 
 \begin{lemma}[Euler’s form of an odd perfect number]
@@ -820,7 +824,7 @@ with \(L_w=\log w\),
  a_\ell\left(\frac{L_w^2}{2}-h_kL_w+
                    \frac{h_k^2+h_k^{(2)}}2\right)
  +b_\ell(L_w-h_k)+c_\ell-\mathcal C_{\ell,k}w^{-1/4},
- \\
+\label{theorem-thm-riesz-eq-riesz-lower}\\
  \mathcal C_{\ell,k}={}&
  \frac{k!}{\pi}\left\{
  \frac{M_{\ell,0}}{(1/4)\prod_{j=1}^k(j-1/4)}
@@ -850,7 +854,7 @@ Only the pole at zero is crossed. The kernel expansion is
 \[\frac{k!}{s(s+1)\cdots(s+k)}
  =\frac1s-h_k+\frac{h_k^2+h_k^{(2)}}2s+O(s^2).\]
 Multiplying by \(F_\ell(s)e^{sL_w}\) gives exactly the polynomial in
-[eq:riesz-lower] as its residue.
+(\ref{theorem-thm-riesz-eq-riesz-lower}) as its residue.
 On the new line, the denominator modulus is at least
 \((1/4)\prod_{j=1}^k(j-1/4)\) for \(|t|\le1\), and at least
 \(|t|^{k+1}\) for \(|t|\ge1\). Integrating the two absolute bounds and
@@ -869,7 +873,7 @@ Suppose \(N\in\mathcal F(\mathcal P)\), \((N,B)=1\), and \(y\) is its least prim
  \{r\text{ prime}:r\ge y,\ r\equiv1\pmod B,\ r\ne q\}.
  \end{aligned}\]
 No prime of \(R\) divides \(N\). Each \(p\in Q_\ell\) satisfies \(p\not\equiv1\pmod\ell\), and for every \(r\in R\) with \(r\equiv1\pmod\ell\), its residue modulo \(r\) does not have order \(\ell\). Furthermore
-\begin{equation}
+\begin{equation}\label{proposition-prop-structure-eq-abundance}
  \sum_{\ell\in\mathcal P}\sum_{p\in Q_\ell}\frac1p>
  T(y):=\frac{\log2-1/(y-1)}{1+1/y}.
 \end{equation}
@@ -892,7 +896,7 @@ For \(p\ge y\ge3\), the power series gives
 \[-\log(1-1/p)\le \frac1p+\frac1{2p(p-1)}
  \le\frac{1+1/y}{p},\qquad
  -\log(1-1/q)\le\frac1{y-1}.\]
-Taking logarithms proves [eq:abundance].
+Taking logarithms proves (\ref{proposition-prop-structure-eq-abundance}).
 \end{proof}
 
 \begin{lemma}[Convex endpoint bounds for the high integral]
@@ -934,7 +938,7 @@ For every interval \([a,b]\) in this partition suppose
            \mathcal M_{\ell,\zeta_j}(b)\bigr)\right\}>0.\]
 Then Proposition~\ref{proposition-prop-grid} remains valid with its high integral
 replaced by
-\begin{equation}
+\begin{equation}\label{lemma-cor-high-pieces-eq-high-pieces}
  \mathcal H_\ell^{\rm pieces}(g)=
  \sum_{j=0}^r\frac{\nu_j}{\kappa_\ell g}
  \sum_{[a,b]\in\mathcal T_j}
@@ -951,7 +955,7 @@ The underlying grid criterion is 184.16; \(\mathcal M_{\ell,\zeta}\) is the majo
 On the block \(S_jg\le s=\log t\le S_{j+1}g\) put
 \(z=e^{s/\nu_j}\) and \(\delta=\zeta_j\nu_j/s\).
 Since \(\nu_j\le S_j\), we have \(z\ge y\ge Y\).
-The moment calculation [eq:high-density-moment] therefore applies
+The moment calculation (\ref{proposition-prop-high-density-eq-high-density-moment}) therefore applies
 throughout this block, independently of the signs needed for the
 separate low-range integral. After the common product factors have been
 bounded, the block contribution is at most
@@ -964,7 +968,7 @@ The change of variable \(x=\nu_jg/s\) gives \(\nu_j/g\) times the
 integral of \(x^{\kappa_\ell-1}\) divided by the same denominator on
 \([\nu_j/S_{j+1},\nu_j/S_j]\).
 Convexity, followed by exact integration of the power on each interval,
-gives the \(j\)-th summand in [eq:high-pieces].
+gives the \(j\)-th summand in (\ref{lemma-cor-high-pieces-eq-high-pieces}).
 The Rosser--Schoenfeld multiplier is at most \(1+1/(2g^2)\) because
 \(z\ge y\); the progression error and possible deleted-prime factors are
 the same as before. The count multiplier is at most \(1+y^{2-u}\).
@@ -1002,7 +1006,7 @@ where \(\rho=\rho_\ell^*(p)\). At \(p=\ell\) omit the terms containing \(f_p\).
 The omitted sums satisfy
 \begin{align}
  \left|\sum_{p>R}h_p(0)\right|&\le\ell^2/R,\notag\\
- 0\le\sum_{p>R}h_p'(0)&\le2\ell(\log R+1)/R,\\
+ 0\le\sum_{p>R}h_p'(0)&\le2\ell(\log R+1)/R,\label{lemma-lem-riesz-tails-eq-riesz-tails}\\
  -3\ell^2(\log^2R+2\log R+2)/R
        \le\sum_{p>R}h_p''(0)&\le0.\notag
 \end{align}
@@ -1060,7 +1064,7 @@ Here \(f_pp^{2-f_p}\le2\) and \((1-p^{-f_p})^{-2}\le16/9\).
 All these expressions are nonnegative.
 Integrating the decreasing functions \(t^{-2}\),
 \((\log t)t^{-2}\) and \((\log t)^2t^{-2}\) over \(t\ge R\)
-proves [eq:riesz-tails].
+proves (\ref{lemma-lem-riesz-tails-eq-riesz-tails}).
 \end{proof}
 
 \begin{lemma}[Explicit tails for prime-progression constants]
@@ -1070,13 +1074,13 @@ proves [eq:riesz-tails].
 For every integer \(H\ge2\),
 \begin{align}
  0\le\sum_{\substack{p>H\\ p\ne\ell}}R_p
- &\le\frac{\log H+1}{H-1},\\
+ &\le\frac{\log H+1}{H-1},\label{lemma-lem-ap-constant-truncation-eq-weighted-constant-tail}\\
  0\le\sum_{\substack{p>H\\ f_p>1}}
        \frac{\varphi}{f_p}\bigl[-\log(1-p^{-f_p})\bigr]
  &\le\frac{\varphi}{4}\left(\frac1H+\frac1{H+1}\right).
-\end{align}
+\label{lemma-lem-ap-constant-truncation-eq-product-constant-tail}\end{align}
 The first bound also applies to the correction sum in
-[eq:all-C-infinity]. Truncating the positive correction sum
+(\ref{proposition-prop-ap-limiting-constants-eq-all-c-infinity}). Truncating the positive correction sum
 in \(\mathfrak c_\ell\) or \(\mathfrak c_0\) gives an upper approximation; truncating the
 positive correction to \(\log K_{\infty,\ell}\) gives a lower
 approximation.
@@ -1126,12 +1130,12 @@ Let \(S(x)=\sum_{p\le x,p\in\mathcal C}(\log p)/p\), where \(\mathcal C\) is a s
 \[S(t)\ge d\log t-A\quad(t\ge2),\qquad
  S(x-)\le d\log x+D\quad(x\ge Y),\qquad A\ge d\log2.\]
 Then, for every integer \(j\ge1\) and \(x\ge Y\),
-\begin{equation}
+\begin{equation}\label{lemma-lem-moments-eq-moments}
  \sum_{p<x\atop p\in\mathcal C}\frac{\log^jp}{p}
  \le\frac{d\log^jx}{j}+\max(A+D,0)\log^{j-1}x.
 \end{equation}
 For \(z>y\ge Y\), the class \(1\pmod k\) also satisfies
-\begin{equation}
+\begin{equation}\label{lemma-lem-moments-eq-tailmoments}
  \sum_{y<p<z\atop p\equiv1\ (k)}\frac{\log^jp}{p}
  \le\frac{\log^jz-\log^jy}{j\varphi(k)}+2\eta_k(y)\log^{j-1}z.
 \end{equation}
@@ -1140,12 +1144,12 @@ Here \(S(x-)\) is the left limit, \(\varphi\) is Euler's totient function, and \
 
 
 \begin{proof}
-For \(j=1\), the endpoint upper bound implies [eq:moments], since \(D\le\max(A+D,0)\). For \(j\ge2\), Stieltjes integration by parts gives
+For \(j=1\), the endpoint upper bound implies (\ref{lemma-lem-moments-eq-moments}), since \(D\le\max(A+D,0)\). For \(j\ge2\), Stieltjes integration by parts gives
 \[(\log x)^{j-1}S(x-)-(j-1)\int_2^xS(t)\frac{\log^{j-2}t}{t}\,dt.\]
 Insert the two bounds and integrate. The result is
 \[\frac{d\log^jx}{j}+(A+D)\log^{j-1}x
  +\log^{j-1}2\left(\frac{d(j-1)}j\log2-A\right).\]
-The last term is nonpositive by the hypothesis on \(A\); replacing \(A+D\) by its positive part proves [eq:moments]. For [eq:tailmoments], apply the same integration by parts to the sum over \((y,t]\), which differs from \(\log(t/y)/\varphi(k)\) by at most \(\eta_k(y)\). The endpoint contributes at most \(\eta_k(y)\log^{j-1}z\), and the integral at most \(\eta_k(y)(\log^{j-1}z-\log^{j-1}y)\). The main term is exactly the first term on the right.
+The last term is nonpositive by the hypothesis on \(A\); replacing \(A+D\) by its positive part proves (\ref{lemma-lem-moments-eq-moments}). For (\ref{lemma-lem-moments-eq-tailmoments}), apply the same integration by parts to the sum over \((y,t]\), which differs from \(\log(t/y)/\varphi(k)\) by at most \(\eta_k(y)\). The endpoint contributes at most \(\eta_k(y)\log^{j-1}z\), and the integral at most \(\eta_k(y)(\log^{j-1}z-\log^{j-1}y)\). The main term is exactly the first term on the right.
 \end{proof}
 
 \begin{theorem}[A general sieve criterion excluding large least prime factors]
@@ -1195,6 +1199,7 @@ For \(a>0\), the function \(s(e^{a/s}-1)\) decreases, because its derivative is
 most \(Z_\ell(c)/\log z\), hence at most
 \(v\max(Z_\ell(c),0)/\log y\). Substitution proves
 \begin{equation}
+\label{theorem-thm-criterion-eq-gsharp}
  G_\ell(w)\ge V_\ell(z)^{-1}\xi_\ell(y).
 \end{equation}
 
@@ -1202,18 +1207,20 @@ Next we bound the product. The factors at \(r=\ell\) contribute the multiplier \
 \[1-\frac\ell r\le(1-1/r)^\ell,\]
 and the exact ratios for \(r\le H\) contribute \(J_\ell(H)\). All those primes are below \(y\). Equations [eq:endpoints] and [eq:RS] therefore give
 \begin{equation}
+\label{theorem-thm-criterion-eq-vlow}
  V_\ell(z)\le\frac{e^{-\gamma}\tau_\ell\widehat K_\ell}{\log^2z}
  \left(1+\frac1{2\log^2z}\right)\qquad(z\le y).
 \end{equation}
 For \(z>y\), the same estimate up to \(y\) is followed by the class \(1\pmod B\). At most one prime, \(q\), has to be removed from that class product. Its removal costs at most \((1-1/y)^{-1}\). Lemma~\ref{lemma-lem-mertens} gives
 \begin{equation}
+\label{theorem-thm-criterion-eq-vhigh}
  V_\ell(z)\le\frac{e^{-\gamma}\tau_\ell\widehat K_\ell}{\log y\log z}
  \left(1+\frac1{2\log^2z}\right)
  \left[(1-1/y)^{-1}\left(\frac{\log y}{\log z}\right)^{1/\varphi(B)}e^e\right]^{\ell-1}.
 \end{equation}
 This includes the endpoint \(r=y\) if it belongs to the class and removes it if it is the special prime, exactly as required.
 
-Insert [eq:Gsharp] into [eq:count]. The finite reciprocal sum is
+Insert (\ref{theorem-thm-criterion-eq-gsharp}) into [eq:count]. The finite reciprocal sum is
 \[\sum_{p\in Q_\ell}\frac1p=\int_y^\infty\frac{\pi_\ell(t)}{t^2}\,dt.\]
 The first term in [eq:count] integrates to \(y^{1/u-1}/(1-1/u)\). Since \(u>2\), \(1+t^{2/u-1}\le1+y^{2/u-1}\). The two remaining integrals are
 \[\int_y^{y^v}\frac{v^2}{t\log^2t}\,dt=\frac{v(v-1)}{\log y},\qquad
@@ -1221,7 +1228,7 @@ The first term in [eq:count] integrates to \(y^{1/u-1}/(1-1/u)\). Since \(u>2\),
  {t\log^{1+\kappa_\ell}t}\,dt=\frac v{\kappa_\ell\log y}.\]
 Bounding the remaining decreasing factors at the appropriate endpoints proves \(\sum_{p\in Q_\ell}1/p\le U_\ell(y)\).
 
-For fixed choices of the constants and parameters, \(E_\ell(c,y)\) decreases with \(y\), so \(\xi_\ell(y)\) increases. Every positive factor in [eq:U] is nonincreasing, while \(T(y)\) increases. Thus the assumed inequality at \(e^g\) also holds at \(y\). Summing the reciprocal upper bounds contradicts [eq:abundance].
+For fixed choices of the constants and parameters, \(E_\ell(c,y)\) decreases with \(y\), so \(\xi_\ell(y)\) increases. Every positive factor in [eq:U] is nonincreasing, while \(T(y)\) increases. Thus the assumed inequality at \(e^g\) also holds at \(y\). Summing the reciprocal upper bounds contradicts (\ref{proposition-prop-structure-eq-abundance}).
 \end{proof}
 
 \begin{proposition}[The classical first-moment version of the sieve criterion]
@@ -1504,7 +1511,7 @@ Call a finite set \(S\) of odd primes \emph{normal} if \(p\mathchar\numexpr"3000
 Put \(s_S=\prod_{p\in S}p\) and \(L_S=\operatorname{lcm}_{p\in S}(p-1)\).
 For a nonempty normal set, \(\gcd(s_S,L_S)=1\). For the empty set put \(s_S=L_S=1\).
 
-\begin{theorem}[Finite local conditions, after Larsen]
+\begin{theorem}[Finite local conditions, after Larsen]\label{example-rem-euler-factor-thm-finite-local}
 Let $S$ be a finite normal set of odd primes. For each $p\in S$ let $r_p\geq1$ and choose $c_p\in\mathbb Z_p$ with $c_p\equiv-1\pmod p$.
 There is an arithmetic progression, of modulus
 \[
@@ -1520,7 +1527,7 @@ If $M$ is coprime to $B$, these numbers can additionally be required to lie in a
 
 The case \(r_p=1\) is the finite local Giuga condition. Higher precision is possible at every prescribed prime simultaneously. This assertion concerns a fixed finite set of primes; it does not assert that the condition holds at every prime divisor of the resulting number.
 
-\begin{lemma}[The regularized principal branch]
+\begin{lemma}[The regularized principal branch]\label{example-rem-euler-factor-lem-regularized}
 Let $p$ be odd. Write $\zeta_p$ for the Kubota--Leopoldt branch characterized by
 \[
  \zeta_p(1-k)=-(1-p^{k-1})B_k/k
@@ -1565,7 +1572,7 @@ If \(k\geq2\) is divisible by \(p-1\), the inner series at \(s=1-k\) terminates 
  \end{split}\]
 These interpolation points are dense in \(\mathbb Z_p\), since \(p-1\) is a \(p\)-adic unit. Continuity identifies \(H\) with the regularized principal branch away from the pole, and the series supplies its analytic extension at the pole. In fact \(H(1)=p-1\) exactly. This proves all the assertions. The standard branch interpolation used here is also given in Colmez's Theorem~1.5.7 [Colmez, p.~17].~\ensuremath{\square}
 
-\begin{proposition}[An exact local coordinate]
+\begin{proposition}[An exact local coordinate]\label{example-rem-euler-factor-prop-local-coordinate}
 For $u\in\mathbb Z_p$ set
 \[
  A_p(u)=(1+p(p-1)u)\,h_p(2-p-p^2(p-1)u).
@@ -1585,14 +1592,14 @@ Put \(s_u=2-p-p^2(p-1)u\). Subtracting the two expressions gives
 \[A_p(u)-A_p(v)=p(p-1)(u-v)h_p(s_v)
  +(1+p(p-1)u)(h_p(s_u)-h_p(s_v)).\]
 The first term has valuation \(1+v_p(u-v)\), because \(h_p(s_v)\) is a unit.
-The second has valuation at least \(3+v_p(u-v)\) by Lemma~\ref{lemma-lem-regularized}.
+The second has valuation at least \(3+v_p(u-v)\) by Lemma~\ref{example-rem-euler-factor-lem-regularized}.
 Their unequal valuations prove the claimed equality.
 For each \(m\geq0\), the induced map from \(\mathbb Z/p^m\mathbb Z\) to the \(p^m\) classes congruent to \(-1\) modulo \(p\) in \(\mathbb Z/p^{m+1}\mathbb Z\) is injective and therefore bijective.
 The compatible inverse classes converge in \(\mathbb Z_p\), proving surjectivity and uniqueness.
 The exact identity follows by substituting \(k=n-1\) into the interpolation formula and multiplying by \(n/p\).~\ensuremath{\square}
 
-\emph{Proof of Theorem~\ref{theorem-thm-finite-local}.} When \(S\) is empty there are no local constraints, and \(B=1\). Any reduced class modulo \(M\) is compatible in Larsen's criterion: \(g=1\), the first two obstructions are absent, and if \(36\mid M\) then a reduced class cannot be three modulo twelve. Larsen's theorem therefore gives the assertion.
-Suppose now that \(S\) is nonempty. For each \(p\), Proposition~\ref{proposition-prop-local-coordinate} supplies a class \(u_p\) modulo \(p^{r_p-1}\) with \(A_p(u_p)\equiv c_p\pmod {p^{r_p}}\).
+\emph{Proof of Theorem~\ref{example-rem-euler-factor-thm-finite-local}.} When \(S\) is empty there are no local constraints, and \(B=1\). Any reduced class modulo \(M\) is compatible in Larsen's criterion: \(g=1\), the first two obstructions are absent, and if \(36\mid M\) then a reduced class cannot be three modulo twelve. Larsen's theorem therefore gives the assertion.
+Suppose now that \(S\) is nonempty. For each \(p\), Proposition~\ref{example-rem-euler-factor-prop-local-coordinate} supplies a class \(u_p\) modulo \(p^{r_p-1}\) with \(A_p(u_p)\equiv c_p\pmod {p^{r_p}}\).
 Choose \(b_p=p+p^2(p-1)u_p\) modulo \(p^{r_p+1}\).
 The Chinese remainder theorem supplies a class \(b\pmod B\) with
 \[b\equiv1\pmod {L_S},\qquad b\equiv b_p\pmod {p^{r_p+1}}\quad(p\in S).\]
@@ -1603,11 +1610,11 @@ The remaining obstruction in Larsen's definition requires \(36\mid B\) and \(b\e
 Thus the progression is compatible. It suffices to treat \(0<\varepsilon<1/168\). Apply Larsen with \(\varepsilon/2\) in place of \(\varepsilon\); removing finitely many small values still leaves more than \(x^{1/168-\varepsilon}\) numbers for all sufficiently large \(x\).
 For a number in this progression, \(n\equiv p\pmod {p^2}\) and \(n\equiv1\pmod {p-1}\), whence \(n=p+p^2(p-1)u\) for an integer \(u\equiv u_p\pmod {p^{r_p-1}}\).
 For sufficiently large positive \(n\), one has \(n-2\geq r_p\) for every \(p\in S\).
-The exact identity in Proposition~\ref{proposition-prop-local-coordinate} then gives \(nB_{n-1}\equiv c_p\pmod {p^{r_p}}\).
+The exact identity in Proposition~\ref{example-rem-euler-factor-prop-local-coordinate} then gives \(nB_{n-1}\equiv c_p\pmod {p^{r_p}}\).
 Finally combine \(b\pmod B\) with a reduced class modulo a coprime \(M\). The new greatest common divisor is still \(s_S\), and the first two compatibility tests are unchanged.
 Because \(B\) is even, \(M\) is odd; if \(4\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  B\) then \(4\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  BM\), whereas if \(4\mid B\) the new class is still one modulo four. The third obstruction is again absent.~\ensuremath{\square}
 
-\begin{remark}[Why the Euler factor is necessary]
+\begin{remark}[Why the Euler factor is necessary]\label{example-rem-euler-factor-rem-euler-factor}
 The unregularized sequence $u\mapsto n(u)B_{n(u)-1}$ has no continuous extension to $\mathbb Z_p$, even when restricted to positive integers $u$.
 Fix $u_0\geq1$ and put $u_j=u_0+p^j$. Then $u_j\to u_0$ $p$-adically but $n(u_j)\to+\infty$ ordinarily.
 Hence
@@ -1625,7 +1632,7 @@ This section expresses the same local arithmetic in standard Galois cohomology a
 For a nonzero integer \(d\), let \(w_d^{(p)}(F)\) be the order of \(H^0(F,\mathbb Q_p/\mathbb Z_p(d))\) when finite, and put \(w_d(F)=\prod_p w_d^{(p)}(F)\).
 For positive \(d\) this is Weibel's notation [Weibel, Definition~VI.2.1].
 
-\begin{lemma}
+\begin{lemma}\label{example-rem-euler-factor-lem-cyclotomic-length}
 For odd $p$ and $d\ne0$, the global and local invariant groups over $\mathbb Q$ and $\mathbb Q_p$ are cyclic of the same order, namely
 \[
  w_d^{(p)}(\mathbb Q)=w_d^{(p)}(\mathbb Q_p)=
@@ -1640,7 +1647,7 @@ An element of order \(p^a\) in the twist is fixed exactly when \(z^d\equiv1\pmod
 The group \((\mathbb Z/p^a\mathbb Z)^\times\) is cyclic of order \(p^{a-1}(p-1)\); its exponent divides \(d\) precisely when \((p-1)\mid d\) and \(a\leq1+v_p(d)\).
 This proves the formula and cyclicity. The zero twist is trivial.~\ensuremath{\square}
 
-\begin{theorem}[The cyclotomic and $K$-theoretic forms]
+\begin{theorem}[The cyclotomic and $K$-theoretic forms]\label{example-rem-euler-factor-thm-roots-k}
 For odd composite $n$, Giuga's congruence is equivalent to each of the following conditions, imposed for every $p\mid n$ (tensor powers are over $\mathbb Z/p^3\mathbb Z$):
 \[
  \mu_{p^3}^{\otimes(n-p)}\text{ is a trivial Galois module};\qquad
@@ -1656,7 +1663,7 @@ The integer \(d\) is even, and Weibel's computation gives a cyclic \(K_{2d-1}(\m
 The local system \(p^2(p-1)\mid n-p\) is exactly the Giuga--Korselt system already proved above.
 For the last assertion, squarefreeness reduces divisibility of \(w_{n-1}\) by \(n\) to \((p-1)\mid n-1\) for every \(p\mid n\), which is Korselt's criterion.~\ensuremath{\square}
 
-\begin{theorem}[Cancellation in the cohomological count]
+\begin{theorem}[Cancellation in the cohomological count]\label{example-rem-euler-factor-thm-cancellation}
 Let $n>p$ be odd, with $p\mid n$ and $(p-1)\mid n-1$, and set
 \[
  V(e)=\operatorname{length}_{\mathbb Z_p}H^2(\mathbb Z[1/p],\mathbb Z_p(e+1)),
@@ -1676,21 +1683,21 @@ At $e=p-n$, their common length is at least three exactly when $p^2\mid n-p$, eq
 At $e=n-2$ one has $V(e)=T(e)=0$.
 \end{theorem}
 
-The equality of invariant lengths and their value follow from Lemma~\ref{lemma-lem-cyclotomic-length}.
+The equality of invariant lengths and their value follow from Lemma~\ref{example-rem-euler-factor-lem-cyclotomic-length}.
 Since \((p-1)\mid n-p\), the common length at \(e=p-n\) is \(1+v_p(n-p)\).
 Writing \(n-p=p(n/p-1)\) proves the stated equivalence without assuming squarefreeness in advance.
 Put \(k=n-1\). This is positive even, divisible by \(p-1\), and prime to \(p\).
-Since \(k\ge2\), the interpolation identity and Lemma~\ref{lemma-lem-regularized} give \(pB_k\equiv-1\pmod p\), and therefore \(v_p(B_k/k)=-1\).
+Since \(k\ge2\), the interpolation identity and Lemma~\ref{example-rem-euler-factor-lem-regularized} give \(pB_k\equiv-1\pmod p\), and therefore \(v_p(B_k/k)=-1\).
 Weibel's special-value formula [Weibel, Theorem~VI.8.8, p.~49] gives
 \[\zeta(1-k)=2(-1)^{k/2}\,
  \frac{\#K_{2k-2}(\mathbb Z)}{\#K_{2k-1}(\mathbb Z)}.\]
-The denominator has \(p\)-valuation one by Lemma~\ref{lemma-lem-cyclotomic-length} and Theorem~VI.8.2; therefore the numerator has \(p\)-valuation zero.
+The denominator has \(p\)-valuation one by Lemma~\ref{example-rem-euler-factor-lem-cyclotomic-length} and Theorem~VI.8.2; therefore the numerator has \(p\)-valuation zero.
 The same theorem identifies its \(p\)-primary group with \(H^2(\mathbb Z[1/p],\mathbb Z_p(k))\), so \(V(n-2)=0\).
 The strict global \(H^1\) kernel defining \(T(n-2)\) is Pontryagin dual, by Poitou--Tate duality, to a subgroup of this zero \(H^2\) group; hence it too is zero.
 Equivalently, its value follows directly from the length identity, since \(2-n\equiv1\pmod {p-1}\) and both \(H^0\) terms vanish.~\ensuremath{\square}
 
-\begin{proposition}[The two sides of the special-value identity]
-Under the hypotheses of Theorem~\ref{theorem-thm-cancellation}, put
+\begin{proposition}[The two sides of the special-value identity]\label{example-rem-euler-factor-prop-zeta-residue}
+Under the hypotheses of Theorem~\ref{example-rem-euler-factor-thm-cancellation}, put
 $D=\#K_{2n-3}(\mathbb Z)$, $N=\#K_{2n-4}(\mathbb Z)$ and $\epsilon=(-1)^{(n-1)/2}$.
 Then $v_p(D)=1$, $v_p(N)=0$, and
 \[
@@ -1703,8 +1710,8 @@ The valuations were established above.
 Since \(\zeta(2-n)=-B_{n-1}/(n-1)\) and \(pB_{n-1}\equiv-1\pmod p\), while \(n-1\equiv-1\pmod p\), one has \(p\zeta(2-n)\equiv-1\pmod p\).
 The equality \(\zeta(2-n)=2\epsilon N/D\) gives the first congruence after multiplication by \(D/p\); multiplication instead by \(n/p\) gives the second assertion.~\ensuremath{\square}
 
-\begin{proposition}[Extra progressions, including nonreduced classes]
-Let $S$ be nonempty and let $b\pmod B$ be the progression constructed in Theorem~\ref{theorem-thm-finite-local}, let $\gcd(M,B)=1$, and let $a$ be any residue modulo $M$.
+\begin{proposition}[Extra progressions, including nonreduced classes]\label{example-rem-euler-factor-prop-extra-progressions}
+Let $S$ be nonempty and let $b\pmod B$ be the progression constructed in Theorem~\ref{example-rem-euler-factor-thm-finite-local}, let $\gcd(M,B)=1$, and let $a$ be any residue modulo $M$.
 Put $t=\gcd(a,M)$ and $g=s_St$. The CRT progression $n\equiv b\pmod B$, $n\equiv a\pmod M$ contains Carmichael numbers if and only if
 \[
  \gcd(g,2\varphi(g))=1,
@@ -1720,7 +1727,7 @@ Under the first condition this is an odd squarefree normal product, and
 \(\lambda(s_St)=\operatorname{lcm}(L_S,\lambda(t))\).
 Because \(L_S\mid B\) and \(\gcd(L_S,M)=1\), the condition
 \(\gcd(\lambda(g),BM)\mid r-1\) reduces exactly to the two displayed divisibilities, together with \(L_S\mid b-1\), which already holds.
-The exceptional modulus-\(36\) obstruction in Larsen's definition is absent by the same parity argument used in Theorem~\ref{theorem-thm-finite-local}.
+The exceptional modulus-\(36\) obstruction in Larsen's definition is absent by the same parity argument used in Theorem~\ref{example-rem-euler-factor-thm-finite-local}.
 Larsen's necessity and sufficiency therefore prove the assertion.
 For the example, \(q^2\mid n\) contradicts the squarefreeness of every Carmichael number.
 
@@ -1904,11 +1911,11 @@ Finally, the statement that every Carmichael number has a prime factor \(p\) wit
 \begin{theorem}[The exact system and its consequences]
 \label{theorem-thm-main-arithmetic}
 Giuga's congruence is \(\sum_{a=1}^{n-1}a^{n-1}\equiv-1\pmod n\); its primality conjecture says that no composite \(n>1\) satisfies it. A finite set \(S\) of odd primes is normal if \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  q-1\) for distinct \(p,q\in S\). Put \(s_S=\prod_{p\in S}p\) and \(L_S=\operatorname{lcm}_{p\in S}(p-1)\), with both empty values equal to 1. For a finite prime set \(P\), put \(n_P=\prod_{p\in P}p\), \(m=|P|\), and \(v=\sum_{p\in P}1/p-1/n_P\). An integer \(n>1\) is a composite solution of the Giuga congruence if and only if \(n=n_P\) for a set of at least two primes such that
-\begin{equation}
+\begin{equation}\label{theorem-thm-main-arithmetic-eq-system}
  \prod_{q\in P\setminus\{p\}}q\equiv1\pmod {p(p-1)}\qquad(p\in P).
 \end{equation}
 Such a set is normal and consists of odd primes; \(n\) is Carmichael and \(v\) is a positive integer. Moreover,
-\begin{equation}
+\begin{equation}\label{theorem-thm-main-arithmetic-eq-congruences}
  m\equiv v+1\pmod8,\qquad \sum_{p\in P}p\equiv n+v\pmod8.
 \end{equation}
 If \(3\in P\), then \(m\) is odd and \(v\geq2\) is even.
@@ -1923,11 +1930,12 @@ In this case the number of factors congruent to three modulo four is divisible b
 An even squarefree composite has an odd prime divisor \(p\); then \(p-1\) cannot divide the odd integer \(n-1\). Hence \(n\) is odd. If \(p\mid q-1\) for two prime factors, Korselt's condition at \(q\) would give \(p\mid n-1\), contradicting \(p\mid n\). This proves normality. The squarefree criterion \(p-1\mid n-1\) is Korselt's characterization of Carmichael numbers.
 Modulo each \(p\in P\), exactly one term of \(\sum_{q\in P}n/q\) survives, and it equals one. Thus
 \begin{equation}
+\label{theorem-thm-main-arithmetic-eq-value}
  \sum_{p\in P}n/p=vn+1
 \end{equation}
 for an integer \(v\). Its numerator is positive, so \(v\geq1\).
 
-Because every odd square is one modulo eight, \(n/p\equiv np\pmod8\). Multiplication of [eq:value] by \(n\) gives \(\sum p\equiv n+v\pmod8\).
+Because every odd square is one modulo eight, \(n/p\equiv np\pmod8\). Multiplication of (\ref{theorem-thm-main-arithmetic-eq-value}) by \(n\) gives \(\sum p\equiv n+v\pmod8\).
 Let \(k\) count the factors \(p\equiv3\pmod4\). The local Giuga condition implies the Legendre symbol \((n/p\mid p)=1\). Multiply these symbols over \(p\), pair the factors for each unordered pair of distinct primes, and use quadratic reciprocity. The result is
 \((-1)^{\binom{k}{2}}=1\), so \(k\equiv0\) or \(1\pmod4\).
 Write \(p_i=1+2a_i\). Expanding the product modulo eight gives
@@ -1968,7 +1976,7 @@ A sum congruent to \(-1\) therefore forces the first case and \(n/p\equiv1\pmod 
 If \(p^2\mid n\), the latter residue is zero, a contradiction; hence \(n\) is squarefree.
 Conversely the conditions give the power-sum congruence modulo each prime divisor. Squarefreeness and the Chinese remainder theorem give it modulo \(n\).
 Finally
-\(n-1=p(n/p-1)+(p-1)\), and \(p\) is invertible modulo \(p-1\); thus \(p-1\mid n-1\) is equivalent to \(p-1\mid n/p-1\). Since \(p\) and \(p-1\) are coprime, the two divisibilities combine to [eq:system].
+\(n-1=p(n/p-1)+(p-1)\), and \(p\) is invertible modulo \(p-1\); thus \(p-1\mid n-1\) is equivalent to \(p-1\mid n/p-1\). Since \(p\) and \(p-1\) are coprime, the two divisibilities combine to (\ref{theorem-thm-main-arithmetic-eq-system}).
 \end{proof}
 
 \begin{lemma}[Crossing an integer value]
@@ -2061,6 +2069,7 @@ most two members. The class group of \(\mathcal O_K[1/2]\)
 is the quotient of \(\operatorname{Cl}(K)\) by the classes of
 these primes. Consequently,
 \begin{equation}
+\label{theorem-thm-strict-two-tower-eq-quadratic-s-class-rank}
  d_2\operatorname{Cl}(\mathcal O_K[1/2])\geq k-4.
 \end{equation}
 Let \(L/K\) be the maximal pro-two extension unramified
@@ -2097,6 +2106,7 @@ Its abelianization is finite, being the two-primary part of
 An infinite pro-two group generated by one element is
 \(\mathbb Z_2\) and has infinite abelianization. Therefore
 \begin{equation}
+\label{theorem-thm-strict-two-tower-eq-cyclotomic-s-class-rank}
  d_2\operatorname{Cl}(\mathcal O_F[1/2])=d(G_F)\geq2.
 \end{equation}
 
@@ -2109,6 +2119,7 @@ whereas the local two-power cyclotomic extension is totally
 ramified. The global and local cyclotomic character images
 are therefore both \(\mathbb Z_2^\times\). In particular,
 \begin{equation}
+\label{theorem-thm-strict-two-tower-eq-two-h0-comparison}
  H^0(E,A)=H^0(E_v,A)
 \end{equation}
 under the natural inclusion.
@@ -2126,13 +2137,13 @@ To prove injectivity, use the exact sequence
  \xrightarrow{\,2\,}A\longrightarrow0.\]
 A character in the kernel is the connecting boundary of an element
 of \(H^0(E,A)/2H^0(E,A)\). By
-[eq:two-h0-comparison], localization identifies this quotient
+(\ref{theorem-thm-strict-two-tower-eq-two-h0-comparison}), localization identifies this quotient
 with \(H^0(E_v,A)/2H^0(E_v,A)\). The local connecting map
 from that quotient into \(H^1(E_v,\mathbb F_2)\) is injective.
 Our character has zero localization, so its boundary element is zero.
 This proves the desired injection. Equations
-[eq:quadratic-s-class-rank] and
-[eq:cyclotomic-s-class-rank] now prove both rank bounds.
+(\ref{theorem-thm-strict-two-tower-eq-quadratic-s-class-rank}) and
+(\ref{theorem-thm-strict-two-tower-eq-cyclotomic-s-class-rank}) now prove both rank bounds.
 \end{proof}
 
 \begin{remark}[Statement; no proof was located in the run's text: The ordinary character quotient at every prime]
@@ -2226,7 +2237,7 @@ is at most one.
 Put \(a=h+2\). At a dyadic place, \(M_v/E_w\) is unramified. Every finite
 unramified extension of \(E_w\) lies in \(E_w\mathbb Q_2^{\mathrm{ur}}\):
 it is obtained by extending its finite residue field and lifting its
-prime-to-two roots of unity. Equation~[eq:genus-host-local]
+prime-to-two roots of unity. Equation~(\ref{proposition-prop-genus-host-eq-genus-host-local})
 therefore gives
 \[M_v\subseteq E_w\mathbb Q_2^{\mathrm{ur}}
        \subseteq\mathbb Q_2(\zeta_{2^a})\mathbb Q_2^{\mathrm{ur}}.\]
@@ -2324,6 +2335,7 @@ factors, one of which has order at most two. Consequently
 \[\varphi(p^s)\leq2dm,\qquad p^s\leq4dm,\qquad p\leq2dm+1.\]
 There are at most \(2dm+1\) possible primes, so
 \begin{equation}
+\label{proposition-prop-host-character-budget-cap-eq-character-budget-invariants}
  w_m(F)\leq(4dm)^{2dm+1}.
 \end{equation}
 
@@ -2340,8 +2352,9 @@ The module \(A_{\chi,m}\) is a quotient of
 \(\mathcal O_\chi\otimes_\mathbb Z
 K_{2m-1}(\mathcal O_{F_\chi})_{\mathrm{tors}}\).
 Since \(\mathcal O_\chi\) is free of rank \(r_\chi\) over \(\mathbb Z\),
-[eq:character-budget-invariants] implies
+(\ref{proposition-prop-host-character-budget-cap-eq-character-budget-invariants}) implies
 \begin{equation}
+\label{proposition-prop-host-character-budget-cap-eq-character-budget-denominator}
  \log|A_{\chi,m}|
  \leq r_\chi\{D\log2+(2Dm+1)\log(4Dm)\}.
 \end{equation}
@@ -2350,6 +2363,7 @@ For a primitive nontrivial character of conductor \(f\), the
 Dirichlet functional equation at matching parity \(m\geq2\)
 gives
 \begin{equation}
+\label{proposition-prop-host-character-budget-cap-eq-character-budget-value}
  |L(1-m,\chi)|\leq4(fm)^m.
 \end{equation}
 To verify this generous estimate, the phase factor has absolute
@@ -2406,6 +2420,7 @@ the ordinary tensor quotients
                  K_{2m-2}(\mathcal O_{F,S}).\]
 These modules are finite, and
 \begin{equation}
+\label{theorem-thm-odd-character-2power-eq-odd-character-2power}
  L(1-m,\chi)\mathcal O
   =(2)\operatorname{Fitt}_{\mathcal O}(B_{\chi,m,S})
        \operatorname{Fitt}_{\mathcal O}(A_{\chi,m})^{-1}.
@@ -2439,6 +2454,7 @@ all places above the indicated rational places. Set
 and \(W=H^0(F,\mathbb Q_2/\mathbb Z_2(m))\).
 The natural comparison for a totally imaginary field gives
 \begin{equation}
+\label{theorem-thm-odd-character-2power-eq-odd-two-k-comparison}
  K_{2m-1}(\mathcal O_F)_{\mathrm{tors}}\{2\}\simeq W,
  \qquad
  K_{2m-2}(\mathcal O_{F,S})\{2\}\simeq H_{F,S}
@@ -2454,7 +2470,7 @@ Adding the dyadic primes makes no change to the two-primary
 groups: finite fields of characteristic two have odd-order
 positive K-groups in odd degree and zero positive K-groups in
 even degree. The free part of the odd K-group is not used in
-[eq:odd-two-k-comparison].
+(\ref{theorem-thm-odd-character-2power-eq-odd-two-k-comparison}).
 
 \textit{Localization and the relative quotient.}
 
@@ -2469,6 +2485,7 @@ of this ramified quadratic extension, with the same residue field.
 The two-primary contribution of a dyadic residue field is zero.
 Consequently,
 \begin{equation}
+\label{theorem-thm-odd-character-2power-eq-odd-two-localized-ratio}
  \frac{|H_{F,S}|}{|H_{F^+,S}|}
    =\frac{|H_F|}{|H_{F^+}|}.
 \end{equation}
@@ -2489,6 +2506,7 @@ Write \(\operatorname{res}:H_{F^+,S}\to H_{F,S}\) and
 \(\operatorname{res}\circ\operatorname{cor}=1+c\) on
 \(H_{F,S}\) now gives
 \begin{equation}
+\label{theorem-thm-odd-character-2power-eq-odd-two-cokernel}
  \operatorname{coker}(\operatorname{res})
    =H_{F,S}/(1+c)H_{F,S}.
 \end{equation}
@@ -2501,8 +2519,9 @@ including the infinite, dyadic, and ramified places, with
 (F,\mathbb Z_2(m)))\), of order \(2/Q_m(F)\). All of those
 places belong to \(S'\). Thus
 \[|\ker(\operatorname{res})|=\frac{2}{Q_m(F)},\]
-and [eq:odd-two-localized-ratio] gives
+and (\ref{theorem-thm-odd-character-2power-eq-odd-two-localized-ratio}) gives
 \begin{equation}
+\label{theorem-thm-odd-character-2power-eq-odd-two-cokernel-order}
  |\operatorname{coker}(\operatorname{res})|
    =\frac{2}{Q_m(F)}\frac{|H_F|}{|H_{F^+}|}.
 \end{equation}
@@ -2540,8 +2559,9 @@ absolute abelian fields gives
 Here \(h_m\) denotes the full higher cohomological class
 number, and \(w_m(F)=|H^0(F,\mathbb Q/\mathbb Z(m))|\).
 Taking two-adic valuations and applying
-[eq:odd-two-cokernel-order] yields
+(\ref{theorem-thm-odd-character-2power-eq-odd-two-cokernel-order}) yields
 \begin{equation}
+\label{theorem-thm-odd-character-2power-eq-odd-two-relative-value}
  v_2 L_{F/F^+}(1-m,\varepsilon)
   =r+\log_2|(B_{\chi,m,S})_\lambda|
        -\log_2|(A_{\chi,m})_\lambda|.
@@ -2561,11 +2581,11 @@ Since \(\lambda\) is the unique prime above two and has
 residue degree one, the two-adic valuation of this norm is
 \(v_\lambda L(1-m,\chi)\). The logarithm to base two
 of the order of a finite \(O\)-module is its \(O\)-length.
-Equation~[eq:odd-two-relative-value] is consequently
+Equation~(\ref{theorem-thm-odd-character-2power-eq-odd-two-relative-value}) is consequently
 \[v_\lambda L(1-m,\chi)
   =v_\lambda(2)+\operatorname{length}_O(B_{\chi,m,S})_\lambda
                   -\operatorname{length}_O(A_{\chi,m})_\lambda.\]
-This proves [eq:odd-character-2power] at two and
+This proves (\ref{theorem-thm-odd-character-2power-eq-odd-character-2power}) at two and
 completes the proof at all coefficient primes. The case
 \(d=2\) is included: then \(O=\mathbb Z_2\), and the quotient
 is the ordinary sign quotient. No assumption that \(|W|=2\)
@@ -2582,7 +2602,7 @@ For \(h\geq0\), put
  E=R_hK\mathbb Q(\sqrt{-q})\mathbb Q(\sqrt{-d}).\]
 For every \(e\geq1\), the strict group \(S_2(E,e)[2]\)
 contains an elementary abelian subgroup of rank
-\begin{equation}
+\begin{equation}\label{proposition-prop-genus-host-eq-genus-host-rank}
  r_e=\begin{cases}
  k,&n\equiv3\pmod4\text{ and }e\text{ is even},\\
  k-1,&\text{otherwise}.
@@ -2643,6 +2663,7 @@ completions in \(U\). The condition on \(q\) gives
 \(\mathbb Q_2(\sqrt{-q})=U\), while \(-d\equiv1\pmod8\)
 is a square in \(\mathbb Q_2\). Hence at every \(w\mid2\),
 \begin{equation}
+\label{proposition-prop-genus-host-eq-genus-host-local}
  E_w=\begin{cases}
  R_{h,2}U,&n\equiv1\pmod4,\\
  R_{h,2}U(i),&n\equiv3\pmod4.
@@ -2668,6 +2689,7 @@ We compute this intersection precisely.
 
 First,
 \begin{equation}
+\label{proposition-prop-genus-host-eq-genus-host-global-cyclo}
  E\cap\mathbb Q(\mu_{2^\infty})=R_h.
 \end{equation}
 To see this, note that \(\operatorname{Gal}(E/R_h)\simeq(\mathbb Z/2\mathbb Z)^3\).
@@ -2675,10 +2697,10 @@ Inertia at any odd prime dividing \(n\), at \(q\), and at
 \(d\) gives the three independent sign changes. Thus a
 subextension of \(E/R_h\) unramified at all odd primes is
 trivial. A two-power cyclotomic subextension has precisely that
-unramifiedness, proving [eq:genus-host-global-cyclo].
+unramifiedness, proving (\ref{proposition-prop-genus-host-eq-genus-host-global-cyclo}).
 The global cyclotomic image is therefore
 \[\{\pm1\}\,(1+2^{h+2}\mathbb Z_2).\]
-By [eq:genus-host-local], the local image is this same
+By (\ref{proposition-prop-genus-host-eq-genus-host-local}), the local image is this same
 group when \(n\equiv1\pmod4\), and is
 \(1+2^{h+2}\mathbb Z_2\) when \(n\equiv3\pmod4\).
 For even \(e\), taking the \(-e\)-th power removes the sign.
@@ -2696,11 +2718,11 @@ its boundary as
 \[g\longmapsto\frac{\chi_2(g)^{-e}-1}{4}\pmod{\mathbb Z_2}.\]
 For odd \(e\), this is exactly the quadratic character of
 \(E(i)/E\). The field \(E\) does not contain \(i\) by
-[eq:genus-host-global-cyclo], whereas \(J\) does.
+(\ref{proposition-prop-genus-host-eq-genus-host-global-cyclo}), whereas \(J\) does.
 This nonzero boundary is thus a member of \(V\), and is
 its entire kernel. The image has rank \((t-1)-1=k-1\).
 Together with the injective cases this proves
-[eq:genus-host-rank].
+(\ref{proposition-prop-genus-host-eq-genus-host-rank}).
 \end{proof}
 
 \begin{theorem}[Even-character quotient at every prime]
@@ -2721,6 +2743,7 @@ the ordinary tensor quotients
 These are finite modules, and the following equality of nonzero
 fractional ideals includes every prime of \(\mathcal O\):
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-character-two}
  L(1-m,\chi)\mathcal O
   =(2)\operatorname{Fitt}_{\mathcal O}(B_{\chi,m,S})
        \operatorname{Fitt}_{\mathcal O}(A_{\chi,m})^{-1}.
@@ -2756,6 +2779,7 @@ group real places remain unramified, as in Taleb's notation; the
 coefficient action factors through that quotient because \(m\) is even.
 Taleb's equivariant main conjecture and descent give
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-taleb}
  \operatorname{Fitt}_R U
    =\operatorname{Ann}_R W\cdot\Theta_{S'}(1-m)/2
 \end{equation}
@@ -2765,7 +2789,7 @@ The hypotheses are the vanishing of the real Iwasawa
 \(\mu\)-invariant and the two-adic main conjecture. They hold here
 because \(F/\mathbb Q\) is abelian
 [taleb, discussion and Corollary 5.11, p.~780].
-The factor in [eq:even-two-taleb] is \(2\) because the base
+The factor in (\ref{theorem-thm-even-character-two-eq-even-two-taleb}) is \(2\) because the base
 field is \(k=\mathbb Q\).
 
 The source convention is
@@ -2775,8 +2799,9 @@ The group \(W\) is cyclic, so its annihilator is its initial Fitting
 ideal. Fitting ideals commute with arbitrary scalar extension.
 Faithfulness of \(\chi\) makes every Euler factor at a ramified
 prime equal to one, and the additional factor at two is a unit in
-\(O\). Therefore [eq:even-two-taleb] implies
+\(O\). Therefore (\ref{theorem-thm-even-character-two-eq-even-two-taleb}) implies
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-modified}
  (L(1-m,\chi))
   =(2)\operatorname{Fitt}_O(U_\rho)
        \operatorname{Fitt}_O(W_\rho)^{-1}.
@@ -2802,6 +2827,7 @@ sides, with the corresponding finite residue-field factors; compare
 [weibel, VI, Theorem 9.12, pp.~58--59].
 Thus \(|H/U|=2^{[F:\mathbb Q]}=|P|\), and
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-real}
  0\longrightarrow U\longrightarrow H\longrightarrow P
    \longrightarrow0.
 \end{equation}
@@ -2817,19 +2843,21 @@ give, when \(m\equiv0\pmod4\),
 \[K_{2m-1}(\mathcal O_F)\{2\}=W,
  \qquad K_{2m-2}(\mathcal O_{F,S'})\{2\}=U.\]
 These are identifications by natural edge maps, so
-[eq:even-two-modified] already proves the assertion.
+(\ref{theorem-thm-even-character-two-eq-even-two-modified}) already proves the assertion.
 
 Suppose now that \(m\equiv2\pmod4\), and put
 \[M=K_{2m-1}(\mathcal O_F)\{2\},\qquad
  N=K_{2m-2}(\mathcal O_{F,S'})\{2\}.\]
 Then \(N=H\) naturally, and there is a natural exact sequence
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-odd-extension}
  0\longrightarrow P\longrightarrow M\longrightarrow W
    \longrightarrow0.
 \end{equation}
 If \(|W|=2^c\) and \(e\in M\) lifts a generator of \(W\), its
 normalization is
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-norm}
  2^c e=\sum_{g\in G}g p,
 \end{equation}
 where \(p\) is a basis vector of \(P\). Indeed the natural map to
@@ -2845,12 +2873,13 @@ naturality argument in the proof of
 
 Since \(P=R/2R\) and \(O\) is two-torsion-free,
 \(\operatorname{Tor}_1^R(O,P)=0\). Tensoring
-[eq:even-two-real] therefore gives
+(\ref{theorem-thm-even-character-two-eq-even-two-real}) therefore gives
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-numerator}
  0\longrightarrow U_\rho\longrightarrow N_\rho
    \longrightarrow O/2O\longrightarrow0.
 \end{equation}
-For [eq:even-two-odd-extension] a separate argument is needed:
+For (\ref{theorem-thm-even-character-two-eq-even-two-odd-extension}) a separate argument is needed:
 \(\operatorname{Tor}_1^R(O,W)\) need not vanish.
 If \(d=1\), tensoring over \(\mathbb Z_2\) is exact. Suppose \(d>1\),
 choose a generator \(\sigma\) of \(G\), and write
@@ -2861,12 +2890,14 @@ Let \(u\) be an odd integer lifting the action of \(\sigma\) on
 kernel, since \(G\) is cyclic. We may consequently arrange
 \[(\sigma-u)e=\eta p,\qquad \eta\in\{0,1\}.\]
 The identity \(\sigma^d e=e\) and
-[eq:even-two-norm] force
+(\ref{theorem-thm-even-character-two-eq-even-two-norm}) force
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-eta}
  \eta\equiv (u^d-1)/2^c\pmod2.
 \end{equation}
 The resulting presentation after tensoring is
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-presentation}
  M_\rho=\langle e,p:\ 2p=0,\quad
        (z-u)e=\eta p,\quad 2^c e=0\rangle_O,
 \end{equation}
@@ -2876,10 +2907,10 @@ with the abelian group generated by \(e\) and the \(d\) basis
 vectors of \(P\), with \(2^c e=\sum_g gp\). It has order
 \(2^{c+d}\). The rules \(\sigma p_g=p_{\sigma g}\) and
 \(\sigma e=ue+\eta p\) define a \(G\)-action precisely because
-of [eq:even-two-eta]; they preserve the displayed relation.
+of (\ref{theorem-thm-even-character-two-eq-even-two-eta}); they preserve the displayed relation.
 The evident surjection onto \(M\) is an isomorphism by its order.
 
-If \(\eta=0\), presentation [eq:even-two-presentation]
+If \(\eta=0\), presentation (\ref{theorem-thm-even-character-two-eq-even-two-presentation})
 is \(W_\rho\oplus O/2O\). If \(\eta=1\), then
 \(v_2(u^d-1)=c\). In an algebraic closure of \(\mathbb Q_2\),
 \[u^d-1=\prod_{\xi^d=1}(u-\xi).\]
@@ -2891,13 +2922,14 @@ therefore becomes
 The map from \(P_\rho=O/2O\) sends \(1\) to \((z-u)e\)
 and is injective. In both cases we obtain
 \begin{equation}
+\label{theorem-thm-even-character-two-eq-even-two-denominator}
  0\longrightarrow O/2O\longrightarrow M_\rho
    \longrightarrow W_\rho\longrightarrow0.
 \end{equation}
-The equal corrections in [eq:even-two-numerator] and
-[eq:even-two-denominator] cancel in the difference of lengths.
-Substitution in [eq:even-two-modified] proves
-[eq:even-character-two] at \(\lambda\). Since every
+The equal corrections in (\ref{theorem-thm-even-character-two-eq-even-two-numerator}) and
+(\ref{theorem-thm-even-character-two-eq-even-two-denominator}) cancel in the difference of lengths.
+Substitution in (\ref{theorem-thm-even-character-two-eq-even-two-modified}) proves
+(\ref{theorem-thm-even-character-two-eq-even-character-two}) at \(\lambda\). Since every
 coefficient prime has been treated, the global ideal equality follows.
 \end{proof}
 
@@ -2917,6 +2949,7 @@ ramified in \(F/\mathbb Q\). For every odd integer \(m\geq3\), put
                    K_{2m-2}(\mathcal O_{F,S}).\]
 These finite ordinary tensor quotients satisfy
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-odd-character-mixed}
  L(1-m,\chi)\mathcal O
   =(2)\operatorname{Fitt}_{\mathcal O}(B_{\chi,m,S})
        \operatorname{Fitt}_{\mathcal O}(A_{\chi,m})^{-1}
@@ -2980,6 +3013,7 @@ be quadratic, with both fields totally imaginary, and let \(a\)
 generate its Galois group. Suppose \(S'\) contains its ramified primes
 and all dyadic primes. Then corestriction gives
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-cm-corestriction}
  H^2(G_{J',S'},T)_{\langle a\rangle}
        \simeq H^2(G_{J,S'},T).
 \end{equation}
@@ -2997,13 +3031,13 @@ identifies its kernel with the image of
 \(H^2(G_{J,S'},T(\varepsilon))\). The second makes the map from
 \(H^2(G_{J,S'},I)\) onto that group surjective. Its composite back
 to \(H^2(G_{J,S'},I)\) is multiplication by \(a-1\). Shapiro's
-lemma proves [eq:mixed-cm-corestriction], including its kernel
+lemma proves (\ref{theorem-thm-odd-character-mixed-eq-mixed-cm-corestriction}), including its kernel
 assertion. These integral statements follow from finite coefficients
 by inverse limits; finite cohomology gives the Mittag--Leffler
 condition. The required higher-degree vanishing is
 [milne-adt, Theorem I.4.10(c), p.~57].
 
-Apply [eq:mixed-cm-corestriction] to \(L/F\), if it is
+Apply (\ref{theorem-thm-odd-character-mixed-eq-mixed-cm-corestriction}) to \(L/F\), if it is
 nontrivial. Since \(\chi\) is trivial on \(\operatorname{Gal}(L/F)\), its ordinary
 character quotient of \(H_F\) is the same as its quotient of \(H_L\).
 Both operations are quotients by the indicated relations; no
@@ -3014,6 +3048,7 @@ flatness of a character functor is asserted.
 Let \(c\) be complex conjugation in \(\operatorname{Gal}(L/H)\), and put
 \(M=H_L\). We prove the natural \(\mathbb Z_2[G^+]\)-module isomorphism
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-real-quotient}
  (M\otimes\omega)_{\langle c\rangle}\simeq U.
 \end{equation}
 Its underlying group on the left is \(M/(1+c)M\). The twist in its
@@ -3022,6 +3057,7 @@ outer Galois action is part of the assertion.
 For an integral rank-one coefficient \(V\) trivial at real inertia,
 there is an exact sequence
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-real-comparison}
  0\longrightarrow H^2(G_{H,S'_f},V)
   \longrightarrow H^2(G_{H,S'},V)
   \longrightarrow\bigoplus_{v\text{ real}}H^2(H_v,V)
@@ -3039,7 +3075,7 @@ degree-two cohomology of the quotient. Its next edge map is
 restriction to the real inertia groups. The possible differential
 from their invariant degree-two term lands in degree three of the
 quotient, which is zero. This proves
-[eq:mixed-real-comparison]. Equivalently one can work modulo
+(\ref{theorem-thm-odd-character-mixed-eq-mixed-real-comparison}). Equivalently one can work modulo
 \(2^a\): the transition maps in the real degree-one groups eventually
 have zero image, the degree-two groups stabilize, and the global
 finite cohomology groups are Mittag--Leffler. The final term is one
@@ -3070,14 +3106,15 @@ At each real place the boundary is the isomorphism
 of \(L\) is complex. Degree-three localization is an isomorphism.
 Thus \(\ker\partial\) is exactly the kernel of real-place
 restriction, namely \(U\) by
-[eq:mixed-real-comparison]. Finally, surjectivity of ordinary
+(\ref{theorem-thm-odd-character-mixed-eq-mixed-real-comparison}). Finally, surjectivity of ordinary
 corestriction and \(\mathrm{res}\circ\mathrm{cor}=1+c\) identify
 the first image with \((1+c)M\). The corestriction for the globally
 defined coefficient \(T'\) is equivariant. This proves
-[eq:mixed-real-quotient] with its asserted action.
+(\ref{theorem-thm-odd-character-mixed-eq-mixed-real-quotient}) with its asserted action.
 
 Combining the two quotient identifications gives
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-character-comparison}
  C\otimes_{\mathbb Z_2[G],\chi^{-1}}H_F
    \simeq C\otimes_{\mathbb Z_2[G^+],\psi^{-1}}U.
 \end{equation}
@@ -3085,7 +3122,7 @@ For an explicit action check, a lift \(g\in\operatorname{Gal}(L/\mathbb Q)\) act
 the twisted minus quotient as \(\omega(g)g\). Setting that action
 equal to \(\psi(g)^{-1}\) sets the original action equal to
 \(\omega(g)\psi(g)^{-1}=\chi(g)^{-1}\). This fixes the inverse
-character in [eq:mixed-character-comparison].
+character in (\ref{theorem-thm-odd-character-mixed-eq-mixed-character-comparison}).
 
 \textit{Finiteness for the real coefficient.}
 
@@ -3111,6 +3148,7 @@ product have zero positive rational cohomology. Consequently,
  \qquad H^2(G_{H,S'_f},\mathbb Q_2(\kappa^m))=0.\]
 The coefficient sequence gives the natural identification
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-discrete-cohomology}
  H^1(G_{H,S'_f},\mathbb Q_2/\mathbb Z_2(\kappa^m))\simeq U.
 \end{equation}
 
@@ -3135,6 +3173,7 @@ Choose a splitting \(\mathcal G=H_0\times\Gamma\), a generator
 \(\gamma\) of \(\Gamma\), and \(d_\infty=\gamma-1\).
 Write \(D=E^1(X^f)^\#\). The exact algebraic sequence is
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-iwasawa-sequence}
  0\longrightarrow\mathbb Z_2\longrightarrow P\longrightarrow Q_0
        \longrightarrow D\longrightarrow0,
 \end{equation}
@@ -3170,11 +3209,11 @@ equivariance of the duality used in
 On \(\mathcal G\), the real cyclotomic character \(\kappa\) is
 well defined. Define the algebra automorphism
 \[t_{\kappa,m}(g)=\kappa(g)^m g\qquad(g\in\mathcal G),\]
-and twist [eq:mixed-iwasawa-sequence] by it. This is an
+and twist (\ref{theorem-thm-odd-character-mixed-eq-mixed-iwasawa-sequence}) by it. This is an
 actual automorphism for the odd \(m\) under consideration. The
 coefficient is trivial over \(H_\infty\). Inflation--restriction,
 \(\operatorname{cd}_2\Gamma_H=1\), and
-[eq:mixed-discrete-cohomology] give
+(\ref{theorem-thm-odd-character-mixed-eq-mixed-discrete-cohomology}) give
 \[\operatorname{Hom}_{\mathrm{cont}}
        (X^f,\mathbb Q_2/\mathbb Z_2(\kappa^m))^{\Gamma_H}\simeq U.\]
 The outer degree-one term is zero because multiplication by
@@ -3190,6 +3229,7 @@ lattice would give a nonzero divisible subgroup of
 \(\gamma_H-1\) is bijective on \(V_m\). Its invariants and
 coinvariants are zero, so the coefficient connecting map gives
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-finite-descent}
  (D_m)_{\Gamma_H}\simeq U,\qquad
  \mathbb Z_2(\kappa^m)_{\Gamma_H}\simeq W'.
 \end{equation}
@@ -3202,7 +3242,7 @@ the finite group \(H_0\). After twisting, its eigenvalues are
 \(\kappa(\gamma_H)^m\ne1\) lies in the torsion-free group
 \(1+4\mathbb Z_2\). Thus its coinvariants are finite and its invariants
 vanish. The coinvariants of \(D_m\) are finite by
-[eq:mixed-finite-descent]; right exactness now gives finiteness
+(\ref{theorem-thm-odd-character-mixed-eq-mixed-finite-descent}); right exactness now gives finiteness
 for the other terms and for the intermediate image of \(P\).
 These modules are finite free over \(\mathbb Z_2\), since that image is
 a submodule of \(Q_0\). Finiteness of the coinvariants implies
@@ -3211,6 +3251,7 @@ finiteness of the invariants
 the invariants to vanish. Taking
 \(\Gamma_H\)-coinvariants now gives an exact sequence
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-four-term}
  0\longrightarrow W'\longrightarrow P_m\longrightarrow Q_m
        \longrightarrow U\longrightarrow0.
 \end{equation}
@@ -3231,6 +3272,7 @@ initial Fitting ideal is its annihilator; its covariant dual has the
 same annihilator. The two middle generators, together with
 \(d_\infty/c_\infty=H_{S'}\), give
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-modified-fitting}
  \operatorname{Fitt}_{\mathbb Z_2[G^+]}U
     =\operatorname{Ann}_{\mathbb Z_2[G^+]}W'\,\theta_m^*,
  \qquad
@@ -3256,6 +3298,7 @@ On each group-like element \(g\), evaluation by \(\psi^{-1}\)
 after inversion and twisting is \(\kappa(g)^m\psi(g)\).
 Therefore
 \begin{equation}
+\label{theorem-thm-odd-character-mixed-eq-mixed-interpolation}
  \psi^{-1}(\theta_m^*)
    =\tfrac12 L_{2,S'}(1-m,\psi)
    =\tfrac12 L_{S'}(1-m,\psi\omega^{-m})
@@ -3284,15 +3327,15 @@ For some element \(\delta\) of that subgroup,
 \(C\otimes_{\psi^{-1}}W'=0\).
 
 Fitting ideals commute with arbitrary scalar extension. Apply
-\(\psi^{-1}\) to [eq:mixed-modified-fitting], use
-[eq:mixed-interpolation], and then use the ordinary-module
-isomorphism [eq:mixed-character-comparison]. The result is
+\(\psi^{-1}\) to (\ref{theorem-thm-odd-character-mixed-eq-mixed-modified-fitting}), use
+(\ref{theorem-thm-odd-character-mixed-eq-mixed-interpolation}), and then use the ordinary-module
+isomorphism (\ref{theorem-thm-odd-character-mixed-eq-mixed-character-comparison}). The result is
 \[\operatorname{Fitt}_C((B_{\chi,m,S})_\lambda)
       =(L(1-m,\chi)/2).\]
 This proves the asserted equality at the chosen \(\lambda\).
 It treats each prime above two separately. Together with the
 odd-prime character theorem, it proves
-[eq:odd-character-mixed] globally.
+(\ref{theorem-thm-odd-character-mixed-eq-odd-character-mixed}) globally.
 \end{proof}
 
 \begin{theorem}[The strict group in the full tower]
@@ -3305,18 +3348,18 @@ generator of \(\Gamma_a\). For every \(e\geq1\),
  S_p(F_a,e)
  &\simeq
  \operatorname{Hom}_{\rm cont}(X',\mathbb Q_p/\mathbb Z_p(-e))^{\Gamma_a},
- \\
+\label{theorem-thm-strict-tower-eq-strict-hom}\\
  S_p(F_a,e)^\vee
  &\simeq (X'\otimes_{\mathbb Z_p}\mathbb Z_p(e))_{\Gamma_a}
  \simeq X'/(\chi_p(\gamma)^e\gamma-1)X'.
-\end{align}
+\label{theorem-thm-strict-tower-eq-strict-coinvariant}\end{align}
 In the last expression \(\gamma\) denotes its action on \(X'\).
 The following conditions are equivalent:
 \[X'=0;\qquad S_p(F_a,e)=0\text{ for some }e\geq1;\qquad
  S_p(F_b,j)=0\text{ for every }b\geq a,\ j\geq1.
  \qquad(\ast)\]
 For \(1\leq r\leq a\),
-\begin{equation}
+\begin{equation}\label{theorem-thm-strict-tower-eq-strict-low-torsion}
  \bigl(S_p(F_a,e)[p^r]\bigr)^\vee
  \simeq X'/(p^r,\gamma-1)X'
 \end{equation}
@@ -3346,18 +3389,18 @@ The restricted global Galois group already imposes unramifiedness
 away from \(p\). Requiring the remaining local homomorphisms to
 vanish kills the decomposition groups above \(p\).
 The homomorphisms consequently factor through exactly \(X'\).
-This proves [eq:strict-hom].
+This proves (\ref{theorem-thm-strict-tower-eq-strict-hom}).
 
 For completeness, the action on a homomorphism is
 \[(\gamma f)(x)=\chi_p(\gamma)^{-e}f(\gamma^{-1}x).\]
 On taking Pontryagin duals its invariant subgroup becomes the
 coinvariants of \(X'\otimes\mathbb Z_p(e)\). This gives the sign of the
-twist in [eq:strict-coinvariant]. The image of the displayed
+twist in (\ref{theorem-thm-strict-tower-eq-strict-coinvariant}). The image of the displayed
 endomorphism of \(X'\) is compact and hence closed.
 Reducing the quotient modulo \(p^r\), with \(r\leq a\), permits
 replacement of \(\chi_p(\gamma)^e\gamma-1\) by \(\gamma-1\).
 Duality between \(p^r\)-torsion and reduction modulo \(p^r\) proves
-[eq:strict-low-torsion].
+(\ref{theorem-thm-strict-tower-eq-strict-low-torsion}).
 For the more general assertion the indicated congruence on
 \(e-e'\) gives
 \(\chi_p(\gamma)^e\equiv\chi_p(\gamma)^{e'}\pmod {p^r}\);
@@ -3379,7 +3422,7 @@ The same argument applies to each open subgroup
 
 \begin{lemma}[The genus lower bound in an admissible window]
 \label{lemma-cor-genus-window-summary}
-Let \(n>1\) be odd and squarefree, \(k=\omega(n)\) its number of prime factors, and let distinct primes \(q,d\) be prime to \(n\), with \(q\equiv3\pmod8\), \(d\equiv7\pmod{16}\). For \(h\ge0\), put \(R_h=\mathbb Q(\zeta_{2^{h+2}})^+\) and \(E=R_h\mathbb Q(\sqrt n,\sqrt{-q},\sqrt{-d})\). For a number field \(L\), let \(S_p(L,e)\) be the kernel of localization of \(H^1(G_{L,S},\mathbb Q_p/\mathbb Z_p(-e))\) at all places in \(S\), where \(S\) consists of the primes above \(p\) and the infinite places, and \(G_{L,S}\) permits ramification only there. Use the field and notation of Proposition~[prop:genus-host-summary].
+Let \(n>1\) be odd and squarefree, \(k=\omega(n)\) its number of prime factors, and let distinct primes \(q,d\) be prime to \(n\), with \(q\equiv3\pmod8\), \(d\equiv7\pmod{16}\). For \(h\ge0\), put \(R_h=\mathbb Q(\zeta_{2^{h+2}})^+\) and \(E=R_h\mathbb Q(\sqrt n,\sqrt{-q},\sqrt{-d})\). For a number field \(L\), let \(S_p(L,e)\) be the kernel of localization of \(H^1(G_{L,S},\mathbb Q_p/\mathbb Z_p(-e))\) at all places in \(S\), where \(S\) consists of the primes above \(p\) and the infinite places, and \(G_{L,S}\) permits ramification only there. Use the field and notation of Proposition~\href{https://kokunoyumeto.github.io/results-library/c/0090/index.html\#e-giuga-agoh-genus-host-summary}{90.3} of the results library.
 Let \(0<\varepsilon<1/52\), \(x\geq1\), and
 \(T=\lfloor x^{401}\rfloor\). Suppose that all the groups \(S_2(E,e)\), \(1\leq e<T\),
 are finite and satisfy
@@ -3400,14 +3443,14 @@ all sufficiently large window scales.
 
 \begin{proof}
 Apply [eq:window] with coefficient-prime set \(\{2\}\)
-and sum the lower ranks [eq:genus-host-rank] for
+and sum the lower ranks (\ref{proposition-prop-genus-host-eq-genus-host-rank}) for
 \(1\leq e<T\). There are
 \(\lfloor(T-1)/2\rfloor\) even weights, giving
-[eq:genus-window-lower]. The assumed upper bound ensures
+(\ref{lemma-cor-genus-window-eq-genus-window-lower}). The assumed upper bound ensures
 that the lengths in question are finite.
 For the final assertion, \(3^k\leq n\leq x^{401}\) gives
 \(k\leq401\log x/\log3\). The left side of
-[eq:genus-window-lower] is at most
+(\ref{lemma-cor-genus-window-eq-genus-window-lower}) is at most
 \[\frac{401\log2}{\log3}\,x^{401}\log x.\]
 For fixed positive \(\varepsilon\), the logarithm of the ratio
 of \(\exp(x^\varepsilon/2)\) to \(x^{401}\log x\) is
@@ -3423,7 +3466,7 @@ For a prime \(p\), put \(\mathop{\mathrm{Sha}}_p(m)=\ker(H^1(G_{\mathbb Q,\{p,\i
 \(\mathop{\mathrm{Sha}}_\ell(m)\) is Pontryagin dual to
 \(K_{2m-2}(\mathbb Z)\{\ell\}\). In particular every group is finite,
 only finitely many are nontrivial, and
-\begin{equation}
+\begin{equation}\label{theorem-thm-sha-quotient-eq-shaquotient}
  \zeta(1-m)=(-1)^{m/2}\,2\,
    \frac{\prod_\ell|\mathop{\mathrm{Sha}}_\ell(m)|}{|H^0(\mathbb Q,\mathbb Q/\mathbb Z(m))|}.
 \end{equation}
@@ -3474,9 +3517,9 @@ At the real place, complex conjugation acts by \(-1\), and
 
 Finally von Staudt--Clausen gives \(v_2(B_m)=-1\), so \(c_m\)
 is odd. The first part of the proof and
-Theorem~[thm:k-orders] give \(\prod_\ell|\mathop{\mathrm{Sha}}_\ell(m)|=c_m\).
-Equations [eq:w] and [eq:kquotient] yield
-[eq:shaquotient].
+Theorem~\ref{theorem-thm-quotient-thm-k-orders} give \(\prod_\ell|\mathop{\mathrm{Sha}}_\ell(m)|=c_m\).
+Equations (\ref{theorem-thm-quotient-eq-w}) and (\ref{theorem-thm-quotient-eq-kquotient}) yield
+(\ref{theorem-thm-sha-quotient-eq-shaquotient}).
 \end{proof}
 
 \begin{lemma}[The genus contribution to a window]
@@ -3485,7 +3528,7 @@ Let \(n>1\) be odd and squarefree, \(k=\omega(n)\) its number of prime factors, 
 parameters also satisfy all hypotheses for the arithmetic-window
 bound [eq:window], at scale \(x\), and put
 \(T=\lfloor x^{401}\rfloor\). Then
-\begin{equation}
+\begin{equation}\label{lemma-cor-genus-window-eq-genus-window-lower}
  \left((T-1)(k-1)
   +\mathbf1_{\{n\equiv3\pmod4\}}
      \left\lfloor\frac{T-1}{2}\right\rfloor\right)\log2
@@ -3500,14 +3543,14 @@ excludes no such \(n\) at all sufficiently large window scales.
 
 \begin{proof}
 Apply [eq:window] with coefficient-prime set \(\{2\}\)
-and sum the lower ranks [eq:genus-host-rank] for
+and sum the lower ranks (\ref{proposition-prop-genus-host-eq-genus-host-rank}) for
 \(1\leq e<T\). There are
 \(\lfloor(T-1)/2\rfloor\) even weights, giving
-[eq:genus-window-lower]. The assumed upper bound ensures
+(\ref{lemma-cor-genus-window-eq-genus-window-lower}). The assumed upper bound ensures
 that the lengths in question are finite.
 For the final assertion, \(3^k\leq n\leq x^{401}\) gives
 \(k\leq401\log x/\log3\). The left side of
-[eq:genus-window-lower] is at most
+(\ref{lemma-cor-genus-window-eq-genus-window-lower}) is at most
 \[\frac{401\log2}{\log3}\,x^{401}\log x.\]
 For fixed positive \(\varepsilon\), the logarithm of the ratio
 of \(\exp(x^\varepsilon/2)\) to \(x^{401}\log x\) is
@@ -3525,7 +3568,7 @@ For a prime \(p\), put \(\mathop{\mathrm{Sha}}_p(m)=\ker(H^1(G_{\mathbb Q,\{p,\i
 For odd \(n\geq3\), \(p\mid n\), and \(p-1\mid n-1\), set
 \[A_n=|K_{2n-4}(\mathbb Z)|,\quad D_n=|K_{2n-3}(\mathbb Z)|.\]
 Then \(D_n/(2p)\) is an integer prime to \(p\), and
-\begin{equation}
+\begin{equation}\label{proposition-prop-polar-eq-local-k}
  A_n\equiv(-1)^{(n+1)/2}\frac{D_n}{2p}\pmod p.
 \end{equation}
 \end{proposition}
@@ -3540,7 +3583,7 @@ theorems prove the group assertions.
 For \(m=n-1\), \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  m\), so \(v_p(D_n)=1\).
 Furthermore \(pB_m\equiv-1\pmod p\) and \(m\equiv-1\pmod p\), giving
 \(p\zeta(1-m)=-pB_m/m\equiv-1\pmod p\).
-Substitute [eq:kquotient] and multiply by \(D_n/(2p)\).
+Substitute (\ref{theorem-thm-quotient-eq-kquotient}) and multiply by \(D_n/(2p)\).
 \end{proof}
 
 \begin{theorem}[The exact Kummer gate]
@@ -3548,7 +3591,7 @@ Substitute [eq:kquotient] and multiply by \(D_n/(2p)\).
 \emph{In its source, before it:} Throughout this section \(p\) is odd, \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  M\), and \[F_a=\mathbb Q(\zeta_{p^a},\zeta_M),\qquad a\geq1,\qquad F_\infty=\bigcup_{b\geq a}F_b,\qquad \Gamma_a=\operatorname{Gal}(F_\infty/F_a).\] Fix compatible roots \(\zeta_{p^{b+1}}^p=\zeta_{p^b}\).
 
 Let \(p\) be an odd prime, \(M\) a positive integer prime to \(p\), \(F_a=\mathbb Q(\zeta_{p^a},\zeta_M)\) for \(a\ge1\), \(F_\infty=\bigcup_aF_a\), and \(\Gamma_a=\operatorname{Gal}(F_\infty/F_a)\). Let \(\chi_p\) be the cyclotomic character and \(X^{\prime}_p(F_\infty)\) the Galois group of the maximal abelian pro-\(p\) extension unramified everywhere and split at all primes over \(p\). For a number field \(L\), let \(S_p(L,e)\) be the kernel of localization of \(H^1(G_{L,S},\mathbb Q_p/\mathbb Z_p(-e))\) at all places in \(S\), where \(S\) consists of the primes above \(p\) and the infinite places, and \(G_{L,S}\) permits ramification only there. Let \(\mathcal D_{a,r}\subset F_a^\times/F_a^{\times p^r}\) be the classes whose valuations away from \(p\) are divisible by \(p^r\), let \(C_{a,r}\) be the cyclic subgroup generated by \([\zeta_{p^a}]\), and let \(\mathcal V_{a,r}\subseteq\mathcal D_{a,r}\) be the classes whose image at each \(v\mid p\) lies in the analogous local line \(C_{a,r,v}\). For \(e\geq1\) and \(1\leq r\leq a\), there is an isomorphism
-\begin{equation}
+\begin{equation}\label{theorem-thm-strict-kummer-eq-strict-kummer}
  S_p(F_a,e)[p^r]\simeq
        (\mathcal V_{a,r}/C_{a,r})(-e-1).
 \end{equation}
@@ -3566,6 +3609,7 @@ the valuation of that radical is divisible by \(p^r\).
 Both \(A_e[p^r]\) and \(\mu_{p^r}\) are trivial as
 \(G_{F_a}\)-modules, and their coefficient comparison is
 \begin{equation}
+\label{theorem-thm-strict-kummer-eq-cyclotomic-1}
 A_e[p^r]=\mu_{p^r}\otimes\mathbb Z/p^r\mathbb Z(-e-1).
 \end{equation}
 It remains to identify the boundary from \(H^0(A_e)\).
@@ -3576,12 +3620,14 @@ The exact sequence
 \(0\to A_e[p^r]\to A_e\xrightarrow{p^r}A_e\to0\)
 has connecting cocycle, on the generator \(p^{-c}\),
 \begin{equation}
+\label{theorem-thm-strict-kummer-eq-cyclotomic-2}
 g\longmapsto
  \frac{\chi_p(g)^{-e}-1}{p^{c+r}}\pmod{\mathbb Z_p}.
 \end{equation}
 Write \(e=p^{v_p(e)}b\), where \(b\in\mathbb Z_p^\times\).
 For \(\chi_p(g)\in1+p^a\mathbb Z_p\), the binomial expansion gives
 \begin{equation}
+\label{theorem-thm-strict-kummer-eq-cyclotomic-3}
 \frac{\chi_p(g)^{-e}-1}{p^c}
  \equiv
  -b\,\frac{\chi_p(g)-1}{p^a}\pmod {p^r},
@@ -3593,7 +3639,7 @@ Indeed, for \(j\geq2\),
 The normalized Kummer cocycle of \(\zeta_{p^a}\), obtained by
 choosing its \(p^r\)-th root \(\zeta_{p^{a+r}}\), is
 \((\chi_p(g)-1)/p^a\bmod p^r\).
-Equations [eq:cyclotomic-2]--[eq:cyclotomic-3] therefore identify the boundary image with
+Equations (\ref{theorem-thm-strict-kummer-eq-cyclotomic-2})--(\ref{theorem-thm-strict-kummer-eq-cyclotomic-3}) therefore identify the boundary image with
 the cyclic line \(C_{a,r}\), and likewise with \(C_{a,r,v}\)
 locally. Its order is \(p^r\): the cyclotomic images are exactly
 \(1+p^a\mathbb Z_p\), so the normalized cocycle is surjective.
@@ -3602,7 +3648,7 @@ The long exact sequences globally and locally now show that a
 class in \(H^1(A_e)[p^r]\) is strict if and only if a finite
 Kummer lift belongs to \(\mathcal V_{a,r}\).
 Two lifts have the same image if and only if they differ by
-\(C_{a,r}\). Finally [eq:cyclotomic-1] supplies the automorphism action.
+\(C_{a,r}\). Finally (\ref{theorem-thm-strict-kummer-eq-cyclotomic-1}) supplies the automorphism action.
 \end{proof}
 
 \begin{lemma}[The denominator formulation of the twists]
@@ -3618,7 +3664,7 @@ to \(n\mid w_{n-1}(\mathbb Q)\).
 
 
 \begin{proof}
-Apply [eq:w] to the positive even index \(n-p\).
+Apply (\ref{theorem-thm-quotient-eq-w}) to the positive even index \(n-p\).
 Its \(p\)-part contains \(p^3\) exactly when
 \(p-1\mid n-p\) and \(p^2\mid n-p\).
 The additional factor in the odd K-group is a power of two.
@@ -3661,7 +3707,7 @@ A squarefree integer or finite prime set is normal if no two distinct primes in 
                   F_a^\times/F_a^{\times p^r}\bigr)=0.\]
 In particular neither a cofactor \(n/p\) nor a rational
 multiplicative combination of the cofactors yields a nonzero
-class in [eq:strict-kummer].
+class in (\ref{theorem-thm-strict-kummer-eq-strict-kummer}).
 \end{proposition}
 
 
@@ -3682,6 +3728,7 @@ is zero.
 
 We also need that
 \begin{equation}
+\label{proposition-prop-rational-strict-zero-eq-cyclotomic-4}
 \mathbb Q_p^\times/\mathbb Q_p^{\times p^r}
  \longrightarrow F_{a,v}^\times/F_{a,v}^{\times p^r}
 \end{equation}
@@ -3700,7 +3747,7 @@ For higher \(r\), first write \(x=y^p\) with \(y\in\mathbb Q_p^\times\).
 A \(p^r\)-th root of \(x\) has \(p^{r-1}\)-th power \(y\xi\),
 \(\xi\in\mu_p\). Multiplying it by a suitable root in
 \(\mu_{p^r}\subset F_{a,v}\) removes \(\xi\), and induction
-proves [eq:cyclotomic-4].
+proves (\ref{proposition-prop-rational-strict-zero-eq-cyclotomic-4}).
 Thus a rational \(x\in\mathcal V_{a,r}\) is a \(p^r\)-th
 power in \(\mathbb Q_p\), so \(p^r\mid m\). It is already a
 \(p^r\)-th power in \(\mathbb Q\).
@@ -3724,8 +3771,8 @@ These groups are finite, \(\mathop{\mathrm{Sha}}_2(m)=0\), and
  \frac{|K_{2m-2}(\mathbb Z)|}{|K_{2m-1}(\mathbb Z)|}.\]
 Here \(K_j\) denotes Quillen algebraic K-theory. The exact orders,
 including their powers of two, are given in
-Theorem~[thm:k-orders]; the strict-group assertion is proved in
-Theorem~\ref{theorem-thm-sha-quotient}.
+Theorem~\ref{theorem-thm-quotient-thm-k-orders}; the strict-group assertion is proved in
+Theorem~\ref{theorem-thm-quotient-thm-sha-quotient}.
 \end{theorem}
 
 
@@ -3745,19 +3792,19 @@ For a positive even integer \(m\), write
 and put \(\delta_m=2\) if \(m\equiv2\pmod4\), and \(\delta_m=1\)
 if \(m\equiv0\pmod4\).
 
-\begin{theorem}[The exact K-theory quotient]
+\begin{theorem}[The exact K-theory quotient]\label{theorem-thm-quotient-thm-k-orders}
 For every even \(m\geq2\),
 \[
  |K_{2m-2}(\mathbb Z)|=\delta_m c_m,\qquad
  K_{2m-1}(\mathbb Z)\simeq\mathbb Z/(\delta_m w_m)\mathbb Z,
 \]
 and
-\begin{equation}
+\begin{equation}\label{theorem-thm-quotient-eq-kquotient}
  \zeta(1-m)=(-1)^{m/2}\,2\,
       \frac{|K_{2m-2}(\mathbb Z)|}{|K_{2m-1}(\mathbb Z)|}.
 \end{equation}
 Moreover
-\begin{equation}
+\begin{equation}\label{theorem-thm-quotient-eq-w}
  w_m=|H^0(\mathbb Q,\mathbb Q/\mathbb Z(m))|
  =2^{2+v_2(m)}
    \prod_{\substack{\ell\text{ odd prime}\\\ell-1\mid m}}
@@ -3766,7 +3813,7 @@ Moreover
 \end{theorem}
 
 The special-value theorem for totally real abelian fields, specialized
-to \(\mathbb Q\), is [eq:kquotient]; the precise result including the
+to \(\mathbb Q\), is (\ref{theorem-thm-quotient-eq-kquotient}); the precise result including the
 power of two is [weibel, VI, Theorem 8.8, p.~49].
 It uses the Lichtenbaum special-value formula, the Quillen--Lichtenbaum
 comparison, the main conjecture proved by Mazur and Wiles and its
@@ -3780,14 +3827,14 @@ Its \(m\)-th power is trivial precisely when
 \(\ell-1\mid m\) and \(a\leq1+v_\ell(m)\).
 At two, for \(a\geq3\) the exponent is \(2^{a-2}\);
 as \(m\) is even, the largest permitted \(a\) is \(2+v_2(m)\).
-This proves the product in [eq:w]. Its identification with the
+This proves the product in (\ref{theorem-thm-quotient-eq-w}). Its identification with the
 reduced Bernoulli denominator is [weibel, VI, Lemma 2.4, p.~9].
 
 The exact odd K-group follows from [weibel, VI, Theorem 9.5, p.~53]:
 its order is \(2w_m\) in degree \(3\pmod8\), and \(w_m\) in
 degree \(7\pmod8\). Euler's formula
 \(\zeta(1-m)=(-1)^{m/2}2c_m/w_m\), together with
-[eq:kquotient], now gives the order of the even K-group.
+(\ref{theorem-thm-quotient-eq-kquotient}), now gives the order of the even K-group.
 This asserts its order, not cyclicity in every degree.~\ensuremath{\square}
 
 The symbol \(B_k\) in Weibel's chapter denotes \(|B_{2k}|\);
@@ -3818,12 +3865,12 @@ The archimedean \(H^1\) for this odd twist is zero, including
 \(\ell=2\), so this is also the kernel of localization at all places
 in that set.
 
-\begin{theorem}[Strict groups and roots of unity]
+\begin{theorem}[Strict groups and roots of unity]\label{theorem-thm-quotient-thm-sha-quotient}
 For even \(m\geq2\), \(\mathop{\mathrm{Sha}}_2(m)=0\). For odd \(\ell\),
 \(\mathop{\mathrm{Sha}}_\ell(m)\) is Pontryagin dual to
 \(K_{2m-2}(\mathbb Z)\{\ell\}\). In particular every group is finite,
 only finitely many are nontrivial, and
-\begin{equation}
+\begin{equation}\label{theorem-thm-quotient-eq-shaquotient}
  \zeta(1-m)=(-1)^{m/2}\,2\,
    \frac{\prod_\ell|\mathop{\mathrm{Sha}}_\ell(m)|}{|H^0(\mathbb Q,\mathbb Q/\mathbb Z(m))|}.
 \end{equation}
@@ -3872,11 +3919,11 @@ At the real place, complex conjugation acts by \(-1\), and
 
 Finally von Staudt--Clausen gives \(v_2(B_m)=-1\), so \(c_m\)
 is odd. The first part of the proof and
-Theorem~[thm:k-orders] give \(\prod_\ell|\mathop{\mathrm{Sha}}_\ell(m)|=c_m\).
-Equations [eq:w] and [eq:kquotient] yield
-[eq:shaquotient].~\ensuremath{\square}
+Theorem~\ref{theorem-thm-quotient-thm-k-orders} give \(\prod_\ell|\mathop{\mathrm{Sha}}_\ell(m)|=c_m\).
+Equations (\ref{theorem-thm-quotient-eq-w}) and (\ref{theorem-thm-quotient-eq-kquotient}) yield
+(\ref{theorem-thm-quotient-eq-shaquotient}).~\ensuremath{\square}
 
-\begin{proposition}[The polar component]
+\begin{proposition}[The polar component]\label{theorem-thm-quotient-prop-polar}
 If \(p\) is odd, \(m\geq2\) is even and \(p-1\mid m\), then
 \end{proposition}
 \end{proof}
@@ -3931,7 +3978,7 @@ Let \(p\) be an odd prime, \(M\) a positive integer prime to \(p\), \(F_a=\mathb
  \qquad s=v_p(m-1).\]
 If \(a\leq s\), then \(u_a(m)=1\).
 If \(a>s\), then at every \(v\mid p\),
-\begin{equation}
+\begin{equation}\label{theorem-thm-cofactor-unit-obstruction-eq-cofactor-not-local}
  u_a(m)\notin
  \langle\zeta_{p^a}\rangle F_{a,v}^{\times p}.
 \end{equation}
@@ -3950,13 +3997,14 @@ The adjoining of \(\zeta_M\) is unramified at \(p\), so
 \[v(p)=(p-1)p^{a-1}.\]
 Writing \(m-1=p^s k\), with \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  k\), gives
 \begin{equation}
+\label{theorem-thm-cofactor-unit-obstruction-eq-cyclotomic-5}
 u_a(m)-1
  =\frac{\zeta_{p^a}
         (\zeta_{p^a}^{\,m-1}-1)}{\pi},
  \qquad
  v(u_a(m)-1)=p^s-1.
 \end{equation}
-The cyclotomic valuation in [eq:cyclotomic-5] follows either from total
+The cyclotomic valuation in (\ref{theorem-thm-cofactor-unit-obstruction-eq-cyclotomic-5}) follows either from total
 ramification or directly by expanding
 \((1+\pi)^{p^s}-1\): its last term has valuation \(p^s\),
 while all earlier nonconstant terms have larger valuation.
@@ -3965,6 +4013,7 @@ Raising to the \(p\)-adic unit \(k\) preserves that valuation.
 Put \(h=(p-1)p^{a-1}\). If \(z\) is a principal unit and
 \(t=v(z-1)\), then
 \begin{equation}
+\label{theorem-thm-cofactor-unit-obstruction-eq-cyclotomic-6}
 v(z^p-1)=pt\quad\text{if }t<p^{a-1},
  \qquad
  v(z^p-1)\geq p^a\quad\text{if }t\geq p^{a-1}.
@@ -3978,11 +4027,11 @@ than \(p^a\) has depth divisible by \(p\).
 If \(u_a(m)=\zeta_{p^a}^{\,b}z^p\), reduction modulo \(\pi\)
 shows \(z\) is a principal unit. If \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  b\), the root
 of unity has depth one, while \(z^p\) has depth at least \(p\).
-Their product has depth one, contradicting [eq:cyclotomic-5].
+Their product has depth one, contradicting (\ref{theorem-thm-cofactor-unit-obstruction-eq-cyclotomic-5}).
 If \(p\mid b\), the root of unity is itself a \(p\)-th power
-in \(F_a\). Equation [eq:cyclotomic-6] then contradicts [eq:cyclotomic-5], since
+in \(F_a\). Equation (\ref{theorem-thm-cofactor-unit-obstruction-eq-cyclotomic-6}) then contradicts (\ref{theorem-thm-cofactor-unit-obstruction-eq-cyclotomic-5}), since
 \[2\leq p^s-1<p^a,\qquad p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  p^s-1.\]
-This proves [eq:cofactor-not-local].
+This proves (\ref{theorem-thm-cofactor-unit-obstruction-eq-cofactor-not-local}).
 Finally the product over the \(p\) conjugates of
 \(1-\zeta_{p^{a+1}}\) is \(1-\zeta_{p^a}\).
 The same identity holds with exponent \(m\), giving the norm formula.
@@ -4003,7 +4052,7 @@ Let \(B_q\) be the \(\mathbb F_p\)-span in
 \(F_a^\times/F_a^{\times p}\) of the Galois conjugates of
 \([u_q]\). Then the sum of the \(B_q\) is direct. Moreover,
 for \(x_q\in B_q\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-cofactor-sector-separation-eq-sector-local}
  \sum_{q\mid n}x_q\in\mathcal V_{a,1}
  \quad\Longleftrightarrow\quad
  x_q\in\mathcal V_{a,1}\text{ for every }q\mid n.
@@ -4038,6 +4087,7 @@ These statements prove directness.
 
 Localization into
 \begin{equation}
+\label{proposition-prop-cofactor-sector-separation-eq-cyclotomic-7}
 \bigoplus_{v\mid p}
  F_{a,v}^{\times}/
        \bigl(F_{a,v}^{\times p}
@@ -4047,7 +4097,7 @@ is \(\Delta_M\)-equivariant: the automorphisms permute the
 places and preserve their cyclotomic lines.
 Its kernel on \(\mathcal D_{a,1}\) is \(\mathcal V_{a,1}\).
 Applying each \(P_q\) and \(P_0\) to a vector in this kernel
-proves the forward implication of [eq:sector-local];
+proves the forward implication of (\ref{proposition-prop-cofactor-sector-separation-eq-sector-local});
 the reverse implication is linearity.
 Finally \(B_q\) is fixed by every conductor factor except
 the \(q\)-factor, which proves the character-support assertion.
@@ -4062,7 +4112,7 @@ and write \(s_q=v_q(m_q-1)\).
 For \(q\ne p\), extend scalars to a finite field of characteristic
 \(p\) containing the character values of \(G_q\).
 For each character \(\theta\) of \(G_q\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-cofactor-character-filter-eq-cyclotomic-11}
 e_\theta[u_q]
  =(\theta(\sigma_{m_q})-1)e_\theta[1-\zeta_{q^3}].
 \end{equation}
@@ -4076,7 +4126,7 @@ for \(s_q\geq3\), the unit equals one.
 For \(q=p\), let \(\tau\) generate
 \(\operatorname{Gal}(\mathbb Q(\zeta_{p^a})/\mathbb Q(\zeta_p))\), and put \(t=\tau-1\).
 If \(1\leq s_p<a\), then its orbit span satisfies
-\begin{equation}
+\begin{equation}\label{proposition-prop-cofactor-character-filter-eq-cyclotomic-12}
 B_p=t^{\,p^{s_p-1}}
        \mathbb F_p[\operatorname{Gal}(\mathbb Q(\zeta_{p^a})/\mathbb Q)]
        [1-\zeta_{p^a}].
@@ -4087,9 +4137,9 @@ it is zero for \(s_p\geq a\).
 
 
 \begin{proof}
-Equation [eq:cyclotomic-11] follows by applying each character projector to
+Equation (\ref{proposition-prop-cofactor-character-filter-eq-cyclotomic-11}) follows by applying each character projector to
 \([u_q]=(\sigma_{m_q}-1)[1-\zeta_{q^3}]\).
-Since \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax |G_q|\), every nonzero scalar in [eq:cyclotomic-11] is
+Since \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax |G_q|\), every nonzero scalar in (\ref{proposition-prop-cofactor-character-filter-eq-cyclotomic-11}) is
 invertible. The element \(\sigma_{m_q}\) lies in the
 cyclic wild \(q\)-subgroup of order \(q^2\).
 It has order \(q^{3-s_q}\) when \(s_q<3\).
@@ -4198,12 +4248,12 @@ contribution remains zero upstairs.
 For a number field \(L\), let \(S_p(L,e)\) be the kernel of localization of \(H^1(G_{L,S},\mathbb Q_p/\mathbb Z_p(-e))\) at all places in \(S\), where \(S\) consists of the primes above \(p\) and the infinite places, and \(G_{L,S}\) permits ramification only there. Let \(n\) be any positive integer divisible by \(235\), and put
 \(F=\mathbb Q(\zeta_{n^3})\).
 For every \(e\geq1\),
-\begin{equation}
+\begin{equation}\label{proposition-prop-class-five-eq-cyclotomic-13}
 S_5(F,e)[5]\ne0.
 \end{equation}
 One normal squarefree integer illustrating simultaneous old
 cofactor conditions is
-\begin{equation}
+\begin{equation}\label{proposition-prop-class-five-eq-cyclotomic-14}
 N=5\cdot47\cdot59\cdot12437=172439005.
 \end{equation}
 It satisfies \(p^2(p-1)\mid N-p\) at \(p=5,47\), while the
@@ -4218,6 +4268,7 @@ Let \(K=\mathbb Q(\sqrt{-47})\) and
 We first compute its class group, rather than assume its order.
 Its ring of integers is \(\mathbb Z[\alpha]\), with
 \begin{equation}
+\label{proposition-prop-class-five-eq-cyclotomic-15}
 \operatorname{Nm}(x+y\alpha)
        =x^2+xy+12y^2
        =(x+y/2)^2+47y^2/4.
@@ -4230,6 +4281,7 @@ The primes two and three both split. Put
 Since \(\operatorname{Nm}(\alpha)=12\), and \(\alpha\)
 is a unit at the conjugate primes,
 \begin{equation}
+\label{proposition-prop-class-five-eq-cyclotomic-16}
 (\alpha)=\mathfrak p^2\mathfrak q.
 \end{equation}
 The classes of ideals of norms one, two, three and four
@@ -4237,7 +4289,7 @@ therefore all lie in
 \(\{1,c,c^{-1},c^2,c^{-2}\}\), where \(c=[\mathfrak p]\).
 No \(\mathfrak p^j\), \(1\leq j\leq4\), is principal.
 Indeed a generator would have norm \(2^j\).
-For \(j\leq3\), [eq:cyclotomic-15] forces \(y=0\), and the only square
+For \(j\leq3\), (\ref{proposition-prop-class-five-eq-cyclotomic-15}) forces \(y=0\), and the only square
 possibility is norm four, whose elements \(\pm2\) have
 ideal \(\mathfrak p\overline{\mathfrak p}\).
 For norm sixteen, \(y=0\) gives \(\pm4\), which again
@@ -4249,6 +4301,7 @@ and the bound of five classes proves
 As a second finite check, the reduced forms of discriminant
 \(-47\) are exactly
 \begin{equation}
+\label{proposition-prop-class-five-eq-cyclotomic-17}
 (1,1,12),\quad(2,1,6),\quad(2,-1,6),
  \quad(3,1,4),\quad(3,-1,4).
 \end{equation}
@@ -4280,11 +4333,11 @@ It provides \(X'_5(F_\infty)\) with a quotient \(C_5\).
 The cyclotomic group acts trivially on this quotient.
 Its action on \(A_e[5]\) is also trivial, so composing the
 quotient with a nonzero map \(C_5\to A_e[5]\)
-proves [eq:cyclotomic-13] by [eq:strict-hom].
+proves (\ref{proposition-prop-class-five-eq-cyclotomic-13}) by (\ref{theorem-thm-strict-tower-eq-strict-hom}).
 If \(5^3\) is not the exact five-part of \(n^3\), the same
 proof uses that larger initial exponent; nothing changes.
 
-For completeness, the two larger factors in [eq:cyclotomic-14] are prime.
+For completeness, the two larger factors in (\ref{proposition-prop-class-five-eq-cyclotomic-14}) are prime.
 One short primality certificate for \(12437\) uses
 \(12436=2^2\cdot3109\), \(3108=2^2\cdot3\cdot7\cdot37\),
 and the following Lucas tests. In each row
@@ -4303,7 +4356,7 @@ The primes \(2,3,7,37,47,59\) used here are checked by
 trial division up to their square roots.
 Normality follows from
 \[5-1=4,\quad47-1=46,\quad59-1=58,\quad12437-1=12436:\]
-none is divisible by a different prime in [eq:cyclotomic-14].
+none is divisible by a different prime in (\ref{proposition-prop-class-five-eq-cyclotomic-14}).
 In the last case the remainders modulo \(5,47,59\)
 are \(1,28,46\).
 Finally the exact arithmetic is
@@ -4315,7 +4368,7 @@ Finally the exact arithmetic is
 59&854&18054\\
 12437&0&172426568
 \end{array}\]
-which proves all assertions about [eq:cyclotomic-14].
+which proves all assertions about (\ref{proposition-prop-class-five-eq-cyclotomic-14}).
 \end{proof}
 
 \begin{proposition}[The surviving degree]
@@ -4424,7 +4477,7 @@ A squarefree integer or finite prime set is normal if no two distinct primes in 
 There are infinitely many normal extensions \(P^*\supset P\)
 by at most three new primes, all exceeding \(B\) and \(\max P\),
 such that, for \(n=\prod_{p\in P^*}p\) and \(Q=\max P^*\),
-\begin{equation}
+\begin{equation}\label{theorem-thm-one-exception-eq-one-exception-targets}
  Q>n/Q,\qquad
  n/p\equiv\beta_p\pmod{p^{a_p}},\qquad
  n\equiv1\pmod{p-1}\quad(p\in P^*,\ p\ne Q).
@@ -4457,7 +4510,7 @@ one and \(r\), so \(D/r\not\equiv1\pmod r\) as well.
 Lemma~\ref{lemma-lem-one-prime-prefix} therefore applies to \(D\), including
 the prescribed target and precision at \(r\). Choose its final
 prime \(Q>\max(D,B)\). The resulting \(n=DQ\) has all the
-properties in [eq:one-exception-targets].
+properties in (\ref{theorem-thm-one-exception-eq-one-exception-targets}).
 
 In the remaining case \(3\in P\) and \(|P|\) is even.
 First choose a prime \(s>\max(N,B)\) with
@@ -4477,7 +4530,7 @@ ordinary full conditions. If the target equals one modulo
 At the largest prime, \(0<D-1<Q-1<Q\), so neither \(Q\) nor
 \(Q-1\) divides its cofactor minus one. Exactly this prime fails.
 Once \(D\) is fixed, infinitely many choices of \(Q\) remain in
-the unit class [eq:one-prime-crt]; hence infinitely many
+the unit class (\ref{lemma-lem-one-prime-prefix-eq-one-prime-crt}); hence infinitely many
 extensions have been constructed.
 \end{proof}
 
@@ -4514,6 +4567,7 @@ Normality and oddness imply \(\gcd(D,L)=1\).
 The Chinese remainder theorem therefore supplies a residue
 \(r\pmod M\) satisfying
 \begin{equation}
+\label{theorem-thm-carmichael-prefix-eq-carmichael-prefix-progression}
  r\equiv p\beta_p\pmod{p^{a_p+1}}\quad(p\in P),
  \qquad r\equiv1\pmod L.
 \end{equation}
@@ -4540,7 +4594,7 @@ therefore Carmichael compatible.
 
 Larsen's theorem provides infinitely many Carmichael numbers
 \(n\equiv r\pmod M\). Equation
-[eq:carmichael-prefix-progression] shows that each old
+(\ref{theorem-thm-carmichael-prefix-eq-carmichael-prefix-progression}) shows that each old
 prime divides \(n\) exactly once and gives the stated
 cofactor residue after division by \(p\).
 No prime in \(R\) divides \(n\), so every new prime
@@ -4625,7 +4679,7 @@ such that \(DQ\) has normal prime support and
 \[DQ/p\equiv\beta_p\pmod{p^{a_p}},\qquad
  DQ\equiv1\pmod{p-1}\quad(p\mid D)\]
 if and only if
-\begin{equation}
+\begin{equation}\label{lemma-lem-one-prime-prefix-eq-one-prime-prefix-condition}
  D/p\not\equiv1\pmod p\qquad(p\mid D).
 \end{equation}
 \end{lemma}
@@ -4635,6 +4689,7 @@ if and only if
 Put \(L=\lambda(D)\). Normality gives \(\gcd(D,L)=1\).
 The prescribed equations are equivalent to
 \begin{equation}
+\label{lemma-lem-one-prime-prefix-eq-one-prime-crt}
  Q\equiv\beta_p(D/p)^{-1}\pmod{p^{a_p}}\quad(p\mid D),
  \qquad Q\equiv D^{-1}\pmod L.
 \end{equation}
@@ -4645,7 +4700,7 @@ Dirichlet's theorem supplies arbitrarily large primes in this class
 [dirichlet1837, statement, p.~45; general conclusion, \S10, pp.~69--70].
 Since \(\beta_p\equiv1\pmod p\), the requirement
 \(Q\not\equiv1\pmod p\) is exactly
-[eq:one-prime-prefix-condition].
+(\ref{lemma-lem-one-prime-prefix-eq-one-prime-prefix-condition}).
 The reverse exclusion \(Q\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  p-1\) follows from
 \(Q>\max_{p\mid D}p\). Thus the completed support is normal.
 Conversely, reduction of the prescribed cofactor equation modulo
@@ -4667,7 +4722,7 @@ primes not dividing \(D\). For \(T\subseteq V\), put
    a_{qr}=\log_{g_q}r\quad(r\ne q),\]
   with values modulo \(q-1\). The Giuga equations at the selected new
   primes are exactly
-  \begin{equation}
+  \begin{equation}\label{proposition-prop-subset-completion-obstructions-eq-conditional-subset-cofactors}
    x_q\left(b_q+\sum_{r\in V}a_{qr}x_r\right)
          \equiv0\pmod{q-1}\qquad(q\in V).
   \end{equation}
@@ -4690,7 +4745,7 @@ primes not dividing \(D\). For \(T\subseteq V\), put
   Then \(S_D\) has reduced denominator exactly \(D\), and
   \(\delta_D\ge1/D\). If \(N=DA>D\) is squarefree and satisfies all
   Giuga equations, then
-  \begin{equation}
+  \begin{equation}\label{proposition-prop-subset-completion-obstructions-eq-proper-extension-reciprocal-gap}
    \sum_{q\mid A}\frac1q\ge\delta_D+\frac1N>\frac1D.
   \end{equation}
 \item
@@ -4698,13 +4753,13 @@ primes not dividing \(D\). For \(T\subseteq V\), put
   and let \(w,k_1,k_2\) be positive integers. Let \(P_i\) be any set
   of primes \(dk_i+1\), where \(d\) is a product of \(w\) distinct
   elements of \(Q_i\). Writing \(H_m=\sum_{j=1}^m1/j\), one has
-  \begin{equation}
+  \begin{equation}\label{proposition-prop-subset-completion-obstructions-eq-whole-pool-reciprocals}
    \sum_{p\in P_1\cup P_2}\frac1p
    \le\frac{2H_{\lfloor y\rfloor}^{\,w}}{w!}
    \le2\left(\frac{e(1+\log y)}w\right)^w.
   \end{equation}
   Thus, for any fixed squarefree \(D_0>1\), the exact inequality
-  \begin{equation}
+  \begin{equation}\label{proposition-prop-subset-completion-obstructions-eq-whole-pool-finite-obstruction}
    \frac{2H_{\lfloor y\rfloor}^{\,w}}{w!}\le\frac1{D_0}
   \end{equation}
   excludes every proper squarefree product
@@ -4721,7 +4776,7 @@ primes not dividing \(D\). For \(T\subseteq V\), put
 For a selected prime \(q\), the cofactor is
 \(N/q=D\prod_{r\in T\setminus\{q\}}r\). Its factors are units
 modulo \(q\), so taking a discrete logarithm gives the expression
-in parentheses in [eq:conditional-subset-cofactors].
+in parentheses in (\ref{proposition-prop-subset-completion-obstructions-eq-conditional-subset-cofactors}).
 Multiplication by the Boolean indicator \(x_q\) imposes that equation
 exactly when \(q\) is selected. This proves the first assertion.
 
@@ -4750,7 +4805,7 @@ hold: after multiplication by \(N\), its numerator is
 \(N/p-1\) modulo each \(p\mid N\), so squarefreeness gives
 divisibility by \(N\). That integer must be at least
 \(\lceil S_D\rceil\). Rearranging proves
-[eq:proper-extension-reciprocal-gap].
+(\ref{proposition-prop-subset-completion-obstructions-eq-proper-extension-reciprocal-gap}).
 
 For the fourth assertion, \(d\mapsto dk_i+1\) is injective and
 \(1/(dk_i+1)\le1/d\). Each product of \(w\) distinct factors
@@ -4767,11 +4822,11 @@ The estimates
  \qquad
  \log(w!)\ge\int_1^w\log t\,dt
        \ge w\log w-w\]
-give [eq:whole-pool-reciprocals]. The right side tends to
+give (\ref{proposition-prop-subset-completion-obstructions-eq-whole-pool-reciprocals}). The right side tends to
 zero if \(w/(1+\log y)\to\infty\).
 Combining the strict lower bound
-[eq:proper-extension-reciprocal-gap] with the non-strict upper
-bound [eq:whole-pool-finite-obstruction] proves the exclusion,
+(\ref{proposition-prop-subset-completion-obstructions-eq-proper-extension-reciprocal-gap}) with the non-strict upper
+bound (\ref{proposition-prop-subset-completion-obstructions-eq-whole-pool-finite-obstruction}) proves the exclusion,
 including its equality case.
 \end{proof}
 
@@ -4782,7 +4837,7 @@ every \(B>0\), there are infinitely many odd squarefree composite
 integers \(n\) with normal prime support, all prime factors greater
 than \(B\), such that exactly the largest prime \(Q\) fails the
 full local condition and
-\begin{equation}
+\begin{equation}\label{theorem-thm-one-exception-near-integer-eq-near-integer-defect}
  v<\sum_{p\mid n}\frac1p-\frac1n<v+\varepsilon.
 \end{equation}
 One can require \(Q>n/Q\) and, for every nonlargest prime, the
@@ -4809,7 +4864,7 @@ and choose \(Q>Nr\). Then
    \left(\frac1r+\frac1Q-\frac1{NrQ}\right).\]
 The parenthesized expression is positive and less than
 \(\varepsilon/4\). This proves the stricter upper bound
-\(v+\varepsilon/2\), and hence [eq:near-integer-defect].
+\(v+\varepsilon/2\), and hence (\ref{theorem-thm-one-exception-near-integer-eq-near-integer-defect}).
 All other conclusions follow from the extension theorem, and every
 sufficiently large final prime in its progression works.
 \end{proof}
@@ -4853,6 +4908,7 @@ places of \(F\) above \(p\). For every nonzero integer \(e\),
 For \(e\geq1\), with \(S_p\) consisting of the places above \(p\)
 and the archimedean places, all lengths below are finite and
 \begin{align}
+\label{proposition-prop-cyclotomic-pt-eq-pt}
  \operatorname{length}_{\mathbb Z_p}H^2(\mathcal O_F[1/p],\mathbb Z_p(e+1))
  ={}&\operatorname{length}_{\mathbb Z_p}\mathop{\mathrm{Sha}}^1(G_{F,S_p},\mathbb Q_p/\mathbb Z_p(-e))\\
  &+(g_p-1)(3+v_p(e)).\notag
@@ -4900,7 +4956,7 @@ K-groups [weibel, VI, Theorem 8.2 and Exercises 8.1--8.2].
 Taking lengths yields
 \[\operatorname{length}H^2(T)+\operatorname{length}H^0(F,A)
  =\operatorname{length}\mathop{\mathrm{Sha}}^1(A)+\sum_{v\mid p}\operatorname{length}H^0(F_v,A).\]
-Substitution gives [eq:pt].
+Substitution gives (\ref{proposition-prop-cyclotomic-pt-eq-pt}).
 Finally \(p\mathchar\numexpr"3000+\symAMSb*"100+"2D\relax  n-2\), since \(p\) is odd and divides \(n\).
 \end{proof}
 
@@ -4918,7 +4974,7 @@ fixed point and uniqueness gives \(u_3=1\).
 For \(p\geq5\), Proposition~\ref{proposition-prop-wilson} at \(n=p\)
 and the Euler factor give
 \[H_p(2-p)\equiv-1+p(1+W_p)\pmod{p^2}.\]
-Since \(u_p\equiv1\pmod p\), equation~[eq:Hp-lipschitz]
+Since \(u_p\equiv1\pmod p\), equation~(\ref{theorem-thm-cofactor-target-eq-hp-lipschitz})
 allows \(2-pu_p\) to replace \(2-p\), even modulo \(p^3\).
 Invert the unit with a minus sign to obtain the formula.
 For \(p=5\), the first iterate is exactly
@@ -4937,7 +4993,7 @@ For an integer \(t\geq2\), put
 \[C(n,t)=\sum_{p\mid n}(g_p-1)\log p
        \bigl(3(t-1)+v_p((t-1)!)\bigr).\]
 Then
-\begin{equation}
+\begin{equation}\label{lemma-cor-pt-correction-eq-pt-polynomial}
  C(n,t)<\frac7{32}(1+2\log2)(t-1)n^3<(t-1)n^3.
 \end{equation}
 \end{lemma}
@@ -4949,7 +5005,7 @@ The Sylow two-subgroup of
 factors. Its quotient by the cyclic Frobenius subgroup has at
 least \(k-2\) independent generators modulo two. That quotient
 has order \(g_p\), proving the divisibility and, by
-[eq:pt], the lower bound.
+(\ref{proposition-prop-cyclotomic-pt-eq-pt}), the lower bound.
 For the upper bound, \(g_p-1<(n/p)^3\) and
 \[\sum_{m=3}^{\infty}\frac{\log m}{m^3}
  \leq\int_2^\infty\frac{\log x}{x^3}\,dx
@@ -4957,7 +5013,7 @@ For the upper bound, \(g_p-1<(n/p)^3\) and
 The integrand decreases on \([2,\infty)\).
 Legendre's formula gives
 \(v_p((t-1)!)\leq(t-1)/(p-1)\leq(t-1)/2\).
-Multiplying these inequalities proves [eq:pt-polynomial].
+Multiplying these inequalities proves (\ref{lemma-cor-pt-correction-eq-pt-polynomial}).
 \end{proof}
 
 \begin{theorem}[A finite formula for every local residue]
@@ -5056,6 +5112,7 @@ Moreover, if \(v_p(n/p-u_p)<n-2\), then
 \begin{proof}
 We first prove the difference estimate
 \begin{equation}
+\label{theorem-thm-cofactor-target-eq-hp-lipschitz}
  H_p(s)-H_p(t)\in p(s-t)\mathbb Z_p\qquad(s,t\in\mathbb Z_p).
 \end{equation}
 Put \(a=1+p\), \(\ell=\log a\), and \(z=1-s\). The integral
@@ -5076,6 +5133,7 @@ by Corollaries 5.2.12--5.2.13 of that source. Every coefficient is
 integral, and the Mellin formula gives the asserted expression.
 Consequently, with \(F=-F_0\),
 \begin{equation}
+\label{theorem-thm-cofactor-target-eq-hp-integral}
  H_p(s)=\frac p\ell\,
  \frac{F(a^z-1)}{E(z)},\qquad
  E(z)=\frac{a^z-1}{z\ell},\qquad E(0)=1.
@@ -5097,7 +5155,7 @@ Also,
 An integral power series is 1-Lipschitz on \(p\mathbb Z_p\): factor
 each difference of powers and sum the convergent series.
 Since \(p/\ell\) is a unit, subtracting the two values in
-[eq:Hp-integral] proves [eq:Hp-lipschitz].
+(\ref{theorem-thm-cofactor-target-eq-hp-integral}) proves (\ref{theorem-thm-cofactor-target-eq-hp-lipschitz}).
 Proposition~\ref{proposition-prop-padic} already gives
 \(H_p(s)\equiv-1\pmod p\).
 
@@ -5120,19 +5178,21 @@ Define \(F_p(u)=uH_p(2-pu)+1\). For every \(u,v\in\mathbb Z_p\),
 The first coefficient of \(u-v\) is a unit; the second belongs
 to \(p^2\mathbb Z_p\). Hence
 \begin{equation}
+\label{theorem-thm-cofactor-target-eq-fp-isometry}
  v_p\bigl(F_p(u)-F_p(v)\bigr)=v_p(u-v).
 \end{equation}
 In particular, \(v_p(F_p(u))=v_p(u-u_p)\), using
 \(F_p(u_p)=0\). If \(u=n/p\), identity~[eq:Hp] gives
 \begin{equation}
+\label{theorem-thm-cofactor-target-eq-actual-euler-correction}
  nB_{n-1}+1
  =\frac{F_p(u)-p^{n-2}}{1-p^{n-2}}.
 \end{equation}
 For \(1\leq r\leq n-2\), the term \(p^{n-2}\) vanishes
 modulo \(p^r\), while the denominator is a unit. Equation
-[eq:Fp-isometry] proves the asserted equivalence.
+(\ref{theorem-thm-cofactor-target-eq-fp-isometry}) proves the asserted equivalence.
 If \(v_p(u-u_p)<n-2\), the two terms in the numerator of
-[eq:actual-euler-correction] have different valuations,
+(\ref{theorem-thm-cofactor-target-eq-actual-euler-correction}) have different valuations,
 so the valuation of their difference is the smaller one.
 \end{proof}
 
@@ -5206,7 +5266,7 @@ A squarefree integer or finite prime set is normal if no two distinct primes in 
 \(F=\mathbb Q(\zeta_{n^3})\). There is one family
 \(\{K_H:H\in\mathcal H\}\) of cyclic subfields of \(F/\mathbb Q\)
 such that, for every \(p\mid n\) and \(e\geq1\),
-\begin{equation}
+\begin{equation}\label{theorem-thm-cyclic-detection-eq-cyclic-detection}
  S_p(F,e)\lhook\joinrel\longrightarrow
                   \bigoplus_{H\in\mathcal H}S_p(K_H,e).
 \end{equation}
@@ -5242,7 +5302,7 @@ flat, and character idempotents decompose \(M\) after extension.
 Every character has a kernel \(H\in\mathcal H\), and \(P_H\)
 is the identity on its character component. Thus simultaneous
 vanishing of all \(P_Hm\) forces every component to vanish.
-Exact descent proves [eq:cyclic-detection].
+Exact descent proves (\ref{theorem-thm-cyclic-detection-eq-cyclic-detection}).
 Only the group of order prime to \(p\) has been decomposed;
 there is no division by the order of \(C_{n^2}\).
 
@@ -5272,7 +5332,7 @@ Fix \(\varepsilon\) and one admissible page function, and write
 For every \(Z\geq Z_0\) admitting a pair satisfying
 \(\mathrm{WinPair}(\varepsilon,Z,q,d)\), with
 \(t_Z=\lfloor Z^{401}\rfloor\), one has
-\begin{equation}
+\begin{equation}\label{theorem-thm-aggregate-window-eq-aggregate-window}
  \sum_{p\mid n}\log p\sum_{1\leq e<t_Z}\operatorname{length}_{\mathbb Z_p}S_p(F,e)
  \leq R\exp\left(\frac12Z^{\varepsilon J_*/2}\right).
 \end{equation}
@@ -5292,7 +5352,7 @@ Since \(t_Z\leq\lfloor Y_H^{401}\rfloor\), the source bound gives
 \[\sum_{p\mid n}\log p\sum_{1\leq e<t_Z}\operatorname{length}_{\mathbb Z_p}S_p(K_H,e)
  \leq\exp(Y_H^\varepsilon/2)
  \leq\exp\left(\frac12Z^{\varepsilon J_*/2}\right).\]
-Sum over \(H\) and apply [eq:cyclic-detection].
+Sum over \(H\) and apply (\ref{theorem-thm-cyclic-detection-eq-cyclic-detection}).
 Each character uses its own \(Y_H\); no intersection of windows
 or two-primary descent estimate is required.
 \end{proof}
@@ -5905,10 +5965,12 @@ There are at most \(L/\log2\) factor counts, and
 Now consider a remaining integer whose stopping index satisfies
 \(m\geq M\). Set \(a=d_{M-1}\). Minimality gives
 \begin{equation}
+\label{theorem-thm-adaptive-counting-eq-adaptive-base}
  a<D_{M-1}=x^{(M-1)/(2M)}/Z<\sqrt x/Z.
 \end{equation}
 Every later prime factor satisfies
 \begin{equation}
+\label{theorem-thm-adaptive-counting-eq-adaptive-prime}
  p_j\leq a^{1/(M-1)}<x^{1/(2M)}\qquad(j\geq M).
 \end{equation}
 If \(a^2\lambda(a)\geq x\), choose \(a\) as the divisor.
@@ -5925,7 +5987,7 @@ The preceding modulus is less than \(x\), and
 \[\lambda(d_{j-1}p_j)
  =\operatorname{lcm}(\lambda(d_{j-1}),p_j-1)
  \leq\lambda(d_{j-1})(p_j-1).\]
-Hence [eq:adaptive-prime] bounds the selected divisor
+Hence (\ref{theorem-thm-adaptive-counting-eq-adaptive-prime}) bounds the selected divisor
 \(d=d_j\) by
 \[x\leq d^2\lambda(d)<xe^E,
  \qquad E=\frac{3L}{2M}=o(W).\]
@@ -6102,6 +6164,7 @@ tends to infinity, its bound implies, for some fixed \(K,U_0>0\),
 Partial summation of \(u^re^{-u/2}\) against \(N(u)\)
 and Corollary~\ref{lemma-cor-moments} give
 \begin{equation}
+\label{theorem-thm-quasianalytic-eq-moment-integrals}
  M_r\leq K_0U_0^r+K(J_r/2+rJ_{r-1}),
  \qquad
  J_r=\int_{U_0}^{\infty}u^re^{-u/\log u}\,du.
@@ -6124,7 +6187,7 @@ For \(\log R\geq4\), it follows that
 \[J_r\leq2(\log R)^R\int_0^{\infty}v^re^{-v/4}\,dv
        =2(\log R)^R4^{r+1}r!.\]
 The same estimate applies to \(J_{r-1}\) for large \(r\).
-Taking \(r\)-th roots in [eq:moment-integrals], using
+Taking \(r\)-th roots in (\ref{theorem-thm-quasianalytic-eq-moment-integrals}), using
 \((r!)^{1/r}\leq r\), and increasing the constant to include
 the finitely many smaller indices proves
 \(M_r^{1/r}=O(r\log(r+2))\).
