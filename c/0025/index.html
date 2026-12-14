@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Effective Galois orbits and heights of CM points | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<title>Effective Galois orbits and heights of CM points | Raw record (work in progress)</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
 <script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
-<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<body><header class="top"><a class="home" href="../../index.html">Raw record (work in progress)</a>
 <nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-number-theory/index.html">Number theory</a> › <a href="../../p/q-area-arithmetic-cm/index.html">Arithmetic of number fields and CM</a></nav>
 <main data-pagefind-body>
 <h2>Chapter 25. Effective Galois orbits and heights of CM points</h2>
 <p class="intro">This chapter gives effective lower bounds for the Galois orbits of CM points and upper bounds for their stable Faltings heights. Result 25.1 uses the discriminant of the centre of the full geometric endomorphism order, and 25.2 and 25.6 distinguish a mean height from the height of an individual CM-type orbit. Results 25.12–25.14 give a discriminant bound for rational CM surfaces, a terminating enumeration procedure, and the count of rational decomposable principally polarized CM surfaces. Results 25.3 and 25.15–25.22 combine CM orbits with the special-point and Hecke-cut arguments for balanced unitary Shimura varieties. The named inputs include Tsimerman’s descent lemma, Gaudron–Rémond’s discriminant and height estimates, the averaged Colmez theorem of Yuan–Zhang and Andreatta–Goren–Howard–Madapusi Pera, Jaswal’s effective André–Oort arguments, Friedman’s 1989 regulator estimate, and the Cureton–Thorner 2026 half-plane theorem cited elsewhere in the package; dates for the other citations are not supplied in these extracted units. The totally real and CM zero theorems are used with the status stipulated by the package register, while the general totally imaginary hypothesis in 25.5 remains explicit. Chapter 27 contains earlier orbit, residue, class-number, and height variants, several with different constants or factorial losses, so those variants are not identified with the sharper statements here. Exact source orbit constants and parts of the fixed unitary setup are absent from the extraction and are recorded as context faults rather than supplied by guesswork.</p>
 <p class="meta">Area: <a href="../../p/q-area-arithmetic-cm/index.html">Arithmetic of number fields and CM</a> (moved here in the cleanup from Zeros of zeta and L-functions: The principal objects and conclusions concern CM abelian varieties, central orders, heights, Galois orbits, and special points on Shimura varieties; the analytic zero estimates are inputs to this arithmetic and CM theory.). 22 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
-<p class="meta">Edited in the library cleanup by GPT-6 Astra (ChatGPT Pro mode), editor A; effort inherited; run RESLIB_CLEAN_02_ZEROS-20261203, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
+<p class="meta">Edited in the cleanup of this record by GPT-6 Astra (OpenAI), ChatGPT Pro mode, run RESLIB_CLEAN_02_ZEROS, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
 
 <section class="unit" id="e-ser-alpoge-ii-l-functions-papers-thm-cm-main"><h3>25.1 Theorem (Central-order Galois orbit bounds)</h3><p class="cnote"><strong>Cleanup note.</strong> The exact formulas for the general constants C_n, W_{g,n}, and W_g are absent, as are the source equations eq-cm-gr-disc and eq-cm-gr-new that normalize C_n. The package recovers s_g from this proof, the relation for c_g from the logarithmic inequality, and C_2 from 25.12, but not the complete general-dimensional constants. The claimed explicit numerical lower bound therefore remains incompletely specified; no arbitrary replacement constants were chosen.</p><div class="stmt"><p>Let <span class="math inline">\(\mathcal A_g\)</span> be the coarse moduli space over <span class="math inline">\(\mathbf Q\)</span> of principally polarized abelian varieties of dimension <span class="math inline">\(g\)</span>. A CM point is a geometric moduli point whose abelian variety has complex multiplication. For a representative <span class="math inline">\(A\)</span> of <span class="math inline">\(x\)</span>, let <span class="math inline">\(R_x=Z(\mathop{\mathrm{End}}_{\overline\mathbf Q}A)\)</span> be the centre of its full geometric endomorphism order, let <span class="math inline">\(D_x=|\mathop{\mathrm{disc}}R_x|\)</span> use the intrinsic trace of the finite product of CM fields <span class="math inline">\(R_x\otimes\mathbf Q\)</span>, and put <span class="math inline">\(o(x)=[\mathbf Q(x):\mathbf Q]=|\mathop{\mathrm{Gal}}(\overline\mathbf Q/\mathbf Q)x|\)</span>. Put <span class="math inline">\(s_g=|\operatorname{Sp}_{2g}(\mathbf F_3)|\)</span>. The source’s positive dimension constants <span class="math inline">\(C_n\)</span> are those in its Gaudron–Rémond field-degree/discriminant estimate; <span class="math inline">\(W_{g,n}\)</span> and <span class="math inline">\(W_g\)</span> are its height-to-log-discriminant constants, and <span class="math inline">\(c_g=\mathrm e/(4g s_gC_gW_g)\)</span>. Every CM point satisfies
 <span class="math display">\[o(x)\geq\frac{D_x^{1/(2g)}}{s_gC_gW_g\log D_x}\geq c_gD_x^{1/(4g)}.\]</span>
@@ -46,7 +46,7 @@ the difference <span class="math inline">\(\sigma u-u\)</span> kills <span class
 image on this free integral group is therefore contained in a torsion-free
 principal congruence subgroup and is trivial. This is the integral form
 of the marking argument underlying
-<span class="citation" data-cites="Tsimerman"></span>.
+[<a href="#bib-b-fa2f7074ff86">Tsi18</a>, Lemma 4.1].
 Apply <a href="#eq-cm-definition" data-reference-type="eqref" data-reference="eq-cm-definition">[eq-cm-definition]</a> over this field, and use <span class="math inline">\(n\leq g\)</span> when taking the uniform form. The field-of-moduli degree equals
 the Galois orbit cardinality of the coarse point, proving the first
 inequality in <a href="#eq-cm-main" data-reference-type="eqref" data-reference="eq-cm-main">[eq-cm-main]</a>. Finally
@@ -78,7 +78,7 @@ Substitution in <a href="#eq-cm-colmez" data-reference-type="eqref" data-referen
 For a number field <span class="math inline">\(K\)</span>, let
 <span class="math inline">\(\psi_K(u)=\sum_{\mathop{\mathrm{N}}\mathfrak p^a\leq u}\log\mathop{\mathrm{N}}\mathfrak p\)</span>.
 The prime ideal theorem under RH, for example
-<span class="citation" data-cites="GrenieMolteni2016"></span>, implies
+[<a href="#bib-b-31061c82e4d6">GM16</a>, Theorem 1.1], implies
 <span class="math display">\[\psi_K(u)=u+O\!\left(\sqrt u\log u
              (\log D_K+[K:\mathbf Q]\log u)\right),\qquad u\geq2,\]</span>
 with an effective absolute constant. Both <span class="math inline">\(E\)</span> and <span class="math inline">\(F\)</span> satisfy the required
@@ -200,7 +200,7 @@ Lemma <a href="#lem-cm-zero-sum" data-reference-type="ref" data-reference="lem-
 <span class="math display">\[\overline h_{\mathrm{YZ}}(E)
  &lt;\frac34\left(\log D_E+\frac1\delta\right).\]</span>
 The universal lower height bound of
-<span class="citation" data-cites="GR14Periods"></span>, in the metric just specified,
+[<a href="#bib-b-18bf3e73cf8d">GÉR14</a>, Corollary 8.4, p. 400], in the metric just specified,
 implies <span class="math inline">\(h_{\mathrm{YZ}}(E,\Psi)\geq-(r/2)\log(2\pi)\)</span> for every type <span class="math inline">\(\Psi\)</span>.
 The <span class="math inline">\(t_\Phi\)</span> heights in the orbit of <span class="math inline">\(\Phi\)</span> are equal. Removing the
 other <span class="math inline">\(2^r-t_\Phi\)</span> terms from the sum therefore gives
@@ -221,11 +221,11 @@ theorem and Stark’s estimate. For arbitrary fields the half-plane
 <span class="math inline">\(\Re s&gt;31/32\)</span> and Friedman’s regulator bound suffice.
 More generally, Stark’s estimate and a zero-free half-plane
 <span class="math inline">\(\Re s&gt;1-\delta\)</span> give
-<span class="math inline">\(\kappa_K&gt;1/[173\max(\log D_K,1/(4\delta))]\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Stark’s Lemmas 3–4 <span class="citation" data-cites="Stark"></span> imply
+<span class="math inline">\(\kappa_K&gt;1/[173\max(\log D_K,1/(4\delta))]\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>Stark’s Lemmas 3–4 [<a href="#bib-b-28454df5fec8">Sta74</a>, pp. 139–141] imply
 <span class="math inline">\(\kappa_K&gt;C_4^{-1}(1-\beta)\)</span>, where <span class="math inline">\(\beta\)</span> is the exceptional
 real zero in <span class="math inline">\([1-1/(4\log D_K),1)\)</span> if it exists, and otherwise
 <span class="math inline">\(\beta=1-1/(4\log D_K)\)</span>. An admissible constant, evaluated explicitly
-by <span class="citation" data-cites="GarciaLee"></span>, is
+by [<a href="#bib-b-ad8490359683">GL22</a>, Section 3], is
 <span class="math display">\[C_4=2\exp\left(\frac{21}{8}
                   +\frac{\gamma+2\log2}{4\log3}\right),
  \qquad 4C_4&lt;173.\]</span>
@@ -240,11 +240,11 @@ interval, since <span class="math inline">\(D_K\geq3\)</span> and its left endpo
 This gives <a href="#eq-cm-residue" data-reference-type="eqref" data-reference="eq-cm-residue">[eq-cm-residue]</a> for those fields without a size restriction.</p>
 <p>For the remaining range <span class="math inline">\(3\leq D_K&lt;\mathrm e^8\)</span>, Friedman’s
 universal bound <span class="math inline">\(R_K/w_K\geq0.09058\)</span>
-<span class="citation" data-cites="Friedman1989"></span>
+[<a href="#bib-b-0da8f41c6697">Fri89</a>, Theorem B, pp. 599–600, and Table 3, p. 607]
 and the class number formula give
 <span class="math inline">\(\kappa_K\geq0.36232/\sqrt{D_K}\)</span>. The factor <span class="math inline">\(4\)</span> is valid in every
 signature of degree at least two, since <span class="math inline">\(2^{r_1}(2\pi)^{r_2}\geq4\)</span>.
-This is also the elementary bound in <span class="citation" data-cites="GarciaLee"></span>.
+This is also the elementary bound in [<a href="#bib-b-ad8490359683">GL22</a>, Section 3].
 Now <span class="math inline">\(\mathrm e^4&lt;55\)</span> and <span class="math inline">\(\log3&gt;1\)</span>, so
 <span class="math display">\[\kappa_K&gt;\frac{0.36232}{55}=\frac{4529}{687500}
       &gt;\frac1{173}&gt;\frac1{173\log D_K}.\]</span>
@@ -268,7 +268,7 @@ For <span class="math inline">\(r=1\)</span>, the final factor is interpreted as
 holds with <span class="math inline">\(D_F=1\)</span> and <span class="math inline">\(Q_E^{\mathrm u}=1\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>The relative class number formula is
 <span class="math display">\[h_E^-=\frac{Q_E^{\mathrm u}w_E}{(2\pi)^r}
         \sqrt{D_E/D_F}\,\frac{\kappa_E}{\kappa_F};\]</span>
-see <span class="citation" data-cites="Louboutin"></span>.
+see [<a href="#bib-b-94bad9bb7faa">Lou01</a>, equation (21), p. 1200].
 For <span class="math inline">\(r\geq2\)</span>, his Theorem 1(1), p. 1195, gives
 <span class="math inline">\(\kappa_F\leq(\mathrm e\log D_F/(2(r-1)))^{r-1}\)</span>.
 Use <a href="#eq-cm-residue" data-reference-type="eqref" data-reference="eq-cm-residue">[eq-cm-residue]</a> for <span class="math inline">\(E\)</span>. For <span class="math inline">\(F=\mathbf Q\)</span>, use <span class="math inline">\(\kappa_F=1\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Uses <a href="../../c/0025/index.html#e-ser-alpoge-ii-l-functions-papers-prop-cm-residue">25.7</a>, Louboutin, Theorem 1(1), p. 1195, and equation (21), p. 1200; source citation Louboutin.</p><details class="checks" data-pagefind-ignore><summary>Check events (1)</summary><ul><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
@@ -295,7 +295,7 @@ conjugation <span class="math inline">\(u\mapsto f^{-1}uf\)</span> identifies th
 endomorphism algebras equivariantly for Galois. The Galois action on the
 algebra of <span class="math inline">\(A\)</span> is trivial, so every geometric endomorphism of <span class="math inline">\(B\)</span>
 is also defined over <span class="math inline">\(K\)</span>.</p>
-<p>Rémond’s direct-factor theorem <span class="citation" data-cites="Remond"></span>
+<p>Rémond’s direct-factor theorem [<a href="#bib-b-6a5bbdaa5019">Rém17</a>, Theorem 1.2, p. 1174]
 decomposes <span class="math inline">\(B\)</span> over <span class="math inline">\(K\)</span> into simple maximal-order factors of dimensions
 <span class="math inline">\(r_i\)</span>, each repeated <span class="math inline">\(m_i\)</span> times. Thus <span class="math inline">\(g=\sum_i m_i r_i\)</span> and
 <span class="math inline">\(n=\sum_i r_i\)</span>. The sequences <span class="math inline">\(a_r/r\)</span> and <span class="math inline">\(b_r/r\)</span> are nondecreasing:
@@ -329,7 +329,7 @@ acts on <span class="math inline">\(T_\ell A\)</span>. Then
 Consequently <span class="math inline">\(D\)</span> divides <span class="math inline">\(\prod_\ell\mathop{\mathrm{disc}}(S_\ell)\)</span>, with the intrinsic
 trace convention for these orders. A local discriminant ideal is identified
 with the positive power of <span class="math inline">\(\ell\)</span> generating it. This product is finite by
-Gaudron–Rémond’s Theorem 1.5(2) <span class="citation" data-cites="GR23"></span>.</p></div><details class="proof"><summary>Proof</summary><p>As a module for <span class="math inline">\(\prod_i M_{m_i}(E_i\otimes\mathbf Q_\ell)\)</span>,
+Gaudron–Rémond’s Theorem 1.5(2) [<a href="#bib-b-9235628a4581">GÉR23</a>].</p></div><details class="proof"><summary>Proof</summary><p>As a module for <span class="math inline">\(\prod_i M_{m_i}(E_i\otimes\mathbf Q_\ell)\)</span>,
 <span class="math inline">\(V_\ell A\)</span> is the sum of the standard modules
 <span class="math inline">\((E_i\otimes\mathbf Q_\ell)^{m_i}\)</span>. Its commutant is <span class="math inline">\(E\otimes\mathbf Q_\ell\)</span>.
 Galois commutes with every endomorphism defined over <span class="math inline">\(K\)</span>, so its image lies
@@ -343,7 +343,7 @@ commutation with this whole ring puts it in the centre. Taking centres
 commutes with the flat extension <span class="math inline">\(\mathbf Z\to\mathbf Z_\ell\)</span>: both centres are the
 kernels of the commutator maps for a fixed finite integral basis of <span class="math inline">\(\mathop{\mathrm{End}}_KA\)</span>.
 This proves the first inclusion.</p>
-<p>Faltings’ semisimplicity and the rational Tate isomorphism <span class="citation" data-cites="Faltings"></span> identify the
+<p>Faltings’ semisimplicity and the rational Tate isomorphism [<a href="#bib-b-c50c3fa27527">Fal83</a>, Sätze 3–4, p. 360] identify the
 commutant of the Galois algebra with <span class="math inline">\(\mathop{\mathrm{End}}_K^0(A)\otimes\mathbf Q_\ell\)</span>.
 The double-commutant theorem for a semisimple representation identifies
 that algebra with <span class="math inline">\(E\otimes\mathbf Q_\ell\)</span>, proving the equality in <a href="#eq-cm-integral-inclusion" data-reference-type="eqref" data-reference="eq-cm-integral-inclusion">[eq-cm-integral-inclusion]</a>.
@@ -391,7 +391,7 @@ the tangent space. The first determines the ideal class by the Steinitz
 class of the rank-one module; the second determines the CM type by its
 embedding characters. Both tests are exact. The algorithms for these
 representations are those of Alpöge–Lawrence
-<span class="citation" data-cites="AlpogeLawrence"></span>. Each target torus has a
+[<a href="#bib-b-1efd55630641">AL24</a>, Theorems 7.7–7.8 and Lemmas 9.9–9.11]. Each target torus has a
 polarization and a model over a number field by CM theory, so the search
 for that particular target eventually succeeds. Running the finitely
 many searches in parallel terminates after all targets have been found.</p>
@@ -428,13 +428,13 @@ integral homology basis has determinant <span class="math inline">\((d_1\cdots d
 polarization type <span class="math inline">\((d_1,\ldots,d_g)\)</span>, so determinant one selects exactly
 the principal polarizations.</p>
 <p>The arithmetic-group reduction in Alpöge–Lawrence
-<span class="citation" data-cites="AlpogeLawrence"></span> computes the finitely many
+[<a href="#bib-b-1efd55630641">AL24</a>, Section 8, pp. 29–42] computes the finitely many
 orbits of these forms under <span class="math inline">\(\mathop{\mathrm{End}}(A)^\times\)</span>. It applies to the just
 computed geometric lattice: the Rosati algebra, integral lattice and
 positive cone are exactly the inputs of that reduction. For each
 representative, enumerate line bundles over finite number-field
 extensions and compute their Chern classes by
-<span class="citation" data-cites="AlpogeLawrence"></span>, until the specified form is obtained.
+[<a href="#bib-b-1efd55630641">AL24</a>, Lemma 9.11], until the specified form is obtained.
 The geometric line bundle exists by the lattice identity, so each of
 these finitely many searches terminates. This also constructs the
 algebraic polarization and does not require a line bundle to descend
@@ -442,7 +442,7 @@ to the initial field. Every principal polarization is covered.</p>
 <p>Use an effective algebraic presentation of the coarse moduli space:
 Mumford theta-marked moduli have explicit equations and universal families,
 and the finite forgetful quotient supplies the coarse presentation
-<span class="citation" data-cites="Jaswal"></span>. After adjoining the finite theta marking,
+[<a href="#bib-b-249e69740e43">Jas26</a>, Section 11.1]. After adjoining the finite theta marking,
 the constructed polarized variety maps to that presentation; computing
 finite-group invariants removes the marking. Thus both the input equations
 and the moduli map are computable. Equality and the degree of an algebraic point are
@@ -467,7 +467,7 @@ Galois-stable. Each <span class="math inline">\(j_i\)</span> then has degree at 
 rational, both are rational; otherwise they are quadratic conjugates.
 The class-number-one list contains <span class="math inline">\(13\)</span> singular moduli, including
 <span class="math inline">\(0\)</span>, and the class-number-two list contains <span class="math inline">\(29\)</span> orders
-<span class="citation" data-cites="BiluLucaPizarro2016"></span>.
+[<a href="#bib-b-c62e33a7ad05">BLP16</a>, Theorem 1.1 and Tables 1–2, pp. 2–3].
 Distinct orders have distinct singular moduli because the
 endomorphism order is an invariant of the elliptic curve.
 Thus there are exactly
@@ -522,9 +522,9 @@ adelic element lies in <span class="math inline">\(\operatorname{SU}(h)(\mathbf 
 removed by strong approximation. The canonical Galois action on this
 quotient is the cyclotomic character modulo <span class="math inline">\(3\)</span>, since the multiplier
 cocharacter is <span class="math inline">\(z\)</span>. This is the connected-component reciprocity law
-of <span class="citation" data-cites="MilneShimura2017"></span>.
+of [<a href="#bib-b-412ffdf099d2">Mil17</a>, Theorem 5.17 and §13, formula (64), pp. 59 and 119].
 It is also the action on the two components of the Siegel level-<span class="math inline">\(3\)</span>
-moduli space, as described in <span class="citation" data-cites="MilneShimura2017"></span>; the natural
+moduli space, as described in [<a href="#bib-b-412ffdf099d2">Mil17</a>, p. 125]; the natural
 map induces the same multiplier quotient. Each component is consequently
 defined over <span class="math inline">\(\mathbf Q(\zeta_3)\)</span>. Pulling back the universal abelian
 scheme from the fine Siegel level gives the last assertion.</p>
@@ -537,7 +537,7 @@ a connected reductive group with derived group <span class="math inline">\(\oper
 The standard representation is a closed immersion, so its schematic
 closure agrees with this model at every <span class="math inline">\(p&gt;3\)</span>.
 Take <span class="math inline">\(\mathcal S=\{2,3\}\)</span> and use precisely Jaswal’s adjoint level
-<span class="citation" data-cites="Jaswal"></span>:
+[<a href="#bib-b-249e69740e43">Jas26</a>, §9.1, Lemma 9.2]:
 <span class="math display">\[\begin{equation}
 \label{eq-cm-unitary-canonical-adjoint-level}
  K^{\rm ad}_p=\begin{cases}
@@ -562,7 +562,7 @@ Consequently
       (\mathbf Ze_1\oplus\mathbf Ze_2)/\mathbf Z n(e_1-e_2).\]</span>
 Conjugation exchanges <span class="math inline">\(e_1,e_2\)</span>. The free quotient has rank one and
 trivial action; the torsion is <span class="math inline">\(\mathbf Z/n\mathbf Z\)</span>, with action
-<span class="math inline">\(-1\)</span>. In the notation of <span class="citation" data-cites="Jaswal"></span>,
+<span class="math inline">\(-1\)</span>. In the notation of [<a href="#bib-b-249e69740e43">Jas26</a>, Appendix C.2],
 <span class="math display">\[r_Z=1,\quad m_Z=n,\quad q=1,\quad L_1=\mathbf Q,\qquad
  L_0=\begin{cases}\mathbf Q,&amp;n=2,\\K,&amp;n=4.\end{cases}\]</span>
 In particular <span class="math inline">\(L_0\)</span> is <em>not</em> <span class="math inline">\(K\)</span> in the <span class="math inline">\(n=2\)</span> case: inversion
@@ -584,7 +584,7 @@ the required vanishing for integral torus torsors; finiteness gives
 extension of generic points over a discrete valuation ring; Kummer
 theory gives the unit description of <span class="math inline">\(\mu_n\)</span>-torsors. Finally the
 integral central points are exactly the central intersections with the
-integral stabilizer. These verify conditions (M1)–(M6) in <span class="citation" data-cites="Jaswal"></span>.</p>
+integral stabilizer. These verify conditions (M1)–(M6) in [<a href="#bib-b-249e69740e43">Jas26</a>, Appendix C.2].</p>
 <p>Corollary C.8 of that source therefore gives
 <span class="math display">\[h_f\le
  2n^{\log_2 [L_0:\mathbf Q]+[L_0:\mathbf Q]+4}
@@ -592,7 +592,7 @@ integral stabilizer. These verify conditions (M1)–(M6) in <span class="citatio
                  2\cdot4^7=32768,&amp;n=4.
    \end{cases}\]</span>
 The map and its finite <em>étale</em> property on components are
-<span class="citation" data-cites="Jaswal"></span>; its canonical construction is over
+[<a href="#bib-b-249e69740e43">Jas26</a>, Proposition 9.3]; its canonical construction is over
 <span class="math inline">\(\mathbf Q\)</span>, and restriction of a component and its image is over <span class="math inline">\(F\)</span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Uses Milne, Shimura varieties (2017), Theorem 5.17, Section 13 formula (64), and p. 125; source citation MilneShimura2017, Jaswal, Lemma 9.2, Proposition 9.3, Appendix C.2 and Corollary C.8; source citation Jaswal.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
 <section class="unit" id="e-ser-alpoge-ii-l-functions-papers-prop-cm-unitary-explicit-constants"><h3>25.16 Proposition (Explicit unitary representation constants)</h3><p class="cnote"><strong>Cleanup note.</strong> Missing fixed-datum context: the extraction does not give the precise imaginary quadratic choice K, the Hermitian form, the symplectic lattice Lambda_0, or the complete fine-level K^sharp definition. Its split group, signature, derived-group properties, level-three marking, and canonical adjoint-level prescription are recoverable from 25.15, but they do not uniquely identify the source datum. These objects have not been replaced by invented lattice or level choices. The numerical combinatorial definitions in this row are recoverable, but their application to the claimed fixed integral model still inherits the missing setup of 25.15.</p><div class="ctx" data-pagefind-ignore><span class="meta">In its source, before it (standing hypotheses of its section):</span> <p>In this section only, <span class="math inline">\(n=m/2\)</span> denotes the two equal signature dimensions; it is unrelated to the multiplicity-free dimension in Theorem <a href="#thm-cm-main" data-reference-type="ref" data-reference="thm-cm-main">[thm-cm-main]</a>.</p></div><div class="stmt"><p>Fix the source’s balanced weight-one unitary datum with <span class="math inline">\(m\in\{4,8\}\)</span>, <span class="math inline">\(n=m/2\)</span>, and a Hermitian space of dimension m and signature <span class="math inline">\((n,n)\)</span> over its imaginary quadratic field K. Write <span class="math inline">\(G^\sharp\)</span> for its unitary similitude group with split model <span class="math inline">\(\{(A,t)\in\operatorname{GL}_m\times\mathbf G_m:\det A=t^n\}\)</span>, <span class="math inline">\(G\)</span> for its adjoint group of type <span class="math inline">\(A_{m-1}\)</span>, and <span class="math inline">\(K^\sharp\)</span> for the source’s fine integral level with level-three marking on its symplectic lattice <span class="math inline">\(\Lambda_0\)</span>. Let <span class="math inline">\(S_0\)</span> be a geometric connected component of this fine Shimura variety, carrying the standard abelian scheme of dimension m, and let <span class="math inline">\(\pi:S_0\to S\)</span> be its canonical map to an adjoint connected component. Both components are over <span class="math inline">\(F=\mathbf Q(\zeta_3)\)</span>, where <span class="math inline">\(\zeta_3\)</span> is a primitive cube root of unity; put <span class="math inline">\(d=[F:\mathbf Q]=2\)</span> and <span class="math inline">\(h_f=64\)</span> for m=4 or <span class="math inline">\(h_f=32768\)</span> for m=8, so that <span class="math inline">\(\deg\pi\leq h_f\)</span>. For the adjoint representation <span class="math inline">\(\rho\)</span> on <span class="math inline">\(\operatorname{Lie}G\)</span>, put <span class="math inline">\(r=m-1\)</span>, <span class="math inline">\(d_\rho=m^2-1\)</span>, <span class="math inline">\(N=2m!\)</span>, <span class="math inline">\(M=2^r\)</span>, <span class="math inline">\(C=(rM)^r\)</span>, <span class="math inline">\(A=(NC)!\,M(M!)^4\)</span>, <span class="math inline">\(B_\rho=2r!MC^{r-1}+1\)</span>, <span class="math inline">\(C_\Phi=(2d_\rho rM)^r\)</span>, and <span class="math inline">\(a=|\operatorname{GL}_{d_\rho}(\mathbf F_3)|\)</span>. Define <span class="math inline">\(B=(A\,a!)^{-2r}\)</span>, <span class="math inline">\(c_U=(2C_\Phi)^{-1}\)</span>, <span class="math inline">\(B&#39;=Bc_U\)</span>, <span class="math inline">\(k_1=2Ad_\rho^3B_\rho\)</span>, <span class="math inline">\(f=(d_\rho+1)^2=m^4\)</span>, <span class="math inline">\(C_0=4\)</span>, and <span class="math inline">\(k=k_1d+3f\)</span>. Here <span class="math inline">\(n_T\)</span> bounds torus splitting-field degrees, <span class="math inline">\(R_G\)</span> bounds Galois closures of Shimura-subdatum reflex fields, <span class="math inline">\(s_\rho\)</span> and <span class="math inline">\(t_\rho\)</span> are the character-count and Hodge-coordinate bounds in Jaswal’s discriminant argument, and <span class="math inline">\(r_U\)</span> is its local-unit rank bound. Valid uniform choices in Jaswal’s Table 1 are
 <span class="math display">\[\begin{equation}
@@ -632,7 +632,7 @@ the ranks. Consequently both
  \quad\hbox{and}\quad
  \deg(H^{\rm sc}\to H^{\rm der})\le M.\]</span>
 These are the two uniform bounds used in
-<span class="citation" data-cites="UY"></span>.</p>
+[<a href="#bib-b-2804df434d17">UY14</a>, Lemma 2.4 and the proof of Lemma 2.8, pp. 11 and 17–19].</p>
 <p><em>Hodge and reciprocity coordinates.</em>
 Put <span class="math inline">\(T=Z(H)^\circ\)</span>, <span class="math inline">\(C_H=H/H^{\rm der}\)</span>, and let
 <span class="math inline">\(m_0\le M\)</span> be the degree of <span class="math inline">\(\alpha:T\to C_H\)</span>.
@@ -653,7 +653,7 @@ with a sublattice of <span class="math inline">\(\mathbf Z^{[F_H:\mathbf Q]}\)</
 In these coordinates the weights of <span class="math inline">\(\rho|_T\)</span>, and the corresponding
 descended characters of <span class="math inline">\(C_H\)</span>, have entries of absolute value at most
 <span class="math inline">\(M\)</span>. This is the coordinate calculation in
-<span class="citation" data-cites="UY"></span>, with the preceding Weyl average
+[<a href="#bib-b-2804df434d17">UY14</a>, Lemma 2.6, pp. 12–14], with the preceding Weyl average
 making its bound explicit. The weights of <span class="math inline">\(T\)</span> generate <span class="math inline">\(X^*(T)\)</span>
 integrally, since <span class="math inline">\(\rho|_T\)</span> is faithful. The descended characters span
 <span class="math inline">\(X^*(C_H)\)</span> rationally.</p>
@@ -665,18 +665,18 @@ independent vectors with all coordinates bounded by <span class="math inline">\(
 <span class="math inline">\(t!M^t\le(rM)^r=C\)</span>. The torsion order of
 <span class="math inline">\(\mathbf Z^{[F_H:\mathbf Q]}/L_C\)</span> divides such a minor, and is therefore
 at most <span class="math inline">\(C\)</span>.</p>
-<p>In <span class="citation" data-cites="UY"></span>, the product of the nonzero Smith
+<p>In [<a href="#bib-b-2804df434d17">UY14</a>, Lemma 2.7, pp. 15–17], the product of the nonzero Smith
 invariants is exactly this torsion order. A section up to that integer,
 averaged over the Galois group of <span class="math inline">\(F_H\)</span>, gives a rational morphism whose
 composition with reciprocity is a power of exponent at most <span class="math inline">\(NC\)</span>.
 Thus <span class="math inline">\((NC)!\)</span> is a common multiple of every exponent required there,
 and of <span class="math inline">\(2\)</span>. It is a common <em>exponent</em>, not merely a larger number.
-In <span class="citation" data-cites="UY"></span> take <span class="math inline">\(n_2=n_3=M!\)</span> to kill the
+In [<a href="#bib-b-2804df434d17">UY14</a>, Lemma 2.8, pp. 17–19] take <span class="math inline">\(n_2=n_3=M!\)</span> to kill the
 two central-isogeny cokernels. The preliminary real component factor
 is killed by <span class="math inline">\(M\)</span>, since a real torus has elementary <span class="math inline">\(2\)</span> component group
 of order at most <span class="math inline">\(2^r=M\)</span>. The remaining exponent in that proof is
 <span class="math inline">\(n_3n_2^3\)</span>. Consequently <span class="math inline">\(M(M!)^4\)</span> is valid there, and
-<span class="citation" data-cites="UY"></span> takes the product of the two
+[<a href="#bib-b-2804df434d17">UY14</a>, Proposition 2.9, pp. 19–20] takes the product of the two
 exponents. This proves the stated value of <span class="math inline">\(A\)</span>.</p>
 <p><em>The EY coordinate bound.</em>
 Let <span class="math inline">\(L_T\)</span> denote the image of <span class="math inline">\(X^*(T)\)</span> in the same integral coordinate
@@ -689,7 +689,7 @@ rule then bounds the coordinates of each weight in that basis by
 Differences of weights are bounded by twice this integer. The added
 <span class="math inline">\(1\)</span> in <span class="math inline">\(B_\rho\)</span> also covers a strict-inequality formulation.
 This is exactly the difference-of-weight bound needed in
-<span class="citation" data-cites="EdixhovenYafaev2003"></span>.
+[<a href="#bib-b-107d167825c1">EY03</a>, Proposition 7.4.3, author version p. 23].
 Jaswal’s formula gives <span class="math inline">\(k_1=2Ad_\rho^3B_\rho\)</span>.</p>
 <p><em>Stabilizer component groups.</em>
 A weight of an exterior power is a sum of at most <span class="math inline">\(d_\rho\)</span> original
@@ -699,7 +699,7 @@ such differences has rank <span class="math inline">\(\ell\le r\)</span>. The to
 quotient in the ambient free integral lattice is a gcd of maximal
 minors, so it is at most
 <span class="math display">\[\ell!(2d_\rho M)^\ell\le(2d_\rho rM)^r=C_\Phi.\]</span>
-This is the bound specified in <span class="citation" data-cites="Jaswal"></span>.
+This is the bound specified in [<a href="#bib-b-249e69740e43">Jas26</a>, §2.3, before Table 1].
 Hence <span class="math inline">\(c_U=1/(2C_\Phi)\)</span> is admissible.</p>
 <p>The remaining formulas are now the ones in that table: one may take
 <span class="math inline">\(a=|\operatorname{GL}_{d_\rho}(\mathbf F_3)|\)</span> and
@@ -721,7 +721,7 @@ group is a maximal torus and <span class="math inline">\(m_0=1\)</span>. Its adj
 the character list in Jaswal’s discriminant argument: they contribute
 neither valuations nor field generators. The roots span the rational
 character space, and their Hodge coefficients are <span class="math inline">\(-1,0,1\)</span>.
-Hence the proof of <span class="citation" data-cites="Jaswal"></span> for this point uses
+Hence the proof of [<a href="#bib-b-249e69740e43">Jas26</a>, Proposition 3.3] for this point uses
 <span class="math inline">\(t_\rho=1\)</span> and <span class="math inline">\(s_\rho=m(m-1)\)</span>. The subsequent orbit and Hecke arguments
 continue to concern this same special point. This gives
 <a href="#eq-cm-unitary-point-mu" data-reference-type="eqref" data-reference="eq-cm-unitary-point-mu">[eq-cm-unitary-point-mu]</a>; it does not replace the uniform higher-dimensional
@@ -740,7 +740,7 @@ zero. In the second, its Lie algebra contains that of <span class="math inline">
 root space of <span class="math inline">\(G\)</span>, so <span class="math inline">\(H=G\)</span>. This proves the first assertion. A proper
 special subvariety containing a positive-dimensional irreducible
 subvariety through <span class="math inline">\(y\)</span> would contradict it. This is the type-<span class="math inline">\(A\)</span> form
-of the root argument in <span class="citation" data-cites="ChaiOort2012"></span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Uses Chai–Oort (2012), Lemma 6.3, pp. 621–622.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
+of the root argument in [<a href="#bib-b-1c4f534b1c51">CO12</a>, Lemma 6.3, pp. 621–622].</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Uses Chai–Oort (2012), Lemma 6.3, pp. 621–622.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
 <section class="unit" id="e-ser-alpoge-ii-l-functions-papers-prop-cm-fixed-prime-cut"><h3>25.18 Proposition (Iterated cuts with one prime)</h3><p class="cnote"><strong>Cleanup note.</strong> Missing fixed-datum context: the extraction does not give the precise imaginary quadratic choice K, the Hermitian form, the symplectic lattice Lambda_0, or the complete fine-level K^sharp definition. Its split group, signature, derived-group properties, level-three marking, and canonical adjoint-level prescription are recoverable from 25.15, but they do not uniquely identify the source datum. These objects have not been replaced by invented lattice or level choices. The exact Baily–Borel degree normalization and its uniform constant c_B are also absent; the recurrence describes the required role but does not supply their source definition.</p><div class="stmt"><p>Fix the source’s balanced weight-one unitary datum with <span class="math inline">\(m\in\{4,8\}\)</span>, <span class="math inline">\(n=m/2\)</span>, and a Hermitian space of dimension m and signature <span class="math inline">\((n,n)\)</span> over its imaginary quadratic field K. Write <span class="math inline">\(G^\sharp\)</span> for its unitary similitude group with split model <span class="math inline">\(\{(A,t)\in\operatorname{GL}_m\times\mathbf G_m:\det A=t^n\}\)</span>, <span class="math inline">\(G\)</span> for its adjoint group of type <span class="math inline">\(A_{m-1}\)</span>, and <span class="math inline">\(K^\sharp\)</span> for the source’s fine integral level with level-three marking on its symplectic lattice <span class="math inline">\(\Lambda_0\)</span>. Let <span class="math inline">\(S_0\)</span> be a geometric connected component of this fine Shimura variety, carrying the standard abelian scheme of dimension m, and let <span class="math inline">\(\pi:S_0\to S\)</span> be its canonical map to an adjoint connected component. Both components are over <span class="math inline">\(F=\mathbf Q(\zeta_3)\)</span>, where <span class="math inline">\(\zeta_3\)</span> is a primitive cube root of unity; put <span class="math inline">\(d=[F:\mathbf Q]=2\)</span> and <span class="math inline">\(h_f=64\)</span> for m=4 or <span class="math inline">\(h_f=32768\)</span> for m=8, so that <span class="math inline">\(\deg\pi\leq h_f\)</span>. A Weyl special point y means a special point whose adjoint Mumford–Tate torus T is maximal and whose splitting Galois group acts on its absolute roots with image <span class="math inline">\(S_m\times\{\pm1\}\)</span>. Let L be the minimal splitting field of T and <span class="math inline">\(D_L=|\mathop{\mathrm{disc}}L|\)</span>. Total degrees of closed subsets of S use the source’s Baily–Borel line bundle, and <span class="math inline">\(s=\dim S=m^2/4\)</span>. For the adjoint representation <span class="math inline">\(\rho\)</span> on <span class="math inline">\(\operatorname{Lie}G\)</span>, put <span class="math inline">\(r=m-1\)</span>, <span class="math inline">\(d_\rho=m^2-1\)</span>, <span class="math inline">\(N=2m!\)</span>, <span class="math inline">\(M=2^r\)</span>, <span class="math inline">\(C=(rM)^r\)</span>, <span class="math inline">\(A=(NC)!\,M(M!)^4\)</span>, <span class="math inline">\(B_\rho=2r!MC^{r-1}+1\)</span>, <span class="math inline">\(C_\Phi=(2d_\rho rM)^r\)</span>, and <span class="math inline">\(a=|\operatorname{GL}_{d_\rho}(\mathbf F_3)|\)</span>. Define <span class="math inline">\(B=(A\,a!)^{-2r}\)</span>, <span class="math inline">\(c_U=(2C_\Phi)^{-1}\)</span>, <span class="math inline">\(B&#39;=Bc_U\)</span>, <span class="math inline">\(k_1=2Ad_\rho^3B_\rho\)</span>, <span class="math inline">\(f=(d_\rho+1)^2=m^4\)</span>, <span class="math inline">\(C_0=4\)</span>, and <span class="math inline">\(k=k_1d+3f\)</span>. Here <span class="math inline">\(n_T\)</span> bounds torus splitting-field degrees, <span class="math inline">\(R_G\)</span> bounds Galois closures of Shimura-subdatum reflex fields, <span class="math inline">\(s_\rho\)</span> and <span class="math inline">\(t_\rho\)</span> are the character-count and Hodge-coordinate bounds in Jaswal’s discriminant argument, and <span class="math inline">\(r_U\)</span> is its local-unit rank bound. For a finite prime l, write <span class="math inline">\(K_{T,l}=T(\mathbf Q_l)\cap K^{\rm ad}_l\)</span> for the induced torus level; maximality means equality with the maximal compact subgroup of <span class="math inline">\(T(\mathbf Q_l)\)</span>. Let <span class="math inline">\(c_B\)</span> be the source’s Bézout constant for the Baily–Borel degree in the level-changing Hecke intersections; thus its cut recurrence is <span class="math inline">\(D_{j+1}\leq c_Bl^kD_j^2\)</span>. Let <span class="math inline">\(Y\subsetneq S\)</span> be closed and defined over <span class="math inline">\(F\)</span>, of total degree
 <span class="math inline">\(H\geq1\)</span>, and let <span class="math inline">\(y\in Y\)</span> be Weyl special. Suppose <span class="math inline">\(l\)</span> is a prime
 satisfying Jaswal’s prime conditions for the torus of <span class="math inline">\(y\)</span>:
@@ -757,7 +757,7 @@ degree at most <span class="math inline">\(H\)</span>, and contains the entire <
 If its dimension is zero it is that orbit and <span class="math inline">\(O\leq H\)</span>.
 Otherwise Lemma <a href="#lem-cm-weyl-containment" data-reference-type="ref" data-reference="lem-cm-weyl-containment">[lem-cm-weyl-containment]</a> makes it Hodge generic.</p>
 <p>We describe the cut, including its field. The first two steps in the
-proof of <span class="citation" data-cites="Jaswal"></span> construct a level <span class="math inline">\(I\subset K\)</span>,
+proof of [<a href="#bib-b-249e69740e43">Jas26</a>, Theorem 6.3] construct a level <span class="math inline">\(I\subset K\)</span>,
 a map <span class="math inline">\(\tau:\mathrm{Sh}_I\to\mathrm{Sh}_K\)</span>, and a Hecke
 correspondence <span class="math inline">\(T_m\)</span> at this same prime, with
 <span class="math display">\[\deg\tau\leq l^f,\qquad \deg T_m&lt;l^{k_1d+f}.\]</span>
@@ -843,7 +843,7 @@ groups, with nonnegative weights. Consequently
 <span class="math inline">\(a_p(W)\leq(N/4)a_p(V)\)</span>. The conductor–discriminant formula identifies
 these conductors with <span class="math inline">\(v_p(D_L)\)</span> and <span class="math inline">\(v_p(D_E)\)</span>, respectively. Since
 <span class="math inline">\(N/4\)</span> is integral, this proves the divisibility. This argument is the
-specialization of <span class="citation" data-cites="JonesRoberts2014"></span>
+specialization of [<a href="#bib-b-5c95545fa93e">JR14</a>, Theorem 7.3 and Section 3C]
 to the signed permutation action; the nonnegative ramification weights
 explain why no tameness assumption occurs.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Uses Jones–Roberts (2014), Theorem 7.3 and Section 3C.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
 <section class="unit" id="e-ser-alpoge-ii-l-functions-papers-lem-cm-balanced-field"><h3>25.21 Lemma (CM field and adjoint torus splitting field)</h3><p class="cnote"><strong>Cleanup note.</strong> Missing fixed-datum context: the extraction does not give the precise imaginary quadratic choice K, the Hermitian form, the symplectic lattice Lambda_0, or the complete fine-level K^sharp definition. Its split group, signature, derived-group properties, level-three marking, and canonical adjoint-level prescription are recoverable from 25.15, but they do not uniquely identify the source datum. These objects have not been replaced by invented lattice or level choices. The standard-weight argument and the discriminant comparison are present, but the precise original fine moduli component carrying A_x remains part of the omitted setup.</p><div class="stmt"><p>Fix the source’s balanced weight-one unitary datum with <span class="math inline">\(m\in\{4,8\}\)</span>, <span class="math inline">\(n=m/2\)</span>, and a Hermitian space of dimension m and signature <span class="math inline">\((n,n)\)</span> over its imaginary quadratic field K. Write <span class="math inline">\(G^\sharp\)</span> for its unitary similitude group with split model <span class="math inline">\(\{(A,t)\in\operatorname{GL}_m\times\mathbf G_m:\det A=t^n\}\)</span>, <span class="math inline">\(G\)</span> for its adjoint group of type <span class="math inline">\(A_{m-1}\)</span>, and <span class="math inline">\(K^\sharp\)</span> for the source’s fine integral level with level-three marking on its symplectic lattice <span class="math inline">\(\Lambda_0\)</span>. Let <span class="math inline">\(S_0\)</span> be a geometric connected component of this fine Shimura variety, carrying the standard abelian scheme of dimension m, and let <span class="math inline">\(\pi:S_0\to S\)</span> be its canonical map to an adjoint connected component. Both components are over <span class="math inline">\(F=\mathbf Q(\zeta_3)\)</span>, where <span class="math inline">\(\zeta_3\)</span> is a primitive cube root of unity; put <span class="math inline">\(d=[F:\mathbf Q]=2\)</span> and <span class="math inline">\(h_f=64\)</span> for m=4 or <span class="math inline">\(h_f=32768\)</span> for m=8, so that <span class="math inline">\(\deg\pi\leq h_f\)</span>. A Weyl special point y means a special point whose adjoint Mumford–Tate torus T is maximal and whose splitting Galois group acts on its absolute roots with image <span class="math inline">\(S_m\times\{\pm1\}\)</span>. Let L be the minimal splitting field of T and <span class="math inline">\(D_L=|\mathop{\mathrm{disc}}L|\)</span>. Total degrees of closed subsets of S use the source’s Baily–Borel line bundle, and <span class="math inline">\(s=\dim S=m^2/4\)</span>. For <span class="math inline">\(x\in S_0\)</span>, let <span class="math inline">\(A_x\)</span> be its underlying abelian variety, let <span class="math inline">\(R_x=Z(\mathop{\mathrm{End}}_{\overline\mathbf Q}A_x)\)</span>, put <span class="math inline">\(D_x=|\mathop{\mathrm{disc}}R_x|\)</span>, and put <span class="math inline">\(N=2m!\)</span>. Let <span class="math inline">\(m\in\{4,8\}\)</span> and let <span class="math inline">\(x\in S_0\)</span> project to a Weyl special
@@ -899,6 +899,7 @@ Apply this with <span class="math inline">\(z=K_0u+C_0&#39;\)</span> and rearran
 Here <span class="math inline">\(C_0&#39;&gt;0\)</span>, so the expression defining <span class="math inline">\(J\)</span> is positive even
 when the maximum defining <span class="math inline">\(V\)</span> is zero. Substitution gives <span class="math inline">\(O\leq J\)</span>.
 The other two conclusions follow directly from the lower bounds.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (3)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
+<section class="refs" id="references"><h3>References</h3><ul class="bib"><li id="bib-b-1efd55630641"><span class="biblabel">[AL24]</span> Alpöge, L., &amp; Lawrence, B. (2024). <em>Conditional algorithmic Mordell</em> (Version 1). arXiv:2408.11653. <a href="https://arxiv.org/abs/2408.11653v1" class="uri">https://arxiv.org/abs/2408.11653v1</a>.</li><li id="bib-b-c62e33a7ad05"><span class="biblabel">[BLP16]</span> Bilu, Y., Luca, F., &amp; Pizarro-Madariaga, A. (2016). Rational products of singular moduli. <em>Journal of Number Theory, 158</em>, 397–410. Version used: arXiv:1410.1806v2, Theorem 1.1 and Tables 1–2, pp. 2–3. <a href="https://arxiv.org/abs/1410.1806v2" class="uri">https://arxiv.org/abs/1410.1806v2</a>.</li><li id="bib-b-1c4f534b1c51"><span class="biblabel">[CO12]</span> Chai, C.-L., &amp; Oort, F. (2012). Abelian varieties isogenous to a Jacobian. <em>Annals of Mathematics, 176</em>(1), 589–635. Lemma 6.3, pp. 621–622. <a href="https://doi.org/10.4007/annals.2012.176.1.11" class="uri">https://doi.org/10.4007/annals.2012.176.1.11</a>.</li><li id="bib-b-107d167825c1"><span class="biblabel">[EY03]</span> Edixhoven, B., &amp; Yafaev, A. (2003). Subvarieties of Shimura varieties. <em>Annals of Mathematics, 157</em>, 621–645. Version used: author manuscript of May 29, 2001, Proposition 7.4.3, pp. 23–24. <a href="https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/anoort.pdf" class="uri">https://websites.math.leidenuniv.nl/edixhoven/public_html_rennes/publications/anoort.pdf</a>.</li><li id="bib-b-c50c3fa27527"><span class="biblabel">[Fal83]</span> Faltings, G. (1983). Endlichkeitssätze für abelsche Varietäten über Zahlkörpern. <em>Inventiones Mathematicae, 73</em>, 349–366. <a href="https://doi.org/10.1007/BF01388432" class="uri">https://doi.org/10.1007/BF01388432</a>.</li><li id="bib-b-0da8f41c6697"><span class="biblabel">[Fri89]</span> Friedman, E. (1989). Analytic formulas for the regulator of a number field. <em>Inventiones Mathematicae, 98</em>, 599–622. Theorem B, pp. 599–600; Table 3, p. 607; Theorem B<span class="math inline">\(&#39;\)</span>, p. 620. <a href="https://doi.org/10.1007/BF01393839" class="uri">https://doi.org/10.1007/BF01393839</a>.</li><li id="bib-b-ad8490359683"><span class="biblabel">[GL22]</span> Garcia, S. R., &amp; Lee, E. S. (2022). Unconditional explicit Mertens’ theorems for number fields and Dedekind zeta residue bounds. <em>The Ramanujan Journal, 57</em>, 1169–1191. Version used: arXiv:2007.10313v4, March 12, 2021, Section 3. <a href="https://doi.org/10.1007/s11139-021-00435-6" class="uri">https://doi.org/10.1007/s11139-021-00435-6</a>.</li><li id="bib-b-31061c82e4d6"><span class="biblabel">[GM16]</span> Grenié, L., &amp; Molteni, G. (2016). Explicit versions of the prime ideal theorem for Dedekind zeta functions under GRH. <em>Mathematics of Computation, 85</em>(298), 889–906. Theorem 1.1. <a href="https://doi.org/10.1090/mcom3031" class="uri">https://doi.org/10.1090/mcom3031</a>. Author version: <a href="https://arxiv.org/abs/1312.4463v4" class="uri">https://arxiv.org/abs/1312.4463v4</a>.</li><li id="bib-b-18bf3e73cf8d"><span class="biblabel">[GÉR14]</span> Gaudron, É., &amp; Rémond, G. (2014). Théorème des périodes et degrés minimaux d’isogénies. <em>Commentarii Mathematici Helvetici, 89</em>, 343–403. <a href="https://doi.org/10.4171/CMH/322" class="uri">https://doi.org/10.4171/CMH/322</a>.</li><li id="bib-b-9235628a4581"><span class="biblabel">[GÉR23]</span> Gaudron, É., &amp; Rémond, G. (2023). <em>Nouveaux théorèmes d’isogénie</em>. Mémoires de la Société Mathématique de France, 176. <a href="https://doi.org/10.24033/msmf.484" class="uri">https://doi.org/10.24033/msmf.484</a>.</li><li id="bib-b-249e69740e43"><span class="biblabel">[Jas26]</span> Jaswal, M. (2026). <em>An effective André–Oort theorem for Shimura varieties</em> (Version 4, posted November 28). Hexagon 2611.00339. <a href="https://hexagonmath.org/2611.00339v4" class="uri">https://hexagonmath.org/2611.00339v4</a>.</li><li id="bib-b-5c95545fa93e"><span class="biblabel">[JR14]</span> Jones, J. W., &amp; Roberts, D. P. (2014). The tame-wild principle for discriminant relations for number fields. <em>Algebra &amp; Number Theory, 8</em>(3), 609–645. Section 3C and Theorem 7.3. <a href="https://doi.org/10.2140/ant.2014.8.609" class="uri">https://doi.org/10.2140/ant.2014.8.609</a>.</li><li id="bib-b-94bad9bb7faa"><span class="biblabel">[Lou01]</span> Louboutin, S. (2001). Explicit upper bounds for residues of Dedekind zeta functions and values of <span class="math inline">\(L\)</span>-functions at <span class="math inline">\(s=1\)</span>, and explicit lower bounds for relative class numbers of CM-fields. <em>Canadian Journal of Mathematics, 53</em>, 1194–1222. <a href="https://doi.org/10.4153/CJM-2001-045-5" class="uri">https://doi.org/10.4153/CJM-2001-045-5</a>.</li><li id="bib-b-412ffdf099d2"><span class="biblabel">[Mil17]</span> Milne, J. S. (2017). <em>Introduction to Shimura varieties</em> (September 16 revision). Theorem 5.17; Section 13, equation (64), and the Siegel component action on p. 125. <a href="https://www.jmilne.org/math/xnotes/svi.pdf" class="uri">https://www.jmilne.org/math/xnotes/svi.pdf</a>.</li><li id="bib-b-6a5bbdaa5019"><span class="biblabel">[Rém17]</span> Rémond, G. (2017). Variétés abéliennes et ordres maximaux. <em>Revista Matemática Iberoamericana, 33</em>(4), 1173–1195. <a href="https://doi.org/10.4171/RMI/967" class="uri">https://doi.org/10.4171/RMI/967</a>.</li><li id="bib-b-28454df5fec8"><span class="biblabel">[Sta74]</span> Stark, H. M. (1974). Some effective cases of the Brauer–Siegel theorem. <em>Inventiones Mathematicae, 23</em>, 135–152. Lemmas 3–4 and 7–9, pp. 139–146.</li><li id="bib-b-fa2f7074ff86"><span class="biblabel">[Tsi18]</span> Tsimerman, J. (2018). The André–Oort conjecture for <span class="math inline">\(\mathcal A_g\)</span>. <em>Annals of Mathematics, 187</em>, 379–390. Lemma 4.1, p. 384, and Theorem 5.2, p. 385. <a href="https://doi.org/10.4007/annals.2018.187.2.2" class="uri">https://doi.org/10.4007/annals.2018.187.2.2</a>.</li><li id="bib-b-2804df434d17"><span class="biblabel">[UY14]</span> Ullmo, E., &amp; Yafaev, A. (2014). Galois orbits and equidistribution of special subvarieties: Towards the André–Oort conjecture. <em>Annals of Mathematics, 180</em>, 823–865. <a href="https://doi.org/10.4007/annals.2014.180.3.1" class="uri">https://doi.org/10.4007/annals.2014.180.3.1</a>.</li></ul></section>
 
 </main>
 <footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;

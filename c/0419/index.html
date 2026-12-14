@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Computing formal height in polynomial space | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<title>Computing formal height in polynomial space | Raw record (work in progress)</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
 <script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
-<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<body><header class="top"><a class="home" href="../../index.html">Raw record (work in progress)</a>
 <nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-complexity/index.html">Complexity theory</a> › <a href="../../p/q-area-algebraic-complexity/index.html">Algebraic complexity</a></nav>
 <main data-pagefind-body>
 <h2>Chapter 419. Computing formal height in polynomial space</h2>
 <p class="intro">The chapter studies the Artin--Mazur height of smooth Calabi--Yau hypersurfaces represented by arithmetic circuits. It develops coefficient access, divided-polynomial arithmetic and balanced matrix-power recursion that use polynomial working space, together with a finite Cayley--Hamilton stopping bound. It also gives fixed-dimensional polynomial time and an independent zeta-function formulation of infinite height. The extracted package lacks the separately cited geometric height-criterion proposition, and the affected algorithmic conclusions record that dependency.</p>
 <p class="meta">Area: <a href="../../p/q-area-algebraic-complexity/index.html">Algebraic complexity</a> (moved here in the cleanup from Motives, periods and transcendence: The main contribution is space and time complexity for arithmetic-circuit computation of formal height.). 11 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
-<p class="meta">Edited in the library cleanup by GPT-6 Astra Pro (OpenAI; ChatGPT Pro mode), effort not exposed; run RESLIB_CLEAN_09_MOTIVES-20261203, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
+<p class="meta">Edited in the cleanup of this record by GPT-6 Astra (OpenAI), ChatGPT Pro mode, run RESLIB_CLEAN_09_MOTIVES, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
 
 <section class="unit" id="e-vol-iii-a-motives-thm-hs-space"><h3>419.1 Theorem (Formal height of circuit hypersurfaces in polynomial working space)</h3><p class="cnote"><strong>Cleanup note.</strong> The proof cites the geometric height criterion E:VOL_III_A_MOTIVES:prop-hs-criterion, but that result and its proof are absent from UNITS.jsonl. Its operative formula is recovered from the supplied algorithm and stated explicitly; this editorial check does not supply the missing geometric proof.</p><div class="ctx" data-pagefind-ignore><span class="meta">In its source, before it (standing hypotheses of its section):</span> <p>Let <span class="math inline">\(F\in\mathbf F_p[x_1,\ldots,x_d]\)</span> be homogeneous of degree <span class="math inline">\(d\ge3\)</span>, and assume that <span class="math inline">\(X=V(F)\subset\mathbf P^{d-1}_{\mathbf F_p}\)</span> is smooth and geometrically connected.</p></div><div class="stmt"><p>Here <span class="math inline">\(h(X)\)</span> is the height of the one-dimensional Artin–Mazur formal group in cohomological degree <span class="math inline">\(d-2\)</span>. For every fixed prime <span class="math inline">\(p\)</span>, there is a deterministic algorithm with
 the following property. On a division-free acyclic circuit of complete
@@ -105,7 +105,7 @@ endomorphism, <span class="math inline">\(g\in V\)</span> and <span class="math 
 <span class="math inline">\(T^j\)</span> and applied to <span class="math inline">\(g\)</span> and then <span class="math inline">\(\ell\)</span>, gives
 <span class="math display">\[\ell(T^{j+B}g)=-\sum_{i=0}^{B-1}c_i\ell(T^{j+i}g)
  \qquad(j\ge0).\]</span>
-The matrix identity is <span class="citation" data-cites="hs-stacks"></span>.
+The matrix identity is [<a href="#bib-b-c8e25435b3d1">Stacks</a>, Tag 00DX].
 Induction proves the assertion. The first nonzero coefficient,
 if any, has index <span class="math inline">\(j\le B-1\)</span> and height <span class="math inline">\(j+1\le B\)</span>. The argument
 does not require computing or storing the characteristic polynomial.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found (Read the entire statement and proof, including the finite stopping, recursion or cohomology argument; supplied the specific variables and operators used by this result without running the claimed algorithm.)</li></ul></details></section>
@@ -281,21 +281,21 @@ The global sections are <span class="math inline">\(W_s(\mathbf F_p)\)</span>, a
 restriction maps are surjective because <span class="math inline">\(H^{n+1}(X,\mathcal O_X)=0\)</span>.
 Thus the inverse systems satisfy the Mittag–Leffler condition.
 The inverse-limit cohomology comparison
-<span class="citation" data-cites="hs-bbe"></span> therefore gives
+[<a href="#bib-b-93e9d1fe919e">BBE05</a>, §2, opening paragraphs] therefore gives
 <span class="math display">\[H^i(X,W\mathcal O_X)[1/p]=0\quad(i\ne0,n),\qquad
  H^0(X,W\mathcal O_X)[1/p]=\mathbf Q_p.\]</span>
 The Frobenius on the last space is the identity.</p>
 <p>Artin–Mazur identify the Dieudonné module of <span class="math inline">\(\Phi_X\)</span> with
-<span class="math inline">\(H^n(X,W\mathcal O_X)\)</span> <span class="citation" data-cites="hs-am"></span>.
+<span class="math inline">\(H^n(X,W\mathcal O_X)\)</span> [<a href="#bib-b-d9ae106ae1eb">AM77</a>, II, Corollary 4.3].
 Its rationalization has dimension <span class="math inline">\(h(X)\)</span> when the height is
 finite and is zero when the height is infinite
-<span class="citation" data-cites="hs-yobuko"></span>. Artin–Mazur’s identification is over a
+[<a href="#bib-b-ec8347d966f4">Yob19</a>, §3]. Artin–Mazur’s identification is over a
 perfect field. Yobuko states the height dichotomy over an
 algebraically closed field; it applies here after extending the
 coefficient field, since formal height and the dimension of the
 rational Dieudonné module are preserved.</p>
 <p>The Witt-cohomology comparison of Berthelot, Bloch and Esnault
-<span class="citation" data-cites="hs-bbe"></span> identifies the
+[<a href="#bib-b-93e9d1fe919e">BBE05</a>, Theorem 1.1 and (6.2)] identifies the
 slope-less-than-one part of the zeta function with the alternating
 product of the Frobenius characteristic polynomials on rational
 Witt cohomology. As <span class="math inline">\(X\)</span> is proper, compact supports do not change
@@ -323,7 +323,7 @@ most <span class="math inline">\(d\)</span>. Their zeta functions multiply. An i
 equation gives affine space, and a nonzero constant gives the
 empty set; both zeta functions are immediate.</p>
 <p>For every other chart, Lauder–Wan, Theorem 37
-<span class="citation" data-cites="hs-lauder-wan"></span>, computes the full zeta function of a
+[<a href="#bib-b-53d3c901c099">LW06</a>], computes the full zeta function of a
 degree-<span class="math inline">\(e&gt;0\)</span> equation in <span class="math inline">\(r\)</span> affine variables over <span class="math inline">\(\mathbf F_{p^a}\)</span>,
 given as an explicit list of nonzero terms, in
 <span class="math display">\[\widetilde O\!\left(
@@ -345,6 +345,7 @@ parts are both trivial exactly when every coefficient of index
 <span class="math inline">\(i\)</span> in each polynomial is divisible by <span class="math inline">\(p^i\)</span>. These finite
 integer divisibility tests decide <a href="#eq-hs-zeta-infinity" data-reference-type="eqref" data-reference="eq-hs-zeta-infinity">[eq-hs-zeta-infinity]</a>
 within the same time bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Rests on <a href="../../c/0419/index.html#e-vol-iii-a-motives-lem-hs-slope-test">419.10</a>; Uses  E:VOL_III_A_MOTIVES:prop-hs-criterion (citation identifier supplied by the source; bibliography not included), <a href="../../c/0419/index.html#e-vol-iii-a-motives-lem-hs-slope-test">419.10</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-12-01, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found (Read the entire statement and proof, including the finite stopping, recursion or cohomology argument; supplied the specific variables and operators used by this result without running the claimed algorithm.)</li></ul></details></section>
+<section class="refs" id="references"><h3>References</h3><ul class="bib"><li id="bib-b-d9ae106ae1eb"><span class="biblabel">[AM77]</span> M. Artin and B. Mazur, <em>Formal groups arising from algebraic varieties</em>, Ann. Sci. Ècole Norm. Sup. (4) <strong>10</strong> (1977), 87–131. <a href="https://doi.org/10.24033/asens.1322">doi:10.24033/asens.1322</a>. II, §§2.4–2.6, 2.11–2.12 and 4.2–4.3.</li><li id="bib-b-93e9d1fe919e"><span class="biblabel">[BBE05]</span> P. Berthelot, S. Bloch and H. Esnault, <em>On Witt vector cohomology for singular varieties</em>, arXiv:math/0510349v1 (17 October 2005). <a href="https://arxiv.org/abs/math/0510349v1" class="uri">https://arxiv.org/abs/math/0510349v1</a>. Theorem 1.1, §2 and §6.1, formula (6.2).</li><li id="bib-b-53d3c901c099"><span class="biblabel">[LW06]</span> A. G. B. Lauder and D. Wan, <em>Counting points on varieties over finite fields of small characteristic</em>, arXiv:math/0612147v1 (6 December 2006). <a href="https://arxiv.org/abs/math/0612147v1" class="uri">https://arxiv.org/abs/math/0612147v1</a>. Theorem 37.</li><li id="bib-b-c8e25435b3d1"><span class="biblabel">[Stacks]</span> The Stacks Project Authors, <em>The Stacks Project</em>, Tags 00DX, 01XT and 00NP, <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>, accessed 1 December 2026.</li><li id="bib-b-ec8347d966f4"><span class="biblabel">[Yob19]</span> F. Yobuko, <em>Quasi-Frobenius-splitting and lifting of Calabi–Yau varieties in characteristic <span class="math inline">\(p\)</span></em>, Math. Z. <strong>292</strong> (2019), 307–316. <a href="https://doi.org/10.1007/s00209-018-2198-7">doi:10.1007/s00209-018-2198-7</a>. arXiv:1704.05604v2 (9 October 2018). <a href="https://arxiv.org/abs/1704.05604v2" class="uri">https://arxiv.org/abs/1704.05604v2</a>. §3 and Theorem 4.5.</li></ul></section>
 
 </main>
 <footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;

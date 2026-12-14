@@ -1,8 +1,12 @@
 /* The references' web pages (build_site.py; W2d, 28 Nov 2026). */
 :root { --fg: #1d1d1f; --bg: #fdfdfb; --muted: #5f6368; --rule: #dadce0; --link: #1a55b0; --box: #f4f5f2; }
+/* dark: chosen with the header's switch (html.dark), or the computer's setting when nothing is chosen */
+html.dark { --fg: #e6e6e3; --bg: #18191a; --muted: #a7a9ac; --rule: #3c4043; --link: #8ab4f8; --box: #222426; }
 @media (prefers-color-scheme: dark) {
-  :root { --fg: #e6e6e3; --bg: #18191a; --muted: #a7a9ac; --rule: #3c4043; --link: #8ab4f8; --box: #222426; }
+  html:not(.light):not(.dark) { --fg: #e6e6e3; --bg: #18191a; --muted: #a7a9ac; --rule: #3c4043; --link: #8ab4f8; --box: #222426; }
 }
+header.top nav button.theme { margin-left: 1rem; font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
+header.top nav button.theme:hover { text-decoration: underline; }
 html { background: var(--bg); color: var(--fg); }
 body { margin: 0 auto; max-width: 46rem; padding: 0 1rem 3rem; font: 17px/1.6 Georgia, "Times New Roman", serif; }
 a { color: var(--link); text-decoration: none; }
@@ -22,7 +26,7 @@ article.unit:target { background: var(--box); box-shadow: 0 0 0 .5rem var(--box)
 article.unit h3 { font-size: 1.02rem; margin: .4rem 0 .3rem; font-weight: normal; }
 article.unit h3 a.num { font-weight: 700; color: var(--fg); }
 article.unit h3 a.tag { font: 12.5px/1 system-ui, sans-serif; color: var(--muted); margin-left: .5em; white-space: nowrap; }
-.stmt.it { font-style: italic; }
+.stmt.it { font-style: normal; }   /* 8 Dec 2026: upright statements (the user: the italics looked broken) */
 .stmt.it .math { font-style: normal; }
 .proof .ph { margin: .4rem 0 0; }
 .proof p.qed { text-align: right; margin: 0; }
@@ -46,3 +50,16 @@ body .pagefind-ui { --pagefind-ui-text: var(--fg); --pagefind-ui-background: var
 details.checks { font: 13.5px/1.5 system-ui, sans-serif; color: var(--muted); margin: .1rem 0 .3rem; }
 details.checks summary { cursor: pointer; width: max-content; max-width: 100%; }
 details.checks li { margin: .25rem 0; overflow-wrap: anywhere; } details.checks ul { padding-left: 1.1rem; margin: .3rem 0; }
+details.links { font: 13.5px/1.5 system-ui, sans-serif; color: var(--muted); margin: .1rem 0 .3rem; }
+details.links summary { cursor: pointer; width: max-content; max-width: 100%; }
+details.links p.notes { margin: .3rem 0; overflow-wrap: anywhere; }
+/* hover previews (preview.js, 7 Dec 2026): the target's number, title, standing assumptions and statement */
+#ref-preview { position: absolute; z-index: 50; display: none; max-height: 60vh; overflow: auto; padding: .7rem .9rem;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  font-size: .95rem; line-height: 1.45; }
+#ref-preview h3 { font-size: 1rem; margin: 0 0 .4rem; font-weight: normal; }
+#ref-preview h3 a.num { font-weight: 700; color: var(--fg); }
+#ref-preview .pv-standing { font-size: .85rem; color: var(--muted); margin: 0 0 .4rem; }
+#ref-preview p { margin: .3rem 0; }
+article.unit:has(h3:target) { background: var(--box); box-shadow: 0 0 0 .5rem var(--box); }
+article.unit h3 { scroll-margin-top: 1rem; }

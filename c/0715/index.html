@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Divided-power envelopes of weakly regular ideals, after Mao | Results library</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
+<title>Divided-power envelopes of weakly regular ideals, after Mao | Raw record (work in progress)</title><link rel="stylesheet" href="../../assets/ref.css"><link rel="stylesheet" href="../../assets/lib.css">
 <script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../assets/mathjax/tex-chtml.js"></script></head>
-<body><header class="top"><a class="home" href="../../index.html">Results library</a>
+<body><header class="top"><a class="home" href="../../index.html">Raw record (work in progress)</a>
 <nav><a href="../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../index.html">Home</a> › <a href="../../p/q-area-algebra/index.html">Algebra</a></nav>
 <main data-pagefind-body>
 <h2>Chapter 715. Divided-power envelopes of weakly regular ideals, after Mao</h2>
 <p class="intro">This chapter proves the absolute divided-power comparison for weakly regular ideals in arbitrary Grothendieck topoi and separates it from relative compatibility and ambient flatness. The absolute theorem (theorem-pd-absolute-topos) transfers the ordinary-ring input of Mao (2024), with Quillen’s cotangent-complex characterization (1967), by Boolean localization and an explicit interpretation of algebraic constructions. The relative obstruction theorem (theorem-pd-relative-obstruction) describes the full filtered initial ideal of the base-compatibility relations and retains the possibility of a nonzero infinitely deep ideal. The relative counterexamples and ambient-nonflatness theorem distinguish flatness of the base map, nilpotence of the base divided-power filtration, flat graded pieces and flatness of the envelope over its original ring. The inverse-image lemmas use the flatness result of SGA 4, volume II (Artin, Grothendieck, and Verdier, 1972), and the foundation and filtration arguments compare with the Stacks Project chapters Divided Power Algebra, Modules on Sites, and Commutative Algebra. The final proposition (proposition-pd-coherent-completion) passes from equivalences on graded pieces to finite quotients and the coherent derived limit. This chapter continues the ringed-topos and derived comparison themes of chapters 0713–0714.</p>
 <p class="meta">Area: <a href="../../p/q-area-algebra/index.html">Algebra</a>. 12 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
-<p class="meta">Edited in the library cleanup by GPT-6 Astra Pro (ChatGPT Pro mode), effort not exposed, run RESLIB_CLEAN_08_ALGEBRA_20261203_01, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
+<p class="meta">Edited in the cleanup of this record by GPT-6 Astra (OpenAI), ChatGPT Pro mode, run RESLIB_CLEAN_08_ALGEBRA, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
 
 <section class="unit" id="e-vol-iii-d-schemes-theorem-pd-absolute-topos"><h3>715.1 Theorem (Absolute divided-power comparison and flat graded pieces)</h3><div class="stmt"><p>Let <span class="math inline">\(\mathcal T\)</span> be a Grothendieck topos, let <span class="math inline">\(A\)</span> be a commutative ring object, and let <span class="math inline">\(I\subset A\)</span> be an ideal. Put <span class="math inline">\(B=A/I\)</span> and <span class="math inline">\(M=I/I^2\)</span>. Let <span class="math inline">\(u:A\to D\)</span> exhibit the absolute divided-power envelope <span class="math inline">\((D,J,\gamma)\)</span> of <span class="math inline">\((A,I)\)</span>: this is the initial divided-power pair receiving a ring map from <span class="math inline">\(A\)</span> that sends <span class="math inline">\(I\)</span> into its specified divided-power ideal. No divided powers on a base ideal are prescribed in this absolute construction. All generators and relations below are interpreted internally, or locally on a site for <span class="math inline">\(\mathcal T\)</span>.</p>
 <p>Write <span class="math inline">\(F^0D=D\)</span>. For <span class="math inline">\(n\geq1\)</span>, let <span class="math inline">\(F^nD\)</span> be the ideal generated by finite products <span class="math inline">\(\prod_j\gamma_{a_j}(y_j)\)</span> with <span class="math inline">\(y_j\in J\)</span>, <span class="math inline">\(a_j&gt;0\)</span> and <span class="math inline">\(\sum_j a_j\geq n\)</span>; thus <span class="math inline">\(F^1D=J\)</span>. Put <span class="math inline">\(\operatorname{gr}_FD=\bigoplus_{n\geq0}F^nD/F^{n+1}D\)</span>. Let <span class="math inline">\(\Gamma_B(M)=\bigoplus_{n\geq0}\Gamma_B^n(M)\)</span> be the free divided-power <span class="math inline">\(B\)</span>-algebra on <span class="math inline">\(M\)</span> in degree one. The canonical graded comparison is
@@ -78,12 +78,12 @@ isomorphism.</p></li>
 <p>The relative envelope is initial among divided-power pairs under <span class="math inline">\((A,I)\)</span> whose induced map from <span class="math inline">\((\Lambda,H,\delta)\)</span> preserves the prescribed base powers. The subscript <span class="math inline">\(\mathbb Q\)</span> means tensoring over <span class="math inline">\(\mathbb Z\)</span> with <span class="math inline">\(\mathbb Q\)</span>. In particular, the identification of the rationalized envelopes in (iv) applies to every ideal; weak regularity is needed there only for the assertion about the graded comparison.</p></div><details class="proof"><summary>Proof</summary><p>The elements <span class="math inline">\(r_{h,n}\)</span> belong to <span class="math inline">\(J\)</span>. The smallest PD-stable
 ideal containing them is generated, as an ordinary ideal, by
 all <span class="math inline">\(\gamma_m(r_{h,n})\)</span> with <span class="math inline">\(m&gt;0\)</span>
-<span class="citation" data-cites="Stacks2026P26"></span>. In particular it is contained
+[<a href="#bib-b-9c87b8165c60">Stacks</a>, Tag 07H3]. In particular it is contained
 in <span class="math inline">\(J\)</span>. The standard quotient criterion gives the induced
 PD structure
 <span class="math display">\[\overline\gamma_n(y+K)=\gamma_n(y)+K
  \quad\hbox{on }J/K\subset D/K\]</span>
-<span class="citation" data-cites="Stacks2026P26"></span>.</p>
+[<a href="#bib-b-9c87b8165c60">Stacks</a>, Tag 07H2].</p>
 <p>Let <span class="math inline">\((E,L,\eta)\)</span> be a target PD pair under <span class="math inline">\((A,I)\)</span>.
 Its unique PD map from the absolute envelope factors
 through <span class="math inline">\(D/K\)</span> if and only if it is compatible with the
@@ -120,7 +120,7 @@ replace the intersection by zero.</p>
 <p>For (iv), localization of a PD pair has the powers
 <span class="math inline">\(\gamma_n(y/s)=\gamma_n(y)/s^n\)</span>. The envelope
 commutes with this flat localization
-<span class="citation" data-cites="Stacks2026P26"></span>; the assertion also
+[<a href="#bib-b-9c87b8165c60">Stacks</a>, Tag 07HD]; the assertion also
 follows locally from its universal property.
 Every ideal in a <span class="math inline">\(\mathbf Q\)</span>-algebra has the unique PD
 structure <span class="math inline">\(\gamma_n(y)=y^n/n!\)</span>, by the factorial
@@ -176,7 +176,7 @@ The map <span class="math inline">\(\Lambda\to A\)</span> in this example is not
 <li><p>No fixed nonzero integer <span class="math inline">\(N\)</span> makes the relative comparison
 an isomorphism for every weakly regular ideal after inverting <span class="math inline">\(N\)</span>.</p></li>
 </ol></div><details class="proof"><summary>Proof</summary><p>The canonical PD structure on <span class="math inline">\((2)\subset\mathbf Z_{(2)}\)</span> is
-the standard one <span class="citation" data-cites="Stacks2026P26"></span>.
+the standard one [<a href="#bib-b-9c87b8165c60">Stacks</a>, Tag 07GN].
 Since the base map is the identity on this PD pair,
 the relative universal object is the base itself.
 Every positive level of its PD filtration is contained
@@ -251,7 +251,7 @@ specified ideal <span class="math inline">\(J\)</span>, and <span class="math in
 surjective homomorphism of graded <span class="math inline">\(B\)</span>-algebras.</p></li>
 </ol></div><details class="proof"><summary>Proof</summary><p>Part (i) is the usual envelope construction and its universal
 consequences, Stacks, Tags 07H8–07H9
-<span class="citation" data-cites="Stacks2026P26"></span>. For a ring object, construct the
+[<a href="#bib-b-9c87b8165c60">Stacks</a>]. For a ring object, construct the
 presheaf of ordinary envelopes on a site and sheafify it,
 together with its ideal and operations. The identities have
 finitely many inputs, so sheafification preserves them and the
@@ -308,10 +308,10 @@ tensor products by generators and bilinearity relations gives
 The quotient and conormal identifications follow, since the
 product ideal <span class="math inline">\(I^2\)</span> is the image of <span class="math inline">\(I\otimes_A I\to A\)</span>.</p>
 <p>Preservation of flatness is the known ringed-topos theorem
-<span class="citation" data-cites="Stacks2026P26"></span>, also
-SGA 4, V, Corollary 1.7.1 <span class="citation" data-cites="SGA4II1972"></span>.
+[<a href="#bib-b-9c87b8165c60">Stacks</a>, Tag 05VD], also
+SGA 4, V, Corollary 1.7.1 [<a href="#bib-b-e45ab0127c24">AGV72</a>].
 Flat resolutions of module sheaves exist
-<span class="citation" data-cites="Stacks2026P26"></span>. Apply <span class="math inline">\(f^*\)</span> to a flat
+[<a href="#bib-b-9c87b8165c60">Stacks</a>, Tag 03EW]. Apply <span class="math inline">\(f^*\)</span> to a flat
 resolution of <span class="math inline">\(B\)</span>. Exactness and preservation of flatness
 make it a flat resolution of <span class="math inline">\(B&#39;\)</span>. Equation
 <a href="#eq-pd-tensor-pullback" data-reference-type="eqref" data-reference="eq-pd-tensor-pullback">[eq-pd-tensor-pullback]</a> then identifies the tensor
@@ -527,7 +527,7 @@ on <span class="math inline">\(\gamma_n(\bar x)\)</span> now identifies the comp
 with exactly <a href="#eq-pd-comparison" data-reference-type="eqref" data-reference="eq-pd-comparison">[eq-pd-comparison]</a>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><p class="links" data-pagefind-ignore>Uses <a href="../../c/0715/index.html#e-vol-iii-d-schemes-proposition-pd-foundations">715.5</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
 <section class="unit" id="e-vol-iii-d-schemes-proposition-pd-graded-flatness"><h3>715.10 Proposition (Divided powers preserve flatness in a Grothendieck topos)</h3><div class="stmt"><p>Let <span class="math inline">\(B\)</span> be a commutative ring object in a Grothendieck topos, and let <span class="math inline">\(N\)</span> be a flat <span class="math inline">\(B\)</span>-module, meaning that tensoring with <span class="math inline">\(N\)</span> preserves monomorphisms of module objects. Let <span class="math inline">\(\Gamma_B(N)\)</span> be the free graded divided-power <span class="math inline">\(B\)</span>-algebra on <span class="math inline">\(N\)</span> in weight one, with degree-<span class="math inline">\(n\)</span> component <span class="math inline">\(\Gamma_B^n(N)\)</span>. Then <span class="math inline">\(\Gamma_B^n(N)\)</span> is flat over <span class="math inline">\(B\)</span> for every <span class="math inline">\(n\geq0\)</span>.</p></div><details class="proof"><summary>Proof</summary><p>For an ordinary ring, Lazard’s theorem expresses <span class="math inline">\(N\)</span>
 as a filtered colimit of finite free modules
-<span class="citation" data-cites="Stacks2026P26"></span>. The divided-power
+[<a href="#bib-b-9c87b8165c60">Stacks</a>, Tag 058G]. The divided-power
 algebra is defined by finitary operations and relations,
 so its weight-<span class="math inline">\(n\)</span> part commutes with filtered colimits.
 For a finite free module with basis <span class="math inline">\(e_1,\ldots,e_r\)</span>,
@@ -535,7 +535,7 @@ the monomials
 <span class="math display">\[\gamma_{a_1}(e_1)\cdots\gamma_{a_r}(e_r),
  \qquad a_i\geq0,\quad \sum_i a_i=n,\]</span>
 are its free weight-<span class="math inline">\(n\)</span> basis
-<span class="citation" data-cites="Stacks2026P26"></span>.
+[<a href="#bib-b-9c87b8165c60">Stacks</a>, Tags 07H5–07H6].
 The filtered colimit of these free modules is flat.</p>
 <p>On <span class="math inline">\(\operatorname{Sh}(\mathcal B)\)</span> the same assertion follows by transfer
 and Lemma <a href="#lemma-pd-boolean-interpretation" data-reference-type="ref" data-reference="lemma-pd-boolean-interpretation">[lemma-pd-boolean-interpretation]</a>.
@@ -616,6 +616,7 @@ because they are induced by the original
 filtration morphism. Taking the limit of this
 equivalence gives the asserted derived limit
 equivalence.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25.</p><details class="checks" data-pagefind-ignore><summary>Check events (2)</summary><ul><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: other</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
+<section class="refs" id="references"><h3>References</h3><ul class="bib"><li id="bib-b-e45ab0127c24"><span class="biblabel">[AGV72]</span> Michael Artin, Alexander Grothendieck, and Jean-Louis Verdier (eds.), <em>Th<span>é</span>orie des topos et cohomologie <span>é</span>tale des sch<span>é</span>mas. Tome 2: <span>SGA</span> 4</em>, Lecture Notes in Mathematics, vol. 270, Springer, Berlin, 1972, Expos<span>é</span> V, Proposition 1.3.1 and Corollary 1.7.1.</li><li id="bib-b-9c87b8165c60"><span class="biblabel">[Stacks]</span> <span>The Stacks Project Authors</span>, <em>The <span>Stacks Project</span></em>, 2026, Tags 03EW, 05VD, 058G, 07GL–07GN, 07H2–07H3, 07H5–07H6, 07H8–07H9, 07HC–07HD, 07KE, and 07KW.</li></ul></section>
 
 </main>
 <footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;

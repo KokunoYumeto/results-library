@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Explicit equations, bounded excess, and heights as counting problems (page 2) | Results library</title><link rel="stylesheet" href="../../../assets/ref.css"><link rel="stylesheet" href="../../../assets/lib.css">
+<title>Explicit equations, bounded excess, and heights as counting problems (page 2) | Raw record (work in progress)</title><link rel="stylesheet" href="../../../assets/ref.css"><link rel="stylesheet" href="../../../assets/lib.css">
 <script>window.MathJax={"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "macros": {"R": "\\mathbb{R}", "C": "\\mathbb{C}", "Q": "\\mathbb{Q}", "Z": "\\mathbb{Z}", "N": "\\mathbb{N}", "F": "\\mathbb{F}", "A": "\\mathbb{A}", "PP": "\\mathbb{P}", "Gal": "\\operatorname{Gal}", "Spec": "\\operatorname{Spec}", "Hom": "\\operatorname{Hom}", "End": "\\operatorname{End}", "Aut": "\\operatorname{Aut}", "Pic": "\\operatorname{Pic}", "rank": "\\operatorname{rank}", "tr": "\\operatorname{tr}", "id": "\\operatorname{id}", "Ext": "\\operatorname{Ext}", "eps": "\\varepsilon", "GL": "\\operatorname{GL}", "SL": "\\operatorname{SL}", "Res": "\\operatorname{Res}", "ord": "\\operatorname{ord}", "allowbreak": "", "OO": "\\mathcal{O}", "CP": "\\mathbb{CP}", "Fp": "\\mathbb{F}_p", "Fq": "\\mathbb{F}_q", "Zp": "\\mathbb{Z}_p", "Qp": "\\mathbb{Q}_p", "et": "\\mathrm{et}"}, "packages": {"[+]": ["noerrors", "noundefined"]}}, "loader": {"load": ["[tex]/noerrors", "[tex]/noundefined"]}, "options": {"menuOptions": {"settings": {"assistiveMml": false}}}, "chtml": {"fontURL": "../../../assets/mathjax/output/chtml/fonts/woff-v2"}};</script>
 <script defer src="../../../assets/mathjax/tex-chtml.js"></script></head>
-<body><header class="top"><a class="home" href="../../../index.html">Results library</a>
+<body><header class="top"><a class="home" href="../../../index.html">Raw record (work in progress)</a>
 <nav><a href="../../../search/index.html">Search</a> <a href="https://kokunoyumeto.github.io/">All sites</a></nav></header>
 <nav class="crumbs"><a href="../../../index.html">Home</a> › <a href="../../../p/q-area-algebraic-geometry/index.html">Algebraic geometry</a> › <a href="../../../p/q-area-counting-heights/index.html">Counting varieties and points, equations and heights</a></nav>
 <main data-pagefind-body>
 <h2>Chapter 513. Explicit equations, bounded excess, and heights as counting problems</h2>
 <p class="intro">Results 513.1 and 513.14 encode Boolean witness counts in coherent Frobenius and explicit cubic varieties. The all-heights construction 513.54 supplies the seeds for the exact-height and threshold complexity theorems 513.63 and 513.74. Sparse algorithms 513.16,513.82 and 513.96 distinguish bounded degree excess in an actual input ideal from the weaker assertion that its saturation defines the desired variety. The supplied arguments use the counting constructions of Valiant (1979), the finite-field construction of Shoup (1990), and the matrix-space methods attributed to Kiefer (2020). The geometric background lies in the Stacks chapters The Trace Formula, Cohomology of Schemes, Commutative Algebra and Varieties; 513.37 is a checked specialization of 03V0, while 513.92 corrects an erroneous placement at 06AA in Morphisms of Schemes. This chapter complements the finite-field algorithmic questions of chapter 92, and the final support and projection bounds explain limits and alternatives to compact equation presentations.</p>
 <p class="meta">Area: <a href="../../../p/q-area-counting-heights/index.html">Counting varieties and points, equations and heights</a>. 105 results, produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, recorded 2026-11-25.</p>
-<p class="meta">Edited in the library cleanup by GPT-6 Astra (ChatGPT Pro mode), inherited reasoning effort, cleanup run 20261203, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
+<p class="meta">Edited in the cleanup of this record by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-12-03: title, introduction, statements made to read alone (the mathematics unchanged), duplicates merged, non-results removed; every result's check events list what was done with it.</p>
 <nav class="prevnext" data-pagefind-ignore>Pages: <a href="../../../c/0513/index.html">1</a> <strong>2</strong></nav>
 <section class="unit" id="e-counting-varieties-cv-prop-splitting"><h3>513.58 Proposition (Frobenius splitting)</h3><div class="stmt"><p>Let <span class="math inline">\(p\)</span> be a prime, and let <span class="math inline">\(X\)</span> be a smooth geometrically connected projective variety over <span class="math inline">\(\mathbb F_p\)</span> of dimension <span class="math inline">\(n\)</span>, with trivial canonical bundle and <span class="math inline">\(H^n(X,\mathcal O_X)\simeq\mathbb F_p\)</span>. A Frobenius splitting is an <span class="math inline">\(\mathcal O_X\)</span>-linear retraction of <span class="math inline">\(\mathcal O_X\to F_*\mathcal O_X\)</span> for absolute Frobenius <span class="math inline">\(F\)</span>. The circuit hypersurface promise consists of degree-<span class="math inline">\(d\)</span> homogeneous equations in <span class="math inline">\(d\ge3\)</span> variables defining smooth geometrically integral hypersurfaces in <span class="math inline">\(\mathbb P^{d-1}\)</span>, with dimension allowed to grow.</p>
 <p>For a smooth geometrically connected projective variety <span class="math inline">\(X\)</span> over <span class="math inline">\(\mathbb F_p\)</span> with <span class="math inline">\(\omega_X\simeq\mathcal O_X\)</span> and <span class="math inline">\(H^{\dim X}(X,\mathcal O_X)\)</span> a line, nonvanishing of its coherent Frobenius is equivalent to Frobenius splitting. Thus the nonvanishing hardness applies to Frobenius splitting on the same smooth circuit hypersurfaces.</p></div><details class="proof"><summary>Proof</summary><p>Here <span class="math inline">\(F_X:X\to X\)</span> denotes the absolute Frobenius morphism. A splitting of <span class="math inline">\(\mathcal O_X\to (F_X)_*\mathcal O_X\)</span> makes its map on top cohomology injective, hence nonzero. Conversely, Serre duality identifies the dual of this map with the map
 <span class="math display">\[\operatorname{Hom}((F_X)_*\mathcal O_X,\mathcal O_X)\longrightarrow
 \operatorname{Hom}(\mathcal O_X,\mathcal O_X)\]</span>
-given by composing with <span class="math inline">\(\mathcal O_X\to (F_X)_*\mathcal O_X\)</span>, after choosing a trivialization of <span class="math inline">\(\omega_X\)</span>. The target is <span class="math inline">\(\mathbb F_p\)</span>, since <span class="math inline">\(X\)</span> is proper and geometrically connected. If coherent Frobenius is nonzero, this map is onto; a homomorphism mapping to <span class="math inline">\(1\)</span> is a splitting. This is the rank-one form of the criterion in <span class="citation" data-cites="core-hlyy"></span>.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Duality for Schemes).</p><details class="checks" data-pagefind-ignore><summary>Check events (6)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete incidence encoding, Wilson normalization, smooth stabilizer over arbitrary coefficient rings, cohomology and geometric integrality, point-count sign, splitting and sparse enumeration.)</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-24, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-25, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found (Read the Serre-duality and evaluation-map proof of the equivalence; expanded the top cohomology and splitting terminology and the hardness promise.)</li></ul></details></section>
+given by composing with <span class="math inline">\(\mathcal O_X\to (F_X)_*\mathcal O_X\)</span>, after choosing a trivialization of <span class="math inline">\(\omega_X\)</span>. The target is <span class="math inline">\(\mathbb F_p\)</span>, since <span class="math inline">\(X\)</span> is proper and geometrically connected. If coherent Frobenius is nonzero, this map is onto; a homomorphism mapping to <span class="math inline">\(1\)</span> is a splitting. This is the rank-one form of the criterion in [core-hlyy, Corollary 2.5 and Remark 2.6].</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Duality for Schemes).</p><details class="checks" data-pagefind-ignore><summary>Check events (6)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check (Complete incidence encoding, Wilson normalization, smooth stabilizer over arbitrary coefficient rings, cohomology and geometric integrality, point-count sign, splitting and sparse enumeration.)</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-30, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-24, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-25, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found (Read the Serre-duality and evaluation-map proof of the equivalence; expanded the top cohomology and splitting terminology and the hardness promise.)</li></ul></details></section>
 <section class="unit" id="e-counting-varieties-cv-fg-cor-second"><h3>513.59 Corollary (The second height invariant)</h3><div class="stmt"><p>Let <span class="math inline">\(p\)</span> be a prime and let <span class="math inline">\(F\in\mathbb F_p[x_1,\ldots,x_d]\)</span> be homogeneous of degree <span class="math inline">\(d\ge3\)</span>, defining a smooth geometrically integral hypersurface <span class="math inline">\(X\subset\mathbb P^{d-1}\)</span> of dimension <span class="math inline">\(n=d-2\)</span>. Its top Artin–Mazur formal group is <span class="math inline">\(\Phi_X(A)=\ker(H^n(X_A,\mathbb G_m)\to H^n(X,\mathbb G_m))\)</span> on local Artin <span class="math inline">\(\mathbb F_p\)</span>-algebras with residue field <span class="math inline">\(\mathbb F_p\)</span>, where <span class="math inline">\(X_A=X\times\operatorname{Spec}A\)</span>. Its height <span class="math inline">\(h(X)\)</span> is <span class="math inline">\(h\)</span> if the first nonzero term of the multiplication-by-<span class="math inline">\(p\)</span> series has degree <span class="math inline">\(p^h\)</span>, and is infinity if that series is zero. Write <span class="math inline">\(H_p(F)=[(x_1\cdots x_d)^{p-1}]F^{p-1}\)</span>, where <span class="math inline">\([M]P\)</span> means the coefficient of the monomial <span class="math inline">\(M\)</span> in <span class="math inline">\(P\)</span>. For a homogeneous lift <span class="math inline">\(\widetilde F\)</span> of degree <span class="math inline">\(d\)</span> in <span class="math inline">\(d\)</span> variables, put <span class="math inline">\(b_m=[(x_1\cdots x_d)^{m-1}]\widetilde F^{m-1}\)</span>. A Stienstra lift here has coefficient ring <span class="math inline">\(R=W(k)\)</span>, the Witt ring of a perfect field <span class="math inline">\(k\)</span> of characteristic <span class="math inline">\(p\)</span>, and normalized logarithm <span class="math inline">\(L(T)=\sum_{m\ge1}(b_m/m)T^m\)</span>. Its invariant derivation is <span class="math inline">\(D=(L&#39;(T))^{-1}d/dT\)</span>; valuation is normalized by <span class="math inline">\(v_p(p)=1\)</span>. Here <span class="math inline">\(a_m=b_m/m\)</span> is the coefficient of <span class="math inline">\(T^m\)</span> in the normalized logarithm; the second-height assertion is made on the locus <span class="math inline">\(H_p(F)=0\)</span>.</p>
 <p>On the locus <span class="math inline">\(H_p(F)=0\)</span>, the element <span class="math inline">\(b_{p^2}\)</span> is divisible by <span class="math inline">\(p\)</span>, and
 <span class="math display">\[h(X)\ge3\iff\frac{b_{p^2}}p=0\pmod p
@@ -160,7 +160,7 @@ inclusion and a projective coordinate change. If <span class="math inline">\(a\g
 For each <span class="math inline">\(a\geq2\)</span> an embedding in <span class="math inline">\(\PP^{2n+1}_k\)</span> exists. Every set of
 homogeneous equations defining such a nonlinear reembedding, even only
 set-theoretically, therefore has at least <span class="math inline">\(n+1\)</span> members.</p></div><details class="proof"><summary>Proof</summary><p>The projective complete-intersection theorem in
-<span class="citation" data-cites="sp-sga2"></span> gives
+[sp-sga2, Exposé XII, Corollaire 3.7, p. 121] gives
 <span class="math inline">\(\operatorname{Pic}(X)=\mathbb Z[H]\)</span> for dimension at least three.
 The theorem is stated for projective complete intersections more
 generally; smoothness is more than it requires. Its proof applies
@@ -210,7 +210,7 @@ is the secant closure just computed.</p>
 <span class="math inline">\(\PP(W^\perp)\)</span>. It defines a closed immersion precisely when its sections
 separate every length-two subscheme, equivalently when the center misses
 the closed secant variety. This is the point-and-tangent criterion
-<span class="citation" data-cites="sp-stacks"></span>.
+[<a href="#bib-b-f3c0b53455fb">Stacks</a>, Lemmas 33.23.1–2, tag 0E8R].
 If <span class="math inline">\(M&#39;=\dim W-1\)</span>, the projective dimension theorem now gives
 <span class="math inline">\(M&#39;\geq2n+1\)</span>. If the center is empty, the same inequality follows from
 <span class="math inline">\(R\geq\dim\operatorname{Sec}(X)=2n+1\)</span>. Conversely a general linear
@@ -278,7 +278,7 @@ threshold. Since <span class="math inline">\(c,p\)</span> are fixed, <span class
 size. Construct an absolute field <span class="math inline">\(L=\mathbb F_{p^D}\)</span>.
 The deterministic fixed-characteristic construction of an irreducible
 polynomial of degree <span class="math inline">\(D\)</span> has polynomial cost in <span class="math inline">\(D\)</span>;
-see <span class="citation" data-cites="sci-shoup"></span>.</p>
+see [sci-shoup, Theorem 3.2, author manuscript p. 3].</p>
 <p>All nested fields can be found inside this one representation:
 <span class="math display">\[K_r=\{a\in L:a^{p^{k^r}}=a\}
        =\mathbb F_{p^{k^r}},\qquad 0\leq r\leq c.\]</span>
@@ -454,7 +454,7 @@ of <span class="math inline">\((g_1,\ldots,g_c)\)</span> multiplies its top term
 <span class="math inline">\((g_1\cdots g_c)^{p-1}\)</span>. Applying <span class="math inline">\(p\)</span>th power to the inverse monomial
 and then this multiplier gives the asserted coefficient.
 This is the rank-one specialization of
-<span class="citation" data-cites="sp-kudo"></span>.
+[sp-kudo, Proposition 4.2.1, pp. 18–19, and Algorithm II, §4.3].
 In the general regular-sequence formula, negative exponent vectors
 <span class="math inline">\(k^{(i)}\)</span> of sum <span class="math inline">\(-\sum e_j\)</span> index a basis, and the <span class="math inline">\((j,i)\)</span> entry is
 the coefficient with exponent <span class="math inline">\(-p k^{(i)}+k^{(j)}\)</span> in
@@ -531,7 +531,7 @@ where <span class="math inline">\(T\)</span> is the total input term count and <
 <span class="math inline">\(I_X/\mathfrak m I_X\)</span>. They span by definition; if a constant linear
 combination vanished in that quotient, graded Nakayama would remove a
 generator, contrary to height <span class="math inline">\(c\)</span>
-<span class="citation" data-cites="sp-stacks"></span>.
+[<a href="#bib-b-f3c0b53455fb">Stacks</a>, Lemma 10.56.1(4), tag 0EKB].
 The classes of the input forms also
 span, so some <span class="math inline">\(c\)</span>-element sublist is a basis. Its degree multiset is
 <span class="math inline">\(\{e_1,\ldots,e_c\}\)</span>, hence it is enumerated.</p>
@@ -622,7 +622,7 @@ space has dimension <span class="math inline">\(\binom{c+\rho+1}{c}\)</span>, po
 <span class="math inline">\(c\)</span>. Expansion of the selected forms after substitution takes place
 only in these <span class="math inline">\(c\)</span> variables and has the same polynomial bound.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: More on Algebra).</p><details class="checks" data-pagefind-ignore><summary>Check events (6)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-24, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-25, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found (Read the Artinian complete-intersection Hilbert-series argument, free-module basis construction and specialization proof. The nonreduced-fibre assertion and numerical-degree dependence at fixed codimension are retained.)</li></ul></details></section>
 <section class="unit" id="e-counting-varieties-cv-st-bilinear-hard"><h3>513.77 Proposition (One bilinear equation without the rank bound)</h3><div class="stmt"><p>Work over <span class="math inline">\(\mathbb F_3\)</span>, with primary coordinates <span class="math inline">\(x_i\in\{0,1\}\)</span> given by <span class="math inline">\(x_i^2=x_i\)</span> and private signs <span class="math inline">\(Z_j\in\{1,-1\}\)</span> given by <span class="math inline">\(Z_j^2=1\)</span>. Empty-fibre existence asks whether some primary assignment has no private solution of the additional equation. Bidegree at most <span class="math inline">\((1,1)\)</span> refers separately to the primary and private variable groups. A split fibre with <span class="math inline">\(H\)</span> points has reciprocal zeta polynomial <span class="math inline">\((1-T)^H\)</span>, and the first nonzero coefficient means the first positive-degree coefficient after reduction modulo three.</p>
-<p>Over <span class="math inline">\(\mathbb F_3\)</span>, empty-fibre existence is NP-complete for displayed split coordinates with one additional equation of bidegree <span class="math inline">\((1,1)\)</span>. In this reduction every specified fibre has a polynomial-time exact count, and every nonempty fibre has a nonzero reciprocal-zeta coefficient modulo three in degree at most the number of private signs.</p></div><details class="proof"><summary>Proof</summary><p>Use positive one-in-three satisfiability, an NP-complete relation by Schaefer (1978, problem NP1, p. 217, and Theorem 2.1 as applied on p. 218) <span class="citation" data-cites="st-schaefer"></span>. For clause <span class="math inline">\(a,b,c\)</span>, put <span class="math inline">\(L_j=x_a+x_b+x_c-1\)</span> over <span class="math inline">\(\mathbb F_3\)</span>. On binary inputs it vanishes exactly when one of the three bits is one: the possible integer sums are <span class="math inline">\(0,1,2,3\)</span>. Introduce one private sign per clause and impose
+<p>Over <span class="math inline">\(\mathbb F_3\)</span>, empty-fibre existence is NP-complete for displayed split coordinates with one additional equation of bidegree <span class="math inline">\((1,1)\)</span>. In this reduction every specified fibre has a polynomial-time exact count, and every nonempty fibre has a nonzero reciprocal-zeta coefficient modulo three in degree at most the number of private signs.</p></div><details class="proof"><summary>Proof</summary><p>Use positive one-in-three satisfiability, an NP-complete relation by Schaefer (1978, problem NP1, p. 217, and Theorem 2.1 as applied on p. 218) [st-schaefer]. For clause <span class="math inline">\(a,b,c\)</span>, put <span class="math inline">\(L_j=x_a+x_b+x_c-1\)</span> over <span class="math inline">\(\mathbb F_3\)</span>. On binary inputs it vanishes exactly when one of the three bits is one: the possible integer sums are <span class="math inline">\(0,1,2,3\)</span>. Introduce one private sign per clause and impose
 <span class="math display">\[\sum_{j=1}^{M}Z_jL_j(x)=1.\]</span>
 At a known base word, let <span class="math inline">\(k\)</span> count the nonzero <span class="math inline">\(L_j\)</span>. Absorb their values into their signs. The three-residue walk from the preceding theorem gives
 <span class="math display">\[H(x)=2^{M-k}\frac{2^k-(-1)^k}{3}.\]</span>
@@ -921,7 +921,8 @@ Construct an extension <span class="math inline">\(k/\mathbb F_p\)</span> with
 <span class="math display">\[|k|&gt;\max\{E+1,4c\Delta/\varepsilon\}.\]</span>
 Its degree is polynomial in the input length and <span class="math inline">\(a\)</span>, independently
 of the other input degrees. Use the deterministic fixed-characteristic
-irreducible construction of <span class="citation" data-cites="sci-shoup"></span>. For bounded-bit sampling, index the elements of <span class="math inline">\(k\)</span>
+irreducible construction of [sci-shoup, Theorem 3.2, author manuscript
+p. 3]. For bounded-bit sampling, index the elements of <span class="math inline">\(k\)</span>
 by their coefficient vectors, sample <span class="math inline">\(\lceil\log_2|k|\rceil\)</span> bits,
 and reduce the resulting integer index modulo <span class="math inline">\(|k|\)</span>. Every atom has
 probability at most <span class="math inline">\(2/|k|\)</span>. Induction on the number of independent
@@ -1094,7 +1095,8 @@ For an input of degree at most <span class="math inline">\(D\)</span>, this is a
 with at most <span class="math inline">\(c-1\)</span> noncoordinate linear powers per product gate
 and formal degree at most <span class="math inline">\(D\)</span>. Its top fan-in is at most the
 original term count. The deterministic identity test of
-<span class="citation" data-cites="sci-sss"></span> applies in every characteristic and
+[sci-sss, Definition 1.1, Corollary 3.3, and §6, especially
+Theorems 6.3 and 6.5] applies in every characteristic and
 also permits affine linear factors. Scan these low-degree inputs and
 select one with nonzero restriction, denoted <span class="math inline">\(f\)</span>.</p>
 <p>The source’s small-characteristic algorithm has polynomial bit cost
@@ -1253,7 +1255,8 @@ The restriction is therefore a semidiagonal circuit with at most the
 original number of terms, at most <span class="math inline">\(r\)</span> noncoordinate linear powers
 per term, and formal degree at most <span class="math inline">\(d\leq R\)</span>. It is nonzero by
 <span class="math inline">\((\ddagger)\)</span>. Apply the characteristic-independent test of
-<span class="citation" data-cites="sci-sss"></span>. Specialize each free coordinate in
+[sci-sss, Definition 1.1, Corollary 3.3, and §6,
+Theorems 6.3 and 6.5]. Specialize each free coordinate in
 turn, trying <span class="math inline">\(d+1\)</span> distinct values and retaining one for which the
 remaining polynomial is nonzero. At most <span class="math inline">\(d\)</span> values annihilate
 any one nonzero coefficient polynomial in that coordinate. Partial
@@ -1657,7 +1660,7 @@ the remaining nonempty list.
 The case <span class="math inline">\(b=0\)</span> follows from
 Theorem <a href="#sp:thm:bounded-cofactors" data-reference-type="ref" data-reference="sp:thm:bounded-cofactors">[sp:thm:bounded-cofactors]</a>; suppose <span class="math inline">\(b\geq1\)</span>.
 We use the explicit candidate-list theorem of
-<span class="citation" data-cites="sp-bkrs"></span>. For a <span class="math inline">\(T\)</span>-term
+[sp-bkrs, Theorems 1.7 and 5.1; Remark 1.9]. For a <span class="math inline">\(T\)</span>-term
 polynomial in <span class="math inline">\(n\)</span> variables of individual degree at most <span class="math inline">\(D\)</span>, that
 algorithm lists all factors of individual degree at most <span class="math inline">\(b\)</span> having
 no nonconstant monomial divisor, up to constant associates. It may
@@ -1708,7 +1711,7 @@ list and support bounds. An extension degree
 exhaustive search for an irreducible polynomial costs at most
 quasipolynomial time. The deterministic univariate factorization
 bound over <span class="math inline">\(\mathbb F_{p^e}\)</span> is polynomial in the degree, <span class="math inline">\(e\)</span> and <span class="math inline">\(p\)</span>
-<span class="citation" data-cites="sp-bkrs"></span>, so it fits the same bound at fixed <span class="math inline">\(p\)</span>.
+[sp-bkrs, Theorem 2.13], so it fits the same bound at fixed <span class="math inline">\(p\)</span>.
 The comparisons above take place in this common explicit extension.</p>
 <p>Choose a component nonzero at <span class="math inline">\(e_0\)</span> and divide the whole passing tuple
 by its value there. The normalized tuple equals
@@ -1821,7 +1824,7 @@ then gives an <span class="math inline">\(r\times r\)</span> matrix <span class=
  t=2\,\#\{\text{literal occurrences}\}
       -\#\{\text{clauses}\},\]</span>
 where <span class="math inline">\(S=\#\operatorname{SAT}(\Phi)\)</span>
-<span class="citation" data-cites="sp-valiant"></span>.
+[sp-valiant, Lemmas 3.1–3.2, p. 193].
 Unused declared variables receive tautological clauses, an empty clause
 can be replaced by a fixed contradiction, and a forced fresh variable
 ensures a nonempty instance. These changes preserve <span class="math inline">\(S\)</span>.
@@ -2118,6 +2121,7 @@ Corollary <a href="#sp:cor:unspecified-cofactor" data-reference-type="ref" data
 is <span class="math inline">\(2/Q\)</span>, so the failure bound becomes <span class="math inline">\(2(2n+2)E^2/Q\)</span>.
 Thus <span class="math inline">\(Q&gt;4(2n+2)E^2\)</span> gives success probability greater than one half
 with a bounded polynomial number of random bits.</p></details><p class="notes" data-pagefind-ignore>Produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2026-11-25. Stacks project: no home there (nearest chapter: Varieties).</p><p class="links" data-pagefind-ignore>Rests on <a href="../../../c/0513/2/index.html#e-counting-varieties-cv-sp-cor-unspecified-cofactor">513.90</a>; Uses <a href="../../../c/0513/2/index.html#e-counting-varieties-cv-sp-cor-unspecified-cofactor">513.90</a>, <a href="../../../c/0513/2/index.html#e-counting-varieties-cv-sp-prop-projection-field">513.105</a>, <a href="https://stacks.math.columbia.edu/tag/0E8R">Tag 0E8R</a>.</p><details class="checks" data-pagefind-ignore><summary>Check events (6)</summary><ul><li>2026-11-26, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-27, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried without fault</li><li>2026-11-29, GPT-6 Astra (OpenAI), ChatGPT Pro mode: used and rechecked</li><li>2026-11-24, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-11-25, GPT-6 Astra (OpenAI), ChatGPT Pro mode: targeted proof check</li><li>2026-12-03, GPT-6 Astra (OpenAI), ChatGPT Pro mode: carried as background without fault found</li></ul></details></section>
+<section class="refs" id="references"><h3>References</h3><ul class="bib"><li id="bib-b-f3c0b53455fb"><span class="biblabel">[Stacks]</span> The Stacks project authors, <em>The Stacks project</em>, <a href="https://stacks.math.columbia.edu" class="uri">https://stacks.math.columbia.edu</a>.</li></ul></section>
 <nav class="prevnext" data-pagefind-ignore>Pages: <a href="../../../c/0513/index.html">1</a> <strong>2</strong></nav>
 </main>
 <footer class="bottom" data-pagefind-ignore>AI-produced mathematics, assembled by script from the project's results index;
