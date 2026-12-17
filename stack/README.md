@@ -1,14 +1,14 @@
 # The results stack
 
 This folder of the [results library](https://github.com/KokunoYumeto/results-library) holds every result of this project's AI research runs, written in the format of the [Stacks project](https://stacks.math.columbia.edu):
-**23,689 results in 92 chapters, 28,688 pages** in the single-chapter PDFs. It is assembled by script from the project's
+**23,689 results in 92 chapters, 28,689 pages** in the single-chapter PDFs. It is assembled by script from the project's
 [results library](https://kokunoyumeto.github.io/results-library/), where every result also has its own web page, and it is
 rebuilt as new results come in.
 
 - **Part I, beside the Stacks project** (`additions/`): 5,440 results in 67 chapters, 6,797 pages. Each chapter stands beside the
   chapter of the Stacks project that the project's sorting run placed its results with; the same chapters are in the
   [AI-integrated Stacks edition](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/blob/main/extensions/ADDITIONS.md).
-- **Part II, by area** (`areas/`): 18,249 results in 25 chapters, 21,891 pages: every other result, one chapter per area of the
+- **Part II, by area** (`areas/`): 18,249 results in 25 chapters, 21,892 pages: every other result, one chapter per area of the
   library (number theory and the Riemann hypothesis, complex structures on the six-sphere, complexity, algebra, motives,
   topology and the rest), one section per source paper.
 
@@ -119,7 +119,7 @@ repository of its own (results-stack); it was folded in here so that the library
 | Hodge theory and algebraic cycles | 1,183 | 1,463 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-hodge-cycles.pdf) | [results-hodge-cycles/](areas/results-hodge-cycles/) |
 | results-anabelian | 1,179 | 1,092 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-anabelian.pdf) | [results-anabelian/](areas/results-anabelian/) |
 | Zeros of zeta and L-functions | 1,160 | 1,493 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-zeros-l-functions.pdf) | [results-zeros-l-functions/](areas/results-zeros-l-functions/) |
-| results-padic-crystalline | 1,131 | 1,343 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-padic-crystalline.pdf) | [results-padic-crystalline/](areas/results-padic-crystalline/) |
+| results-padic-crystalline | 1,131 | 1,344 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-padic-crystalline.pdf) | [results-padic-crystalline/](areas/results-padic-crystalline/) |
 | Homotopy theory and category theory | 916 | 1,249 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-homotopy-categories.pdf) | [results-homotopy-categories/](areas/results-homotopy-categories/) |
 | Algebraic complexity | 765 | 826 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-algebraic-complexity.pdf) | [results-algebraic-complexity/](areas/results-algebraic-complexity/) |
 | Motives, periods and transcendence | 762 | 693 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-motives-periods.pdf) | [results-motives-periods/](areas/results-motives-periods/) |
