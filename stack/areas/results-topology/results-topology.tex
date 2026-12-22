@@ -1221,7 +1221,7 @@ Let \(\sigma\) be ordinary, with \(j\) contact vertices. Their old-line supports
 
 With the order reversed this is the nonempty face lattice of \([-1,1]^j\), where a zero coordinate is free and a resolved coordinate is fixed at an endpoint. Its proper part is the cubical boundary.
 This local cube is Grothendieck's cube of generizations, stated without proof on
-p.~153 of cote~154; Michel Hua proves it, for sign vectors on the cocircuits that satisfy
+p.~153 of cote~154; it is proved, for sign vectors on the cocircuits that satisfy
 Las Vergnas's condition on every line, in hexagon:2611.00125v3, \S61, pp.~310--311. At a parallel extension \([i^\pm]\), Sturmfels--Ziegler Lemma~4.1 identifies the proper upper interval with the rank-two circle \(\mathcal E(M/i)\). Its cone is a polygonal disk.
 
 Here is an explicit realization that also proves embeddedness. Inside \(|P^{\mathrm{op}}|\), take for every \(x\) the principal-ideal subcomplex
@@ -16816,7 +16816,7 @@ nonempty faces of \([-1,1]^\nu\), where a zero coordinate means a free cube
 coordinate. Thus the proper upper interval \(P_{>\sigma}\) is the face poset
 of the boundary of that cube, with order reversed.
 This local cube is Grothendieck's cube of generizations, stated without proof on
-p.~153 of cote~154; Michel Hua proves it, for sign vectors on the cocircuits that satisfy
+p.~153 of cote~154; it is proved, for sign vectors on the cocircuits that satisfy
 Las Vergnas's condition on every line, in hexagon:2611.00125v3, \S61, pp.~310--311.
 
 For a parallel extension \([i^\pm]\), Sturmfels--Ziegler Lemma~4.1, printed p.~13,
@@ -19392,7 +19392,7 @@ This proves necessity and sufficiency. A radius comparison alone
 does not replace the domain equalities in this criterion.
 \end{proof}
 
-\begin{proposition}[A finite-length obstruction, after Hua]
+\begin{proposition}[A finite-length obstruction]
 \label{proposition-prop-radius-orange-obstruction}
 On the three-marked sphere, take a geodesic boundary at \(0\) of
 length \(32\) and cusps at \(1,\infty\). Its full canonical cap is
@@ -19402,28 +19402,50 @@ not contained in the closure of the symmetric domain
 
 
 \begin{proof}
-This is an explicit version of Michel Hua's extremal-length objection
-to the orange-cell model on folios~18--21 of cote~67.
+This is an extremal-length argument against the orange-cell model on
+folios~18--21 of cote~67.
 Suppose the cap were contained in that closed domain. There
 \(|z+1/2|^2\leq1+1/2+1/4=7/4<(4/3)^2\).
 The annulus
 \[4/3<|z+1/2|<7/5\]
 would therefore lie in the hyperbolic core and avoid both cusps;
 the point \(1\) has distance \(3/2\) from its center. Its core curves
-represent the geodesic-boundary class. If \(\mathcal C\) is that
-free homotopy class in the core, monotonicity of extremal length
-under inclusion of this annulus gives
-\[\operatorname{Ext}(\mathcal C)
-                         \leq\frac{2\pi}{\log(21/20)}.\]
-The hyperbolic metric has area \(2\pi\) and all curves of that
-class have length at least \(32\), so its metric quotient gives
-\[\operatorname{Ext}(\mathcal C)
-                         \geq\frac{32^2}{2\pi}.\]
-These inequalities contradict
+represent the geodesic-boundary class. Let \(\rho\,|dz|\) be the hyperbolic metric of the
+core \(P\), the complement of the open cap and of the two cusps. Each circle
+\(C_r=\{|z+1/2|=r\}\) with \(4/3<r<7/5\) has \(\rho\)-length at least \(32\).
+Indeed, double \(P\) along its geodesic boundary and pass to the universal
+cover \(\mathbb H\) of the double, normalized so that the deck
+transformation of the boundary geodesic is \(w\mapsto e^{32}w\). A lift of
+a closed curve freely homotopic to the boundary joins a point \(w_0\) to
+\(e^{32}w_0\). Since \(|dw|\geq\bigl|d|w|\bigr|\) and
+\(\operatorname{Im}w\leq|w|\), its hyperbolic length
+\(\int|dw|/\operatorname{Im}w\) is at least
+\(\log|e^{32}w_0|-\log|w_0|=32\). Writing \(z+1/2=re^{i\theta}\), the
+Cauchy--Schwarz inequality gives, for each \(r\),
+\[32^2\leq\Bigl(\int_0^{2\pi}\rho\,r\,d\theta\Bigr)^2
+ \leq2\pi r^2\int_0^{2\pi}\rho^2\,d\theta .\]
+Dividing by \(r\) and integrating over \(4/3<r<7/5\) gives
+\[1024\log(21/20)\leq2\pi\operatorname{Area}_\rho(P)=4\pi^2,\]
+since \(P\) has hyperbolic area \(2\pi\) by Gauss--Bonnet. This contradicts
 \[1024\log(21/20)>\frac{1024}{21}
                        >4(22/7)^2>4\pi^2.\]
 Here \(\log(1+t)>t/(1+t)\) for \(t>0\) follows by integrating
-\(1/(1+s)\) on \([0,t]\). This proves the proposition.
+\(1/(1+s)\) on \([0,t]\). A pair of pants with these boundary data exists. Put \(a=\coth 8\) and \(R=(a^2-1)/(2a)\). In the
+upper half-plane \(\mathbb H\), the region
+\(\Delta=\{0<\operatorname{Re}w<a,\ |w-a|>1,\ |w-R|>R\}\) is a geodesic
+quadrilateral with ideal vertices \(0\) and \(\infty\) and right angles at
+\(a+i\) and at the point where the circles \(|w-a|=1\) and \(|w-R|=R\) meet;
+these circles are orthogonal because \((a-R)^2=1+R^2\). Its side on
+\(|w-a|=1\) consists of the points \(a+e^{i\theta}\) with
+\(\pi/2\leq\theta\leq\pi-\phi\), where \(\cos\phi=2a/(a^2+1)\) and
+\(\sin\phi=(a^2-1)/(a^2+1)\), so its hyperbolic length is
+\[\int_{\pi/2}^{\pi-\phi}\frac{d\theta}{\sin\theta}
+ =\log\frac{1+\cos\phi}{\sin\phi}=\log\frac{a+1}{a-1}=16 .\]
+By Gauss--Bonnet, \(\Delta\) has area \(2\pi-\pi/2-\pi/2=\pi\). Gluing two
+copies of \(\Delta\) along their other three sides gives a complete
+hyperbolic pair of pants of area \(2\pi\), with cusps at the images of \(0\)
+and \(\infty\) and one geodesic boundary of length \(32\).
+This proves the proposition.
 \end{proof}
 
 \begin{lemma}[Two sharp tensor fibers]
