@@ -1,14 +1,14 @@
 # The results stack
 
 This folder of the [results library](https://github.com/KokunoYumeto/results-library) holds every result of this project's AI research runs, written in the format of the [Stacks project](https://stacks.math.columbia.edu):
-**23,689 results in 92 chapters, 28,689 pages** in the single-chapter PDFs. It is assembled by script from the project's
+**23,689 results in 92 chapters, 28,690 pages** in the single-chapter PDFs. It is assembled by script from the project's
 [results library](https://kokunoyumeto.github.io/results-library/), where every result also has its own web page, and it is
 rebuilt as new results come in.
 
 - **Part I, beside the Stacks project** (`additions/`): 5,440 results in 67 chapters, 6,797 pages. Each chapter stands beside the
   chapter of the Stacks project that the project's sorting run placed its results with; the same chapters are in the
   [AI-integrated Stacks edition](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts/blob/main/extensions/ADDITIONS.md).
-- **Part II, by area** (`areas/`): 18,249 results in 25 chapters, 21,892 pages: every other result, one chapter per area of the
+- **Part II, by area** (`areas/`): 18,249 results in 25 chapters, 21,893 pages: every other result, one chapter per area of the
   library (number theory and the Riemann hypothesis, complex structures on the six-sphere, complexity, algebra, motives,
   topology and the rest), one section per source paper.
 
@@ -130,7 +130,7 @@ repository of its own (results-stack); it was folded in here so that the library
 | Not yet sorted | 530 | 177 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-unsorted.pdf) | [results-unsorted/](areas/results-unsorted/) |
 | Boolean and computational complexity | 491 | 688 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-boolean-complexity.pdf) | [results-boolean-complexity/](areas/results-boolean-complexity/) |
 | Topology and geometry | 478 | 507 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-topology.pdf) | [results-topology/](areas/results-topology/) |
-| Algebraic geometry | 421 | 348 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-algebraic-geometry.pdf) | [results-algebraic-geometry/](areas/results-algebraic-geometry/) |
+| Algebraic geometry | 421 | 349 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-algebraic-geometry.pdf) | [results-algebraic-geometry/](areas/results-algebraic-geometry/) |
 | results-k-theory-iwasawa | 377 | 403 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-k-theory-iwasawa.pdf) | [results-k-theory-iwasawa/](areas/results-k-theory-iwasawa/) |
 | Manifolds and tame topology | 291 | 204 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-manifolds.pdf) | [results-manifolds/](areas/results-manifolds/) |
 | Modular forms, moonshine and theta series | 235 | 224 | [PDF](https://github.com/KokunoYumeto/results-library/releases/download/stack-2026-12-14-3/results-modular-moonshine.pdf) | [results-modular-moonshine/](areas/results-modular-moonshine/) |
