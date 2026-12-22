@@ -14,6 +14,8 @@ and proof (or, where his statement is false as written, a counterexample). Their
 
 Site: https://kokunoyumeto.github.io/results-library/
 
+Everything else of this project, with one search: [Mathematics, free to read](https://kokunoyumeto.github.io/).
+
 A script assembled the record from the project's results index. A cleanup by GPT-6 Astra (OpenAI), ChatGPT Pro mode,
 goes through it area by area: a title and a short introduction per chapter, statements made to read alone with the
 mathematics unchanged, duplicates merged, non-results removed, faults noted and hypotheses that a later theorem proves
